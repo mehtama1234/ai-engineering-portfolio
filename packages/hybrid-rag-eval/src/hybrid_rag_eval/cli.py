@@ -9,6 +9,7 @@ import sys
 from typing import Sequence
 
 from .core import Document, QueryCase, build_demo_dataset, run_benchmark
+from .extensions import run_scale_benchmark
 
 
 def _parse_recall_ks(raw: str) -> tuple[int, ...]:
@@ -67,6 +68,23 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file containing 'documents' and 'queries'.",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark (FTS5, grid search, Pareto frontier) and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-docs",
+        type=int,
+        default=180,
+        help="Number of synthetic documents for --bench mode (default: 180).",
+    )
+    parser.add_argument(
+        "--bench-queries",
+        type=int,
+        default=12,
+        help="Number of synthetic queries for --bench mode (default: 12).",
+    )
     parser.add_argument(
         "--rrf-k",
         type=int,
@@ -111,6 +129,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            receipt = run_scale_benchmark(
+                num_docs=args.bench_docs,
+                num_queries=args.bench_queries,
+            )
+            print(json.dumps(receipt, indent=args.indent))
+            return 0
+
         recall_ks = _parse_recall_ks(args.recall_ks)
         if args.input is not None:
             documents, queries = _load_dataset_from_json(args.input)

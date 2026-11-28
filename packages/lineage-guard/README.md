@@ -7,6 +7,9 @@ Dataset schema, freshness, and upstream provenance validator that blocks stale t
 - Enforce versioned schema contracts (required columns, dtypes, nullability, and unexpected column drift).
 - Enforce slice and upstream freshness budgets with configurable clock-skew tolerance and minimum row counts.
 - Verify upstream provenance DAG integrity: missing references, cycles, monotonic timestamps, pinned source digests, and deterministic SHA-256 lineage fingerprints.
+- Detect multi-hop provenance cycles (Tarjan SCC + elementary cycle extraction) and propagate upstream staleness across downstream hops to quantify blast radius and effective data age.
+- Detect breaking vs. non-breaking schema evolution between contract versions with semantic version bump recommendations (`major`, `minor`, `patch`).
+- Export annotated provenance DAGs to Graphviz DOT format with staleness, leaf, and cycle highlighting.
 
 Zero external runtime dependencies (Python 3.10+ standard library only).
 
@@ -28,6 +31,18 @@ Validate a JSON bundle and exit non-zero (`2`) if blocked:
 
 ```bash
 lineage-guard --input path/to/bundle.json --strict
+```
+
+Export the lineage DAG of a JSON bundle as Graphviz DOT:
+
+```bash
+lineage-guard --input path/to/bundle.json --dot > lineage.dot
+```
+
+Run the deterministic scale benchmark (200-node layered DAG, cycle detection, schema evolution, and DOT export):
+
+```bash
+lineage-guard --bench
 ```
 
 ## Example Output

@@ -16,15 +16,28 @@ Run the built-in two-task demo:
 trace-replay-diff --demo
 ```
 
-Compare two trace or trace-suite JSON files:
+Compare two trace JSON or OpenTelemetry span JSONL files and optionally write a differential flamegraph SVG:
 
 ```bash
 trace-replay-diff \
-  --baseline baseline_traces.json \
-  --candidate candidate_traces.json \
+  --baseline baseline_spans.jsonl \
+  --candidate candidate_spans.jsonl \
+  --flamegraph-svg diff_flamegraph.svg \
   --latency-ratio 1.25 \
   --similarity-floor 0.85
 ```
+
+Run the built-in deterministic scale benchmark (OTel JSONL round-trip, suite diff, Levenshtein alignment, and flamegraph SVG export):
+
+```bash
+trace-replay-diff --bench
+```
+
+## Extensions API
+
+- **OpenTelemetry JSONL ingestion**: `ingest_otel_jsonl` parses both flat OTel span JSONL lines and OTLP `resourceSpans` envelopes into `ExecutionTrace` objects, preserving parent-child span timing metadata. `export_traces_to_otel_jsonl` serializes traces back to flat OTel JSONL.
+- **Levenshtein tool-call alignment**: `align_tool_calls_levenshtein` runs exact Wagner-Fischer dynamic programming with deterministic backtracking, configurable edit costs, and structured argument diffs on matched tool names.
+- **Flamegraph SVG export**: `export_flamegraph_svg` and `export_diff_flamegraph_svg` render standalone, XML-escaped SVG flamegraphs highlighting span hierarchy and per-step latency deltas.
 
 ## Example Output
 

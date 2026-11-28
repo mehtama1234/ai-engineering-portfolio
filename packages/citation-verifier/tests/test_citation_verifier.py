@@ -11,8 +11,11 @@ from citation_verifier import (
     SourceSpan,
     VerificationConfig,
     __version__,
+    detect_contradictions,
     extract_citations,
     find_best_exact_span,
+    render_html_diff,
+    render_report_html,
     split_claim_sentences,
     verify_answer,
 )
@@ -174,3 +177,107 @@ def test_cli_demo_and_input_file(tmp_path: Path, capsys: pytest.CaptureFixture[s
     file_out = json.loads(capsys.readouterr().out)
     assert file_out["passed"] is True
     assert file_out["supported_count"] == 1
+
+
+def test_numeric_swap_unit_mismatch_and_clean_pass() -> None:
+    source = "Atlas improved latency by 12% while Boreal improved latency by 35%."
+    swapped_claim = "Atlas improved latency by 35% while Boreal improved latency by 12%."
+    swap_report = detect_contradictions(swapped_claim, source)
+    assert swap_report.has_contradiction is True
+    assert any(f.kind == "numeric_swap" for f in swap_report.findings)
+
+    unit_report = detect_contradictions(
+        "Median latency dropped by 42% after tuning.",
+        "Median latency dropped by 42ms after tuning.",
+    )
+    assert unit_report.has_contradiction is True
+    assert any(f.kind == "numeric_mismatch" for f in unit_report.findings)
+
+    range_report = detect_contradictions(
+        "Error rate fell from 8% to 2% overnight.",
+        "Error rate fell from 2% to 8% overnight.",
+    )
+    assert range_report.has_contradiction is True
+    assert any(f.kind == "numeric_swap" for f in range_report.findings)
+
+    clean_report = detect_contradictions(source, source)
+    assert clean_report.has_contradiction is False
+    assert clean_report.contradiction_score == 0.0
+
+
+def test_entity_swap_substitution_and_directional_negation() -> None:
+    swap_report = detect_contradictions(
+        "Bob owns the billing service and Alice owns the auth service.",
+        "Alice owns the billing service and Bob owns the auth service.",
+    )
+    assert swap_report.has_contradiction is True
+    assert any(f.kind == "entity_swap" for f in swap_report.findings)
+
+    sub_report = detect_contradictions(
+        "Memcached caches session tokens for 300 seconds.",
+        "Redis caches session tokens for 300 seconds.",
+    )
+    assert sub_report.has_contradiction is True
+    assert any(f.kind == "entity_mismatch" for f in sub_report.findings)
+
+    antonym_report = detect_contradictions(
+        "Median API latency increased by 15% after the upgrade.",
+        "Median API latency decreased by 15% after the upgrade.",
+    )
+    assert antonym_report.has_contradiction is True
+    assert any(f.kind == "negation_conflict" for f in antonym_report.findings)
+
+    clause_neg_report = detect_contradictions(
+        "The rollout required downtime, and backups completed in 10 minutes.",
+        "The rollout did not require downtime, whereas backups completed in 10 minutes.",
+    )
+    assert clause_neg_report.has_contradiction is True
+    assert any(f.kind == "negation_conflict" for f in clause_neg_report.findings)
+
+
+def test_xss_safe_html_diff_and_report_rendering() -> None:
+    import re
+
+    adversarial_claim = '<script>alert("xss")</script> Atlas grew by 35% <img src=x onerror=alert(1)>'
+    adversarial_source = '<b onmouseover="evil()">Atlas</b> grew by 12% & stayed stable.'
+
+    html_out = render_html_diff(adversarial_claim, adversarial_source, include_style=True)
+    assert "<script" not in html_out
+    assert "<img" not in html_out
+    assert "onerror=alert(1)>" not in html_out
+    assert 'onmouseover="evil()"' not in html_out
+    assert "&lt;" in html_out and "&gt;" in html_out and "&quot;" in html_out
+    assert "cv-contradiction" in html_out
+    assert "<style>" in html_out
+
+    # Removing only allow-listed markup tags must leave zero raw '<' or '>' characters.
+    allowlisted = re.compile(
+        r"<style>.*?</style>|</?(?:div|span|ins|del|mark|ul|li|strong|section|h3)(?:\s+[a-z-]+=\"[a-z0-9 _-]+\")*>",
+        re.DOTALL,
+    )
+    stripped = allowlisted.sub("", html_out)
+    assert "<" not in stripped and ">" not in stripped
+
+    spans = [SourceSpan(doc_id="d1", span_id="s1", text=adversarial_source)]
+    report = verify_answer(f"{adversarial_claim} [s1].", spans)
+    full_html = render_report_html(report, spans, include_style=True)
+    assert "<script" not in full_html
+    assert 'class="cv-report"' in full_html
+    stripped_report = allowlisted.sub("", full_html)
+    assert "<" not in stripped_report and ">" not in stripped_report
+
+
+def test_cli_bench_flag_and_receipts(capsys: pytest.CaptureFixture[str]) -> None:
+    exit_code = main(["--bench", "--bench-claims", "60", "--bench-spans", "20"])
+    assert exit_code == 0
+    receipt = json.loads(capsys.readouterr().out)
+    assert receipt["benchmark"] == "citation-verifier"
+    assert receipt["num_claims"] == 60
+    assert receipt["num_spans"] == 20
+    assert receipt["passed"] is True
+    assert receipt["contradictions_detected"] > 0
+    assert receipt["contradiction_breakdown"]["numeric_swap"] > 0
+    assert receipt["contradiction_breakdown"]["entity_swap"] > 0
+    assert receipt["contradiction_breakdown"]["negation_conflict"] > 0
+    assert receipt["html_diffs_rendered"] == 60
+    assert receipt["elapsed_ms"] < 200.0

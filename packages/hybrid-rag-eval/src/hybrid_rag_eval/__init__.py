@@ -21,7 +21,19 @@ from .core import (
     tokenize,
 )
 
-__version__ = "0.1.0"
+from .extensions import (
+    GridSearchPoint,
+    GridSearchResult,
+    ParetoPoint,
+    SQLiteFTS5Index,
+    compute_latency_ndcg_pareto,
+    export_pareto_frontier,
+    grid_search_hybrid,
+    pareto_points_from_grid,
+    run_scale_benchmark,
+)
+
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -30,17 +42,26 @@ __all__ = [
     "DenseIndex",
     "Document",
     "EvaluationReport",
+    "GridSearchPoint",
+    "GridSearchResult",
     "HybridRetriever",
+    "ParetoPoint",
     "QueryCase",
     "QueryMetrics",
     "RankedHit",
+    "SQLiteFTS5Index",
     "build_demo_dataset",
+    "compute_latency_ndcg_pareto",
     "cosine_similarity",
     "evaluate_method",
+    "export_pareto_frontier",
+    "grid_search_hybrid",
     "ndcg_at_k",
+    "pareto_points_from_grid",
     "recall_at_k",
     "reciprocal_rank",
     "reciprocal_rank_fusion",
     "run_benchmark",
+    "run_scale_benchmark",
     "tokenize",
 ]

@@ -16,14 +16,29 @@ from .core import (
     compare_traces,
     trace_from_dict,
 )
+from .extensions import (
+    AlignmentOp,
+    LevenshteinAlignment,
+    OtelSpan,
+    align_tool_calls_levenshtein,
+    export_diff_flamegraph_svg,
+    export_flamegraph_svg,
+    export_traces_to_otel_jsonl,
+    ingest_otel_jsonl,
+    parse_otel_span,
+    run_benchmark,
+)
 
 __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "AlignmentOp",
     "DiffThresholds",
     "ExecutionTrace",
     "LatencyDiff",
+    "LevenshteinAlignment",
+    "OtelSpan",
     "OutputDiff",
     "RegressionFinding",
     "SuiteDiffReport",
@@ -31,8 +46,15 @@ __all__ = [
     "ToolCallDiff",
     "TraceDiffReport",
     "TraceStep",
+    "align_tool_calls_levenshtein",
     "build_demo_traces",
     "compare_trace_suites",
     "compare_traces",
+    "export_diff_flamegraph_svg",
+    "export_flamegraph_svg",
+    "export_traces_to_otel_jsonl",
+    "ingest_otel_jsonl",
+    "parse_otel_span",
+    "run_benchmark",
     "trace_from_dict",
 ]

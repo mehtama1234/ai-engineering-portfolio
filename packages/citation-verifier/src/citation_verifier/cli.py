@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .core import SourceSpan, VerificationConfig, verify_answer
+from .extensions import run_benchmark
 
 
 def _run_demo() -> dict:
@@ -67,6 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file containing {'answer': str, 'spans': [...]}.",
     )
+    group.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic scale/stress benchmark (verification, contradiction detection, HTML diffing).",
+    )
     parser.add_argument(
         "--min-coverage",
         type=float,
@@ -78,6 +84,18 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Search all retrieved spans when a claim sentence has no inline citation.",
     )
+    parser.add_argument(
+        "--bench-claims",
+        type=int,
+        default=120,
+        help="Number of synthetic claims for --bench mode (default: 120).",
+    )
+    parser.add_argument(
+        "--bench-spans",
+        type=int,
+        default=40,
+        help="Number of synthetic source spans for --bench mode (default: 40).",
+    )
     return parser
 
 
@@ -87,6 +105,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.demo:
         result = _run_demo()
+    elif args.bench:
+        result = run_benchmark(num_claims=args.bench_claims, num_spans=args.bench_spans)
     else:
         answer, spans = _load_payload(args.input)
         config = VerificationConfig(

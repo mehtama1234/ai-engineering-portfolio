@@ -5,9 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from typing import Sequence
 
 from .core import ChunkingConfig, DocumentInput, ProvenanceError, ProvenanceStore
+from .extensions import (
+    ACLPrincipal,
+    CompactionPolicy,
+    CorpusMerkleTree,
+    IncrementalRechunker,
+    TombstoneCompactor,
+)
 
 
 def run_demo() -> dict[str, object]:
@@ -67,6 +75,140 @@ def run_demo() -> dict[str, object]:
     }
 
 
+def run_benchmark(num_docs: int = 20, paragraphs_per_doc: int = 10) -> dict[str, object]:
+    """Run a fast deterministic scale benchmark and return JSON receipts."""
+    total_t0 = time.perf_counter()
+    tenant_id = "bench-tenant"
+    store = ProvenanceStore()
+    rechunker = IncrementalRechunker()
+    cfg = ChunkingConfig(chunk_size=160, chunk_overlap=24, min_chunk_size=20)
+
+    # 1. Initial multi-paragraph ingest
+    t0 = time.perf_counter()
+    docs_v1: dict[str, list[str]] = {}
+    for d in range(num_docs):
+        doc_id = f"doc-{d:03d}"
+        paras = [
+            (
+                f"Document {d} paragraph {p} defines deterministic provenance rules "
+                f"for tenant isolation and SHA-256 lineage verification."
+            )
+            for p in range(paragraphs_per_doc)
+        ]
+        docs_v1[doc_id] = paras
+        rechunker.ingest_incremental(
+            store,
+            DocumentInput(doc_id=doc_id, tenant_id=tenant_id, content="\n\n".join(paras)),
+            config=cfg,
+            timestamp="2026-01-01T00:00:00Z",
+        )
+    ingest_ms = (time.perf_counter() - t0) * 1000.0
+
+    # 2. Incremental diff-rechunking: mutate 1 paragraph per document
+    t0 = time.perf_counter()
+    reused_paras = 0
+    rehashed_paras = 0
+    reused_chunks = 0
+    rehashed_chunks = 0
+    for d in range(num_docs):
+        doc_id = f"doc-{d:03d}"
+        mutated = list(docs_v1[doc_id])
+        target_p = d % paragraphs_per_doc
+        mutated[target_p] = (
+            f"Document {d} paragraph {target_p} UPDATED revision with rotated key policy "
+            f"and strict retention enforcement."
+        )
+        _ver, res = rechunker.ingest_incremental(
+            store,
+            DocumentInput(doc_id=doc_id, tenant_id=tenant_id, content="\n\n".join(mutated)),
+            config=cfg,
+            timestamp="2026-01-02T00:00:00Z",
+        )
+        reused_paras += res.reused_paragraphs
+        rehashed_paras += res.rehashed_paragraphs
+        reused_chunks += res.reused_chunks
+        rehashed_chunks += res.rehashed_chunks
+    incremental_ms = (time.perf_counter() - t0) * 1000.0
+
+    # 3. Merkle-tree corpus root hash & proof verification
+    t0 = time.perf_counter()
+    tree = CorpusMerkleTree.from_store(store, tenant_id)
+    proofs_verified = 0
+    sample_step = max(1, tree.leaf_count // 20)
+    for cid in tree.leaf_ids[::sample_step]:
+        proof = tree.generate_proof(cid)
+        if tree.verify_proof(proof):
+            proofs_verified += 1
+    merkle_ms = (time.perf_counter() - t0) * 1000.0
+
+    # 4. ACL-enforced tombstone deletion & compaction of half the corpus
+    t0 = time.perf_counter()
+    delete_count = num_docs // 2
+    for d in range(delete_count):
+        store.delete_document(
+            tenant_id=tenant_id,
+            doc_id=f"doc-{d:03d}",
+            reason="bench_retention_purge",
+            timestamp="2026-01-03T00:00:00Z",
+        )
+    compactor = TombstoneCompactor(
+        CompactionPolicy(allowed_roles=frozenset({"compliance_officer"}), min_age_seconds=3600)
+    )
+    officer = ACLPrincipal(
+        principal_id="officer-bench",
+        tenant_id=tenant_id,
+        roles=frozenset({"compliance_officer"}),
+    )
+    receipt = compactor.compact(
+        store=store,
+        principal=officer,
+        target_tenant_id=tenant_id,
+        as_of="2026-01-04T00:00:00Z",
+    )
+    post_compact_tree = CorpusMerkleTree.from_store(store, tenant_id)
+    compaction_ms = (time.perf_counter() - t0) * 1000.0
+
+    total_ms = (time.perf_counter() - total_t0) * 1000.0
+    total_chunks_v2 = reused_chunks + rehashed_chunks
+    savings_ratio = (reused_chunks / total_chunks_v2) if total_chunks_v2 else 0.0
+
+    return {
+        "benchmark": "chunk-provenance",
+        "status": "ok",
+        "parameters": {
+            "num_docs": num_docs,
+            "paragraphs_per_doc": paragraphs_per_doc,
+        },
+        "incremental_rechunk": {
+            "reused_paragraphs": reused_paras,
+            "rehashed_paragraphs": rehashed_paras,
+            "reused_chunks": reused_chunks,
+            "rehashed_chunks": rehashed_chunks,
+            "hash_savings_ratio": round(savings_ratio, 6),
+            "ingest_ms": round(ingest_ms, 3),
+            "incremental_ms": round(incremental_ms, 3),
+        },
+        "merkle_corpus": {
+            "pre_compact_root": tree.root_hash,
+            "post_compact_root": post_compact_tree.root_hash,
+            "pre_compact_leaves": tree.leaf_count,
+            "post_compact_leaves": post_compact_tree.leaf_count,
+            "depth": tree.depth,
+            "proofs_verified": proofs_verified,
+            "merkle_ms": round(merkle_ms, 3),
+        },
+        "tombstone_compaction": {
+            "receipt_id": receipt.receipt_id,
+            "receipt_hash": receipt.receipt_hash,
+            "receipt_verified": compactor.verify_receipt(receipt),
+            "compacted_tombstones": len(receipt.compacted_tombstone_ids),
+            "purged_chunks": len(receipt.purged_chunk_ids),
+            "compaction_ms": round(compaction_ms, 3),
+        },
+        "total_ms": round(total_ms, 3),
+    }
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="chunk-provenance",
@@ -76,6 +218,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run a deterministic demonstration and output JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and output JSON receipts.",
     )
 
     subparsers = parser.add_subparsers(dest="command")
@@ -105,7 +252,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        if args.demo or args.command is None:
+        if args.bench:
+            payload = run_benchmark()
+        elif args.demo or args.command is None:
             payload = run_demo()
         elif args.command == "chunk":
             store = ProvenanceStore()

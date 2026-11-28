@@ -14,6 +14,7 @@ from .core import (
     demo_target,
     load_suite_from_dict,
 )
+from .extensions import run_benchmark
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -35,10 +36,27 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON suite file containing rules, cases, and optional thresholds.",
     )
+    mode.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and emit a JSON receipt.",
+    )
     parser.add_argument(
         "--responses",
         type=Path,
         help="Path to a JSON mapping of case_id -> model response (required with --suite).",
+    )
+    parser.add_argument(
+        "--bench-scale",
+        type=int,
+        default=200,
+        help="Number of single-turn cases to evaluate during --bench (default: 200).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Deterministic PRNG seed for --bench mutation fuzzing (default: 42).",
     )
     parser.add_argument(
         "--compact",
@@ -56,6 +74,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    indent = None if args.compact else 2
+
+    if args.bench:
+        receipt = run_benchmark(scale=args.bench_scale, seed=args.seed)
+        print(json.dumps(receipt, indent=indent, sort_keys=False))
+        return 0
 
     if args.demo:
         suite_name, rules, cases, thresholds = build_demo_suite()
@@ -83,7 +107,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             {str(k): str(v) for k, v in responses_data.items()},
         )
 
-    indent = None if args.compact else 2
     print(report.to_json(indent=indent))
 
     if args.strict and not report.passed:

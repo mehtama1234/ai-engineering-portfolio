@@ -166,3 +166,193 @@ def test_cli_demo_and_config_execution(
     assert lock_exit == 0
     lock_payload = json.loads(capsys.readouterr().out)
     assert len(lock_payload["sha256"]) == 64
+
+
+def test_wilson_confidence_intervals_and_edge_cases() -> None:
+    from eval_gate import (
+        compute_slice_confidence_intervals,
+        wilson_score_interval,
+    )
+
+    # Zero trials returns full [0, 1] uncertainty interval
+    zero_ci = wilson_score_interval(0, 0)
+    assert zero_ci.rate == 0.0
+    assert zero_ci.lower == 0.0
+    assert zero_ci.upper == 1.0
+    assert zero_ci.sample_size == 0
+
+    # Boundary proportion p = 1.0 with n = 10 has lower < 1.0 and upper == 1.0
+    perfect_ci = wilson_score_interval(10, 10)
+    assert perfect_ci.rate == 1.0
+    assert 0.70 < perfect_ci.lower < 0.75
+    assert perfect_ci.upper == 1.0
+
+    # Larger sample size narrows interval width
+    small_ci = wilson_score_interval(8, 10)
+    large_ci = wilson_score_interval(800, 1000)
+    assert large_ci.width < small_ci.width
+    assert large_ci.lower < large_ci.rate < large_ci.upper
+
+    # Adversarial / invalid inputs rejected
+    with pytest.raises(ValueError):
+        wilson_score_interval(-1, 10)
+    with pytest.raises(ValueError):
+        wilson_score_interval(11, 10)
+    with pytest.raises(ValueError):
+        wilson_score_interval(5, -2)
+    with pytest.raises(ValueError):
+        wilson_score_interval(5, 10, z=0.0)
+    with pytest.raises(ValueError):
+        wilson_score_interval(5, 10, confidence=1.0)
+
+    # Slice-level CI computation
+    holdout, candidate, policy, baseline = build_demo_scenario("block")
+    report = evaluate_release_gate(holdout, candidate, policy, baseline=baseline)
+    slice_cis = compute_slice_confidence_intervals(report.slice_metrics)
+    assert set(slice_cis.keys()) == set(report.slice_metrics.keys())
+    for name, ci in slice_cis.items():
+        assert 0.0 <= ci.lower <= ci.rate <= ci.upper <= 1.0
+        assert ci.sample_size == report.slice_metrics[name].sample_count
+
+    with pytest.raises(ValueError):
+        compute_slice_confidence_intervals(report.slice_metrics, metric="p95_latency_ms")
+
+
+def test_multi_baseline_diffing_and_validation() -> None:
+    from eval_gate import diff_against_baselines
+
+    holdout, candidate_block, _, baseline_a = build_demo_scenario("block")
+    baseline_b = CandidateRun(
+        run_id="run-baseline-fast",
+        model_version="triage-v1.5-fast",
+        predictions=tuple(
+            PredictionRecord(
+                example_id=p.example_id,
+                predicted=p.predicted,
+                latency_ms=max(10.0, p.latency_ms - 30.0),
+                cost_usd=p.cost_usd * 0.8,
+                score=p.score,
+                safety_flagged=p.safety_flagged,
+            )
+            for p in baseline_a.predictions
+        ),
+    )
+
+    diff = diff_against_baselines(holdout, candidate_block, (baseline_a, baseline_b))
+    assert diff.candidate_run_id == candidate_block.run_id
+    assert len(diff.comparisons) == 2
+    assert diff.comparisons[0].baseline_run_id == baseline_a.run_id
+    assert diff.comparisons[1].baseline_run_id == baseline_b.run_id
+    assert diff.comparisons[0].regressions_count > 0
+    assert diff.comparisons[1].regressions_count >= diff.comparisons[0].regressions_count
+    assert len(diff.worst_regressions) > 0
+
+    # Lower-is-better latency regression is tracked properly
+    overall_lat = diff.comparisons[1].slice_deltas["__overall__"]["p95_latency_ms"]
+    assert overall_lat.delta > 0.0
+    assert overall_lat.regressed is True
+    assert overall_lat.improved is False
+
+    # JSON serialization roundtrip
+    parsed = json.loads(diff.to_json())
+    assert parsed["baseline_count"] == 2
+
+    # Validation edge cases
+    with pytest.raises(ValueError):
+        diff_against_baselines(holdout, candidate_block, ())
+    with pytest.raises(ValueError):
+        diff_against_baselines(holdout, candidate_block, (baseline_a, baseline_a))
+    with pytest.raises(ValueError):
+        diff_against_baselines(holdout, candidate_block, (baseline_a,), metrics=("bad_metric",))
+
+
+def test_junit_xml_and_github_pr_markdown_exporters_handle_adversarial_chars() -> None:
+    import xml.etree.ElementTree as ET
+    from eval_gate import (
+        diff_against_baselines,
+        export_github_pr_summary,
+        export_junit_xml,
+    )
+
+    # Adversarial characters in IDs and slice names must produce valid XML and Markdown tables
+    ex1 = HoldoutExample("ex-1", "ok", ("slice|pipe<xml>&1",))
+    ex2 = HoldoutExample("ex-2", "ok", ("slice|pipe<xml>&1",))
+    unlocked = HoldoutDataset("ds<&>1", "1.0", (ex1, ex2))
+    holdout = HoldoutDataset("ds<&>1", "1.0", (ex1, ex2), expected_sha256="0" * 64)
+
+    candidate = CandidateRun(
+        run_id="run|<cand>&1",
+        model_version="v2<rc>",
+        predictions=(PredictionRecord("ex-1", "bad", latency_ms=300.0, safety_flagged=True),),
+    )
+    baseline = CandidateRun(
+        run_id="run|<base>&0",
+        model_version="v1<prod>",
+        predictions=(
+            PredictionRecord("ex-1", "ok", latency_ms=100.0),
+            PredictionRecord("ex-2", "ok", latency_ms=110.0),
+        ),
+    )
+    policy = GatePolicy(
+        policy_id="pol<&>|1",
+        rules=(
+            GateRule(
+                rule_id="rule<1>|em",
+                metric="exact_match_rate",
+                operator=ComparisonOp.GTE,
+                threshold=0.9,
+                severity=Severity.BLOCKER,
+                slice_name="slice|pipe<xml>&1",
+            ),
+        ),
+    )
+    report = evaluate_release_gate(holdout, candidate, policy, baseline=baseline)
+    multi_diff = diff_against_baselines(holdout, candidate, (baseline,))
+
+    xml_str = export_junit_xml(report)
+    root = ET.fromstring(xml_str)
+    assert root.tag == "testsuite"
+    # holdout_lock_verification + prediction_completeness + 1 rule = 3 testcases, all failing
+    assert int(root.attrib["tests"]) == 3
+    assert int(root.attrib["failures"]) == 3
+    failures = root.findall(".//failure")
+    assert len(failures) == 3
+
+    md_str = export_github_pr_summary(report, multi_baseline_diff=multi_diff)
+    assert "## Eval Gate: `BLOCK` (Deploy: `BLOCKED`)" in md_str
+    assert "### Blocking Reasons" in md_str
+    assert "### Rule Evaluations" in md_str
+    assert "### Slice Metrics" in md_str
+    assert "Wilson 95% CI" in md_str
+    assert "### Multi-Baseline Diff" in md_str
+    assert "\\|" in md_str
+
+
+def test_cli_bench_and_export_formats(capsys: pytest.CaptureFixture[str]) -> None:
+    import xml.etree.ElementTree as ET
+
+    bench_exit = main(["--bench", "--bench-examples", "200", "--bench-baselines", "3"])
+    assert bench_exit == 0
+    receipt = json.loads(capsys.readouterr().out)
+    assert receipt["benchmark"] == "eval_gate_scale_stress"
+    assert receipt["num_examples"] == 200
+    assert receipt["num_baselines"] == 3
+    assert receipt["holdout_lock_verified"] is True
+    assert receipt["multi_baseline_comparisons"] == 3
+    assert receipt["junit_xml_bytes"] > 0
+    assert receipt["markdown_bytes"] > 0
+    assert receipt["elapsed_ms"] >= 0.0
+
+    junit_exit = main(["--demo", "--scenario", "block", "--format", "junit"])
+    assert junit_exit == 0
+    xml_out = capsys.readouterr().out
+    root = ET.fromstring(xml_out)
+    assert root.tag == "testsuite"
+    assert int(root.attrib["failures"]) >= 3
+
+    md_exit = main(["--demo", "--scenario", "pass", "--format", "markdown"])
+    assert md_exit == 0
+    md_out = capsys.readouterr().out
+    assert "## Eval Gate: `PASS` (Deploy: `ALLOWED`)" in md_out
+    assert "Wilson 95% CI" in md_out
+

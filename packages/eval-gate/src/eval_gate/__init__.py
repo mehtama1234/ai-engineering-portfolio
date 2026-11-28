@@ -19,11 +19,26 @@ from eval_gate.core import (
     evaluate_release_gate,
     load_bundle_from_dict,
 )
+from eval_gate.extensions import (
+    RATE_METRICS,
+    WILSON_Z_95,
+    BaselineComparison,
+    MetricDelta,
+    MultiBaselineDiff,
+    WilsonInterval,
+    compute_slice_confidence_intervals,
+    diff_against_baselines,
+    export_github_pr_summary,
+    export_junit_xml,
+    run_benchmark,
+    wilson_score_interval,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
+    "BaselineComparison",
     "CandidateRun",
     "ComparisonOp",
     "GateDecision",
@@ -32,13 +47,24 @@ __all__ = [
     "HoldoutDataset",
     "HoldoutExample",
     "HoldoutIntegrityError",
+    "MetricDelta",
+    "MultiBaselineDiff",
     "PredictionRecord",
+    "RATE_METRICS",
     "ReleaseGateReport",
     "RuleEvaluation",
     "Severity",
     "SliceMetrics",
+    "WILSON_Z_95",
+    "WilsonInterval",
     "build_demo_scenario",
+    "compute_slice_confidence_intervals",
     "compute_slice_metrics",
+    "diff_against_baselines",
     "evaluate_release_gate",
+    "export_github_pr_summary",
+    "export_junit_xml",
     "load_bundle_from_dict",
+    "run_benchmark",
+    "wilson_score_interval",
 ]

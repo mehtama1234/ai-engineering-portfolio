@@ -15,6 +15,7 @@ from .core import (
     SectionQuota,
     allocate_budget,
 )
+from .extensions import pack_with_eviction, run_benchmark
 
 
 def _demo_payload(window_limit: int = 240, reserve_output: int = 64) -> tuple[BudgetConfig, list[ContextItem]]:
@@ -163,6 +164,16 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file with 'config' and 'items'.",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic priority-queue eviction & prefix-cache benchmark and emit JSON receipts.",
+    )
+    parser.add_argument(
+        "--pq",
+        action="store_true",
+        help="Use priority-queue eviction with prefix-cache preservation and overflow telemetry.",
+    )
     parser.add_argument(
         "--window",
         type=int,
@@ -189,6 +200,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            receipt = run_benchmark(
+                window_limit=args.window if args.window is not None else 1600,
+            )
+            print(json.dumps(receipt, indent=2))
+            return 0
+
         if args.demo:
             config, items = _demo_payload()
         else:
@@ -207,6 +225,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 history_order=config.history_order,
                 strict_required=config.strict_required,
             )
+
+        if args.pq:
+            plan = pack_with_eviction(items, config)
+            if args.format == "prompt":
+                print(plan.report.render_prompt())
+            else:
+                print(json.dumps(plan.to_dict(), indent=2))
+            return 0
 
         report = allocate_budget(items, config)
     except (BudgetError, OSError, KeyError, ValueError) as exc:

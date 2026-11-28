@@ -9,6 +9,7 @@ import sys
 from typing import Sequence
 
 from .core import CalibrationConfig, RubricJudgment, calibrate_judge
+from .extensions import run_benchmark
 
 
 def _demo_judgments() -> list[RubricJudgment]:
@@ -78,6 +79,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file containing a list of paired judgment objects.",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and print JSON receipts.",
+    )
     parser.add_argument("--scale-min", type=int, default=1, help="Minimum rubric score.")
     parser.add_argument("--scale-max", type=int, default=5, help="Maximum rubric score.")
     parser.add_argument("--min-kappa", type=float, default=0.60, help="Minimum Cohen's kappa.")
@@ -105,6 +111,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
 
     config = CalibrationConfig(
         scale_min=args.scale_min,

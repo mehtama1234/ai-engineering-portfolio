@@ -15,6 +15,11 @@ from eval_gate.core import (
     evaluate_release_gate,
     load_bundle_from_dict,
 )
+from eval_gate.extensions import (
+    export_github_pr_summary,
+    export_junit_xml,
+    run_benchmark,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -28,7 +33,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--demo",
         action="store_true",
-        help="Run a built-in deterministic release-gate scenario and print JSON.",
+        help="Run a built-in deterministic release-gate scenario and print output.",
     )
     parser.add_argument(
         "--scenario",
@@ -47,9 +52,32 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Path to a holdout JSON file; prints its deterministic SHA-256 lock digest.",
     )
     parser.add_argument(
+        "--format",
+        choices=("json", "junit", "markdown"),
+        default="json",
+        help="Output format for gate evaluation reports (default: json).",
+    )
+    parser.add_argument(
         "--fail-on-block",
         action="store_true",
         help="Return exit code 2 when deploy_allowed is false.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-examples",
+        type=int,
+        default=500,
+        help="Number of synthetic holdout examples for --bench (default: 500).",
+    )
+    parser.add_argument(
+        "--bench-baselines",
+        type=int,
+        default=3,
+        help="Number of baseline runs for --bench multi-baseline diffing (default: 3).",
     )
     return parser
 
@@ -82,6 +110,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        receipt = run_benchmark(
+            num_examples=args.bench_examples,
+            num_baselines=args.bench_baselines,
+        )
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
+
     if args.lock_holdout is not None:
         result = _compute_holdout_lock(args.lock_holdout)
         print(json.dumps(result, indent=2, sort_keys=True))
@@ -93,11 +129,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.demo:
         holdout, candidate, policy, baseline = build_demo_scenario(args.scenario)
     else:
-        parser.error("Provide --demo, --config <path>, or --lock-holdout <path>.")
+        parser.error("Provide --demo, --config <path>, --lock-holdout <path>, or --bench.")
         return 2
 
     report = evaluate_release_gate(holdout, candidate, policy, baseline=baseline)
-    print(report.to_json(indent=2))
+    if args.format == "junit":
+        print(export_junit_xml(report), end="")
+    elif args.format == "markdown":
+        print(export_github_pr_summary(report))
+    else:
+        print(report.to_json(indent=2))
 
     if args.fail_on_block and not report.deploy_allowed:
         return 2

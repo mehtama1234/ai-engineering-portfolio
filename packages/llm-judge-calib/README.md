@@ -1,6 +1,6 @@
 # llm-judge-calib
 
-Zero-dependency Python library and CLI for calibrating automated LLM rubric graders against human labels using Cohen's kappa, quadratic weighted kappa (QWK), bias diagnostics, anchor drift detection, and isotonic score remapping.
+Zero-dependency Python library and CLI for calibrating automated LLM rubric graders against human labels using Cohen's kappa, quadratic weighted kappa (QWK), Krippendorff's alpha (multi-rater with missing data), position-swap bias testing (A/B vs B/A flip rate), verbosity-bias correlation diagnostics, anchor drift detection, and isotonic score remapping.
 
 ## Install
 
@@ -20,6 +20,42 @@ Evaluate a JSON file of paired judgments:
 
 ```bash
 llm-judge-calib --input judgments.json --scale-min 1 --scale-max 5 --min-kappa 0.60 --min-qwk 0.70
+```
+
+Run the deterministic scale benchmark and emit JSON timing/metric receipts:
+
+```bash
+llm-judge-calib --bench
+```
+
+## Python Diagnostics API
+
+```python
+from llm_judge_calib import (
+    PositionSwapPair,
+    RubricJudgment,
+    diagnose_verbosity_bias,
+    evaluate_position_swap_bias,
+    krippendorff_alpha,
+)
+
+# Multi-rater reliability with missing values (nominal, ordinal, interval, ratio)
+alpha = krippendorff_alpha(
+    [[1, 2, 3, None], [1, 2, 3, 4], [None, 2, 3, 4]],
+    level="interval",
+)
+
+# Pairwise A/B vs B/A position-swap flip rate and primacy/recency bias
+swap = evaluate_position_swap_bias([
+    PositionSwapPair("p1", ab_winner="A", ba_winner="A"),
+    PositionSwapPair("p2", ab_winner="A", ba_winner="B"),  # primacy flip
+])
+
+# Detailed verbosity-bias diagnostic (Pearson r, Spearman rho, OLS slope, median split)
+verbosity = diagnose_verbosity_bias([
+    RubricJudgment("j1", human_score=3, judge_score=3, response_length=120),
+    RubricJudgment("j2", human_score=3, judge_score=4, response_length=640),
+])
 ```
 
 ## Example Output

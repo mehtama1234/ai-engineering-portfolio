@@ -7,7 +7,8 @@ Verify that every claim sentence in a generated answer is supported by an exact 
 - **Sentence-level claim splitting**: Separates generated answers into claim sentences while preserving decimals, abbreviations, and inline bracket citations (`[s1]`, `[doc1, doc2]`).
 - **Exact span alignment**: Locates the tightest exact substring in the cited source span covering the claim's content tokens.
 - **Numeric exactness**: Flags claims whose numbers, percentages, or currency figures do not appear in the cited span.
-- **Negation polarity**: Flags claims whose negation polarity contradicts the matched span.
+- **Numeric & entity contradiction detection** (`detect_contradictions`): Catches swapped numbers/percentages across entities or ranges, unit mismatches (`42%` vs `42ms`), entity role swaps, entity substitutions, clause-level negation flips, and directional antonyms (`increased` vs `decreased`).
+- **XSS-safe HTML diff highlighting** (`render_html_diff`, `render_report_html`): Produces escaped token-level HTML diffs with contradiction markers using Python's `html.escape(..., quote=True)` and `difflib.SequenceMatcher`.
 - **Citation hygiene**: Distinguishes `supported`, `partially_supported`, `unsupported`, `contradicted`, `missing_citation`, and `invalid_citation`.
 
 ## Install
@@ -28,6 +29,12 @@ Verify a JSON payload containing `answer` and `spans`:
 
 ```bash
 citation-verifier --input payload.json --min-coverage 0.65
+```
+
+Run the deterministic scale benchmark (verification, contradiction detection, and HTML diff rendering):
+
+```bash
+citation-verifier --bench
 ```
 
 ## Example Output

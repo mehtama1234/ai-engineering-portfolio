@@ -8,8 +8,10 @@ Deterministic release-gate runner with locked holdouts, slice metrics, and sever
 
 - Verifies holdout integrity before trusting any metric.
 - Computes weighted overall and per-slice metrics (`exact_match_rate`, `mean_score`, `p50_latency_ms`, `p95_latency_ms`, `mean_cost_usd`, `safety_flag_rate`, `coverage_rate`).
-- Compares candidate metrics against both static thresholds and optional baseline runs for regression limits.
-- Produces a deterministic JSON decision (`pass`, `warn`, or `block`) based on rule severities (`info`, `warn`, `high`, `blocker`).
+- Computes Wilson 95% confidence intervals on slice pass rates (`wilson_score_interval`, `compute_slice_confidence_intervals`).
+- Compares candidate metrics against static thresholds and one or more baseline runs (`diff_against_baselines`) to surface worst-case regressions across baselines.
+- Exports deterministic JSON, JUnit XML (`export_junit_xml`), and GitHub PR Check-Summary Markdown (`export_github_pr_summary`) reports.
+- Produces a deterministic decision (`pass`, `warn`, or `block`) based on rule severities (`info`, `warn`, `high`, `blocker`).
 
 Zero external runtime dependencies (Python 3.10+ standard library only).
 
@@ -32,6 +34,20 @@ Run the blocking or tampered-holdout demo scenarios (optionally returning exit c
 ```bash
 eval-gate --demo --scenario block --fail-on-block
 eval-gate --demo --scenario tampered
+```
+
+Export JUnit XML or GitHub PR Check-Summary Markdown directly from the CLI:
+
+```bash
+eval-gate --demo --scenario block --format junit
+eval-gate --demo --scenario pass --format markdown
+```
+
+Run the deterministic scale/stress benchmark (prints JSON receipts):
+
+```bash
+eval-gate --bench
+eval-gate --bench --bench-examples 500 --bench-baselines 3
 ```
 
 Compute the canonical SHA-256 lock digest for a holdout JSON file:

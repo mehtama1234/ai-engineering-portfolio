@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .core import DriftSentinel, DriftThresholds
+from .extensions import run_benchmark
 
 
 def _run_demo(seed: int = 42, bins: int = 10) -> dict[str, Any]:
@@ -97,6 +98,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file containing 'reference' and 'current' distributions.",
     )
+    mode.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark and emit JSON receipts.",
+    )
     parser.add_argument(
         "--bins",
         type=int,
@@ -136,6 +142,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.demo:
             result = _run_demo(seed=args.seed, bins=args.bins)
+        elif args.bench:
+            result = run_benchmark(seed=args.seed, bins=args.bins)
         else:
             raw = json.loads(args.input.read_text(encoding="utf-8"))
             thresholds = DriftThresholds(

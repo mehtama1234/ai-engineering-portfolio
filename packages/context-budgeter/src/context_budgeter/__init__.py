@@ -15,7 +15,18 @@ from .core import (
     truncate_to_tokens,
 )
 
-__version__ = "0.1.0"
+from .extensions import (
+    CalibratedTokenEstimator,
+    CalibrationSample,
+    EvictionEvent,
+    OverflowTelemetry,
+    PrefixCachePlan,
+    PriorityQueueBudgeter,
+    pack_with_eviction,
+    run_benchmark,
+)
+
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -23,12 +34,20 @@ __all__ = [
     "BudgetConfig",
     "BudgetError",
     "BudgetOverflowError",
+    "CalibratedTokenEstimator",
+    "CalibrationSample",
     "ContextItem",
     "DroppedItem",
+    "EvictionEvent",
+    "OverflowTelemetry",
     "PackedItem",
+    "PrefixCachePlan",
+    "PriorityQueueBudgeter",
     "SectionKind",
     "SectionQuota",
     "allocate_budget",
     "estimate_tokens",
+    "pack_with_eviction",
+    "run_benchmark",
     "truncate_to_tokens",
 ]

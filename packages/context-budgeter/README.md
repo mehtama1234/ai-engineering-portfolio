@@ -5,9 +5,11 @@ Zero-dependency Python library and CLI for deterministic token-budget allocation
 ## Features
 
 - Deterministic subword-aware token estimation (`estimate_tokens`) and boundary-safe truncation (`truncate_to_tokens`), with support for caller-supplied exact token counts.
-- Per-section `min_tokens`, `max_tokens`, and `max_items` quotas (`SectionQuota`).
-- Content deduplication for retrieved chunks and explicit `dedup_key` groups.
-- Strict or soft overflow handling for required items (`BudgetOverflowError`).
+- Linearly calibrated token estimator (`CalibratedTokenEstimator.fit`) fitted against observed tokenizer counts with configurable safety headroom.
+- Priority-queue eviction (`PriorityQueueBudgeter`, `pack_with_eviction`) using a min-heap over utility density and recency, with in-place bounded truncation for truncatable items.
+- Prefix-cache-preserving layout that pins static system prefix items contiguously at index `0..k-1` in stable order and emits a deterministic `prefix_cache_hash` for KV-cache verification.
+- Structured overflow telemetry (`OverflowTelemetry`, `EvictionEvent`) tracking candidate pressure ratio, eviction sequence, per-section and per-reason counts, and tokens saved by truncation.
+- Per-section `min_tokens`, `max_tokens`, and `max_items` quotas (`SectionQuota`), content deduplication, and strict or soft overflow handling (`BudgetOverflowError`).
 - Canonical prompt assembly (`system -> retrieval -> tool -> history`) with chronological or reverse history ordering.
 
 ## Install
@@ -22,6 +24,7 @@ Run the built-in incident-response scenario:
 
 ```bash
 context-budgeter --demo
+context-budgeter --demo --pq
 ```
 
 Run against a JSON payload or render the assembled prompt directly:
@@ -29,6 +32,12 @@ Run against a JSON payload or render the assembled prompt directly:
 ```bash
 context-budgeter --input request.json --window 4096 --reserve-output 512
 context-budgeter --demo --format prompt
+```
+
+Run the deterministic scale benchmark and print JSON receipts:
+
+```bash
+context-budgeter --bench
 ```
 
 ## Example Output

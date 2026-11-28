@@ -13,10 +13,16 @@ from hybrid_rag_eval import (
     DenseIndex,
     Document,
     HybridRetriever,
+    ParetoPoint,
     QueryCase,
+    SQLiteFTS5Index,
     build_demo_dataset,
+    compute_latency_ndcg_pareto,
     cosine_similarity,
+    export_pareto_frontier,
+    grid_search_hybrid,
     ndcg_at_k,
+    pareto_points_from_grid,
     recall_at_k,
     reciprocal_rank,
     reciprocal_rank_fusion,
@@ -129,3 +135,132 @@ def test_demo_benchmark_and_cli_json_output(
     custom_payload = json.loads(capsys.readouterr().out)
     assert custom_payload["config"]["rrf_k"] == 30
     assert custom_payload["reports"]["hybrid_rrf"]["num_documents"] == 3
+
+
+def test_sqlite_fts5_disk_persistence_and_adversarial_queries(tmp_path: Path) -> None:
+    db_file = tmp_path / "corpus_fts5.sqlite"
+    docs, _ = build_demo_dataset()
+
+    with SQLiteFTS5Index(db_file) as idx:
+        assert idx.index_documents(docs) == len(docs)
+        assert idx.count() == len(docs)
+
+        with pytest.raises(ValueError, match="already in index"):
+            idx.index_documents([docs[0]], replace=False)
+
+        updated = Document(
+            doc_id="doc_err429",
+            text="HTTP 429 gateway quota exceeded retry backoff exponential jitter",
+            embedding=docs[2].embedding,
+            metadata={"source": "runbook"},
+        )
+        idx.upsert_document(updated)
+        assert idx.count() == len(docs)
+        assert "exponential" in (idx.get_document_text("doc_err429") or "")
+
+    # Reopen from disk to verify persistence across connections.
+    with SQLiteFTS5Index(db_file) as reopened:
+        assert reopened.count() == len(docs)
+        hits_or = reopened.search("HTTP 429 exponential jitter", top_k=3, match_mode="or")
+        assert hits_or[0].doc_id == "doc_err429"
+        assert hits_or[0].score > 0.0
+
+        hits_and = reopened.search("HTTP 429 nonexistenttokenxyz", match_mode="and")
+        assert hits_and == []
+
+        # Adversarial FTS5 operator / SQL injection / empty queries must never crash.
+        for hostile in (
+            "'; DROP TABLE docs_fts; --",
+            'NEAR/2 "unclosed OR NOT * : ()',
+            "   !!! ??? ---   ",
+            "",
+        ):
+            result = reopened.search(hostile, top_k=5)
+            assert isinstance(result, list)
+
+        assert reopened.count() == len(docs)
+        assert reopened.delete_document("doc_wal") is True
+        assert reopened.delete_document("doc_wal") is False
+        assert reopened.count() == len(docs) - 1
+
+
+def test_grid_search_hybrid_rrf_and_bm25_tuning() -> None:
+    docs, queries = build_demo_dataset()
+    result = grid_search_hybrid(
+        documents=docs,
+        queries=queries,
+        rrf_ks=(10, 60),
+        bm25_k1s=(0.9, 1.5),
+        bm25_bs=(0.5, 0.75),
+        recall_ks=(1, 3, 5),
+        objective="ndcg_at_10",
+    )
+    assert len(result.trials) == 8
+    assert result.objective == "ndcg_at_10"
+    max_ndcg = max(t.mean_ndcg_at_10 for t in result.trials)
+    assert math.isclose(result.best.mean_ndcg_at_10, max_ndcg, rel_tol=1e-9)
+    assert all(t.mean_latency_ms >= 0.0 and t.p95_latency_ms >= 0.0 for t in result.trials)
+
+    serialized = json.loads(json.dumps(result.to_dict()))
+    assert serialized["num_trials"] == 8
+    assert "best" in serialized
+
+    with pytest.raises(ValueError, match="Unsupported objective"):
+        grid_search_hybrid(docs, queries, objective="invalid_metric")
+    with pytest.raises(ValueError, match="rrf_ks must be > 0"):
+        grid_search_hybrid(docs, queries, rrf_ks=(0,))
+    with pytest.raises(ValueError, match="bm25_bs must be in"):
+        grid_search_hybrid(docs, queries, bm25_bs=(1.5,))
+
+
+def test_latency_ndcg_pareto_frontier_and_exporter(tmp_path: Path) -> None:
+    points = [
+        ParetoPoint("fast_low", mean_latency_ms=1.0, mean_ndcg_at_10=0.70, mean_mrr=0.75),
+        ParetoPoint("dominated", mean_latency_ms=2.0, mean_ndcg_at_10=0.68, mean_mrr=0.70),
+        ParetoPoint("balanced", mean_latency_ms=2.0, mean_ndcg_at_10=0.85, mean_mrr=0.88),
+        ParetoPoint("slow_best", mean_latency_ms=4.0, mean_ndcg_at_10=0.95, mean_mrr=0.96),
+        ParetoPoint("slow_worse", mean_latency_ms=5.0, mean_ndcg_at_10=0.90, mean_mrr=0.91),
+    ]
+    frontier = compute_latency_ndcg_pareto(points)
+    assert [p.label for p in frontier] == ["fast_low", "balanced", "slow_best"]
+    assert all(p.is_pareto_optimal for p in frontier)
+    assert compute_latency_ndcg_pareto([]) == []
+
+    json_out = tmp_path / "pareto.json"
+    rendered_json = export_pareto_frontier(points, output_path=json_out, fmt="json")
+    payload = json.loads(rendered_json)
+    assert json_out.exists()
+    assert payload["num_total"] == 5
+    assert payload["num_frontier"] == 3
+    assert payload["dominated_count"] == 2
+
+    csv_out = tmp_path / "pareto.csv"
+    rendered_csv = export_pareto_frontier(points, output_path=csv_out, fmt="csv")
+    assert csv_out.exists()
+    lines = rendered_csv.strip().splitlines()
+    assert lines[0].startswith("label,mean_latency_ms,mean_ndcg_at_10")
+    assert len(lines) == 6
+
+    docs, queries = build_demo_dataset()
+    grid = grid_search_hybrid(docs, queries, rrf_ks=(20, 60), bm25_k1s=(1.2,), bm25_bs=(0.75,))
+    grid_pareto = compute_latency_ndcg_pareto(pareto_points_from_grid(grid))
+    assert len(grid_pareto) >= 1
+
+    with pytest.raises(ValueError, match="Unsupported export format"):
+        export_pareto_frontier(points, fmt="xml")
+
+
+def test_cli_bench_scale_benchmark_receipts(capsys: pytest.CaptureFixture[str]) -> None:
+    exit_code = main(["--bench", "--bench-docs", "120", "--bench-queries", "8"])
+    assert exit_code == 0
+    receipt = json.loads(capsys.readouterr().out)
+    assert receipt["benchmark"] == "hybrid_rag_eval_scale"
+    assert receipt["throughput"]["fts5_docs_indexed"] == 120
+    assert receipt["grid_search"]["num_trials"] == 8
+    assert receipt["grid_search"]["pareto_frontier_size"] >= 1
+    assert receipt["timings_ms"]["total_ms"] > 0.0
+
+    bad_exit = main(["--bench", "--bench-docs", "1"])
+    assert bad_exit == 1
+    err_payload = json.loads(capsys.readouterr().err)
+    assert "error" in err_payload

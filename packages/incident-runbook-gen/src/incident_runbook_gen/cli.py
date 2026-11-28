@@ -14,6 +14,7 @@ from .core import (
     generate_incident_packet,
     incident_from_dict,
 )
+from .extensions import run_benchmark
 
 
 def _demo_signal() -> IncidentSignal:
@@ -50,6 +51,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to a JSON file containing an IncidentSignal payload.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run deterministic scale/stress benchmark across packet generation, MTTR, rollback safety, 5-Whys, and regulator SLAs.",
+    )
+    parser.add_argument(
         "--format",
         choices=("json", "markdown"),
         default="json",
@@ -62,10 +68,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if args.demo and args.input:
-        parser.error("Specify either --demo or --input, not both.")
-    if not args.demo and not args.input:
-        parser.error("Specify --demo or --input <path-to-incident.json>.")
+    mode_count = int(bool(args.demo)) + int(bool(args.input)) + int(bool(args.bench))
+    if mode_count > 1:
+        parser.error("Specify only one of --demo, --input, or --bench.")
+    if mode_count == 0:
+        parser.error("Specify --demo, --input <path-to-incident.json>, or --bench.")
+
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=2))
+        return 0
 
     try:
         if args.demo:

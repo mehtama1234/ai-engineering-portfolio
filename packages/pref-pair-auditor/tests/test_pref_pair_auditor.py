@@ -204,3 +204,160 @@ def test_cli_demo_and_jsonl_input(tmp_path: Path, capsys: pytest.CaptureFixture[
     clean_payload = json.loads(capsys.readouterr().out)
     assert clean_payload["passed"] is True
     assert clean_payload["warnings"] == []
+
+
+def test_bradley_terry_transitivity_cycles_and_transitive_order() -> None:
+    from pref_pair_auditor import detect_transitivity_violations
+
+    # Prompt 1: strict Condorcet 3-cycle A > B > C > A
+    cyclic_pairs = [
+        PreferencePair(pair_id="c1", prompt="P_cycle", chosen="Resp A", rejected="Resp B"),
+        PreferencePair(pair_id="c2", prompt="P_cycle", chosen="Resp B", rejected="Resp C"),
+        PreferencePair(pair_id="c3", prompt="P_cycle", chosen="Resp C", rejected="Resp A"),
+        # Prompt 2: strictly transitive X > Y > Z and X > Z
+        PreferencePair(pair_id="t1", prompt="P_trans", chosen="Resp X", rejected="Resp Y"),
+        PreferencePair(pair_id="t2", prompt="P_trans", chosen="Resp Y", rejected="Resp Z"),
+        PreferencePair(pair_id="t3", prompt="P_trans", chosen="Resp X", rejected="Resp Z"),
+        # Prompt 3: tied majority edge (1 win each way) should not create a cycle
+        PreferencePair(pair_id="m1", prompt="P_tie_edge", chosen="M1", rejected="M2"),
+        PreferencePair(pair_id="m2", prompt="P_tie_edge", chosen="M2", rejected="M1"),
+        PreferencePair(pair_id="m3", prompt="P_tie_edge", chosen="M2", rejected="M3"),
+        PreferencePair(pair_id="m4", prompt="P_tie_edge", chosen="M3", rejected="M1"),
+    ]
+
+    report = detect_transitivity_violations(cyclic_pairs)
+    assert report.prompts_evaluated == 2
+    assert report.total_triads == 2
+    assert report.cycle_count == 1
+    assert report.violation_rate == 0.5
+    assert report.flagged is True
+    assert report.cycles[0].cycle == ("Resp A", "Resp B", "Resp C")
+    assert report.cycles[0].min_edge_margin == 1
+    assert report.cycles[0].bt_inconsistency > 0.0
+
+    # Transitive prompt should have strictly ordered Bradley-Terry scores
+    scores_t = report.bt_scores_by_prompt["P_trans"]
+    assert scores_t["Resp X"] > scores_t["Resp Y"] > scores_t["Resp Z"]
+
+    with pytest.raises(ValueError, match="max_violation_rate"):
+        detect_transitivity_violations(cyclic_pairs, max_violation_rate=1.5)
+
+
+def test_inter_annotator_confusion_matrix_and_cohen_kappa() -> None:
+    from pref_pair_auditor import compute_annotator_confusion_matrix
+
+    # a1 and a2 agree on 3/3 shared items (kappa = 1.0)
+    # a1 and a3 disagree on 3/3 shared items (agreement = 0.0, kappa < 0)
+    # a4 has no shared items with anyone
+    pairs = [
+        # Item 1 (a1=+1, a2=+1, a3=-1)
+        PreferencePair(pair_id="p1", prompt="Q1", chosen="Alpha", rejected="Beta", annotator_id="a1"),
+        PreferencePair(pair_id="p2", prompt="Q1", chosen="Alpha", rejected="Beta", annotator_id="a2"),
+        PreferencePair(pair_id="p3", prompt="Q1", chosen="Beta", rejected="Alpha", annotator_id="a3"),
+        # Item 2 (a1=-1, a2=-1, a3=+1)
+        PreferencePair(pair_id="p4", prompt="Q2", chosen="Beta", rejected="Alpha", annotator_id="a1"),
+        PreferencePair(pair_id="p5", prompt="Q2", chosen="Beta", rejected="Alpha", annotator_id="a2"),
+        PreferencePair(pair_id="p6", prompt="Q2", chosen="Alpha", rejected="Beta", annotator_id="a3"),
+        # Item 3 (a1=+1, a2=+1, a3=-1)
+        PreferencePair(pair_id="p7", prompt="Q3", chosen="Alpha", rejected="Beta", annotator_id="a1"),
+        PreferencePair(pair_id="p8", prompt="Q3", chosen="Alpha", rejected="Beta", annotator_id="a2"),
+        PreferencePair(pair_id="p9", prompt="Q3", chosen="Beta", rejected="Alpha", annotator_id="a3"),
+        # Disjoint annotator a4
+        PreferencePair(pair_id="p10", prompt="Q4", chosen="One", rejected="Two", annotator_id="a4"),
+    ]
+
+    cm = compute_annotator_confusion_matrix(pairs)
+    assert cm.annotator_ids == ["a1", "a2", "a3", "a4"]
+    assert cm.agreement_matrix["a1"]["a2"] == 1.0
+    assert cm.cohen_kappa_matrix["a1"]["a2"] == 1.0
+    assert cm.agreement_matrix["a1"]["a3"] == 0.0
+    assert cm.cohen_kappa_matrix["a1"]["a3"] is not None
+    assert cm.cohen_kappa_matrix["a1"]["a3"] < 0.0
+    assert cm.agreement_matrix["a1"]["a4"] is None
+    assert cm.shared_counts["a1"]["a4"] == 0
+    assert cm.most_disagreeing_pair == ("a1", "a3")
+
+    cell_a1_a3 = next(c for c in cm.pairwise_cells if (c.annotator_a, c.annotator_b) == ("a1", "a3"))
+    assert cell_a1_a3.shared_items == 3
+    assert cell_a1_a3.both_first == 0
+    assert cell_a1_a3.both_second == 0
+    assert cell_a1_a3.a_first_b_second == 2
+    assert cell_a1_a3.a_second_b_first == 1
+
+
+def test_debiased_subset_sampler_balances_length_and_cleans_noise() -> None:
+    from pref_pair_auditor import sample_debiased_subset
+
+    pairs: list[PreferencePair] = []
+    # 16 longer-chosen pairs
+    for i in range(16):
+        pairs.append(
+            PreferencePair(
+                pair_id=f"long_{i:02d}",
+                prompt=f"Prompt L{i}",
+                chosen="This is a much longer chosen answer with many extra words for length bias.",
+                rejected="Short answer.",
+                source="synthetic",
+            )
+        )
+    # 4 shorter-chosen pairs
+    for i in range(4):
+        pairs.append(
+            PreferencePair(
+                pair_id=f"short_{i:02d}",
+                prompt=f"Prompt S{i}",
+                chosen="Concise answer.",
+                rejected="This is a verbose rejected answer that contains many unnecessary filler words.",
+                source="human",
+            )
+        )
+    # Add a tie, a duplicate, and a contradictory flip group
+    pairs.extend(
+        [
+            PreferencePair(pair_id="tie_1", prompt="Tie P", chosen="A", rejected="B", is_tie=True),
+            PreferencePair(
+                pair_id="dup_1",
+                prompt="Prompt S0",
+                chosen="Concise answer.",
+                rejected="This is a verbose rejected answer that contains many unnecessary filler words.",
+                source="synthetic",
+            ),
+            PreferencePair(pair_id="flip_1", prompt="Flip P", chosen="Longer option here", rejected="Short"),
+            PreferencePair(pair_id="flip_2", prompt="Flip P", chosen="Short", rejected="Longer option here"),
+        ]
+    )
+
+    result = sample_debiased_subset(pairs, target_longer_rate=0.5, seed=7)
+    assert result.dropped_ties == 1
+    assert result.dropped_flips == 2
+    assert result.dropped_duplicates == 1
+    assert result.selected_count == 8  # 4 longer + 4 shorter
+    assert result.before_longer_chosen_rate > 0.7
+    assert result.after_longer_chosen_rate == 0.5
+    assert result.after_p_value == 1.0
+
+    # Deterministic across repeated calls with same seed
+    result_repeat = sample_debiased_subset(pairs, target_longer_rate=0.5, seed=7)
+    assert [p.pair_id for p in result.selected_pairs] == [p.pair_id for p in result_repeat.selected_pairs]
+
+    # Adversarial: all-longer dataset cannot balance to 0.5, returns 0 decisive pairs
+    all_longer = pairs[:5]
+    empty_balanced = sample_debiased_subset(all_longer, target_longer_rate=0.5)
+    assert empty_balanced.selected_count == 0
+
+    with pytest.raises(ValueError, match="target_longer_rate"):
+        sample_debiased_subset(pairs, target_longer_rate=1.0)
+
+
+def test_cli_bench_fast_deterministic_receipts(capsys: pytest.CaptureFixture[str]) -> None:
+    exit_code = main(["--bench", "--bench-pairs", "1000"])
+    assert exit_code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["benchmark"] == "pref_pair_auditor_stress"
+    assert payload["num_pairs"] == 1000
+    assert payload["timings_ms"]["total"] <= 200.0
+    assert payload["throughput_pairs_per_sec"] > 0.0
+    assert payload["receipts"]["cycles_detected"] == 5
+    assert payload["receipts"]["annotators"] == 5
+    assert payload["receipts"]["after_longer_chosen_rate"] == 0.5
+

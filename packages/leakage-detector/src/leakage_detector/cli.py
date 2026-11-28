@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .core import ContaminationScanner, Document, ScanConfig, build_demo_dataset
+from .extensions import MinHash13GramScanner, Scanner13GramConfig, run_benchmark
 
 
 def _load_documents(path: Path, prefix: str) -> list[Document]:
@@ -65,6 +66,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run a self-contained demonstration scan and print the JSON report.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic scale/stress benchmark of the MinHash + 13-gram scanner and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("standard", "13gram"),
+        default="standard",
+        help="Scanner engine: 'standard' (default) or '13gram' (MinHash LSH + 13-gram exact & paraphrase with split masks and inflation bounds).",
+    )
+    parser.add_argument(
+        "--observed-score",
+        type=float,
+        default=None,
+        help="Optional aggregate observed benchmark score in [0, 1] for inflation bound calculation in 13gram mode.",
+    )
+    parser.add_argument(
         "--corpus",
         type=Path,
         help="Path to training corpus file (.json, .jsonl, or line-delimited text).",
@@ -110,15 +128,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if not args.demo and (args.corpus is None or args.benchmark is None):
-        parser.error("Provide --demo or both --corpus and --benchmark.")
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=2, sort_keys=False))
+        return 0
 
-    config = ScanConfig(
-        ngram_size=args.ngram_size,
-        min_containment=args.min_containment,
-        min_fuzzy_ratio=args.min_fuzzy_ratio,
-        min_exact_span=args.min_exact_span,
-    )
+    if not args.demo and (args.corpus is None or args.benchmark is None):
+        parser.error("Provide --bench, --demo, or both --corpus and --benchmark.")
 
     if args.demo:
         corpus, benchmark = build_demo_dataset()
@@ -126,6 +142,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         corpus = _load_documents(args.corpus, "corpus")
         benchmark = _load_documents(args.benchmark, "bench")
 
+    if args.mode == "13gram":
+        scanner_13 = MinHash13GramScanner(Scanner13GramConfig())
+        report_13 = scanner_13.scan(
+            corpus, benchmark, observed_score=args.observed_score
+        )
+        print(json.dumps(report_13.to_dict(), indent=2, sort_keys=False))
+        if args.fail_on_contamination and report_13.contaminated_count > 0:
+            return 2
+        return 0
+
+    config = ScanConfig(
+        ngram_size=args.ngram_size,
+        min_containment=args.min_containment,
+        min_fuzzy_ratio=args.min_fuzzy_ratio,
+        min_exact_span=args.min_exact_span,
+    )
     scanner = ContaminationScanner(config=config)
     report = scanner.scan(corpus, benchmark)
     print(json.dumps(report.to_dict(), indent=2, sort_keys=False))

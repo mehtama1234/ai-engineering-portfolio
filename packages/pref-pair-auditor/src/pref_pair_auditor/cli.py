@@ -13,13 +13,14 @@ from .core import (
     build_demo_dataset,
     load_pairs_from_file,
 )
+from .extensions import run_benchmark
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Create the argument parser for pref-pair-auditor."""
     parser = argparse.ArgumentParser(
         prog="pref-pair-auditor",
-        description="Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.",
+        description="Audit human and synthetic preference pairs for length bias, label flips, ties, transitivity violations, and annotator disagreement.",
     )
     source_group = parser.add_mutually_exclusive_group(required=True)
     source_group.add_argument(
@@ -31,6 +32,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--input",
         type=str,
         help="Path to a .jsonl or .json file of preference pair records.",
+    )
+    source_group.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic stress benchmark across auditing, transitivity, confusion matrix, and de-biased sampling.",
+    )
+    parser.add_argument(
+        "--bench-pairs",
+        type=int,
+        default=1000,
+        help="Number of synthetic preference pairs to generate for --bench (default: 1000).",
     )
     parser.add_argument(
         "--bias-threshold",
@@ -74,6 +86,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point returning process exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        try:
+            receipt = run_benchmark(num_pairs=args.bench_pairs)
+        except ValueError as exc:
+            print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+            return 1
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
 
     try:
         config = AuditConfig(

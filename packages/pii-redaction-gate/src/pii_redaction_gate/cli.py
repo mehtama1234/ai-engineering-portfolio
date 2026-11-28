@@ -8,6 +8,7 @@ import sys
 from typing import Sequence
 
 from .core import GatePolicy, PiiRedactionGate, PiiType, PseudonymVault
+from .extensions import run_benchmark
 
 _DEMO_TEXT = (
     "Contact Alice at alice.chen@example.org or +1 (415) 555-0192. "
@@ -43,6 +44,23 @@ def _build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run a built-in end-to-end redaction and restoration demo.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=100,
+        help="Number of synthetic documents for --bench (default: 100).",
+    )
+    parser.add_argument(
+        "--bench-seed",
+        type=int,
+        default=42,
+        help="Deterministic PRNG seed for --bench (default: 42).",
     )
 
     subparsers = parser.add_subparsers(dest="command")
@@ -108,6 +126,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entrypoint returning an exit code."""
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        try:
+            receipt = run_benchmark(
+                iterations=args.bench_iterations,
+                seed=args.bench_seed,
+            )
+        except ValueError as exc:
+            print(json.dumps({"error": str(exc)}), file=sys.stderr)
+            return 2
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
 
     if args.demo or args.command is None:
         gate = PiiRedactionGate(GatePolicy(secret_salt="demo-salt-2026"))

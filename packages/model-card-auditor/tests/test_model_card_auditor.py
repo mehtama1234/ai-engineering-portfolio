@@ -9,10 +9,17 @@ import pytest
 
 from model_card_auditor import (
     AuditPolicy,
+    StalenessPolicy,
     __version__,
     audit_model_card,
     audit_registry,
+    build_signed_attestation,
+    classify_eu_ai_act_risk,
+    evaluate_regulatory_controls,
+    evaluate_staleness_alerts,
+    generate_staleness_digest,
     sample_model_cards,
+    verify_signed_attestation,
 )
 from model_card_auditor.cli import main
 
@@ -177,3 +184,141 @@ def test_cli_demo_and_file_input(tmp_path: Path, capsys: pytest.CaptureFixture[s
     file_payload = json.loads(capsys.readouterr().out)
     assert file_payload["status"] == "pass"
     assert file_payload["model_id"] == "fraud-detector-v3"
+
+
+def test_eu_ai_act_and_nist_rmf_control_mapping_pass_and_adversarial_failures() -> None:
+    valid_card = _valid_high_risk_card()
+    ctrl_report = evaluate_regulatory_controls(valid_card, reference_date="2026-06-01")
+    assert ctrl_report.eu_ai_act_risk_category == "high"
+    assert ctrl_report.overall_compliant is True
+    assert ctrl_report.controls_failed == 0
+    assert ctrl_report.framework_coverage["EU_AI_ACT"]["passed"] == 5
+    assert ctrl_report.framework_coverage["NIST_AI_RMF"]["passed"] == 4
+
+    # Adversarial card: EU AI Act Art. 5 prohibited domain + autonomous high-risk + conflict
+    bad_card = _valid_high_risk_card()
+    bad_card["intended_use"]["primary_domains"] = ["Social-Scoring", "payment-fraud-detection"]
+    bad_card["intended_use"]["max_autonomy_level"] = "autonomous"
+    bad_card["intended_use"]["out_of_scope_uses"].append("social scoring")
+    bad_card["signoffs"] = bad_card["signoffs"][:1]
+
+    assert classify_eu_ai_act_risk(bad_card) == "unacceptable"
+    bad_ctrl = evaluate_regulatory_controls(bad_card, reference_date="2026-06-01")
+    assert bad_ctrl.overall_compliant is False
+    failed_ids = {c.control_id for c in bad_ctrl.checks if c.status == "fail"}
+    assert "EU-AI-ACT-ART-5" in failed_ids
+    assert "EU-AI-ACT-ART-14" in failed_ids
+    assert "NIST-GOVERN-1.2" in failed_ids
+    assert "NIST-MAP-1.1" in failed_ids
+
+
+def test_automated_staleness_and_expiry_alerts_with_escalation_and_edge_cases() -> None:
+    expired_card = _valid_high_risk_card()
+    expired_card["model_id"] = "expired-model"
+    expired_card["review"]["review_expires_at"] = "2026-05-01"  # 31 days overdue
+    expired_card["signoffs"][0]["signed_at"] = "2025-10-01"  # > 180 days old
+
+    critical_soon_card = _valid_high_risk_card()
+    critical_soon_card["model_id"] = "expiring-soon-model"
+    critical_soon_card["review"]["review_expires_at"] = "2026-06-05"  # 4 days left
+
+    notice_card = _valid_high_risk_card()
+    notice_card["model_id"] = "notice-model"
+    notice_card["review"]["review_expires_at"] = "2026-07-20"  # 49 days left
+
+    missing_review_card = _valid_high_risk_card()
+    missing_review_card["model_id"] = "missing-review-model"
+    missing_review_card.pop("review")
+
+    digest = generate_staleness_digest(
+        [notice_card, critical_soon_card, expired_card, missing_review_card],
+        reference_date="2026-06-01",
+        staleness_policy=StalenessPolicy(),
+    )
+    assert digest.total_cards_scanned == 4
+    assert digest.critical_alerts >= 4  # expired + stale_signoff + critical_soon + missing_review
+    assert digest.notice_alerts == 1
+    assert digest.escalations_required >= 3
+    # Deterministic prioritization: critical alerts come before notice alerts
+    assert digest.alerts[0].severity == "critical"
+    assert digest.alerts[-1].severity == "notice"
+
+    expired_alerts = evaluate_staleness_alerts(expired_card, reference_date="2026-06-01")
+    types = {a.alert_type for a in expired_alerts}
+    assert "review_expired" in types
+    assert "stale_signoff" in types
+    exp_alert = next(a for a in expired_alerts if a.alert_type == "review_expired")
+    assert exp_alert.escalation_required is True
+    assert exp_alert.recommended_action == "suspend_deployment"
+
+
+def test_signed_jsonld_compliance_attestation_verification_and_tamper_detection() -> None:
+    card = _valid_high_risk_card()
+    key = "unit-test-hmac-secret-2026"
+    attestation = build_signed_attestation(
+        card,
+        signing_key=key,
+        issuer="urn:mca:issuer:test-suite",
+        key_id="k1",
+        reference_date="2026-06-01",
+    )
+
+    assert "https://www.w3.org/ns/credentials/v2" in attestation["@context"]
+    assert "ModelCardComplianceAttestation" in attestation["type"]
+    assert attestation["credentialSubject"]["passed"] is True
+    assert attestation["credentialSubject"]["regulatoryCompliant"] is True
+    assert attestation["proof"]["type"] == "HmacSha256Signature2026"
+
+    valid, reason = verify_signed_attestation(attestation, signing_key=key)
+    assert valid is True
+    assert reason == "valid"
+
+    # Wrong signing key must fail signature verification
+    ok_wrong_key, reason_wrong_key = verify_signed_attestation(
+        attestation, signing_key="wrong-key"
+    )
+    assert ok_wrong_key is False
+    assert reason_wrong_key == "signature_mismatch"
+
+    # Tampering with credentialSubject must fail digest verification
+    tampered = json.loads(json.dumps(attestation))
+    tampered["credentialSubject"]["complianceScore"] = 42
+    ok_tampered, reason_tampered = verify_signed_attestation(tampered, signing_key=key)
+    assert ok_tampered is False
+    assert reason_tampered == "payload_digest_mismatch"
+
+    # Missing proof and empty signing key edge cases
+    no_proof = {k: v for k, v in attestation.items() if k != "proof"}
+    assert verify_signed_attestation(no_proof, signing_key=key) == (False, "missing_proof")
+    with pytest.raises(ValueError, match="signing_key must be non-empty"):
+        build_signed_attestation(card, signing_key="", reference_date="2026-06-01")
+
+
+def test_cli_bench_and_extended_demo_flags(capsys: pytest.CaptureFixture[str]) -> None:
+    bench_exit = main(["--bench", "--bench-cards", "100", "--reference-date", "2026-06-01"])
+    assert bench_exit == 0
+    bench_out = json.loads(capsys.readouterr().out)
+    assert bench_out["benchmark"] == "model-card-auditor"
+    assert bench_out["card_count"] == 100
+    assert bench_out["attestations_signed_and_verified"] == 25
+    assert bench_out["timings_ms"]["total_ms"] < 200.0
+    assert bench_out["receipts"]["total_alerts"] > 0
+
+    demo_exit = main(
+        [
+            "--demo",
+            "--reference-date",
+            "2026-06-01",
+            "--controls",
+            "--alerts",
+            "--attest-key",
+            "cli-demo-key",
+        ]
+    )
+    assert demo_exit == 0
+    demo_out = json.loads(capsys.readouterr().out)
+    assert len(demo_out["regulatory_controls"]) == len(sample_model_cards())
+    assert demo_out["staleness_digest"]["total_cards_scanned"] == len(sample_model_cards())
+    assert len(demo_out["attestations"]) == len(sample_model_cards())
+    for att in demo_out["attestations"]:
+        assert verify_signed_attestation(att, signing_key="cli-demo-key") == (True, "valid")

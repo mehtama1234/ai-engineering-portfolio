@@ -17,6 +17,11 @@ from .core import (
     scan_envelope,
     scan_text,
 )
+from .extensions import (
+    PolicyRuleset,
+    evaluate_with_ruleset,
+    run_benchmark,
+)
 
 
 def _run_demo() -> dict[str, object]:
@@ -68,6 +73,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run a built-in demonstration across benign, injected, and obfuscated payloads.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=200,
+        help="Number of evaluations to run in --bench mode (default: 200).",
+    )
+    parser.add_argument(
         "--text",
         type=str,
         default=None,
@@ -78,6 +94,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Path to a UTF-8 text file to scan.",
+    )
+    parser.add_argument(
+        "--ruleset",
+        type=Path,
+        default=None,
+        help="Optional path to a JSON PolicyRuleset file for multi-layer allow/block evaluation.",
     )
     parser.add_argument(
         "--source",
@@ -120,6 +142,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        print(json.dumps(run_benchmark(iterations=args.bench_iterations), indent=2))
+        return 0
+
     if args.demo:
         print(json.dumps(_run_demo(), indent=2))
         return 0
@@ -142,13 +168,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         warn_threshold=args.warn_threshold,
         custom_delimiters=tuple(args.delimiter),
     )
-    report = scan_text(payload, source=args.source, policy=policy)
-    output: dict[str, object] = {"report": report.to_dict()}
+
+    if args.ruleset is not None:
+        raw_ruleset = json.loads(args.ruleset.read_text(encoding="utf-8"))
+        ruleset = PolicyRuleset.from_dict(raw_ruleset)
+        evaluation = evaluate_with_ruleset(payload, source=args.source, ruleset=ruleset)
+        output: dict[str, object] = {"evaluation": evaluation.to_dict()}
+        verdict = evaluation.verdict
+    else:
+        report = scan_text(payload, source=args.source, policy=policy)
+        output = {"report": report.to_dict()}
+        verdict = report.verdict
+
     if args.isolate:
         output["isolated"] = isolate_untrusted_data(payload, source=args.source).to_dict()
 
     print(json.dumps(output, indent=2))
-    if args.fail_on_block and report.verdict == "block":
+    if args.fail_on_block and verdict == "block":
         return 2
     return 0
 

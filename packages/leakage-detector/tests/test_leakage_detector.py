@@ -10,12 +10,18 @@ import pytest
 from leakage_detector import (
     ContaminationScanner,
     Document,
+    MinHash13GramScanner,
+    MinHashLSHIndex,
     ScanConfig,
+    Scanner13GramConfig,
     __version__,
     build_demo_dataset,
+    compute_inflation_bounds,
     longest_common_token_span,
     minhash_signature,
     normalize_text,
+    paraphrase_normalize,
+    paraphrase_tokens,
     tokenize,
     word_ngrams,
 )
@@ -132,3 +138,137 @@ def test_cli_demo_and_file_inputs(
     file_payload = json.loads(capsys.readouterr().out)
     assert file_payload["contaminated_benchmark_count"] == 1
     assert file_payload["matches"][0]["severity"] == "exact"
+
+
+def test_minhash_13gram_exact_paraphrase_and_split_masks() -> None:
+    corpus, benchmark = build_demo_dataset()
+    scanner = MinHash13GramScanner(Scanner13GramConfig())
+    report = scanner.scan(
+        corpus,
+        benchmark,
+        item_scores={"bench-exact-1": 1.0, "bench-fuzzy-2": 0.9, "bench-clean-3": 0.5},
+    )
+
+    assert report.corpus_size == 4
+    assert report.benchmark_size == 3
+    assert report.contaminated_count == 2
+    assert report.clean_count == 1
+    assert report.exact_13gram_count == 1
+    assert report.paraphrase_only_count == 1
+
+    mask = report.split_mask
+    assert mask.benchmark_ids == ["bench-exact-1", "bench-fuzzy-2", "bench-clean-3"]
+    assert mask.clean_mask == [False, False, True]
+    assert mask.contaminated_mask == [True, True, False]
+    assert mask.clean_ids == ["bench-clean-3"]
+    assert mask.contaminated_ids == ["bench-exact-1", "bench-fuzzy-2"]
+    assert mask.exact_contaminated_ids == ["bench-exact-1"]
+    assert "bench-fuzzy-2" in mask.paraphrase_contaminated_ids
+
+    clean_docs = mask.filter_clean(benchmark)
+    contam_docs = mask.filter_contaminated(benchmark)
+    assert [d.doc_id for d in clean_docs] == ["bench-clean-3"]
+    assert [d.doc_id for d in contam_docs] == ["bench-exact-1", "bench-fuzzy-2"]
+
+
+def test_inflation_bounds_item_scores_aggregate_and_score_free() -> None:
+    corpus, benchmark = build_demo_dataset()
+    scanner = MinHash13GramScanner()
+    report = scanner.scan(corpus, benchmark)
+    mask = report.split_mask  # 2 contaminated, 1 clean => c = 2/3
+
+    # 1. Item-level scores mode (mapping & sequence).
+    bounds_map = compute_inflation_bounds(
+        mask,
+        item_scores={"bench-exact-1": 1.0, "bench-fuzzy-2": 1.0, "bench-clean-3": 0.4},
+    )
+    assert bounds_map.observed_score == pytest.approx(0.8, abs=1e-4)
+    assert bounds_map.clean_score == pytest.approx(0.4, abs=1e-4)
+    assert bounds_map.contaminated_score == pytest.approx(1.0, abs=1e-4)
+    assert bounds_map.empirical_inflation == pytest.approx(0.4, abs=1e-4)
+    # Manski bounds: clean_sum = 0.4 => true in [0.4/3, (0.4+2)/3] = [0.1333, 0.8]
+    assert bounds_map.true_score_lower_bound == pytest.approx(0.1333, abs=1e-3)
+    assert bounds_map.true_score_upper_bound == pytest.approx(0.8, abs=1e-3)
+    assert bounds_map.inflation_upper_bound == pytest.approx(0.6667, abs=1e-3)
+
+    bounds_seq = compute_inflation_bounds(mask, item_scores=[1.0, 1.0, 0.4])
+    assert bounds_seq == bounds_map
+
+    # 2. Aggregate observed_score mode.
+    bounds_agg = compute_inflation_bounds(mask, observed_score=0.8)
+    # (0.8 - 2/3) / (1/3) = 0.4
+    assert bounds_agg.true_score_lower_bound == pytest.approx(0.4, abs=1e-3)
+    assert bounds_agg.true_score_upper_bound == pytest.approx(1.0, abs=1e-3)
+    assert bounds_agg.max_possible_inflation == pytest.approx(0.4, abs=1e-3)
+
+    # 3. Score-free worst-case mode.
+    bounds_free = compute_inflation_bounds(mask)
+    assert bounds_free.observed_score is None
+    assert bounds_free.inflation_lower_bound == 0.0
+    assert bounds_free.max_possible_inflation == pytest.approx(2 / 3, abs=1e-3)
+
+
+def test_13gram_adversarial_and_edge_cases() -> None:
+    # Paraphrase normalization handles hyphenation, apostrophes, stopwords, and synonyms.
+    p1 = paraphrase_tokens(
+        "Calculate the shortest path between node A and node F with non-negative edge weights!"
+    )
+    p2 = paraphrase_tokens(
+        "Compute minimal path from vertex A to vertex F using nonnegative edge weights."
+    )
+    assert p1 == p2
+    assert paraphrase_normalize("  Non-negative  ") == "nonneg"
+
+    scanner = MinHash13GramScanner()
+
+    # Empty inputs.
+    empty = scanner.scan([], [])
+    assert empty.contaminated_count == 0
+    assert empty.split_mask.clean_mask == []
+    assert empty.inflation_bounds.max_possible_inflation == 0.0
+
+    # All-contaminated benchmark (c = 1.0).
+    exact_text = (
+        "Distributed consensus protocols tolerate crash faults by electing a single "
+        "leader per term and replicating log entries across a strict majority quorum."
+    )
+    all_contam = scanner.scan(
+        [Document(doc_id="c1", text=exact_text)],
+        [Document(doc_id="b1", text=exact_text)],
+        observed_score=0.9,
+    )
+    assert all_contam.contamination_rate == 1.0
+    assert all_contam.split_mask.clean_mask == [False]
+    assert all_contam.inflation_bounds.true_score_lower_bound == 0.0
+    assert all_contam.inflation_bounds.true_score_upper_bound == 1.0
+
+    # Validation errors on bad configs, LSH signatures, and out-of-range scores.
+    with pytest.raises(ValueError):
+        Scanner13GramConfig(exact_ngram_size=0)
+    with pytest.raises(ValueError):
+        MinHashLSHIndex(num_bands=4, rows_per_band=2).add(0, (1, 2, 3))
+    with pytest.raises(ValueError):
+        compute_inflation_bounds(all_contam.split_mask, item_scores={"b1": 1.5})
+    with pytest.raises(ValueError):
+        compute_inflation_bounds(all_contam.split_mask, item_scores={})
+
+
+def test_cli_bench_and_13gram_mode(capsys: pytest.CaptureFixture[str]) -> None:
+    rc_bench = main(["--bench"])
+    assert rc_bench == 0
+    bench_payload = json.loads(capsys.readouterr().out)
+    assert bench_payload["status"] == "ok"
+    assert bench_payload["benchmark"] == "minhash_13gram_contamination"
+    assert bench_payload["detection_precision"] == 1.0
+    assert bench_payload["detection_recall"] == 1.0
+    assert bench_payload["detection_f1"] == 1.0
+    assert bench_payload["elapsed_ms"] < 2000.0
+    assert bench_payload["inflation_bounds"]["empirical_inflation"] > 0.0
+
+    rc_13 = main(["--demo", "--mode", "13gram", "--observed-score", "0.85"])
+    assert rc_13 == 0
+    mode_payload = json.loads(capsys.readouterr().out)
+    assert mode_payload["contaminated_count"] == 2
+    assert mode_payload["clean_count"] == 1
+    assert mode_payload["split_mask"]["clean_ids"] == ["bench-clean-3"]
+    assert mode_payload["inflation_bounds"]["observed_score"] == 0.85

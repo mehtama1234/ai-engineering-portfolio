@@ -15,20 +15,47 @@ from .core import (
     word_ngrams,
 )
 
+from .extensions import (
+    ContaminationHit13Gram,
+    InflationBounds,
+    MinHash13GramScanner,
+    MinHashLSHIndex,
+    Scanner13GramConfig,
+    Scanner13GramReport,
+    SplitMask,
+    compute_inflation_bounds,
+    paraphrase_normalize,
+    paraphrase_tokens,
+    run_benchmark,
+    token_shingle_minhash,
+)
+
 __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "ContaminationHit13Gram",
     "ContaminationMatch",
     "ContaminationScanner",
     "Document",
+    "InflationBounds",
+    "MinHash13GramScanner",
+    "MinHashLSHIndex",
     "ScanConfig",
     "ScanReport",
+    "Scanner13GramConfig",
+    "Scanner13GramReport",
+    "SplitMask",
     "build_demo_dataset",
     "char_shingles",
+    "compute_inflation_bounds",
     "longest_common_token_span",
     "minhash_signature",
     "normalize_text",
+    "paraphrase_normalize",
+    "paraphrase_tokens",
+    "run_benchmark",
+    "token_shingle_minhash",
     "tokenize",
     "word_ngrams",
 ]

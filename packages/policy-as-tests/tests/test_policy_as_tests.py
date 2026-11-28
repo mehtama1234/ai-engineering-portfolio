@@ -251,3 +251,217 @@ def test_cli_demo_and_evaluate_subcommand(
     eval_json = json.loads(captured_eval.out)
     assert eval_json["passed"] is True
     assert eval_json["suite_id"] == "file-gate"
+
+
+def test_declarative_combinators_all_any_not_and_adversarial_validation() -> None:
+    from policy_as_tests import (
+        DeclarativePolicyEvaluator,
+        evaluate_expression,
+        load_declarative_rules,
+        parse_expression,
+    )
+
+    rules = load_declarative_rules(
+        [
+            {
+                "rule_id": "COMB-001",
+                "title": "Zero criticals AND (fairness <= 0.05 OR vp override) AND NOT prohibited license",
+                "control_ref": "NIST-AI-RMF-GOV-1",
+                "severity": "blocker",
+                "remediation": "Satisfy fairness or obtain VP override and remove prohibited license.",
+                "expression": {
+                    "all": [
+                        {"field": "security.critical", "operator": "eq", "expected": 0},
+                        {
+                            "any": [
+                                {"field": "fairness.disparity", "operator": "lte", "expected": 0.05},
+                                {"field": "approvals.vp_override", "operator": "eq", "expected": True},
+                            ]
+                        },
+                        {
+                            "not": {
+                                "field": "data.license",
+                                "operator": "in",
+                                "expected": ["prohibited", "unknown"],
+                            }
+                        },
+                    ]
+                },
+            }
+        ]
+    )
+
+    evaluator = DeclarativePolicyEvaluator("comb-suite", "1.0.0", rules)
+
+    passing_payload = {
+        "security": {"critical": 0},
+        "fairness": {"disparity": 0.09},
+        "approvals": {"vp_override": True},
+        "data": {"license": "apache-2.0"},
+    }
+    report_pass = evaluator.evaluate(passing_payload, evaluated_at="2026-11-28T00:00:00Z")
+    assert report_pass.passed is True
+    assert report_pass.summary["passed"] == 1
+
+    failing_payload = {
+        "security": {"critical": 0},
+        "fairness": {"disparity": 0.02},
+        "approvals": {"vp_override": False},
+        "data": {"license": "prohibited"},
+    }
+    report_fail = evaluator.evaluate(failing_payload, evaluated_at="2026-11-28T00:00:00Z")
+    assert report_fail.passed is False
+    assert report_fail.summary["blocking_failures"] == 1
+
+    # Full recursive trace check
+    trace = evaluate_expression(failing_payload, rules[0].expression)
+    assert trace.kind == "all"
+    assert trace.passed is False
+    assert trace.children[2].kind == "not"
+    assert trace.children[2].passed is False
+    assert len(trace.flatten_conditions()) == 4
+
+    # Adversarial cases: empty combinator, mixed keys, excessive nesting depth
+    with pytest.raises(ValueError, match="non-empty list"):
+        parse_expression({"all": []})
+    with pytest.raises(ValueError, match="cannot mix"):
+        parse_expression({"all": [{"field": "a", "operator": "eq", "expected": 1}], "field": "x"})
+    with pytest.raises(ValueError, match="only one combinator"):
+        parse_expression({"all": [{"field": "a", "operator": "eq", "expected": 1}], "any": []})
+
+    deep: dict[str, object] = {"field": "x", "operator": "eq", "expected": 1}
+    for _ in range(10):
+        deep = {"not": deep}
+    with pytest.raises(ValueError, match="maximum nesting depth"):
+        parse_expression(deep, max_depth=5)
+
+
+def test_waiver_expiry_tracking_windows_and_duplicate_rejection() -> None:
+    from policy_as_tests import WaiverExpiryTracker
+
+    waivers = (
+        Waiver(
+            waiver_id="WVR-EXPIRED",
+            rule_id="GOV-001",
+            approver="sec@example.org",
+            reason="Expired exception",
+            expires_at="2026-11-20T00:00:00Z",
+            scope_release_id="rel-1",
+        ),
+        Waiver(
+            waiver_id="WVR-SOON",
+            rule_id="GOV-002",
+            approver="risk@example.org",
+            reason="Expiring in 5 days",
+            expires_at="2026-12-03T00:00:00Z",
+            scope_release_id="rel-1",
+        ),
+        Waiver(
+            waiver_id="WVR-HEALTHY",
+            rule_id="GOV-003",
+            approver="vp@example.org",
+            reason="Valid for 90 days",
+            expires_at="2027-02-26T00:00:00Z",
+            scope_release_id=None,
+        ),
+        Waiver(
+            waiver_id="WVR-OTHER",
+            rule_id="GOV-004",
+            approver="legal@example.org",
+            reason="Scoped to another release",
+            expires_at="2027-01-01T00:00:00Z",
+            scope_release_id="rel-other",
+        ),
+    )
+
+    tracker = WaiverExpiryTracker(waivers, warning_window_days=14.0)
+    audit = tracker.audit("2026-11-28T00:00:00Z", release_id="rel-1")
+
+    assert audit.total == 4
+    assert audit.expired_count == 1
+    assert audit.expiring_soon_count == 1
+    assert audit.active_count == 1
+    assert audit.scope_mismatch_count == 1
+    assert audit.has_expired is True
+    assert audit.has_expiring_soon is True
+    # Sorted by urgency: expired first, then expiring_soon
+    assert audit.entries[0].waiver_id == "WVR-EXPIRED"
+    assert audit.entries[1].waiver_id == "WVR-SOON"
+    assert audit.entries[1].days_remaining == 5.0
+
+    expiring_7d = tracker.expiring_within("2026-11-28T00:00:00Z", days=7.0, release_id="rel-1")
+    assert [e.waiver_id for e in expiring_7d] == ["WVR-SOON"]
+    assert len(tracker.active_waivers("2026-11-28T00:00:00Z", release_id="rel-1")) == 2
+    assert [w.waiver_id for w in tracker.expired_waivers("2026-11-28T00:00:00Z", release_id="rel-1")] == [
+        "WVR-EXPIRED"
+    ]
+
+    with pytest.raises(ValueError, match="Duplicate waiver_id"):
+        WaiverExpiryTracker((waivers[0], waivers[0]))
+    with pytest.raises(ValueError, match="non-negative"):
+        WaiverExpiryTracker(waivers, warning_window_days=-1.0)
+
+
+def test_github_actions_sarif_210_exporter_and_cli_sarif(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from policy_as_tests import SARIF_SCHEMA_URI, SARIF_VERSION, export_sarif
+
+    suite = build_demo_suite()
+    waiver = Waiver(
+        waiver_id="WVR-SARIF-1",
+        rule_id="GOV-003",
+        approver="vp-risk@example.org",
+        reason="Temporary waiver",
+        expires_at="2026-12-31T23:59:59Z",
+        scope_release_id="rel-sarif",
+    )
+    report = PolicyEngine(suite).evaluate(
+        build_demo_payload(failing=True),
+        release_id="rel-sarif",
+        waivers=(waiver,),
+        evaluated_at="2026-11-28T00:00:00Z",
+    )
+
+    sarif = export_sarif(report, artifact_uri="artifacts/evidence.json", include_waived=True)
+    assert sarif["$schema"] == SARIF_SCHEMA_URI
+    assert sarif["version"] == SARIF_VERSION
+    assert len(sarif["runs"]) == 1
+
+    run = sarif["runs"][0]
+    assert run["tool"]["driver"]["name"] == "policy-as-tests"
+    assert len(run["tool"]["driver"]["rules"]) == 5
+    # Verify GitHub Security tab metadata
+    gov1_rule = next(r for r in run["tool"]["driver"]["rules"] if r["id"] == "GOV-001")
+    assert gov1_rule["properties"]["security-severity"] == "9.5"
+
+    results_by_id = {res["ruleId"]: res for res in run["results"]}
+    assert results_by_id["GOV-001"]["level"] == "error"
+    assert results_by_id["GOV-001"]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] == "artifacts/evidence.json"
+    assert "primaryLocationLineHash" in results_by_id["GOV-001"]["partialFingerprints"]
+    assert results_by_id["GOV-003"]["suppressions"][0]["status"] == "accepted"
+    assert results_by_id["GOV-005"]["level"] == "warning"
+
+    # CLI --demo --failing --sarif
+    rc = main(["--demo", "--failing", "--sarif"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    cli_sarif = json.loads(out)
+    assert cli_sarif["version"] == "2.1.0"
+    assert len(cli_sarif["runs"][0]["results"]) == 5
+
+
+def test_cli_bench_flag_prints_deterministic_json_receipts(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(["--bench"])
+    captured = capsys.readouterr()
+    assert rc == 0
+
+    data = json.loads(captured.out)
+    assert data["benchmark"] == "policy-as-tests"
+    assert data["metrics"]["total_rule_evaluations"] == 1000
+    assert data["metrics"]["total_ms"] < 200.0
+    assert data["receipts"]["sarif_version"] == "2.1.0"
+    assert data["receipts"]["sarif_rules_count"] == 50
+    assert data["receipts"]["waiver_audit"]["total"] == 25

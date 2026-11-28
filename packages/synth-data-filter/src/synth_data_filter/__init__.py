@@ -16,21 +16,52 @@ from synth_data_filter.core import (
     score_complexity,
 )
 
+from synth_data_filter.extensions import (
+    DEFAULT_DIFFICULTY_BINS,
+    BinAllocation,
+    ClusteringReport,
+    DifficultyBinSpec,
+    DiversityCurvePoint,
+    DiversityCurveReport,
+    NearDuplicateCluster,
+    StratifiedBalanceReport,
+    balance_difficulty_bins,
+    cluster_near_duplicates,
+    compute_self_bleu,
+    compute_self_bleu_curve,
+    run_benchmark,
+    sentence_bleu,
+)
+
 __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "BinAllocation",
+    "ClusteringReport",
     "ComplexityBreakdown",
+    "DEFAULT_DIFFICULTY_BINS",
+    "DifficultyBinSpec",
+    "DiversityCurvePoint",
+    "DiversityCurveReport",
     "FilterConfig",
     "FilterReport",
     "KeptSample",
     "MinHashIndex",
+    "NearDuplicateCluster",
     "RejectedSample",
     "Sample",
+    "StratifiedBalanceReport",
+    "balance_difficulty_bins",
+    "cluster_near_duplicates",
     "compute_minhash_signature",
+    "compute_self_bleu",
+    "compute_self_bleu_curve",
     "demo_samples",
     "estimate_jaccard",
     "extract_ngrams",
     "filter_dataset",
+    "run_benchmark",
     "score_complexity",
+    "sentence_bleu",
 ]

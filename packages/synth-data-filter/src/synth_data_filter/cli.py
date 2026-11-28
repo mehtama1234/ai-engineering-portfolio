@@ -9,6 +9,7 @@ import sys
 from typing import Sequence
 
 from synth_data_filter.core import FilterConfig, Sample, demo_samples, filter_dataset
+from synth_data_filter.extensions import run_benchmark
 
 
 def _load_jsonl(path: Path) -> list[Sample]:
@@ -53,6 +54,23 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSONL file containing objects with 'text' (and optional 'sample_id', 'domain').",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run the deterministic scale/stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-samples",
+        type=int,
+        default=48,
+        help="Number of synthetic samples generated for --bench (default: 48).",
+    )
+    parser.add_argument(
+        "--bench-budget",
+        type=int,
+        default=18,
+        help="Target selection budget for --bench (default: 18).",
+    )
     parser.add_argument(
         "--jaccard-threshold",
         type=float,
@@ -90,6 +108,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Entry point for the synth-data-filter CLI."""
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        receipt = run_benchmark(
+            num_samples=args.bench_samples,
+            budget=args.bench_budget,
+        )
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
 
     config = FilterConfig(
         jaccard_threshold=args.jaccard_threshold,

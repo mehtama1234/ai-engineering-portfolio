@@ -7,20 +7,34 @@ import math
 import pytest
 
 from dpo_rlhf_sim import (
+    VALID_ALGORITHMS,
+    VALID_LANDSCAPES,
     BetaSchedule,
+    DynamicsConfig,
+    LandscapePair,
     PreferencePair,
     SimulationConfig,
     __version__,
+    compare_preference_algorithms,
     compare_schedules,
     dpo_implicit_rewards,
     dpo_loss,
+    dpo_loss_and_grad,
     evaluate_beta,
     generate_preference_dataset,
+    generate_reward_landscape,
     ipo_loss,
+    ipo_loss_and_grad,
     kl_k3_estimate,
     log_sigmoid,
+    orpo_loss,
+    orpo_loss_and_grad,
     rlhf_kl_objective,
+    run_benchmark,
     sigmoid,
+    simpo_loss,
+    simpo_loss_and_grad,
+    simulate_algorithm_dynamics,
     simulate_schedule,
 )
 from dpo_rlhf_sim.cli import main as cli_main
@@ -151,3 +165,183 @@ def test_cli_demo_and_single_schedule(capsys: pytest.CaptureFixture[str]) -> Non
     single_payload = json.loads(capsys.readouterr().out)
     assert single_payload["schedule"]["kind"] == "kl_adaptive"
     assert len(single_payload["history"]) == 8
+
+
+def test_analytical_gradients_match_finite_differences_for_all_algorithms() -> None:
+    pair = LandscapePair(
+        pair_id="grad-check",
+        chosen_logp_ref=-6.4,
+        rejected_logp_ref=-3.1,
+        chosen_logp_policy=-5.2,
+        rejected_logp_policy=-3.8,
+        chosen_length=40,
+        rejected_length=15,
+    )
+    eps = 1e-6
+
+    def _check_fd(loss_grad_fn) -> None:
+        lg = loss_grad_fn(pair)
+        p_w_plus = LandscapePair(
+            pair_id=pair.pair_id,
+            chosen_logp_ref=pair.chosen_logp_ref,
+            rejected_logp_ref=pair.rejected_logp_ref,
+            chosen_logp_policy=pair.chosen_logp_policy + eps,
+            rejected_logp_policy=pair.rejected_logp_policy,
+            chosen_length=pair.chosen_length,
+            rejected_length=pair.rejected_length,
+        )
+        p_w_minus = LandscapePair(
+            pair_id=pair.pair_id,
+            chosen_logp_ref=pair.chosen_logp_ref,
+            rejected_logp_ref=pair.rejected_logp_ref,
+            chosen_logp_policy=pair.chosen_logp_policy - eps,
+            rejected_logp_policy=pair.rejected_logp_policy,
+            chosen_length=pair.chosen_length,
+            rejected_length=pair.rejected_length,
+        )
+        fd_w = (loss_grad_fn(p_w_plus).loss - loss_grad_fn(p_w_minus).loss) / (2.0 * eps)
+
+        p_l_plus = LandscapePair(
+            pair_id=pair.pair_id,
+            chosen_logp_ref=pair.chosen_logp_ref,
+            rejected_logp_ref=pair.rejected_logp_ref,
+            chosen_logp_policy=pair.chosen_logp_policy,
+            rejected_logp_policy=pair.rejected_logp_policy + eps,
+            chosen_length=pair.chosen_length,
+            rejected_length=pair.rejected_length,
+        )
+        p_l_minus = LandscapePair(
+            pair_id=pair.pair_id,
+            chosen_logp_ref=pair.chosen_logp_ref,
+            rejected_logp_ref=pair.rejected_logp_ref,
+            chosen_logp_policy=pair.chosen_logp_policy,
+            rejected_logp_policy=pair.rejected_logp_policy - eps,
+            chosen_length=pair.chosen_length,
+            rejected_length=pair.rejected_length,
+        )
+        fd_l = (loss_grad_fn(p_l_plus).loss - loss_grad_fn(p_l_minus).loss) / (2.0 * eps)
+
+        assert math.isclose(lg.grad_chosen, fd_w, rel_tol=1e-5, abs_tol=1e-6)
+        assert math.isclose(lg.grad_rejected, fd_l, rel_tol=1e-5, abs_tol=1e-6)
+        assert math.isclose(lg.grad_norm, math.hypot(lg.grad_chosen, lg.grad_rejected), rel_tol=1e-9)
+
+    _check_fd(lambda p: dpo_loss_and_grad(p, beta=0.25))
+    _check_fd(lambda p: ipo_loss_and_grad(p, beta=0.25))
+    _check_fd(lambda p: simpo_loss_and_grad(p, beta=0.4, gamma=0.3))
+    _check_fd(lambda p: orpo_loss_and_grad(p, orpo_lambda=0.3))
+
+    assert math.isclose(
+        simpo_loss(pair, beta=0.4, gamma=0.3),
+        simpo_loss_and_grad(pair, beta=0.4, gamma=0.3).loss,
+        rel_tol=1e-12,
+    )
+    assert math.isclose(
+        orpo_loss(pair, orpo_lambda=0.3),
+        orpo_loss_and_grad(pair, orpo_lambda=0.3).loss,
+        rel_tol=1e-12,
+    )
+
+
+def test_side_by_side_dynamics_determinism_and_all_landscapes() -> None:
+    for landscape in VALID_LANDSCAPES:
+        pairs = generate_reward_landscape(landscape=landscape, num_pairs=16, seed=19)
+        rep_a = compare_preference_algorithms(pairs, landscape=landscape, num_steps=15)
+        rep_b = compare_preference_algorithms(pairs, landscape=landscape, num_steps=15)
+        assert rep_a.to_dict() == rep_b.to_dict()
+        assert len(rep_a.rows) == 4
+        assert {r.algorithm for r in rep_a.rows} == set(VALID_ALGORITHMS)
+        # Rows are ranked descending by final_kl_penalized_true_reward.
+        penalized_scores = [r.final_kl_penalized_true_reward for r in rep_a.rows]
+        assert penalized_scores == sorted(penalized_scores, reverse=True)
+        assert rep_a.rows[0].algorithm == rep_a.best_by_kl_penalized_true_reward
+
+
+def test_adversarial_reward_hacking_kl_collapse_and_edge_cases() -> None:
+    # Adversarial overoptimization landscape with tight safe KL radius and aggressive LR triggers
+    # both reward hacking (proxy rises while true reward drops) and KL divergence collapse.
+    pairs = generate_reward_landscape(landscape="adversarial_overopt", num_pairs=20, seed=99)
+    cfg = DynamicsConfig(
+        algorithm="dpo",
+        num_steps=35,
+        learning_rate=1.2,
+        beta=0.3,
+        safe_kl_radius=0.15,
+        kl_collapse_threshold=1.5,
+        hacking_drop_threshold=0.05,
+    )
+    res = simulate_algorithm_dynamics(pairs, config=cfg, landscape="adversarial_overopt")
+    assert res.reward_hacking_detected is True
+    assert res.reward_hacking_step is not None
+    assert res.true_reward_drop_from_peak >= 0.05
+    assert res.max_hacking_gap > 0.0
+    assert res.kl_collapse_detected is True
+    assert res.kl_collapse_step is not None
+    assert res.max_kl_k3 >= 1.5
+
+    # Boundary stability: near-zero log-probabilities stay finite for ORPO.
+    near_zero_pair = LandscapePair(
+        pair_id="near-zero",
+        chosen_logp_ref=-1e-9,
+        rejected_logp_ref=-0.5,
+        chosen_logp_policy=-1e-9,
+        rejected_logp_policy=-0.5,
+        chosen_length=1,
+        rejected_length=1,
+    )
+    orpo_lg = orpo_loss_and_grad(near_zero_pair, orpo_lambda=0.2)
+    assert math.isfinite(orpo_lg.loss)
+    assert math.isfinite(orpo_lg.grad_chosen)
+    assert math.isfinite(orpo_lg.grad_rejected)
+
+    # Input validation on invalid landscapes, lengths, and configs.
+    with pytest.raises(ValueError):
+        generate_reward_landscape(landscape="unknown", num_pairs=4)  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        LandscapePair(
+            pair_id="bad-len",
+            chosen_logp_ref=-1.0,
+            rejected_logp_ref=-1.0,
+            chosen_logp_policy=-1.0,
+            rejected_logp_policy=-1.0,
+            chosen_length=0,
+        )
+    with pytest.raises(ValueError):
+        DynamicsConfig(algorithm="ppo")  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        simulate_algorithm_dynamics([], DynamicsConfig())
+
+
+def test_cli_compare_algorithms_and_bench(capsys: pytest.CaptureFixture[str]) -> None:
+    rc_cmp = cli_main(
+        [
+            "--compare-algorithms",
+            "--landscape",
+            "length_bias_hacking",
+            "--steps",
+            "12",
+            "--pairs",
+            "16",
+            "--seed",
+            "7",
+        ]
+    )
+    assert rc_cmp == 0
+    cmp_payload = json.loads(capsys.readouterr().out)
+    assert cmp_payload["landscape"] == "length_bias_hacking"
+    assert cmp_payload["dataset_size"] == 16
+    assert len(cmp_payload["rows"]) == 4
+
+    rc_bench = cli_main(["--bench", "--pairs", "16", "--steps", "10", "--seed", "42"])
+    assert rc_bench == 0
+    bench_payload = json.loads(capsys.readouterr().out)
+    assert bench_payload["benchmark"] == "dpo_vs_ipo_vs_simpo_vs_orpo"
+    assert bench_payload["landscapes_evaluated"] == 4
+    assert bench_payload["algorithms_evaluated"] == ["dpo", "ipo", "simpo", "orpo"]
+    assert bench_payload["total_pair_steps"] == 4 * 4 * 16 * 10
+    assert bench_payload["elapsed_ms"] >= 0.0
+    assert bench_payload["pair_steps_per_sec"] > 0.0
+    assert len(bench_payload["landscapes"]) == 4
+
+    # Direct API benchmark receipt matches deterministic structure.
+    direct = run_benchmark(num_pairs=16, num_steps=10, seed=42)
+    assert direct["landscapes"] == bench_payload["landscapes"]

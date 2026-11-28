@@ -9,6 +9,22 @@ from .core import (
     audit_registry,
     sample_model_cards,
 )
+from .extensions import (
+    EU_ANNEX_III_HIGH_RISK_DOMAINS,
+    EU_PROHIBITED_DOMAINS,
+    ControlCheckResult,
+    ControlMappingReport,
+    StalenessAlert,
+    StalenessDigest,
+    StalenessPolicy,
+    build_signed_attestation,
+    classify_eu_ai_act_risk,
+    evaluate_regulatory_controls,
+    evaluate_staleness_alerts,
+    generate_staleness_digest,
+    run_benchmark,
+    verify_signed_attestation,
+)
 
 __version__ = "0.1.0"
 
@@ -21,4 +37,18 @@ __all__ = [
     "audit_model_card",
     "audit_registry",
     "sample_model_cards",
+    "EU_ANNEX_III_HIGH_RISK_DOMAINS",
+    "EU_PROHIBITED_DOMAINS",
+    "ControlCheckResult",
+    "ControlMappingReport",
+    "StalenessAlert",
+    "StalenessDigest",
+    "StalenessPolicy",
+    "build_signed_attestation",
+    "classify_eu_ai_act_risk",
+    "evaluate_regulatory_controls",
+    "evaluate_staleness_alerts",
+    "generate_staleness_digest",
+    "run_benchmark",
+    "verify_signed_attestation",
 ]

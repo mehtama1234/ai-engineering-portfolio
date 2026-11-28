@@ -14,6 +14,12 @@ from .core import (
     generate_preference_dataset,
     simulate_schedule,
 )
+from .extensions import (
+    VALID_LANDSCAPES,
+    compare_preference_algorithms,
+    generate_reward_landscape,
+    run_benchmark,
+)
 
 
 def _default_comparison_specs(
@@ -112,12 +118,28 @@ def _default_comparison_specs(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dpo-rlhf-sim",
-        description="Simulate DPO beta schedules against IPO, cDPO, and SFT baselines.",
+        description="Simulate DPO beta schedules and side-by-side DPO/IPO/SimPO/ORPO dynamics.",
     )
     parser.add_argument(
         "--demo",
         action="store_true",
         help="Run the built-in multi-schedule comparison demo and print JSON.",
+    )
+    parser.add_argument(
+        "--compare-algorithms",
+        action="store_true",
+        help="Compare DPO vs IPO vs SimPO vs ORPO on a synthetic reward landscape and print JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic stress benchmark across all 4 algorithms and 4 landscapes.",
+    )
+    parser.add_argument(
+        "--landscape",
+        choices=VALID_LANDSCAPES,
+        default="adversarial_overopt",
+        help="Synthetic reward landscape for --compare-algorithms (default: adversarial_overopt).",
     )
     parser.add_argument(
         "--schedule",
@@ -134,6 +156,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--beta-start", type=float, default=0.15, help="Initial beta value.")
     parser.add_argument("--beta-end", type=float, default=0.35, help="Final beta value for warmup/decay.")
     parser.add_argument("--target-kl", type=float, default=0.15, help="Target KL divergence.")
+    parser.add_argument("--simpo-gamma", type=float, default=0.5, help="SimPO target reward margin gamma.")
+    parser.add_argument("--orpo-lambda", type=float, default=0.2, help="ORPO odds-ratio penalty weight.")
+    parser.add_argument(
+        "--kl-collapse-threshold",
+        type=float,
+        default=2.5,
+        help="Mean KL k3 threshold for KL collapse detection.",
+    )
     parser.add_argument("--steps", type=int, default=25, help="Number of optimization steps.")
     parser.add_argument("--lr", type=float, default=0.35, help="Learning rate.")
     parser.add_argument("--pairs", type=int, default=24, help="Number of synthetic preference pairs.")
@@ -146,6 +176,34 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        payload = run_benchmark(
+            num_pairs=max(args.pairs, 48) if args.pairs == 24 else args.pairs,
+            num_steps=args.steps,
+            seed=args.seed,
+        )
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    if args.compare_algorithms:
+        landscape_pairs = generate_reward_landscape(
+            landscape=args.landscape,
+            num_pairs=args.pairs,
+            seed=args.seed,
+        )
+        algo_report = compare_preference_algorithms(
+            landscape_pairs,
+            landscape=args.landscape,
+            num_steps=args.steps,
+            learning_rate=args.lr,
+            beta=args.beta_start,
+            simpo_gamma=args.simpo_gamma,
+            orpo_lambda=args.orpo_lambda,
+            kl_collapse_threshold=args.kl_collapse_threshold,
+        )
+        print(json.dumps(algo_report.to_dict(), indent=2))
+        return 0
 
     pairs = generate_preference_dataset(
         num_pairs=args.pairs,

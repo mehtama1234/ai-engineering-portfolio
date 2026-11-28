@@ -1,6 +1,8 @@
 # dpo-rlhf-sim
 
-Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules (`constant`, `linear_warmup`, `cosine_decay`, `kl_adaptive`) against conservative DPO (`cdpo`), IPO (`ipo`), and unregularized SFT (`sft_baseline`) baselines.
+Pure-Python preference-optimization loss, gradient-dynamics, and KL-penalty simulator comparing:
+- DPO beta schedules (`constant`, `linear_warmup`, `cosine_decay`, `kl_adaptive`) against conservative DPO (`cdpo`), IPO (`ipo`), and unregularized SFT (`sft_baseline`) baselines.
+- Side-by-side **DPO vs IPO vs SimPO vs ORPO** analytical loss and gradient dynamics across synthetic reward landscapes (`clean`, `noisy_preferences`, `length_bias_hacking`, `adversarial_overopt`), tracking Goodhart reward hacking (proxy reward climbing while true reward drops) and KL divergence collapse.
 
 Zero external runtime dependencies (Python 3.10+ standard library only).
 
@@ -24,28 +26,33 @@ Run a single schedule trajectory with full step-by-step history:
 dpo-rlhf-sim --schedule kl_adaptive --objective dpo --target-kl 0.15 --steps 20
 ```
 
-## Example Output
+Compare DPO, IPO, SimPO, and ORPO side-by-side on a synthetic reward landscape:
+
+```bash
+dpo-rlhf-sim --compare-algorithms --landscape adversarial_overopt --steps 25 --pairs 24 --seed 42
+```
+
+Run the deterministic multi-landscape stress benchmark (`<= 200ms`) and print JSON receipts:
+
+```bash
+dpo-rlhf-sim --bench
+```
+
+## Example Benchmark Receipt
 
 ```json
 {
-  "dataset_size": 24,
-  "noisy_pair_count": 4,
-  "best_by_kl_penalized_reward": "ipo-baseline",
-  "best_by_win_rate": "ipo-baseline",
-  "lowest_kl": "ipo-baseline",
-  "rankings": [
-    {
-      "name": "ipo-baseline",
-      "objective": "ipo",
-      "schedule_kind": "constant",
-      "final_beta": 0.2,
-      "final_loss": 0.0,
-      "final_win_rate": 1.0,
-      "final_kl_k3": 0.888359,
-      "final_kl_penalized_reward": 0.520048,
-      "peak_kl_penalized_reward": 0.619753,
-      "kl_target_error": 0.738359
-    }
-  ]
+  "benchmark": "dpo_vs_ipo_vs_simpo_vs_orpo",
+  "seed": 42,
+  "num_pairs_per_landscape": 48,
+  "num_steps": 25,
+  "landscapes_evaluated": 4,
+  "algorithms_evaluated": ["dpo", "ipo", "simpo", "orpo"],
+  "total_runs": 16,
+  "total_pair_steps": 19200,
+  "elapsed_ms": 120.334,
+  "pair_steps_per_sec": 159555.7,
+  "total_hacking_events": 2,
+  "total_collapse_events": 0
 }
 ```

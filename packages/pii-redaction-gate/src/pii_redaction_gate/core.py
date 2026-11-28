@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
+import json
 import math
 import re
 from collections import Counter
@@ -20,6 +22,8 @@ class PiiType(str, Enum):
     CREDIT_CARD = "CREDIT_CARD"
     PHONE = "PHONE"
     API_KEY = "API_KEY"
+    IBAN = "IBAN"
+    JWT = "JWT"
 
 
 class GateDecision(str, Enum):
@@ -31,7 +35,9 @@ class GateDecision(str, Enum):
 
 
 _TYPE_PRIORITY: dict[PiiType, int] = {
-    PiiType.API_KEY: 5,
+    PiiType.JWT: 7,
+    PiiType.API_KEY: 6,
+    PiiType.IBAN: 5,
     PiiType.EMAIL: 4,
     PiiType.CREDIT_CARD: 3,
     PiiType.SSN: 2,
@@ -64,9 +70,28 @@ _PHONE_RE = re.compile(
     r"(?!\d)"
 )
 
+_IBAN_RE = re.compile(
+    r"(?<![A-Za-z0-9])([A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]){11,30})(?![A-Za-z0-9])"
+)
+
+_JWT_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])(eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})(?![A-Za-z0-9_-])"
+)
+
 _API_KEY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("aws_access_key", re.compile(r"\b(AKIA[0-9A-Z]{16})\b")),
+    (
+        "aws_access_key",
+        re.compile(r"\b((?:AKIA|ASIA|ABIA|ACCA|AGPA|AIDA|AIPA|ANPA|ANVA|AROA)[0-9A-Z]{16})\b"),
+    ),
+    (
+        "aws_secret_access_key",
+        re.compile(
+            r"(?i)aws[_-]?secret(?:[_-]?access)?[_-]?key"
+            r"[\s:=]+['\"]?([A-Za-z0-9/+=]{40})['\"]?"
+        ),
+    ),
     ("github_token", re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,})\b")),
+    ("github_fine_grained_pat", re.compile(r"\b(github_pat_[A-Za-z0-9_]{22,255})\b")),
     ("slack_token", re.compile(r"\b(xox[baprs]-[0-9A-Za-z-]{10,})\b")),
     ("google_api_key", re.compile(r"\b(AIza[0-9A-Za-z_-]{35})\b")),
     ("prefixed_secret", re.compile(r"\b((?:sk|pk|rk)_(?:live|test|proj)_[A-Za-z0-9_-]{16,})\b")),
@@ -80,7 +105,24 @@ _API_KEY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
 )
 
-_TOKEN_RE = re.compile(r"<<PII:(EMAIL|SSN|CREDIT_CARD|PHONE|API_KEY):([0-9a-f]{6,32})>>")
+_TOKEN_RE = re.compile(
+    r"<<PII:(EMAIL|SSN|CREDIT_CARD|PHONE|API_KEY|IBAN|JWT):([0-9a-f]{6,32})>>"
+)
+
+# ISO 13616 IBAN lengths by ISO 3166-1 alpha-2 country code.
+_IBAN_COUNTRY_LENGTHS: dict[str, int] = {
+    "AD": 24, "AE": 23, "AL": 28, "AT": 20, "AZ": 28, "BA": 20, "BE": 16,
+    "BG": 22, "BH": 22, "BR": 29, "BY": 28, "CH": 21, "CR": 22, "CY": 28,
+    "CZ": 24, "DE": 22, "DK": 18, "DO": 28, "EE": 20, "ES": 24, "FI": 18,
+    "FO": 18, "FR": 27, "GB": 22, "GE": 22, "GI": 23, "GL": 18, "GR": 27,
+    "GT": 28, "HR": 21, "HU": 28, "IE": 22, "IL": 23, "IQ": 23, "IS": 26,
+    "IT": 27, "JO": 30, "KW": 30, "KZ": 20, "LB": 28, "LC": 32, "LI": 21,
+    "LT": 20, "LU": 20, "LV": 21, "MC": 27, "MD": 24, "ME": 22, "MK": 19,
+    "MR": 27, "MT": 31, "MU": 30, "NL": 18, "NO": 15, "PK": 24, "PL": 28,
+    "PS": 29, "PT": 25, "QA": 29, "RO": 24, "RS": 22, "SA": 24, "SC": 31,
+    "SE": 24, "SI": 19, "SK": 24, "SM": 27, "ST": 25, "TL": 23, "TN": 24,
+    "TR": 26, "UA": 29, "VA": 22, "VG": 24, "XK": 20,
+}
 
 
 def luhn_check(digits: str) -> bool:
@@ -118,30 +160,84 @@ def _is_valid_ssn_parts(area: str, group: str, serial: str) -> bool:
     return True
 
 
-def _has_known_card_prefix(digits: str) -> bool:
-    """Check whether card digits start with a standard payment network prefix."""
+def iban_check(value: str) -> bool:
+    """Return True if value is a valid ISO 13616 IBAN passing Mod-97-10."""
+    compact = "".join(ch for ch in value if ch not in (" ", "-")).upper()
+    if len(compact) < 15 or len(compact) > 34 or not compact.isalnum():
+        return False
+    country = compact[:2]
+    expected_len = _IBAN_COUNTRY_LENGTHS.get(country)
+    if expected_len is None or len(compact) != expected_len:
+        return False
+    if not compact[2:4].isdigit():
+        return False
+    rearranged = compact[4:] + compact[:4]
+    remainder = 0
+    for ch in rearranged:
+        if ch.isdigit():
+            remainder = (remainder * 10 + int(ch)) % 97
+        else:
+            num = ord(ch) - 55  # 'A' -> 10 .. 'Z' -> 35
+            remainder = (remainder * 100 + num) % 97
+    return remainder == 1
+
+
+def is_valid_jwt(token: str) -> bool:
+    """Return True if token is a structurally valid 3-segment JSON Web Token."""
+    parts = token.split(".")
+    if len(parts) != 3:
+        return False
+    header_b64, payload_b64, sig_b64 = parts
+    if not (header_b64 and payload_b64 and len(sig_b64) >= 8):
+        return False
+    try:
+        header_raw = base64.urlsafe_b64decode(header_b64 + "=" * (-len(header_b64) % 4))
+        payload_raw = base64.urlsafe_b64decode(payload_b64 + "=" * (-len(payload_b64) % 4))
+        header = json.loads(header_raw.decode("utf-8"))
+        payload = json.loads(payload_raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return False
+    return (
+        isinstance(header, dict)
+        and isinstance(payload, dict)
+        and isinstance(header.get("alg"), str)
+        and bool(header["alg"].strip())
+    )
+
+
+def card_network(digits: str) -> str | None:
+    """Identify the payment card network for a digit string, or None if unknown."""
+    if not digits.isdigit():
+        return None
     if digits.startswith("4") and len(digits) in (13, 16, 19):
-        return True
+        return "visa"
     if len(digits) == 16:
         p2 = int(digits[:2])
         p4 = int(digits[:4])
         if 51 <= p2 <= 55 or 2221 <= p4 <= 2720:
-            return True
+            return "mastercard"
     if len(digits) == 15 and digits[:2] in ("34", "37"):
-        return True
+        return "amex"
     if len(digits) in (16, 19) and (
         digits.startswith("6011")
         or digits.startswith("65")
         or 644 <= int(digits[:3]) <= 649
     ):
-        return True
+        return "discover"
     if len(digits) == 14 and (
         digits[:2] in ("36", "38") or 300 <= int(digits[:3]) <= 305
     ):
-        return True
+        return "diners"
     if len(digits) == 16 and 3528 <= int(digits[:4]) <= 3589:
-        return True
-    return False
+        return "jcb"
+    if 16 <= len(digits) <= 19 and digits.startswith("62"):
+        return "unionpay"
+    return None
+
+
+def _has_known_card_prefix(digits: str) -> bool:
+    """Check whether card digits start with a standard payment network prefix."""
+    return card_network(digits) is not None
 
 
 def _canonicalize(pii_type: PiiType, raw_value: str) -> str:
@@ -150,6 +246,8 @@ def _canonicalize(pii_type: PiiType, raw_value: str) -> str:
         return raw_value.strip().lower()
     if pii_type in (PiiType.SSN, PiiType.CREDIT_CARD, PiiType.PHONE):
         return "".join(ch for ch in raw_value if ch.isdigit())
+    if pii_type == PiiType.IBAN:
+        return "".join(ch for ch in raw_value if ch.isalnum()).upper()
     return raw_value.strip()
 
 
@@ -164,6 +262,8 @@ class GatePolicy:
         PiiType.CREDIT_CARD,
         PiiType.PHONE,
         PiiType.API_KEY,
+        PiiType.IBAN,
+        PiiType.JWT,
     )
     mode: Literal["pseudonymize", "mask"] = "pseudonymize"
     block_on_types: tuple[PiiType, ...] = ()
@@ -307,8 +407,12 @@ class PiiRedactionGate:
         enabled = set(self.policy.enabled_types)
         candidates: list[PiiMatch] = []
 
+        if PiiType.JWT in enabled:
+            candidates.extend(self._scan_jwts(text))
         if PiiType.API_KEY in enabled:
             candidates.extend(self._scan_api_keys(text))
+        if PiiType.IBAN in enabled:
+            candidates.extend(self._scan_ibans(text))
         if PiiType.EMAIL in enabled:
             candidates.extend(self._scan_emails(text))
         if PiiType.CREDIT_CARD in enabled:
@@ -470,12 +574,50 @@ class PiiRedactionGate:
             )
         return results
 
+    def _scan_ibans(self, text: str) -> list[PiiMatch]:
+        results: list[PiiMatch] = []
+        for m in _IBAN_RE.finditer(text):
+            val = m.group(1)
+            if not iban_check(val):
+                continue
+            results.append(
+                PiiMatch(
+                    pii_type=PiiType.IBAN,
+                    start=m.start(1),
+                    end=m.end(1),
+                    value=val,
+                    token=self.make_token(PiiType.IBAN, val),
+                    rule="iban_iso13616_mod97",
+                    confidence=0.99,
+                )
+            )
+        return results
+
+    def _scan_jwts(self, text: str) -> list[PiiMatch]:
+        results: list[PiiMatch] = []
+        for m in _JWT_RE.finditer(text):
+            val = m.group(1)
+            if not is_valid_jwt(val):
+                continue
+            results.append(
+                PiiMatch(
+                    pii_type=PiiType.JWT,
+                    start=m.start(1),
+                    end=m.end(1),
+                    value=val,
+                    token=self.make_token(PiiType.JWT, val),
+                    rule="jwt_rfc7519_validated",
+                    confidence=0.99,
+                )
+            )
+        return results
+
     def _scan_api_keys(self, text: str) -> list[PiiMatch]:
         results: list[PiiMatch] = []
         for rule_name, pattern in _API_KEY_PATTERNS:
             for m in pattern.finditer(text):
                 val = m.group(1)
-                if rule_name == "labeled_secret":
+                if rule_name in ("labeled_secret", "aws_secret_access_key"):
                     if shannon_entropy(val) < self.policy.min_labeled_secret_entropy:
                         continue
                 results.append(

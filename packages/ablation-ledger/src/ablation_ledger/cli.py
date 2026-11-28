@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .core import AblationLedger, BudgetSpec, RunRecord
+from .extensions import apply_holm_bonferroni, render_ablation_table, run_benchmark
 
 
 def build_demo_ledger() -> AblationLedger:
@@ -95,6 +96,22 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON ledger file to audit.",
     )
+    group.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and emit JSON receipts.",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("json", "markdown", "latex"),
+        default="json",
+        help="Output format for --demo/--input reports (default: json).",
+    )
+    parser.add_argument(
+        "--holm",
+        action="store_true",
+        help="Apply Holm-Bonferroni multiple-comparison correction to --demo/--input reports.",
+    )
     parser.add_argument(
         "--indent",
         type=int,
@@ -108,6 +125,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=args.indent, allow_nan=False))
+        return 0
+
     if args.demo:
         ledger = build_demo_ledger()
     else:
@@ -115,7 +137,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         ledger = AblationLedger.from_dict(raw)
 
     report = ledger.evaluate()
-    print(json.dumps(report.to_dict(), indent=args.indent, allow_nan=False))
+    holm = apply_holm_bonferroni(report) if args.holm else None
+
+    if args.format == "json":
+        payload = report.to_dict()
+        if holm is not None:
+            payload["holm_bonferroni"] = holm.to_dict()
+        print(json.dumps(payload, indent=args.indent, allow_nan=False))
+    else:
+        print(render_ablation_table(report, fmt=args.format, holm=holm))
     return 0
 
 

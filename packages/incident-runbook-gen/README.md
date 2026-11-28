@@ -1,6 +1,14 @@
 # incident-runbook-gen
 
-Zero-dependency Python library and CLI that classifies AI incident severity and generates deterministic response packets with rollback steps, escalation chains, evidence checklists, and communications templates.
+Zero-dependency Python library and CLI that classifies AI incident severity, generates deterministic response packets, tracks MTTR timelines, verifies rollback command safety, drafts 5-Whys postmortems, and computes regulator-notification SLA countdowns.
+
+## Capabilities
+
+- **Severity & Packet Generation**: Deterministic risk scoring (`SEV1`–`SEV4`), rollback playbooks, tiered escalation chains, evidence checklists, and internal/external communications templates.
+- **MTTR Timeline Tracker** (`MTTRTimelineTracker`, `aggregate_mttr`): Tracks lifecycle milestones (`detected` -> `acknowledged` -> `contained` -> `mitigated` -> `resolved`), enforces monotonic timestamps relative to detection, computes MTTA/MTTC/MTTR, and flags ack/mitigation SLA breaches.
+- **Rollback-Command Safety Verifier** (`verify_rollback_command`, `verify_rollback_plan`): Statically checks rollback commands for destructive DDL/filesystem/cluster patterns, shell injection chains, and missing safety flags, enforcing dual-control and production blocks.
+- **Postmortem 5-Whys Generator** (`generate_five_whys`): Produces structured 5-step causal chains, root-cause statements, and prioritized preventive action items tailored to all 8 AI failure modes in JSON or Markdown.
+- **Regulator-Notification SLA Countdowns** (`compute_regulator_countdowns`): Computes exact UTC deadlines, remaining minutes, and urgency status (`on_track`, `urgent`, `overdue`, `not_applicable`) for `GDPR`, `NIS2`, `EU_AI_ACT`, `SEC_8K`, `HIPAA`, `CCPA`, `SOC2`, and `PCI_DSS`.
 
 ## Install
 
@@ -16,11 +24,17 @@ Run the built-in production scenario:
 incident-runbook-gen --demo
 ```
 
-Generate a packet from a JSON incident file (in `json` or `markdown` format):
+Generate a packet from a JSON incident file (`json` or `markdown` format):
 
 ```bash
 incident-runbook-gen --input incident.json --format json
 incident-runbook-gen --input incident.json --format markdown
+```
+
+Run the deterministic scale/stress benchmark and print JSON receipts:
+
+```bash
+incident-runbook-gen --bench
 ```
 
 ## Example Output

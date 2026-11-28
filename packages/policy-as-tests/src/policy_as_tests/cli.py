@@ -15,6 +15,7 @@ from .core import (
     load_suite_from_json,
     load_waivers_from_dict,
 )
+from .extensions import export_sarif_json, run_benchmark
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -28,9 +29,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run the built-in AI release governance demo and print a JSON report.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic scale/stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
         "--failing",
         action="store_true",
         help="With --demo, evaluate a failing release evidence payload.",
+    )
+    parser.add_argument(
+        "--sarif",
+        action="store_true",
+        help="With --demo, emit GitHub Actions SARIF 2.1.0 JSON instead of the default report.",
     )
     parser.add_argument(
         "--release-id",
@@ -73,6 +84,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional ISO-8601 UTC timestamp for deterministic waiver checks.",
     )
+    eval_parser.add_argument(
+        "--sarif",
+        action="store_true",
+        help="Emit GitHub Actions SARIF 2.1.0 JSON instead of the default gate report.",
+    )
     return parser
 
 
@@ -81,6 +97,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            receipts = run_benchmark()
+            print(json.dumps(receipts, indent=2))
+            return 0
+
         if args.demo:
             suite = build_demo_suite()
             payload = build_demo_payload(failing=args.failing)
@@ -90,7 +111,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 release_id=args.release_id,
                 evaluated_at=args.evaluated_at or "2026-11-28T00:00:00Z",
             )
-            print(report.to_json())
+            if args.sarif:
+                print(export_sarif_json(report))
+            else:
+                print(report.to_json())
             return report.exit_code
 
         if args.command == "evaluate":
@@ -111,7 +135,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 waivers=waivers,
                 evaluated_at=args.evaluated_at,
             )
-            print(report.to_json())
+            if args.sarif:
+                print(export_sarif_json(report, artifact_uri=str(args.input)))
+            else:
+                print(report.to_json())
             return report.exit_code
 
         parser.print_help()

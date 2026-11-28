@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab09",
+  "chapter": 9,
+  "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+  "title": "Sim-to-Real Field Failure on Stale Sensor Telemetry",
+  "incident": "A manipulation policy ignored 400ms camera frame drops and exceeded edge thermal TDP limits during continuous operation.",
+  "packages": [
+    "sensor-fault-abort",
+    "sim2real-envelope",
+    "edge-thermal-budget"
+  ]
+}

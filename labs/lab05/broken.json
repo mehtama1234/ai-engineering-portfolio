@@ -1,0 +1,5 @@
+{
+  "benchmark_overlap_pct": 18.0,
+  "length_bias_pct": 74.0,
+  "budget_matched_baseline": false
+}

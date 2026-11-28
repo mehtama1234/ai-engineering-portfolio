@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-judge-calib"
+version = "0.1.0"
+description = "Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+llm-judge-calib = "llm_judge_calib.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

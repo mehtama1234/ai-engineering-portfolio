@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idempotent-runner"
+version = "0.1.0"
+description = "Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+idempotent-runner = "idempotent_runner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

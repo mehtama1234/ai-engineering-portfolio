@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bio-assay-loop"
+version = "0.1.0"
+description = "Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+bio-assay-loop = "bio_assay_loop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

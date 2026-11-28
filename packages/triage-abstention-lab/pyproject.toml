@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triage-abstention-lab"
+version = "0.1.0"
+description = "Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+triage-abstention-lab = "triage_abstention_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

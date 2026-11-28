@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synth-data-filter"
+version = "0.1.0"
+description = "Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+synth-data-filter = "synth_data_filter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drift-sentinel"
+version = "0.1.0"
+description = "Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "AI Jobs Monorepo Factory" }
+]
+dependencies = []
+
+[project.scripts]
+drift-sentinel = "drift_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

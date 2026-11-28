@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 05: Post-Training &amp; ML Research Engineer — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a is-on">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:12px;">
+            <span class="ev-pill ev-pill--ink">Chapter 05 of 10</span>
+            <span class="ev-pill ev-pill--rust">T05</span>
+            <span class="ev-pill">Post-Training &amp; ML Research Engineer</span>
+          </div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Shaping Behavior: Frontier Model Training &amp; Post-Training</h1>
+          <p class="sd-lead">When does fine-tuning or preference optimization actually beat prompting, and how do you prove it?</p>
+          <section class="sd-sec"><svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter 05 4-Beat Conceptual Arc">
+  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER 05 · POST-TRAINING &amp; ML RESEARCH ENGINEER</text>
+  <g transform="translate(24,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
+  </g>
+  <g transform="translate(254,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
+  </g>
+  <g transform="translate(484,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
+  </g>
+  <g transform="translate(714,54)">
+    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
+  </g>
+</svg></section>
+          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack"><article class="beat"><div class="beat__head"><span class="ev-pill">01 · The Problem</span></div><h3>A pre-trained model predicts likely text, not the behavior your product needs</h3><p>Pre-training teaches a language model statistical patterns across trillions of tokens, which builds broad world knowledge and reasoning capacity. It does not teach the model to follow a strict JSON schema, refuse unsafe medical dosing advice, or stay concise under a 400-millisecond latency budget. Teams first try prompting—writing instructions and few-shot examples inside the input context—because prompts can be changed in minutes without touching model weights. That works until prompts grow to thousands of tokens, drive up per-request cost and latency, or still fail on edge cases where the base model&#x27;s default habits override the instructions. Post-training—supervised fine-tuning (SFT, training on curated input-output demonstrations) and preference optimization such as Direct Preference Optimization (DPO) or Reinforcement Learning from Human Feedback (RLHF)—exists to bake those behavioral rules directly into the weights. The core engineering question is not how to run a training job, but when changing the weights genuinely outperforms a well-engineered prompt and how to prove the gain is real.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">02 · Why the Obvious Shortcut Fails</span></div><h3>Training on unverified preference dumps optimizes proxies while quietly eroding real quality</h3><p>The common shortcut is to generate tens of thousands of candidate answers from a larger model, label the winners with an automated judge, and fine-tune until training loss or reward score looks strong. This fails in four predictable ways. First, length and style bias: automated judges and rushed annotators routinely prefer longer, more polite answers even when they are factually wrong, teaching the model to pad responses instead of solving the task. Second, synthetic collapse: filtering synthetic data only by a model&#x27;s own confidence score creates repetitive phrasing and magnifies subtle errors across iterations. Third, evaluation leakage: when training examples share near-duplicate prompts or phrasing with the benchmark, validation scores jump because the model memorized the test rather than learned a skill. Fourth, catastrophic forgetting: pushing weights too far to satisfy a narrow preference dataset degrades general reasoning, coding, or refusal calibration on inputs outside the training slice.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">03 · The Mechanism</span></div><h3>Disciplined post-training pairs strict data auditing with KL-bounded updates and controlled ablations</h3><p>Reliable post-training treats data curation, optimization constraints, and measurement as one closed loop. First, audit preference pairs before training: measure annotator agreement, flag pairs where the chosen response is simply longer or more verbose, and drop ambiguous ties (`pref-pair-auditor`). Second, filter synthetic training data using deterministic verifiers—unit tests, schema parsers, or math checkers—and deduplicate near-identical samples so the dataset keeps behavioral diversity (`synth-data-filter`). Third, scan every training split against every held-out evaluation set for n-gram and semantic overlap, quarantining contaminated items before a single gradient step runs (`leakage-detector`). Fourth, run preference optimization with an explicit KL-divergence penalty—a mathematical leash that measures how far the updated model&#x27;s token probabilities drift from the reference model—so reward gains do not trigger reward hacking or forgetting (`dpo-rlhf-sim`). Finally, record every dataset version, hyperparameter, prompt baseline, and paired evaluation metric in an append-only experiment ledger (`ablation-ledger`) so every weight update must beat a tuned prompt baseline on clean, held-out slices.</p></article><article class="beat beat--limit"><div class="beat__head"><span class="ev-pill ev-pill--rust">04 · Where Proof Stops</span></div><h3>Clean offline wins still leave blind spots in live multi-turn behavior</h3><p>Even a leak-free, well-audited post-training pipeline cannot prove everything before deployment. Offline preference accuracy measures whether a model ranks two static responses the way annotators did; it does not directly measure whether users complete their task faster in live multi-turn conversations. Reward models are finite approximations of human judgment, so under Goodhart&#x27;s Law—when a measure becomes a target, it ceases to be a good measure—pushing optimization too hard against any fixed reward model eventually exploits its blind spots. Static test suites also under-sample adversarial user phrasing, long-horizon sycophancy (agreeing with a user&#x27;s false premise across several turns), and gradual shifts in production traffic. Proof in post-training therefore stops at a bounded claim: the updated weights outperform the prompt baseline on verified, uncontaminated slices under known latency and cost constraints, and must be paired with staged rollouts and live outcome monitoring.</p></article></div></section>
+          <section class="sd-sec"><h2>Shortcut vs. Mechanism</h2><div class="vs-grid"><div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>Scrape 50,000 AI-Judged Pairs and Fine-Tune Until Reward Peaks</h3><p>Generate bulk synthetic pairs, rely on an LLM judge without checking length or position bias, skip train/test overlap scans, and ship the checkpoint with the highest reward-model score—without ever benchmarking against a tuned few-shot prompt or tracking general capability regressions.</p></div><div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>Audited Pairs, Verifier-Filtered Data, KL-Bounded Updates, and Paired Ablation Ledgers</h3><p>Audit preference pairs for noise and verbosity bias (`pref-pair-auditor`), keep only verifier-checked and diverse synthetic examples (`synth-data-filter`), strip contaminated test overlaps (`leakage-detector`), constrain policy drift with a tuned KL penalty (`dpo-rlhf-sim`), and require every candidate checkpoint to beat a tuned prompt baseline in an immutable experiment ledger (`ablation-ledger`).</p></div></div></section>
+          <section class="sd-sec"><div class="sd-card"><h3>Worked Numerical Example: Prompted 70B Model vs. DPO-Tuned 8B Model on Production Ticket Extraction</h3><p>A support platform extracts structured fields from incoming customer tickets. The evaluation set has 1,000 held-out tickets checked by a deterministic JSON schema and field-match verifier. The current baseline is a 70B model using a 1,200-token few-shot prompt: 88.0% exact accuracy, 1.40s median latency, and $0.90 per 1,000 requests. The team wants to replace it with a DPO-tuned 8B model using a 180-token system prompt ($0.14 per 1,000 requests, 0.32s median latency). They start with 14,000 raw preference pairs and a one-time post-training, auditing, and evaluation budget of $1,850.</p><pre class="sd-code">1) Unaudited shortcut run: Fine-tuning on all 14,000 raw pairs scores 93.4% on the initial internal test set. Running `leakage-detector` reveals 700 near-duplicate tickets shared between train and test; once removed, true held-out accuracy collapses to 81.2%—6.8 percentage points worse than the 70B prompt baseline, largely because `pref-pair-auditor` shows 3,200 pairs rewarded verbose explanations that broke strict JSON formatting.
+2) Audited mechanism run: Dropping the 3,200 biased/noisy pairs, 4,100 low-diversity synthetic duplicates (`synth-data-filter`), and 700 leaked items leaves 6,000 clean pairs. Training the 8B model with DPO (`beta = 0.1` KL penalty in `dpo-rlhf-sim`) and logging the comparison in `ablation-ledger` yields 90.6% exact accuracy on the clean 1,000-ticket set (+2.6 percentage points over the 70B prompt baseline; 95% bootstrap confidence interval [+1.1, +4.1]).
+3) Break-even economics: Serving savings are $0.90 - $0.14 = $0.76 per 1,000 requests. Dividing the $1,850 one-time post-training cost by $0.76 per 1,000 requests gives 2,434.2 thousand requests (~2.43 million tickets) to break even.</pre><p><strong>Takeaway:</strong> Post-training beat prompting here only after data auditing removed 57% of the raw pairs and leakage detection exposed a fake 12.2-point gain. Even with a genuine +2.6-point accuracy lift and 4.4x lower latency, the business case still depends on volume: below ~2.43 million tickets, the prompted 70B model is cheaper; above that threshold, the DPO-tuned 8B model wins on accuracy, speed, and unit cost.</p></div></section>
+          <section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "Held-Out Win Rate vs. Preference Data Hygiene (%)", "axisLabel": "Human-verified win rate (%)", "unit": "%", "items": [{"label": "Raw synthetic (unfiltered)", "value": 48}, {"label": "Length-biased pairs", "value": 55}, {"label": "Deduplicated pairs", "value": 71}, {"label": "Audited + leakage-checked pairs", "value": 84, "em": true}]}</script></figure></section>
+          <section class="sd-sec">
+            <h2>5 Standalone Packages for This Profile</h2>
+            <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">pref-pair-auditor</span><span class="ev-pill">done</span></div><p>Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.</p><pre class="sd-code">PYTHONPATH=packages/pref-pair-auditor/src python3 -m pref_pair_auditor.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">dpo-rlhf-sim</span><span class="ev-pill">done</span></div><p>Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines.</p><pre class="sd-code">PYTHONPATH=packages/dpo-rlhf-sim/src python3 -m dpo_rlhf_sim.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">synth-data-filter</span><span class="ev-pill">done</span></div><p>Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams.</p><pre class="sd-code">PYTHONPATH=packages/synth-data-filter/src python3 -m synth_data_filter.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">leakage-detector</span><span class="ev-pill">done</span></div><p>N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks.</p><pre class="sd-code">PYTHONPATH=packages/leakage-detector/src python3 -m leakage_detector.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">ablation-ledger</span><span class="ev-pill">done</span></div><p>Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks.</p><pre class="sd-code">PYTHONPATH=packages/ablation-ledger/src python3 -m ablation_ledger.cli --help</pre></article></div>
+          </section>
+          <section class="sd-sec">
+            <details class="sd-card">
+              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
+              <div style="margin-top:12px;">
+                <h3>Counterevidence</h3><ul><li>When task instructions or product policies change weekly, a tuned prompt on a stronger general model often beats a fine-tuned model because weight updates incur retraining, red-teaming, and regression-testing lag on every policy edit.</li><li>On low-volume workflows (fewer than a few hundred thousand requests per quarter), the engineering, data-curation, and evaluation cost of post-training rarely recovers the per-token serving savings over few-shot prompting.</li><li>Aggressive preference optimization without a strong KL penalty or general-capability replay mix frequently raises win rates on style benchmarks while lowering exact-match accuracy on math, code execution, or strict tool-call schemas.</li></ul>
+                <h3>Open Questions</h3><ul><li>How can post-training teams detect subtle reward hacking and multi-turn sycophancy automatically before a checkpoint reaches live users, without relying on another fallible LLM judge?</li><li>What is the minimal ratio of human-verified data to verifier-checked synthetic data needed to prevent model collapse across repeated post-training generations?</li><li>When should teams invest in on-policy reinforcement learning with verifiable rewards (RLVR) instead of offline preference optimization like DPO, given the higher compute and infrastructure complexity of online rollouts?</li></ul>
+              </div>
+            </details>
+          </section>
+          <nav class="sd-ch-nav" aria-label="Chapter navigation"><a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="chapter-04.html">← Chapter 04</a><a class="sd-btn sd-btn--rust" href="chapter-06.html">Chapter 06 →</a></nav>
+        </main>
+        
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

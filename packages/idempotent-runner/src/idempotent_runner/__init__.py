@@ -1,0 +1,50 @@
+"""Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs."""
+
+from .core import (
+    AttemptRecord,
+    Clock,
+    ExecutionRecord,
+    ExecutionResult,
+    IdempotencyConflictError,
+    IdempotentRunner,
+    IdempotentRunnerError,
+    InMemoryStore,
+    JsonFileStore,
+    MaxRetriesExceededError,
+    PermanentToolError,
+    ReplayEvent,
+    ReplayLog,
+    RetryPolicy,
+    SystemClock,
+    TransientToolError,
+    VirtualClock,
+    canonical_json,
+    compute_idempotency_key,
+    compute_payload_hash,
+)
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "__version__",
+    "AttemptRecord",
+    "Clock",
+    "ExecutionRecord",
+    "ExecutionResult",
+    "IdempotencyConflictError",
+    "IdempotentRunner",
+    "IdempotentRunnerError",
+    "InMemoryStore",
+    "JsonFileStore",
+    "MaxRetriesExceededError",
+    "PermanentToolError",
+    "ReplayEvent",
+    "ReplayLog",
+    "RetryPolicy",
+    "SystemClock",
+    "TransientToolError",
+    "VirtualClock",
+    "canonical_json",
+    "compute_idempotency_key",
+    "compute_payload_hash",
+]

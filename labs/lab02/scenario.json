@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab02",
+  "chapter": 2,
+  "profile": "AI Data & Retrieval Engineer",
+  "title": "Stale Revoked Policy Document Cited in Production RAG",
+  "incident": "After a policy update, the retriever kept returning deleted v1 chunks because tombstones were ignored and citation verification was disabled.",
+  "packages": [
+    "chunk-provenance",
+    "citation-verifier",
+    "hybrid-rag-eval"
+  ]
+}

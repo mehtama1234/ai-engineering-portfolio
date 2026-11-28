@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-contract-lint"
+version = "0.1.0"
+description = "Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tool-contract-lint = "tool_contract_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

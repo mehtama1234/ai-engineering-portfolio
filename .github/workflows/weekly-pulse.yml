@@ -1,0 +1,56 @@
+name: Weekly Unpaid AI Hiring Pulse
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unpaid 50-company matched-panel ATS cycle
+        run: |
+          CYCLE_ID="weekly-$(date -u +%Y-%m-%d)"
+          python3 scripts/run_cycle.py \
+            --config config/matched-panel.json \
+            --cycle-id "$CYCLE_ID" \
+            --export
+
+      - name: Recompute Longitudinal Market Pulse & rebuild site
+        run: |
+          PYTHONPATH=src python3 -m ai_jobs.market_pulse
+          python3 experiments/run_all.py
+          python3 experiments/live_benchmark_lab.py --mode local-server
+          python3 scripts/build_site.py
+
+      - name: Open automated Pulse PR if data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet data/canonical/ reports/ site/; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          BRANCH="auto/weekly-pulse-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/canonical/expansion.sqlite reports/canonical-expansion-index.json reports/canonical-expansion-synthesis.md reports/market-pulse.json reports/market-pulse.md site/
+          git commit -m "chore(pulse): weekly 50-company matched-panel refresh ($(date -u +%Y-%m-%d))"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Weekly AI Hiring Pulse ($(date -u +%Y-%m-%d))" \
+            --body "Automated unpaid 50-company matched-panel refresh via \`scripts/run_cycle.py\` and \`ai_jobs.market_pulse\`."

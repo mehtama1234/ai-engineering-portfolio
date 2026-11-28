@@ -1,0 +1,308 @@
+{
+  "contract": "ai-jobs.matched-panel.v1",
+  "panel_size": 50,
+  "cadence": "weekly",
+  "permission_boundary": "Unpaid official public ATS APIs only (Greenhouse, Ashby, Lever).",
+  "sources": [
+    {
+      "company": "Motive",
+      "provider": "greenhouse",
+      "board": "gomotive",
+      "theme_id": "T11"
+    },
+    {
+      "company": "Tenstorrent",
+      "provider": "greenhouse",
+      "board": "tenstorrent",
+      "theme_id": "T08"
+    },
+    {
+      "company": "OpenAI",
+      "provider": "ashby",
+      "board": "openai",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Figure AI",
+      "provider": "greenhouse",
+      "board": "figureai",
+      "theme_id": "T07"
+    },
+    {
+      "company": "Apptronik",
+      "provider": "greenhouse",
+      "board": "apptronik",
+      "theme_id": "T07"
+    },
+    {
+      "company": "Cohere",
+      "provider": "ashby",
+      "board": "cohere",
+      "theme_id": "T05"
+    },
+    {
+      "company": "Anthropic",
+      "provider": "greenhouse",
+      "board": "anthropic",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Suno",
+      "provider": "ashby",
+      "board": "suno",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Harvey",
+      "provider": "ashby",
+      "board": "harvey",
+      "theme_id": "T15"
+    },
+    {
+      "company": "Etched",
+      "provider": "ashby",
+      "board": "Etched",
+      "theme_id": "T08"
+    },
+    {
+      "company": "Writer",
+      "provider": "ashby",
+      "board": "WRITER",
+      "theme_id": "T03"
+    },
+    {
+      "company": "Reflection AI",
+      "provider": "ashby",
+      "board": "reflectionai",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Chainguard",
+      "provider": "greenhouse",
+      "board": "chainguard",
+      "theme_id": "T03"
+    },
+    {
+      "company": "Isomorphic Labs",
+      "provider": "greenhouse",
+      "board": "isomorphiclabs",
+      "theme_id": "T09"
+    },
+    {
+      "company": "Lambda",
+      "provider": "ashby",
+      "board": "Lambda",
+      "theme_id": "T04"
+    },
+    {
+      "company": "Sierra",
+      "provider": "ashby",
+      "board": "Sierra",
+      "theme_id": "T11"
+    },
+    {
+      "company": "Physical Intelligence",
+      "provider": "ashby",
+      "board": "physicalintelligence",
+      "theme_id": "T11"
+    },
+    {
+      "company": "LangChain",
+      "provider": "ashby",
+      "board": "langchain",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Scale AI",
+      "provider": "greenhouse",
+      "board": "scaleai",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Cognition",
+      "provider": "ashby",
+      "board": "cognition",
+      "theme_id": "T06"
+    },
+    {
+      "company": "ANYbotics",
+      "provider": "lever",
+      "board": "anybotics",
+      "theme_id": "T13"
+    },
+    {
+      "company": "Modal",
+      "provider": "ashby",
+      "board": "modal",
+      "theme_id": "T04"
+    },
+    {
+      "company": "Flexport",
+      "provider": "greenhouse",
+      "board": "flexport",
+      "theme_id": "T15"
+    },
+    {
+      "company": "Drata",
+      "provider": "ashby",
+      "board": "drata",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Intercom",
+      "provider": "greenhouse",
+      "board": "intercom",
+      "theme_id": "T11"
+    },
+    {
+      "company": "Arize AI",
+      "provider": "greenhouse",
+      "board": "arizeai",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Pinecone",
+      "provider": "ashby",
+      "board": "pinecone",
+      "theme_id": "T02"
+    },
+    {
+      "company": "Anyscale",
+      "provider": "ashby",
+      "board": "anyscale",
+      "theme_id": "T04"
+    },
+    {
+      "company": "Abridge",
+      "provider": "ashby",
+      "board": "Abridge",
+      "theme_id": "T10"
+    },
+    {
+      "company": "Braintrust",
+      "provider": "ashby",
+      "board": "Braintrust",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Poolside",
+      "provider": "ashby",
+      "board": "poolside",
+      "theme_id": "T04"
+    },
+    {
+      "company": "OneTrust",
+      "provider": "greenhouse",
+      "board": "onetrust",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Replit",
+      "provider": "ashby",
+      "board": "replit",
+      "theme_id": "T03"
+    },
+    {
+      "company": "WitnessAI",
+      "provider": "ashby",
+      "board": "witnessai",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Nabla",
+      "provider": "ashby",
+      "board": "nabla",
+      "theme_id": "T10"
+    },
+    {
+      "company": "LanceDB",
+      "provider": "ashby",
+      "board": "lancedb",
+      "theme_id": "T12"
+    },
+    {
+      "company": "Jua.ai",
+      "provider": "ashby",
+      "board": "jua",
+      "theme_id": "T13"
+    },
+    {
+      "company": "Ambience Healthcare",
+      "provider": "ashby",
+      "board": "ambiencehealthcare",
+      "theme_id": "T10"
+    },
+    {
+      "company": "Unstructured Technologies",
+      "provider": "ashby",
+      "board": "unstructured",
+      "theme_id": "T15"
+    },
+    {
+      "company": "1X",
+      "provider": "ashby",
+      "board": "1x",
+      "theme_id": "T07"
+    },
+    {
+      "company": "Trilogy Federal",
+      "provider": "lever",
+      "board": "TrilogyFederal",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Hippocratic AI",
+      "provider": "ashby",
+      "board": "Hippocratic%20AI",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Plaid",
+      "provider": "ashby",
+      "board": "plaid",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Redpine",
+      "provider": "ashby",
+      "board": "redpine",
+      "theme_id": "T02"
+    },
+    {
+      "company": "Sardine",
+      "provider": "ashby",
+      "board": "sardine",
+      "theme_id": "T01"
+    },
+    {
+      "company": "Cursor",
+      "provider": "ashby",
+      "board": "cursor",
+      "theme_id": "T03"
+    },
+    {
+      "company": "Factory",
+      "provider": "ashby",
+      "board": "factory",
+      "theme_id": "T03"
+    },
+    {
+      "company": "Norm",
+      "provider": "ashby",
+      "board": "norm",
+      "theme_id": "T06"
+    },
+    {
+      "company": "Parallel Web Systems",
+      "provider": "ashby",
+      "board": "parallel",
+      "theme_id": "T02"
+    },
+    {
+      "company": "PolyAI",
+      "provider": "greenhouse",
+      "board": "polyai",
+      "theme_id": "T03"
+    }
+  ]
+}

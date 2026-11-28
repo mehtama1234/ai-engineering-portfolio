@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serving-cost-model"
+version = "0.1.0"
+description = "Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+serving-cost-model = "serving_cost_model.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

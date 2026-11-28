@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-gate"
+version = "0.1.0"
+description = "Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+eval-gate = "eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

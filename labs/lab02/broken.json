@@ -1,0 +1,6 @@
+{
+  "tombstone_enforced": false,
+  "tenant_isolated": false,
+  "citation_overlap_min": 0.15,
+  "hybrid_rrf": false
+}

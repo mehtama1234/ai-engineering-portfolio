@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab06",
+  "chapter": 6,
+  "profile": "AI Security, Safety & Governance Engineer",
+  "title": "Indirect Prompt Injection Exfiltrates Customer PII",
+  "incident": "Untrusted document text bypassed system instructions and leaked unredacted customer emails because no boundary shield or PII gate ran in CI.",
+  "packages": [
+    "prompt-inject-shield",
+    "pii-redaction-gate",
+    "policy-as-tests"
+  ]
+}

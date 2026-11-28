@@ -1,0 +1,6 @@
+{
+  "boundary_shield_enabled": true,
+  "pii_redaction_enabled": true,
+  "policy_ci_gate": true,
+  "review_expired": false
+}

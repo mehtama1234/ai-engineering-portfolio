@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pref-pair-auditor"
+version = "0.1.0"
+description = "Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pref-pair-auditor = "pref_pair_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

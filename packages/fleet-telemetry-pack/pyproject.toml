@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleet-telemetry-pack"
+version = "0.1.0"
+description = "Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+fleet-telemetry-pack = "fleet_telemetry_pack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

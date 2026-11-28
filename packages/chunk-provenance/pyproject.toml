@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chunk-provenance"
+version = "0.1.0"
+description = "Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+chunk-provenance = "chunk_provenance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

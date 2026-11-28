@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "policy-as-tests"
+version = "0.1.0"
+description = "Declarative governance rule engine turning compliance policies into pass/fail CI release checks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "ai-jobs contributors" }
+]
+dependencies = []
+
+[project.scripts]
+policy-as-tests = "policy_as_tests.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

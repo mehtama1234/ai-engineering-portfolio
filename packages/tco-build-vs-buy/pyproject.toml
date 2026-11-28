@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tco-build-vs-buy"
+version = "0.1.0"
+description = "12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tco-build-vs-buy = "tco_build_vs_buy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

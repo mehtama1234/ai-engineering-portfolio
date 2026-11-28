@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-tradeoff-lab"
+version = "0.1.0"
+description = "Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+quant-tradeoff-lab = "quant_tradeoff_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

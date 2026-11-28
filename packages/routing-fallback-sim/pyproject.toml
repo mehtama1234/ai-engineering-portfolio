@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routing-fallback-sim"
+version = "0.1.0"
+description = "Multi-tier model router simulator with circuit breakers, latency SLOs, and cost-aware fallback cascades."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+routing-fallback-sim = "routing_fallback_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

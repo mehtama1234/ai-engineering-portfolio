@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grid-forecast-dispatch"
+version = "0.1.0"
+description = "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+grid-forecast-dispatch = "grid_forecast_dispatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

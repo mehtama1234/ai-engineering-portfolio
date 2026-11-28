@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv-cache-planner"
+version = "0.1.0"
+description = "Compute exact KV-cache memory footprints across GQA/MQA/MLA, sequence lengths, precisions, and batch sizes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+kv-cache-planner = "kv_cache_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

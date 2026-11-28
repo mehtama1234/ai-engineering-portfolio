@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab03",
+  "chapter": 3,
+  "profile": "AI Agent & Developer Tools Engineer",
+  "title": "Duplicate Refunds Issued During Transient 503 Retries",
+  "incident": "An agent retried a non-idempotent refund tool without an idempotency key and had no default-deny allowlist blocking destructive admin tools.",
+  "packages": [
+    "agent-policy-box",
+    "idempotent-runner",
+    "mcp-perm-proxy"
+  ]
+}

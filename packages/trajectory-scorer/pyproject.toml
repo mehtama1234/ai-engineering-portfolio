@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-scorer"
+version = "0.1.0"
+description = "Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+trajectory-scorer = "trajectory_scorer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

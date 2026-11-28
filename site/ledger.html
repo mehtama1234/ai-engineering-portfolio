@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Ledger — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a is-on">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <main class="sd-wrap">
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Audit Ledger &amp; Factory Manifest</h1>
+      <p class="sd-lead">Privacy-redacted status across all 60 disjoint factory projects (50 packages + 10 chapters), zero-GPU experiment receipts, and canonical deduplication counts.</p>
+      <div class="sd-card" style="margin-bottom:20px;">
+        <h3>Corpus &amp; Factory Receipts</h3>
+        <p>Canonical Store: <strong>3,341</strong> unique postings across <strong>389</strong> companies (71.54% duplicates collapsed). Factory Progress: <strong>50/50</strong> packages verified, <strong>10/10</strong> chapters verified.</p>
+      </div>
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <thead><tr><th>Project ID</th><th>Track</th><th>Disjoint Owned Path</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>pkg-01-eval-gate</code></td><td>package</td><td><code>packages/eval-gate</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-02-llm-judge-calib</code></td><td>package</td><td><code>packages/llm-judge-calib</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-03-trace-replay-diff</code></td><td>package</td><td><code>packages/trace-replay-diff</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-04-drift-sentinel</code></td><td>package</td><td><code>packages/drift-sentinel</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-05-redteam-harness</code></td><td>package</td><td><code>packages/redteam-harness</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-01-ch01</code></td><td>chapter</td><td><code>content/chapters/ch01</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-06-hybrid-rag-eval</code></td><td>package</td><td><code>packages/hybrid-rag-eval</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-07-chunk-provenance</code></td><td>package</td><td><code>packages/chunk-provenance</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-08-citation-verifier</code></td><td>package</td><td><code>packages/citation-verifier</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-09-context-budgeter</code></td><td>package</td><td><code>packages/context-budgeter</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-10-lineage-guard</code></td><td>package</td><td><code>packages/lineage-guard</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-02-ch02</code></td><td>chapter</td><td><code>content/chapters/ch02</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-11-agent-policy-box</code></td><td>package</td><td><code>packages/agent-policy-box</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-12-tool-contract-lint</code></td><td>package</td><td><code>packages/tool-contract-lint</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-13-idempotent-runner</code></td><td>package</td><td><code>packages/idempotent-runner</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-14-mcp-perm-proxy</code></td><td>package</td><td><code>packages/mcp-perm-proxy</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-15-trajectory-scorer</code></td><td>package</td><td><code>packages/trajectory-scorer</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-03-ch03</code></td><td>chapter</td><td><code>content/chapters/ch03</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-16-kv-cache-planner</code></td><td>package</td><td><code>packages/kv-cache-planner</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-17-batch-slo-sim</code></td><td>package</td><td><code>packages/batch-slo-sim</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-18-quant-tradeoff-lab</code></td><td>package</td><td><code>packages/quant-tradeoff-lab</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-19-routing-fallback-sim</code></td><td>package</td><td><code>packages/routing-fallback-sim</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-20-serving-cost-model</code></td><td>package</td><td><code>packages/serving-cost-model</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-04-ch04</code></td><td>chapter</td><td><code>content/chapters/ch04</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-21-pref-pair-auditor</code></td><td>package</td><td><code>packages/pref-pair-auditor</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-22-dpo-rlhf-sim</code></td><td>package</td><td><code>packages/dpo-rlhf-sim</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-23-synth-data-filter</code></td><td>package</td><td><code>packages/synth-data-filter</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-24-leakage-detector</code></td><td>package</td><td><code>packages/leakage-detector</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-25-ablation-ledger</code></td><td>package</td><td><code>packages/ablation-ledger</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-05-ch05</code></td><td>chapter</td><td><code>content/chapters/ch05</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-26-prompt-inject-shield</code></td><td>package</td><td><code>packages/prompt-inject-shield</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-27-pii-redaction-gate</code></td><td>package</td><td><code>packages/pii-redaction-gate</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-28-model-card-auditor</code></td><td>package</td><td><code>packages/model-card-auditor</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-29-policy-as-tests</code></td><td>package</td><td><code>packages/policy-as-tests</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-30-incident-runbook-gen</code></td><td>package</td><td><code>packages/incident-runbook-gen</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-06-ch06</code></td><td>chapter</td><td><code>content/chapters/ch06</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-31-workflow-roi-calc</code></td><td>package</td><td><code>packages/workflow-roi-calc</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-32-adoption-rework-sim</code></td><td>package</td><td><code>packages/adoption-rework-sim</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-33-ai-prd-scorer</code></td><td>package</td><td><code>packages/ai-prd-scorer</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-34-rollout-gatekeeper</code></td><td>package</td><td><code>packages/rollout-gatekeeper</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-35-tco-build-vs-buy</code></td><td>package</td><td><code>packages/tco-build-vs-buy</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-07-ch07</code></td><td>chapter</td><td><code>content/chapters/ch07</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-36-clinical-hitl-gate</code></td><td>package</td><td><code>packages/clinical-hitl-gate</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-37-consent-lineage-kit</code></td><td>package</td><td><code>packages/consent-lineage-kit</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-38-safety-case-builder</code></td><td>package</td><td><code>packages/safety-case-builder</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-39-regulated-audit-pack</code></td><td>package</td><td><code>packages/regulated-audit-pack</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-40-triage-abstention-lab</code></td><td>package</td><td><code>packages/triage-abstention-lab</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-08-ch08</code></td><td>chapter</td><td><code>content/chapters/ch08</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-41-sim2real-envelope</code></td><td>package</td><td><code>packages/sim2real-envelope</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-42-sensor-fault-abort</code></td><td>package</td><td><code>packages/sensor-fault-abort</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-43-accel-roofline-calc</code></td><td>package</td><td><code>packages/accel-roofline-calc</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-44-edge-thermal-budget</code></td><td>package</td><td><code>packages/edge-thermal-budget</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-45-fleet-telemetry-pack</code></td><td>package</td><td><code>packages/fleet-telemetry-pack</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-09-ch09</code></td><td>chapter</td><td><code>content/chapters/ch09</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-46-bio-assay-loop</code></td><td>package</td><td><code>packages/bio-assay-loop</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-47-voice-turn-latency</code></td><td>package</td><td><code>packages/voice-turn-latency</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-48-grid-forecast-dispatch</code></td><td>package</td><td><code>packages/grid-forecast-dispatch</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-49-ats-skill-mapper</code></td><td>package</td><td><code>packages/ats-skill-mapper</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>pkg-50-portfolio-proof-cli</code></td><td>package</td><td><code>packages/portfolio-proof-cli</code></td><td><span class="ev-pill">done</span></td></tr><tr><td><code>ch-10-ch10</code></td><td>chapter</td><td><code>content/chapters/ch10</code></td><td><span class="ev-pill">done</span></td></tr></tbody>
+        </table>
+      </div>
+    </main>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

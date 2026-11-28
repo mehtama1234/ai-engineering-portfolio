@@ -1,0 +1,23 @@
+name: Site, Lab & Factory CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  ci:
+    uses: mehtama1234/research-factory-template/.github/workflows/reusable-site-ci.yml@main
+    with:
+      run_experiments_cmd: "python3 experiments/run_all.py"
+      verify_factory_cmd: "python3 factory/integrate.py --verify-only"
+      build_site_cmd: "python3 scripts/build_site.py"
+      verify_site_cmd: "python3 scripts/verify_site.py"
+      deploy_pages: true

@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab04",
+  "chapter": 4,
+  "profile": "AI Platform & Inference Engineer",
+  "title": "70B Model OOM Crash at Batch 16 / 32k Context",
+  "incident": "Serving a 70B GQA-8 model in FP16 at 32k context hit 160 GB KV-cache alone at batch 16, crashing 80 GB GPUs with zero fallback routing.",
+  "packages": [
+    "kv-cache-planner",
+    "batch-slo-sim",
+    "routing-fallback-sim"
+  ]
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-rag-eval"
+version = "0.1.0"
+description = "BM25 and dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hybrid-rag-eval = "hybrid_rag_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

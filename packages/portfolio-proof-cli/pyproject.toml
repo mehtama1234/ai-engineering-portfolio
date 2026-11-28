@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-proof-cli"
+version = "0.1.0"
+description = "Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+portfolio-proof-cli = "portfolio_proof_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

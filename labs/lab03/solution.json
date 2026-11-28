@@ -1,0 +1,6 @@
+{
+  "default_deny_allowlist": true,
+  "write_approval_required": true,
+  "idempotency_key_enforced": true,
+  "max_steps": 8
+}

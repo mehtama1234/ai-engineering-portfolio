@@ -1,0 +1,7 @@
+{
+  "tickets": 1000,
+  "saved_min": 6.0,
+  "rework_rate": 0.45,
+  "review_min": 12.0,
+  "canary_gate_enabled": false
+}

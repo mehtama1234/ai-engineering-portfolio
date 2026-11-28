@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-slo-sim"
+version = "0.1.0"
+description = "Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+batch-slo-sim = "batch_slo_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

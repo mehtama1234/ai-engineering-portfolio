@@ -1,0 +1,6 @@
+{
+  "critical_failures": 0,
+  "holdout_delta_pct": 2.5,
+  "judge_kappa": 0.78,
+  "locked_holdout_used": true
+}

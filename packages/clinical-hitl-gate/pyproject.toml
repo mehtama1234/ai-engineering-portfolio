@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-hitl-gate"
+version = "0.1.0"
+description = "Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+clinical-hitl-gate = "clinical_hitl_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,59 @@
+{
+  "chapter": 7,
+  "slug": "ch07",
+  "theme_id": "T11",
+  "title": "From Demo to Workflow Value: AI Product & Customer Deployment",
+  "profile": "AI Product & Forward-Deployed Solutions Lead",
+  "question": "Why do most AI pilots stall after a great demo, and what math proves real workflow value?",
+  "linked_packages": [
+    "workflow-roi-calc",
+    "adoption-rework-sim",
+    "ai-prd-scorer",
+    "rollout-gatekeeper",
+    "tco-build-vs-buy"
+  ],
+  "beats": [
+    {
+      "label": "01 · The Problem",
+      "heading": "Great demos measure single-task speed; real workflows pay for every mistake",
+      "body": "An AI product pilot almost always looks impressive in a conference room. A forward-deployed engineer feeds five clean customer tickets or contract clauses into a language model, and a 12-minute task finishes in 4 minutes. Executives extrapolate that 67% speed gain across a 50-person team and approve a rollout. Three months later, usage stalls. Staff quietly copy outputs into scratchpads, double-check every claim against source documents, or abandon the tool altogether. The problem is not that the model stopped working; it is that a live business workflow is an end-to-end chain of intake, verification, exception handling, and audit logging. A demo only measures the happy path—the cases where the model gets the answer right on the first try. In production, the AI Product and Forward-Deployed Solutions Lead has to answer a harder question: after counting verification time, rework on bad outputs, software licenses, and ongoing maintenance, does the workflow actually cost less or finish faster than before?"
+    },
+    {
+      "label": "02 · Why the Obvious Shortcut Fails",
+      "heading": "Shipping a chat box and tracking 'active users' hides negative ROI",
+      "body": "The obvious shortcut is to wrap a general-purpose model in a chat sidebar, run a two-week pilot with enthusiastic volunteers, and declare victory using vanity adoption metrics such as weekly logins or prompts sent. That shortcut fails for three concrete reasons. First, rework is asymmetric: catching and fixing a plausible-sounding wrong answer takes longer than doing the work manually from scratch, because the reviewer has to read the flawed draft, distrust it, check the underlying policy, and rewrite it. Second, without a written product specification that names failure modes and fallback rules—the discipline enforced by ai-prd-scorer—engineers optimize for demo fluency rather than workflow accuracy. Third, subscription fees, cloud inference bills, and human quality-assurance hours scale with volume whether or not the outputs are trusted. A team can hit 85% weekly active usage while losing money every month because staff spend more time babysitting the tool than the tool saves."
+    },
+    {
+      "label": "03 · The Mechanism",
+      "heading": "Instrument end-to-end cycle time, gate low-confidence work, and pass staged rollouts",
+      "body": "Proving real workflow value requires replacing demo impressions with four linked engineering and product mechanisms. First, model net workflow economics before writing integration code: workflow-roi-calc compares baseline handle time against clean AI time, rework penalties, and full operating cost, while tco-build-vs-buy compares total three-year ownership costs of buying a vendor tool versus building an internal workflow. Second, simulate adoption and rework curves with adoption-rework-sim to find the exact error-rate ceiling where human review stops paying off. Third, insert a confidence gate—a lightweight rule or classifier that routes ambiguous, high-risk, or out-of-policy cases straight to a human before the model generates a misleading draft. Skipping a bad draft saves the rework penalty entirely. Fourth, expand traffic only through objective promotion gates via rollout-gatekeeper: move from 10% shadow traffic to 50% assisted traffic to 100% production only when measured rework rate, latency, and net cost per resolved case stay inside pre-agreed bounds."
+    },
+    {
+      "label": "04 · Where Proof Stops",
+      "heading": "Net time saved does not automatically turn into budget savings or long-term adoption",
+      "body": "Even clean positive math inside a single workflow has hard boundaries. Saving 80 hours a month across ten employees frees 8 hours per person; it does not reduce payroll unless the team absorbs higher case volume or reallocates those hours to revenue-generating work. Workflow math also degrades when customer policies, product catalogs, or upstream data formats drift—what passed a rollout gate in January can silently cross the rework breakeven line in July if nobody owns ongoing error audits. Finally, build-versus-buy and ROI models cannot measure organizational trust on their own. One high-profile customer escalation caused by an unchecked AI mistake can trigger a leadership freeze regardless of how strong the average monthly spreadsheet looks."
+    }
+  ],
+  "shortcut_vs_mechanism": {
+    "shortcut_title": "The Obvious Shortcut: Demo Speed + Login Counts",
+    "shortcut_body": "Time five clean examples in a workshop, multiply the best-case minutes saved by total headcount, ship a generic chat interface, and report weekly active users as proof of business value.",
+    "mechanism_title": "The Mechanism: Net Rework Accounting + Gated Rollouts",
+    "mechanism_body": "Measure full end-to-end handle time across clean cases, reworked defects, and QA overhead; score requirements for explicit fallback rules; route low-confidence cases straight to humans; and advance rollout stages only when net unit economics stay positive."
+  },
+  "worked_example": {
+    "title": "Rework Penalty vs. Time Saved on 1,000 Monthly Support Cases",
+    "setup": "A customer operations team handles 1,000 policy-review cases per month manually at 12 minutes per case (200.0 hours/month). At a loaded staff rate of $60/hour, baseline labor costs $12,000/month. An AI drafting assistant cuts clean cases to 4 minutes, but defective drafts require 25 minutes of rework (reviewing the wrong draft, verifying policy, and rewriting). Operating costs (API usage, hosting, and seat licenses) are $2,400/month.",
+    "calculation": "Ungated pilot (80% clean, 20% defective, plus 30 hours/month of QA and prompt maintenance): 800 clean cases x 4 min = 3,200 min; 200 defective cases x 25 min = 5,000 min; maintenance = 1,800 min. Total time = 10,000 min (166.67 hours), saving 33.33 hours ($2,000/month). After $2,400/month in AI costs, net value is -$400/month despite an 80% accurate demo. Now add a confidence gate that sends the hardest 15% of cases (150 cases) straight to humans at the normal 12 minutes, raising accuracy on the remaining 850 AI cases to 94% and cutting maintenance to 15 hours/month (900 min): 799 clean x 4 min = 3,196 min; 51 defective x 25 min = 1,275 min; 150 human-direct x 12 min = 1,800 min; maintenance = 900 min. Total time = 7,171 min (119.52 hours), saving 80.48 hours ($4,829/month). Minus $2,400/month in AI costs, net value flips to +$2,429/month.",
+    "takeaway": "A 20% defect rate erased two-thirds of the demo's time savings and produced negative ROI. Routing just 15% of low-confidence cases around the model turned a $400/month loss into a $2,429/month net gain without changing the underlying foundation model."
+  },
+  "counterevidence": [
+    "Controlled field studies of customer support and consulting teams show that AI assistance raises speed most for novice workers while delivering smaller or occasionally negative net gains for senior specialists who must verify subtle edge cases.",
+    "Enterprise pilot surveys consistently find that a large share of generative AI proofs-of-concept never reach full production because integration, data-access permissions, and human review costs exceed the original model-demo estimate.",
+    "Even when an AI tool cuts per-ticket handle time, organizations frequently see total queue volume rise (induced demand or extra back-and-forth clarifications), keeping total staffing hours flat unless intake rules also change."
+  ],
+  "open_questions": [
+    "How should a product lead price the hidden risk of silent errors—bad outputs that pass human review without triggering rework until a customer complains weeks later?",
+    "When does building a custom gated workflow beat buying a bundled vendor feature once model-upgrade velocity and internal maintenance turnover are included in three-year TCO?",
+    "What is the smallest continuous audit sample size needed to detect policy or data drift before a previously profitable workflow slips back below breakeven?"
+  ]
+}

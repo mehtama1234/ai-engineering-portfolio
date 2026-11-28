@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ats-skill-mapper"
+version = "0.1.0"
+description = "Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ats-skill-mapper = "ats_skill_mapper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redteam-harness"
+version = "0.1.0"
+description = "Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+redteam-harness = "redteam_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

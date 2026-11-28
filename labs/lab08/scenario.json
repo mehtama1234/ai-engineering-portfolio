@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab08",
+  "chapter": 8,
+  "profile": "Clinical & Regulated AI Engineer",
+  "title": "Missed High-Risk Triage Cases Without Abstention Floor",
+  "incident": "A clinical classifier predicted on every ambiguous scan with 0.0 confidence floor and auto-finalized outputs without clinician signoff or hash-chained logs.",
+  "packages": [
+    "triage-abstention-lab",
+    "clinical-hitl-gate",
+    "regulated-audit-pack"
+  ]
+}

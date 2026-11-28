@@ -1,0 +1,305 @@
+{
+  "batch_size": 10,
+  "by_id": {
+    "pkg-01-eval-gate": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/eval-gate"
+    },
+    "pkg-02-llm-judge-calib": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/llm-judge-calib"
+    },
+    "pkg-03-trace-replay-diff": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/trace-replay-diff"
+    },
+    "pkg-04-drift-sentinel": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/drift-sentinel"
+    },
+    "pkg-05-redteam-harness": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/redteam-harness"
+    },
+    "ch-01-ch01": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch01"
+    },
+    "pkg-06-hybrid-rag-eval": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/hybrid-rag-eval"
+    },
+    "pkg-07-chunk-provenance": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/chunk-provenance"
+    },
+    "pkg-08-citation-verifier": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/citation-verifier"
+    },
+    "pkg-09-context-budgeter": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/context-budgeter"
+    },
+    "pkg-10-lineage-guard": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/lineage-guard"
+    },
+    "ch-02-ch02": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch02"
+    },
+    "pkg-11-agent-policy-box": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/agent-policy-box"
+    },
+    "pkg-12-tool-contract-lint": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/tool-contract-lint"
+    },
+    "pkg-13-idempotent-runner": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/idempotent-runner"
+    },
+    "pkg-14-mcp-perm-proxy": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/mcp-perm-proxy"
+    },
+    "pkg-15-trajectory-scorer": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/trajectory-scorer"
+    },
+    "ch-03-ch03": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch03"
+    },
+    "pkg-16-kv-cache-planner": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/kv-cache-planner"
+    },
+    "pkg-17-batch-slo-sim": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/batch-slo-sim"
+    },
+    "pkg-18-quant-tradeoff-lab": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/quant-tradeoff-lab"
+    },
+    "pkg-19-routing-fallback-sim": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/routing-fallback-sim"
+    },
+    "pkg-20-serving-cost-model": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/serving-cost-model"
+    },
+    "ch-04-ch04": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch04"
+    },
+    "pkg-21-pref-pair-auditor": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/pref-pair-auditor"
+    },
+    "pkg-22-dpo-rlhf-sim": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/dpo-rlhf-sim"
+    },
+    "pkg-23-synth-data-filter": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/synth-data-filter"
+    },
+    "pkg-24-leakage-detector": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/leakage-detector"
+    },
+    "pkg-25-ablation-ledger": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/ablation-ledger"
+    },
+    "ch-05-ch05": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch05"
+    },
+    "pkg-26-prompt-inject-shield": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/prompt-inject-shield"
+    },
+    "pkg-27-pii-redaction-gate": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/pii-redaction-gate"
+    },
+    "pkg-28-model-card-auditor": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/model-card-auditor"
+    },
+    "pkg-29-policy-as-tests": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/policy-as-tests"
+    },
+    "pkg-30-incident-runbook-gen": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/incident-runbook-gen"
+    },
+    "ch-06-ch06": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch06"
+    },
+    "pkg-31-workflow-roi-calc": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/workflow-roi-calc"
+    },
+    "pkg-32-adoption-rework-sim": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/adoption-rework-sim"
+    },
+    "pkg-33-ai-prd-scorer": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/ai-prd-scorer"
+    },
+    "pkg-34-rollout-gatekeeper": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/rollout-gatekeeper"
+    },
+    "pkg-35-tco-build-vs-buy": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/tco-build-vs-buy"
+    },
+    "ch-07-ch07": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch07"
+    },
+    "pkg-36-clinical-hitl-gate": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/clinical-hitl-gate"
+    },
+    "pkg-37-consent-lineage-kit": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/consent-lineage-kit"
+    },
+    "pkg-38-safety-case-builder": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/safety-case-builder"
+    },
+    "pkg-39-regulated-audit-pack": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/regulated-audit-pack"
+    },
+    "pkg-40-triage-abstention-lab": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/triage-abstention-lab"
+    },
+    "ch-08-ch08": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch08"
+    },
+    "pkg-41-sim2real-envelope": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/sim2real-envelope"
+    },
+    "pkg-42-sensor-fault-abort": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/sensor-fault-abort"
+    },
+    "pkg-43-accel-roofline-calc": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/accel-roofline-calc"
+    },
+    "pkg-44-edge-thermal-budget": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/edge-thermal-budget"
+    },
+    "pkg-45-fleet-telemetry-pack": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/fleet-telemetry-pack"
+    },
+    "ch-09-ch09": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch09"
+    },
+    "pkg-46-bio-assay-loop": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/bio-assay-loop"
+    },
+    "pkg-47-voice-turn-latency": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/voice-turn-latency"
+    },
+    "pkg-48-grid-forecast-dispatch": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/grid-forecast-dispatch"
+    },
+    "pkg-49-ats-skill-mapper": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/ats-skill-mapper"
+    },
+    "pkg-50-portfolio-proof-cli": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "packages/portfolio-proof-cli"
+    },
+    "ch-10-ch10": {
+      "status": "done",
+      "attempts": 1,
+      "owned_path": "content/chapters/ch10"
+    }
+  }
+}

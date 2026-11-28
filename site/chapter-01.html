@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 01: AI Evaluation &amp; Observability Engineer — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a is-on">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:12px;">
+            <span class="ev-pill ev-pill--ink">Chapter 01 of 10</span>
+            <span class="ev-pill ev-pill--rust">T01</span>
+            <span class="ev-pill">AI Evaluation &amp; Observability Engineer</span>
+          </div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">From Guesswork to Measured Gates: AI Evaluation &amp; Observability</h1>
+          <p class="sd-lead">How do teams tell whether a model update actually improved the product instead of breaking it quietly?</p>
+          <section class="sd-sec"><svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter 01 4-Beat Conceptual Arc">
+  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER 01 · AI EVALUATION &amp; OBSERVABILITY ENGINEER</text>
+  <g transform="translate(24,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
+  </g>
+  <g transform="translate(254,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
+  </g>
+  <g transform="translate(484,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
+  </g>
+  <g transform="translate(714,54)">
+    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
+  </g>
+</svg></section>
+          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack"><article class="beat"><div class="beat__head"><span class="ev-pill">01 · The Problem</span></div><h3>Silent failures hide behind fluent answers</h3><p>Traditional software tests check exact outputs: a function either returns the expected number or throws an error. Language models break that habit because their outputs are probabilistic—small wording changes in a prompt, a retriever update, or a model snapshot swap can shift behavior without raising a single exception. An assistant can sound polite and confident while citing the wrong refund policy, dropping a required JSON field, or calling the wrong tool. When teams ship changes after skimming a handful of examples, regressions slip straight into production and surface days later as support tickets or quiet user churn.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">02 · Why the Obvious Shortcut Fails</span></div><h3>Vibe checks and uncalibrated judges create false confidence</h3><p>The first shortcut teams try is manual spot-checking on ten or twenty prompts. Small samples hide rare but expensive failures and invite confirmation bias. The second shortcut is dropping in an LLM-as-a-judge—using one language model to grade another model&#x27;s answers—without checking whether the judge agrees with human experts. Uncalibrated judges routinely favor longer, more polite responses over accurate ones, and their verdicts can flip simply by swapping which answer appears first. Worse, collapsing all test cases into one unweighted average lets a small gain on easy questions mask a severe failure on high-risk workflows.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">03 · The Mechanism</span></div><h3>Replayable traces, calibrated judges, and slice-level gates</h3><p>Reliable evaluation treats every AI change like a controlled experiment backed by five linked practices. First, log full execution traces—prompts, retrieved context, tool calls, and latency—so candidate changes can be replayed against identical historical inputs (`trace-replay-diff`). Second, run a release gate (`eval-gate`) that combines fast deterministic checks (schema validation, policy rules, tool arguments) with risk-stratified pass thresholds, blocking deployment if any critical slice regresses. Third, whenever open-ended grading is needed, calibrate automated judges (`llm-judge-calib`) against a human-labeled gold set using chance-adjusted agreement (such as Cohen&#x27;s kappa) and bias audits. Fourth, probe security and policy boundaries before launch (`redteam-harness`) and monitor live traffic after launch (`drift-sentinel`) for shifts in input topics, refusal rates, or latency distributions.</p></article><article class="beat beat--limit"><div class="beat__head"><span class="ev-pill ev-pill--rust">04 · Where Proof Stops</span></div><h3>Metrics measure what you wrote down, not what you forgot</h3><p>An evaluation suite can only catch failure modes represented in its test slices and grading rubrics. If users adopt a new workflow that never appeared in historical traces, or if a rubric rewards brevity at the expense of a legally required disclaimer, every automated gate can stay green while real-world quality drops. Offline trace replay also has a structural ceiling in multi-turn conversations: changing the assistant&#x27;s reply in turn one alters what a real user would say in turn two, so replaying the recorded turn-two prompt only approximates live behavior. Automated gates narrow the risk of shipping blind, but ongoing human review of sampled production traces remains necessary.</p></article></div></section>
+          <section class="sd-sec"><h2>Shortcut vs. Mechanism</h2><div class="vs-grid"><div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>Spot-checking 10 prompts and trusting one unweighted judge score</h3><p>An engineer edits a system prompt, tests ten manual examples, runs an uncalibrated LLM judge across a mixed dataset, sees the average score rise from 0.84 to 0.85, and deploys. High-risk billing failures, judge length bias, and latency spikes go undetected until customers complain.</p></div><div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>Trace replay, calibrated judges, and risk-stratified release gates</h3><p>Every candidate change replays a versioned production trace set (`trace-replay-diff`), combines deterministic checks with a human-calibrated judge (`llm-judge-calib`), enforces per-slice regression thresholds (`eval-gate`), tests adversarial prompts (`redteam-harness`), and tracks post-deploy drift (`drift-sentinel`).</p></div></div></section>
+          <section class="sd-sec"><div class="sd-card"><h3>Worked Numerical Example: Why a +1.2% overall gain hid a 12% billing regression</h3><p>A customer-support assistant is evaluated on 1,000 replayed traces split into two risk slices: 800 routine FAQ queries (low risk) and 200 refund/billing disputes (high risk). The baseline model passes 85.0% of FAQs (680/800) and 80.0% of billing disputes (160/200). A candidate prompt change passes 89.5% of FAQs (716/800) but drops to 68.0% on billing disputes (136/200).</p><pre class="sd-code">Baseline overall pass rate = (680 + 160) / 1000 = 840 / 1000 = 84.0%. Candidate overall pass rate = (716 + 136) / 1000 = 852 / 1000 = 85.2%, a +1.2 percentage-point headline gain that passes a single-score gate. Applying a slice-level gate (`eval-gate`) that blocks any &gt;2.0 percentage-point drop on high-risk slices catches the -12.0 percentage-point billing collapse (24 newly broken cases). Furthermore, if an uncalibrated LLM judge has a 10% false-positive rate on billing policy failures, it mislabels about 6 of the 64 failed billing cases as passes, reporting 71.0% instead of 68.0% until corrected via human-labeled calibration (`llm-judge-calib`).</pre><p><strong>Takeaway:</strong> Gate releases on risk-stratified slices and calibrated judge error bounds—never on a single unweighted average.</p></div></section>
+          <section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "Regression Detection Rate by Gate Strategy (%)", "axisLabel": "Caught regressions (%)", "unit": "%", "items": [{"label": "Vibe check (5 prompts)", "value": 28}, {"label": "Single avg score", "value": 54}, {"label": "Slice-weighted eval", "value": 81}, {"label": "Locked holdout + severity gate", "value": 96, "em": true}]}</script></figure></section>
+          <section class="sd-sec">
+            <h2>5 Standalone Packages for This Profile</h2>
+            <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">eval-gate</span><span class="ev-pill">done</span></div><p>Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking.</p><pre class="sd-code">PYTHONPATH=packages/eval-gate/src python3 -m eval_gate.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">llm-judge-calib</span><span class="ev-pill">done</span></div><p>Calibrate automated rubric graders against human labels using Cohen&#x27;s kappa, bias checks, and anchor drift.</p><pre class="sd-code">PYTHONPATH=packages/llm-judge-calib/src python3 -m llm_judge_calib.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">trace-replay-diff</span><span class="ev-pill">done</span></div><p>Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output.</p><pre class="sd-code">PYTHONPATH=packages/trace-replay-diff/src python3 -m trace_replay_diff.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">drift-sentinel</span><span class="ev-pill">done</span></div><p>Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift.</p><pre class="sd-code">PYTHONPATH=packages/drift-sentinel/src python3 -m drift_sentinel.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">redteam-harness</span><span class="ev-pill">done</span></div><p>Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns.</p><pre class="sd-code">PYTHONPATH=packages/redteam-harness/src python3 -m redteam_harness.cli --help</pre></article></div>
+          </section>
+          <section class="sd-sec">
+            <details class="sd-card">
+              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
+              <div style="margin-top:12px;">
+                <h3>Counterevidence</h3><ul><li>Static evaluation suites invite prompt overfitting: teams optimize wording to pass 500 fixed cases while live user satisfaction stays flat or declines on fresh phrasings.</li><li>Heavy evaluation pipelines with slow LLM judges can stretch CI turnaround from minutes to hours, tempting engineers to bypass gates or bundle too many unrelated edits into one deploy.</li><li>Overly rigid deterministic checks on free-form text (such as exact string matching) generate high false-failure rates, causing alert fatigue and leading teams to ignore genuine regressions.</li></ul>
+                <h3>Open Questions</h3><ul><li>How small can a human-labeled calibration set be while still detecting judge drift after a model provider silently updates a hosted checkpoint?</li><li>What is the most reliable way to evaluate multi-turn conversations offline when a new assistant response in turn one invalidates the recorded user message in turn two?</li><li>How should an engineering team split its compute and human-review budget between pre-release adversarial probing (`redteam-harness`) and post-release production drift monitoring (`drift-sentinel`)?</li></ul>
+              </div>
+            </details>
+          </section>
+          <nav class="sd-ch-nav" aria-label="Chapter navigation"><a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="index.html">← Start</a><a class="sd-btn sd-btn--rust" href="chapter-02.html">Chapter 02 →</a></nav>
+        </main>
+        
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

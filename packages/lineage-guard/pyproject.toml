@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lineage-guard"
+version = "0.1.0"
+description = "Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+lineage-guard = "lineage_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

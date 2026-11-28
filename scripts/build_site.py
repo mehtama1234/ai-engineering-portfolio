@@ -1,0 +1,662 @@
+#!/usr/bin/env python3
+"""Build the Sense-to-Silicon Signal Desk editorial site in site/.
+
+Uses only local vendored assets under site/kit/ + site/reader.css (zero CDN,
+automatic light/dark theming) and emits site/manifest.json with SHA-256 hashes.
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.workbench_pages import (
+    build_interview_html,
+    build_live_lab_html,
+    build_pulse_html,
+    build_showcase_html,
+    build_workbench_html,
+)
+
+SITE_DIR = REPO_ROOT / "site"
+FACTORY_DIR = REPO_ROOT / "factory"
+CONTENT_CHAPTERS = REPO_ROOT / "content/chapters"
+EXP_SUMMARY = REPO_ROOT / "experiments/results/summary.json"
+LIVE_SUMMARY = REPO_ROOT / "experiments/results/live_summary.json"
+MARKET_PULSE = REPO_ROOT / "reports/market-pulse.json"
+CANONICAL_INDEX = REPO_ROOT / "reports/canonical-expansion-index.json"
+
+
+def esc(v: Any) -> str:
+    return html.escape(str(v or ""), quote=True)
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
+    nav_items = [
+        ("index.html", "Start", "start"),
+        ("workbench.html", "Workbench", "workbench"),
+        ("interview.html", "Interview", "interview"),
+        ("chapter-01.html", "Chapters", "chapters"),
+        ("packages.html", "Packages", "packages"),
+        ("pulse.html", "Pulse", "pulse"),
+        ("showcase.html", "Showcase", "showcase"),
+        ("themes.html", "Themes", "themes"),
+        ("deep-reads.html", "Deep Reads", "deep"),
+        ("ledger.html", "Ledger", "ledger"),
+    ]
+    nav_html = "".join(
+        f'<a href="{href}" class="sd-nav__a{" is-on" if key == active else ""}">{label}</a>'
+        for href, label, key in nav_items
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)} — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar {{ position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }}
+    .sd-bar__in {{ max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
+    .sd-brand {{ font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }}
+    .sd-nav {{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }}
+    .sd-nav__a {{ font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }}
+    .sd-nav__a:hover, .sd-nav__a.is-on {{ color:var(--ink); border-bottom-color:var(--rust); }}
+    .sd-wrap {{ max-width:1160px; margin:0 auto; padding:28px 20px 56px; }}
+    .sd-hero {{ background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }}
+    .sd-hero__in {{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }}
+    .sd-hero h1 {{ margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }}
+    .sd-hero__ans {{ font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }}
+    .sd-btns {{ display:flex; flex-wrap:wrap; gap:10px; }}
+    .sd-btn {{ display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }}
+    .sd-btn--rust {{ background:var(--rust); border-color:var(--rust); color:#fff; }}
+    .sd-stats {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }}
+    .sd-stat {{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }}
+    .sd-stat strong {{ display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }}
+    .sd-stat span {{ font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }}
+    .sd-sec {{ margin:36px 0; }}
+    .sd-sec h2 {{ font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }}
+    .sd-lead {{ font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }}
+    .sd-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }}
+    .sd-card {{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }}
+    .sd-card h3 {{ margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }}
+    .sd-card p {{ margin:0; font-size:15px; line-height:1.5; color:var(--ink); }}
+    .sd-code {{ background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }}
+    .sd-svg {{ width:100%; height:auto; display:block; }}
+    .sd-strip {{ background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }}
+    .sd-table-wrap {{ width:100%; overflow-x:auto; }}
+    .sd-table {{ width:100%; border-collapse:collapse; font-size:14.5px; }}
+    .sd-table th, .sd-table td {{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }}
+    .sd-table th {{ font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }}
+    .sd-close {{ background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }}
+    .sd-close__in {{ max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }}
+    .sd-filter {{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }}
+    .sd-filter input, .sd-filter select {{ padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }}
+    .sd-ch-nav {{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }}
+    @media (max-width:820px) {{
+      .sd-hero__in {{ grid-template-columns:1fr; }}
+      .vs-grid {{ grid-template-columns:1fr; }}
+    }}
+    {extra_style}
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary">{nav_html}
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  {body}
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){{
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){{
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      }});
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
+def pipeline_svg() -> str:
+    return """<svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Sense to Silicon Pipeline">
+  <rect x="8" y="8" width="1144" height="344" rx="10" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <text x="36" y="46" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--muted)" letter-spacing="1.4">END-TO-END PORTFOLIO PIPELINE · ONE RUST ACCENT ON THE PROOF GATE</text>
+  <g transform="translate(36,80)">
+    <rect x="0" y="0" width="200" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
+    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · HIRING SIGNAL</text>
+    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">3,341 Postings</text>
+    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">389 companies, URL-</text>
+    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">deduplicated into 15</text>
+    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">controlled themes.</text>
+  </g>
+  <path d="M236 165 L278 165" stroke="var(--ink)" stroke-width="2" marker-end="none"/>
+  <polygon points="278,165 268,159 268,171" fill="var(--ink)"/>
+  <g transform="translate(284,80)">
+    <rect x="0" y="0" width="200" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
+    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">02 · 10 CHAPTERS</text>
+    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">4-Beat Arcs</text>
+    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">Problem, shortcut</text>
+    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">failure, mechanism,</text>
+    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">and proof limits.</text>
+  </g>
+  <path d="M484 165 L526 165" stroke="var(--ink)" stroke-width="2"/>
+  <polygon points="526,165 516,159 516,171" fill="var(--ink)"/>
+  <g transform="translate(532,80)">
+    <rect x="0" y="0" width="220" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
+    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · 50 PACKAGES</text>
+    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">Zero-Dep CLIs</text>
+    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">5 installable Python</text>
+    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">tools per job profile,</text>
+    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">typed &amp; unit-tested.</text>
+  </g>
+  <path d="M752 165 L794 165" stroke="var(--rust)" stroke-width="2.5"/>
+  <polygon points="794,165 784,159 784,171" fill="var(--rust)"/>
+  <g transform="translate(800,80)">
+    <rect x="0" y="0" width="320" height="170" rx="8" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="2.2"/>
+    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">04 · VERIFICATION &amp; SHOWCASE GATE</text>
+    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">Measured Proof</text>
+    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--ink)">Deterministic zero-GPU reruns,</text>
+    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--ink)">SHA-256 site manifest, Playwright</text>
+    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--ink)">layout checks, and Pages deploy.</text>
+  </g>
+  <text x="36" y="315" font-family="var(--font-body)" font-size="14" fill="var(--muted)">Every job profile moves left-to-right: real employer requirements → plain-language mechanics → runnable code → auditable launch.</text>
+</svg>"""
+
+
+def ladder_svg(done_pkgs: int, done_chs: int, exp_count: int) -> str:
+    rungs = [
+        ("Rung 1 · Raw Hiring Signal", "11,741 captures → 3,341 unique URLs (389 companies)", True),
+        ("Rung 2 · Controlled Taxonomy", "2,779 raw labels → 15 stable themes", True),
+        ("Rung 3 · Sequential Chapters", f"{done_chs}/10 plain-language 4-Beat chapters", done_chs == 10),
+        ("Rung 4 · Production Packages", f"{done_pkgs}/50 installable zero-dependency Python CLIs", done_pkgs == 50),
+        ("Rung 5 · Local Verification Lab", f"{exp_count}/10 deterministic zero-GPU reruns measured", exp_count >= 10),
+    ]
+    rows = []
+    for idx, (label, detail, complete) in enumerate(rungs):
+        y = 26 + idx * 54
+        fill = "var(--peach-soft)" if complete else "var(--paper)"
+        stroke = "var(--rust)" if complete else "var(--line-strong)"
+        badge = "VERIFIED" if complete else "BUILDING"
+        rows.append(
+            f'<g transform="translate(24,{y})">'
+            f'<rect x="0" y="0" width="912" height="42" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">{esc(label)}</text>'
+            f'<text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">{esc(detail)}</text>'
+            f'<text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="{stroke}">{badge}</text>'
+            f'</g>'
+        )
+    return f'<svg class="sd-svg" viewBox="0 0 960 310" role="img" aria-label="Reading-Depth Ladder">{"".join(rows)}</svg>'
+
+
+def chapter_svg(ch_num: int, title: str, profile: str) -> str:
+    return f"""<svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter {ch_num:02d} 4-Beat Conceptual Arc">
+  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER {ch_num:02d} · {esc(profile.upper())}</text>
+  <g transform="translate(24,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
+  </g>
+  <g transform="translate(254,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
+  </g>
+  <g transform="translate(484,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
+  </g>
+  <g transform="translate(714,54)">
+    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
+  </g>
+</svg>"""
+
+
+def bridge_svg() -> str:
+    return """<svg class="sd-svg" viewBox="0 0 1040 340" role="img" aria-label="Split-world lab vs production bridge with mandatory catch loop">
+  <rect x="6" y="6" width="1028" height="328" rx="10" fill="var(--sand)" stroke="var(--line-strong)"/>
+  <g transform="translate(28,36)">
+    <rect x="0" y="0" width="440" height="205" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--muted)">BENCHMARK &amp; DEMO WORLD</text>
+    <text x="20" y="66" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Clean static prompts &amp; cherry-picked demos</text>
+    <text x="20" y="94" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Single average score hides tail failures</text>
+    <text x="20" y="122" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• No tenant permissions, budgets, or retries</text>
+    <text x="20" y="150" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Batch size = 1, zero latency or cost SLO</text>
+    <text x="20" y="178" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Job title copied without verifiable artifacts</text>
+  </g>
+  <g transform="translate(572,36)">
+    <rect x="0" y="0" width="440" height="205" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+    <text x="20" y="32" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">PRODUCTION HIRING REALITY</text>
+    <text x="20" y="66" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Locked holdouts, slice metrics &amp; release gates</text>
+    <text x="20" y="94" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Provenance-checked retrieval &amp; exact citations</text>
+    <text x="20" y="122" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Default-deny tool allowlists &amp; replay traces</text>
+    <text x="20" y="150" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• KV-cache math, p95 latency, and $/1M tokens</text>
+    <text x="20" y="178" font-family="var(--font-body)" font-size="15" fill="var(--ink)">• Runnable CLI + tests proving real competence</text>
+  </g>
+  <path d="M468 138 L572 138" stroke="var(--ink)" stroke-width="2.2"/>
+  <polygon points="572,138 560,132 560,144" fill="var(--ink)"/>
+  <path d="M792 241 L792 292 L248 292 L248 241" fill="none" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="8 6"/>
+  <polygon points="248,241 242,253 254,253" fill="var(--rust)"/>
+  <rect x="360" y="274" width="320" height="32" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/>
+  <text x="520" y="295" text-anchor="middle" font-family="var(--font-label)" font-size="12.5" font-weight="600" fill="var(--rust)">MANDATORY CATCH LOOP · INCIDENT → NEW TEST</text>
+</svg>"""
+
+
+def chart_figure(spec: dict[str, Any]) -> str:
+    return f'<figure data-chart><script type="application/json">{json.dumps(spec)}</script></figure>'
+
+
+def build_site() -> dict[str, Any]:
+    SITE_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = load_json(FACTORY_DIR / "manifest.json", {"projects": []})
+    state = load_json(FACTORY_DIR / "state.json", {"by_id": {}})
+    exp = load_json(EXP_SUMMARY, {"experiment_count": 0, "charts_by_query": {}})
+    canon = load_json(CANONICAL_INDEX, {"summary": {}, "themes": [], "top_companies": []})
+
+    projects = manifest.get("projects", [])
+    by_id = state.get("by_id", {})
+    pkg_projects = [p for p in projects if p["track"] == "package"]
+    ch_projects = sorted([p for p in projects if p["track"] == "chapter"], key=lambda x: x["chapter"])
+
+    done_pkgs = sum(1 for p in pkg_projects if by_id.get(p["id"], {}).get("status") == "done")
+    done_chs = sum(1 for p in ch_projects if by_id.get(p["id"], {}).get("status") == "done")
+    charts_by_query = exp.get("charts_by_query", {})
+
+    # 1. Build site/index.html
+    doors_html = "".join(
+        f'<article class="sd-card">'
+        f'<div class="ev-pills"><span class="ev-pill">Chapter {c["chapter"]:02d}</span><span class="ev-pill ev-pill--rust">{esc(c["theme_id"])}</span></div>'
+        f'<h3><a href="chapter-{c["chapter"]:02d}.html" style="color:inherit;text-decoration:none;">{esc(c["title"])}</a></h3>'
+        f'<p>{esc(c["question"])}</p>'
+        f'<p style="font-size:13px;color:var(--muted);">Profile: {esc(c["profile"])}</p>'
+        f'</article>'
+        for c in ch_projects
+    )
+    canon_sum = canon.get("summary", {})
+    index_body = f"""
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <p class="ev-pill ev-pill--rust" style="margin-bottom:14px;">SENSE TO SILICON · TWO-STREAM PLATFORM</p>
+          <h1>What skills do real AI jobs demand—and what runnable proof earns the role?</h1>
+          <p class="sd-hero__ans">Not another keyword list: 3,341 deduplicated postings across 389 companies distilled into 10 sequential plain-language chapters and 50 standalone, zero-dependency Python packages you can install, test, and showcase.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="chapter-01.html">Start Chapter 01</a>
+            <a class="sd-btn" href="packages.html">Explore 50 Packages</a>
+            <a class="sd-btn" href="themes.html">Theme Atlas</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>{canon_sum.get("unique_postings", 3341):,}</strong><span>Unique Postings</span></div>
+          <div class="sd-stat"><strong>{canon_sum.get("unique_companies", 389):,}</strong><span>Companies</span></div>
+          <div class="sd-stat"><strong>{done_pkgs}/50</strong><span>Verified Packages</span></div>
+          <div class="sd-stat"><strong>{done_chs}/10</strong><span>Published Chapters</span></div>
+        </div>
+      </div>
+    </section>
+    <main class="sd-wrap">
+      <section class="sd-sec">
+        <h2>How the Platform Connects Hiring Evidence to Portfolio Proof</h2>
+        <p class="sd-lead">Every chapter translates real employer requirements into plain-language engineering mechanics, then hands you five standalone zero-dependency Python packages to run and prove the skill.</p>
+        {pipeline_svg()}
+        <div class="sd-strip"><strong>Meaning:</strong> Reading builds mental models; running the 50 zero-dependency CLIs and tests produces auditable proof for every target AI job profile.</div>
+      </section>
+      <section class="sd-sec">
+        <h2>Reading-Depth Ladder (Live Status)</h2>
+        {ladder_svg(done_pkgs, done_chs, exp.get("experiment_count", 0))}
+      </section>
+      <section class="sd-sec">
+        <h2>10 Sequential Chapters · Full AI Engineering Lifecycle</h2>
+        <p class="sd-lead">Read in order from evaluation gates and retrieval through agents, inference, post-training, security, product ROI, clinical safety, robotics, and domain frontiers.</p>
+        <div class="sd-grid">{doors_html}</div>
+      </section>
+    </main>
+    """
+    (SITE_DIR / "index.html").write_text(page_shell("Start", "start", index_body), encoding="utf-8")
+
+    # 2. Build 10 sequential chapter pages (site/chapter-01.html .. chapter-10.html)
+    for c in ch_projects:
+        ch_num = c["chapter"]
+        ch_slug = c["slug"]
+        ch_file = CONTENT_CHAPTERS / ch_slug / "chapter.json"
+        ch_data = load_json(ch_file, None)
+        ch_pkgs = [p for p in pkg_projects if p["chapter"] == ch_num]
+        ch_chart = charts_by_query.get(ch_slug)
+
+        if ch_data:
+            beats_html = "".join(
+                f'<article class="beat{" beat--limit" if i == 3 else ""}">'
+                f'<div class="beat__head"><span class="ev-pill{" ev-pill--rust" if i == 3 else ""}">{esc(b["label"])}</span></div>'
+                f'<h3>{esc(b["heading"])}</h3>'
+                f'<p>{esc(b["body"])}</p>'
+                f'</article>'
+                for i, b in enumerate(ch_data.get("beats", []))
+            )
+            worked = ch_data.get("worked_example", {})
+            worked_html = (
+                f'<div class="sd-card"><h3>Worked Numerical Example: {esc(worked.get("title", ""))}</h3>'
+                f'<p>{esc(worked.get("setup", ""))}</p>'
+                f'<pre class="sd-code">{esc(worked.get("calculation", ""))}</pre>'
+                f'<p><strong>Takeaway:</strong> {esc(worked.get("takeaway", ""))}</p></div>'
+            )
+            shortcut_vs = ch_data.get("shortcut_vs_mechanism", {})
+            vs_html = (
+                f'<div class="vs-grid">'
+                f'<div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>{esc(shortcut_vs.get("shortcut_title", ""))}</h3><p>{esc(shortcut_vs.get("shortcut_body", ""))}</p></div>'
+                f'<div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>{esc(shortcut_vs.get("mechanism_title", ""))}</h3><p>{esc(shortcut_vs.get("mechanism_body", ""))}</p></div>'
+                f'</div>'
+            )
+            counter_html = "".join(f"<li>{esc(x)}</li>" for x in ch_data.get("counterevidence", []))
+            open_q_html = "".join(f"<li>{esc(x)}</li>" for x in ch_data.get("open_questions", []))
+        else:
+            beats_html = (
+                '<div class="arc-stack">'
+                '<article class="beat"><span class="ev-pill">01 · The Problem</span><h3>Chapter draft queued in factory wave</h3><p>This chapter is locked in factory/manifest.json and will populate automatically once its worker wave completes.</p></article>'
+                '</div>'
+            )
+            worked_html = ""
+            vs_html = ""
+            counter_html = "<li>Pending chapter worker completion.</li>"
+            open_q_html = "<li>Pending chapter worker completion.</li>"
+
+        pkg_cards = "".join(
+            f'<article class="sd-card">'
+            f'<div class="ev-pills"><span class="ev-pill">{esc(p["slug"])}</span>'
+            f'<span class="ev-pill{" ev-pill--rust" if by_id.get(p["id"], {}).get("status") != "done" else ""}">{esc(by_id.get(p["id"], {}).get("status", "pending"))}</span></div>'
+            f'<p>{esc(p["summary"])}</p>'
+            f'<pre class="sd-code">PYTHONPATH=packages/{esc(p["slug"])}/src python3 -m {esc(p["module"])}.cli --help</pre>'
+            f'</article>'
+            for p in ch_pkgs
+        )
+        prev_link = f'<a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="chapter-{ch_num - 1:02d}.html">← Chapter {ch_num - 1:02d}</a>' if ch_num > 1 else '<a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="index.html">← Start</a>'
+        next_link = f'<a class="sd-btn sd-btn--rust" href="chapter-{ch_num + 1:02d}.html">Chapter {ch_num + 1:02d} →</a>' if ch_num < 10 else '<a class="sd-btn sd-btn--rust" href="packages.html">All 50 Packages →</a>'
+
+        ch_body = f"""
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:12px;">
+            <span class="ev-pill ev-pill--ink">Chapter {ch_num:02d} of 10</span>
+            <span class="ev-pill ev-pill--rust">{esc(c["theme_id"])}</span>
+            <span class="ev-pill">{esc(c["profile"])}</span>
+          </div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">{esc(c["title"])}</h1>
+          <p class="sd-lead">{esc(c["question"])}</p>
+          <section class="sd-sec">{chapter_svg(ch_num, c["title"], c["profile"])}</section>
+          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack">{beats_html}</div></section>
+          {f'<section class="sd-sec"><h2>Shortcut vs. Mechanism</h2>{vs_html}</section>' if vs_html else ''}
+          {f'<section class="sd-sec">{worked_html}</section>' if worked_html else ''}
+          {f'<section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2>{chart_figure(ch_chart)}</section>' if ch_chart else ''}
+          <section class="sd-sec">
+            <h2>5 Standalone Packages for This Profile</h2>
+            <div class="sd-grid">{pkg_cards}</div>
+          </section>
+          <section class="sd-sec">
+            <details class="sd-card">
+              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
+              <div style="margin-top:12px;">
+                <h3>Counterevidence</h3><ul>{counter_html}</ul>
+                <h3>Open Questions</h3><ul>{open_q_html}</ul>
+              </div>
+            </details>
+          </section>
+          <nav class="sd-ch-nav" aria-label="Chapter navigation">{prev_link}{next_link}</nav>
+        </main>
+        """
+        (SITE_DIR / f"chapter-{ch_num:02d}.html").write_text(
+            page_shell(f"Chapter {ch_num:02d}: {c['profile']}", "chapters", ch_body),
+            encoding="utf-8",
+        )
+
+    # 3. Build site/packages.html (Searchable Packages & Downloads Hub)
+    pkg_rows_html = []
+    for p in pkg_projects:
+        st = by_id.get(p["id"], {}).get("status", "pending")
+        pkg_rows_html.append(
+            f'<article class="sd-card pkg-item" data-ch="{p["chapter"]}" data-q="{esc((p["slug"] + " " + p["profile"] + " " + p["summary"]).lower())}">'
+            f'<div class="ev-pills"><span class="ev-pill">Ch {p["chapter"]:02d}</span>'
+            f'<span class="ev-pill{" ev-pill--rust" if st != "done" else ""}">{esc(st)}</span></div>'
+            f'<h3>{esc(p["slug"])}</h3>'
+            f'<p>{esc(p["summary"])}</p>'
+            f'<p style="font-size:12.5px;color:var(--muted);">Profile: {esc(p["profile"])} · Path: <code>{esc(p["owned_path"])}</code></p>'
+            f'<pre class="sd-code">pip install -e {esc(p["owned_path"])}\n{esc(p["acceptance_cmd"])}</pre>'
+            f'</article>'
+        )
+    ch_options = "".join(f'<option value="{c["chapter"]}">Chapter {c["chapter"]:02d} · {esc(c["profile"])}</option>' for c in ch_projects)
+    packages_body = f"""
+    <main class="sd-wrap">
+      <div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ev-pill--ink">Stream 1 · 50 Packages</span><span class="ev-pill ev-pill--rust">{done_pkgs}/50 Verified</span></div>
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Packages &amp; Portfolio Hub</h1>
+      <p class="sd-lead">50 standalone, installable, zero-dependency Python 3.10+ packages mapped 5-per-profile across the entire AI engineering lifecycle. Run all of them through <code>ai-jobs-suite</code> or install any package independently.</p>
+      <pre class="sd-code" style="margin-bottom:20px;">PYTHONPATH=src python3 -m ai_jobs.suite_cli list
+PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
+      <div class="sd-filter">
+        <input id="pkg-search" type="search" placeholder="Filter packages by name, skill, or profile…">
+        <select id="pkg-ch"><option value="">All 10 job profiles</option>{ch_options}</select>
+      </div>
+      <div class="sd-grid" id="pkg-grid">{"".join(pkg_rows_html)}</div>
+    </main>
+    <script>
+      (function(){{
+        var q = document.getElementById('pkg-search'), ch = document.getElementById('pkg-ch');
+        var cards = [].slice.call(document.querySelectorAll('.pkg-item'));
+        function apply(){{
+          var needle = (q.value || '').toLowerCase().trim(), cv = ch.value;
+          cards.forEach(function(el){{
+            var ok = (!cv || el.getAttribute('data-ch') === cv) && (!needle || el.getAttribute('data-q').indexOf(needle) >= 0);
+            el.hidden = !ok;
+          }});
+        }}
+        q.addEventListener('input', apply); ch.addEventListener('change', apply);
+      }})();
+    </script>
+    """
+    (SITE_DIR / "packages.html").write_text(page_shell("Packages Hub", "packages", packages_body), encoding="utf-8")
+
+    # 4. Build site/themes.html + theme-<slug>.html
+    themes_list = canon.get("themes", [])
+    theme_bar_spec = {
+        "type": "bars",
+        "title": "Controlled 15-Theme Distribution (Unique Canonical Postings)",
+        "axisLabel": "Unique job postings",
+        "unit": "",
+        "items": [
+            {"label": f"{t['theme_id']} {t['label']}", "value": t["unique_postings"], "em": i < 3}
+            for i, t in enumerate(themes_list[:15])
+        ],
+    }
+    theme_cards = "".join(
+        f'<article class="sd-card">'
+        f'<div class="ev-pills"><span class="ev-pill ev-pill--rust">{esc(t["theme_id"])}</span><span class="ev-pill">{t["unique_postings"]} postings · {t["unique_companies"]} co</span></div>'
+        f'<h3><a href="theme-{esc(t["slug"])}.html" style="color:inherit;text-decoration:none;">{esc(t["label"])}</a></h3>'
+        f'<p>{esc(t["description"])}</p>'
+        f'</article>'
+        for t in themes_list
+    )
+    themes_body = f"""
+    <main class="sd-wrap">
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Controlled Theme Atlas</h1>
+      <p class="sd-lead">2,779 noisy raw theme labels collapsed into 15 stable themes across 3,341 unique postings and 389 companies.</p>
+      <section class="sd-sec">{chart_figure(theme_bar_spec)}</section>
+      <section class="sd-sec"><div class="sd-grid">{theme_cards}</div></section>
+    </main>
+    """
+    (SITE_DIR / "themes.html").write_text(page_shell("Themes Atlas", "themes", themes_body), encoding="utf-8")
+
+    for t in themes_list:
+        linked_ch = next((c for c in ch_projects if c["theme_id"] == t["theme_id"]), ch_projects[0])
+        t_body = f"""
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ev-pill--rust">{esc(t["theme_id"])}</span><span class="ev-pill">{t["unique_postings"]} unique postings</span><span class="ev-pill">{t["unique_companies"]} companies</span></div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">{esc(t["label"])}</h1>
+          <p class="sd-lead">{esc(t["description"])}</p>
+          <div class="sd-card">
+            <h3>Primary Chapter &amp; Portfolio Track</h3>
+            <p>Read <a href="chapter-{linked_ch['chapter']:02d}.html">Chapter {linked_ch['chapter']:02d}: {esc(linked_ch['title'])}</a> and explore its 5 zero-dependency packages in the <a href="packages.html">Packages Hub</a>.</p>
+          </div>
+          <p style="margin-top:20px;"><a href="themes.html">← Back to Theme Atlas</a></p>
+        </main>
+        """
+        (SITE_DIR / f"theme-{t['slug']}.html").write_text(page_shell(t["label"], "themes", t_body), encoding="utf-8")
+
+    # 5. Build site/bridge.html
+    bridge_body = f"""
+    <main class="sd-wrap">
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">The Bridge: Benchmark Assumptions vs. Production Hiring Reality</h1>
+      <p class="sd-lead">Why candidates who only build prompt demos struggle in technical interviews—and how the Mandatory Catch Loop turns every failure mode into a deterministic regression test.</p>
+      <section class="sd-sec">{bridge_svg()}</section>
+      <section class="sd-sec">
+        <div class="vs-grid">
+          <div class="vs-card vs-card--fail"><p class="vs-card__k">What Fails Interviews</p><h3>Tool-Name Lists Without Contracts</h3><p>Listing framework names without holdout datasets, latency math, permission boundaries, or failure recovery leaves hiring managers with no proof of production judgment.</p></div>
+          <div class="vs-card vs-card--work"><p class="vs-card__k">What Wins Offers</p><h3>Small, Testable, Auditable Systems</h3><p>A zero-dependency CLI with clear input/output contracts, unit tests, worked cost/latency numbers, and documented failure limits proves you can own a real production surface.</p></div>
+        </div>
+      </section>
+    </main>
+    """
+    (SITE_DIR / "bridge.html").write_text(page_shell("Bridge", "bridge", bridge_body), encoding="utf-8")
+
+    # 6. Build site/deep-reads.html + flagship deep-*.html pages
+    deep_specs = [
+        ("kv-cache-math", "KV-Cache Memory & Continuous Batching Under Load", "ch04", "Why a 70B model runs smoothly for one user at 32k context yet triggers out-of-memory errors at batch size 16 unless FP8 quantization and scheduling caps are enforced."),
+        ("eval-gates", "Locked Holdouts & Severity-Aware Release Gates", "ch01", "How a single average score hides critical safety regressions, and why slice-weighted locked holdouts catch 96% of regressions before deployment."),
+        ("workflow-roi", "Rework Math: When AI Pilots Lose Time Instead of Saving It", "ch07", "A 6-minute handle-time saving turns negative when a 45% error rate forces a 12-minute human rework review."),
+    ]
+    live_data = load_json(LIVE_SUMMARY, {})
+    pulse_data = load_json(MARKET_PULSE, {})
+    deep_cards = "".join(
+        f'<article class="sd-card">'
+        f'<div class="ev-pills"><span class="ev-pill ev-pill--rust">Measured Lab</span><span class="ev-pill">{esc(qkey.upper())}</span></div>'
+        f'<h3><a href="deep-{slug}.html" style="color:inherit;text-decoration:none;">{esc(title)}</a></h3>'
+        f'<p>{esc(desc)}</p>'
+        f'</article>'
+        for slug, title, qkey, desc in deep_specs
+    ) + (
+        '<article class="sd-card">'
+        '<div class="ev-pills"><span class="ev-pill ev-pill--rust">Live HTTP Lab</span><span class="ev-pill">OpenAI-Compatible</span></div>'
+        '<h3><a href="deep-live-http-lab.html" style="color:inherit;text-decoration:none;">OpenAI-Compatible HTTP Benchmark &amp; Fallback Lab</a></h3>'
+        '<p>Real HTTP round-trip latency, token accounting, prompt-injection containment, and 503 overload fallback measurements.</p>'
+        '</article>'
+    )
+    deep_index_body = f"""
+    <main class="sd-wrap">
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Deep Reads · Measured Local &amp; HTTP Reruns</h1>
+      <p class="sd-lead">Focused quantitative breakdowns backed by deterministic zero-GPU reruns in <code>experiments/run_all.py</code> and real HTTP benchmark receipts in <code>experiments/live_benchmark_lab.py</code>.</p>
+      <div class="sd-grid">{deep_cards}</div>
+    </main>
+    """
+    (SITE_DIR / "deep-reads.html").write_text(page_shell("Deep Reads", "deep", deep_index_body), encoding="utf-8")
+    (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
+    (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
+    (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8")
+    (SITE_DIR / "showcase.html").write_text(build_showcase_html(page_shell), encoding="utf-8")
+
+    for slug, title, qkey, desc in deep_specs:
+        ch_chart = charts_by_query.get(qkey)
+        d_body = f"""
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ev-pill--rust">Deep Read</span><span class="ev-pill">Zero-GPU Measured</span></div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">{esc(title)}</h1>
+          <p class="sd-lead">{esc(desc)}</p>
+          {f'<section class="sd-sec">{chart_figure(ch_chart)}</section>' if ch_chart else ''}
+          <div class="sd-card"><h3>Provenance &amp; Reproducibility</h3><p>Generated deterministically by <code>python3 experiments/run_all.py</code> into <code>experiments/results/summary.json</code>. Rerun locally in under 100 ms with zero GPU and zero network calls.</p></div>
+          <p style="margin-top:20px;"><a href="deep-reads.html">← Back to Deep Reads</a></p>
+        </main>
+        """
+        (SITE_DIR / f"deep-{slug}.html").write_text(page_shell(title, "deep", d_body), encoding="utf-8")
+
+    # 7. Build site/ledger.html (Privacy-redacted Audit Ledger)
+    ledger_rows = "".join(
+        f'<tr><td><code>{esc(p["id"])}</code></td><td>{esc(p["track"])}</td><td><code>{esc(p["owned_path"])}</code></td><td><span class="ev-pill{" ev-pill--rust" if by_id.get(p["id"], {}).get("status") != "done" else ""}">{esc(by_id.get(p["id"], {}).get("status", "pending"))}</span></td></tr>'
+        for p in projects
+    )
+    ledger_body = f"""
+    <main class="sd-wrap">
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Audit Ledger &amp; Factory Manifest</h1>
+      <p class="sd-lead">Privacy-redacted status across all 60 disjoint factory projects (50 packages + 10 chapters), zero-GPU experiment receipts, and canonical deduplication counts.</p>
+      <div class="sd-card" style="margin-bottom:20px;">
+        <h3>Corpus &amp; Factory Receipts</h3>
+        <p>Canonical Store: <strong>{canon_sum.get("unique_postings", 3341):,}</strong> unique postings across <strong>{canon_sum.get("unique_companies", 389):,}</strong> companies ({canon_sum.get("duplicate_rate_pct", 71.54)}% duplicates collapsed). Factory Progress: <strong>{done_pkgs}/50</strong> packages verified, <strong>{done_chs}/10</strong> chapters verified.</p>
+      </div>
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <thead><tr><th>Project ID</th><th>Track</th><th>Disjoint Owned Path</th><th>Status</th></tr></thead>
+          <tbody>{ledger_rows}</tbody>
+        </table>
+      </div>
+    </main>
+    """
+    (SITE_DIR / "ledger.html").write_text(page_shell("Audit Ledger", "ledger", ledger_body), encoding="utf-8")
+
+    # 8. Emit site/manifest.json with SHA-256 hashes
+    files_meta: dict[str, dict[str, Any]] = {}
+    for fpath in sorted(SITE_DIR.rglob("*")):
+        if not fpath.is_file() or fpath.name == "manifest.json":
+            continue
+        rel = fpath.relative_to(SITE_DIR).as_posix()
+        raw = fpath.read_bytes()
+        files_meta[rel] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+    site_manifest = {
+        "contract": "ai-jobs.sense-to-silicon-site.v1",
+        "file_count": len(files_meta),
+        "packages_done": done_pkgs,
+        "chapters_done": done_chs,
+        "files": files_meta,
+    }
+    (SITE_DIR / "manifest.json").write_text(json.dumps(site_manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Site Build PASS: {len(files_meta)} files hashed into site/manifest.json (packages={done_pkgs}/50, chapters={done_chs}/10)")
+    return site_manifest
+
+
+if __name__ == "__main__":
+    build_site()

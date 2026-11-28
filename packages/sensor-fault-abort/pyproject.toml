@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensor-fault-abort"
+version = "0.1.0"
+description = "Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sensor-fault-abort = "sensor_fault_abort.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

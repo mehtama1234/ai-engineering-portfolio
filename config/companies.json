@@ -1,0 +1,19 @@
+[
+  {"name": "Apple", "group": "FANG", "domains": ["jobs.apple.com"]},
+  {"name": "Google", "group": "FANG", "domains": ["careers.google.com"]},
+  {"name": "Amazon", "group": "FANG", "domains": ["amazon.jobs"]},
+  {"name": "Meta", "group": "FANG", "domains": ["metacareers.com"]},
+  {"name": "Microsoft", "group": "Big Tech", "domains": ["careers.microsoft.com"]},
+  {"name": "NVIDIA", "group": "AI Infrastructure", "domains": ["nvidia.wd5.myworkdayjobs.com"]},
+  {"name": "OpenAI", "group": "Frontier AI", "domains": ["openai.com/careers"]},
+  {"name": "Anthropic", "group": "Frontier AI", "domains": ["anthropic.com/careers"]},
+  {"name": "xAI", "group": "Frontier AI", "domains": ["x.ai/careers"]},
+  {"name": "Cohere", "group": "Frontier AI", "domains": ["cohere.com/careers"]},
+  {"name": "Databricks", "group": "AI Platform", "domains": ["databricks.com/company/careers"]},
+  {"name": "Scale AI", "group": "AI Platform", "domains": ["scale.com/careers"]},
+  {"name": "Tesla", "group": "Robotics and Autonomy", "domains": ["tesla.com/careers"]},
+  {"name": "Waymo", "group": "Robotics and Autonomy", "domains": ["careers.withwaymo.com"]},
+  {"name": "IBM", "group": "Enterprise AI", "domains": ["ibm.com/careers"]},
+  {"name": "Salesforce", "group": "Enterprise AI", "domains": ["salesforce.com/company/careers"]},
+  {"name": "Adobe", "group": "Enterprise AI", "domains": ["adobe.com/careers"]}
+]

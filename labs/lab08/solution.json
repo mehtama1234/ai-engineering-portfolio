@@ -1,0 +1,6 @@
+{
+  "confidence_floor": 0.85,
+  "clinician_signoff_required": true,
+  "hash_chained_audit": true,
+  "consent_verified": true
+}

@@ -1,0 +1,59 @@
+{
+  "chapter": 2,
+  "slug": "ch02",
+  "theme_id": "T02",
+  "title": "Context Before Answers: AI Data, Retrieval & Knowledge Systems",
+  "profile": "AI Data & Retrieval Engineer",
+  "question": "Why does a strong language model still hallucinate when handed a messy document store?",
+  "linked_packages": [
+    "hybrid-rag-eval",
+    "chunk-provenance",
+    "citation-verifier",
+    "context-budgeter",
+    "lineage-guard"
+  ],
+  "beats": [
+    {
+      "label": "01 · The Problem",
+      "heading": "A fluent generator cannot rescue broken evidence",
+      "body": "Most teams blame the language model when an internal assistant invents a policy number, quotes an expired contract, or blends two product manuals into one confident paragraph. In practice, the model is rarely the root cause. A language model predicts the next token conditioned on the text placed in its prompt—its context window (the fixed-size scratchpad of text the model can read at once). When a company points that model at a messy document store filled with duplicate PDFs, stale wiki drafts, broken tables, and unlabeled slide decks, the model receives noisy, contradictory, or missing evidence. Because the model is trained to produce helpful, fluent prose even under uncertainty, it bridges gaps with plausible-sounding guesses. The failure happens upstream of generation: the retrieval layer (the system that selects which passages to hand the model) delivered the wrong context before the model wrote a single word."
+    },
+    {
+      "label": "02 · Why the Obvious Shortcut Fails",
+      "heading": "Dumping fixed-size chunks into a vector database hides three silent failure modes",
+      "body": "The default shortcut in enterprise AI is naive Retrieval-Augmented Generation (RAG, a pattern that fetches external text passages and pastes them into a model's prompt): split every file into fixed 500-token slices, convert each slice into a dense embedding (a list of numbers capturing rough topical similarity), store them in a vector database, and fetch the top-k nearest neighbors at query time. That shortcut breaks in three predictable ways. First, semantic similarity blurs exact identifiers—product codes like 'SKU-402B', dates like 'Q3 2026', and legal clauses look nearly identical to outdated versions in embedding space. Second, naive chunking slices tables, headers, and footnotes away from the sentences that explain them, stripping provenance (the verifiable record of where a passage came from, which version it belongs to, and who authorized it). Third, stuffing the top 10 or 20 retrieved chunks into a long prompt triggers context dilution: models pay less attention to facts buried in the middle of a crowded prompt, and redundant passages crowd out the one decisive paragraph."
+    },
+    {
+      "label": "03 · The Mechanism",
+      "heading": "Treat retrieval as a measurable five-stage evidence pipeline",
+      "body": "An AI Data & Retrieval Engineer replaces ad-hoc vector lookup with a disciplined, inspectable evidence pipeline where every stage has a contract and a metric. First, lineage enforcement (`lineage-guard`) tracks document versions, access permissions, and supersession dates so expired drafts and unauthorized files are filtered out before ranking begins. Second, structure-aware chunking with provenance (`chunk-provenance`) keeps tables and headings intact while attaching immutable metadata—document ID, section path, effective date, and character offsets—to every passage. Third, hybrid retrieval combines exact keyword scoring (such as BM25, which rewards rare exact terms like policy numbers and dates) with dense vector search via rank fusion, then scores retrieval quality offline with `hybrid-rag-eval` using recall and Mean Reciprocal Rank (MRR, how high the first correct source appears). Fourth, disciplined context packing (`context-budgeter`) deduplicates overlapping passages and fits high-signal evidence inside a strict token budget while placing critical facts where model attention is strongest. Finally, post-generation verification (`citation-verifier`) checks every factual claim in the draft answer against the exact retrieved spans, refusing or flagging claims that lack textual support."
+    },
+    {
+      "label": "04 · Where Proof Stops",
+      "heading": "Clean retrieval still cannot resolve ambiguity, unstated assumptions, or missing ground truth",
+      "body": "Even a well-instrumented retrieval pipeline hits hard boundaries. Automated citation checks verify whether a generated sentence is entailed by a retrieved chunk, not whether the underlying source document is actually true or still reflects unwritten organizational exceptions. Hybrid search improves recall on known phrasing, yet users often ask questions that require synthesizing three separate policies whose relationship is never stated explicitly in any single document. Furthermore, offline retrieval benchmarks drift as soon as product names, regulations, or internal jargon change; a pipeline that scored 0.92 recall in January can quietly degrade by June if no one refreshes the evaluation set or audits unanswerable queries. Reliable knowledge systems therefore treat 'I cannot verify this from current approved documents' as a first-class successful output rather than an error to hide."
+    }
+  ],
+  "shortcut_vs_mechanism": {
+    "shortcut_title": "Naive Vector-Only RAG",
+    "shortcut_body": "Split PDFs every 500 tokens, embed everything including stale drafts, fetch top-k cosine neighbors, paste them straight into the prompt, and trust the model to sort out contradictions and invent citations.",
+    "mechanism_title": "Lineage-Gated Hybrid Retrieval & Claim Verification",
+    "mechanism_body": "Filter by document lineage and permissions first, preserve structural provenance per chunk, fuse lexical (BM25) and dense rankings, pack non-redundant spans within an explicit token budget, and verify every output claim against cited text."
+  },
+  "worked_example": {
+    "title": "Fixing a Q3 2026 Travel Policy Hallucination Without Touching the Model",
+    "setup": "A company indexes 40,000 internal handbook documents. An employee asks: 'What is the maximum international travel per diem limit in Q3 2026?' Across the corpus there are 12 relevant passages, including one authoritative 180-token Q3 2026 rate table ($95/day) and three superseded 2024–2025 drafts ($75/day) with nearly identical wording. The retrieval context budget is strictly 1,200 tokens (at most six 200-token chunks).",
+    "calculation": "1) Vector-only shortcut: Dense search treats '2024', '2025', and '2026' as semantically close, filling 4 of 6 slots with outdated drafts, 1 with a generic travel FAQ, and 1 with a partial header—missing the 2026 rate table. Precision@6 = 1/6 (16.7%), Recall@6 = 1/12 (8.3%), and answerability = 0%. The model outputs $75/day and cites a stale draft. 2) Five-stage mechanism: `lineage-guard` removes the 3 superseded drafts before scoring, and `chunk-provenance` preserves the full 180-token table with its section path (`policy-2026-q3#sec4.2`). Hybrid search combines BM25 and dense ranks using Reciprocal Rank Fusion (RRF, k = 60): the Q3 2026 table ranks #1 lexically and #4 densely, scoring 1/(60+1) + 1/(60+4) = 0.01639 + 0.01563 = 0.03202; a generic travel overview ranking #2 densely and #18 lexically scores 1/(60+2) + 1/(60+18) = 0.01613 + 0.01282 = 0.02895. The authoritative table takes rank #1. `context-budgeter` packs 5 non-redundant relevant chunks totaling 1,040 tokens (86.7% of the 1,200-token cap, leaving 13.3% headroom). `hybrid-rag-eval` records Precision@5 = 5/5 (100%), Recall@5 = 5/12 (41.7%), and MRR = 1.00. `citation-verifier` confirms the claim '$95/day effective July 1, 2026' is directly entailed by `policy-2026-q3#sec4.2`.",
+    "takeaway": "Swapping the language model was unnecessary. Enforcing lineage filtering, hybrid rank fusion, token budgeting, and claim verification turned a confident $75/day hallucination into a verified $95/day answer while staying 160 tokens under budget."
+  },
+  "counterevidence": [
+    "Long-context language models (128k to 1M+ tokens) can ingest an entire small repository or single contract directly, making chunking and vector indexing unnecessary overhead when the total corpus fits cleanly in one prompt and latency budgets allow.",
+    "In domains where source documents are actively contradictory or poorly maintained—such as uncurated Slack threads or conflicting regional spreadsheets—higher retrieval recall can temporarily increase model confusion until upstream data governance resolves the source-of-truth conflict.",
+    "Strict automated citation verifiers can reject valid high-level summaries or arithmetic syntheses (such as summing three quarterly figures across two tables) if the verifier only checks sentence-level lexical overlap rather than logical entailment."
+  ],
+  "open_questions": [
+    "How should a retrieval system weigh document freshness against authority when a newly posted engineering memo contradicts an older, formally approved compliance policy?",
+    "What is the lowest-cost way to continuously detect retrieval drift on real user queries without paying human annotators to label thousands of passage pairs every month?",
+    "When two retrieved sources legitimately disagree, should the context budgeter preserve both viewpoints and force the model to surface the conflict, or escalate to a human owner?"
+  ]
+}

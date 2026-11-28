@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safety-case-builder"
+version = "0.1.0"
+description = "Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+safety-case-builder = "safety_case_builder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

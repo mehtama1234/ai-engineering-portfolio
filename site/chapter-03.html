@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 03: AI Agent &amp; Developer Tools Engineer — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a is-on">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+        <main class="sd-wrap">
+          <div class="ev-pills" style="margin-bottom:12px;">
+            <span class="ev-pill ev-pill--ink">Chapter 03 of 10</span>
+            <span class="ev-pill ev-pill--rust">T03</span>
+            <span class="ev-pill">AI Agent &amp; Developer Tools Engineer</span>
+          </div>
+          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Bounded Autonomy: AI Agents &amp; Developer Workflows</h1>
+          <p class="sd-lead">What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?</p>
+          <section class="sd-sec"><svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter 03 4-Beat Conceptual Arc">
+  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER 03 · AI AGENT &amp; DEVELOPER TOOLS ENGINEER</text>
+  <g transform="translate(24,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
+  </g>
+  <g transform="translate(254,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
+  </g>
+  <g transform="translate(484,54)">
+    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
+  </g>
+  <g transform="translate(714,54)">
+    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
+    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
+    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
+    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
+    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
+  </g>
+</svg></section>
+          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack"><article class="beat"><div class="beat__head"><span class="ev-pill">01 · The Problem</span></div><h3>Tool-calling agents turn language errors into live system mutations</h3><p>When a language model only writes chat replies, a mistake costs a few seconds of reading time. When that same model is wired to shell commands, database migrations, issue trackers, or deployment APIs, a misunderstood instruction or a flaky network endpoint can cause real operational damage. An agent retrying a timed-out HTTP request without safeguards can create duplicate tickets, double-charge a billing endpoint, or exhaust rate limits in minutes. Teams hire AI Agent &amp; Developer Tools Engineers because giving a probabilistic model write access to production workflows requires deterministic engineering guardrails around every tool call.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">02 · Why the Obvious Shortcut Fails</span></div><h3>Polite system prompts and regex filters cannot enforce security boundaries</h3><p>The first instinct on most teams is to add stern instructions to the system prompt—such as &#x27;never delete production data&#x27; or &#x27;stop after three failures&#x27;—and optionally scan the model&#x27;s output text with a regular-expression (regex) filter. Both shortcuts collapse under real load. System prompts are soft guidance, not hard access controls: long stack traces or untrusted text inside a bug report (prompt injection) can steer the model away from earlier rules. Regex filters only inspect surface strings, so reordered arguments or multi-step tool chains slip past them. In our zero-GPU lab benchmark, system prompt warnings alone blocked only 41% of unsafe tool calls, and regex output filters blocked 64%. Even a static tool allowlist alone stopped at 84% because an allowed write tool can still be called with dangerous parameters or retried blindly after a partial failure.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">03 · The Mechanism</span></div><h3>Enforce hard execution boundaries outside the model loop</h3><p>Reliable agent systems move safety out of the prompt and into deterministic runtime infrastructure across five layers. First, validate every tool schema before deployment with tool-contract-lint so required fields, numeric bounds, and side-effect declarations (read-only versus mutating) are explicit. Second, isolate credentials behind a least-privilege capability proxy—a gatekeeper that grants only narrow, task-specific permissions—using mcp-perm-proxy so the model never holds raw admin keys. Third, wrap the execution loop in agent-policy-box to enforce a default-deny tool allowlist, a human write-approval gate for state changes, a hard step budget, and a wall-clock deadline. Fourth, run network calls through idempotent-runner, which attaches an idempotency key (a unique request ID ensuring an action runs at most once even if retried), applies exponential backoff, and records deterministic replay logs. Fifth, audit full execution paths with trajectory-scorer to measure end-state correctness, wasted steps, and error recovery rather than judging only the final message. Combining allowlists, write approvals, and idempotent retries reached 100% containment of unauthorized actions in our lab benchmark.</p></article><article class="beat beat--limit"><div class="beat__head"><span class="ev-pill ev-pill--rust">04 · Where Proof Stops</span></div><h3>Deterministic wrappers stop illegal actions, not subtly wrong legal ones</h3><p>Runtime policy boxes and scoped proxies provide hard guarantees on what an agent is forbidden to touch, how many steps it can take, and whether a retry can duplicate a write. They do not guarantee that an authorized change is logically correct. An agent permitted to edit application code can still introduce a subtle race condition that passes weak unit tests, and a tired engineer can click &#x27;approve&#x27; on a large diff without spotting a missing permission check. Bounded autonomy turns silent, unbounded failures into capped, auditable, and reversible ones, but automated test suites and careful human code review remain essential.</p></article></div></section>
+          <section class="sd-sec"><h2>Shortcut vs. Mechanism</h2><div class="vs-grid"><div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>Prompt-only warnings and unbounded retry loops</h3><p>Rely on system-prompt prohibitions, regex string filters on model output, shared broad API credentials, and naive retry-until-success loops. Blocks only 41% to 64% of unsafe calls in lab tests and leaves cost, latency, and duplicate side effects unbounded when downstream APIs flake.</p></div><div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>Static tool contracts, scoped proxy, policy box, and idempotent execution</h3><p>Validate tool schemas statically (tool-contract-lint), separate model clients from secrets via a least-privilege proxy (mcp-perm-proxy), enforce default-deny allowlists, write approvals, and step/deadline caps (agent-policy-box), make retries safe with idempotency keys and backoff (idempotent-runner), and evaluate entire run paths (trajectory-scorer).</p></div></div></section>
+          <section class="sd-sec"><div class="sd-card"><h3>Worked Numerical Example: Bounding a flaky pull-request triage agent under a 10-step budget</h3><p>A developer-workflow agent triages bug reports by reading repository files, running targeted tests, and opening a fix branch. Each model turn costs $0.04 in tokens and takes 3 seconds; each tool call takes 1 second. The issue-tracker API has a 30% transient timeout rate (HTTP 504), and 1 in 20 incoming bug reports contains untrusted text attempting to invoke a destructive repository deletion tool.</p><pre class="sd-code">Without runtime bounds, a flaky endpoint can trap an agent in 25+ turns ($1.00+ per failed run) while posting duplicate comments on retry, and across 100 runs with 5 injection attempts, prompt-only warnings (41% containment) allow roughly 3 destructive calls through. With agent-policy-box configured to max_steps=10, deadline=60s, default-deny allowlist, and write-approval on branch pushes: (1) all 5 destructive deletion calls are rejected outside the model (0 executions, 100% containment); (2) idempotent-runner caps transient API retries at 3 attempts with exponential backoff (1s + 2s + 4s = 7s total wait) using one idempotency key so a timed-out write never creates duplicate comments; (3) worst-case spend on a stalled run is capped at 10 steps x $0.04 = $0.40 and 40 seconds; (4) trajectory-scorer flags any run above 6 steps as high-waste so engineers can tighten tool schemas and prompts.</pre><p><strong>Takeaway:</strong> Explicit step budgets, idempotency keys, and default-deny policy boundaries turn open-ended operational risk into a predictable $0.40 worst-case ceiling per run and zero unauthorized destructive actions.</p></div></section>
+          <section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "Unauthorized Action Containment (%)", "axisLabel": "Blocked unsafe calls (%)", "unit": "%", "items": [{"label": "System prompt warning only", "value": 41}, {"label": "Regex output filter", "value": 64}, {"label": "Tool allowlist only", "value": 84}, {"label": "Allowlist + approval + idempotency", "value": 100, "em": true}]}</script></figure></section>
+          <section class="sd-sec">
+            <h2>5 Standalone Packages for This Profile</h2>
+            <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">agent-policy-box</span><span class="ev-pill">done</span></div><p>Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops.</p><pre class="sd-code">PYTHONPATH=packages/agent-policy-box/src python3 -m agent_policy_box.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">tool-contract-lint</span><span class="ev-pill">done</span></div><p>Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations.</p><pre class="sd-code">PYTHONPATH=packages/tool-contract-lint/src python3 -m tool_contract_lint.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">idempotent-runner</span><span class="ev-pill">done</span></div><p>Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs.</p><pre class="sd-code">PYTHONPATH=packages/idempotent-runner/src python3 -m idempotent_runner.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">mcp-perm-proxy</span><span class="ev-pill">done</span></div><p>Least-privilege capability proxy separating model clients from authorized tool servers and scopes.</p><pre class="sd-code">PYTHONPATH=packages/mcp-perm-proxy/src python3 -m mcp_perm_proxy.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">trajectory-scorer</span><span class="ev-pill">done</span></div><p>Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior.</p><pre class="sd-code">PYTHONPATH=packages/trajectory-scorer/src python3 -m trajectory_scorer.cli --help</pre></article></div>
+          </section>
+          <section class="sd-sec">
+            <details class="sd-card">
+              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
+              <div style="margin-top:12px;">
+                <h3>Counterevidence</h3><ul><li>Strict write-approval gates can trigger approval fatigue: if an agent requests confirmation for 15 routine file edits per hour, developers start clicking approve without inspecting diffs, weakening real oversight.</li><li>Static tool-contract linting and allowlists cannot detect semantic bugs inside permitted calls, such as an authorized database update with an overly broad filter or a valid code refactor that breaks an untested business rule.</li><li>Aggressive step budgets and short wall-clock deadlines can abort legitimate multi-file debugging tasks mid-way, forcing engineers to redo work manually and reducing net developer throughput.</li></ul>
+                <h3>Open Questions</h3><ul><li>How should teams group approval boundaries—such as batching reversible sandbox edits while gating external production writes—so human reviewers stay alert instead of rubber-stamping?</li><li>What is the minimum external state snapshot needed in idempotent-runner and trajectory-scorer to replay an agent run faithfully when live third-party SaaS APIs have changed since the original execution?</li><li>When a primary agent delegates subtasks to sub-agents across multiple Model Context Protocol (MCP) servers, how should mcp-perm-proxy narrow capability tokens at each hop without breaking legitimate cross-repository workflows?</li></ul>
+              </div>
+            </details>
+          </section>
+          <nav class="sd-ch-nav" aria-label="Chapter navigation"><a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="chapter-02.html">← Chapter 02</a><a class="sd-btn sd-btn--rust" href="chapter-04.html">Chapter 04 →</a></nav>
+        </main>
+        
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

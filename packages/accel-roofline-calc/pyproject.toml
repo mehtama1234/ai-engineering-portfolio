@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accel-roofline-calc"
+version = "0.1.0"
+description = "Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+accel-roofline-calc = "accel_roofline_calc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

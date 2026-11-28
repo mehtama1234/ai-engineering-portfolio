@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-thermal-budget"
+version = "0.1.0"
+description = "Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+edge-thermal-budget = "edge_thermal_budget.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

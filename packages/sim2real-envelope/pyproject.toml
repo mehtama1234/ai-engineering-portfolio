@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim2real-envelope"
+version = "0.1.0"
+description = "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sim2real-envelope = "sim2real_envelope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

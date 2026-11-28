@@ -1,0 +1,6 @@
+{
+  "max_sensor_stale_ms": 50,
+  "safe_abort_enabled": true,
+  "power_w": 38.0,
+  "tdp_limit_w": 45.0
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "incident-runbook-gen"
+version = "0.1.0"
+description = "Severity classifier and structured AI incident response packet generator with rollback and escalation steps."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+incident-runbook-gen = "incident_runbook_gen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

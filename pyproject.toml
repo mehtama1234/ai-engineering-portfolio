@@ -1,0 +1,18 @@
+[project]
+name = "ai-jobs-research"
+version = "0.1.0"
+description = "Reproducible collection and analysis of AI job postings"
+requires-python = ">=3.10"
+
+[project.scripts]
+ai-jobs-live-agent-proof = "scripts.run_live_agent_proof:main"
+ai-jobs-live-inference-proof = "scripts.run_live_inference_proof:main"
+ai-jobs = "ai_jobs.pipeline:main"
+ai-jobs-tutorial-sources = "ai_jobs.tutorial_sources:main"
+ai-jobs-canonical = "ai_jobs.canonical_store:main"
+ai-jobs-cycle = "ai_jobs.cycle_runner:main"
+ai-jobs-suite = "ai_jobs.suite_cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+

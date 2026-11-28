@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-perm-proxy"
+version = "0.1.0"
+description = "Least-privilege capability proxy separating model clients from authorized tool servers and scopes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mcp-perm-proxy = "mcp_perm_proxy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

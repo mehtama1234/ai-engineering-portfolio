@@ -1,0 +1,7 @@
+{
+  "vad_ms": 80,
+  "asr_ms": 180,
+  "llm_ttft_ms": 240,
+  "tts_ms": 160,
+  "barge_in_enabled": true
+}

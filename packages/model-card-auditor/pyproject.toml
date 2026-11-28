@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-card-auditor"
+version = "0.1.0"
+description = "Zero-dependency schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+model-card-auditor = "model_card_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

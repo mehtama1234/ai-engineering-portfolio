@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab10",
+  "chapter": 10,
+  "profile": "Domain AI Specialist & Career Portfolio Builder",
+  "title": "Real-Time Voice Agent Breaks 800ms Turn-Taking Budget",
+  "incident": "Stacked VAD (180ms) + ASR (420ms) + LLM TTFT (550ms) + TTS (350ms) = 1,500ms turn latency with no barge-in interruption handler.",
+  "packages": [
+    "voice-turn-latency",
+    "ats-skill-mapper",
+    "portfolio-proof-cli"
+  ]
+}

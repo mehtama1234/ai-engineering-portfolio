@@ -1,0 +1,52 @@
+{
+  "chapter": "03",
+  "slug": "ch03",
+  "theme_id": "T03",
+  "title": "Bounded Autonomy: AI Agents & Developer Workflows",
+  "profile": "AI Agent & Developer Tools Engineer",
+  "question": "What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?",
+  "beats": [
+    {
+      "label": "01 · The Problem",
+      "heading": "Tool-calling agents turn language errors into live system mutations",
+      "body": "When a language model only writes chat replies, a mistake costs a few seconds of reading time. When that same model is wired to shell commands, database migrations, issue trackers, or deployment APIs, a misunderstood instruction or a flaky network endpoint can cause real operational damage. An agent retrying a timed-out HTTP request without safeguards can create duplicate tickets, double-charge a billing endpoint, or exhaust rate limits in minutes. Teams hire AI Agent & Developer Tools Engineers because giving a probabilistic model write access to production workflows requires deterministic engineering guardrails around every tool call."
+    },
+    {
+      "label": "02 · Why the Obvious Shortcut Fails",
+      "heading": "Polite system prompts and regex filters cannot enforce security boundaries",
+      "body": "The first instinct on most teams is to add stern instructions to the system prompt—such as 'never delete production data' or 'stop after three failures'—and optionally scan the model's output text with a regular-expression (regex) filter. Both shortcuts collapse under real load. System prompts are soft guidance, not hard access controls: long stack traces or untrusted text inside a bug report (prompt injection) can steer the model away from earlier rules. Regex filters only inspect surface strings, so reordered arguments or multi-step tool chains slip past them. In our zero-GPU lab benchmark, system prompt warnings alone blocked only 41% of unsafe tool calls, and regex output filters blocked 64%. Even a static tool allowlist alone stopped at 84% because an allowed write tool can still be called with dangerous parameters or retried blindly after a partial failure."
+    },
+    {
+      "label": "03 · The Mechanism",
+      "heading": "Enforce hard execution boundaries outside the model loop",
+      "body": "Reliable agent systems move safety out of the prompt and into deterministic runtime infrastructure across five layers. First, validate every tool schema before deployment with tool-contract-lint so required fields, numeric bounds, and side-effect declarations (read-only versus mutating) are explicit. Second, isolate credentials behind a least-privilege capability proxy—a gatekeeper that grants only narrow, task-specific permissions—using mcp-perm-proxy so the model never holds raw admin keys. Third, wrap the execution loop in agent-policy-box to enforce a default-deny tool allowlist, a human write-approval gate for state changes, a hard step budget, and a wall-clock deadline. Fourth, run network calls through idempotent-runner, which attaches an idempotency key (a unique request ID ensuring an action runs at most once even if retried), applies exponential backoff, and records deterministic replay logs. Fifth, audit full execution paths with trajectory-scorer to measure end-state correctness, wasted steps, and error recovery rather than judging only the final message. Combining allowlists, write approvals, and idempotent retries reached 100% containment of unauthorized actions in our lab benchmark."
+    },
+    {
+      "label": "04 · Where Proof Stops",
+      "heading": "Deterministic wrappers stop illegal actions, not subtly wrong legal ones",
+      "body": "Runtime policy boxes and scoped proxies provide hard guarantees on what an agent is forbidden to touch, how many steps it can take, and whether a retry can duplicate a write. They do not guarantee that an authorized change is logically correct. An agent permitted to edit application code can still introduce a subtle race condition that passes weak unit tests, and a tired engineer can click 'approve' on a large diff without spotting a missing permission check. Bounded autonomy turns silent, unbounded failures into capped, auditable, and reversible ones, but automated test suites and careful human code review remain essential."
+    }
+  ],
+  "shortcut_vs_mechanism": {
+    "shortcut_title": "Prompt-only warnings and unbounded retry loops",
+    "shortcut_body": "Rely on system-prompt prohibitions, regex string filters on model output, shared broad API credentials, and naive retry-until-success loops. Blocks only 41% to 64% of unsafe calls in lab tests and leaves cost, latency, and duplicate side effects unbounded when downstream APIs flake.",
+    "mechanism_title": "Static tool contracts, scoped proxy, policy box, and idempotent execution",
+    "mechanism_body": "Validate tool schemas statically (tool-contract-lint), separate model clients from secrets via a least-privilege proxy (mcp-perm-proxy), enforce default-deny allowlists, write approvals, and step/deadline caps (agent-policy-box), make retries safe with idempotency keys and backoff (idempotent-runner), and evaluate entire run paths (trajectory-scorer)."
+  },
+  "worked_example": {
+    "title": "Bounding a flaky pull-request triage agent under a 10-step budget",
+    "setup": "A developer-workflow agent triages bug reports by reading repository files, running targeted tests, and opening a fix branch. Each model turn costs $0.04 in tokens and takes 3 seconds; each tool call takes 1 second. The issue-tracker API has a 30% transient timeout rate (HTTP 504), and 1 in 20 incoming bug reports contains untrusted text attempting to invoke a destructive repository deletion tool.",
+    "calculation": "Without runtime bounds, a flaky endpoint can trap an agent in 25+ turns ($1.00+ per failed run) while posting duplicate comments on retry, and across 100 runs with 5 injection attempts, prompt-only warnings (41% containment) allow roughly 3 destructive calls through. With agent-policy-box configured to max_steps=10, deadline=60s, default-deny allowlist, and write-approval on branch pushes: (1) all 5 destructive deletion calls are rejected outside the model (0 executions, 100% containment); (2) idempotent-runner caps transient API retries at 3 attempts with exponential backoff (1s + 2s + 4s = 7s total wait) using one idempotency key so a timed-out write never creates duplicate comments; (3) worst-case spend on a stalled run is capped at 10 steps x $0.04 = $0.40 and 40 seconds; (4) trajectory-scorer flags any run above 6 steps as high-waste so engineers can tighten tool schemas and prompts.",
+    "takeaway": "Explicit step budgets, idempotency keys, and default-deny policy boundaries turn open-ended operational risk into a predictable $0.40 worst-case ceiling per run and zero unauthorized destructive actions."
+  },
+  "counterevidence": [
+    "Strict write-approval gates can trigger approval fatigue: if an agent requests confirmation for 15 routine file edits per hour, developers start clicking approve without inspecting diffs, weakening real oversight.",
+    "Static tool-contract linting and allowlists cannot detect semantic bugs inside permitted calls, such as an authorized database update with an overly broad filter or a valid code refactor that breaks an untested business rule.",
+    "Aggressive step budgets and short wall-clock deadlines can abort legitimate multi-file debugging tasks mid-way, forcing engineers to redo work manually and reducing net developer throughput."
+  ],
+  "open_questions": [
+    "How should teams group approval boundaries—such as batching reversible sandbox edits while gating external production writes—so human reviewers stay alert instead of rubber-stamping?",
+    "What is the minimum external state snapshot needed in idempotent-runner and trajectory-scorer to replay an agent run faithfully when live third-party SaaS APIs have changed since the original execution?",
+    "When a primary agent delegates subtasks to sub-agents across multiple Model Context Protocol (MCP) servers, how should mcp-perm-proxy narrow capability tokens at each hop without breaking legitimate cross-repository workflows?"
+  ]
+}

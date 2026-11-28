@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab05",
+  "chapter": 5,
+  "profile": "Post-Training & ML Research Engineer",
+  "title": "Benchmark Leakage & Length-Biased Preference Pairs",
+  "incident": "A DPO run looked +9% better on benchmarks, but 18% of eval prompts leaked into training data and 74% of chosen answers were simply longer.",
+  "packages": [
+    "leakage-detector",
+    "pref-pair-auditor",
+    "ablation-ledger"
+  ]
+}

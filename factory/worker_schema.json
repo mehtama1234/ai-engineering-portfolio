@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory Leaf Worker Result",
+  "type": "object",
+  "required": ["project", "track", "status", "summary"],
+  "properties": {
+    "project": { "type": "string" },
+    "track": { "type": "string", "enum": ["research", "lab", "pipeline"] },
+    "status": { "type": "string", "enum": ["done", "failed"] },
+    "branch": { "type": "string" },
+    "artifact_path": { "type": "string" },
+    "tests_passed": { "type": "boolean" },
+    "summary": { "type": "string", "maxLength": 400 },
+    "error": { "type": "string" }
+  }
+}

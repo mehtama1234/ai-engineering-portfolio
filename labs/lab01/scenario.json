@@ -1,0 +1,11 @@
+{
+  "lab_id": "lab01",
+  "chapter": 1,
+  "profile": "AI Evaluation & Observability Engineer",
+  "title": "Silent Safety Regression Masked by Average Score",
+  "incident": "A prompt update raised overall pass rate from 89% to 92%, but introduced 2 critical safety-slice failures and used an uncalibrated LLM judge (kappa=0.38).",
+  "packages": [
+    "eval-gate",
+    "llm-judge-calib"
+  ]
+}

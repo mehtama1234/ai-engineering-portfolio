@@ -1,0 +1,12 @@
+{
+  "lab_id": "lab07",
+  "chapter": 7,
+  "profile": "AI Product & Forward-Deployed Solutions Lead",
+  "title": "AI Support Pilot Losing Net Hours Due to 45% Rework",
+  "incident": "An ungrounded support assistant saved 6 min/ticket on drafts, but a 45% error rate triggered 12-min human rework reviews, costing net +10 hrs/1,000 tickets.",
+  "packages": [
+    "workflow-roi-calc",
+    "adoption-rework-sim",
+    "rollout-gatekeeper"
+  ]
+}

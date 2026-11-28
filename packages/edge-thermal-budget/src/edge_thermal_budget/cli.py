@@ -16,6 +16,7 @@ from .core import (
     recommend_max_hz_scale,
     simulate_thermal_budget,
 )
+from .extensions import run_benchmark
 
 
 def _load_scenario_json(path: Path) -> tuple[AcceleratorSpec, ThermalProfile, list[WorkloadStage]]:
@@ -35,6 +36,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run the built-in autonomous mobile robot edge-AI thermal budget scenario.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run the deterministic RC thermal-network and FPS-envelope benchmark and emit JSON receipts.",
     )
     parser.add_argument(
         "--scenario",
@@ -77,6 +83,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=2))
+        return 0
 
     if args.scenario is not None:
         accelerator, thermal, stages = _load_scenario_json(args.scenario)

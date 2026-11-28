@@ -17,6 +17,7 @@ from .core import (
     run_demo_scenario,
     optimize_dispatch,
 )
+from .extensions import run_benchmark
 
 
 def _run_from_json(input_path: Path) -> dict[str, object]:
@@ -51,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file containing history, horizon, battery, and grid keys.",
     )
+    group.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic multi-horizon receding-horizon stress benchmark and print JSON receipts.",
+    )
     parser.add_argument(
         "--compact",
         action="store_true",
@@ -63,7 +69,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if args.input is not None:
+    if args.bench:
+        result = run_benchmark()
+    elif args.input is not None:
         result = _run_from_json(args.input)
     else:
         result = run_demo_scenario()

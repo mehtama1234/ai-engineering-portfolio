@@ -19,6 +19,13 @@ from .core import (
     get_hardware_preset,
     sweep_roofline_curve,
 )
+from .extensions import (
+    analyze_memory_hierarchy,
+    build_operator_suite,
+    get_hierarchy_preset,
+    render_roofline_svg,
+    run_benchmark,
+)
 
 
 def _resolve_hardware(args: argparse.Namespace) -> HardwareSpec:
@@ -103,6 +110,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run a built-in multi-kernel demo workload and emit JSON.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic scale/stress benchmark across FlashAttention/GEMM/MoE operators and emit JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=40,
+        help="Number of suite iterations for --bench (default: 40).",
+    )
+    parser.add_argument(
         "--list-presets",
         action="store_true",
         help="List built-in hardware presets as JSON.",
@@ -175,6 +193,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional explicit arithmetic intensity sample points (FLOP/byte).",
     )
 
+    subparsers.add_parser(
+        "hierarchy",
+        help="Evaluate the FlashAttention/GEMM/MoE operator suite against HBM/L2/SRAM tiers.",
+    )
+
+    svg_p = subparsers.add_parser(
+        "svg",
+        help="Render a multi-tier HBM/L2/SRAM roofline SVG plot for the operator suite.",
+    )
+    svg_p.add_argument("--width", type=int, default=860, help="SVG width in pixels.")
+    svg_p.add_argument("--height", type=int, default=520, help="SVG height in pixels.")
+    svg_p.add_argument("--title", default=None, help="Optional chart title.")
+
     return parser
 
 
@@ -187,6 +218,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             payload: object = {
                 key: spec.to_dict() for key, spec in sorted(HARDWARE_PRESETS.items())
             }
+        elif args.bench:
+            payload = run_benchmark(args.preset, iterations=args.bench_iterations)
         elif args.demo or args.command is None:
             payload = _run_demo(args.preset)
         elif args.command == "analyze":
@@ -220,6 +253,27 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "hardware": hw.to_dict(),
                 "curve": sweep_roofline_curve(hw, args.intensities),
             }
+        elif args.command == "hierarchy":
+            hierarchy = get_hierarchy_preset(args.preset)
+            suite = build_operator_suite()
+            results = [analyze_memory_hierarchy(hierarchy, op) for op in suite]
+            payload = {
+                "hierarchy": hierarchy.to_dict(),
+                "results": [r.to_dict() for r in results],
+            }
+        elif args.command == "svg":
+            hierarchy = get_hierarchy_preset(args.preset)
+            suite = build_operator_suite()
+            results = [analyze_memory_hierarchy(hierarchy, op) for op in suite]
+            svg_markup = render_roofline_svg(
+                hierarchy,
+                results,
+                width=args.width,
+                height=args.height,
+                title=args.title,
+            )
+            print(svg_markup)
+            return 0
         else:
             parser.print_help(sys.stderr)
             return 2

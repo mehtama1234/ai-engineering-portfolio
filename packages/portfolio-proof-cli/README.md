@@ -7,7 +7,10 @@ Aggregate test receipts, quantitative benchmarks, architecture summaries, and li
 - Zero external runtime dependencies (Python 3.10+ standard library only).
 - Weighted readiness scorecard across tests (40 pts), benchmarks (30 pts), architecture completeness (20 pts), and claim-to-evidence traceability (10 pts).
 - SHA-256 Merkle root over canonical evidence digests plus a packet-level envelope digest for independent verification.
-- JSON and Markdown rendering for hiring packets and repository artifacts.
+- HMAC-SHA256 signed proof-bundle manifest generator with artifact-level SHA-256 checksums and constant-time independent signature verifier.
+- Self-contained static HTML5 recruiter dossier exporter with HTML escaping and URL scheme sanitization.
+- Deterministic `--bench` CLI benchmark reporting throughput and cryptographic integrity receipts.
+- JSON, Markdown, and static HTML rendering for hiring packets and repository artifacts.
 
 ## Install
 
@@ -23,22 +26,41 @@ Generate a deterministic demonstration packet as JSON:
 portfolio-proof-cli --demo
 ```
 
-Render the demonstration packet as Markdown:
+Render the demonstration packet as Markdown or static HTML:
 
 ```bash
 portfolio-proof-cli demo --format markdown
+portfolio-proof-cli demo --format html
 ```
 
 Build and sign a packet from an input evidence JSON file:
 
 ```bash
-portfolio-proof-cli build --input evidence.json --output packet.json --markdown-out packet.md
+portfolio-proof-cli build --input evidence.json --output packet.json --markdown-out packet.md --html-out dossier.html
 ```
 
 Verify an existing packet against tampering:
 
 ```bash
 portfolio-proof-cli verify --input packet.json
+```
+
+Generate an HMAC-SHA256 signed proof-bundle manifest and recruiter HTML dossier:
+
+```bash
+portfolio-proof-cli bundle --input packet.json --signing-key "$SIGNING_KEY" --include-html --output manifest.json --html-out dossier.html
+```
+
+Independently verify a signed proof-bundle manifest:
+
+```bash
+portfolio-proof-cli verify-bundle --input manifest.json --signing-key "$SIGNING_KEY"
+```
+
+Run the deterministic scale/stress benchmark (JSON receipt):
+
+```bash
+portfolio-proof-cli --bench
 ```
 
 ## Example Output

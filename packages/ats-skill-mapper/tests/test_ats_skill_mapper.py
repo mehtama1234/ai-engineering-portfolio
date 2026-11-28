@@ -174,3 +174,168 @@ def test_cli_demo_and_file_inputs(tmp_path: Path, capsys: pytest.CaptureFixture[
     assert file_data["readiness_band"] == "strong_match"
     assert file_data["weighted_coverage_score"] == 1.0
     assert file_data["missing_proof_areas"] == []
+
+
+def test_skill_gap_diff_against_owned_packages() -> None:
+    """Verify skill-gap diff maps OwnedPackage objects and raw slugs, surfacing unused packages."""
+    from ats_skill_mapper import (
+        OwnedPackage,
+        diff_owned_packages_against_posting,
+    )
+
+    posting = """
+    Requirements
+    - Build RAG pipelines with BM25, embeddings, and reranking.
+    - Design automated LLM evals with golden datasets and regression testing.
+    - Production guardrails for prompt injection and PII redaction.
+    Preferred
+    - Model serving with vLLM and P95 latency tuning.
+    """
+    owned = [
+        OwnedPackage(
+            package_id="eval-harness-kit",
+            name="Automated LLM Eval Harness",
+            summary="Golden dataset regression harness with LLM-as-a-judge checks.",
+            capabilities=("llm_evals",),
+            evidence_types=("golden_eval_dataset", "automated_eval_harness"),
+            metrics_documented=True,
+            reproducible=True,
+        ),
+        "hybrid-rag-bm25",
+        "hybrid-rag-bm25",  # duplicate slug should be deduplicated
+        "unused-distributed-slurm-tool",
+    ]
+    diff = diff_owned_packages_against_posting(posting, owned_packages=owned, role_title="Applied AI")
+
+    assert diff.role_title == "Applied AI"
+    assert diff.total_capabilities_detected == 4
+    assert diff.covered_count == 2
+    assert diff.missing_count == 2
+    assert "unused-distributed-slurm-tool" in diff.unused_packages
+    assert "eval-harness-kit" not in diff.unused_packages
+    assert len(diff.owned_package_ids) == 3
+
+    by_id = {entry.capability_id: entry for entry in diff.entries}
+    assert by_id["llm_evals"].status == "covered"
+    assert by_id["rag_retrieval"].status == "covered"
+    assert by_id["safety_guardrails"].status == "missing"
+    assert by_id["inference_serving"].status == "missing"
+    # Required missing gap must rank ahead of preferred missing gap.
+    assert diff.entries[0].capability_id == "safety_guardrails"
+
+    with pytest.raises(ValueError, match="package_id"):
+        OwnedPackage(package_id="   ", name="Invalid")
+
+
+def test_four_week_study_and_build_plan() -> None:
+    """Verify 4-week plan respects weekly hour caps, orders by gap urgency, and handles zero gaps."""
+    from ats_skill_mapper import (
+        diff_owned_packages_against_posting,
+        generate_four_week_plan,
+    )
+
+    posting = """
+    Requirements
+    - Automated LLM evals with golden datasets and regression testing.
+    - Model serving using vLLM, quantization, and P95 latency optimization.
+    - Guardrails for prompt injection and PII redaction.
+    Preferred
+    - LoRA fine-tuning and DPO.
+    """
+    diff = diff_owned_packages_against_posting(posting, owned_packages=(), role_title="AI Infra Engineer")
+    plan = generate_four_week_plan(diff, hours_per_week=10.0)
+
+    assert plan.role_title == "AI Infra Engineer"
+    assert len(plan.weeks) == 4
+    assert [w.week_number for w in plan.weeks] == [1, 2, 3, 4]
+    assert all(w.total_hours <= 10.0 for w in plan.weeks)
+    assert plan.projected_coverage_score > plan.current_coverage_score
+    # First scheduled task must be a required capability gap.
+    assert plan.weeks[0].tasks[0].priority == "required"
+
+    # Zero-gap candidate still receives a complete 4-week hardening plan.
+    covered_posting = "Requirements\n- Build LLM evals with golden datasets."
+    covered_diff = diff_owned_packages_against_posting(
+        covered_posting,
+        owned_packages=("llm_evals",),
+        role_title="Eval Lead",
+    )
+    assert covered_diff.missing_count == 0
+    zero_gap_plan = generate_four_week_plan(covered_diff, hours_per_week=8.0)
+    assert len(zero_gap_plan.weeks) == 4
+    assert all(len(w.tasks) >= 1 for w in zero_gap_plan.weeks)
+
+    with pytest.raises(ValueError, match="hours_per_week"):
+        generate_four_week_plan(diff, hours_per_week=0.0)
+
+
+def test_company_comparison_matrix_and_leverage_gaps() -> None:
+    """Verify multi-company comparison matrix ranking, shared requirements, and edge validation."""
+    from ats_skill_mapper import (
+        CompanyRoleSpec,
+        build_company_comparison_matrix,
+        default_company_comparison_demo,
+    )
+
+    companies, owned_packages = default_company_comparison_demo()
+    matrix = build_company_comparison_matrix(companies, owned_packages=owned_packages)
+
+    assert len(matrix.companies_ranked) == 3
+    scores = [row.weighted_coverage_score for row in matrix.companies_ranked]
+    assert scores == sorted(scores, reverse=True)
+    # All 3 demo companies require llm_evals, and candidate lacks it -> highest leverage gap.
+    assert "llm_evals" in matrix.shared_required_capabilities
+    assert matrix.highest_leverage_gaps[0]["capability_id"] == "llm_evals"
+    assert matrix.highest_leverage_gaps[0]["affected_company_count"] == 3
+
+    md_table = matrix.to_markdown_table()
+    assert "| Company | Role | Coverage | Band |" in md_table
+    assert "Enterprise Search Co" in md_table
+
+    with pytest.raises(ValueError, match="at least one"):
+        build_company_comparison_matrix(())
+
+    dup_spec = CompanyRoleSpec(
+        company="Acme AI",
+        role_title="ML Engineer",
+        job_posting="Requirements\n- Build RAG pipelines.",
+    )
+    with pytest.raises(ValueError, match="duplicate"):
+        build_company_comparison_matrix((dup_spec, dup_spec))
+
+
+def test_cli_bench_and_extended_modes(capsys: pytest.CaptureFixture[str]) -> None:
+    """Verify CLI --bench determinism/speed and extended --owned-packages, --study-plan, --compare-companies."""
+    exit_1 = cli_main(["--bench", "--compact"])
+    assert exit_1 == 0
+    receipt_1 = json.loads(capsys.readouterr().out)
+    assert receipt_1["benchmark"] == "ats_skill_mapper_scale_stress"
+    assert receipt_1["timings_ms"]["total_ms"] <= 200.0
+    assert receipt_1["verification"]["plans_generated"] == 8
+    assert receipt_1["verification"]["matrix_companies"] == 6
+
+    exit_2 = cli_main(["--bench", "--compact"])
+    assert exit_2 == 0
+    receipt_2 = json.loads(capsys.readouterr().out)
+    assert receipt_1["verification"]["deterministic_checksum"] == receipt_2["verification"]["deterministic_checksum"]
+
+    plan_exit = cli_main(
+        [
+            "--demo",
+            "--owned-packages",
+            "hybrid-rag-bm25,tool-calling-agent",
+            "--study-plan",
+            "--hours-per-week",
+            "10",
+            "--compact",
+        ]
+    )
+    assert plan_exit == 0
+    plan_data = json.loads(capsys.readouterr().out)
+    assert len(plan_data["weeks"]) == 4
+
+    cmp_exit = cli_main(["--compare-companies", "demo", "--compact"])
+    assert cmp_exit == 0
+    cmp_data = json.loads(capsys.readouterr().out)
+    assert len(cmp_data["companies_ranked"]) == 3
+    assert len(cmp_data["highest_leverage_gaps"]) >= 1

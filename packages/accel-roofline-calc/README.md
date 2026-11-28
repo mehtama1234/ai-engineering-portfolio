@@ -35,6 +35,30 @@ List built-in hardware presets:
 accel-roofline-calc --list-presets
 ```
 
+Run the deterministic scale/stress benchmark across FlashAttention, GEMM, and MoE operators:
+
+```bash
+accel-roofline-calc --bench --preset h100_sxm_bf16
+```
+
+Evaluate the built-in operator suite against HBM, L2, and SRAM ceilings:
+
+```bash
+accel-roofline-calc --preset h100_sxm_bf16 hierarchy
+```
+
+Render a self-contained log-log multi-tier roofline SVG chart:
+
+```bash
+accel-roofline-calc --preset h100_sxm_bf16 svg > roofline.svg
+```
+
+## Extended Capabilities
+
+- **Operator Library (`flash_attention_operator`, `gemm_operator`, `moe_operator`)**: Models FlashAttention-2 with GQA/MQA and causal masking, tiled dense/batched GEMM with split-K traffic, and Mixture-of-Experts FFN layers with expected active-expert weight loading and expert-parallel staging.
+- **Memory-Hierarchy Model (`MemoryHierarchySpec`, `analyze_memory_hierarchy`)**: Evaluates kernels across HBM, L2 cache, on-chip SRAM, and compute ceilings, reporting per-tier arithmetic intensity, working-set fit, and the governing bottleneck.
+- **Roofline SVG Generator (`render_roofline_svg`)**: Emits deterministic, XML-escaped log-log SVG charts plotting HBM, L2, and SRAM ceilings alongside kernel points.
+
 ## Example Output
 
 ```json

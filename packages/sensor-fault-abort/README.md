@@ -9,6 +9,14 @@ Zero-dependency Python library and CLI implementing a real-time sensor-health wa
 - `SAFE_STOP` (`CONTROLLED_STOP`): Latched safety stop triggered by a critical sensor fault or repeated warnings; requires explicit `acknowledge_and_reset()`.
 - `ABORTED` (`IMMEDIATE_ABORT`): Latched immediate abort triggered by severe staleness/drift, non-finite readings, non-monotonic timestamps, or a critical fault while already in `SAFE_STOP`.
 
+## Redundant Supervision Extensions
+
+- **Multi-Sensor Voting (`MultiSensorVoter`)**: Computes median or trimmed-mean consensus across redundant channels, isolates outlier/non-finite/stale channels, and detects quorum loss.
+- **Innovation Residual Monitor (`InnovationResidualMonitor`)**: Evaluates Normalized Innovation Squared (NIS) for sudden spikes and two-sided CUSUM for slow persistent bias.
+- **Graceful Degraded-Mode Control (`DegradedModeController`)**: Manages `NOMINAL -> SLOW -> SAFE_STOP` transitions with speed scaling, hysteresis recovery from `SLOW`, and latched `SAFE_STOP` requiring explicit reset.
+- **Black-Box Ring Buffer (`BlackBoxRingBuffer`)**: Fixed-capacity flight recorder with freeze-on-trigger and configurable post-trigger frame capture for post-incident JSON export.
+- **Unified Supervisor (`RedundantSafetySupervisor`)**: Composes voting, innovation monitoring, degraded-mode transitions, and black-box recording into one per-tick pipeline.
+
 ## Install
 
 ```bash
@@ -27,6 +35,12 @@ Run a custom JSON scenario file:
 
 ```bash
 sensor-fault-abort --scenario path/to/scenario.json
+```
+
+Run the deterministic multi-sensor voting, degraded-mode, and black-box benchmark:
+
+```bash
+sensor-fault-abort --bench
 ```
 
 ## Example Output

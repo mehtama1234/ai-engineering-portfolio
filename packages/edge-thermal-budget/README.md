@@ -6,7 +6,10 @@ Zero-dependency Python planner for edge-AI power, transient thermal throttling, 
 
 - **Roofline stage latency**: Computes per-stage compute and memory latencies from accelerator peak TOPS, memory bandwidth, workload GOPS, memory footprint, and achieved efficiency.
 - **First-order RC thermal transient**: Integrates junction temperature over time using thermal resistance (`R_th`, °C/W) and thermal capacitance (`C_th`, J/°C).
-- **DVFS throttling feedback**: Scales clock frequency and dynamic power (`P_dyn ~ scale^alpha`) linearly once junction temperature crosses `throttle_start_c`, and checks whether per-stage latency deadlines still hold under throttled clocks.
+- **Two-node Cauer RC thermal network (`RCThermalNetwork`)**: Solves coupled Junction -> Case/Heatsink -> Ambient dynamics using unconditionally stable closed-form backward Euler integration, handling stiff die vs heatsink time constants without oscillation.
+- **Ambient temperature spikes (`AmbientSpike`)**: Models time-bounded thermal disturbances (`step`, `trapezoid`, `half_sine`) such as enclosure heat soak or direct solar load.
+- **Discrete DVFS throttling with hysteresis (`DVFSStep`)**: Steps across ordered Operating Performance Points (OPPs) based on junction and optional case temperature limits while preventing frequency chatter during recovery.
+- **Sustained vs burst FPS envelopes (`compute_fps_envelope`)**: Uses binary search over transient RC simulations to quantify steady-state sustained FPS alongside short-horizon burst FPS envelopes (e.g., 5s, 15s, 30s, 60s).
 - **Frequency headroom search**: Uses binary search to find the highest uniform workload frequency scale that keeps the pipeline within thermal and latency budgets.
 
 ## Installation
@@ -33,6 +36,12 @@ Load a custom JSON scenario:
 
 ```bash
 edge-thermal-budget --scenario path/to/scenario.json --duration-s 180
+```
+
+Run the deterministic RC thermal-network and FPS-envelope benchmark (emits JSON receipts):
+
+```bash
+edge-thermal-budget --bench
 ```
 
 ## Example Output

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .core import build_demo_envelope, compare_envelopes, load_envelope_from_dict
+from .extensions import run_scale_benchmark
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -30,6 +31,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file with 'sim_points' and 'real_points'.",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark and print JSON receipts.",
+    )
     parser.add_argument(
         "--compact",
         action="store_true",
@@ -41,6 +47,13 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    indent = None if args.compact else 2
+
+    if args.bench:
+        receipt = run_scale_benchmark()
+        print(json.dumps(receipt, indent=indent, sort_keys=True))
+        return 0
 
     try:
         if args.demo:
@@ -62,7 +75,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
-    indent = None if args.compact else 2
     print(json.dumps(report.to_dict(), indent=indent, sort_keys=True))
     return 0
 

@@ -17,6 +17,12 @@ from .core import (
     get_preset,
     list_presets,
 )
+from .extensions import (
+    StreamingOverlapConfig,
+    analyze_turn_and_barge_in_jitter,
+    run_benchmark,
+    simulate_streaming_overlap,
+)
 
 
 def _parse_dist(raw: str) -> LatencyDistribution:
@@ -51,6 +57,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Compare all built-in speech pipeline presets and output JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark (<= 200ms) and emit JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=400,
+        help="Iterations per workload when running --bench (default: 400).",
     )
     parser.add_argument(
         "--samples",
@@ -143,12 +160,62 @@ def build_parser() -> argparse.ArgumentParser:
         help="Target barge-in cut-off SLA in ms (default: 250).",
     )
 
+    stream_p = subparsers.add_parser(
+        "stream-sim",
+        help="Simulate chunk-overlapped partial ASR -> speculative LLM -> sentence TTS.",
+    )
+    stream_p.add_argument(
+        "--no-speculative",
+        action="store_true",
+        help="Disable speculative LLM prefill on partial ASR.",
+    )
+    stream_p.add_argument(
+        "--invalidation-rate",
+        type=float,
+        default=0.12,
+        help="Speculative transcript invalidation/rollback probability (default: 0.12).",
+    )
+    stream_p.add_argument(
+        "--lead-ms",
+        type=float,
+        default=110.0,
+        help="Partial ASR speculative trigger lead in ms (default: 110).",
+    )
+
+    jitter_p = subparsers.add_parser(
+        "jitter",
+        help="Analyze p95 turn-taking and barge-in cutoff jitter across consecutive turns.",
+    )
+    jitter_p.add_argument(
+        "--preset",
+        choices=list_presets(),
+        default="cascade_streaming",
+        help="Preset profile to analyze for jitter (default: cascade_streaming).",
+    )
+    jitter_p.add_argument(
+        "--burst-prob",
+        type=float,
+        default=0.05,
+        help="Transient network/inference burst probability (default: 0.05).",
+    )
+    jitter_p.add_argument(
+        "--burst-mult",
+        type=float,
+        default=1.6,
+        help="Transient burst latency multiplier (default: 1.6).",
+    )
+
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        receipt = run_benchmark(iterations=args.bench_iterations, seed=args.seed)
+        print(json.dumps(receipt, indent=2))
+        return 0
 
     if args.demo or args.command is None:
         configs = [get_preset(name) for name in list_presets()]
@@ -205,6 +272,31 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         budget = analyze_barge_in(barge_cfg, samples=args.samples, seed=args.seed)
         print(json.dumps(budget.to_dict(), indent=2))
+        return 0
+
+    if args.command == "stream-sim":
+        stream_cfg = StreamingOverlapConfig(
+            name="cli_streaming_overlap",
+            speculative_llm_enabled=not args.no_speculative,
+            speculative_invalidation_rate=args.invalidation_rate,
+            speculative_trigger_lead_ms=args.lead_ms,
+        )
+        report = simulate_streaming_overlap(
+            stream_cfg, samples=args.samples, seed=args.seed
+        )
+        print(json.dumps(report.to_dict(), indent=2))
+        return 0
+
+    if args.command == "jitter":
+        preset_cfg = get_preset(args.preset)
+        jitter_report = analyze_turn_and_barge_in_jitter(
+            preset_cfg,
+            samples=args.samples,
+            seed=args.seed,
+            burst_probability=args.burst_prob,
+            burst_multiplier=args.burst_mult,
+        )
+        print(json.dumps(jitter_report.to_dict(), indent=2))
         return 0
 
     parser.error(f"Unsupported command: {args.command}")

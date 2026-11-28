@@ -14,8 +14,23 @@ from .core import (
     unpack_bundle,
     verify_bundle_dict,
 )
+from .extensions import (
+    BundleArchiveEntry,
+    DeduplicationResult,
+    DeduplicationStats,
+    FirmwareParetoReport,
+    IncidentBundleDeduplicator,
+    ParetoCauseItem,
+    WilsonHoursBound,
+    compress_bundle_gzip,
+    firmware_root_cause_pareto,
+    fleet_wilson_hours_bounds,
+    run_benchmark,
+    unpack_bundle_gzip,
+    wilson_hours_per_intervention,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -31,4 +46,17 @@ __all__ = [
     "unpack_bundle",
     "verify_bundle_dict",
     "build_demo_dataset",
+    "BundleArchiveEntry",
+    "DeduplicationResult",
+    "DeduplicationStats",
+    "IncidentBundleDeduplicator",
+    "compress_bundle_gzip",
+    "unpack_bundle_gzip",
+    "WilsonHoursBound",
+    "wilson_hours_per_intervention",
+    "fleet_wilson_hours_bounds",
+    "ParetoCauseItem",
+    "FirmwareParetoReport",
+    "firmware_root_cause_pareto",
+    "run_benchmark",
 ]

@@ -6,6 +6,7 @@ Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp
 
 - Fits a ridge-regularized diurnal and heating/cooling degree-day regression model to historical load observations and calibrates P10, P50, and P90 load quantiles.
 - Optimizes multi-interval battery charging and discharging schedules using dynamic programming subject to state-of-charge bounds, round-trip efficiency, battery and thermal ramp limits, feeder capacity limits, and upward spinning-reserve requirements against P90 load uncertainty.
+- Provides a closed-loop multi-horizon receding-horizon scheduler (`RecedingHorizonScheduler` / `schedule_receding_horizon`) with recursive-feasibility stopping-energy margins, nonlinear depth-of-discharge and reversal cycle degradation (`CycleDegradationModel`), escalated spinning-reserve shortfall penalties, and counterfactual savings comparisons against both no-battery and myopic greedy baselines (`compare_horizons`).
 
 ## Installation
 
@@ -25,6 +26,12 @@ Run from a custom JSON specification (`history`, `horizon`, `battery`, `grid`):
 
 ```bash
 grid-forecast-dispatch --input scenario.json --compact
+```
+
+Run the deterministic 48-hour multi-horizon receding-horizon stress benchmark and emit JSON receipts:
+
+```bash
+grid-forecast-dispatch --bench
 ```
 
 ## Example Output

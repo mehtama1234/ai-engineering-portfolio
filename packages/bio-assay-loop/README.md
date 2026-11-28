@@ -1,12 +1,19 @@
 # bio-assay-loop
 
-Zero-dependency Python library and CLI for lab-in-the-loop candidate ranking. It combines in-silico model priors with wet-lab assay measurements weighted by assay provenance quality (`Z'`-factor and replicate count), computes calibrated posterior uncertainty intervals, and adapts exploration from empirical hit-rate feedback.
+Zero-dependency Python library and CLI for lab-in-the-loop candidate ranking. It combines in-silico model priors with wet-lab assay measurements weighted by assay provenance quality (`Z'`-factor and replicate count), computes calibrated posterior uncertainty intervals, adapts exploration from empirical hit-rate feedback, and provides batch acquisition selection, inter-batch z-score normalization, and longitudinal hit-rate tracking.
 
 ## Install
 
 ```bash
 pip install -e packages/bio-assay-loop
 ```
+
+## Core & Extension Capabilities
+
+- **Provenance-weighted posterior fusion** (`AssayLoopRanker`, `compute_posterior`): Fuses Gaussian priors with `Z'`-factor and replicate-weighted wet-lab readouts.
+- **UCB & Expected Improvement batch acquisition** (`BatchAcquisitionSelector`, `NumericCandidate`): Selects numeric candidate batches using Upper Confidence Bound (UCB) or Expected Improvement (EI) with optional RBF local diversity penalization and cost/budget constraints.
+- **Z-score batch normalization** (`BatchNormalizer`): Standardizes assay measurements per `batch_id` to remove inter-batch shift and scale drift, with safe handling for single-sample or zero-variance batches and optional z-score clipping.
+- **Experiment hit-rate tracker** (`ExperimentHitRateTracker`): Tracks per-round, cumulative, and rolling-window hit rates with Wilson confidence intervals, enrichment factors, linear trend slope, and regression alerting.
 
 ## CLI Usage
 
@@ -20,6 +27,12 @@ Run against a custom JSON input file:
 
 ```bash
 bio-assay-loop --input loop_state.json --strategy ei --batch-size 3
+```
+
+Run the deterministic scale benchmark and emit JSON receipts:
+
+```bash
+bio-assay-loop --bench
 ```
 
 ## Example Output

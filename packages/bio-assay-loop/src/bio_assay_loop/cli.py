@@ -15,6 +15,7 @@ from .core import (
     CandidatePrior,
     build_demo_loop,
 )
+from .extensions import run_benchmark
 
 
 def _load_ranker_from_json(payload: dict[str, Any]) -> AssayLoopRanker:
@@ -83,6 +84,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON file defining config, candidates, and assay measurements.",
     )
+    source.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark across normalization, batch acquisition, and hit-rate tracking.",
+    )
     parser.add_argument(
         "--strategy",
         choices=AssayLoopRanker.VALID_STRATEGIES,
@@ -95,6 +101,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=2,
         help="Number of untested candidates to recommend for the next assay batch (default: 2).",
     )
+    parser.add_argument(
+        "--bench-candidates",
+        type=int,
+        default=400,
+        help="Candidate count for --bench mode (default: 400).",
+    )
     return parser
 
 
@@ -103,6 +115,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            receipt = run_benchmark(num_candidates=args.bench_candidates)
+            print(json.dumps(receipt, indent=2, sort_keys=True))
+            return 0
+
         if args.input is not None:
             raw_text = args.input.read_text(encoding="utf-8")
             payload = json.loads(raw_text)

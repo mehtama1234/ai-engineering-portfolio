@@ -17,6 +17,7 @@ from .core import (
     pack_bundle,
     unpack_bundle,
 )
+from .extensions import run_benchmark
 
 
 def _load_input_json(path: Path) -> tuple[str, list[ShiftTelemetry], list[IncidentEvent]]:
@@ -39,6 +40,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run with the built-in sample warehouse robot fleet dataset.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and print JSON receipts.",
     )
     parser.add_argument(
         "--input",
@@ -68,6 +74,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        receipt = run_benchmark()
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
+
     if args.verify_bundle is not None:
         try:
             bundle = unpack_bundle(args.verify_bundle.read_bytes())
@@ -86,7 +97,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps({"error": str(exc)}), file=sys.stderr)
             return 1
     else:
-        parser.error("Specify --demo, --input <file.json>, or --verify-bundle <file.zlib>.")
+        parser.error("Specify --demo, --bench, --input <file.json>, or --verify-bundle <file.zlib>.")
 
     try:
         bundle = pack_bundle(

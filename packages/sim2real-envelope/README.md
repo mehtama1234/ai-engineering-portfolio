@@ -1,6 +1,6 @@
 # sim2real-envelope
 
-Zero-dependency operating-envelope comparator that measures sim-to-real transfer gaps across friction, mass, and latency shifts.
+Zero-dependency operating-envelope comparator and diagnostic suite for sim-to-real transfer across friction, mass, and latency shifts.
 
 ## Purpose
 
@@ -11,6 +11,9 @@ Zero-dependency operating-envelope comparator that measures sim-to-real transfer
 - Safe transfer rate (fraction of sim-passing operating points that also pass on hardware)
 - Per-axis ordinary least-squares sensitivity and Pearson correlation to identify the dominant failure axis
 - Transfer-gate verdict (`PASS`, `DEGRADED`, or `FAIL`)
+- Grid and quasi-random (Halton) domain-randomization spatial coverage and fill-distance uniformity (`analyze_dr_coverage`)
+- Regularized 3D Mahalanobis out-of-envelope detector with closed-form chi-square (`df=3`) tail probabilities (`fit_mahalanobis_detector`)
+- 3D failure-boundary grid report classifying `PASS`, `FAIL`, `BOUNDARY`, and `UNEXPLORED` cells plus per-axis pass-to-fail transition counts (`build_failure_boundary_grid`)
 
 ## Install
 
@@ -32,7 +35,13 @@ Run on a custom JSON file containing `sim_points`, `real_points`, and optional `
 sim2real-envelope --input envelope.json --compact
 ```
 
-## Example Output
+Run the deterministic scale/stress benchmark (prints JSON receipts):
+
+```bash
+sim2real-envelope --bench --compact
+```
+
+## Example Output (`--demo`)
 
 ```json
 {

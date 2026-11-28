@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .core import SensorReading, SensorSpec, WatchdogConfig, run_simulation
+from .extensions import run_benchmark
 
 
 def _demo_scenario() -> dict[str, Any]:
@@ -85,6 +86,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Path to a JSON scenario file with specs, readings, and optional check_times.",
     )
+    group.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic multi-sensor voting, degraded-mode, and black-box benchmark.",
+    )
     return parser
 
 
@@ -94,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.demo:
         result = _demo_scenario()
+    elif args.bench:
+        result = run_benchmark()
     else:
         result = _load_scenario_file(args.scenario)
 

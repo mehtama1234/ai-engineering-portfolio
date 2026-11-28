@@ -16,13 +16,19 @@ from .core import (
     default_configs,
     default_workload,
 )
+from .extensions import (
+    Extended36mConfig,
+    compare_36m_tco,
+    default_36m_workload,
+    run_benchmark,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tco-build-vs-buy",
         description=(
-            "Compare 12-month total cost of ownership across hosted APIs, "
+            "Compare 12-month or 36-month total cost of ownership across hosted APIs, "
             "fine-tuned open models, and self-hosted GPUs."
         ),
     )
@@ -30,6 +36,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run the built-in mid-scale enterprise scenario and print JSON output.",
+    )
+    parser.add_argument(
+        "--mode-36m",
+        action="store_true",
+        help=(
+            "Run the 36-month staffing + GPU depreciation + data-labeling + "
+            "eval-maintenance TCO engine with crossover-volume finder."
+        ),
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic 36-month TCO & crossover scale benchmark and print JSON receipts.",
     )
     parser.add_argument(
         "--monthly-requests",
@@ -65,7 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--horizon-months",
         type=int,
         default=12,
-        help="Evaluation horizon in months (default: 12).",
+        help="Evaluation horizon in months (default: 12; 36 when --mode-36m is set with --demo).",
     )
     parser.add_argument(
         "--api-input-rate",
@@ -98,6 +117,40 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            receipt = run_benchmark()
+            print(json.dumps(receipt, indent=2))
+            return 0
+
+        if args.mode_36m:
+            if args.demo:
+                workload = default_36m_workload()
+                cfg = Extended36mConfig()
+            else:
+                horizon = args.horizon_months if args.horizon_months != 12 else 36
+                workload = WorkloadProfile(
+                    monthly_requests=args.monthly_requests,
+                    avg_input_tokens=args.avg_input_tokens,
+                    avg_output_tokens=args.avg_output_tokens,
+                    monthly_growth_rate=args.monthly_growth_rate,
+                    peak_to_average_ratio=args.peak_to_average_ratio,
+                    horizon_months=horizon,
+                )
+                cfg = Extended36mConfig(
+                    hosted_api=HostedApiConfig(
+                        input_cost_per_million=args.api_input_rate,
+                        output_cost_per_million=args.api_output_rate,
+                    ),
+                    self_hosted_gpu=SelfHostedGpuConfig(gpu_hourly_rate=args.gpu_hourly_rate),
+                )
+            ext_report = compare_36m_tco(workload=workload, config=cfg)
+            payload = ext_report.to_dict()
+            if args.compact:
+                for opt in payload["options"]:
+                    opt.pop("monthly_breakdown", None)
+            print(json.dumps(payload, indent=2))
+            return 0
+
         if args.demo:
             workload = default_workload()
             hosted, finetuned, self_hosted = default_configs()

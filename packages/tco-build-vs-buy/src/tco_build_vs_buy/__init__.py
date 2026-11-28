@@ -1,4 +1,4 @@
-"""12-month TCO comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs."""
+"""12-month and 36-month TCO comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs."""
 
 from .core import (
     ComparisonReport,
@@ -15,22 +15,64 @@ from .core import (
     default_workload,
     run_sensitivity_sweep,
 )
+from .extensions import (
+    CrossoverVolumeReport,
+    DataLabelingPlan,
+    DetailedMonthlyCostPoint,
+    EvalMaintenancePlan,
+    Extended36mConfig,
+    Extended36mReport,
+    ExtendedOptionConfig,
+    ExtendedOptionSummary,
+    GpuDepreciationSchedule,
+    StaffingPlan,
+    StaffingRole,
+    VolumeBand,
+    VolumeCrossoverPoint,
+    compare_36m_tco,
+    default_36m_workload,
+    default_finetuned_ops,
+    default_hosted_ops,
+    default_self_hosted_ops,
+    find_crossover_volumes,
+    run_benchmark,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "ComparisonReport",
     "CrossoverAnalysis",
+    "CrossoverVolumeReport",
+    "DataLabelingPlan",
+    "DetailedMonthlyCostPoint",
+    "EvalMaintenancePlan",
+    "Extended36mConfig",
+    "Extended36mReport",
+    "ExtendedOptionConfig",
+    "ExtendedOptionSummary",
     "FinetunedOpenConfig",
+    "GpuDepreciationSchedule",
     "HostedApiConfig",
     "MonthlyCostPoint",
     "OptionTcoSummary",
     "SelfHostedGpuConfig",
     "SensitivityPoint",
+    "StaffingPlan",
+    "StaffingRole",
+    "VolumeBand",
+    "VolumeCrossoverPoint",
     "WorkloadProfile",
+    "compare_36m_tco",
     "compare_tco",
+    "default_36m_workload",
     "default_configs",
+    "default_finetuned_ops",
+    "default_hosted_ops",
+    "default_self_hosted_ops",
     "default_workload",
+    "find_crossover_volumes",
+    "run_benchmark",
     "run_sensitivity_sweep",
 ]

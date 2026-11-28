@@ -10,6 +10,7 @@ import sys
 from typing import Sequence
 
 from .core import build_demo_ledger, load_ledger_from_dict
+from .extensions import run_rtbf_benchmark
 
 
 def _load_json_file(path_str: str) -> dict:
@@ -28,6 +29,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run the built-in clinical-AI consent lineage audit demo and print JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic cascading RTBF propagation benchmark and print JSON receipts.",
     )
     parser.add_argument(
         "--input",
@@ -62,6 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        receipt = run_rtbf_benchmark()
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0
 
     if not args.demo and not args.input:
         args.demo = True

@@ -39,6 +39,51 @@ Evaluate from a JSON file:
 rollout-gatekeeper --input-json window.json
 ```
 
+Run the deterministic SPRT canary scale benchmark:
+
+```bash
+rollout-gatekeeper --bench
+```
+
+## SPRT Live Canary Promoter & Auto-Rollback Engine
+
+In addition to window-level Wilson-bound evaluation (`RolloutGatekeeper`), the package provides a streaming canary controller (`SPRTCanaryEngine`) built on Wald's Bernoulli Sequential Probability Ratio Test (`BernoulliSPRT`):
+
+- **Sequential Hypothesis Testing (`SPRTConfig`, `BernoulliSPRT`)**: Incrementally updates the log-likelihood ratio against Wald's exact boundaries (`A = ln((1 - beta) / alpha)` and `B = ln(beta / (1 - alpha))`) with configurable burn-in (`min_samples`) and truncation (`max_samples`).
+- **Guardrail Metrics (`GuardrailRule`)**: Evaluates continuous or rate metrics (such as `latency_p95_ms` or `quality_score`) with configurable consecutive-breach debouncing and immediate hard circuit-breaker freezes.
+- **Blast-Radius Step Schedules (`BlastRadiusSchedule`, `BlastRadiusStep`)**: Progresses traffic through non-decreasing exposure tiers (`1% -> 5% -> 25% -> 50% -> 100%`) with per-step soak timers, sample budgets, and zero-traffic or step-back auto-rollback.
+
+```python
+from rollout_gatekeeper import (
+    CanaryObservation,
+    GuardrailRule,
+    SPRTCanaryEngine,
+    SPRTConfig,
+)
+
+engine = SPRTCanaryEngine(
+    sprt_config=SPRTConfig(p0=0.01, p1=0.035, alpha=0.01, beta=0.05),
+    guardrails=(
+        GuardrailRule(
+            name="latency_p95_ms",
+            threshold=600.0,
+            comparator="le",
+            hard_rollback_threshold=1200.0,
+            consecutive_breaches_to_rollback=2,
+        ),
+    ),
+)
+
+decision = engine.ingest(
+    CanaryObservation(
+        trials=200,
+        events=1,
+        elapsed_seconds=60.0,
+        guardrails={"latency_p95_ms": 430.0},
+    )
+)
+```
+
 ## Example Output
 
 ```json

@@ -1,6 +1,6 @@
 # workflow-roi-calc
 
-Zero-dependency Python calculator for comparing baseline and assisted workflow economics. It accounts for initial handle time, rework passes (geometric or single-pass), QA review overhead, variable tool cost, adoption ramp curves, fixed monthly costs, net present value (NPV), and exact payback month.
+Zero-dependency Python calculator for comparing baseline and assisted workflow economics. It accounts for initial handle time, rework passes (geometric or single-pass), QA review overhead, variable tool cost, adoption ramp curves, fixed monthly costs, net present value (NPV), exact payback month, and seeded Monte Carlo sensitivity analysis (P10/P50/P90 NPV and payback distributions over uncertain adoption, handle-time, and rework rates).
 
 ## Install
 
@@ -20,6 +20,18 @@ Include a sensitivity grid over assisted rework rates and target adoption rates:
 
 ```bash
 workflow-roi-calc --demo --no-schedule --sensitivity --rework-rates 0.10,0.20,0.35 --adoption-targets 0.40,0.70,0.90
+```
+
+Run a 1,000-trial seeded Monte Carlo sensitivity analysis (P10/P50/P90 NPV, payback distributions, and driver correlations):
+
+```bash
+workflow-roi-calc --demo --no-schedule --monte-carlo --trials 1000 --seed 42
+```
+
+Run the deterministic multi-scenario Monte Carlo benchmark:
+
+```bash
+workflow-roi-calc --bench
 ```
 
 Evaluate a custom scenario JSON file:

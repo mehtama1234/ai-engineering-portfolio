@@ -2,7 +2,12 @@
 
 Selective-prediction threshold optimizer that trades automated coverage against false-negative risk via a dual-threshold abstention zone.
 
-Given scored triage cases (`score` in `[0, 1]`, binary `label`), a policy auto-clears cases below `low_threshold`, auto-escalates cases at or above `high_threshold`, and abstains on the ambiguous middle band for human review. The optimizer evaluates exact empirical cutpoints in `O(U^2)` time using prefix sums, computes the risk-coverage Pareto frontier and Area Under the Risk-Coverage curve (AURC), and supports one-sided Wilson confidence bounds on missed-positive rates.
+Given scored triage cases (`score` in `[0, 1]`, binary `label`), a policy auto-clears cases below `low_threshold`, auto-escalates cases at or above `high_threshold`, and abstains on the ambiguous middle band for human review. The package provides:
+
+- Exact `O(U^2)` dual-threshold optimization via prefix sums with one-sided Wilson upper bounds on missed-positive rates.
+- Confidence-ranked risk-coverage curve generation (`generate_risk_coverage_curve`) with AURC, oracle optimal AURC, and excess AURC (E-AURC) in `O(N log N)` time.
+- Temperature-scaling probability calibration (`fit_temperature_scaling`, `compute_ece`, `compute_brier_score`) minimizing binary cross-entropy via deterministic golden-section search.
+- Cross-demographic subgroup fairness auditing (`check_subgroup_fairness`) measuring coverage, abstention, false-negative, false-positive, and demographic parity disparities.
 
 ## Installation
 
@@ -30,6 +35,12 @@ Evaluate a specific `(low_threshold, high_threshold)` pair:
 
 ```bash
 triage-abstention-lab --demo --evaluate 0.30 0.70
+```
+
+Run the deterministic scale benchmark (risk-coverage curve, temperature scaling, threshold optimization, and subgroup fairness audit):
+
+```bash
+triage-abstention-lab --bench
 ```
 
 ## Example Output

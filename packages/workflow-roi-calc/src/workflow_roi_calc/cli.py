@@ -14,6 +14,10 @@ from .core import (
     run_sensitivity_grid,
     scenario_from_dict,
 )
+from .extensions import (
+    run_benchmark,
+    run_monte_carlo_sensitivity,
+)
 
 
 def _parse_float_list(raw: str) -> list[float]:
@@ -52,6 +56,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="Include a sensitivity grid over assisted rework rates and target adoption rates.",
     )
     parser.add_argument(
+        "--monte-carlo",
+        action="store_true",
+        help="Include seeded Monte Carlo P10/P50/P90 NPV and payback sensitivity analysis.",
+    )
+    parser.add_argument(
+        "--trials",
+        type=int,
+        default=1000,
+        help="Number of Monte Carlo trials for --monte-carlo or --bench (default: 1000).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Deterministic PRNG seed for --monte-carlo or --bench (default: 42).",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic multi-scenario Monte Carlo benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
         "--rework-rates",
         type=_parse_float_list,
         default=[0.10, 0.20, 0.30],
@@ -70,8 +96,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        try:
+            receipt = run_benchmark(trials=args.trials, seed=args.seed)
+        except ValueError as exc:
+            print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+            return 1
+        print(json.dumps(receipt, indent=2))
+        return 0
+
     if not args.demo and args.input is None:
-        parser.error("specify --demo or --input <scenario.json>")
+        parser.error("specify --demo, --input <scenario.json>, or --bench")
 
     try:
         if args.input is not None:
@@ -88,6 +123,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 rework_rates=args.rework_rates,
                 adoption_targets=args.adoption_targets,
             )
+        if args.monte_carlo:
+            mc_report = run_monte_carlo_sensitivity(
+                scenario,
+                trials=args.trials,
+                seed=args.seed,
+            )
+            output["monte_carlo"] = mc_report.to_dict()
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
         return 1

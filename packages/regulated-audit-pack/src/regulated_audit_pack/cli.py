@@ -9,6 +9,7 @@ import sys
 from typing import Sequence
 
 from .core import AuditError, AuditLedger, build_demo_pack, verify_pack
+from .extensions import run_benchmark
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -21,11 +22,27 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Run the deterministic demo audit pack assembly and verification.",
     )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run the deterministic SQLite + Merkle + 21 CFR Part 11 benchmark and print JSON receipts.",
+    )
     subparsers = parser.add_subparsers(dest="command")
 
     subparsers.add_parser(
         "demo",
         help="Generate and verify a deterministic demo audit pack.",
+    )
+
+    bench_parser = subparsers.add_parser(
+        "bench",
+        help="Run the deterministic scale/tamper-detection benchmark and print JSON receipts.",
+    )
+    bench_parser.add_argument(
+        "--entries",
+        type=int,
+        default=64,
+        help="Number of audit entries to append and verify (default: 64).",
     )
 
     verify_parser = subparsers.add_parser(
@@ -63,6 +80,16 @@ def _print_json(payload: object) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench or args.command == "bench":
+        num_entries = getattr(args, "entries", 64)
+        try:
+            receipt = run_benchmark(num_entries=num_entries)
+        except AuditError as exc:
+            _print_json({"status": "failed", "error": str(exc)})
+            return 1
+        _print_json(receipt)
+        return 0 if receipt.get("status") == "ok" else 1
 
     if args.demo or args.command == "demo":
         pack = build_demo_pack()

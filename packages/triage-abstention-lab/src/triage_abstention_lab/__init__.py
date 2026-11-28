@@ -12,19 +12,49 @@ from .core import (
     risk_coverage_frontier,
     wilson_upper_bound,
 )
+from .extensions import (
+    CalibrationBin,
+    CalibrationMetrics,
+    FairnessDisparityReport,
+    RiskCoverageCurve,
+    RiskCoveragePoint,
+    SubgroupMetrics,
+    TemperatureScalingResult,
+    apply_temperature_scaling,
+    check_subgroup_fairness,
+    compute_brier_score,
+    compute_ece,
+    fit_temperature_scaling,
+    generate_risk_coverage_curve,
+    run_benchmark,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "AbstentionCostConfig",
+    "CalibrationBin",
+    "CalibrationMetrics",
+    "FairnessDisparityReport",
     "OptimizationResult",
     "PolicyMetrics",
+    "RiskCoverageCurve",
+    "RiskCoveragePoint",
+    "SubgroupMetrics",
+    "TemperatureScalingResult",
     "TriageCase",
+    "apply_temperature_scaling",
+    "check_subgroup_fairness",
     "compute_aurc",
+    "compute_brier_score",
+    "compute_ece",
     "evaluate_policy",
+    "fit_temperature_scaling",
     "generate_demo_dataset",
+    "generate_risk_coverage_curve",
     "optimize_thresholds",
     "risk_coverage_frontier",
+    "run_benchmark",
     "wilson_upper_bound",
 ]

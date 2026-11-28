@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .core import RolloutGatekeeper, RolloutStage, TelemetryWindow
+from .extensions import run_sprt_benchmark
 
 
 def _build_demo_windows() -> list[TelemetryWindow]:
@@ -77,6 +78,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run a built-in 3-window rollout trajectory and emit JSON.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic SPRT canary scale/stress benchmark and emit JSON receipts.",
+    )
+    parser.add_argument(
         "--input-json",
         type=Path,
         help="Path to a JSON file describing a single TelemetryWindow.",
@@ -128,6 +134,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     gatekeeper = RolloutGatekeeper()
+
+    if args.bench:
+        receipts = run_sprt_benchmark()
+        print(json.dumps(receipts, indent=2))
+        return 0
 
     if args.demo:
         result = gatekeeper.evaluate_sequence(_build_demo_windows())

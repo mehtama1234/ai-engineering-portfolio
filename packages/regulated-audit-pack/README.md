@@ -33,6 +33,18 @@ Verify a sealed audit pack file (exits `0` if valid, `1` if tampered or malforme
 regulated-audit-pack verify audit-pack.json
 ```
 
+Run the deterministic SQLite + Merkle + 21 CFR Part 11 benchmark and print JSON receipts:
+
+```bash
+regulated-audit-pack --bench
+```
+
+## Production Extensions
+
+- **`SQLiteAuditLog`**: Append-only SQLite audit ledger guarded by `BEFORE UPDATE` and `BEFORE DELETE` triggers, storing per-entry running SHA-256 Merkle roots, optional HMAC-SHA256 entry signatures, verifiable checkpoints (`create_checkpoint`), and binary Merkle inclusion proofs (`merkle_proof` / `verify_merkle_proof`).
+- **`ChainAuditor`**: Independent read-only verifier for both SQLite audit logs (`audit_sqlite`) and 21 CFR Part 11 bundles (`audit_cfr11_bundle`). Runs `PRAGMA integrity_check`, checks append-only triggers, recomputes canonical JSON payload hashes, running Merkle roots, checkpoints, and HMAC signatures to detect single-byte tampering on disk.
+- **`CFRPart11Exporter` & `ElectronicSignature`**: Produces deterministic ZIP inspection bundles aligned with FDA 21 CFR Part 11 (§ 11.10(b), § 11.10(e), § 11.50(a), § 11.70), containing `audit_pack.json`, `audit_trail.csv`, `human_readable_report.txt`, `signatures.json`, and a SHA-256/HMAC-signed `manifest.json`.
+
 ## Example Output
 
 ```json

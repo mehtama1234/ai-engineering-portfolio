@@ -8,9 +8,17 @@ from pathlib import Path
 import pytest
 
 from rollout_gatekeeper import (
+    BernoulliSPRT,
+    BlastRadiusSchedule,
+    BlastRadiusStep,
+    CanaryObservation,
     GateAction,
+    GuardrailRule,
     RolloutGatekeeper,
     RolloutStage,
+    SPRTCanaryEngine,
+    SPRTConfig,
+    SPRTVerdict,
     TelemetryWindow,
     __version__,
     wilson_interval,
@@ -161,3 +169,219 @@ def test_cli_demo_and_json_input(
     file_payload = json.loads(capsys.readouterr().out)
     assert file_payload["action"] == "promote"
     assert file_payload["recommended_stage"] == "phased_25"
+
+
+def test_sprt_canary_promotes_through_blast_radius_schedule_with_soak_gate() -> None:
+    schedule = BlastRadiusSchedule(
+        steps=(
+            BlastRadiusStep("canary_1", 1.0, min_samples=100, max_samples=2000, soak_seconds=60.0),
+            BlastRadiusStep("canary_25", 25.0, min_samples=100, max_samples=2000, soak_seconds=30.0),
+            BlastRadiusStep("full_100", 100.0, min_samples=100, max_samples=2000, soak_seconds=0.0),
+        )
+    )
+    engine = SPRTCanaryEngine(
+        sprt_config=SPRTConfig(p0=0.01, p1=0.05, alpha=0.01, beta=0.05),
+        schedule=schedule,
+        guardrails=(
+            GuardrailRule(name="latency_p95_ms", threshold=500.0, comparator="le"),
+        ),
+    )
+
+    # First batch clears SPRT H0 (0/200 errors), but soak timer is only 20s < 60s -> HOLD.
+    d1 = engine.ingest(
+        CanaryObservation(
+            trials=200,
+            events=0,
+            elapsed_seconds=20.0,
+            guardrails={"latency_p95_ms": 420.0},
+        )
+    )
+    assert d1.sprt.verdict == SPRTVerdict.ACCEPT_H0
+    assert d1.action == GateAction.HOLD
+    assert d1.step_name == "canary_1"
+
+    # Second batch finishes soak time -> PROMOTE to canary_25.
+    d2 = engine.ingest(
+        CanaryObservation(
+            trials=20,
+            events=0,
+            elapsed_seconds=45.0,
+            guardrails={"latency_p95_ms": 430.0},
+        )
+    )
+    assert d2.action == GateAction.PROMOTE
+    assert d2.next_step_name == "canary_25"
+    assert d2.next_traffic_percent == 25.0
+
+    # Promote from canary_25 to full_100.
+    d3 = engine.ingest(
+        CanaryObservation(
+            trials=200,
+            events=0,
+            elapsed_seconds=35.0,
+            guardrails={"latency_p95_ms": 440.0},
+        )
+    )
+    assert d3.action == GateAction.PROMOTE
+    assert d3.next_step_name == "full_100"
+    assert d3.next_traffic_percent == 100.0
+
+    # Verify completion at full_100.
+    d4 = engine.ingest(
+        CanaryObservation(
+            trials=200,
+            events=0,
+            elapsed_seconds=10.0,
+            guardrails={"latency_p95_ms": 445.0},
+        )
+    )
+    assert d4.action == GateAction.HOLD
+    assert engine.is_completed is True
+    assert engine.snapshot()["max_traffic_exposed"] == 100.0
+
+
+def test_sprt_canary_auto_rollback_contains_blast_radius_and_halts_until_reset() -> None:
+    engine = SPRTCanaryEngine(
+        sprt_config=SPRTConfig(p0=0.01, p1=0.05, alpha=0.01, beta=0.05),
+    )
+
+    # 10% error rate (20/200) rapidly crosses Wald's upper bound A -> ROLLBACK to 0%.
+    decision = engine.ingest(CanaryObservation(trials=200, events=20, elapsed_seconds=30.0))
+    assert decision.sprt.verdict == SPRTVerdict.ACCEPT_H1
+    assert decision.action == GateAction.ROLLBACK
+    assert decision.next_traffic_percent == 0.0
+    assert engine.is_terminated is True
+    assert engine.snapshot()["max_traffic_exposed"] == 1.0
+
+    # Subsequent ticks stay halted until reset().
+    halted = engine.ingest(CanaryObservation(trials=50, events=0, elapsed_seconds=30.0))
+    assert halted.action == GateAction.ROLLBACK
+    assert halted.next_traffic_percent == 0.0
+
+    engine.reset()
+    assert engine.is_terminated is False
+    assert engine.snapshot()["ticks"] == 0
+
+
+def test_guardrail_debounce_and_hard_circuit_breaker_freeze() -> None:
+    guardrails = (
+        GuardrailRule(
+            name="latency_p95_ms",
+            threshold=500.0,
+            comparator="le",
+            hard_rollback_threshold=1000.0,
+            consecutive_breaches_to_rollback=2,
+        ),
+        GuardrailRule(
+            name="quality_score",
+            threshold=0.92,
+            comparator="ge",
+            hard_rollback_threshold=0.80,
+            consecutive_breaches_to_rollback=1,
+        ),
+    )
+    engine = SPRTCanaryEngine(
+        sprt_config=SPRTConfig(p0=0.01, p1=0.05),
+        guardrails=guardrails,
+    )
+
+    # Single soft breach on latency_p95_ms holds (debounce = 2).
+    d1 = engine.ingest(
+        CanaryObservation(
+            trials=40,
+            events=0,
+            guardrails={"latency_p95_ms": 650.0, "quality_score": 0.96},
+        )
+    )
+    assert d1.action == GateAction.HOLD
+    assert d1.guardrail_results[0].consecutive_breaches == 1
+
+    # Recovery resets consecutive breach streak to 0.
+    d2 = engine.ingest(
+        CanaryObservation(
+            trials=40,
+            events=0,
+            guardrails={"latency_p95_ms": 450.0, "quality_score": 0.96},
+        )
+    )
+    assert d2.action == GateAction.HOLD
+    assert d2.guardrail_results[0].consecutive_breaches == 0
+
+    # Hard circuit breaker breach on latency_p95_ms (> 1000ms) immediately freezes to 0%.
+    d3 = engine.ingest(
+        CanaryObservation(
+            trials=40,
+            events=0,
+            guardrails={"latency_p95_ms": 1250.0, "quality_score": 0.96},
+        )
+    )
+    assert d3.action == GateAction.FREEZE
+    assert d3.next_traffic_percent == 0.0
+    assert engine.is_terminated is True
+
+
+def test_sprt_edge_and_adversarial_inputs() -> None:
+    # Invalid SPRT configs
+    with pytest.raises(ValueError):
+        SPRTConfig(p0=0.05, p1=0.05)
+    with pytest.raises(ValueError):
+        SPRTConfig(p0=0.05, p1=0.01)
+    with pytest.raises(ValueError):
+        SPRTConfig(alpha=0.5)
+
+    # Non-monotonic blast-radius schedule rejected
+    with pytest.raises(ValueError):
+        BlastRadiusSchedule(
+            steps=(
+                BlastRadiusStep("high", 50.0),
+                BlastRadiusStep("low", 10.0),
+            )
+        )
+
+    # Inconclusive max_samples handling when observed rate sits between p0 and p1
+    sprt = BernoulliSPRT(
+        SPRTConfig(p0=0.01, p1=0.05, alpha=0.001, beta=0.001, min_samples=10, max_samples=50)
+    )
+    s0 = sprt.update(0, 0)
+    assert s0.verdict == SPRTVerdict.CONTINUE
+    assert s0.observed_rate == 0.0
+
+    s_final = sprt.update(50, 1)  # 2% rate sits in indifference zone -> hits max_samples
+    assert s_final.verdict == SPRTVerdict.INCONCLUSIVE_MAX_SAMPLES
+
+    # Step-back rollback mode (rollback_to_zero=False) steps down from canary_25 -> canary_1
+    schedule = BlastRadiusSchedule(
+        steps=(
+            BlastRadiusStep("canary_1", 1.0, min_samples=50, max_samples=500, soak_seconds=0.0),
+            BlastRadiusStep("canary_25", 25.0, min_samples=50, max_samples=500, soak_seconds=0.0),
+        )
+    )
+    engine = SPRTCanaryEngine(
+        sprt_config=SPRTConfig(p0=0.01, p1=0.05),
+        schedule=schedule,
+        rollback_to_zero=False,
+    )
+    promo = engine.ingest(CanaryObservation(trials=200, events=0))
+    assert promo.action == GateAction.PROMOTE
+    assert engine.current_step.name == "canary_25"
+
+    rb = engine.ingest(CanaryObservation(trials=200, events=20))
+    assert rb.action == GateAction.ROLLBACK
+    assert rb.next_step_name == "canary_1"
+    assert rb.next_traffic_percent == 1.0
+    assert engine.is_terminated is False
+
+
+def test_cli_bench_emits_deterministic_receipts(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(["--bench"])
+    assert rc == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["benchmark"] == "sprt_canary_engine"
+    assert payload["total_batches_processed"] > 0
+    assert payload["elapsed_ms"] < 2000.0
+    assert payload["healthy_scenario"]["full_promotion_rate"] >= 0.95
+    assert payload["degraded_scenario"]["auto_rollback_rate"] >= 0.95
+    assert payload["guardrail_circuit_breaker"]["freeze_detection_rate"] == 1.0

@@ -8,6 +8,14 @@ import sys
 from typing import Sequence
 
 from .core import SimulationConfig, run_comparison, sweep_error_rates
+from .extensions import (
+    analyze_fatigue_drift,
+    default_multistage_config,
+    detect_explosion_threshold,
+    optimize_escalation_routing,
+    run_benchmark,
+    simulate_multistage_mmc,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -22,6 +30,16 @@ def _build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run a default comparison and error-rate sweep demonstrating the rework trap.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark (<= 200ms) and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--multistage",
+        action="store_true",
+        help="Run the 3-stage M/M/c review pipeline with explosion threshold, fatigue drift, and routing.",
     )
     parser.add_argument(
         "--sweep",
@@ -63,44 +81,65 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
-    config = SimulationConfig(
-        arrival_rate_per_hour=args.arrival_rate,
-        horizon_hours=args.horizon_hours,
-        num_humans=args.num_humans,
-        human_exec_minutes=args.human_exec,
-        ai_adoption_rate=args.ai_adoption,
-        ai_review_minutes=args.ai_review,
-        ai_error_rate=args.ai_error_rate,
-        error_detection_rate=args.error_detection_rate,
-        ai_rework_minutes=args.ai_rework,
-        escaped_defect_minutes=args.escaped_defect,
-        induced_demand_multiplier=args.induced_demand,
-        seed=args.seed,
-    )
-
     try:
-        if args.demo:
-            comparison = run_comparison(config)
-            sweep = sweep_error_rates(config, [0.05, 0.20, 0.35, 0.50, 0.65])
+        if args.bench:
+            payload = run_benchmark(seed=args.seed)
+        elif args.multistage:
+            ms_cfg = default_multistage_config(
+                arrival_rate_per_hour=args.arrival_rate,
+                horizon_hours=args.horizon_hours,
+                ai_error_rate=args.ai_error_rate,
+                seed=args.seed,
+            )
+            ms_res = simulate_multistage_mmc(ms_cfg)
+            threshold = detect_explosion_threshold(ms_cfg)
+            fatigue = analyze_fatigue_drift(ms_cfg)
+            routing = optimize_escalation_routing(ms_cfg)
             payload = {
-                "mode": "demo",
-                "comparison": comparison.to_dict(),
-                "error_rate_sweep": [pt.to_dict() for pt in sweep],
-            }
-        elif args.sweep:
-            rates = [float(item.strip()) for item in args.sweep.split(",") if item.strip()]
-            sweep = sweep_error_rates(config, rates)
-            payload = {
-                "mode": "sweep",
-                "config": config.to_dict(),
-                "error_rate_sweep": [pt.to_dict() for pt in sweep],
+                "mode": "multistage",
+                "config": ms_cfg.to_dict(),
+                "result": ms_res.to_dict(),
+                "explosion_threshold": threshold.to_dict(),
+                "fatigue_drift": fatigue.to_dict(),
+                "escalation_routing": routing.to_dict(),
             }
         else:
-            comparison = run_comparison(config)
-            payload = {
-                "mode": "comparison",
-                "comparison": comparison.to_dict(),
-            }
+            config = SimulationConfig(
+                arrival_rate_per_hour=args.arrival_rate,
+                horizon_hours=args.horizon_hours,
+                num_humans=args.num_humans,
+                human_exec_minutes=args.human_exec,
+                ai_adoption_rate=args.ai_adoption,
+                ai_review_minutes=args.ai_review,
+                ai_error_rate=args.ai_error_rate,
+                error_detection_rate=args.error_detection_rate,
+                ai_rework_minutes=args.ai_rework,
+                escaped_defect_minutes=args.escaped_defect,
+                induced_demand_multiplier=args.induced_demand,
+                seed=args.seed,
+            )
+            if args.demo:
+                comparison = run_comparison(config)
+                sweep = sweep_error_rates(config, [0.05, 0.20, 0.35, 0.50, 0.65])
+                payload = {
+                    "mode": "demo",
+                    "comparison": comparison.to_dict(),
+                    "error_rate_sweep": [pt.to_dict() for pt in sweep],
+                }
+            elif args.sweep:
+                rates = [float(item.strip()) for item in args.sweep.split(",") if item.strip()]
+                sweep = sweep_error_rates(config, rates)
+                payload = {
+                    "mode": "sweep",
+                    "config": config.to_dict(),
+                    "error_rate_sweep": [pt.to_dict() for pt in sweep],
+                }
+            else:
+                comparison = run_comparison(config)
+                payload = {
+                    "mode": "comparison",
+                    "comparison": comparison.to_dict(),
+                }
     except ValueError as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2

@@ -14,6 +14,7 @@ from .core import (
     summarize_queue,
     verify_audit_chain,
 )
+from .extensions import run_benchmark
 
 
 def run_demo() -> dict[str, object]:
@@ -131,6 +132,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Run a deterministic demonstration showing routine signoff, escalation, and blocked finalization.",
     )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark exercising dual signoff, SLA alerts, overrides, and FHIR export.",
+    )
+    parser.add_argument(
+        "--bench-cases",
+        type=int,
+        default=200,
+        help="Number of synthetic cases to process when --bench is specified (default: 200).",
+    )
     subparsers = parser.add_subparsers(dest="command")
 
     eval_parser = subparsers.add_parser(
@@ -158,6 +170,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.demo:
         print(json.dumps(run_demo(), indent=2, sort_keys=True))
+        return 0
+
+    if args.bench:
+        print(json.dumps(run_benchmark(case_count=args.bench_cases), indent=2, sort_keys=True))
         return 0
 
     if args.command == "evaluate":

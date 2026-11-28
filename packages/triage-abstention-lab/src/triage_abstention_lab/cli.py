@@ -15,6 +15,7 @@ from .core import (
     generate_demo_dataset,
     optimize_thresholds,
 )
+from .extensions import run_benchmark
 
 
 def _load_cases_from_json(path: Path) -> list[TriageCase]:
@@ -51,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run optimization on a deterministic synthetic triage dataset.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark (risk-coverage, calibration, fairness, optimization).",
+    )
+    parser.add_argument(
         "--input",
         type=Path,
         default=None,
@@ -60,13 +66,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--seed",
         type=int,
         default=42,
-        help="Random seed when generating the demo dataset (default: 42).",
+        help="Random seed when generating synthetic datasets (default: 42).",
     )
     parser.add_argument(
         "--n-cases",
         type=int,
-        default=160,
-        help="Number of synthetic cases in demo mode (default: 160).",
+        default=None,
+        help="Number of synthetic cases (default: 160 for --demo, 1000 for --bench).",
     )
     parser.add_argument(
         "--max-fn-rate",
@@ -136,12 +142,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if not args.demo and args.input is None:
-        parser.error("Provide either --demo or --input <path.json>.")
+    if not args.bench and not args.demo and args.input is None:
+        parser.error("Provide --bench, --demo, or --input <path.json>.")
 
     try:
+        if args.bench:
+            bench_cases = 1000 if args.n_cases is None else args.n_cases
+            payload = run_benchmark(n_cases=bench_cases, seed=args.seed)
+            print(json.dumps(payload, indent=2, sort_keys=True))
+            return 0
+
+        demo_cases = 160 if args.n_cases is None else args.n_cases
         cases = (
-            generate_demo_dataset(seed=args.seed, n_cases=args.n_cases)
+            generate_demo_dataset(seed=args.seed, n_cases=demo_cases)
             if args.demo
             else _load_cases_from_json(args.input)
         )

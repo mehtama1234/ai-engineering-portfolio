@@ -296,3 +296,240 @@ def test_cli_demo_and_file_input(capsys: pytest.CaptureFixture[str], tmp_path: P
     # Verify demo helper directly
     demo_ledger, demo_as_of = build_demo_ledger()
     assert demo_ledger.audit(demo_as_of).total_nodes == 3
+
+
+def test_cascading_rtbf_propagation_datasets_chunks_checkpoints_and_waves() -> None:
+    from consent_lineage_kit import (
+        RTBFArtifact,
+        RTBFPropagationPlanner,
+        RevocationOrder,
+    )
+
+    planner = RTBFPropagationPlanner()
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ds_clinical",
+            artifact_kind="dataset",
+            created_at="2026-01-01T00:00:00Z",
+            subject_ids=("U-1", "U-2"),
+            purpose="fine_tuning",
+        )
+    )
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ds_public",
+            artifact_kind="dataset",
+            created_at="2026-01-01T00:00:00Z",
+            subject_ids=("U-9",),
+            purpose="fine_tuning",
+        )
+    )
+    # Diamond merge chunk combining tainted and untainted datasets
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="chunk_rag_01",
+            artifact_kind="chunk",
+            created_at="2026-01-03T00:00:00Z",
+            parent_ids=("ds_clinical", "ds_public"),
+            purpose="fine_tuning",
+        )
+    )
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="chunk_clean_02",
+            artifact_kind="chunk",
+            created_at="2026-01-03T00:00:00Z",
+            parent_ids=("ds_public",),
+            purpose="fine_tuning",
+        )
+    )
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ckpt_sft_v1",
+            artifact_kind="fine_tuned_checkpoint",
+            created_at="2026-01-06T00:00:00Z",
+            parent_ids=("chunk_rag_01", "chunk_clean_02"),
+            purpose="fine_tuning",
+        )
+    )
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ckpt_lora_v2",
+            artifact_kind="lora_adapter",
+            created_at="2026-01-09T00:00:00Z",
+            parent_ids=("ckpt_sft_v1",),
+            purpose="fine_tuning",
+        )
+    )
+
+    planner.record_revocation(
+        RevocationOrder(
+            order_id="RTBF-1",
+            subject_id="U-1",
+            revoked_at="2026-02-01T00:00:00Z",
+        )
+    )
+
+    plan = planner.plan_propagation(as_of="2026-02-05T00:00:00Z", sla_hours=72)
+    assert plan.revoked_subjects == ("U-1",)
+    assert plan.tainted_datasets == ("ds_clinical",)
+    assert plan.tainted_chunks == ("chunk_rag_01",)
+    assert plan.tainted_checkpoints == ("ckpt_lora_v2", "ckpt_sft_v1")
+    assert plan.total_tainted == 4
+    assert plan.active_tainted == 4
+    assert plan.overdue_count == 4
+    assert len(plan.plan_digest) == 64
+
+    # Clean artifacts are untouched
+    tainted_ids = {item.artifact_id for item in plan.tainted_artifacts}
+    assert "ds_public" not in tainted_ids
+    assert "chunk_clean_02" not in tainted_ids
+
+    # Topological execution waves strictly order dataset -> chunk -> sft -> lora
+    assert [w.artifact_ids for w in plan.execution_waves] == [
+        ("ds_clinical",),
+        ("chunk_rag_01",),
+        ("ckpt_sft_v1",),
+        ("ckpt_lora_v2",),
+    ]
+    assert plan.execution_waves[0].depends_on_waves == ()
+    assert plan.execution_waves[3].depends_on_waves == (2,)
+    assert planner.verify_erasure_complete(as_of="2026-02-05T00:00:00Z") is False
+
+    # Mark all tainted artifacts purged and verify completeness
+    for aid in ("ds_clinical", "chunk_rag_01", "ckpt_sft_v1", "ckpt_lora_v2"):
+        planner.mark_purged(aid, "2026-02-04T00:00:00Z")
+    assert planner.verify_erasure_complete(as_of="2026-02-05T00:00:00Z") is True
+
+
+def test_rtbf_temporal_causality_purpose_scope_and_validation() -> None:
+    from consent_lineage_kit import (
+        RTBFArtifact,
+        RTBFPropagationPlanner,
+        RevocationOrder,
+    )
+
+    planner = RTBFPropagationPlanner()
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ds_root",
+            artifact_kind="dataset",
+            created_at="2026-01-01T00:00:00Z",
+            subject_ids=("U-7",),
+            purpose="research",
+        )
+    )
+    # Chunk created BEFORE ds_root was purged -> MUST remain tainted
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="chunk_pre_purge",
+            artifact_kind="chunk",
+            created_at="2026-01-05T00:00:00Z",
+            parent_ids=("ds_root",),
+            purpose="research",
+        )
+    )
+    planner.mark_purged("ds_root", "2026-01-10T00:00:00Z")
+
+    # Clean chunk rebuilt AFTER ds_root was purged -> MUST NOT be tainted
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="chunk_post_purge_clean",
+            artifact_kind="chunk",
+            created_at="2026-01-12T00:00:00Z",
+            parent_ids=("ds_root",),
+            purpose="research",
+        )
+    )
+    # Dataset with a different purpose (clinical_care)
+    planner.register_artifact(
+        RTBFArtifact(
+            artifact_id="ds_clinical_only",
+            artifact_kind="dataset",
+            created_at="2026-01-01T00:00:00Z",
+            subject_ids=("U-7",),
+            purpose="clinical_care",
+        )
+    )
+
+    # Purpose-scoped revocation for "research" only, effective Feb 1
+    planner.record_revocation(
+        RevocationOrder(
+            order_id="RTBF-scoped",
+            subject_id="U-7",
+            revoked_at="2026-02-01T00:00:00Z",
+            purposes=("research",),
+        )
+    )
+
+    # Before revocation timestamp, nothing is tainted
+    early_plan = planner.plan_propagation(as_of="2026-01-20T00:00:00Z")
+    assert early_plan.total_tainted == 0
+
+    # After revocation: ds_root (already purged) + chunk_pre_purge (active) are tainted;
+    # chunk_post_purge_clean and ds_clinical_only are NOT tainted.
+    plan = planner.plan_propagation(as_of="2026-02-02T00:00:00Z")
+    assert plan.tainted_datasets == ("ds_root",)
+    assert plan.tainted_chunks == ("chunk_pre_purge",)
+    assert plan.active_tainted == 1
+    assert plan.already_purged_count == 1
+    assert plan.execution_waves[0].artifact_ids == ("chunk_pre_purge",)
+
+    # Adversarial / invalid inputs
+    with pytest.raises(ValueError, match="artifact_kind"):
+        RTBFArtifact(
+            artifact_id="bad_kind",
+            artifact_kind="unknown_blob",
+            created_at="2026-01-01T00:00:00Z",
+        )
+    with pytest.raises(ValueError, match="remediation_cost"):
+        RTBFArtifact(
+            artifact_id="bad_cost",
+            artifact_kind="dataset",
+            created_at="2026-01-01T00:00:00Z",
+            remediation_cost=-5.0,
+        )
+    with pytest.raises(ValueError, match="sla_hours"):
+        planner.plan_propagation(as_of="2026-02-02T00:00:00Z", sla_hours=0)
+
+
+def test_rtbf_planner_from_demo_ledger_integration() -> None:
+    from consent_lineage_kit import RTBFPropagationPlanner
+
+    ledger, as_of = build_demo_ledger()
+    planner = RTBFPropagationPlanner.from_ledger(ledger)
+    plan = planner.plan_propagation(as_of=as_of, sla_hours=72)
+
+    assert plan.revoked_subjects == ("P-101",)
+    assert plan.tainted_datasets == ("cohort_readmission_v1", "raw_ehr_2026q1")
+    assert plan.tainted_checkpoints == ("risk_model_v2",)
+    assert plan.already_purged_count == 1
+    assert plan.active_tainted == 2
+
+    # Deterministic JSON roundtrip
+    decoded = json.loads(plan.to_json())
+    assert decoded["plan_digest"] == plan.plan_digest
+    assert decoded["active_tainted"] == 2
+
+
+def test_cli_bench_outputs_fast_deterministic_json_receipt(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc1 = cli_main(["--bench"])
+    assert rc1 == 0
+    receipt1 = json.loads(capsys.readouterr().out)
+
+    rc2 = cli_main(["--bench"])
+    assert rc2 == 0
+    receipt2 = json.loads(capsys.readouterr().out)
+
+    assert receipt1["benchmark"] == "cascading_rtbf_propagation"
+    assert receipt1["deterministic"] is True
+    assert receipt1["plan_digest"] == receipt2["plan_digest"]
+    assert receipt1["results"] == receipt2["results"]
+    assert receipt1["results"]["tainted_datasets"] > 0
+    assert receipt1["results"]["tainted_chunks"] > 0
+    assert receipt1["results"]["tainted_checkpoints"] > 0
+    assert receipt1["results"]["execution_waves"] >= 3
+    assert receipt1["performance"]["total_ms"] < 200.0
+

@@ -11,18 +11,50 @@ from .core import (
     simulate_queue,
     sweep_error_rates,
 )
+from .extensions import (
+    EscalationRoutingRecommendation,
+    ExplosionThresholdReport,
+    FatigueDriftReport,
+    MMcAnalyticalMetrics,
+    MultiStageConfig,
+    MultiStageResult,
+    StageConfig,
+    StageMetrics,
+    analyze_fatigue_drift,
+    compute_mmc_analytical,
+    default_multistage_config,
+    detect_explosion_threshold,
+    optimize_escalation_routing,
+    run_benchmark,
+    simulate_multistage_mmc,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "BreakEvenAnalysis",
+    "EscalationRoutingRecommendation",
+    "ExplosionThresholdReport",
+    "FatigueDriftReport",
+    "MMcAnalyticalMetrics",
+    "MultiStageConfig",
+    "MultiStageResult",
     "QueueMetrics",
     "ReworkComparison",
     "SimulationConfig",
+    "StageConfig",
+    "StageMetrics",
     "SweepPoint",
     "__version__",
+    "analyze_fatigue_drift",
     "compute_break_even",
+    "compute_mmc_analytical",
+    "default_multistage_config",
+    "detect_explosion_threshold",
+    "optimize_escalation_routing",
+    "run_benchmark",
     "run_comparison",
+    "simulate_multistage_mmc",
     "simulate_queue",
     "sweep_error_rates",
 ]

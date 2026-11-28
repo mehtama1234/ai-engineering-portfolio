@@ -18,7 +18,23 @@ from .core import (
     max_feasible_batch_size,
 )
 
-__version__ = "0.1.0"
+from .extensions import (
+    AutoSelectResult,
+    CandidateSummary,
+    LayerQuantAssignment,
+    LayerSensitivity,
+    MixedPrecisionMetrics,
+    MixedPrecisionPlan,
+    RooflineCrossover,
+    auto_select_quant_config,
+    build_default_layer_sensitivities,
+    build_mixed_precision_plan,
+    compute_roofline_crossover,
+    evaluate_mixed_precision,
+    run_benchmark,
+)
+
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -37,4 +53,17 @@ __all__ = [
     "evaluate_format",
     "evaluate_sweep",
     "max_feasible_batch_size",
+    "AutoSelectResult",
+    "CandidateSummary",
+    "LayerQuantAssignment",
+    "LayerSensitivity",
+    "MixedPrecisionMetrics",
+    "MixedPrecisionPlan",
+    "RooflineCrossover",
+    "auto_select_quant_config",
+    "build_default_layer_sensitivities",
+    "build_mixed_precision_plan",
+    "compute_roofline_crossover",
+    "evaluate_mixed_precision",
+    "run_benchmark",
 ]

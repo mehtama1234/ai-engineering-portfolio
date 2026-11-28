@@ -14,6 +14,18 @@ from routing_fallback_sim.core import (
     SimulationSummary,
     build_demo_scenario,
 )
+from routing_fallback_sim.extensions import (
+    EwmaBreakerConfig,
+    EwmaCircuitBreaker,
+    HedgePolicy,
+    HedgeRecord,
+    ResilientRouterSimulator,
+    ResilientSimulationSummary,
+    ShadowMirrorConfig,
+    ShadowMirrorRecord,
+    ShadowTrafficReport,
+    run_benchmark,
+)
 
 __version__ = "0.1.0"
 
@@ -23,12 +35,22 @@ __all__ = [
     "CircuitBreaker",
     "CircuitBreakerConfig",
     "CircuitState",
+    "EwmaBreakerConfig",
+    "EwmaCircuitBreaker",
     "FaultWindow",
+    "HedgePolicy",
+    "HedgeRecord",
     "ModelRouterSimulator",
     "ModelTier",
+    "ResilientRouterSimulator",
+    "ResilientSimulationSummary",
     "RoutingOutcome",
     "RoutingPolicy",
     "RoutingRequest",
+    "ShadowMirrorConfig",
+    "ShadowMirrorRecord",
+    "ShadowTrafficReport",
     "SimulationSummary",
     "build_demo_scenario",
+    "run_benchmark",
 ]

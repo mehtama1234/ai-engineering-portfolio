@@ -7,12 +7,20 @@ import pytest
 
 from batch_slo_sim import (
     BatchEngineConfig,
+    BurstyWorkloadConfig,
+    ChunkedPrefillConfig,
+    ChunkedPrefillScheduler,
+    DisaggregatedEngineConfig,
     InferenceRequest,
     SLOTargets,
+    compute_slo_attainment_curve,
+    generate_bursty_poisson_workload,
     generate_poisson_workload,
     percentile,
     run_load_sweep,
+    simulate_chunked_prefill,
     simulate_continuous_batching,
+    simulate_disaggregated_serving,
 )
 from batch_slo_sim.cli import main as cli_main
 
@@ -136,3 +144,172 @@ def test_cli_demo_and_single_run_json(capsys: pytest.CaptureFixture[str]) -> Non
     assert single_data["mode"] == "single_run"
     assert single_data["policy"] == "sjf"
     assert single_data["summary"]["total_requests"] == 15
+
+
+def test_bursty_poisson_generator_determinism_and_validation() -> None:
+    w1 = generate_bursty_poisson_workload(
+        num_requests=60,
+        base_rate_rps=4.0,
+        burst_multiplier=5.0,
+        burst_duty_cycle=0.3,
+        seed=99,
+    )
+    w2 = generate_bursty_poisson_workload(
+        num_requests=60,
+        base_rate_rps=4.0,
+        burst_multiplier=5.0,
+        burst_duty_cycle=0.3,
+        seed=99,
+    )
+    assert w1 == w2
+    assert len(w1) == 60
+    assert all(w1[i].arrival_time_ms <= w1[i + 1].arrival_time_ms for i in range(len(w1) - 1))
+
+    calm = generate_bursty_poisson_workload(
+        num_requests=100, base_rate_rps=4.0, burst_multiplier=5.0, burst_duty_cycle=0.0, seed=5
+    )
+    always_burst = generate_bursty_poisson_workload(
+        num_requests=100, base_rate_rps=4.0, burst_multiplier=5.0, burst_duty_cycle=1.0, seed=5
+    )
+    assert always_burst[-1].arrival_time_ms < calm[-1].arrival_time_ms
+
+    with pytest.raises(ValueError, match="burst_multiplier"):
+        BurstyWorkloadConfig(burst_multiplier=0.5)
+    with pytest.raises(ValueError, match="burst_duty_cycle"):
+        BurstyWorkloadConfig(burst_duty_cycle=1.2)
+    with pytest.raises(ValueError, match="base_rate_rps"):
+        BurstyWorkloadConfig(base_rate_rps=float("nan"))
+
+
+def test_chunked_prefill_scheduler_caps_and_fairness() -> None:
+    sched = ChunkedPrefillScheduler(
+        ChunkedPrefillConfig(
+            max_tokens_per_step=300,
+            chunk_size_tokens=100,
+            max_prefill_tokens_per_step=250,
+            decode_priority=True,
+            prefill_fairness="round_robin",
+        )
+    )
+    step1 = sched.plan_step(
+        active_prefills=[("p1", 400), ("p2", 400), ("p3", 400)],
+        active_decodes=["d1", "d2"],
+    )
+    assert step1.decode_ids == ["d1", "d2"]
+    assert step1.decode_tokens == 2
+    assert step1.prefill_tokens == 250
+    assert step1.prefill_chunks == [("p1", 100), ("p2", 100), ("p3", 50)]
+    assert step1.remaining_budget == 48
+
+    # Round-robin advances cursor so p2 goes first on the next step
+    step2 = sched.plan_step(
+        active_prefills=[("p1", 300), ("p2", 300), ("p3", 350)],
+        active_decodes=["d1"],
+    )
+    assert step2.prefill_chunks[0][0] == "p2"
+
+    # End-to-end simulation with chunked prefill scheduler
+    reqs = [
+        InferenceRequest("r1", 0.0, prompt_tokens=600, output_tokens=20),
+        InferenceRequest("r2", 1.0, prompt_tokens=600, output_tokens=20),
+    ]
+    res = simulate_chunked_prefill(
+        reqs,
+        config=BatchEngineConfig(max_batch_size=4, max_tokens_per_step=512),
+        scheduler_config=ChunkedPrefillConfig(
+            max_tokens_per_step=512,
+            chunk_size_tokens=128,
+            max_prefill_tokens_per_step=256,
+            prefill_fairness="sjf",
+        ),
+    )
+    assert res.total_requests == 2
+    assert res.total_prompt_tokens == 1200
+    assert res.total_output_tokens == 40
+    assert res.ttft.p50_ms <= res.ttft.p95_ms <= res.ttft.p99_ms
+
+
+def test_disaggregated_serving_kv_transfer_and_edge_cases() -> None:
+    cfg = DisaggregatedEngineConfig(
+        num_prefill_workers=2,
+        num_decode_workers=2,
+        kv_transfer_base_latency_ms=3.0,
+        kv_transfer_tokens_per_ms=200.0,
+        routing_policy="least_loaded",
+    )
+    # Include a single-token output request (output_tokens=1) alongside multi-token requests
+    requests = [
+        InferenceRequest("single-tok", 0.0, prompt_tokens=200, output_tokens=1),
+        InferenceRequest("multi-1", 1.0, prompt_tokens=400, output_tokens=25),
+        InferenceRequest("multi-2", 2.0, prompt_tokens=300, output_tokens=30),
+    ]
+    res = simulate_disaggregated_serving(requests, config=cfg)
+    assert res.total_requests == 3
+    assert res.prefill_steps >= 2
+    assert res.decode_steps >= 24
+
+    by_id = {m.request_id: m for m in res.requests}
+    assert by_id["single-tok"].tpot_ms == pytest.approx(0.0)
+    assert by_id["single-tok"].e2e_latency_ms == pytest.approx(by_id["single-tok"].ttft_ms)
+    # KV transfer latency for multi-1 (400 tokens) is 3.0 + 400/200 = 5.0 ms, so e2e > ttft + 5.0
+    assert by_id["multi-1"].e2e_latency_ms > by_id["multi-1"].ttft_ms + 5.0
+    assert res.kv_transfer_latency.max_ms == pytest.approx(5.0)
+
+    # Validation edge cases
+    with pytest.raises(ValueError, match="num_prefill_workers"):
+        DisaggregatedEngineConfig(num_prefill_workers=0)
+    with pytest.raises(ValueError, match="routing_policy"):
+        DisaggregatedEngineConfig(routing_policy="invalid")
+    with pytest.raises(ValueError, match="duplicate request_id"):
+        simulate_disaggregated_serving(
+            [InferenceRequest("dup", 0.0, 64, 4), InferenceRequest("dup", 1.0, 64, 4)],
+            config=cfg,
+        )
+
+
+def test_slo_attainment_curve_percentiles_and_modes() -> None:
+    for mode in ("colocated", "chunked", "disaggregated"):
+        curve = compute_slo_attainment_curve(
+            arrival_rates_rps=[2.0, 12.0],
+            ttft_slo_ms=250.0,
+            tpot_slo_ms=35.0,
+            target_attainment=0.95,
+            num_requests=30,
+            mode=mode,
+            bursty=True,
+            seed=13,
+        )
+        assert curve.mode == mode
+        assert len(curve.points) == 2
+        for pt in curve.points:
+            assert pt.ttft_p50_ms <= pt.ttft_p95_ms <= pt.ttft_p99_ms
+            assert pt.tpot_p50_ms <= pt.tpot_p95_ms <= pt.tpot_p99_ms
+            assert 0.0 <= pt.joint_attainment_rate <= min(pt.ttft_attainment_rate, pt.tpot_attainment_rate)
+
+    with pytest.raises(ValueError, match="mode must be"):
+        compute_slo_attainment_curve([2.0], mode="unknown")
+
+
+def test_cli_bench_and_extended_flags(capsys: pytest.CaptureFixture[str]) -> None:
+    rc_bench = cli_main(["--bench", "--seed", "7"])
+    assert rc_bench == 0
+    bench_data = json.loads(capsys.readouterr().out)
+    assert bench_data["mode"] == "benchmark"
+    assert bench_data["total_simulated_requests"] > 0
+    assert bench_data["elapsed_ms"] >= 0.0
+    assert "colocated" in bench_data["bursty_stress"]
+    assert "chunked_prefill" in bench_data["bursty_stress"]
+    assert "disaggregated" in bench_data["bursty_stress"]
+    assert "colocated" in bench_data["slo_attainment_curves"]
+    assert "disaggregated" in bench_data["slo_attainment_curves"]
+
+    rc_curve = cli_main(
+        ["--attainment-curve", "--disaggregated", "--bursty", "--sweep", "2,8", "--requests", "20"]
+    )
+    assert rc_curve == 0
+    curve_data = json.loads(capsys.readouterr().out)
+    assert curve_data["mode"] == "slo_attainment_curve"
+    assert curve_data["bursty"] is True
+    assert curve_data["curve"]["mode"] == "disaggregated"
+    assert len(curve_data["curve"]["points"]) == 2
+

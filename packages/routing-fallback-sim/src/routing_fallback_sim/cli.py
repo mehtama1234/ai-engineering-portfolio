@@ -12,6 +12,7 @@ from routing_fallback_sim.core import (
     ModelRouterSimulator,
     build_demo_scenario,
 )
+from routing_fallback_sim.extensions import run_benchmark
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,6 +28,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run the built-in 3-tier routing demo with mid-run fault injection.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark comparing baseline vs resilient routing.",
     )
     parser.add_argument(
         "--strategy",
@@ -66,6 +72,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.requests < 1:
         parser.error("--requests must be >= 1")
+
+    if args.bench:
+        bench_requests = args.requests if args.requests != 60 else 800
+        receipt = run_benchmark(num_requests=bench_requests, seed=args.seed)
+        print(json.dumps(receipt, indent=2))
+        return 0
 
     if args.compare_strategies:
         comparison = {}

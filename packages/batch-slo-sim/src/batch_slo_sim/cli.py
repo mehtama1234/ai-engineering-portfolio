@@ -14,6 +14,13 @@ from batch_slo_sim.core import (
     run_load_sweep,
     simulate_continuous_batching,
 )
+from batch_slo_sim.extensions import (
+    DisaggregatedEngineConfig,
+    compute_slo_attainment_curve,
+    generate_bursty_poisson_workload,
+    run_benchmark,
+    simulate_disaggregated_serving,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -25,6 +32,26 @@ def _build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run a deterministic multi-rate load sweep demo and print JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark (bursty, chunked, disaggregated, SLO curves) and print JSON.",
+    )
+    parser.add_argument(
+        "--disaggregated",
+        action="store_true",
+        help="Simulate a prefill/decode disaggregated cluster instead of a colocated engine.",
+    )
+    parser.add_argument(
+        "--bursty",
+        action="store_true",
+        help="Use a two-state MMPP bursty Poisson arrival generator.",
+    )
+    parser.add_argument(
+        "--attainment-curve",
+        action="store_true",
+        help="Output p50/p95/p99 TTFT & TPOT SLO-attainment curve across arrival rates.",
     )
     parser.add_argument("--requests", type=int, default=80, help="Number of requests to simulate.")
     parser.add_argument("--rps", type=float, default=6.0, help="Poisson arrival rate (requests/sec).")
@@ -59,6 +86,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        payload = run_benchmark(seed=args.seed)
+        print(json.dumps(payload, indent=2))
+        return 0
+
     config = BatchEngineConfig(
         max_batch_size=args.max_batch_size,
         max_tokens_per_step=args.max_tokens_per_step,
@@ -72,7 +104,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         e2e_p95_ms=args.e2e_p95_slo,
     )
 
-    if args.demo or args.sweep:
+    if args.attainment_curve:
+        rates = (
+            [float(x.strip()) for x in args.sweep.split(",") if x.strip()]
+            if args.sweep
+            else [2.0, 6.0, 12.0, 20.0]
+        )
+        curve = compute_slo_attainment_curve(
+            arrival_rates_rps=rates,
+            ttft_slo_ms=args.ttft_p95_slo,
+            tpot_slo_ms=args.tpot_p95_slo,
+            num_requests=args.requests,
+            mode="disaggregated" if args.disaggregated else "colocated",
+            engine_config=config,
+            bursty=args.bursty,
+            seed=args.seed,
+        )
+        payload = {
+            "mode": "slo_attainment_curve",
+            "bursty": args.bursty,
+            "curve": curve.to_dict(),
+        }
+    elif args.demo or args.sweep:
         rates = (
             [2.0, 6.0, 12.0, 20.0]
             if args.demo and not args.sweep
@@ -97,19 +150,41 @@ def main(argv: Sequence[str] | None = None) -> int:
             "points": [p.to_dict() for p in points],
         }
     else:
-        workload = generate_poisson_workload(
-            num_requests=args.requests,
-            arrival_rate_rps=args.rps,
-            seed=args.seed,
+        workload = (
+            generate_bursty_poisson_workload(
+                num_requests=args.requests,
+                base_rate_rps=args.rps,
+                seed=args.seed,
+            )
+            if args.bursty
+            else generate_poisson_workload(
+                num_requests=args.requests,
+                arrival_rate_rps=args.rps,
+                seed=args.seed,
+            )
         )
-        result = simulate_continuous_batching(workload, config=config, slo=slo)
-        payload = {
-            "mode": "single_run",
-            "arrival_rate_rps": args.rps,
-            "policy": config.scheduling_policy,
-            "chunked_prefill": config.chunked_prefill,
-            "summary": result.to_dict(include_requests=False),
-        }
+        if args.disaggregated:
+            disagg_result = simulate_disaggregated_serving(
+                workload,
+                config=DisaggregatedEngineConfig(),
+                slo=slo,
+            )
+            payload = {
+                "mode": "disaggregated_run",
+                "arrival_rate_rps": args.rps,
+                "bursty": args.bursty,
+                "summary": disagg_result.to_dict(include_requests=False),
+            }
+        else:
+            result = simulate_continuous_batching(workload, config=config, slo=slo)
+            payload = {
+                "mode": "single_run",
+                "arrival_rate_rps": args.rps,
+                "bursty": args.bursty,
+                "policy": config.scheduling_policy,
+                "chunked_prefill": config.chunked_prefill,
+                "summary": result.to_dict(include_requests=False),
+            }
 
     print(json.dumps(payload, indent=2))
     return 0

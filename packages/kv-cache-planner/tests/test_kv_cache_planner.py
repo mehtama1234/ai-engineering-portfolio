@@ -6,13 +6,19 @@ import json
 import pytest
 
 from kv_cache_planner import (
+    HARDWARE_PRESETS,
     ModelAttentionConfig,
+    PagedAttentionConfig,
     WorkloadConfig,
+    analyze_paged_fragmentation,
     compare_precisions,
     compute_kv_footprint,
+    get_hardware_preset,
     get_preset,
     max_batch_size_for_budget,
     max_sequence_length_for_budget,
+    plan_sharding,
+    recommend_sharding_plans,
     sweep_scenarios,
 )
 from kv_cache_planner.cli import main as cli_main
@@ -203,3 +209,170 @@ def test_cli_demo_and_preset_execution(capsys: pytest.CaptureFixture[str]) -> No
     assert rc_err == 2
     err_out = json.loads(capsys.readouterr().err)
     assert "error" in err_out
+
+
+def test_paged_attention_fragmentation_and_prefix_caching() -> None:
+    """Verify heterogeneous PagedAttention block math, prefix deduplication, and watermark pool limits."""
+    llama8b = get_preset("llama3-8b")
+    # Sequence lengths with partial tail blocks and a 40-token shared prefix at block_size=16:
+    # Only floor(40/16) = 2 full blocks (32 tokens) can be hash-shared across sequences.
+    # Remaining unique tokens: [17-32 -> capped at 17 -> 1 shared block, 1 unique],
+    # Let's test [17, 50, 80] with shared_prefix=40, block_size=16:
+    # - seq 17: eff_prefix=17 -> 1 shared block (16 tok), 1 unique tok -> 1 unique block (15 waste)
+    # - seq 50: eff_prefix=40 -> 2 shared blocks (32 tok), 18 unique tok -> 2 unique blocks (14 waste)
+    # - seq 80: eff_prefix=40 -> 2 shared blocks (32 tok), 48 unique tok -> 3 unique blocks (0 waste)
+    # Total shared blocks = max(1, 2, 2) = 2; unique blocks = 1 + 2 + 3 = 6; total = 8 blocks.
+    report = analyze_paged_fragmentation(
+        llama8b,
+        sequence_lengths=[17, 50, 80],
+        precision="bf16",
+        tensor_parallel=1,
+        paged_config=PagedAttentionConfig(
+            block_size=16,
+            num_gpu_blocks=10,
+            block_table_entry_bytes=4,
+            watermark_fraction=0.1,
+            enable_prefix_caching=True,
+        ),
+        shared_prefix_tokens=40,
+    )
+    assert report.prefix_blocks_shared == 2
+    assert report.unique_blocks_allocated == 6
+    assert report.total_blocks_allocated == 8
+    assert report.per_sequence_waste_tokens_max == 15
+    assert report.prefix_cache_savings_bytes_per_rank > 0
+    # 10 pool blocks with 10% watermark -> 1 reserved, 9 usable -> 8 blocks fits
+    assert report.watermark_reserved_blocks == 1
+    assert report.usable_pool_blocks == 9
+    assert report.fits_block_pool is True
+    # Block table metadata: ceil(17/16)+ceil(50/16)+ceil(80/16) = 2 + 4 + 5 = 11 entries * 4 bytes
+    assert report.block_table_metadata_bytes_per_rank == 44
+
+    # Tight pool that fails watermark check
+    tight = analyze_paged_fragmentation(
+        llama8b,
+        sequence_lengths=[17, 50, 80],
+        precision="bf16",
+        paged_config=PagedAttentionConfig(block_size=16, num_gpu_blocks=8, watermark_fraction=0.1),
+        shared_prefix_tokens=40,
+    )
+    assert tight.usable_pool_blocks == 7
+    assert tight.fits_block_pool is False
+
+
+def test_hardware_presets_and_sharding_planner() -> None:
+    """Verify H100/H200/B200 presets, uneven PP layer split, and cluster sharding recommendations."""
+    assert {"h100-sxm", "h100-nvl", "h200-sxm", "b200-sxm"}.issubset(HARDWARE_PRESETS.keys())
+    h100 = get_hardware_preset("h100")
+    h200 = get_hardware_preset("h200")
+    b200 = get_hardware_preset("b200")
+    assert h100.vram_gib < h200.vram_gib < b200.vram_gib
+    assert h100.hbm_bandwidth_gbps < h200.hbm_bandwidth_gbps < b200.hbm_bandwidth_gbps
+
+    # Uneven PP split on DeepSeek-V3 (61 layers across PP=4 -> [16, 15, 15, 15])
+    deepseek = get_preset("deepseek-v3-mla")
+    ds_workload = WorkloadConfig(batch_size=16, prompt_tokens=4096, decode_tokens=256, precision="fp8")
+    ds_plan = plan_sharding(
+        deepseek,
+        workload=ds_workload,
+        hardware=b200,
+        tensor_parallel=2,
+        pipeline_parallel=4,
+        data_parallel=1,
+        weight_precision="fp8",
+    )
+    assert ds_plan.layers_per_pp_stage == [16, 15, 15, 15]
+    assert ds_plan.max_layers_per_stage == 16
+    assert ds_plan.total_gpus == 8
+
+    # Hardware comparison for Llama-3-70B FP8 across H100, H200, B200 at TP=4
+    llama70b = get_preset("llama3-70b")
+    wl = WorkloadConfig(batch_size=32, prompt_tokens=8192, decode_tokens=512, precision="fp8", page_size=16)
+    p_h100 = plan_sharding(llama70b, wl, "h100-sxm", tensor_parallel=4, weight_precision="fp8")
+    p_h200 = plan_sharding(llama70b, wl, "h200-sxm", tensor_parallel=4, weight_precision="fp8")
+    p_b200 = plan_sharding(llama70b, wl, "b200-sxm", tensor_parallel=4, weight_precision="fp8")
+    assert p_h100.available_kv_vram_per_rank_gib < p_h200.available_kv_vram_per_rank_gib < p_b200.available_kv_vram_per_rank_gib
+    assert p_b200.estimated_decode_kv_read_ms < p_h200.estimated_decode_kv_read_ms < p_h100.estimated_decode_kv_read_ms
+
+    # Cluster recommendation on 8x H100 SXM
+    recs = recommend_sharding_plans(llama70b, wl, "h100-sxm", total_gpus=8, weight_precision="fp8", top_k=5)
+    assert len(recs) > 0
+    assert recs[0].fits_hardware is True
+    assert all(r.total_gpus == 8 for r in recs)
+
+    # Single H100 cannot hold Llama-3-70B in BF16 (~141 GB weights > 80 GiB VRAM)
+    infeasible = plan_sharding(llama70b, wl, "h100-sxm", tensor_parallel=1, weight_precision="bf16")
+    assert infeasible.fits_hardware is False
+    assert infeasible.available_kv_vram_per_rank_gib == 0.0
+    assert infeasible.max_batch_size_per_replica == 0
+
+
+def test_extension_adversarial_edge_cases() -> None:
+    """Verify strict validation on malformed PagedAttention, hardware, and sharding inputs."""
+    llama8b = get_preset("llama3-8b")
+    with pytest.raises(ValueError, match="non-empty"):
+        analyze_paged_fragmentation(llama8b, sequence_lengths=[])
+
+    with pytest.raises(ValueError, match="positive"):
+        analyze_paged_fragmentation(llama8b, sequence_lengths=[128, 0, 64])
+
+    with pytest.raises(ValueError, match="watermark_fraction"):
+        PagedAttentionConfig(block_size=16, watermark_fraction=1.0)
+
+    with pytest.raises(KeyError, match="unknown hardware preset"):
+        get_hardware_preset("a100-imaginary")
+
+    wl = WorkloadConfig(batch_size=1, prompt_tokens=128)
+    with pytest.raises(ValueError, match="cannot exceed num_layers"):
+        plan_sharding(llama8b, wl, "h100", tensor_parallel=1, pipeline_parallel=64)
+
+
+def test_cli_bench_and_extension_flags(capsys: pytest.CaptureFixture[str]) -> None:
+    """Verify CLI --bench executes within 200ms budget and --list-hardware/--hardware/--paged-seq-lens work."""
+    rc_bench = cli_main(["--bench"])
+    assert rc_bench == 0
+    bench_out = json.loads(capsys.readouterr().out)
+    assert bench_out["benchmark"] is True
+    assert bench_out["within_budget_200ms"] is True
+    assert bench_out["elapsed_ms"] <= 200.0
+    assert bench_out["footprint_evals"] > 0
+    assert len(bench_out["hardware_summary"]) == 3
+    assert len(bench_out["paged_summary"]) == 3
+
+    rc_hw = cli_main(["--list-hardware"])
+    assert rc_hw == 0
+    hw_out = json.loads(capsys.readouterr().out)
+    assert "h100-sxm" in hw_out and "h200-sxm" in hw_out and "b200-sxm" in hw_out
+
+    rc_plan = cli_main(
+        [
+            "--preset",
+            "llama3-70b",
+            "--batch-size",
+            "16",
+            "--prompt-tokens",
+            "4096",
+            "--decode-tokens",
+            "512",
+            "--precision",
+            "fp8",
+            "--tp",
+            "4",
+            "--page-size",
+            "16",
+            "--hardware",
+            "b200",
+            "--gpus",
+            "8",
+            "--weight-precision",
+            "fp8",
+            "--paged-seq-lens",
+            "513,1025,2049",
+        ]
+    )
+    assert rc_plan == 0
+    plan_out = json.loads(capsys.readouterr().out)
+    assert plan_out["paged_fragmentation"]["num_sequences"] == 3
+    assert len(plan_out["sharding_recommendations"]) > 0
+    assert plan_out["sharding_recommendations"][0]["hardware_name"] == "b200-sxm"
+

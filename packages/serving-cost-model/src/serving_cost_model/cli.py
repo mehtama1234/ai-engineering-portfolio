@@ -15,6 +15,12 @@ from serving_cost_model.core import (
     default_demo_scenario,
     sweep_traffic_levels,
 )
+from serving_cost_model.extensions import (
+    analyze_prefix_cache_sensitivity,
+    compute_break_even_frontier,
+    run_benchmark,
+    simulate_diurnal_24h,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -114,6 +120,38 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Comma-separated list of average RPS values to sweep (e.g. '2,5,12,25').",
     )
+    parser.add_argument(
+        "--diurnal",
+        action="store_true",
+        help="Run the 24-hour diurnal traffic simulation and print hourly + summary JSON.",
+    )
+    parser.add_argument(
+        "--scale-down-lag",
+        type=int,
+        default=1,
+        help="Scale-down stabilization lag in hours for --diurnal (0..23).",
+    )
+    parser.add_argument(
+        "--frontier",
+        action="store_true",
+        help="Compute reserved vs spot vs serverless break-even frontier JSON.",
+    )
+    parser.add_argument(
+        "--prefix-cache",
+        action="store_true",
+        help="Run prefix-cache hit-rate sensitivity sweep on $/1M tokens.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run deterministic scale/stress benchmark (<= 200ms) and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-scenarios",
+        type=int,
+        default=40,
+        help="Number of scenarios to execute in --bench mode.",
+    )
     return parser
 
 
@@ -122,6 +160,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            payload: object = run_benchmark(scenarios=args.bench_scenarios)
+            print(json.dumps(payload, indent=2, sort_keys=True))
+            return 0
+
         if args.demo:
             cluster, traffic, pricing = default_demo_scenario()
         else:
@@ -150,11 +193,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 selling_price_usd_per_1m_blended=args.selling_price_per_1m,
             )
 
-        if args.sweep:
+        if args.diurnal:
+            diurnal_report = simulate_diurnal_24h(
+                cluster,
+                traffic,
+                scale_down_lag_hours=args.scale_down_lag,
+            )
+            payload = {"mode": "diurnal", "report": diurnal_report.to_dict()}
+        elif args.frontier:
+            rps_grid = (
+                [float(item.strip()) for item in args.sweep.split(",") if item.strip()]
+                if args.sweep
+                else None
+            )
+            frontier_report = compute_break_even_frontier(
+                cluster, traffic, pricing, rps_grid=rps_grid
+            )
+            payload = {"mode": "frontier", "report": frontier_report.to_dict()}
+        elif args.prefix_cache:
+            pc_report = analyze_prefix_cache_sensitivity(
+                cluster, traffic, pricing=pricing
+            )
+            payload = {"mode": "prefix_cache", "report": pc_report.to_dict()}
+        elif args.sweep:
             rps_values = [float(item.strip()) for item in args.sweep.split(",") if item.strip()]
             if not rps_values:
                 raise ValueError("--sweep must contain at least one numeric RPS value.")
-            payload: object = {
+            payload = {
                 "mode": "sweep",
                 "results": sweep_traffic_levels(cluster, traffic, rps_values, pricing),
             }

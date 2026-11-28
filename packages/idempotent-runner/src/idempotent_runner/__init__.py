@@ -23,28 +23,51 @@ from .core import (
     compute_payload_hash,
 )
 
-__version__ = "0.1.0"
+from .extensions import (
+    CircuitBreaker,
+    CircuitBreakerConfig,
+    CircuitBreakerOpenError,
+    DeadLetterEntry,
+    DeadLetterQueue,
+    JitteredBackoffPolicy,
+    ResilientIdempotentRunner,
+    SQLiteWALStore,
+    WALJournalEntry,
+    run_benchmark,
+)
+
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "AttemptRecord",
+    "CircuitBreaker",
+    "CircuitBreakerConfig",
+    "CircuitBreakerOpenError",
     "Clock",
+    "DeadLetterEntry",
+    "DeadLetterQueue",
     "ExecutionRecord",
     "ExecutionResult",
     "IdempotencyConflictError",
     "IdempotentRunner",
     "IdempotentRunnerError",
     "InMemoryStore",
+    "JitteredBackoffPolicy",
     "JsonFileStore",
     "MaxRetriesExceededError",
     "PermanentToolError",
     "ReplayEvent",
     "ReplayLog",
+    "ResilientIdempotentRunner",
     "RetryPolicy",
+    "SQLiteWALStore",
     "SystemClock",
     "TransientToolError",
     "VirtualClock",
+    "WALJournalEntry",
     "canonical_json",
     "compute_idempotency_key",
     "compute_payload_hash",
+    "run_benchmark",
 ]

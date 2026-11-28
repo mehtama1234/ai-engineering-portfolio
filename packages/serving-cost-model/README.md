@@ -1,6 +1,6 @@
 # serving-cost-model
 
-Zero-dependency Python unit-economics calculator for GPU inference serving. Computes GPU utilization, prefill/decode attributed `$/1M` token costs, autoscaling headroom overhead, and break-even traffic against external token-priced APIs.
+Zero-dependency Python unit-economics calculator for GPU inference serving. Computes GPU utilization, prefill/decode attributed `$/1M` token costs, autoscaling headroom overhead, 24-hour diurnal traffic simulation with scale-down lag, reserved vs spot vs serverless break-even frontiers, prefix-cache hit-rate sensitivity, and deterministic CLI benchmarks.
 
 ## Installation
 
@@ -37,6 +37,30 @@ Sweep across multiple average RPS levels:
 
 ```bash
 serving-cost-model --demo --sweep 2,5,12,25
+```
+
+Simulate a 24-hour diurnal traffic curve with HPA scale-down lag:
+
+```bash
+serving-cost-model --demo --diurnal --scale-down-lag 2
+```
+
+Compute the reserved vs spot vs serverless break-even frontier:
+
+```bash
+serving-cost-model --demo --frontier
+```
+
+Measure prefix-cache hit-rate sensitivity on `$/1M` tokens:
+
+```bash
+serving-cost-model --demo --prefix-cache
+```
+
+Run the deterministic scale benchmark and print JSON receipts:
+
+```bash
+serving-cost-model --bench
 ```
 
 ## Example Output

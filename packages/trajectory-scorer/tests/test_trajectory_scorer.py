@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from trajectory_scorer import (
+    CostModel,
     EndStateSpec,
     ScoringConfig,
     StepStatus,
@@ -15,8 +16,13 @@ from trajectory_scorer import (
     TrajectoryStep,
     analyze_recovery,
     analyze_waste,
+    cluster_failure_modes,
+    detect_oscillations,
     evaluate_end_state,
+    generate_synthetic_corpus,
+    hash_tool_call,
     score_batch,
+    score_cost_weighted_efficiency,
     score_trajectory,
 )
 from trajectory_scorer.cli import main
@@ -166,3 +172,142 @@ def test_cli_demo_and_file_input(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert file_out["trajectory_id"] == "file-run-1"
     assert file_out["end_state"]["passed"] is True
     assert file_out["overall_score"] == 1.0
+
+
+def test_oscillation_detector_tool_arg_hashing_stutter_oscillation_and_revisit() -> None:
+    # Canonical hashing is invariant to dict key order and sensitive to arg values.
+    step = TrajectoryStep(0, "Query_DB", "users", StepStatus.OK)
+    h1 = hash_tool_call(step, {"limit": 10, "filter": {"role": "admin", "active": True}})
+    h2 = hash_tool_call(step, {"filter": {"active": True, "role": "admin"}, "limit": 10})
+    h3 = hash_tool_call(step, {"limit": 20, "filter": {"role": "admin", "active": True}})
+    assert h1 == h2
+    assert h1 != h3
+
+    # Combined stutter (steps 0..2), period-2 oscillation (steps 3..8), and non-adjacent revisit (steps 9, 11, 13)
+    steps = [
+        TrajectoryStep(0, "search", "idx", StepStatus.OK),
+        TrajectoryStep(1, "search", "idx", StepStatus.OK),
+        TrajectoryStep(2, "search", "idx", StepStatus.OK),
+        TrajectoryStep(3, "read", "a.py", StepStatus.OK),
+        TrajectoryStep(4, "test", "a.py", StepStatus.ERROR, error_code="FAIL"),
+        TrajectoryStep(5, "read", "a.py", StepStatus.OK),
+        TrajectoryStep(6, "test", "a.py", StepStatus.ERROR, error_code="FAIL"),
+        TrajectoryStep(7, "read", "a.py", StepStatus.OK),
+        TrajectoryStep(8, "test", "a.py", StepStatus.ERROR, error_code="FAIL"),
+        TrajectoryStep(9, "inspect", "cfg", StepStatus.OK),
+        TrajectoryStep(10, "edit", "x.py", StepStatus.OK),
+        TrajectoryStep(11, "inspect", "cfg", StepStatus.OK),
+        TrajectoryStep(12, "edit", "y.py", StepStatus.OK),
+        TrajectoryStep(13, "inspect", "cfg", StepStatus.OK),
+    ]
+    tool_args = {
+        0: {"q": "auth", "page": 1},
+        1: {"page": 1, "q": "auth"},
+        2: {"q": "auth", "page": 1},
+        9: {"path": "cfg.toml"},
+        11: {"path": "cfg.toml"},
+        13: {"path": "cfg.toml"},
+    }
+    report = detect_oscillations(Trajectory("osc-1", steps=steps), tool_args=tool_args)
+    kinds = {s.kind for s in report.spans}
+    assert kinds == {"stutter", "oscillation", "revisit"}
+    assert report.max_period_detected == 2
+    assert report.oscillation_ratio > 0.8
+
+    # Edge cases: empty trajectory & invalid thresholds
+    empty_report = detect_oscillations(Trajectory("empty", steps=[]))
+    assert empty_report.total_steps == 0
+    assert empty_report.spans == []
+    with pytest.raises(ValueError):
+        detect_oscillations(Trajectory("bad", steps=[]), max_period=0)
+    with pytest.raises(ValueError):
+        detect_oscillations(Trajectory("bad", steps=[]), min_repeats=1)
+
+
+def test_cost_weighted_efficiency_penalizes_expensive_waste_and_budget_overrun() -> None:
+    cheap_waste = Trajectory(
+        trajectory_id="cheap-waste",
+        optimal_steps=2,
+        steps=[
+            TrajectoryStep(0, "edit", "a.py", StepStatus.OK, state_diff={"done": True}, tokens_used=2000, latency_ms=200.0),
+            TrajectoryStep(1, "wait", "", StepStatus.NOOP, tokens_used=50, latency_ms=10.0),
+        ],
+    )
+    expensive_waste = Trajectory(
+        trajectory_id="expensive-waste",
+        optimal_steps=2,
+        steps=[
+            TrajectoryStep(0, "edit", "a.py", StepStatus.OK, state_diff={"done": True}, tokens_used=50, latency_ms=10.0),
+            TrajectoryStep(1, "wait", "", StepStatus.NOOP, tokens_used=2000, latency_ms=200.0),
+        ],
+    )
+
+    model = CostModel(cost_per_1k_tokens=0.01, cost_per_second_latency=0.001)
+    cheap_rep = score_cost_weighted_efficiency(cheap_waste, cost_model=model)
+    exp_rep = score_cost_weighted_efficiency(expensive_waste, cost_model=model)
+
+    assert cheap_rep.total_cost_usd == exp_rep.total_cost_usd
+    assert exp_rep.cost_waste_ratio > 0.9
+    assert cheap_rep.cost_waste_ratio < 0.05
+    assert cheap_rep.cost_weighted_efficiency > exp_rep.cost_weighted_efficiency + 0.5
+
+    # Tight budget overrun lowers cost-weighted efficiency
+    tight_model = CostModel(cost_per_1k_tokens=0.01, budget_usd=0.005)
+    overrun_rep = score_cost_weighted_efficiency(cheap_waste, cost_model=tight_model)
+    assert overrun_rep.budget_utilization is not None and overrun_rep.budget_utilization > 1.0
+    assert overrun_rep.cost_weighted_efficiency < cheap_rep.cost_weighted_efficiency
+
+    with pytest.raises(ValueError):
+        CostModel(budget_usd=0.0)
+    with pytest.raises(ValueError):
+        CostModel(token_weight=0.0, latency_weight=0.0, step_weight=0.0)
+
+
+def test_failure_mode_clustering_across_1000_plus_trajectories() -> None:
+    corpus = generate_synthetic_corpus(num_trajectories=1100, seed=7)
+    report = cluster_failure_modes(corpus)
+
+    assert report.total_trajectories == 1100
+    assert report.failing_trajectories > 0
+    assert report.cluster_count >= 5
+    assert sum(c.count for c in report.clusters) == report.failing_trajectories
+
+    categories = {c.category for c in report.clusters}
+    assert {
+        "forbidden_violation",
+        "cascading_error",
+        "oscillation_loop",
+        "timeout_stall",
+        "incomplete_end_state",
+    }.issubset(categories)
+
+    # Clusters are sorted by descending count
+    counts = [c.count for c in report.clusters]
+    assert counts == sorted(counts, reverse=True)
+
+    # Empty corpus & validation edge cases
+    empty = cluster_failure_modes([])
+    assert empty.total_trajectories == 0
+    assert empty.clusters == []
+    with pytest.raises(ValueError):
+        cluster_failure_modes(corpus[:5], precomputed_scores=[])
+
+
+def test_cli_bench_flag_prints_deterministic_json_receipts(capsys: pytest.CaptureFixture[str]) -> None:
+    exit_code = main(["--bench"])
+    assert exit_code == 0
+    out1 = json.loads(capsys.readouterr().out)
+
+    assert out1["benchmark"] == "trajectory-scorer"
+    assert out1["num_trajectories"] >= 1000
+    assert out1["elapsed_ms"] > 0
+    assert out1["oscillation_detected_count"] > 0
+    assert out1["failure_clusters"]["cluster_count"] >= 5
+
+    # Re-running with same seed produces identical deterministic counts & cluster receipts
+    exit_code2 = main(["--bench", "--bench-count", "1050", "--bench-seed", "42"])
+    assert exit_code2 == 0
+    out2 = json.loads(capsys.readouterr().out)
+    assert out2["failure_clusters"] == out1["failure_clusters"]
+    assert out2["mean_cost_weighted_efficiency"] == out1["mean_cost_weighted_efficiency"]
+    assert out2["oscillation_detected_count"] == out1["oscillation_detected_count"]

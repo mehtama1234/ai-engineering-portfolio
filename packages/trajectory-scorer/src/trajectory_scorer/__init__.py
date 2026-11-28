@@ -20,13 +20,34 @@ from .core import (
     score_trajectory,
 )
 
+from .extensions import (
+    CostEfficiencyReport,
+    CostModel,
+    FailureCluster,
+    FailureClusterReport,
+    OscillationReport,
+    OscillationSpan,
+    cluster_failure_modes,
+    detect_oscillations,
+    generate_synthetic_corpus,
+    hash_tool_call,
+    run_benchmark,
+    score_cost_weighted_efficiency,
+)
+
 __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
     "BatchSummary",
+    "CostEfficiencyReport",
+    "CostModel",
     "EndStateReport",
     "EndStateSpec",
+    "FailureCluster",
+    "FailureClusterReport",
+    "OscillationReport",
+    "OscillationSpan",
     "RecoveryReport",
     "ScoringConfig",
     "StepStatus",
@@ -37,8 +58,14 @@ __all__ = [
     "analyze_recovery",
     "analyze_waste",
     "build_demo_scenarios",
+    "cluster_failure_modes",
+    "detect_oscillations",
     "evaluate_end_state",
+    "generate_synthetic_corpus",
+    "hash_tool_call",
     "resolve_final_state",
+    "run_benchmark",
     "score_batch",
+    "score_cost_weighted_efficiency",
     "score_trajectory",
 ]

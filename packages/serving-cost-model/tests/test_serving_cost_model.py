@@ -9,14 +9,20 @@ from dataclasses import replace
 import pytest
 
 from serving_cost_model import (
+    CapacityPricingTier,
     GpuClusterSpec,
     PricingComparison,
     TrafficProfile,
     __version__,
+    analyze_prefix_cache_sensitivity,
+    build_diurnal_curve,
     calculate_unit_economics,
     compare_clusters,
+    compute_break_even_frontier,
     default_demo_scenario,
     find_break_even_rps,
+    run_benchmark,
+    simulate_diurnal_24h,
     sweep_traffic_levels,
 )
 from serving_cost_model.cli import main as cli_main
@@ -187,3 +193,150 @@ def test_cli_demo_sweep_and_error_handling(capsys: pytest.CaptureFixture[str]) -
     assert err_code == 2
     err_data = json.loads(capsys.readouterr().err)
     assert "error" in err_data
+
+
+def test_diurnal_24h_simulator_lag_and_validation() -> None:
+    cluster, traffic, _ = default_demo_scenario()
+    curve = build_diurnal_curve(peak_hour=14, trough_to_peak_ratio=0.25)
+    assert len(curve) == 24
+    assert math.isclose(sum(curve) / 24.0, 1.0, rel_tol=1e-9)
+
+    lag0 = simulate_diurnal_24h(cluster, traffic, hourly_multipliers=curve, scale_down_lag_hours=0)
+    lag3 = simulate_diurnal_24h(cluster, traffic, hourly_multipliers=curve, scale_down_lag_hours=3)
+    cached = simulate_diurnal_24h(
+        cluster, traffic, hourly_multipliers=curve, scale_down_lag_hours=1, prefix_cache_hit_rate=0.75
+    )
+
+    assert len(lag0.hours) == 24
+    # Mean RPS across 24 hours must match traffic.avg_requests_per_sec.
+    mean_rps = sum(h.rps for h in lag0.hours) / 24.0
+    assert math.isclose(mean_rps, traffic.avg_requests_per_sec, rel_tol=1e-9)
+    # Longer scale-down stabilization lag keeps replicas warm longer -> higher or equal cost.
+    assert lag3.daily_cost_usd >= lag0.daily_cost_usd
+    assert lag3.avg_active_replicas >= lag0.avg_active_replicas
+    assert lag3.weighted_avg_utilization <= lag0.weighted_avg_utilization + 1e-9
+    assert math.isclose(
+        lag0.weighted_avg_utilization + lag0.idle_cost_share, 1.0, rel_tol=1e-9
+    )
+    assert cached.daily_cost_usd <= lag3.daily_cost_usd
+
+    # Cyclic midnight wrap-around: peak at hour 23 should hold capacity into hour 0 with lag=1.
+    midnight_spike = [0.2] * 23 + [10.0]
+    wrap_report = simulate_diurnal_24h(
+        cluster, traffic, hourly_multipliers=midnight_spike, scale_down_lag_hours=1
+    )
+    assert wrap_report.hours[0].active_replicas == wrap_report.hours[23].active_replicas
+
+    # Adversarial validation cases.
+    with pytest.raises(ValueError, match="24 entries"):
+        simulate_diurnal_24h(cluster, traffic, hourly_multipliers=[1.0] * 12)
+    with pytest.raises(ValueError, match="sum to > 0"):
+        simulate_diurnal_24h(cluster, traffic, hourly_multipliers=[0.0] * 24)
+    with pytest.raises(ValueError, match="scale_down_lag_hours"):
+        simulate_diurnal_24h(cluster, traffic, scale_down_lag_hours=24)
+
+
+def test_reserved_spot_serverless_break_even_frontier() -> None:
+    cluster, traffic, pricing = default_demo_scenario()
+    frontier = compute_break_even_frontier(
+        cluster,
+        traffic,
+        pricing,
+        rps_grid=(0.1, 0.5, 2.0, 10.0, 40.0),
+    )
+    assert len(frontier.points) == 5
+    # At ultra-low RPS (0.1), serverless avoids idle GPU floor and must be cheapest.
+    assert frontier.points[0].cheapest_tier == "serverless"
+    # At high RPS (40.0), self-hosted (spot or reserved) must beat serverless.
+    assert frontier.points[-1].cheapest_tier in {"spot", "reserved"}
+    assert frontier.serverless_to_spot_break_even_rps is not None
+    assert frontier.serverless_to_reserved_break_even_rps is not None
+    assert frontier.serverless_to_spot_break_even_rps > 0.0
+
+    # Flat traffic with high spot interruption overhead: reserved should beat spot.
+    flat_traffic = replace(traffic, peak_to_avg_ratio=1.0, autoscale_efficiency=0.0)
+    harsh_spot = CapacityPricingTier(
+        reserved_discount=0.45,
+        spot_discount=0.40,
+        spot_interruption_overhead=0.25,
+        spot_fallback_on_demand_share=0.20,
+    )
+    flat_frontier = compute_break_even_frontier(
+        cluster, flat_traffic, pricing, rps_grid=(0.1, 20.0), tier_config=harsh_spot
+    )
+    assert flat_frontier.points[-1].cheapest_tier == "reserved"
+
+    with pytest.raises(ValueError, match="reserved_discount"):
+        CapacityPricingTier(reserved_discount=1.0)
+    with pytest.raises(ValueError, match="non-empty"):
+        compute_break_even_frontier(cluster, traffic, pricing, rps_grid=())
+
+
+def test_prefix_cache_sensitivity_and_edge_cases() -> None:
+    cluster, base_traffic, pricing = default_demo_scenario()
+    # Prefill-heavy workload (4000 input tokens, 150 output tokens) amplifies prefix-cache gains.
+    prefill_heavy = replace(
+        base_traffic,
+        avg_requests_per_sec=20.0,
+        avg_input_tokens=4000.0,
+        avg_output_tokens=150.0,
+    )
+    report = analyze_prefix_cache_sensitivity(
+        cluster,
+        prefill_heavy,
+        hit_rates=(0.0, 0.5, 0.9, 1.0),
+        prefill_compute_discount=1.0,
+        pricing=pricing,
+    )
+    assert len(report.points) == 4
+    # Blended $/1M tokens must decrease monotonically as hit rate rises.
+    blended_costs = [p.cost_per_1m_blended_tokens_usd for p in report.points]
+    assert all(c is not None for c in blended_costs)
+    assert blended_costs[0] >= blended_costs[1] >= blended_costs[2] >= blended_costs[3]  # type: ignore[operator]
+    assert report.max_blended_cost_reduction_pct > 15.0
+    assert report.points[-1].effective_prefill_tokens_per_req == 0.0
+
+    # Zero-traffic edge case should not crash or divide by zero.
+    zero_report = analyze_prefix_cache_sensitivity(
+        cluster, replace(prefill_heavy, avg_requests_per_sec=0.0), hit_rates=(0.0, 0.8)
+    )
+    assert zero_report.baseline_blended_cost_per_1m_usd is None
+    assert zero_report.max_blended_cost_reduction_pct == 0.0
+
+    with pytest.raises(ValueError, match="hit_rates"):
+        analyze_prefix_cache_sensitivity(cluster, prefill_heavy, hit_rates=(1.2,))
+
+
+def test_cli_bench_and_extension_modes(capsys: pytest.CaptureFixture[str]) -> None:
+    code1 = cli_main(["--bench"])
+    assert code1 == 0
+    receipt1 = json.loads(capsys.readouterr().out)
+    assert receipt1["mode"] == "bench"
+    assert receipt1["scenarios"] == 40
+    assert receipt1["simulated_hours"] == 960
+    assert receipt1["elapsed_ms"] <= 200.0
+    assert "checksum" in receipt1
+
+    code2 = cli_main(["--bench"])
+    assert code2 == 0
+    receipt2 = json.loads(capsys.readouterr().out)
+    assert receipt1["checksum"] == receipt2["checksum"]
+
+    assert cli_main(["--demo", "--diurnal"]) == 0
+    diurnal_out = json.loads(capsys.readouterr().out)
+    assert diurnal_out["mode"] == "diurnal"
+    assert len(diurnal_out["report"]["hours"]) == 24
+
+    assert cli_main(["--demo", "--frontier"]) == 0
+    frontier_out = json.loads(capsys.readouterr().out)
+    assert frontier_out["mode"] == "frontier"
+    assert len(frontier_out["report"]["points"]) == 10
+
+    assert cli_main(["--demo", "--prefix-cache"]) == 0
+    pc_out = json.loads(capsys.readouterr().out)
+    assert pc_out["mode"] == "prefix_cache"
+    assert len(pc_out["report"]["points"]) == 5
+
+    # Direct API sanity check for run_benchmark validation.
+    with pytest.raises(ValueError, match="scenarios"):
+        run_benchmark(scenarios=0)

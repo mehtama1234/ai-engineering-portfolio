@@ -15,20 +15,53 @@ from .core import (
     evaluate_sweep,
     max_feasible_batch_size,
 )
+from .extensions import (
+    auto_select_quant_config,
+    compute_roofline_crossover,
+    run_benchmark,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quant-tradeoff-lab",
         description=(
-            "Model FP16/FP8/INT8/INT4 memory compression, decode bandwidth speedup, "
-            "and perplexity-budget tradeoffs."
+            "Model FP16/FP8/INT8/INT4 and mixed-precision memory compression, "
+            "roofline crossover, and perplexity-budget tradeoffs."
         ),
     )
     parser.add_argument(
         "--demo",
         action="store_true",
         help="Run a built-in demo sweep (llama-70b on a100-80gb, batch=8, ctx=4096).",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=10,
+        help="Number of benchmark iterations when --bench is set (default: 10).",
+    )
+    parser.add_argument(
+        "--auto-select",
+        action="store_true",
+        help="Run VRAM-constrained auto-selector across uniform and mixed-precision plans.",
+    )
+    parser.add_argument(
+        "--objective",
+        choices=("throughput", "quality", "balanced"),
+        default="throughput",
+        help="Selection objective when --auto-select is set (default: throughput).",
+    )
+    parser.add_argument(
+        "--vram-headroom-gb",
+        type=float,
+        default=0.0,
+        help="Extra VRAM headroom to reserve in GB when --auto-select is set (default: 0.0).",
     )
     parser.add_argument(
         "--model",
@@ -81,6 +114,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.bench:
+            payload = run_benchmark(iterations=args.bench_iterations)
+            print(json.dumps(payload, indent=2))
+            return 0
+
         if args.demo:
             model = PRESET_MODELS["llama-70b"]
             hardware = PRESET_HARDWARE["a100-80gb"]
@@ -102,6 +140,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             selected_formats = [DEFAULT_FORMATS[name] for name in args.formats]
 
+        if args.auto_select:
+            result = auto_select_quant_config(
+                model,
+                hardware,
+                workload,
+                candidate_formats=selected_formats,
+                include_mixed_precision=True,
+                vram_headroom_gb=args.vram_headroom_gb,
+                objective=args.objective,
+            )
+            print(json.dumps(result.to_dict(), indent=2))
+            return 0
+
         report = evaluate_sweep(model, hardware, workload, formats=selected_formats)
         payload = report.to_dict()
         payload["max_feasible_batch_by_format"] = {
@@ -112,6 +163,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 context_length=workload.context_length,
                 kv_cache_bits=workload.kv_cache_bits,
             )
+            for fmt in selected_formats
+        }
+        payload["roofline_crossover_by_format"] = {
+            fmt.name: compute_roofline_crossover(
+                model,
+                hardware,
+                fmt,
+                context_length=workload.context_length,
+                kv_cache_bits=workload.kv_cache_bits,
+                batch_size=workload.batch_size,
+            ).to_dict()
             for fmt in selected_formats
         }
     except ValueError as exc:

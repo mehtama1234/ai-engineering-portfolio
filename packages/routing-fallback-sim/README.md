@@ -6,6 +6,9 @@ Standalone, zero-dependency Python simulator for multi-tier model routing with c
 
 - **Multi-tier routing strategies**: `cost_first`, `quality_first`, and `slo_balanced` ranking with capability, quality-floor, and cost-cap filtering.
 - **Deterministic circuit breakers**: Per-tier `CLOSED -> OPEN -> HALF_OPEN -> CLOSED` state machine driven by consecutive failures and sliding-window failure rates.
+- **EWMA latency & error-rate circuit breakers**: `EwmaCircuitBreaker` tracks exponentially weighted moving averages of both error rate and latency to trip degraded tiers before hard outages cascade, with damped recovery after half-open probes.
+- **Hedged tail-latency requests**: `HedgePolicy` launches bounded backup calls to secondary healthy tiers when primary latency crosses `hedge_delay_ms`, guarded by a storm-protection `hedge_budget_ratio`.
+- **Shadow-traffic mirroring**: `ShadowMirrorConfig` asynchronously mirrors sampled requests to a candidate tier with optional per-request cost caps (`max_shadow_cost_usd`) and reports latency/quality deltas without adding user-facing latency.
 - **Latency SLO & fallback cascade tracking**: Tracks cumulative latency across retries and fallbacks, counts SLO breaches, and records per-tier attempts and skips.
 - **Time-bounded fault injection**: Inject tier-specific outages or latency spikes via `FaultWindow` to measure cascade resilience and recovery.
 
@@ -27,6 +30,12 @@ Compare all three routing strategies on the same workload:
 
 ```bash
 routing-fallback-sim --compare-strategies --requests 60 --seed 42
+```
+
+Run the deterministic scale benchmark comparing baseline routing against EWMA breakers, hedged requests, and shadow mirroring:
+
+```bash
+routing-fallback-sim --bench --requests 800 --seed 42
 ```
 
 ## Example Output

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .core import LintConfig, lint_contracts, load_contracts_from_json
+from .extensions import run_benchmark
 
 DEMO_CONTRACTS: list[dict[str, Any]] = [
     {
@@ -76,6 +77,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run the linter on built-in sample contracts and emit structured JSON.",
     )
     parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale benchmark and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-tools",
+        type=int,
+        default=100,
+        help="Number of synthetic tools to evaluate during --bench (default: 100).",
+    )
+    parser.add_argument(
         "--strict",
         action="store_true",
         help="Treat warnings as failures.",
@@ -98,8 +110,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.bench:
+        receipt = run_benchmark(num_tools=args.bench_tools)
+        print(json.dumps(receipt.to_dict(), indent=2, sort_keys=True))
+        return 0
+
     if not args.demo and not args.file:
-        parser.error("Provide a JSON contract file path or pass --demo.")
+        parser.error("Provide a JSON contract file path, --demo, or --bench.")
 
     config = LintConfig(
         require_side_effects=not args.allow_missing_side_effects,

@@ -9,9 +9,16 @@ import sys
 import pytest
 
 from agent_policy_box import (
+    ApprovalCheckpoint,
+    CapabilityToken,
+    CapabilityTokenAuthority,
+    CheckpointIntegrityError,
+    CheckpointManager,
     DecisionCode,
     PolicyBox,
     PolicyConfig,
+    RateLimitRule,
+    TokenBucketRateLimiter,
     ToolCallRequest,
     ToolMode,
     ToolSpec,
@@ -193,3 +200,180 @@ def test_cli_demo_outputs_valid_json(capsys: pytest.CaptureFixture[str]) -> None
         "ALLOWED",
         "DENIED_DEADLINE_EXCEEDED",
     ]
+
+
+def test_hmac_capability_tokens_lifecycle_and_tamper_resistance() -> None:
+    clock = FakeClock(50.0)
+    auth = CapabilityTokenAuthority("super-secret-signing-key", key_id="k1", clock=clock)
+    other_auth = CapabilityTokenAuthority("different-signing-key", key_id="k1", clock=clock)
+
+    args = {"path": "/workspace/report.md", "content": "ok"}
+    token = auth.mint(
+        "write_file",
+        subject="worker-7",
+        args=args,
+        scopes=("write",),
+        ttl_seconds=10.0,
+        single_use=True,
+    )
+    encoded = token.encode()
+
+    # Wrong authority key fails HMAC verification
+    bad_key = other_auth.verify(encoded, tool_name="write_file", args=args)
+    assert not bad_key.valid and bad_key.code == "CAPABILITY_INVALID_SIGNATURE"
+
+    # Tampered signature fails verification
+    tampered_sig = encoded[:-2] + ("ff" if not encoded.endswith("ff") else "00")
+    res_tamper = auth.verify(tampered_sig, tool_name="write_file", args=args)
+    assert not res_tamper.valid and res_tamper.code == "CAPABILITY_INVALID_SIGNATURE"
+
+    # Malformed token fails cleanly
+    res_malformed = auth.verify("not-a-valid-token")
+    assert not res_malformed.valid and res_malformed.code == "CAPABILITY_MALFORMED"
+
+    # Scope and arg mismatches are rejected without consuming single-use token
+    res_scope = auth.verify(
+        encoded, tool_name="write_file", args=args, required_scope="exec", consume=True
+    )
+    assert not res_scope.valid and res_scope.code == "CAPABILITY_SCOPE_DENIED"
+
+    res_args = auth.verify(
+        encoded,
+        tool_name="write_file",
+        args={"path": "/workspace/report.md", "content": "mutated"},
+    )
+    assert not res_args.valid and res_args.code == "CAPABILITY_ARGS_MISMATCH"
+
+    # Valid verification succeeds and consumes single-use token
+    res_ok = auth.verify(encoded, tool_name="write_file", args=args, required_scope="write")
+    assert res_ok.valid and res_ok.code == "CAPABILITY_VALID"
+    assert isinstance(res_ok.token, CapabilityToken)
+
+    # Replay is rejected
+    res_replay = auth.verify(encoded, tool_name="write_file", args=args)
+    assert not res_replay.valid and res_replay.code == "CAPABILITY_ALREADY_USED"
+
+    # Revocation and expiry
+    tok2 = auth.mint("read_file", ttl_seconds=5.0)
+    auth.revoke(tok2.token_id)
+    assert auth.verify(tok2, tool_name="read_file").code == "CAPABILITY_REVOKED"
+
+    tok3 = auth.mint("read_file", ttl_seconds=3.0)
+    clock.advance(4.0)
+    assert auth.verify(tok3, tool_name="read_file").code == "CAPABILITY_EXPIRED"
+
+
+def test_token_bucket_rate_limiter_burst_refill_and_snapshot() -> None:
+    clock = FakeClock(10.0)
+    limiter = TokenBucketRateLimiter(
+        rules={
+            "write_file": RateLimitRule(capacity=2.0, refill_rate=0.5),
+            "one_shot": RateLimitRule(capacity=1.0, refill_rate=0.0),
+        },
+        default_rule=RateLimitRule(capacity=5.0, refill_rate=5.0),
+        clock=clock,
+    )
+
+    # Consume burst capacity of 2
+    assert limiter.check_and_consume("write_file").allowed
+    assert limiter.check_and_consume("write_file").allowed
+    denied = limiter.check_and_consume("write_file")
+    assert not denied.allowed
+    assert denied.retry_after_seconds == pytest.approx(2.0)
+
+    # Advance 1s -> 0.5 tokens refilled (still insufficient for cost 1.0)
+    clock.advance(1.0)
+    still_denied = limiter.check_and_consume("write_file")
+    assert not still_denied.allowed
+    assert still_denied.retry_after_seconds == pytest.approx(1.0)
+
+    # Advance another 1s -> 1.0 token available
+    clock.advance(1.0)
+    assert limiter.check_and_consume("write_file").allowed
+
+    # Zero-refill bucket reports retry_after_seconds=None once exhausted
+    assert limiter.check_and_consume("one_shot").allowed
+    exhausted = limiter.check_and_consume("one_shot")
+    assert not exhausted.allowed and exhausted.retry_after_seconds is None
+
+    # Snapshot and restore preserves depleted state
+    snap = limiter.snapshot()
+    restored = TokenBucketRateLimiter.from_snapshot(snap, clock=clock)
+    assert not restored.check_and_consume("write_file").allowed
+    assert restored.check_and_consume("read_file").allowed  # uses default_rule
+
+
+def test_checkpoint_pause_resume_and_tamper_detection() -> None:
+    clock = FakeClock(100.0)
+    config = PolicyConfig.from_specs(
+        [
+            ToolSpec(name="read_file", mode=ToolMode.READ),
+            ToolSpec(name="write_file", mode=ToolMode.WRITE),
+        ],
+        max_steps=5,
+        deadline_seconds=30.0,
+        require_approval_for_writes=True,
+    )
+    box = PolicyBox(config, clock=clock)
+    limiter = TokenBucketRateLimiter(
+        rules={"write_file": RateLimitRule(capacity=2.0, refill_rate=1.0)},
+        clock=clock,
+    )
+
+    assert box.evaluate(ToolCallRequest(tool_name="read_file", args={"path": "/a"})).allowed
+    clock.advance(4.0)
+    pending_req = ToolCallRequest(
+        tool_name="write_file", args={"path": "/workspace/out.txt", "content": "v1"}
+    )
+    d_wait = box.evaluate(pending_req)
+    assert not d_wait.allowed and d_wait.code == DecisionCode.DENIED_APPROVAL_REQUIRED
+    assert limiter.check_and_consume("write_file").allowed
+
+    mgr = CheckpointManager(signing_key=b"ckpt-hmac-key")
+    ckpt = mgr.pause(box, pending_req, rate_limiter=limiter)
+    wire_json = ckpt.to_json()
+
+    # Tampered JSON payload fails integrity verification
+    tampered_dict = json.loads(wire_json)
+    tampered_dict["policy_state"]["steps_used"] = 0
+    with pytest.raises(CheckpointIntegrityError):
+        ApprovalCheckpoint.from_json(json.dumps(tampered_dict), signing_key=b"ckpt-hmac-key")
+
+    # Wrong signing key fails HMAC verification
+    with pytest.raises(CheckpointIntegrityError):
+        ApprovalCheckpoint.from_json(wire_json, signing_key=b"wrong-key")
+
+    # Resume with human approval on a fresh clock much later (pause duration does not expire deadline)
+    resume_clock = FakeClock(5000.0)
+    restored_box, decision, restored_rl = mgr.resume(wire_json, approved=True, clock=resume_clock)
+    assert decision.allowed and decision.code == DecisionCode.ALLOWED
+    assert restored_box.steps_used == 2
+    assert restored_box.allowed_count == 2
+    assert restored_box.denied_count == 1
+    assert len(restored_box.audit_log) == 3
+    assert restored_rl is not None
+    assert restored_rl.peek("write_file") == pytest.approx(1.0)
+
+    # Resume with human rejection denies without consuming step budget
+    rej_box, rej_decision, _ = mgr.resume(wire_json, approved=False, clock=resume_clock)
+    assert not rej_decision.allowed and rej_decision.code == DecisionCode.DENIED_APPROVAL_INVALID
+    assert rej_box.steps_used == 1
+
+
+def test_cli_bench_outputs_valid_receipt(capsys: pytest.CaptureFixture[str]) -> None:
+    exit_code = cli_main(["--bench"])
+    assert exit_code == 0
+    captured = capsys.readouterr()
+    receipt = json.loads(captured.out)
+    assert receipt["benchmark"] == "agent-policy-box"
+    assert receipt["passed"] is True
+    assert receipt["total_operations"] == 3950
+    assert receipt["total_elapsed_ms"] < 500.0
+    for stage in (
+        "policy_evaluate",
+        "hmac_capability_tokens",
+        "token_bucket_rate_limiter",
+        "checkpoint_pause_resume",
+    ):
+        assert stage in receipt["stages"]
+        assert receipt["stages"][stage]["ops_per_sec"] > 0

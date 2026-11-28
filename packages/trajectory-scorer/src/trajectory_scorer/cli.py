@@ -16,6 +16,7 @@ from .core import (
     score_batch,
     score_trajectory,
 )
+from .extensions import run_benchmark
 
 
 def _load_json(path: str) -> Any:
@@ -34,6 +35,23 @@ def _build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Run built-in demo scenarios and output structured JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run deterministic scale/stress benchmark across 1,000+ trajectories and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-count",
+        type=int,
+        default=1050,
+        help="Number of trajectories to evaluate in --bench mode (default: 1050).",
+    )
+    parser.add_argument(
+        "--bench-seed",
+        type=int,
+        default=42,
+        help="Deterministic PRNG seed for --bench mode (default: 42).",
     )
     parser.add_argument(
         "--input",
@@ -82,10 +100,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
-    if not args.demo and not args.input:
-        parser.error("Specify either --demo or --input <path.json>.")
+    if not args.demo and not args.input and not args.bench:
+        parser.error("Specify one of --demo, --bench, or --input <path.json>.")
 
     try:
+        if args.bench:
+            result = run_benchmark(num_trajectories=args.bench_count, seed=args.bench_seed)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
+
         config = ScoringConfig(
             end_state_weight=args.end_state_weight,
             efficiency_weight=args.efficiency_weight,

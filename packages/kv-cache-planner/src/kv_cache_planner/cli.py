@@ -18,6 +18,14 @@ from kv_cache_planner.core import (
     max_batch_size_for_budget,
     max_sequence_length_for_budget,
 )
+from kv_cache_planner.extensions import (
+    HARDWARE_PRESETS,
+    PagedAttentionConfig,
+    analyze_paged_fragmentation,
+    plan_sharding,
+    recommend_sharding_plans,
+    run_benchmark,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -34,6 +42,22 @@ def _build_parser() -> argparse.ArgumentParser:
         "--list-presets",
         action="store_true",
         help="List all built-in model architecture presets as JSON.",
+    )
+    parser.add_argument(
+        "--list-hardware",
+        action="store_true",
+        help="List built-in GPU hardware presets (H100, H200, B200) as JSON.",
+    )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a fast deterministic scale/stress benchmark (<= 200ms) and print JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-iterations",
+        type=int,
+        default=50,
+        help="Number of sweep iterations for --bench (default: 50).",
     )
     parser.add_argument("--preset", type=str, help="Built-in model preset name (e.g., llama3-70b).")
     parser.add_argument("--name", type=str, default="custom-model", help="Custom model name.")
@@ -69,6 +93,33 @@ def _build_parser() -> argparse.ArgumentParser:
         "--compare-precisions",
         action="store_true",
         help="Include precision comparison table (fp16, bf16, fp8, int8, int4).",
+    )
+    parser.add_argument(
+        "--hardware",
+        type=str,
+        default=None,
+        help="Target GPU hardware preset (h100, h100-sxm, h100-nvl, h200, h200-sxm, b200, b200-sxm).",
+    )
+    parser.add_argument("--pp", type=int, default=1, help="Pipeline parallelism degree for sharding plans.")
+    parser.add_argument("--dp", type=int, default=1, help="Data parallelism degree for sharding plans.")
+    parser.add_argument(
+        "--gpus",
+        type=int,
+        default=None,
+        help="Total cluster GPUs for automatic TP/PP/DP sharding recommendation (requires --hardware).",
+    )
+    parser.add_argument(
+        "--weight-precision",
+        type=str,
+        default="bf16",
+        choices=sorted(PRECISION_BYTES.keys()),
+        help="Model weight precision for hardware sharding VRAM estimates.",
+    )
+    parser.add_argument(
+        "--paged-seq-lens",
+        type=str,
+        default=None,
+        help="Comma-separated heterogeneous sequence lengths for PagedAttention fragmentation analysis.",
     )
     return parser
 
@@ -172,6 +223,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(_run_demo(), indent=2))
             return 0
 
+        if args.bench:
+            print(json.dumps(run_benchmark(iterations=args.bench_iterations), indent=2))
+            return 0
+
+        if args.list_hardware:
+            payload = {name: hw.to_dict() for name, hw in sorted(HARDWARE_PRESETS.items())}
+            print(json.dumps(payload, indent=2))
+            return 0
+
         if args.list_presets:
             payload = {
                 name: {
@@ -229,6 +289,44 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.compare_precisions:
             output["precision_comparison"] = compare_precisions(model, workload)
+
+        if args.paged_seq_lens:
+            seq_lens = [int(tok.strip()) for tok in args.paged_seq_lens.split(",") if tok.strip()]
+            paged_report = analyze_paged_fragmentation(
+                model,
+                sequence_lengths=seq_lens,
+                precision=workload.precision,
+                tensor_parallel=workload.tensor_parallel,
+                pipeline_parallel=args.pp,
+                paged_config=PagedAttentionConfig(block_size=workload.page_size or 16),
+                shared_prefix_tokens=workload.shared_prefix_tokens,
+                quant_group_size=workload.quant_group_size,
+                vram_budget_gib=args.budget_gib,
+            )
+            output["paged_fragmentation"] = paged_report.to_dict()
+
+        if args.hardware:
+            if args.gpus is not None:
+                plans = recommend_sharding_plans(
+                    model,
+                    workload=workload,
+                    hardware=args.hardware,
+                    total_gpus=args.gpus,
+                    weight_precision=args.weight_precision,
+                    top_k=5,
+                )
+                output["sharding_recommendations"] = [p.to_dict() for p in plans]
+            else:
+                plan = plan_sharding(
+                    model,
+                    workload=workload,
+                    hardware=args.hardware,
+                    tensor_parallel=workload.tensor_parallel,
+                    pipeline_parallel=args.pp,
+                    data_parallel=args.dp,
+                    weight_precision=args.weight_precision,
+                )
+                output["sharding_plan"] = plan.to_dict()
 
         print(json.dumps(output, indent=2))
         return 0

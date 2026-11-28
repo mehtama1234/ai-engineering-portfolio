@@ -9,11 +9,16 @@ from routing_fallback_sim import (
     CircuitBreaker,
     CircuitBreakerConfig,
     CircuitState,
+    EwmaBreakerConfig,
+    EwmaCircuitBreaker,
     FaultWindow,
+    HedgePolicy,
     ModelRouterSimulator,
     ModelTier,
+    ResilientRouterSimulator,
     RoutingPolicy,
     RoutingRequest,
+    ShadowMirrorConfig,
     __version__,
     build_demo_scenario,
 )
@@ -220,3 +225,193 @@ def test_cli_demo_and_compare_strategies(capsys: pytest.CaptureFixture[str]) -> 
     assert exit_code_cmp == 0
     cmp_payload = json.loads(capsys.readouterr().out)
     assert set(cmp_payload["comparison"].keys()) == {"cost_first", "quality_first", "slo_balanced"}
+
+
+def test_ewma_circuit_breaker_latency_and_error_trips_and_recovery() -> None:
+    """EWMA breaker should trip on sustained latency spikes, reject slow half-open probes, and recover."""
+    breaker = EwmaCircuitBreaker(
+        EwmaBreakerConfig(
+            alpha=0.5,
+            error_rate_threshold=0.4,
+            latency_threshold_ms=500.0,
+            min_samples=3,
+            consecutive_failure_threshold=4,
+            recovery_timeout_s=10.0,
+            half_open_max_probes=2,
+            half_open_decay_reset=0.4,
+        )
+    )
+
+    # Sustained high latency with zero errors should still trip via EWMA latency threshold.
+    for idx in range(3):
+        assert breaker.allow_request(float(idx)) is True
+        breaker.record_outcome(float(idx), latency_ms=700.0, failed=False)
+
+    assert breaker.state is CircuitState.OPEN
+    assert breaker.latency_trips == 1
+    assert breaker.error_trips == 0
+    assert breaker.allow_request(5.0) is False
+
+    # After recovery timeout, a slow half-open probe must immediately re-open the breaker.
+    assert breaker.allow_request(12.5) is True
+    assert breaker.state is CircuitState.HALF_OPEN
+    breaker.record_outcome(12.6, latency_ms=650.0, failed=False)
+    assert breaker.state is CircuitState.OPEN
+    assert breaker.latency_trips == 2
+
+    # After second recovery timeout, two fast healthy probes close and damp the EWMA state.
+    assert breaker.allow_request(23.0) is True
+    assert breaker.allow_request(23.1) is True
+    breaker.record_outcome(23.2, latency_ms=120.0, failed=False)
+    breaker.record_outcome(23.3, latency_ms=110.0, failed=False)
+    assert breaker.state is CircuitState.CLOSED
+    assert breaker.ewma_latency_ms <= 200.0
+
+    with pytest.raises(ValueError):
+        breaker.record_outcome(24.0, latency_ms=-1.0, failed=False)
+
+
+def test_hedged_tail_latency_wins_and_respects_storm_budget() -> None:
+    """Hedged requests should cut tail latency on slow primary and throttle when budget is exhausted."""
+    tiers = [
+        ModelTier(
+            name="primary-slow",
+            cost_per_1k_tokens=0.01,
+            base_latency_ms=400.0,
+            latency_jitter_ms=0.0,
+            quality_score=0.95,
+            error_rate=0.0,
+            timeout_rate=0.0,
+            supported_capabilities=("chat",),
+        ),
+        ModelTier(
+            name="secondary-fast",
+            cost_per_1k_tokens=0.004,
+            base_latency_ms=80.0,
+            latency_jitter_ms=0.0,
+            quality_score=0.88,
+            error_rate=0.0,
+            timeout_rate=0.0,
+            supported_capabilities=("chat",),
+        ),
+    ]
+    requests = [
+        RoutingRequest(
+            request_id=f"hedge-{i}",
+            timestamp_s=float(i),
+            prompt_tokens=400,
+            expected_output_tokens=200,
+            latency_slo_ms=600.0,
+            min_quality=0.80,
+        )
+        for i in range(10)
+    ]
+
+    sim = ResilientRouterSimulator(
+        tiers=tiers,
+        policy=RoutingPolicy(strategy="quality_first"),
+        ewma_config=EwmaBreakerConfig(latency_threshold_ms=900.0),
+        hedge_policy=HedgePolicy(
+            enabled=True,
+            hedge_delay_ms=100.0,
+            hedge_budget_ratio=0.30,
+        ),
+        seed=7,
+    )
+    summary = sim.run(requests)
+
+    assert summary.succeeded_requests == 10
+    # First request triggers hedge at 100ms + 80ms = 180ms vs 400ms primary -> 220ms saved.
+    assert summary.hedge_stats["hedge_wins"] >= 1
+    assert summary.hedge_stats["total_latency_saved_ms"] >= 200.0
+    # Budget ratio 0.30 on 10 requests caps hedges at 3, so remaining slow requests are throttled.
+    assert summary.hedge_stats["hedges_triggered"] <= 3
+    assert summary.hedge_stats["hedge_budget_throttled"] >= 1
+
+
+def test_shadow_traffic_mirroring_and_budget_guard() -> None:
+    """Shadow mirroring should evaluate candidate tier asynchronously and enforce cost caps."""
+    tiers = [
+        ModelTier(
+            name="prod-tier",
+            cost_per_1k_tokens=0.005,
+            base_latency_ms=150.0,
+            latency_jitter_ms=0.0,
+            quality_score=0.85,
+            error_rate=0.0,
+            timeout_rate=0.0,
+            supported_capabilities=("chat",),
+        ),
+        ModelTier(
+            name="shadow-candidate",
+            cost_per_1k_tokens=0.02,
+            base_latency_ms=300.0,
+            latency_jitter_ms=0.0,
+            quality_score=0.96,
+            error_rate=0.0,
+            timeout_rate=0.0,
+            supported_capabilities=("chat",),
+        ),
+    ]
+    requests = [
+        RoutingRequest(
+            request_id="small-req",
+            timestamp_s=1.0,
+            prompt_tokens=200,
+            expected_output_tokens=200,
+            latency_slo_ms=500.0,
+        ),
+        RoutingRequest(
+            request_id="expensive-req",
+            timestamp_s=2.0,
+            prompt_tokens=5000,
+            expected_output_tokens=2000,
+            latency_slo_ms=500.0,
+        ),
+    ]
+
+    sim = ResilientRouterSimulator(
+        tiers=tiers,
+        policy=RoutingPolicy(strategy="cost_first"),
+        shadow_config=ShadowMirrorConfig(
+            target_tier="shadow-candidate",
+            sample_rate=1.0,
+            max_shadow_cost_usd=0.02,
+        ),
+        seed=5,
+    )
+    summary = sim.run(requests)
+    assert summary.shadow_report is not None
+    assert summary.shadow_report.total_mirrored == 2
+    assert summary.shadow_report.shadow_successes == 1
+    assert summary.shadow_report.shadow_skipped == 1
+    assert summary.shadow_report.avg_quality_delta == pytest.approx(0.11, abs=1e-6)
+    # Primary latency must remain unaffected by slower shadow tier (150ms, not 450ms).
+    assert summary.latency_p99_ms == pytest.approx(150.0)
+
+    # Unknown shadow target tier should fail fast at initialization.
+    with pytest.raises(ValueError):
+        ResilientRouterSimulator(
+            tiers=tiers,
+            shadow_config=ShadowMirrorConfig(target_tier="nonexistent-tier", sample_rate=0.5),
+        )
+
+
+def test_cli_bench_fast_deterministic_json_receipt(capsys: pytest.CaptureFixture[str]) -> None:
+    """CLI --bench should exit 0, finish under 200ms, and print deterministic JSON receipts."""
+    code1 = cli_main(["--bench", "--requests", "400", "--seed", "19"])
+    assert code1 == 0
+    receipt1 = json.loads(capsys.readouterr().out)
+
+    code2 = cli_main(["--bench", "--requests", "400", "--seed", "19"])
+    assert code2 == 0
+    receipt2 = json.loads(capsys.readouterr().out)
+
+    assert receipt1["benchmark"] == "routing_fallback_sim"
+    assert receipt1["num_requests"] == 400
+    assert receipt1["elapsed_ms"] <= 200.0
+    assert receipt1["throughput_rps"] > 0.0
+    assert receipt1["baseline"] == receipt2["baseline"]
+    assert receipt1["resilient"] == receipt2["resilient"]
+    assert receipt1["resilient"]["shadow_mirrored"] > 0
+

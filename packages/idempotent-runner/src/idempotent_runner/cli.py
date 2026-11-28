@@ -15,6 +15,7 @@ from .core import (
     VirtualClock,
     compute_idempotency_key,
 )
+from .extensions import run_benchmark
 
 
 def run_demo() -> dict[str, Any]:
@@ -77,6 +78,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Run a deterministic demonstration showing transient retries, cache replay, and conflict detection.",
     )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run a deterministic SQLite WAL, circuit breaker, and DLQ benchmark and emit JSON receipts.",
+    )
+    parser.add_argument(
+        "--bench-ops",
+        type=int,
+        default=200,
+        help="Number of operations to execute when --bench is passed (default: 200).",
+    )
     subparsers = parser.add_subparsers(dest="command")
 
     key_parser = subparsers.add_parser(
@@ -104,6 +116,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.bench:
+        output = run_benchmark(operations=args.bench_ops)
+        print(json.dumps(output, indent=2, sort_keys=True))
+        return 0
 
     if args.demo or args.command is None:
         output = run_demo()

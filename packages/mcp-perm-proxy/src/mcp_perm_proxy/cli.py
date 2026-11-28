@@ -15,6 +15,7 @@ from .core import (
     ToolSpec,
     build_demo_report,
 )
+from .extensions import run_benchmark
 
 
 def _load_json(path: str) -> dict[str, Any]:
@@ -96,6 +97,17 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         help="Evaluate a JSON policy and request bundle file and print JSON report.",
     )
+    parser.add_argument(
+        "--bench",
+        action="store_true",
+        help="Run the deterministic multi-tenant JSON-RPC 2.0 router benchmark and print JSON receipt.",
+    )
+    parser.add_argument(
+        "--bench-requests",
+        type=int,
+        default=400,
+        help="Number of JSON-RPC requests to execute during --bench (default: 400).",
+    )
     return parser
 
 
@@ -103,7 +115,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if args.demo:
+    if args.bench:
+        report = run_benchmark(num_requests=args.bench_requests)
+    elif args.demo:
         report = build_demo_report()
     elif args.policy_file:
         report = _evaluate_policy_file(args.policy_file)

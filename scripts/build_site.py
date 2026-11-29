@@ -292,7 +292,7 @@ def build_site() -> dict[str, Any]:
       <div class="sd-chapters">{chapters_html}</div>
     </section>
   </main>"""
-    (SITE_DIR / "index.html").write_text(page_shell("Start", "start", index_body, lead=hero), encoding="utf-8")
+    (SITE_DIR / "index.html").write_text(page_shell("Start", "start", index_body, lead=hero), encoding="utf-8", newline="\n")
 
     # 2. chapter-01..10.html ---------------------------------------------------------------------------------------
     for c in ch_projects:
@@ -360,7 +360,7 @@ def build_site() -> dict[str, Any]:
       </article>
     </div>
   </main>"""
-        (SITE_DIR / f"chapter-{ch_num:02d}.html").write_text(page_shell(f"Chapter {ch_num:02d}: {c['profile']}", "chapters", ch_body), encoding="utf-8")
+        (SITE_DIR / f"chapter-{ch_num:02d}.html").write_text(page_shell(f"Chapter {ch_num:02d}: {c['profile']}", "chapters", ch_body), encoding="utf-8", newline="\n")
 
     # 3. packages.html ---------------------------------------------------------------------------------------------
     folds = []
@@ -413,7 +413,7 @@ def build_site() -> dict[str, Any]:
       q.addEventListener('input', apply); ch.addEventListener('change', apply);
     }})();
   </script>"""
-    (SITE_DIR / "packages.html").write_text(page_shell("Packages", "packages", packages_body), encoding="utf-8")
+    (SITE_DIR / "packages.html").write_text(page_shell("Packages", "packages", packages_body), encoding="utf-8", newline="\n")
 
     # 4. themes.html + theme-<slug>.html ---------------------------------------------------------------------------
     themes_list = canon.get("themes", [])
@@ -438,7 +438,7 @@ def build_site() -> dict[str, Any]:
     {chart_plate(theme_bar_spec, "Public-capture sample", "Unique canonical postings per theme, from public job boards. A sample, not a census.")}
     <section class="sd-sec" aria-labelledby="th-h"><h2 id="th-h">All 15 themes</h2><div class="sd-grid">{theme_cards}</div></section>
   </main>"""
-    (SITE_DIR / "themes.html").write_text(page_shell("Theme atlas", "themes", themes_body), encoding="utf-8")
+    (SITE_DIR / "themes.html").write_text(page_shell("Theme atlas", "themes", themes_body), encoding="utf-8", newline="\n")
 
     for t in themes_list:
         linked_ch = next((c for c in ch_projects if c["theme_id"] == t["theme_id"]), ch_projects[0])
@@ -452,7 +452,7 @@ def build_site() -> dict[str, Any]:
     </section>
     <a class="sd-back" href="themes.html">Back to the theme atlas</a>
   </main>"""
-        (SITE_DIR / f"theme-{t['slug']}.html").write_text(page_shell(t["label"], "themes", t_body), encoding="utf-8")
+        (SITE_DIR / f"theme-{t['slug']}.html").write_text(page_shell(t["label"], "themes", t_body), encoding="utf-8", newline="\n")
 
     # 5. bridge.html -----------------------------------------------------------------------------------------------
     bridge_body = f"""
@@ -470,7 +470,7 @@ def build_site() -> dict[str, Any]:
       </div>
     </section>
   </main>"""
-    (SITE_DIR / "bridge.html").write_text(page_shell("The bridge", "bridge", bridge_body), encoding="utf-8")
+    (SITE_DIR / "bridge.html").write_text(page_shell("The bridge", "bridge", bridge_body), encoding="utf-8", newline="\n")
 
     # 6. deep-reads.html + deep-*.html -----------------------------------------------------------------------------
     deep_specs = [
@@ -490,14 +490,14 @@ def build_site() -> dict[str, Any]:
     {head("02 Understand · deep reads", "Deep reads", "Focused numerical breakdowns, backed by zero-GPU reruns in <code>experiments/run_all.py</code> and HTTP receipts from <code>experiments/live_benchmark_lab.py</code>.")}
     <div class="sd-grid">{deep_cards}</div>
   </main>"""
-    (SITE_DIR / "deep-reads.html").write_text(page_shell("Deep reads", "deep", deep_index_body), encoding="utf-8")
-    (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
-    (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
-    (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8")
-    (SITE_DIR / "architecture.html").write_text(build_architecture_html(page_shell, canon_sum, bench_data), encoding="utf-8")
-    (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8")
-    (SITE_DIR / "showcase.html").write_text(build_showcase_html(page_shell), encoding="utf-8")
-    (SITE_DIR / "runtime-mode.json").write_text(json.dumps({"mode": "static_browser"}, indent=2) + "\n", encoding="utf-8")
+    (SITE_DIR / "deep-reads.html").write_text(page_shell("Deep reads", "deep", deep_index_body), encoding="utf-8", newline="\n")
+    (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8", newline="\n")
+    (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8", newline="\n")
+    (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8", newline="\n")
+    (SITE_DIR / "architecture.html").write_text(build_architecture_html(page_shell, canon_sum, bench_data), encoding="utf-8", newline="\n")
+    (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8", newline="\n")
+    (SITE_DIR / "showcase.html").write_text(build_showcase_html(page_shell), encoding="utf-8", newline="\n")
+    (SITE_DIR / "runtime-mode.json").write_text(json.dumps({"mode": "static_browser"}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     for slug, title, qkey, desc in deep_specs:
         ch_chart = charts_by_query.get(qkey)
@@ -509,7 +509,7 @@ def build_site() -> dict[str, Any]:
     {cmd("python3 experiments/run_all.py")}
     <a class="sd-back" href="deep-reads.html">Back to deep reads</a>
   </main>"""
-        (SITE_DIR / f"deep-{slug}.html").write_text(page_shell(title, "deep", d_body), encoding="utf-8")
+        (SITE_DIR / f"deep-{slug}.html").write_text(page_shell(title, "deep", d_body), encoding="utf-8", newline="\n")
 
     # 7. ledger.html -----------------------------------------------------------------------------------------------
     def status_pill(pid: str) -> str:
@@ -531,7 +531,7 @@ def build_site() -> dict[str, Any]:
       </div>
     </section>
   </main>"""
-    (SITE_DIR / "ledger.html").write_text(page_shell("Audit ledger", "ledger", ledger_body), encoding="utf-8")
+    (SITE_DIR / "ledger.html").write_text(page_shell("Audit ledger", "ledger", ledger_body), encoding="utf-8", newline="\n")
 
     # 8. site/manifest.json ----------------------------------------------------------------------------------------
     files_meta: dict[str, dict[str, Any]] = {}
@@ -549,7 +549,7 @@ def build_site() -> dict[str, Any]:
         "chapters_done": done_chs,
         "files": files_meta,
     }
-    (SITE_DIR / "manifest.json").write_text(json.dumps(site_manifest, indent=2) + "\n", encoding="utf-8")
+    (SITE_DIR / "manifest.json").write_text(json.dumps(site_manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Site Build PASS: {len(files_meta)} files hashed into site/manifest.json (packages={done_pkgs}/50, chapters={done_chs}/10)")
     return site_manifest
 

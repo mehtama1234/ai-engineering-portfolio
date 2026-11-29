@@ -418,11 +418,11 @@ def build_showcase_html(page_shell: Callable[..., str]) -> str:
     <div class="sd-grid">{cards}</div>
     <section class="sd-sec" aria-labelledby="wt-h">
       <h2 id="wt-h">A 30-second walkthrough for a recruiter</h2>
-      <ol class="hk-steps" style="flex-direction:column">
-        <li><span class="hk-steps__i">Open the <a href="workbench.html">workbench</a> and paste a target job description.</span></li>
-        <li><span class="hk-steps__i">Press Download proof packet to save the matched packages, chapters and test commands.</span></li>
-        <li><span class="hk-steps__i">Check the measured receipts in the <a href="deep-live-http-lab.html">HTTP lab</a> and the <a href="pulse.html">hiring pulse</a>.</span></li>
-        <li><span class="hk-steps__i">Copy the posts in <code>docs/launch-kit/linkedin-showcase.md</code>.</span></li>
+      <ol class="sd-walk">
+        <li>Open the <a href="workbench.html">workbench</a> and paste a target job description.</li>
+        <li>Press Download proof packet to save the matched packages, chapters and test commands.</li>
+        <li>Check the measured receipts in the <a href="deep-live-http-lab.html">HTTP lab</a> and the <a href="pulse.html">hiring pulse</a>.</li>
+        <li>Copy the posts in <code>docs/launch-kit/linkedin-showcase.md</code>.</li>
       </ol>
     </section>
   </main>"""

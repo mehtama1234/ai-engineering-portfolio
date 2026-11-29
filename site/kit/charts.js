@@ -248,7 +248,7 @@
     var max = spec.max || Math.max.apply(null, items.map(function (d) { return d.value; }));
     var X = lin(0, max, labW + 10, W - valW);
     items.forEach(function (d) {
-      var ls = wrap(d.label, Math.max(8, Math.floor(labW / 6.3))), h = Math.max(30, ls.length * 17 + 8);
+      var ls = wrap(d.label, Math.max(8, Math.floor(labW / 7.6))), h = Math.max(30, ls.length * 17 + 8);
       textLines(svg, ls, labW, y + h / 2 - (ls.length - 1) * 8.5 + 5, 17, { 'text-anchor': 'end', class: 'ti' });
       var bw = Math.max(d.value > 0 ? 2 : 0, X(d.value) - X(0));
       S('rect', { x: X(0), y: y + (h - 24) / 2, width: W - valW - X(0), height: 24, class: 'f-sand' }, svg);
@@ -271,7 +271,7 @@
     cols.forEach(function (c, i) { textLines(svg, headLines[i], labW + cw * (i + 0.5), 14, 16, { 'text-anchor': 'middle', class: 'tb' }); });
     var r = Math.min(11, cw / 2 - 6);
     spec.rows.forEach(function (row) {
-      var ls = wrap(row.label, Math.max(8, Math.floor(labW / 6.3))), h = Math.max(34, ls.length * 17 + 10);
+      var ls = wrap(row.label, Math.max(8, Math.floor(labW / 7.6))), h = Math.max(34, ls.length * 17 + 10);
       S('path', { d: 'M0 ' + y + 'H' + W, class: 'gr' }, svg);
       textLines(svg, ls, 0, y + h / 2 - (ls.length - 1) * 8.5 + 5, 17, { class: row.em ? 'tb' : 'ti' });
       row.cells.forEach(function (c, i) {

@@ -30,6 +30,8 @@ def main() -> int:
     rc = [run("h1_guard.py", str(SITE)), run("token_guard.py", str(SITE)), run("type_guard.py", str(SITE)),
           run("terms_guard.py", "--terms", str(TERMS), str(SITE))]
     handler = functools.partial(type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None}), directory=str(SITE))
+    socketserver.ThreadingTCPServer.request_queue_size = 128   # the default backlog of 5 drops connections under the browser guards
+    socketserver.ThreadingTCPServer.daemon_threads = True
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{httpd.server_address[1]}/"

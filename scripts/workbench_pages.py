@@ -30,6 +30,18 @@ def _head(eyebrow: str, title: str, lede: str, pills: str = "") -> str:
     return f'<header class="sd-head"><p class="hk-eyebrow">{eyebrow}</p><h1>{title}</h1><p class="hk-lede">{lede}</p>{p}</header>'
 
 
+def one_focus(spec: dict[str, Any], keep_any: bool = True) -> dict[str, Any]:
+    """Rust marks one thing per page: keep `em` only on the largest emphasised item, or none (the data file is left as it is)."""
+    items = spec.get("items") or []
+    marked = [i for i, d in enumerate(items) if d.get("em")]
+    if not keep_any:
+        return {**spec, "items": [{**d, "em": False} for d in items]}
+    if len(marked) <= 1:
+        return spec
+    keep = max(marked, key=lambda i: items[i].get("value", 0))
+    return {**spec, "items": [{**d, "em": i == keep} for i, d in enumerate(items)]}
+
+
 def _fig(inner: str, label: str, caption: str) -> str:
     return f'<figure class="hk-figure sd-fig"><div class="hk-plate">{inner}</div><figcaption>{_pill(label)}<span>{caption}</span></figcaption></figure>'
 
@@ -388,8 +400,8 @@ def build_pulse_html(page_shell: Callable[..., str], pulse: dict[str, Any], char
            _pill(f"{tg.get('earliest_date', '')} to {tg.get('latest_date', '')}") + _pill(f"Panel: {mp.get('observed_companies', 0)} of {mp.get('configured_companies', 50)} companies"))}
     <dl class="hk-title-block"><div><dt>PANEL</dt><dd>{mp.get('observed_companies', 0)} / {mp.get('configured_companies', 50)}</dd></div><div><dt>POSTINGS</dt><dd>{mp.get('panel_unique_postings', 0):,}</dd></div><div><dt>PERSISTED</dt><dd>{mp.get('panel_persistence_rate_pct', 0)}%</dd></div><div><dt>TREND READ</dt><dd>{gate.upper()}</dd></div></dl>
     <p class="sd-note">{_pill(lab)}Public boards only: a sample, not a census. A directional trend is {gate.lower()} over <code>{_esc(tg.get('earliest_date', ''))}..{_esc(tg.get('latest_date', ''))}</code>.</p>
-    {f'<section class="sd-sec"><h2>New unique postings by day</h2>{_fig(chart_figure(charts["daily_arrivals"]), lab, "Daily arrivals in the matched panel.")}</section>' if charts.get("daily_arrivals") else ''}
-    {f'<section class="sd-sec"><h2>Roles that stay open, by theme</h2>{_fig(chart_figure(charts["theme_persistence"]), lab, "Share of postings seen in two or more capture cycles.")}</section>' if charts.get("theme_persistence") else ''}
+    {f'<section class="sd-sec"><h2>New unique postings by day</h2>{_fig(chart_figure(one_focus(charts["daily_arrivals"])), lab, "Daily arrivals in the matched panel.")}</section>' if charts.get("daily_arrivals") else ''}
+    {f'<section class="sd-sec"><h2>Roles that stay open, by theme</h2>{_fig(chart_figure(one_focus(charts["theme_persistence"], keep_any=False)), lab, "Share of postings seen in two or more capture cycles.")}</section>' if charts.get("theme_persistence") else ''}
     <section class="sd-sec" aria-labelledby="pv-h">
       <h2 id="pv-h">Theme velocity and persistence</h2>
       <div class="sd-table-wrap" tabindex="0" role="region" aria-labelledby="pv-h">

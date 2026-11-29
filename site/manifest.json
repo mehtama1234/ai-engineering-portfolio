@@ -86,7 +86,7 @@
     },
     "kit/charts.js": {
       "bytes": 41845,
-      "sha256": "dd563f92e0ef08758e8ebc0daa58c66d2b131614e9d7530f8ec02d587c610580"
+      "sha256": "d547d24990573317af461b4f7321a2cafbb456ebcb30a4496c6b4c79d325fba8"
     },
     "kit/components.css": {
       "bytes": 12952,
@@ -193,8 +193,8 @@
       "sha256": "2728b4d7c5c8d0b21f31690aa653e8b8c75915fa372f9696a72ce648a38262a3"
     },
     "pulse.html": {
-      "bytes": 12632,
-      "sha256": "7fc8b5b07b3289a51030dbec327df2feecd8925679592c442f2b94c6ea4399aa"
+      "bytes": 12636,
+      "sha256": "6c3f812b461226f963b813f2166edb03af73bf1dcd8527fb5b4ea126d02e43e8"
     },
     "reader.css": {
       "bytes": 26047,
@@ -269,8 +269,8 @@
       "sha256": "cf0844ab245f0ef05ef076d1e8110930d278a3e3b44422cbce43140a6198199a"
     },
     "themes.html": {
-      "bytes": 13224,
-      "sha256": "2835ebca830dc74dce2b500685f2f056d7228af5d21aa71a9f290632ca0793e0"
+      "bytes": 13226,
+      "sha256": "fce08af5a803f001b058167760a29b905e099cde7eca1dcf5190fd25cf84929c"
     },
     "workbench.html": {
       "bytes": 52504,

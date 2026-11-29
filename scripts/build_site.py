@@ -423,7 +423,7 @@ def build_site() -> dict[str, Any]:
         "axisLabel": "Unique job postings",
         "unit": "",
         "items": [
-            {"label": f"{t['theme_id']} {t['label']}", "value": t["unique_postings"], "em": i < 3}
+            {"label": f"{t['theme_id']} {t['label']}", "value": t["unique_postings"], "em": i == 0}
             for i, t in enumerate(themes_list[:15])
         ],
     }

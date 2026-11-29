@@ -78,7 +78,7 @@
   <header class="sd-bar">
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="workbench.html" class="sd-nav__a is-on">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a is-on">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
     </div>
@@ -88,7 +88,7 @@
       <div class="ev-pills" style="margin-bottom:10px;">
         <span class="ev-pill ev-pill--ink">Interactive Workbench</span>
         <span class="ev-pill ev-pill--rust">5 Live Browser Tools</span>
-        <span class="ev-pill">Zero External CDN</span>
+        <span class="ev-pill" id="wb-runtime-pill">Mode: Static Browser</span>
       </div>
       <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Flagship Interactive Portfolio Workbench</h1>
       <p class="sd-lead">Test five core AI engineering systems live in your browser—from matching any LinkedIn job description to runnable proof packets, to release-gate calibration, RAG citation checks, bounded agent replay, and 70B KV-cache / ROI math.</p>
@@ -409,6 +409,29 @@ Locked holdout datasets must never be used during prompt tuning or model trainin
         }
         ['kv-model','kv-seq','kv-batch','kv-prec','roi-rework'].forEach(function(id){ document.getElementById(id).addEventListener('input', runKv); });
         runKv();
+
+        /* Progressive runtime handshake: zero-404 static file on GitHub Pages, live Python override on workbench_server.py */
+        fetch('runtime-mode.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(info){
+          var pill = document.getElementById('wb-runtime-pill');
+          if (!pill || !info) return;
+          if (info.mode === 'live_python_backend'){
+            pill.textContent = 'Mode: Live Python Backend';
+            pill.classList.add('ev-pill--rust');
+            document.getElementById('jd-run').addEventListener('click', function(){
+              fetch('/api/tailor-resume', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ title: document.getElementById('jd-title').value, job_description: document.getElementById('jd-text').value })
+              }).then(function(r){ return r.json(); }).then(function(res){
+                if (res && res.verified_resume_bullets){
+                  var extra = '<div class="wb-sent wb-sent--ok"><strong>Live Python Backend Resume Receipts:</strong><br>' +
+                    res.verified_resume_bullets.map(function(b){ return '• ' + esc(b); }).join('<br>') + '</div>';
+                  document.getElementById('jd-out').insertAdjacentHTML('afterbegin', extra);
+                }
+              }).catch(function(){});
+            });
+          }
+        }).catch(function(){});
       })();
     </script>
     

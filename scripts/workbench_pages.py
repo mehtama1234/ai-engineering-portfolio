@@ -58,7 +58,7 @@ def build_workbench_html(
       <div class="ev-pills" style="margin-bottom:10px;">
         <span class="ev-pill ev-pill--ink">Interactive Workbench</span>
         <span class="ev-pill ev-pill--rust">5 Live Browser Tools</span>
-        <span class="ev-pill">Zero External CDN</span>
+        <span class="ev-pill" id="wb-runtime-pill">Mode: Static Browser</span>
       </div>
       <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Flagship Interactive Portfolio Workbench</h1>
       <p class="sd-lead">Test five core AI engineering systems live in your browser—from matching any LinkedIn job description to runnable proof packets, to release-gate calibration, RAG citation checks, bounded agent replay, and 70B KV-cache / ROI math.</p>
@@ -379,6 +379,29 @@ Locked holdout datasets must never be used during prompt tuning or model trainin
         }}
         ['kv-model','kv-seq','kv-batch','kv-prec','roi-rework'].forEach(function(id){{ document.getElementById(id).addEventListener('input', runKv); }});
         runKv();
+
+        /* Progressive runtime handshake: zero-404 static file on GitHub Pages, live Python override on workbench_server.py */
+        fetch('runtime-mode.json').then(function(r){{ return r.ok ? r.json() : null; }}).then(function(info){{
+          var pill = document.getElementById('wb-runtime-pill');
+          if (!pill || !info) return;
+          if (info.mode === 'live_python_backend'){{
+            pill.textContent = 'Mode: Live Python Backend';
+            pill.classList.add('ev-pill--rust');
+            document.getElementById('jd-run').addEventListener('click', function(){{
+              fetch('/api/tailor-resume', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify({{ title: document.getElementById('jd-title').value, job_description: document.getElementById('jd-text').value }})
+              }}).then(function(r){{ return r.json(); }}).then(function(res){{
+                if (res && res.verified_resume_bullets){{
+                  var extra = '<div class="wb-sent wb-sent--ok"><strong>Live Python Backend Resume Receipts:</strong><br>' +
+                    res.verified_resume_bullets.map(function(b){{ return '• ' + esc(b); }}).join('<br>') + '</div>';
+                  document.getElementById('jd-out').insertAdjacentHTML('afterbegin', extra);
+                }}
+              }}).catch(function(){{}});
+            }});
+          }}
+        }}).catch(function(){{}});
       }})();
     </script>
     """
@@ -597,4 +620,92 @@ def build_interview_html(page_shell: Callable[..., str]) -> str:
     </script>
     """
     return page_shell("Interview & Debugging Labs", "interview", body)
+
+
+def build_architecture_html(page_shell: Callable[..., str], canon_sum: dict[str, Any], bench_sum: dict[str, Any]) -> str:
+    svg = """<svg class="sd-svg" viewBox="0 0 1120 340" role="img" aria-label="End-to-End Closed-Loop Platform Architecture">
+  <rect x="6" y="6" width="1108" height="328" rx="10" fill="var(--sand)" stroke="var(--line-strong)"/>
+  <text x="28" y="38" font-family="var(--font-label)" font-size="12.5" font-weight="600" fill="var(--muted)" letter-spacing="1.2">FIVE-STAGE CLOSED-LOOP AI CAREER &amp; PRODUCTION-PROOF OPERATING SYSTEM</text>
+  <g transform="translate(24,62)">
+    <rect x="0" y="0" width="196" height="168" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.4"/>
+    <text x="14" y="28" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--muted)">01 · SENSE</text>
+    <text x="14" y="56" font-family="var(--font-display)" font-size="18" fill="var(--ink)">Hiring Signal</text>
+    <text x="14" y="84" font-family="var(--font-body)" font-size="13" fill="var(--muted)">50-company ATS panel</text>
+    <text x="14" y="104" font-family="var(--font-body)" font-size="13" fill="var(--muted)">SQLite canonical store</text>
+    <text x="14" y="124" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Weekly Market Pulse</text>
+  </g>
+  <g transform="translate(242,62)">
+    <rect x="0" y="0" width="196" height="168" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.4"/>
+    <text x="14" y="28" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--muted)">02 · UNDERSTAND</text>
+    <text x="14" y="56" font-family="var(--font-display)" font-size="18" fill="var(--ink)">10 Chapters</text>
+    <text x="14" y="84" font-family="var(--font-body)" font-size="13" fill="var(--muted)">4-Beat Conceptual Arc</text>
+    <text x="14" y="104" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Worked numerical math</text>
+    <text x="14" y="124" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Measured lab charts</text>
+  </g>
+  <g transform="translate(460,62)">
+    <rect x="0" y="0" width="196" height="168" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.4"/>
+    <text x="14" y="28" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--muted)">03 · BUILD</text>
+    <text x="14" y="56" font-family="var(--font-display)" font-size="18" fill="var(--ink)">50 Packages</text>
+    <text x="14" y="84" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Zero-dep Python CLIs</text>
+    <text x="14" y="104" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Production extensions</text>
+    <text x="14" y="124" font-family="var(--font-body)" font-size="13" fill="var(--muted)">--bench receipts</text>
+  </g>
+  <g transform="translate(678,62)">
+    <rect x="0" y="0" width="196" height="168" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.4"/>
+    <text x="14" y="28" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--muted)">04 · BREAK</text>
+    <text x="14" y="56" font-family="var(--font-display)" font-size="18" fill="var(--ink)">10 Labs + HTTP</text>
+    <text x="14" y="84" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Broken-system grader</text>
+    <text x="14" y="104" font-family="var(--font-body)" font-size="13" fill="var(--muted)">Interview Trainer</text>
+    <text x="14" y="124" font-family="var(--font-body)" font-size="13" fill="var(--muted)">OpenAI HTTP Pareto</text>
+  </g>
+  <g transform="translate(896,62)">
+    <rect x="0" y="0" width="200" height="168" rx="8" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="2"/>
+    <text x="14" y="28" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--rust)">05 · PROVE &amp; LAUNCH</text>
+    <text x="14" y="56" font-family="var(--font-display)" font-size="18" fill="var(--ink)">Workbench</text>
+    <text x="14" y="84" font-family="var(--font-body)" font-size="13" fill="var(--ink)">Static GitHub Pages</text>
+    <text x="14" y="104" font-family="var(--font-body)" font-size="13" fill="var(--ink)">+ Live Python /api/*</text>
+    <text x="14" y="124" font-family="var(--font-body)" font-size="13" fill="var(--ink)">Signed Proof Packets</text>
+  </g>
+  <path d="M996 230 L996 286 L122 286 L122 230" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="7 5"/>
+  <polygon points="122,230 116,242 128,242" fill="var(--rust)"/>
+  <rect x="370" y="268" width="380" height="32" rx="6" fill="var(--paper)" stroke="var(--rust)" stroke-width="1.3"/>
+  <text x="560" y="289" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">CLOSED FEEDBACK LOOP · WEEKLY ATS REFRESH → NEW PROOF</text>
+</svg>"""
+    body = f"""
+    <main class="sd-wrap">
+      <div class="ev-pills" style="margin-bottom:10px;">
+        <span class="ev-pill ev-pill--ink">Vision &amp; Architecture</span>
+        <span class="ev-pill ev-pill--rust">Dual-Mode Static + Live Python</span>
+        <span class="ev-pill">{bench_sum.get('passed_packages',50)}/50 Benchmarks Measured</span>
+      </div>
+      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">End-to-End Platform Vision &amp; System Architecture</h1>
+      <p class="sd-lead">How live ATS hiring data, 50 standalone Python packages, 10 broken-system labs, 10 chapters, and the dual-mode Interactive Workbench connect into one closed-loop engineering career platform.</p>
+      <section class="sd-sec">{svg}</section>
+      <section class="sd-sec">
+        <h2>Progressive Frontend ↔ Backend Connectivity</h2>
+        <div class="vs-grid">
+          <div class="vs-card vs-card--work">
+            <p class="vs-card__k">Static Mode (GitHub Pages)</p>
+            <h3>Zero Server Cost · Instant Load</h3>
+            <p><code>GET /runtime-mode.json</code> returns <code>{{"mode": "static_browser"}}</code>. All 5 Workbench tools, 50 pre-measured benchmark receipts, 10 chapters, and Interview Trainer run locally in the browser with zero CDN calls and zero console errors.</p>
+          </div>
+          <div class="vs-card vs-card--work">
+            <p class="vs-card__k">Live Python Mode (Docker / Local Server)</p>
+            <h3>Real Subprocess &amp; API Execution</h3>
+            <p><code>workbench_server.py</code> intercepts <code>/runtime-mode.json</code> with <code>"live_python_backend"</code>, unlocking live <code>/api/tailor-resume</code>, <code>/api/run-bench</code> (runs any of the 50 CLIs live), and <code>/api/grade-lab</code> over HTTP.</p>
+          </div>
+        </div>
+      </section>
+      <section class="sd-sec">
+        <h2>Canonical Documents</h2>
+        <div class="sd-grid">
+          <div class="sd-card"><h3>Product Vision Charter</h3><p>Full mission, 5-stage closed loop, audience outcomes, and epistemic principles in <code>VISION.md</code>.</p></div>
+          <div class="sd-card"><h3>System Architecture Spec</h3><p>Complete dataflow, SQLite schema, 9-stage <code>./go</code> gate, and GitHub Actions pipelines in <code>ARCHITECTURE.md</code>.</p></div>
+          <div class="sd-card"><h3>Live Canonical Stats</h3><p><strong>{canon_sum.get('unique_postings',3341):,}</strong> unique postings across <strong>{canon_sum.get('unique_companies',389):,}</strong> companies · <strong>{bench_sum.get('passed_packages',50)}/50</strong> live package benchmarks passing.</p></div>
+        </div>
+      </section>
+    </main>
+    """
+    return page_shell("Vision & Architecture", "architecture", body)
+
 

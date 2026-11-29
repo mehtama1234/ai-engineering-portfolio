@@ -18,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.workbench_pages import (
+    build_architecture_html,
     build_interview_html,
     build_live_lab_html,
     build_pulse_html,
@@ -30,6 +31,7 @@ FACTORY_DIR = REPO_ROOT / "factory"
 CONTENT_CHAPTERS = REPO_ROOT / "content/chapters"
 EXP_SUMMARY = REPO_ROOT / "experiments/results/summary.json"
 LIVE_SUMMARY = REPO_ROOT / "experiments/results/live_summary.json"
+PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 MARKET_PULSE = REPO_ROOT / "reports/market-pulse.json"
 CANONICAL_INDEX = REPO_ROOT / "reports/canonical-expansion-index.json"
 
@@ -47,6 +49,7 @@ def load_json(path: Path, default: Any) -> Any:
 def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
     nav_items = [
         ("index.html", "Start", "start"),
+        ("architecture.html", "Vision & Arch", "architecture"),
         ("workbench.html", "Workbench", "workbench"),
         ("interview.html", "Interview", "interview"),
         ("chapter-01.html", "Chapters", "chapters"),
@@ -457,18 +460,26 @@ def build_site() -> dict[str, Any]:
             encoding="utf-8",
         )
 
-    # 3. Build site/packages.html (Searchable Packages & Downloads Hub)
+    # 3. Build site/packages.html (Searchable Packages & Downloads Hub with measured --bench receipts)
+    bench_data = load_json(PKG_BENCHMARKS, {"passed_packages": 0, "by_slug": {}})
+    bench_by_slug = bench_data.get("by_slug", {})
     pkg_rows_html = []
     for p in pkg_projects:
         st = by_id.get(p["id"], {}).get("status", "pending")
+        b = bench_by_slug.get(p["slug"])
+        bench_pill = (
+            f'<span class="ev-pill">bench: {b["elapsed_ms"]}ms · {esc(b["headline"])}</span>'
+            if b and b.get("passed")
+            else ""
+        )
         pkg_rows_html.append(
             f'<article class="sd-card pkg-item" data-ch="{p["chapter"]}" data-q="{esc((p["slug"] + " " + p["profile"] + " " + p["summary"]).lower())}">'
             f'<div class="ev-pills"><span class="ev-pill">Ch {p["chapter"]:02d}</span>'
-            f'<span class="ev-pill{" ev-pill--rust" if st != "done" else ""}">{esc(st)}</span></div>'
+            f'<span class="ev-pill{" ev-pill--rust" if st != "done" else ""}">{esc(st)}</span>{bench_pill}</div>'
             f'<h3>{esc(p["slug"])}</h3>'
             f'<p>{esc(p["summary"])}</p>'
             f'<p style="font-size:12.5px;color:var(--muted);">Profile: {esc(p["profile"])} · Path: <code>{esc(p["owned_path"])}</code></p>'
-            f'<pre class="sd-code">pip install -e {esc(p["owned_path"])}\n{esc(p["acceptance_cmd"])}</pre>'
+            f'<pre class="sd-code">pip install -e {esc(p["owned_path"])}\nPYTHONPATH={esc(p["owned_path"])}/src python3 -m {esc(p["module"])}.cli --bench</pre>'
             f'</article>'
         )
     ch_options = "".join(f'<option value="{c["chapter"]}">Chapter {c["chapter"]:02d} · {esc(c["profile"])}</option>' for c in ch_projects)
@@ -597,8 +608,10 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
     (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
     (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "architecture.html").write_text(build_architecture_html(page_shell, canon_sum, bench_data), encoding="utf-8")
     (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8")
     (SITE_DIR / "showcase.html").write_text(build_showcase_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "runtime-mode.json").write_text(json.dumps({"mode": "static_browser"}, indent=2) + "\n", encoding="utf-8")
 
     for slug, title, qkey, desc in deep_specs:
         ch_chart = charts_by_query.get(qkey)

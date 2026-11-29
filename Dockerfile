@@ -1,8 +1,10 @@
 FROM python:3.12-slim
 
 WORKDIR /app
-COPY pyproject.toml ./
+COPY pyproject.toml VISION.md ARCHITECTURE.md ./
 COPY src/ ./src/
+COPY packages/ ./packages/
+COPY labs/ ./labs/
 COPY site/ ./site/
 COPY factory/manifest.json ./factory/manifest.json
 COPY reports/canonical-expansion-index.json ./reports/canonical-expansion-index.json

@@ -3,117 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Hiring Pulse — AI Jobs · Sense to Silicon</title>
+  <title>AI hiring pulse · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a is-on">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html">Chapters</a><a href="workbench.html">Workbench</a><a href="packages.html">Packages</a><a href="interview.html">Interview</a><a href="pulse.html" aria-current="page">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html" aria-current="page">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-    <main class="sd-wrap">
-      <div class="ev-pills" style="margin-bottom:10px;">
-        <span class="ev-pill ev-pill--ink">AI Hiring Pulse</span>
-        <span class="ev-pill ev-pill--rust">2026-11-19 → 2026-11-25</span>
-        <span class="ev-pill">Panel: 50/50 Companies</span>
+  
+  <main class="sd-wrap" id="main">
+    <header class="sd-head"><p class="hk-eyebrow">01 Sense · hiring pulse</p><h1>AI hiring pulse</h1><p class="hk-lede">A matched panel of 50 companies' public job boards, tracking new unique postings and which roles stay open across capture cycles, with an explicit check on how far a trend may be read.</p><div class="sd-pills"><span class="hk-pill">2026-11-19 to 2026-11-25</span><span class="hk-pill">Panel: 50 of 50 companies</span></div></header>
+    <dl class="hk-title-block"><div><dt>PANEL</dt><dd>50 / 50</dd></div><div><dt>POSTINGS</dt><dd>1,653</dd></div><div><dt>PERSISTED</dt><dd>36.7%</dd></div><div><dt>TREND READ</dt><dd>PERMITTED</dd></div></dl>
+    <p class="sd-note"><span class="hk-pill">Public-capture sample</span>Public boards only: a sample, not a census. A directional trend is permitted over <code>2026-11-19..2026-11-25</code>.</p>
+    <section class="sd-sec"><h2>New unique postings by day</h2><figure class="hk-figure sd-fig"><div class="hk-plate"><figure data-chart><script type="application/json">{"type": "bars", "title": "New Unique Postings Discovered by Date", "axisLabel": "Unique new postings", "unit": "", "items": [{"label": "2026-11-19", "value": 407, "em": false}, {"label": "2026-11-20", "value": 563, "em": false}, {"label": "2026-11-21", "value": 294, "em": false}, {"label": "2026-11-22", "value": 406, "em": false}, {"label": "2026-11-23", "value": 48, "em": false}, {"label": "2026-11-24", "value": 1462, "em": true}, {"label": "2026-11-25", "value": 161, "em": true}]}</script></figure></div><figcaption><span class="hk-pill">Public-capture sample</span><span>Daily arrivals in the matched panel.</span></figcaption></figure></section>
+    <section class="sd-sec"><h2>Roles that stay open, by theme</h2><figure class="hk-figure sd-fig"><div class="hk-plate"><figure data-chart><script type="application/json">{"type": "bars", "title": "Multi-Cycle Role Persistence Rate by Theme (%)", "axisLabel": "Roles persisting across 2+ cycles (%)", "unit": "%", "items": [{"label": "T10 Clinical & Regulated Healthcare AI", "value": 75.0, "em": true}, {"label": "T05 Frontier Model Training & Post-Training", "value": 73.8, "em": true}, {"label": "T09 Scientific & Biomedical AI", "value": 68.2, "em": true}, {"label": "T12 Voice, Audio & Real-Time Multimodal AI", "value": 65.3, "em": false}, {"label": "T01 AI Evaluation & Observability", "value": 64.9, "em": false}, {"label": "T11 Applied AI Product & Customer Deployment", "value": 54.5, "em": false}, {"label": "T02 AI Data, Retrieval & Knowledge Systems", "value": 52.9, "em": false}, {"label": "T13 Energy, Climate & Industrial AI", "value": 50.7, "em": false}, {"label": "T06 AI Security, Privacy & Governance", "value": 47.4, "em": false}, {"label": "T14 Aerospace, Defense & Autonomy Assurance", "value": 46.9, "em": false}]}</script></figure></div><figcaption><span class="hk-pill">Public-capture sample</span><span>Share of postings seen in two or more capture cycles.</span></figcaption></figure></section>
+    <section class="sd-sec" aria-labelledby="pv-h">
+      <h2 id="pv-h">Theme velocity and persistence</h2>
+      <div class="sd-table-wrap" tabindex="0" role="region" aria-labelledby="pv-h">
+        <table class="sd-table"><thead><tr><th scope="col">Theme</th><th scope="col" class="n">Unique</th><th scope="col" class="n">Persisting</th><th scope="col" class="n">Persistence</th><th scope="col" class="n">Recent new</th></tr></thead><tbody><tr><td><code>T15</code> Vertical &amp; Enterprise Domain AI</td><td class="n">565</td><td class="n">116</td><td class="n">20.5%</td><td class="n">410</td></tr><tr><td><code>T06</code> AI Security, Privacy &amp; Governance</td><td class="n">477</td><td class="n">226</td><td class="n">47.4%</td><td class="n">200</td></tr><tr><td><code>T07</code> Robotics &amp; Physical AI</td><td class="n">393</td><td class="n">92</td><td class="n">23.4%</td><td class="n">247</td></tr><tr><td><code>T08</code> AI Hardware &amp; Accelerator Systems</td><td class="n">348</td><td class="n">91</td><td class="n">26.1%</td><td class="n">231</td></tr><tr><td><code>T11</code> Applied AI Product &amp; Customer Deployment</td><td class="n">345</td><td class="n">188</td><td class="n">54.5%</td><td class="n">129</td></tr><tr><td><code>T04</code> AI Infrastructure, Inference &amp; Serving</td><td class="n">325</td><td class="n">151</td><td class="n">46.5%</td><td class="n">125</td></tr><tr><td><code>T13</code> Energy, Climate &amp; Industrial AI</td><td class="n">152</td><td class="n">77</td><td class="n">50.7%</td><td class="n">26</td></tr><tr><td><code>T03</code> AI Agents &amp; Developer Workflows</td><td class="n">150</td><td class="n">64</td><td class="n">42.7%</td><td class="n">72</td></tr><tr><td><code>T01</code> AI Evaluation &amp; Observability</td><td class="n">148</td><td class="n">96</td><td class="n">64.9%</td><td class="n">61</td></tr><tr><td><code>T09</code> Scientific &amp; Biomedical AI</td><td class="n">107</td><td class="n">73</td><td class="n">68.2%</td><td class="n">37</td></tr><tr><td><code>T02</code> AI Data, Retrieval &amp; Knowledge Systems</td><td class="n">102</td><td class="n">54</td><td class="n">52.9%</td><td class="n">30</td></tr><tr><td><code>T12</code> Voice, Audio &amp; Real-Time Multimodal AI</td><td class="n">72</td><td class="n">47</td><td class="n">65.3%</td><td class="n">14</td></tr><tr><td><code>T05</code> Frontier Model Training &amp; Post-Training</td><td class="n">65</td><td class="n">48</td><td class="n">73.8%</td><td class="n">20</td></tr><tr><td><code>T10</code> Clinical &amp; Regulated Healthcare AI</td><td class="n">60</td><td class="n">45</td><td class="n">75.0%</td><td class="n">17</td></tr><tr><td><code>T14</code> Aerospace, Defense &amp; Autonomy Assurance</td><td class="n">32</td><td class="n">15</td><td class="n">46.9%</td><td class="n">4</td></tr></tbody></table>
       </div>
-      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Longitudinal AI Hiring Pulse</h1>
-      <p class="sd-lead">Matched 50-company public ATS panel tracking new unique posting arrivals and multi-cycle persistence across controlled themes, with explicit temporal validity guardrails.</p>
-      <div class="sd-grid" style="margin-bottom:24px;">
-        <div class="sd-card"><h3>Matched Panel Coverage</h3><p><strong>50/50</strong> companies observed (1,653 unique postings).</p></div>
-        <div class="sd-card"><h3>Panel Persistence</h3><p><strong>36.7%</strong> of panel postings persisted across 2+ capture cycles.</p></div>
-        <div class="sd-card"><h3>Temporal Gate</h3><p><strong>PERMITTED</strong> over bounded window <code>2026-11-19..2026-11-25</code>.</p></div>
-      </div>
-      <section class="sd-sec"><h2>Daily Unique Posting Arrivals</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "New Unique Postings Discovered by Date", "axisLabel": "Unique new postings", "unit": "", "items": [{"label": "2026-11-19", "value": 407, "em": false}, {"label": "2026-11-20", "value": 563, "em": false}, {"label": "2026-11-21", "value": 294, "em": false}, {"label": "2026-11-22", "value": 406, "em": false}, {"label": "2026-11-23", "value": 48, "em": false}, {"label": "2026-11-24", "value": 1462, "em": true}, {"label": "2026-11-25", "value": 161, "em": true}]}</script></figure></section>
-      <section class="sd-sec"><h2>Multi-Cycle Role Persistence by Theme</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "Multi-Cycle Role Persistence Rate by Theme (%)", "axisLabel": "Roles persisting across 2+ cycles (%)", "unit": "%", "items": [{"label": "T10 Clinical & Regulated Healthcare AI", "value": 75.0, "em": true}, {"label": "T05 Frontier Model Training & Post-Training", "value": 73.8, "em": true}, {"label": "T09 Scientific & Biomedical AI", "value": 68.2, "em": true}, {"label": "T12 Voice, Audio & Real-Time Multimodal AI", "value": 65.3, "em": false}, {"label": "T01 AI Evaluation & Observability", "value": 64.9, "em": false}, {"label": "T11 Applied AI Product & Customer Deployment", "value": 54.5, "em": false}, {"label": "T02 AI Data, Retrieval & Knowledge Systems", "value": 52.9, "em": false}, {"label": "T13 Energy, Climate & Industrial AI", "value": 50.7, "em": false}, {"label": "T06 AI Security, Privacy & Governance", "value": 47.4, "em": false}, {"label": "T14 Aerospace, Defense & Autonomy Assurance", "value": 46.9, "em": false}]}</script></figure></section>
-      <section class="sd-sec">
-        <h2>Theme Velocity &amp; Persistence Table</h2>
-        <div class="sd-table-wrap">
-          <table class="sd-table">
-            <thead><tr><th>Theme</th><th>Unique</th><th>Persisting</th><th>Persistence %</th><th>Recent New</th></tr></thead>
-            <tbody><tr><td><code>T15</code> Vertical &amp; Enterprise Domain AI</td><td>565</td><td>116</td><td>20.5%</td><td>410</td></tr><tr><td><code>T06</code> AI Security, Privacy &amp; Governance</td><td>477</td><td>226</td><td>47.4%</td><td>200</td></tr><tr><td><code>T07</code> Robotics &amp; Physical AI</td><td>393</td><td>92</td><td>23.4%</td><td>247</td></tr><tr><td><code>T08</code> AI Hardware &amp; Accelerator Systems</td><td>348</td><td>91</td><td>26.1%</td><td>231</td></tr><tr><td><code>T11</code> Applied AI Product &amp; Customer Deployment</td><td>345</td><td>188</td><td>54.5%</td><td>129</td></tr><tr><td><code>T04</code> AI Infrastructure, Inference &amp; Serving</td><td>325</td><td>151</td><td>46.5%</td><td>125</td></tr><tr><td><code>T13</code> Energy, Climate &amp; Industrial AI</td><td>152</td><td>77</td><td>50.7%</td><td>26</td></tr><tr><td><code>T03</code> AI Agents &amp; Developer Workflows</td><td>150</td><td>64</td><td>42.7%</td><td>72</td></tr><tr><td><code>T01</code> AI Evaluation &amp; Observability</td><td>148</td><td>96</td><td>64.9%</td><td>61</td></tr><tr><td><code>T09</code> Scientific &amp; Biomedical AI</td><td>107</td><td>73</td><td>68.2%</td><td>37</td></tr><tr><td><code>T02</code> AI Data, Retrieval &amp; Knowledge Systems</td><td>102</td><td>54</td><td>52.9%</td><td>30</td></tr><tr><td><code>T12</code> Voice, Audio &amp; Real-Time Multimodal AI</td><td>72</td><td>47</td><td>65.3%</td><td>14</td></tr><tr><td><code>T05</code> Frontier Model Training &amp; Post-Training</td><td>65</td><td>48</td><td>73.8%</td><td>20</td></tr><tr><td><code>T10</code> Clinical &amp; Regulated Healthcare AI</td><td>60</td><td>45</td><td>75.0%</td><td>17</td></tr><tr><td><code>T14</code> Aerospace, Defense &amp; Autonomy Assurance</td><td>32</td><td>15</td><td>46.9%</td><td>4</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-    
-  <footer class="sd-close">
-    <div class="sd-close__in">
-      <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
-      </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+    </section>
+  </main>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

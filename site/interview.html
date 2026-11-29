@@ -3,135 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interview &amp; Debugging Labs — AI Jobs · Sense to Silicon</title>
+  <title>Interview trainer · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a is-on">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html">Chapters</a><a href="workbench.html">Workbench</a><a href="packages.html">Packages</a><a href="interview.html" aria-current="page">Interview</a><a href="pulse.html">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html" aria-current="page">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-    <main class="sd-wrap">
-      <div class="ev-pills" style="margin-bottom:10px;">
-        <span class="ev-pill ev-pill--ink">Interview &amp; Debugging Trainer</span>
-        <span class="ev-pill ev-pill--rust">10 Production Incidents</span>
-        <span class="ev-pill" id="iv-progress">Mastered: 0/10</span>
-      </div>
-      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">AI System-Design Interview &amp; Debugging Labs</h1>
-      <p class="sd-lead">Practice defending real production failure modes across all 10 job profiles. Every scenario pairs a Weak / Strong / Staff interview rubric with a deterministic broken-system lab in <code>labs/</code>.</p>
-      <div class="sd-grid"><article class="sd-card iv-card" data-lab="lab01"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB01</span><span class="ev-pill">Ch 01 · Eval &amp; Observability</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab01"> Mastered</label></div><h3>Prompt change raises average pass rate 89% → 92%, but breaks 2 critical safety cases.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Ship because the average score went up.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Check slice-level metrics and block on any critical safety failure.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Enforce locked holdout splits, zero-tolerance critical slice gates, and calibrate the LLM judge against human labels (kappa &gt;= 0.60) using eval-gate + llm-judge-calib.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab01 --submission labs/lab01/broken.json
-python3 labs/grade.py --lab lab01 --submission labs/lab01/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab02"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB02</span><span class="ev-pill">Ch 02 · Data &amp; Retrieval</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab02"> Mastered</label></div><h3>RAG assistant keeps citing a revoked v1 policy document after deletion.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Ask the model in the system prompt to ignore old policies.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Re-index the vector database and filter by document date.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Track SHA-256 chunk lineage with tombstones, enforce tenant isolation at retrieval time, fuse BM25 + dense RRF, and run sentence-level citation verification before display.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab02 --submission labs/lab02/broken.json
-python3 labs/grade.py --lab lab02 --submission labs/lab02/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab03"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB03</span><span class="ev-pill">Ch 03 · Agents &amp; Tool Systems</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab03"> Mastered</label></div><h3>Billing agent issued duplicate refunds during a transient 503 outage.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Remove retries so the agent only calls the API once.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Add exponential backoff and log failures.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Enforce mandatory idempotency keys on all non-idempotent writes, default-deny tool allowlists, explicit write approvals, and event-sourced replay traces.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab03 --submission labs/lab03/broken.json
-python3 labs/grade.py --lab lab03 --submission labs/lab03/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab04"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB04</span><span class="ev-pill">Ch 04 · Inference &amp; Serving</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab04"> Mastered</label></div><h3>70B GQA-8 model runs fine for 1 user at 32k context but OOMs at batch 16.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Buy more GPUs without checking memory math.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Truncate user prompts to 4k tokens.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Compute exact KV footprint (2*80*8*128*32768*2*16 = 160 GB in FP16), switch KV cache to FP8, cap batch size to 8 (40 GB KV), and add a latency-SLO fallback router.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab04 --submission labs/lab04/broken.json
-python3 labs/grade.py --lab lab04 --submission labs/lab04/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab05"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB05</span><span class="ev-pill">Ch 05 · Post-Training</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab05"> Mastered</label></div><h3>DPO checkpoint shows +9% benchmark gain, but users prefer the baseline.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Train for more epochs on the same preference pairs.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Check training loss curves for overfitting.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Audit preference pairs for length bias and annotator flips, scan for benchmark n-gram leakage, and run a budget-matched ablation on held-out human tasks.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab05 --submission labs/lab05/broken.json
-python3 labs/grade.py --lab lab05 --submission labs/lab05/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab06"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB06</span><span class="ev-pill">Ch 06 · Security &amp; Governance</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab06"> Mastered</label></div><h3>External webpage text causes support bot to email internal customer PII.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Add a regex to strip the word &#x27;ignore&#x27; from user inputs.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Block outbound email tools for all users.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Enforce instruction-vs-data boundary scanning, deterministic PII pseudonymization on egress, policy-as-tests CI gates, and model-card expiry audits.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab06 --submission labs/lab06/broken.json
-python3 labs/grade.py --lab lab06 --submission labs/lab06/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab07"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB07</span><span class="ev-pill">Ch 07 · AI Product &amp; ROI</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab07"> Mastered</label></div><h3>Support copilot saves 6 min/ticket on drafts, yet team throughput dropped.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Push harder for user adoption and training.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Track acceptance rate instead of handle time.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Model rework math: at 45% error rate × 12-min human review, net impact is -10 hrs/1,000 tickets. Gate rollout behind shadow/canary thresholds until rework falls below 10%.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab07 --submission labs/lab07/broken.json
-python3 labs/grade.py --lab lab07 --submission labs/lab07/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab08"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB08</span><span class="ev-pill">Ch 08 · Clinical &amp; Regulated AI</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab08"> Mastered</label></div><h3>Triage model hits 91% overall accuracy but misses high-risk ambiguous scans.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Lower the classification threshold across all cases.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Add a disclaimer telling clinicians to double-check.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Implement selective prediction with a high confidence floor (&gt;=0.85) that abstains to mandatory clinician signoff, backed by verified consent lineage and hash-chained audit logs.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab08 --submission labs/lab08/broken.json
-python3 labs/grade.py --lab lab08 --submission labs/lab08/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab09"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB09</span><span class="ev-pill">Ch 09 · Robotics &amp; Hardware</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab09"> Mastered</label></div><h3>Manipulation policy succeeds 95% in simulation but fails on physical fleet.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Collect 10x more simulation trajectories.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Tune PID gains manually on one robot.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Measure sim-to-real operating-envelope gaps (friction, mass, latency), enforce a &lt;=100ms sensor-staleness safe-abort watchdog, and budget edge thermal TDP limits.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab09 --submission labs/lab09/broken.json
-python3 labs/grade.py --lab lab09 --submission labs/lab09/solution.json</pre></div></details></article><article class="sd-card iv-card" data-lab="lab10"><div class="ev-pills"><span class="ev-pill ev-pill--rust">LAB10</span><span class="ev-pill">Ch 10 · Voice, Science &amp; Frontiers</span><label style="margin-left:auto;font:600 12px var(--font-label);cursor:pointer;"><input type="checkbox" class="iv-done" data-lab="lab10"> Mastered</label></div><h3>Voice assistant takes 1.5 seconds to respond and talks over users.</h3><details><summary style="cursor:pointer;font:600 13px var(--font-label);text-transform:uppercase;color:var(--rust);">Reveal Weak / Strong / Staff Rubric</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"><div class="vs-card vs-card--fail" style="padding:10px 12px;"><p class="vs-card__k">Weak Answer</p><p style="font-size:14px;">Switch to a smaller LLM and hope latency drops.</p></div><div class="vs-card" style="padding:10px 12px;"><p class="vs-card__k">Strong Answer</p><p style="font-size:14px;">Stream TTS audio chunks faster.</p></div><div class="vs-card vs-card--work" style="padding:10px 12px;"><p class="vs-card__k">Staff-Level Defense</p><p style="font-size:14px;">Budget the full end-to-end turn pipeline (VAD 80ms + ASR 180ms + LLM TTFT 240ms + TTS 160ms = 660ms &lt;= 800ms) and wire explicit barge-in interruption handling.</p></div><pre class="sd-code">python3 labs/grade.py --lab lab10 --submission labs/lab10/broken.json
-python3 labs/grade.py --lab lab10 --submission labs/lab10/solution.json</pre></div></details></article></div>
-    </main>
-    <script>
-      (function(){
-        var KEY = 'ai_jobs_interview_mastered_v1';
-        var saved = {};
-        try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-        var boxes = [].slice.call(document.querySelectorAll('.iv-done'));
-        function sync(){
-          var count = 0;
-          boxes.forEach(function(b){ if (b.checked) count++; });
-          document.getElementById('iv-progress').textContent = 'Mastered: ' + count + '/' + boxes.length;
-        }
-        boxes.forEach(function(b){
-          var id = b.getAttribute('data-lab');
-          b.checked = !!saved[id];
-          b.addEventListener('change', function(){
-            saved[id] = b.checked;
-            try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
-            sync();
-          });
-        });
-        sync();
-      })();
-    </script>
-    
-  <footer class="sd-close">
-    <div class="sd-close__in">
-      <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
-      </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+  
+  <main class="sd-wrap" id="main">
+    <header class="sd-head"><p class="hk-eyebrow">04 Break · interview trainer</p><h1>Interview and debugging trainer</h1><p class="hk-lede">Practise defending ten real production failures, one per job profile. Each pairs weak, strong and staff-level answers with a broken system in <code>labs/</code> that is graded the same way every time.</p></header>
+    <div class="iv-mastery sd-js">
+      <p>Mastered <b id="iv-count">0</b> of 10 labs. Your progress is kept in this browser only.</p>
+      <ol class="iv-meter" id="iv-meter" role="img" aria-label="0 of 10 labs mastered"><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li><li class="no"></li></ol>
+    </div>
+    <div class="iv-list"><article class="iv-card" data-lab="lab01"><div class="iv-top"><span class="hk-pill">LAB01</span><span class="sd-k">Ch 01 · Eval &amp; Observability</span><span class="hk-pill hk-pill--focus iv-next">Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab01">Mastered</label></div><h3>Prompt change raises average pass rate 89% → 92%, but breaks 2 critical safety cases.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Ship because the average score went up.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Check slice-level metrics and block on any critical safety failure.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Enforce locked holdout splits, zero-tolerance critical slice gates, and calibrate the LLM judge against human labels (kappa &gt;= 0.60) using eval-gate + llm-judge-calib.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab01 --submission labs/lab01/broken.json
+python3 labs/grade.py --lab lab01 --submission labs/lab01/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab02"><div class="iv-top"><span class="hk-pill">LAB02</span><span class="sd-k">Ch 02 · Data &amp; Retrieval</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab02">Mastered</label></div><h3>RAG assistant keeps citing a revoked v1 policy document after deletion.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Ask the model in the system prompt to ignore old policies.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Re-index the vector database and filter by document date.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Track SHA-256 chunk lineage with tombstones, enforce tenant isolation at retrieval time, fuse BM25 + dense RRF, and run sentence-level citation verification before display.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab02 --submission labs/lab02/broken.json
+python3 labs/grade.py --lab lab02 --submission labs/lab02/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab03"><div class="iv-top"><span class="hk-pill">LAB03</span><span class="sd-k">Ch 03 · Agents &amp; Tool Systems</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab03">Mastered</label></div><h3>Billing agent issued duplicate refunds during a transient 503 outage.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Remove retries so the agent only calls the API once.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Add exponential backoff and log failures.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Enforce mandatory idempotency keys on all non-idempotent writes, default-deny tool allowlists, explicit write approvals, and event-sourced replay traces.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab03 --submission labs/lab03/broken.json
+python3 labs/grade.py --lab lab03 --submission labs/lab03/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab04"><div class="iv-top"><span class="hk-pill">LAB04</span><span class="sd-k">Ch 04 · Inference &amp; Serving</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab04">Mastered</label></div><h3>70B GQA-8 model runs fine for 1 user at 32k context but OOMs at batch 16.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Buy more GPUs without checking memory math.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Truncate user prompts to 4k tokens.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Compute exact KV footprint (2*80*8*128*32768*2*16 = 160 GB in FP16), switch KV cache to FP8, cap batch size to 8 (40 GB KV), and add a latency-SLO fallback router.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab04 --submission labs/lab04/broken.json
+python3 labs/grade.py --lab lab04 --submission labs/lab04/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab05"><div class="iv-top"><span class="hk-pill">LAB05</span><span class="sd-k">Ch 05 · Post-Training</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab05">Mastered</label></div><h3>DPO checkpoint shows +9% benchmark gain, but users prefer the baseline.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Train for more epochs on the same preference pairs.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Check training loss curves for overfitting.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Audit preference pairs for length bias and annotator flips, scan for benchmark n-gram leakage, and run a budget-matched ablation on held-out human tasks.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab05 --submission labs/lab05/broken.json
+python3 labs/grade.py --lab lab05 --submission labs/lab05/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab06"><div class="iv-top"><span class="hk-pill">LAB06</span><span class="sd-k">Ch 06 · Security &amp; Governance</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab06">Mastered</label></div><h3>External webpage text causes support bot to email internal customer PII.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Add a regex to strip the word &#x27;ignore&#x27; from user inputs.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Block outbound email tools for all users.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Enforce instruction-vs-data boundary scanning, deterministic PII pseudonymization on egress, policy-as-tests CI gates, and model-card expiry audits.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab06 --submission labs/lab06/broken.json
+python3 labs/grade.py --lab lab06 --submission labs/lab06/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab07"><div class="iv-top"><span class="hk-pill">LAB07</span><span class="sd-k">Ch 07 · AI Product &amp; ROI</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab07">Mastered</label></div><h3>Support copilot saves 6 min/ticket on drafts, yet team throughput dropped.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Push harder for user adoption and training.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Track acceptance rate instead of handle time.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Model rework math: at 45% error rate × 12-min human review, net impact is -10 hrs/1,000 tickets. Gate rollout behind shadow/canary thresholds until rework falls below 10%.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab07 --submission labs/lab07/broken.json
+python3 labs/grade.py --lab lab07 --submission labs/lab07/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab08"><div class="iv-top"><span class="hk-pill">LAB08</span><span class="sd-k">Ch 08 · Clinical &amp; Regulated AI</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab08">Mastered</label></div><h3>Triage model hits 91% overall accuracy but misses high-risk ambiguous scans.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Lower the classification threshold across all cases.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Add a disclaimer telling clinicians to double-check.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Implement selective prediction with a high confidence floor (&gt;=0.85) that abstains to mandatory clinician signoff, backed by verified consent lineage and hash-chained audit logs.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab08 --submission labs/lab08/broken.json
+python3 labs/grade.py --lab lab08 --submission labs/lab08/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab09"><div class="iv-top"><span class="hk-pill">LAB09</span><span class="sd-k">Ch 09 · Robotics &amp; Hardware</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab09">Mastered</label></div><h3>Manipulation policy succeeds 95% in simulation but fails on physical fleet.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Collect 10x more simulation trajectories.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Tune PID gains manually on one robot.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Measure sim-to-real operating-envelope gaps (friction, mass, latency), enforce a &lt;=100ms sensor-staleness safe-abort watchdog, and budget edge thermal TDP limits.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab09 --submission labs/lab09/broken.json
+python3 labs/grade.py --lab lab09 --submission labs/lab09/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article><article class="iv-card" data-lab="lab10"><div class="iv-top"><span class="hk-pill">LAB10</span><span class="sd-k">Ch 10 · Voice, Science &amp; Frontiers</span><span class="hk-pill hk-pill--focus iv-next" hidden>Next up</span><label class="iv-done sd-js"><input type="checkbox" data-lab="lab10">Mastered</label></div><h3>Voice assistant takes 1.5 seconds to respond and talks over users.</h3><details class="hk-fold"><summary><span>Weak, strong and staff answers</span></summary><div class="hk-fold__body iv-tiers"><div class="iv-tier iv-tier--weak"><span class="sd-k">WEAK</span><p>Switch to a smaller LLM and hope latency drops.</p></div><div class="iv-tier"><span class="sd-k">STRONG</span><p>Stream TTS audio chunks faster.</p></div><div class="iv-tier iv-tier--staff"><span class="sd-k">STAFF</span><p>Budget the full end-to-end turn pipeline (VAD 80ms + ASR 180ms + LLM TTFT 240ms + TTS 160ms = 660ms &lt;= 800ms) and wire explicit barge-in interruption handling.</p></div><div class="sd-cmd"><pre>python3 labs/grade.py --lab lab10 --submission labs/lab10/broken.json
+python3 labs/grade.py --lab lab10 --submission labs/lab10/solution.json</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></div></details></article></div>
+  </main>
+  <script>
+(function(){
+  'use strict';
+  var KEY = 'ai_jobs_interview_mastered_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var boxes = [].slice.call(document.querySelectorAll('.iv-done input'));
+  var cells = [].slice.call(document.querySelectorAll('.iv-meter li'));
+  function sync(){
+    var count = 0, next = null;
+    boxes.forEach(function(b){
+      var card = b.closest('.iv-card');
+      if (b.checked){ count++; card.setAttribute('data-done', ''); } else { card.removeAttribute('data-done'); if (!next) next = card; }
+    });
+    cells.forEach(function(c, i){ c.className = i < count ? '' : 'no'; });
+    document.getElementById('iv-count').textContent = count;
+    document.getElementById('iv-meter').setAttribute('aria-label', count + ' of ' + boxes.length + ' labs mastered');
+    [].forEach.call(document.querySelectorAll('.iv-next'), function(p){ p.hidden = p.closest('.iv-card') !== next; });
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-lab');
+    b.checked = !!saved[id];
+    b.addEventListener('change', function(){
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      sync();
+    });
+  });
+  sync();
+})();
+</script>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

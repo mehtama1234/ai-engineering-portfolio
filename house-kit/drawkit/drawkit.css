@@ -1,0 +1,22 @@
+/* drawkit.css: styles for drawkit drawings. Uses only the tokens in ../tokens.css (so light and dark both work).
+   Rust (--dk-focus) is for the ONE thing the drawing is about; everything else is ink and paper. */
+:root{--dk-hatch:var(--hatch-line,#7d7268);--dk-hatch-bg:var(--hatch-ground,#efe7da);--dk-shadow:var(--quiet,#6b5f54);--dk-focus:var(--rust,#9b4019);--dk-focus-bg:var(--rust-wash,#f6e9dc)}
+.dk{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.dk polygon,.dk path,.dk line,.dk circle,.dk ellipse{vector-effect:non-scaling-stroke}
+.dk .e{stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.dk .ft{fill:var(--face-top)}.dk .fl{fill:var(--face-left)}.dk .fr{fill:var(--face-right)}.dk .fd{fill:var(--line-strong)}
+.dk path.tb{vector-effect:none;fill:none;stroke-linecap:round;stroke-linejoin:round}.dk .tb-o{stroke:var(--ink)}.dk .tb-i{stroke:var(--face-top)}
+.dk .ln{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.dk .ln-fill{fill:none;stroke:var(--quiet);stroke-width:.75}
+.dk .lq{fill:none;stroke:var(--quiet);stroke-width:1;stroke-linecap:round}
+.dk .dash{fill:none;stroke:var(--quiet);stroke-width:1.25;stroke-dasharray:1 5;stroke-linecap:round}
+.dk .sh{fill:url(#dk-shade) transparent;stroke:none}
+.dk .gp{fill:color-mix(in srgb,var(--ink) 3%,transparent);stroke:var(--hair-2);stroke-width:1}
+.dk .tex{fill:url(#dk-hatch) var(--hatch-ground)}
+/* the one thing in focus: a rust hatch on a pale warm ground with a dashed rust edge; never a solid rust area */
+.dk .focus polygon{fill:url(#dk-focus);stroke:var(--rust);stroke-width:1.3}
+.dk text{font:500 .875rem var(--font-mono);fill:var(--ink);letter-spacing:.02em}
+.dk .lead{fill:none;stroke:var(--quiet);stroke-width:1}
+.dk .dot{fill:var(--ink)}
+:root[data-theme=dark] .dk .e{stroke-width:1.1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dk .e{stroke-width:1.1}}

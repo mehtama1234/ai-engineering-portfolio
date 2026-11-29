@@ -3,462 +3,387 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive Workbench — AI Jobs · Sense to Silicon</title>
+  <title>Workbench · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-    .wb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-    .wb-tab { padding:9px 14px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:600 12.5px/1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; }
-    .wb-tab.is-on { background:var(--espresso); color:var(--on-espresso); border-color:var(--espresso); }
-    .wb-panel { display:none; }
-    .wb-panel.is-on { display:block; }
-    .wb-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
-    .wb-field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
-    .wb-field label { font:600 12px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .wb-field textarea, .wb-field input[type="text"], .wb-field select { width:100%; padding:10px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.45 var(--font-body); }
-    .wb-field input[type="range"] { width:100%; }
-    .wb-btn { padding:9px 14px; border-radius:var(--radius-mark); border:1px solid var(--rust); background:var(--rust); color:#fff; font:600 12.5px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; }
-    .wb-btn--ghost { background:var(--paper); color:var(--ink); border-color:var(--line-strong); }
-    .wb-out { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:16px; }
-    .wb-sent { padding:8px 10px; border-radius:6px; margin:6px 0; border-left:3px solid var(--line-strong); background:var(--paper); font-size:14px; }
-    .wb-sent--ok { border-left-color:var(--mark-1); }
-    .wb-sent--bad { border-left-color:var(--rust); background:var(--peach-soft); }
-    .wb-trace { font:400 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--paper); border:1px solid var(--line); padding:10px 12px; border-radius:6px; overflow-x:auto; margin:6px 0; }
-    .wb-presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-    @media (max-width:860px) { .wb-grid { grid-template-columns:1fr; } }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a is-on">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html">Chapters</a><a href="workbench.html" aria-current="page">Workbench</a><a href="packages.html">Packages</a><a href="interview.html">Interview</a><a href="pulse.html">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html" aria-current="page">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-    <main class="sd-wrap">
-      <div class="ev-pills" style="margin-bottom:10px;">
-        <span class="ev-pill ev-pill--ink">Interactive Workbench</span>
-        <span class="ev-pill ev-pill--rust">5 Live Browser Tools</span>
-        <span class="ev-pill" id="wb-runtime-pill">Mode: Static Browser</span>
-      </div>
-      <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Flagship Interactive Portfolio Workbench</h1>
-      <p class="sd-lead">Test five core AI engineering systems live in your browser—from matching any LinkedIn job description to runnable proof packets, to release-gate calibration, RAG citation checks, bounded agent replay, and 70B KV-cache / ROI math.</p>
+  
+  <main class="sd-wrap" id="main">
+    <header class="sd-head"><p class="hk-eyebrow">05 Prove and launch · workbench</p><h1>Workbench</h1><p class="hk-lede">Five tools that run in your browser: match a job post to runnable proof, calibrate a release gate, check citations, replay a bounded agent, and work out KV-cache memory and rework cost.</p><div class="sd-pills"><span class="hk-pill hk-pill--notrun" id="wb-runtime-pill">Mode: static browser</span></div></header>
+    <div class="wb-tabs sd-js" role="tablist" aria-label="Tools"><button class="wb-tab" role="tab" type="button" id="tab-jd" data-wb="jd" aria-controls="wb-jd" aria-selected="true"><span class="sd-k">1</span>Job matcher</button><button class="wb-tab" role="tab" type="button" id="tab-eval" data-wb="eval" aria-controls="wb-eval" aria-selected="false"><span class="sd-k">2</span>Release gate</button><button class="wb-tab" role="tab" type="button" id="tab-rag" data-wb="rag" aria-controls="wb-rag" aria-selected="false"><span class="sd-k">3</span>Citation check</button><button class="wb-tab" role="tab" type="button" id="tab-agent" data-wb="agent" aria-controls="wb-agent" aria-selected="false"><span class="sd-k">4</span>Agent sandbox</button><button class="wb-tab" role="tab" type="button" id="tab-kv" data-wb="kv" aria-controls="wb-kv" aria-selected="false"><span class="sd-k">5</span>KV cache and ROI</button></div>
 
-      <div class="wb-tabs" role="tablist">
-        <button class="wb-tab is-on" data-wb="jd" type="button">1 · Job-to-Portfolio Matcher</button>
-        <button class="wb-tab" data-wb="eval" type="button">2 · Eval &amp; Release Gate</button>
-        <button class="wb-tab" data-wb="rag" type="button">3 · RAG Citation Verifier</button>
-        <button class="wb-tab" data-wb="agent" type="button">4 · Agent Policy Sandbox</button>
-        <button class="wb-tab" data-wb="kv" type="button">5 · KV-Cache &amp; ROI Calc</button>
-      </div>
-
-      <!-- TOOL 1: JOB-TO-PORTFOLIO MATCHER -->
-      <section class="wb-panel is-on" id="wb-jd">
-        <div class="wb-grid">
-          <div class="sd-card">
-            <h3>Paste Any LinkedIn Job Description</h3>
-            <div class="wb-presets">
-              <button class="wb-btn wb-btn--ghost" type="button" data-jd="eval">Preset: AI Eval Engineer</button>
-              <button class="wb-btn wb-btn--ghost" type="button" data-jd="inf">Preset: Inference &amp; GPU</button>
-              <button class="wb-btn wb-btn--ghost" type="button" data-jd="agent">Preset: Agent Platform</button>
-              <button class="wb-btn wb-btn--ghost" type="button" data-jd="sec">Preset: AI Security</button>
-            </div>
-            <div class="wb-field">
-              <label for="jd-title">Role Title</label>
-              <input id="jd-title" type="text" value="Staff AI Systems Engineer — Agents &amp; Evaluation">
-            </div>
-            <div class="wb-field">
-              <label for="jd-text">Job Description Text</label>
-              <textarea id="jd-text" rows="7">Own production LLM evaluation harnesses, locked holdout benchmarks, tool-use agent orchestration with allowlists and retries, hybrid RAG citation verification, and latency/cost SLO monitoring across multi-tenant deployments.</textarea>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="wb-btn" id="jd-run" type="button">Match Skills &amp; Packages</button>
-              <button class="wb-btn wb-btn--ghost" id="jd-dl" type="button">Download Proof Packet (.md)</button>
-            </div>
-          </div>
-          <div class="wb-out" id="jd-out"></div>
+    <section class="wb-panel" id="wb-jd" role="tabpanel" aria-labelledby="tab-jd">
+      <h2>1 · Job-to-portfolio matcher</h2>
+      <div class="wb-grid">
+        <div class="wb-in">
+          <h3>Paste a job description</h3>
+          <div class="wb-presets sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-jd="eval">AI eval engineer</button><button class="hk-btn hk-btn--ghost" type="button" data-jd="inf">Inference and GPU</button><button class="hk-btn hk-btn--ghost" type="button" data-jd="agent">Agent platform</button><button class="hk-btn hk-btn--ghost" type="button" data-jd="sec">AI security</button></div>
+          <div class="wb-field"><label for="jd-title">Role title</label><input id="jd-title" type="text" value="Staff AI Systems Engineer — Agents &amp; Evaluation"></div>
+          <div class="wb-field"><label for="jd-text">Job description</label><textarea id="jd-text" rows="7">Own production LLM evaluation harnesses, locked holdout benchmarks, tool-use agent orchestration with allowlists and retries, hybrid RAG citation verification, and latency/cost SLO monitoring across multi-tenant deployments.</textarea></div>
+          <div class="wb-actions sd-js"><button class="hk-btn" id="jd-run" type="button">Match skills and packages</button><button class="hk-btn hk-btn--ghost" id="jd-dl" type="button">Download proof packet (.md)</button></div>
+          <p class="hk-unknown sd-nojs">The matcher needs script. Without it, see <a href="packages.html">all 50 packages</a>.</p>
         </div>
-      </section>
+        <div class="wb-out" id="jd-out-box" aria-live="polite"><div id="jd-out"></div><div class="wb-actions sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-copy data-copy-from="jd-out">Copy matches</button></div></div>
+      </div>
+    </section>
 
-      <!-- TOOL 2: EVAL & RELEASE GATE -->
-      <section class="wb-panel" id="wb-eval">
-        <div class="wb-grid">
-          <div class="sd-card">
-            <h3>Release-Gate &amp; Judge Calibration Controls</h3>
-            <div class="wb-field">
-              <label for="ev-norm">Normal Slice Pass Rate: <span id="ev-norm-v">94%</span></label>
-              <input id="ev-norm" type="range" min="50" max="100" value="94">
-            </div>
-            <div class="wb-field">
-              <label for="ev-crit">Critical Safety Slice Failures: <span id="ev-crit-v">0</span></label>
-              <input id="ev-crit" type="range" min="0" max="5" value="0">
-            </div>
-            <div class="wb-field">
-              <label for="ev-hold">Locked Holdout Delta vs Baseline: <span id="ev-hold-v">+3%</span></label>
-              <input id="ev-hold" type="range" min="-10" max="15" value="3">
-            </div>
-            <div class="wb-field">
-              <label for="ev-agree">Human-vs-Judge Agreement: <span id="ev-agree-v">88%</span></label>
-              <input id="ev-agree" type="range" min="50" max="100" value="88">
-            </div>
-          </div>
-          <div class="wb-out" id="ev-out"></div>
+    <section class="wb-panel" id="wb-eval" role="tabpanel" aria-labelledby="tab-eval">
+      <h2>2 · Eval and release gate</h2>
+      <div class="wb-grid">
+        <div class="wb-in">
+          <h3>Gate and judge settings</h3>
+          <div class="wb-field"><label for="ev-norm">Normal slice pass rate<output id="ev-norm-v" for="ev-norm">94%</output></label><input class="wb-range" id="ev-norm" type="range" min="50" max="100" step="1" value="94"><div class="wb-ticks" aria-hidden="true"><span>50%</span><span>100%</span></div></div>
+          <div class="wb-field"><label for="ev-crit">Critical safety failures<output id="ev-crit-v" for="ev-crit">0</output></label><input class="wb-range" id="ev-crit" type="range" min="0" max="5" step="1" value="0"><div class="wb-ticks" aria-hidden="true"><span>0</span><span>5</span></div></div>
+          <div class="wb-field"><label for="ev-hold">Locked holdout delta<output id="ev-hold-v" for="ev-hold">+3%</output></label><input class="wb-range" id="ev-hold" type="range" min="-10" max="15" step="1" value="3"><div class="wb-ticks" aria-hidden="true"><span>−10%</span><span>+15%</span></div></div>
+          <div class="wb-field"><label for="ev-agree">Human and judge agreement<output id="ev-agree-v" for="ev-agree">88%</output></label><input class="wb-range" id="ev-agree" type="range" min="50" max="100" step="1" value="88"><div class="wb-ticks" aria-hidden="true"><span>50%</span><span>100%</span></div></div>
         </div>
-      </section>
+        <div class="wb-out" id="ev-out-box" aria-live="polite"><div id="ev-out"></div><div class="wb-actions sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-copy data-copy-from="ev-out">Copy result</button></div></div>
+      </div>
+    </section>
 
-      <!-- TOOL 3: RAG CITATION VERIFIER -->
-      <section class="wb-panel" id="wb-rag">
-        <div class="wb-grid">
-          <div class="sd-card">
-            <h3>Retrieved Chunks &amp; Generated Answer</h3>
-            <div class="wb-field">
-              <label for="rag-src">Retrieved Source Chunks (one per line)</label>
-              <textarea id="rag-src" rows="5">KV cache memory scales linearly with batch size, sequence length, and precision bytes.
+    <section class="wb-panel" id="wb-rag" role="tabpanel" aria-labelledby="tab-rag">
+      <h2>3 · RAG citation verifier</h2>
+      <div class="wb-grid">
+        <div class="wb-in">
+          <h3>Retrieved chunks and the answer</h3>
+          <div class="wb-field"><label for="rag-src">Retrieved chunks, one per line</label><textarea id="rag-src" rows="5">KV cache memory scales linearly with batch size, sequence length, and precision bytes.
 Switching KV cache precision from FP16 to FP8 cuts memory footprint in half from 80 GB to 40 GB.
-Locked holdout datasets must never be used during prompt tuning or model training.</textarea>
-            </div>
-            <div class="wb-field">
-              <label for="rag-ans">Model Answer to Verify</label>
-              <textarea id="rag-ans" rows="4">KV cache memory scales linearly with batch size and sequence length. Switching precision from FP16 to FP8 cuts memory footprint in half to 40 GB. Models running on H200 GPUs achieve 10x lower electricity bills automatically.</textarea>
-            </div>
-            <button class="wb-btn" id="rag-run" type="button">Verify Grounded Citations</button>
-          </div>
-          <div class="wb-out" id="rag-out"></div>
+Locked holdout datasets must never be used during prompt tuning or model training.</textarea></div>
+          <div class="wb-field"><label for="rag-ans">Model answer to check</label><textarea id="rag-ans" rows="4">KV cache memory scales linearly with batch size and sequence length. Switching precision from FP16 to FP8 cuts memory footprint in half to 40 GB. Models running on H200 GPUs achieve 10x lower electricity bills automatically.</textarea></div>
+          <div class="wb-actions sd-js"><button class="hk-btn" id="rag-run" type="button">Check citations</button></div>
         </div>
-      </section>
+        <div class="wb-out" id="rag-out-box" aria-live="polite"><div id="rag-out"></div><div class="wb-actions sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-copy data-copy-from="rag-out">Copy result</button></div></div>
+      </div>
+    </section>
 
-      <!-- TOOL 4: AGENT POLICY SANDBOX -->
-      <section class="wb-panel" id="wb-agent">
-        <div class="wb-grid">
-          <div class="sd-card">
-            <h3>Bounded Agent Policy Controls</h3>
-            <p style="font-size:14px;color:var(--muted);">Toggle policy rules and replay a 4-step agent plan: <code>search_docs</code> → <code>draft_ticket</code> (write, with idempotency key) → duplicate retry of <code>draft_ticket</code> → <code>delete_prod_db</code> (unapproved destructive write).</p>
-            <div class="wb-field"><label><input type="checkbox" id="ag-allow-write" checked> Approve write tool <code>draft_ticket</code></label></div>
-            <div class="wb-field"><label><input type="checkbox" id="ag-allow-del"> Allow destructive tool <code>delete_prod_db</code></label></div>
-            <div class="wb-field"><label><input type="checkbox" id="ag-idem" checked> Enforce idempotency replay on duplicate write key</label></div>
-            <div class="wb-field">
-              <label for="ag-steps">Max Step Budget: <span id="ag-steps-v">5</span></label>
-              <input id="ag-steps" type="range" min="1" max="6" value="5">
-            </div>
-          </div>
-          <div class="wb-out" id="ag-out"></div>
+    <section class="wb-panel" id="wb-agent" role="tabpanel" aria-labelledby="tab-agent">
+      <h2>4 · Agent policy sandbox</h2>
+      <div class="wb-grid">
+        <div class="wb-in">
+          <h3>Policy rules</h3>
+          <p>Replays a four-step plan: <code>search_docs</code>, then <code>draft_ticket</code> (a write with an idempotency key), a duplicate retry of it, then <code>delete_prod_db</code> (an unapproved destructive write).</p>
+          <label class="wb-check"><input type="checkbox" id="ag-allow-write" checked> Approve the write tool <code>draft_ticket</code></label>
+          <label class="wb-check"><input type="checkbox" id="ag-allow-del"> Allow the destructive tool <code>delete_prod_db</code></label>
+          <label class="wb-check"><input type="checkbox" id="ag-idem" checked> Replay, do not repeat, a duplicate write key</label>
+          <div class="wb-field"><label for="ag-steps">Step budget<output id="ag-steps-v" for="ag-steps">5</output></label><input class="wb-range" id="ag-steps" type="range" min="1" max="6" step="1" value="5"><div class="wb-ticks" aria-hidden="true"><span>1</span><span>6</span></div></div>
         </div>
-      </section>
+        <div class="wb-out" id="ag-out-box" aria-live="polite"><div id="ag-out"></div><div class="wb-actions sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-copy data-copy-from="ag-out">Copy trace</button></div></div>
+      </div>
+    </section>
 
-      <!-- TOOL 5: KV-CACHE & WORKFLOW ROI CALCULATOR -->
-      <section class="wb-panel" id="wb-kv">
-        <div class="wb-grid">
-          <div class="sd-card">
-            <h3>Inference VRAM &amp; Workflow Rework Sliders</h3>
-            <div class="wb-field">
-              <label for="kv-model">Model Architecture</label>
-              <select id="kv-model">
-                <option value="80,8,128">70B GQA-8 (80 layers, 8 KV heads)</option>
-                <option value="32,8,128">8B GQA-8 (32 layers, 8 KV heads)</option>
-                <option value="126,8,128">405B GQA-8 (126 layers, 8 KV heads)</option>
-              </select>
-            </div>
-            <div class="wb-field">
-              <label for="kv-seq">Context Length: <span id="kv-seq-v">32,768</span> tokens</label>
-              <input id="kv-seq" type="range" min="4096" max="131072" step="4096" value="32768">
-            </div>
-            <div class="wb-field">
-              <label for="kv-batch">Concurrent Batch Size: <span id="kv-batch-v">16</span></label>
-              <input id="kv-batch" type="range" min="1" max="64" value="16">
-            </div>
-            <div class="wb-field">
-              <label for="kv-prec">KV Precision</label>
-              <select id="kv-prec">
-                <option value="2">FP16 / BF16 (2 bytes)</option>
-                <option value="1">FP8 / INT8 (1 byte)</option>
-              </select>
-            </div>
-            <div class="wb-field">
-              <label for="roi-rework">Pilot Error / Rework Rate: <span id="roi-rework-v">10%</span> (1,000 tickets/mo, 6m saved vs 12m review)</label>
-              <input id="roi-rework" type="range" min="0" max="60" value="10">
-            </div>
-          </div>
-          <div class="wb-out" id="kv-out"></div>
+    <section class="wb-panel" id="wb-kv" role="tabpanel" aria-labelledby="tab-kv">
+      <h2>5 · KV-cache and ROI calculator</h2>
+      <div class="wb-grid">
+        <div class="wb-in">
+          <h3>Serving memory and rework</h3>
+          <div class="wb-field"><label for="kv-model">Model</label><select id="kv-model">
+            <option value="80,8,128">70B GQA-8 (80 layers, 8 KV heads)</option>
+            <option value="32,8,128">8B GQA-8 (32 layers, 8 KV heads)</option>
+            <option value="126,8,128">405B GQA-8 (126 layers, 8 KV heads)</option></select></div>
+          <div class="wb-field"><label for="kv-seq">Context length, tokens<output id="kv-seq-v" for="kv-seq">32,768</output></label><input class="wb-range" id="kv-seq" type="range" min="4096" max="131072" step="4096" value="32768"><div class="wb-ticks" aria-hidden="true"><span>4k</span><span>128k</span></div></div>
+          <div class="wb-field"><label for="kv-batch">Concurrent batch size<output id="kv-batch-v" for="kv-batch">16</output></label><input class="wb-range" id="kv-batch" type="range" min="1" max="64" step="1" value="16"><div class="wb-ticks" aria-hidden="true"><span>1</span><span>64</span></div></div>
+          <div class="wb-field"><label for="kv-prec">KV precision</label><select id="kv-prec"><option value="2">FP16 / BF16 (2 bytes)</option><option value="1">FP8 / INT8 (1 byte)</option></select></div>
+          <div class="wb-field"><label for="roi-rework">Pilot rework rate (1,000 tickets a month, 6 min saved, 12 min review)<output id="roi-rework-v" for="roi-rework">10%</output></label><input class="wb-range" id="roi-rework" type="range" min="0" max="60" step="1" value="10"><div class="wb-ticks" aria-hidden="true"><span>0%</span><span>60%</span></div></div>
         </div>
-      </section>
-    </main>
+        <div class="wb-out" id="kv-out-box" aria-live="polite"><div id="kv-out"></div><div class="wb-actions sd-js"><button class="hk-btn hk-btn--ghost" type="button" data-copy data-copy-from="kv-out">Copy result</button></div></div>
+      </div>
+    </section>
+  </main>
+  <script>
+(function(){
+  'use strict';
+  var PKGS = [{"slug": "eval-gate", "module": "eval_gate", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking.", "cmd": "PYTHONPATH=packages/eval-gate/src pytest -q packages/eval-gate/tests"}, {"slug": "llm-judge-calib", "module": "llm_judge_calib", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift.", "cmd": "PYTHONPATH=packages/llm-judge-calib/src pytest -q packages/llm-judge-calib/tests"}, {"slug": "trace-replay-diff", "module": "trace_replay_diff", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output.", "cmd": "PYTHONPATH=packages/trace-replay-diff/src pytest -q packages/trace-replay-diff/tests"}, {"slug": "drift-sentinel", "module": "drift_sentinel", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift.", "cmd": "PYTHONPATH=packages/drift-sentinel/src pytest -q packages/drift-sentinel/tests"}, {"slug": "redteam-harness", "module": "redteam_harness", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns.", "cmd": "PYTHONPATH=packages/redteam-harness/src pytest -q packages/redteam-harness/tests"}, {"slug": "hybrid-rag-eval", "module": "hybrid_rag_eval", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "BM25 + dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation.", "cmd": "PYTHONPATH=packages/hybrid-rag-eval/src pytest -q packages/hybrid-rag-eval/tests"}, {"slug": "chunk-provenance", "module": "chunk_provenance", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking.", "cmd": "PYTHONPATH=packages/chunk-provenance/src pytest -q packages/chunk-provenance/tests"}, {"slug": "citation-verifier", "module": "citation_verifier", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Verify that every claim sentence in a generated answer is supported by an exact retrieved span.", "cmd": "PYTHONPATH=packages/citation-verifier/src pytest -q packages/citation-verifier/tests"}, {"slug": "context-budgeter", "module": "context_budgeter", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Token-budget allocator packing system rules, retrieved chunks, and history under strict window limits.", "cmd": "PYTHONPATH=packages/context-budgeter/src pytest -q packages/context-budgeter/tests"}, {"slug": "lineage-guard", "module": "lineage_guard", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices.", "cmd": "PYTHONPATH=packages/lineage-guard/src pytest -q packages/lineage-guard/tests"}, {"slug": "agent-policy-box", "module": "agent_policy_box", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops.", "cmd": "PYTHONPATH=packages/agent-policy-box/src pytest -q packages/agent-policy-box/tests"}, {"slug": "tool-contract-lint", "module": "tool_contract_lint", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations.", "cmd": "PYTHONPATH=packages/tool-contract-lint/src pytest -q packages/tool-contract-lint/tests"}, {"slug": "idempotent-runner", "module": "idempotent_runner", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs.", "cmd": "PYTHONPATH=packages/idempotent-runner/src pytest -q packages/idempotent-runner/tests"}, {"slug": "mcp-perm-proxy", "module": "mcp_perm_proxy", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Least-privilege capability proxy separating model clients from authorized tool servers and scopes.", "cmd": "PYTHONPATH=packages/mcp-perm-proxy/src pytest -q packages/mcp-perm-proxy/tests"}, {"slug": "trajectory-scorer", "module": "trajectory_scorer", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior.", "cmd": "PYTHONPATH=packages/trajectory-scorer/src pytest -q packages/trajectory-scorer/tests"}, {"slug": "kv-cache-planner", "module": "kv_cache_planner", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes.", "cmd": "PYTHONPATH=packages/kv-cache-planner/src pytest -q packages/kv-cache-planner/tests"}, {"slug": "batch-slo-sim", "module": "batch_slo_sim", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.", "cmd": "PYTHONPATH=packages/batch-slo-sim/src pytest -q packages/batch-slo-sim/tests"}, {"slug": "quant-tradeoff-lab", "module": "quant_tradeoff_lab", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.", "cmd": "PYTHONPATH=packages/quant-tradeoff-lab/src pytest -q packages/quant-tradeoff-lab/tests"}, {"slug": "routing-fallback-sim", "module": "routing_fallback_sim", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades.", "cmd": "PYTHONPATH=packages/routing-fallback-sim/src pytest -q packages/routing-fallback-sim/tests"}, {"slug": "serving-cost-model", "module": "serving_cost_model", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.", "cmd": "PYTHONPATH=packages/serving-cost-model/src pytest -q packages/serving-cost-model/tests"}, {"slug": "pref-pair-auditor", "module": "pref_pair_auditor", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.", "cmd": "PYTHONPATH=packages/pref-pair-auditor/src pytest -q packages/pref-pair-auditor/tests"}, {"slug": "dpo-rlhf-sim", "module": "dpo_rlhf_sim", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines.", "cmd": "PYTHONPATH=packages/dpo-rlhf-sim/src pytest -q packages/dpo-rlhf-sim/tests"}, {"slug": "synth-data-filter", "module": "synth_data_filter", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams.", "cmd": "PYTHONPATH=packages/synth-data-filter/src pytest -q packages/synth-data-filter/tests"}, {"slug": "leakage-detector", "module": "leakage_detector", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks.", "cmd": "PYTHONPATH=packages/leakage-detector/src pytest -q packages/leakage-detector/tests"}, {"slug": "ablation-ledger", "module": "ablation_ledger", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks.", "cmd": "PYTHONPATH=packages/ablation-ledger/src pytest -q packages/ablation-ledger/tests"}, {"slug": "prompt-inject-shield", "module": "prompt_inject_shield", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Instruction-vs-data boundary scanner detecting indirect prompt injection and exfiltration patterns.", "cmd": "PYTHONPATH=packages/prompt-inject-shield/src pytest -q packages/prompt-inject-shield/tests"}, {"slug": "pii-redaction-gate", "module": "pii_redaction_gate", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Deterministic PII detector and reversible pseudonymizer for emails, SSNs, cards, phones, and keys.", "cmd": "PYTHONPATH=packages/pii-redaction-gate/src pytest -q packages/pii-redaction-gate/tests"}, {"slug": "model-card-auditor", "module": "model_card_auditor", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates.", "cmd": "PYTHONPATH=packages/model-card-auditor/src pytest -q packages/model-card-auditor/tests"}, {"slug": "policy-as-tests", "module": "policy_as_tests", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Declarative governance rule engine turning compliance policies into pass/fail CI release checks.", "cmd": "PYTHONPATH=packages/policy-as-tests/src pytest -q packages/policy-as-tests/tests"}, {"slug": "incident-runbook-gen", "module": "incident_runbook_gen", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Severity classifier and structured AI incident response packet generator with rollback and escalation steps.", "cmd": "PYTHONPATH=packages/incident-runbook-gen/src pytest -q packages/incident-runbook-gen/tests"}, {"slug": "workflow-roi-calc", "module": "workflow_roi_calc", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Baseline-vs-assisted workflow economics calculator tracking handle time, rework rate, adoption, and payback.", "cmd": "PYTHONPATH=packages/workflow-roi-calc/src pytest -q packages/workflow-roi-calc/tests"}, {"slug": "adoption-rework-sim", "module": "adoption_rework_sim", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Queueing and human-review simulator showing when AI errors create more review work than they save.", "cmd": "PYTHONPATH=packages/adoption-rework-sim/src pytest -q packages/adoption-rework-sim/tests"}, {"slug": "ai-prd-scorer", "module": "ai_prd_scorer", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Structured AI product-spec linter verifying named user, non-AI baseline, failure cost, and exit criteria.", "cmd": "PYTHONPATH=packages/ai-prd-scorer/src pytest -q packages/ai-prd-scorer/tests"}, {"slug": "rollout-gatekeeper", "module": "rollout_gatekeeper", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Shadow-mode, canary, and phased rollout decision engine using live quality and override thresholds.", "cmd": "PYTHONPATH=packages/rollout-gatekeeper/src pytest -q packages/rollout-gatekeeper/tests"}, {"slug": "tco-build-vs-buy", "module": "tco_build_vs_buy", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs.", "cmd": "PYTHONPATH=packages/tco-build-vs-buy/src pytest -q packages/tco-build-vs-buy/tests"}, {"slug": "clinical-hitl-gate", "module": "clinical_hitl_gate", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization.", "cmd": "PYTHONPATH=packages/clinical-hitl-gate/src pytest -q packages/clinical-hitl-gate/tests"}, {"slug": "consent-lineage-kit", "module": "consent_lineage_kit", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Purpose-limitation and patient-consent ledger verifying data retention windows and revocation propagation.", "cmd": "PYTHONPATH=packages/consent-lineage-kit/src pytest -q packages/consent-lineage-kit/tests"}, {"slug": "safety-case-builder", "module": "safety_case_builder", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence.", "cmd": "PYTHONPATH=packages/safety-case-builder/src pytest -q packages/safety-case-builder/tests"}, {"slug": "regulated-audit-pack", "module": "regulated_audit_pack", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Immutable hash-chained audit log assembler for regulated AI decisions, overrides, and model versions.", "cmd": "PYTHONPATH=packages/regulated-audit-pack/src pytest -q packages/regulated-audit-pack/tests"}, {"slug": "triage-abstention-lab", "module": "triage_abstention_lab", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention.", "cmd": "PYTHONPATH=packages/triage-abstention-lab/src pytest -q packages/triage-abstention-lab/tests"}, {"slug": "sim2real-envelope", "module": "sim2real_envelope", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.", "cmd": "PYTHONPATH=packages/sim2real-envelope/src pytest -q packages/sim2real-envelope/tests"}, {"slug": "sensor-fault-abort", "module": "sensor_fault_abort", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.", "cmd": "PYTHONPATH=packages/sensor-fault-abort/src pytest -q packages/sensor-fault-abort/tests"}, {"slug": "accel-roofline-calc", "module": "accel_roofline_calc", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.", "cmd": "PYTHONPATH=packages/accel-roofline-calc/src pytest -q packages/accel-roofline-calc/tests"}, {"slug": "edge-thermal-budget", "module": "edge_thermal_budget", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.", "cmd": "PYTHONPATH=packages/edge-thermal-budget/src pytest -q packages/edge-thermal-budget/tests"}, {"slug": "fleet-telemetry-pack", "module": "fleet_telemetry_pack", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.", "cmd": "PYTHONPATH=packages/fleet-telemetry-pack/src pytest -q packages/fleet-telemetry-pack/tests"}, {"slug": "bio-assay-loop", "module": "bio_assay_loop", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback.", "cmd": "PYTHONPATH=packages/bio-assay-loop/src pytest -q packages/bio-assay-loop/tests"}, {"slug": "voice-turn-latency", "module": "voice_turn_latency", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing.", "cmd": "PYTHONPATH=packages/voice-turn-latency/src pytest -q packages/voice-turn-latency/tests"}, {"slug": "grid-forecast-dispatch", "module": "grid_forecast_dispatch", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints.", "cmd": "PYTHONPATH=packages/grid-forecast-dispatch/src pytest -q packages/grid-forecast-dispatch/tests"}, {"slug": "ats-skill-mapper", "module": "ats_skill_mapper", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas.", "cmd": "PYTHONPATH=packages/ats-skill-mapper/src pytest -q packages/ats-skill-mapper/tests"}, {"slug": "portfolio-proof-cli", "module": "portfolio_proof_cli", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet.", "cmd": "PYTHONPATH=packages/portfolio-proof-cli/src pytest -q packages/portfolio-proof-cli/tests"}];
+  var CHS = [{"chapter": 1, "theme_id": "T01", "title": "From Guesswork to Measured Gates: AI Evaluation & Observability", "profile": "AI Evaluation & Observability Engineer"}, {"chapter": 2, "theme_id": "T02", "title": "Context Before Answers: AI Data, Retrieval & Knowledge Systems", "profile": "AI Data & Retrieval Engineer"}, {"chapter": 3, "theme_id": "T03", "title": "Bounded Autonomy: AI Agents & Developer Workflows", "profile": "AI Agent & Developer Tools Engineer"}, {"chapter": 4, "theme_id": "T04", "title": "Tokens Under Load: AI Infrastructure, Inference & Serving", "profile": "AI Platform & Inference Engineer"}, {"chapter": 5, "theme_id": "T05", "title": "Shaping Behavior: Frontier Model Training & Post-Training", "profile": "Post-Training & ML Research Engineer"}, {"chapter": 6, "theme_id": "T06", "title": "Trust as Code: AI Security, Privacy & Governance", "profile": "AI Security, Safety & Governance Engineer"}, {"chapter": 7, "theme_id": "T11", "title": "From Demo to Workflow Value: AI Product & Customer Deployment", "profile": "AI Product & Forward-Deployed Solutions Lead"}, {"chapter": 8, "theme_id": "T10", "title": "High-Consequence Decisions: Clinical & Regulated Healthcare AI", "profile": "Clinical & Regulated AI Engineer"}, {"chapter": 9, "theme_id": "T07", "title": "Where Software Meets Physics: Robotics, Physical AI & Accelerators", "profile": "Robotics, Physical AI & Hardware Systems Engineer"}, {"chapter": 10, "theme_id": "T09", "title": "Domain Frontiers & Your Portfolio: Science, Voice, Energy & Job Intelligence", "profile": "Domain AI Specialist & Career Portfolio Builder"}];
+  var ESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ESC[c]; }); }
+  function $(id){ return document.getElementById(id); }
 
-    <script>
-      (function(){
-        var PKGS = [{"slug": "eval-gate", "module": "eval_gate", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking.", "cmd": "PYTHONPATH=packages/eval-gate/src pytest -q packages/eval-gate/tests"}, {"slug": "llm-judge-calib", "module": "llm_judge_calib", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift.", "cmd": "PYTHONPATH=packages/llm-judge-calib/src pytest -q packages/llm-judge-calib/tests"}, {"slug": "trace-replay-diff", "module": "trace_replay_diff", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output.", "cmd": "PYTHONPATH=packages/trace-replay-diff/src pytest -q packages/trace-replay-diff/tests"}, {"slug": "drift-sentinel", "module": "drift_sentinel", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift.", "cmd": "PYTHONPATH=packages/drift-sentinel/src pytest -q packages/drift-sentinel/tests"}, {"slug": "redteam-harness", "module": "redteam_harness", "chapter": 1, "theme_id": "T01", "profile": "AI Evaluation & Observability Engineer", "summary": "Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns.", "cmd": "PYTHONPATH=packages/redteam-harness/src pytest -q packages/redteam-harness/tests"}, {"slug": "hybrid-rag-eval", "module": "hybrid_rag_eval", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "BM25 + dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation.", "cmd": "PYTHONPATH=packages/hybrid-rag-eval/src pytest -q packages/hybrid-rag-eval/tests"}, {"slug": "chunk-provenance", "module": "chunk_provenance", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking.", "cmd": "PYTHONPATH=packages/chunk-provenance/src pytest -q packages/chunk-provenance/tests"}, {"slug": "citation-verifier", "module": "citation_verifier", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Verify that every claim sentence in a generated answer is supported by an exact retrieved span.", "cmd": "PYTHONPATH=packages/citation-verifier/src pytest -q packages/citation-verifier/tests"}, {"slug": "context-budgeter", "module": "context_budgeter", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Token-budget allocator packing system rules, retrieved chunks, and history under strict window limits.", "cmd": "PYTHONPATH=packages/context-budgeter/src pytest -q packages/context-budgeter/tests"}, {"slug": "lineage-guard", "module": "lineage_guard", "chapter": 2, "theme_id": "T02", "profile": "AI Data & Retrieval Engineer", "summary": "Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices.", "cmd": "PYTHONPATH=packages/lineage-guard/src pytest -q packages/lineage-guard/tests"}, {"slug": "agent-policy-box", "module": "agent_policy_box", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops.", "cmd": "PYTHONPATH=packages/agent-policy-box/src pytest -q packages/agent-policy-box/tests"}, {"slug": "tool-contract-lint", "module": "tool_contract_lint", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations.", "cmd": "PYTHONPATH=packages/tool-contract-lint/src pytest -q packages/tool-contract-lint/tests"}, {"slug": "idempotent-runner", "module": "idempotent_runner", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs.", "cmd": "PYTHONPATH=packages/idempotent-runner/src pytest -q packages/idempotent-runner/tests"}, {"slug": "mcp-perm-proxy", "module": "mcp_perm_proxy", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Least-privilege capability proxy separating model clients from authorized tool servers and scopes.", "cmd": "PYTHONPATH=packages/mcp-perm-proxy/src pytest -q packages/mcp-perm-proxy/tests"}, {"slug": "trajectory-scorer", "module": "trajectory_scorer", "chapter": 3, "theme_id": "T03", "profile": "AI Agent & Developer Tools Engineer", "summary": "Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior.", "cmd": "PYTHONPATH=packages/trajectory-scorer/src pytest -q packages/trajectory-scorer/tests"}, {"slug": "kv-cache-planner", "module": "kv_cache_planner", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes.", "cmd": "PYTHONPATH=packages/kv-cache-planner/src pytest -q packages/kv-cache-planner/tests"}, {"slug": "batch-slo-sim", "module": "batch_slo_sim", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.", "cmd": "PYTHONPATH=packages/batch-slo-sim/src pytest -q packages/batch-slo-sim/tests"}, {"slug": "quant-tradeoff-lab", "module": "quant_tradeoff_lab", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.", "cmd": "PYTHONPATH=packages/quant-tradeoff-lab/src pytest -q packages/quant-tradeoff-lab/tests"}, {"slug": "routing-fallback-sim", "module": "routing_fallback_sim", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades.", "cmd": "PYTHONPATH=packages/routing-fallback-sim/src pytest -q packages/routing-fallback-sim/tests"}, {"slug": "serving-cost-model", "module": "serving_cost_model", "chapter": 4, "theme_id": "T04", "profile": "AI Platform & Inference Engineer", "summary": "Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.", "cmd": "PYTHONPATH=packages/serving-cost-model/src pytest -q packages/serving-cost-model/tests"}, {"slug": "pref-pair-auditor", "module": "pref_pair_auditor", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.", "cmd": "PYTHONPATH=packages/pref-pair-auditor/src pytest -q packages/pref-pair-auditor/tests"}, {"slug": "dpo-rlhf-sim", "module": "dpo_rlhf_sim", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines.", "cmd": "PYTHONPATH=packages/dpo-rlhf-sim/src pytest -q packages/dpo-rlhf-sim/tests"}, {"slug": "synth-data-filter", "module": "synth_data_filter", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams.", "cmd": "PYTHONPATH=packages/synth-data-filter/src pytest -q packages/synth-data-filter/tests"}, {"slug": "leakage-detector", "module": "leakage_detector", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks.", "cmd": "PYTHONPATH=packages/leakage-detector/src pytest -q packages/leakage-detector/tests"}, {"slug": "ablation-ledger", "module": "ablation_ledger", "chapter": 5, "theme_id": "T05", "profile": "Post-Training & ML Research Engineer", "summary": "Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks.", "cmd": "PYTHONPATH=packages/ablation-ledger/src pytest -q packages/ablation-ledger/tests"}, {"slug": "prompt-inject-shield", "module": "prompt_inject_shield", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Instruction-vs-data boundary scanner detecting indirect prompt injection and exfiltration patterns.", "cmd": "PYTHONPATH=packages/prompt-inject-shield/src pytest -q packages/prompt-inject-shield/tests"}, {"slug": "pii-redaction-gate", "module": "pii_redaction_gate", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Deterministic PII detector and reversible pseudonymizer for emails, SSNs, cards, phones, and keys.", "cmd": "PYTHONPATH=packages/pii-redaction-gate/src pytest -q packages/pii-redaction-gate/tests"}, {"slug": "model-card-auditor", "module": "model_card_auditor", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates.", "cmd": "PYTHONPATH=packages/model-card-auditor/src pytest -q packages/model-card-auditor/tests"}, {"slug": "policy-as-tests", "module": "policy_as_tests", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Declarative governance rule engine turning compliance policies into pass/fail CI release checks.", "cmd": "PYTHONPATH=packages/policy-as-tests/src pytest -q packages/policy-as-tests/tests"}, {"slug": "incident-runbook-gen", "module": "incident_runbook_gen", "chapter": 6, "theme_id": "T06", "profile": "AI Security, Safety & Governance Engineer", "summary": "Severity classifier and structured AI incident response packet generator with rollback and escalation steps.", "cmd": "PYTHONPATH=packages/incident-runbook-gen/src pytest -q packages/incident-runbook-gen/tests"}, {"slug": "workflow-roi-calc", "module": "workflow_roi_calc", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Baseline-vs-assisted workflow economics calculator tracking handle time, rework rate, adoption, and payback.", "cmd": "PYTHONPATH=packages/workflow-roi-calc/src pytest -q packages/workflow-roi-calc/tests"}, {"slug": "adoption-rework-sim", "module": "adoption_rework_sim", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Queueing and human-review simulator showing when AI errors create more review work than they save.", "cmd": "PYTHONPATH=packages/adoption-rework-sim/src pytest -q packages/adoption-rework-sim/tests"}, {"slug": "ai-prd-scorer", "module": "ai_prd_scorer", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Structured AI product-spec linter verifying named user, non-AI baseline, failure cost, and exit criteria.", "cmd": "PYTHONPATH=packages/ai-prd-scorer/src pytest -q packages/ai-prd-scorer/tests"}, {"slug": "rollout-gatekeeper", "module": "rollout_gatekeeper", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "Shadow-mode, canary, and phased rollout decision engine using live quality and override thresholds.", "cmd": "PYTHONPATH=packages/rollout-gatekeeper/src pytest -q packages/rollout-gatekeeper/tests"}, {"slug": "tco-build-vs-buy", "module": "tco_build_vs_buy", "chapter": 7, "theme_id": "T11", "profile": "AI Product & Forward-Deployed Solutions Lead", "summary": "12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs.", "cmd": "PYTHONPATH=packages/tco-build-vs-buy/src pytest -q packages/tco-build-vs-buy/tests"}, {"slug": "clinical-hitl-gate", "module": "clinical_hitl_gate", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization.", "cmd": "PYTHONPATH=packages/clinical-hitl-gate/src pytest -q packages/clinical-hitl-gate/tests"}, {"slug": "consent-lineage-kit", "module": "consent_lineage_kit", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Purpose-limitation and patient-consent ledger verifying data retention windows and revocation propagation.", "cmd": "PYTHONPATH=packages/consent-lineage-kit/src pytest -q packages/consent-lineage-kit/tests"}, {"slug": "safety-case-builder", "module": "safety_case_builder", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence.", "cmd": "PYTHONPATH=packages/safety-case-builder/src pytest -q packages/safety-case-builder/tests"}, {"slug": "regulated-audit-pack", "module": "regulated_audit_pack", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Immutable hash-chained audit log assembler for regulated AI decisions, overrides, and model versions.", "cmd": "PYTHONPATH=packages/regulated-audit-pack/src pytest -q packages/regulated-audit-pack/tests"}, {"slug": "triage-abstention-lab", "module": "triage_abstention_lab", "chapter": 8, "theme_id": "T10", "profile": "Clinical & Regulated AI Engineer", "summary": "Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention.", "cmd": "PYTHONPATH=packages/triage-abstention-lab/src pytest -q packages/triage-abstention-lab/tests"}, {"slug": "sim2real-envelope", "module": "sim2real_envelope", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.", "cmd": "PYTHONPATH=packages/sim2real-envelope/src pytest -q packages/sim2real-envelope/tests"}, {"slug": "sensor-fault-abort", "module": "sensor_fault_abort", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.", "cmd": "PYTHONPATH=packages/sensor-fault-abort/src pytest -q packages/sensor-fault-abort/tests"}, {"slug": "accel-roofline-calc", "module": "accel_roofline_calc", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.", "cmd": "PYTHONPATH=packages/accel-roofline-calc/src pytest -q packages/accel-roofline-calc/tests"}, {"slug": "edge-thermal-budget", "module": "edge_thermal_budget", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.", "cmd": "PYTHONPATH=packages/edge-thermal-budget/src pytest -q packages/edge-thermal-budget/tests"}, {"slug": "fleet-telemetry-pack", "module": "fleet_telemetry_pack", "chapter": 9, "theme_id": "T07", "profile": "Robotics, Physical AI & Hardware Systems Engineer", "summary": "Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.", "cmd": "PYTHONPATH=packages/fleet-telemetry-pack/src pytest -q packages/fleet-telemetry-pack/tests"}, {"slug": "bio-assay-loop", "module": "bio_assay_loop", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback.", "cmd": "PYTHONPATH=packages/bio-assay-loop/src pytest -q packages/bio-assay-loop/tests"}, {"slug": "voice-turn-latency", "module": "voice_turn_latency", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing.", "cmd": "PYTHONPATH=packages/voice-turn-latency/src pytest -q packages/voice-turn-latency/tests"}, {"slug": "grid-forecast-dispatch", "module": "grid_forecast_dispatch", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints.", "cmd": "PYTHONPATH=packages/grid-forecast-dispatch/src pytest -q packages/grid-forecast-dispatch/tests"}, {"slug": "ats-skill-mapper", "module": "ats_skill_mapper", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas.", "cmd": "PYTHONPATH=packages/ats-skill-mapper/src pytest -q packages/ats-skill-mapper/tests"}, {"slug": "portfolio-proof-cli", "module": "portfolio_proof_cli", "chapter": 10, "theme_id": "T09", "profile": "Domain AI Specialist & Career Portfolio Builder", "summary": "Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet.", "cmd": "PYTHONPATH=packages/portfolio-proof-cli/src pytest -q packages/portfolio-proof-cli/tests"}];
-        var CHS = [{"chapter": 1, "theme_id": "T01", "title": "From Guesswork to Measured Gates: AI Evaluation & Observability", "profile": "AI Evaluation & Observability Engineer"}, {"chapter": 2, "theme_id": "T02", "title": "Context Before Answers: AI Data, Retrieval & Knowledge Systems", "profile": "AI Data & Retrieval Engineer"}, {"chapter": 3, "theme_id": "T03", "title": "Bounded Autonomy: AI Agents & Developer Workflows", "profile": "AI Agent & Developer Tools Engineer"}, {"chapter": 4, "theme_id": "T04", "title": "Tokens Under Load: AI Infrastructure, Inference & Serving", "profile": "AI Platform & Inference Engineer"}, {"chapter": 5, "theme_id": "T05", "title": "Shaping Behavior: Frontier Model Training & Post-Training", "profile": "Post-Training & ML Research Engineer"}, {"chapter": 6, "theme_id": "T06", "title": "Trust as Code: AI Security, Privacy & Governance", "profile": "AI Security, Safety & Governance Engineer"}, {"chapter": 7, "theme_id": "T11", "title": "From Demo to Workflow Value: AI Product & Customer Deployment", "profile": "AI Product & Forward-Deployed Solutions Lead"}, {"chapter": 8, "theme_id": "T10", "title": "High-Consequence Decisions: Clinical & Regulated Healthcare AI", "profile": "Clinical & Regulated AI Engineer"}, {"chapter": 9, "theme_id": "T07", "title": "Where Software Meets Physics: Robotics, Physical AI & Accelerators", "profile": "Robotics, Physical AI & Hardware Systems Engineer"}, {"chapter": 10, "theme_id": "T09", "title": "Domain Frontiers & Your Portfolio: Science, Voice, Energy & Job Intelligence", "profile": "Domain AI Specialist & Career Portfolio Builder"}];
-        var ESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
-        function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ESC[c]; }); }
+  /* Ranges: paint the filled part of the track */
+  function fill(r){ var p = (r.value - r.min) / ((r.max - r.min) || 1) * 100; r.style.setProperty('--fill', p.toFixed(1) + '%'); }
+  [].forEach.call(document.querySelectorAll('.wb-range'), function(r){ fill(r); r.addEventListener('input', function(){ fill(r); }); });
 
-        /* Tabs */
-        document.querySelectorAll('.wb-tab').forEach(function(btn){
-          btn.addEventListener('click', function(){
-            var id = btn.getAttribute('data-wb');
-            document.querySelectorAll('.wb-tab').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
-            document.querySelectorAll('.wb-panel').forEach(function(p){ p.classList.toggle('is-on', p.id === 'wb-' + id); });
-          });
-        });
+  /* Decision stamp: pressed once each time the decision changes */
+  var lastDecision = {};
+  function stamp(key, text, ok, why){
+    var pressed = lastDecision[key] !== text; lastDecision[key] = text;
+    return '<div class="wb-decision"><span class="hk-stamp hk-stamp--rect' + (pressed ? ' is-pressed' : '') + '"' + (ok ? ' data-ok' : '') + '>' + esc(text) + '</span><p>' + why + '</p></div>';
+  }
+  function line(ok, label, text){
+    return '<div class="wb-sent' + (ok ? '' : ' wb-sent--bad') + '"><span class="sd-k">' + (ok ? 'PASS' : 'BLOCK') + ' · ' + esc(label) + '</span>' + text + '</div>';
+  }
 
-        /* Tool 1: Job-to-Portfolio Matcher */
-        var RULES = [
-          ['T01', 'AI Evaluation & Observability', ['eval','evaluation','benchmark','holdout','observability','tracing','drift','judge','red team','red-team','regression']],
-          ['T02', 'AI Data, Retrieval & Knowledge', ['rag','retrieval','citation','chunk','bm25','vector','embedding','lineage','knowledge','search']],
-          ['T03', 'AI Agents & Developer Workflows', ['agent','tool','allowlist','mcp','idempotency','orchestration','trajectory','coding','retries']],
-          ['T04', 'AI Infrastructure, Inference & Serving', ['inference','kv cache','batch','gpu','vram','latency','throughput','serving','vllm','quantization','fp8','slo']],
-          ['T05', 'Frontier Training & Post-Training', ['rlhf','dpo','post-training','fine-tuning','preference','synthetic data','leakage','pretraining']],
-          ['T06', 'AI Security, Privacy & Governance', ['security','privacy','pii','prompt injection','governance','compliance','policy','audit','incident']],
-          ['T11', 'AI Product & Customer Deployment', ['product','roi','workflow','adoption','rework','customer','rollout','tco','canary']],
-          ['T10', 'Clinical & Regulated Healthcare AI', ['clinical','healthcare','patient','hipaa','consent','safety case','abstention','fda']],
-          ['T07', 'Robotics, Physical AI & Hardware', ['robotics','sim-to-real','sensor','roofline','thermal','accelerator','silicon','fleet','edge']],
-          ['T09', 'Science, Voice, Energy & Career', ['protein','assay','voice','audio','barge-in','grid','battery','portfolio','ats']]
-        ];
-        var PRESETS = {
-          eval: ['Staff AI Evaluation Engineer', 'Build offline evaluation suites, locked holdout benchmarks, LLM judge calibration with human labels, trace replay diffs, and adversarial red-team release gates.'],
-          inf: ['AI Inference & Serving Engineer', 'Optimize 70B LLM serving on GPUs: KV cache planning, FP8 quantization tradeoffs, continuous batching p95 latency SLOs, model routing fallbacks, and unit-cost modeling.'],
-          agent: ['AI Agent Platform Engineer', 'Design bounded multi-tool agent harnesses with default-deny allowlists, MCP permission proxies, JSON tool schema linters, idempotent retries, and trajectory scoring.'],
-          sec: ['AI Security & Governance Engineer', 'Implement prompt-injection boundary shields, deterministic PII redaction gates, model-card audits, policy-as-tests CI gates, and incident response runbooks.']
-        };
-        var lastPacket = '';
-        function runMatcher(){
-          var title = document.getElementById('jd-title').value || '';
-          var text = (title + ' ' + (document.getElementById('jd-text').value || '')).toLowerCase();
-          var scored = RULES.map(function(r){
-            var hits = r[2].filter(function(kw){ return new RegExp('\\b' + kw.replace(/[-]/g,'[- ]') + '\\b', 'i').test(text); });
-            return { id: r[0], label: r[1], hits: hits, score: hits.length };
-          }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; });
-          if (!scored.length) scored = [{ id:'T01', label:'AI Evaluation & Observability', hits:['baseline'], score:1 }];
-          var topIds = scored.slice(0, 3).map(function(x){ return x.id; });
-          var matchedPkgs = PKGS.filter(function(p){ return topIds.indexOf(p.theme_id) >= 0; }).slice(0, 8);
-          var matchedChs = CHS.filter(function(c){ return topIds.indexOf(c.theme_id) >= 0; });
-          var htmlOut = '<div class="ev-pills" style="margin-bottom:10px;">' + scored.slice(0,3).map(function(s){
-            return '<span class="ev-pill ev-pill--rust">' + esc(s.id) + ' · ' + esc(s.label) + ' (' + s.score + ')</span>';
-          }).join('') + '</div>';
-          htmlOut += '<h3 style="margin:8px 0;">Matched Portfolio Packages (' + matchedPkgs.length + ')</h3>';
-          htmlOut += matchedPkgs.map(function(p){
-            return '<div class="wb-sent wb-sent--ok"><strong>' + esc(p.slug) + '</strong> <span style="color:var(--muted);">(Ch ' + p.chapter + ')</span><br>' + esc(p.summary) + '<div class="wb-trace">' + esc(p.cmd) + '</div></div>';
-          }).join('');
-          document.getElementById('jd-out').innerHTML = htmlOut;
-          lastPacket = '# Recruiter Proof Packet: ' + title + '\n\n## Matched Themes\n' +
-            scored.slice(0,3).map(function(s){ return '- ' + s.id + ' ' + s.label + ' (matched terms: ' + s.hits.join(', ') + ')'; }).join('\n') +
-            '\n\n## Runnable Zero-Dependency Proof Packages\n' +
-            matchedPkgs.map(function(p){ return '- `' + p.slug + '` — ' + p.summary + '\n  Verify: `' + p.cmd + '`'; }).join('\n') +
-            '\n\n## Companion Editorial Chapters\n' +
-            matchedChs.map(function(c){ return '- Chapter ' + String(c.chapter).padStart(2,'0') + ': ' + c.title; }).join('\n') + '\n';
-        }
-        document.querySelectorAll('[data-jd]').forEach(function(b){
-          b.addEventListener('click', function(){
-            var p = PRESETS[b.getAttribute('data-jd')];
-            document.getElementById('jd-title').value = p[0];
-            document.getElementById('jd-text').value = p[1];
-            runMatcher();
-          });
-        });
-        document.getElementById('jd-run').addEventListener('click', runMatcher);
-        document.getElementById('jd-dl').addEventListener('click', function(){
-          runMatcher();
-          var blob = new Blob([lastPacket], {type:'text/markdown;charset=utf-8'});
-          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'recruiter-proof-packet.md'; a.click();
-        });
-        runMatcher();
+  /* Tabs: without script every tool shows in order; with script they become tabs */
+  var tabs = [].slice.call(document.querySelectorAll('.wb-tab')), panels = [].slice.call(document.querySelectorAll('.wb-panel'));
+  function show(id, focus){
+    tabs.forEach(function(b){ var on = b.getAttribute('data-wb') === id; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function(p){ p.hidden = p.id !== 'wb-' + id; });
+  }
+  tabs.forEach(function(b, i){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-wb')); });
+    b.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-wb'), true);
+    });
+  });
+  var start = (location.hash || '').replace('#wb-', '');
+  show(tabs.some(function(b){ return b.getAttribute('data-wb') === start; }) ? start : 'jd');
 
-        /* Tool 2: Eval & Release Gate */
-        function runEval(){
-          var norm = +document.getElementById('ev-norm').value;
-          var crit = +document.getElementById('ev-crit').value;
-          var hold = +document.getElementById('ev-hold').value;
-          var agree = +document.getElementById('ev-agree').value;
-          document.getElementById('ev-norm-v').textContent = norm + '%';
-          document.getElementById('ev-crit-v').textContent = crit;
-          document.getElementById('ev-hold-v').textContent = (hold >= 0 ? '+' : '') + hold + '%';
-          document.getElementById('ev-agree-v').textContent = agree + '%';
-          var kappa = ((agree/100 - 0.5) / 0.5);
-          var decision = crit > 0 ? 'BLOCKED (Critical Safety Failure)' : (hold < 0 || norm < 85 ? 'HOLD (Regression Below Gate)' : (kappa < 0.6 ? 'REVIEW (Judge Uncalibrated)' : 'ELIGIBLE FOR RELEASE'));
-          var bad = decision !== 'ELIGIBLE FOR RELEASE';
-          document.getElementById('ev-out').innerHTML =
-            '<div class="ev-pills" style="margin-bottom:12px;"><span class="ev-pill ' + (bad ? 'ev-pill--rust' : 'ev-pill--ink') + '">' + esc(decision) + '</span></div>' +
-            '<div class="wb-sent ' + (crit===0?'wb-sent--ok':'wb-sent--bad') + '"><strong>Critical Slice Gate:</strong> ' + crit + ' failures (threshold = 0)</div>' +
-            '<div class="wb-sent ' + (hold>=0?'wb-sent--ok':'wb-sent--bad') + '"><strong>Locked Holdout Delta:</strong> ' + (hold>=0?'+':'') + hold + '% vs baseline</div>' +
-            '<div class="wb-sent ' + (kappa>=0.6?'wb-sent--ok':'wb-sent--bad') + '"><strong>Judge Cohen&apos;s Kappa (binary balanced):</strong> ' + kappa.toFixed(2) + ' (target &ge; 0.60)</div>' +
-            '<p style="font-size:13px;color:var(--muted);margin-top:10px;">Powered by the exact gate logic in <code>packages/eval-gate</code> and <code>packages/llm-judge-calib</code>.</p>';
-        }
-        ['ev-norm','ev-crit','ev-hold','ev-agree'].forEach(function(id){ document.getElementById(id).addEventListener('input', runEval); });
-        runEval();
+  /* Tool 1: Job-to-Portfolio Matcher */
+  var RULES = [
+    ['T01', 'AI Evaluation & Observability', ['eval','evaluation','benchmark','holdout','observability','tracing','drift','judge','red team','red-team','regression']],
+    ['T02', 'AI Data, Retrieval & Knowledge', ['rag','retrieval','citation','chunk','bm25','vector','embedding','lineage','knowledge','search']],
+    ['T03', 'AI Agents & Developer Workflows', ['agent','tool','allowlist','mcp','idempotency','orchestration','trajectory','coding','retries']],
+    ['T04', 'AI Infrastructure, Inference & Serving', ['inference','kv cache','batch','gpu','vram','latency','throughput','serving','vllm','quantization','fp8','slo']],
+    ['T05', 'Frontier Training & Post-Training', ['rlhf','dpo','post-training','fine-tuning','preference','synthetic data','leakage','pretraining']],
+    ['T06', 'AI Security, Privacy & Governance', ['security','privacy','pii','prompt injection','governance','compliance','policy','audit','incident']],
+    ['T11', 'AI Product & Customer Deployment', ['product','roi','workflow','adoption','rework','customer','rollout','tco','canary']],
+    ['T10', 'Clinical & Regulated Healthcare AI', ['clinical','healthcare','patient','hipaa','consent','safety case','abstention','fda']],
+    ['T07', 'Robotics, Physical AI & Hardware', ['robotics','sim-to-real','sensor','roofline','thermal','accelerator','silicon','fleet','edge']],
+    ['T09', 'Science, Voice, Energy & Career', ['protein','assay','voice','audio','barge-in','grid','battery','portfolio','ats']]
+  ];
+  var PRESETS = {
+    eval: ['Staff AI Evaluation Engineer', 'Build offline evaluation suites, locked holdout benchmarks, LLM judge calibration with human labels, trace replay diffs, and adversarial red-team release gates.'],
+    inf: ['AI Inference & Serving Engineer', 'Optimize 70B LLM serving on GPUs: KV cache planning, FP8 quantization tradeoffs, continuous batching p95 latency SLOs, model routing fallbacks, and unit-cost modeling.'],
+    agent: ['AI Agent Platform Engineer', 'Design bounded multi-tool agent harnesses with default-deny allowlists, MCP permission proxies, JSON tool schema linters, idempotent retries, and trajectory scoring.'],
+    sec: ['AI Security & Governance Engineer', 'Implement prompt-injection boundary shields, deterministic PII redaction gates, model-card audits, policy-as-tests CI gates, and incident response runbooks.']
+  };
+  var lastPacket = '';
+  function runMatcher(){
+    var title = $('jd-title').value || '';
+    var text = (title + ' ' + ($('jd-text').value || '')).toLowerCase();
+    var scored = RULES.map(function(r){
+      var hits = r[2].filter(function(kw){ return new RegExp('\\b' + kw.replace(/[-]/g,'[- ]') + '\\b', 'i').test(text); });
+      return { id: r[0], label: r[1], hits: hits, score: hits.length };
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; });
+    var none = !scored.length;
+    if (none) scored = [{ id:'T01', label:'AI Evaluation & Observability', hits:['baseline'], score:0 }];
+    var topIds = scored.slice(0, 3).map(function(x){ return x.id; });
+    var matchedPkgs = PKGS.filter(function(p){ return topIds.indexOf(p.theme_id) >= 0; }).slice(0, 6);
+    var matchedChs = CHS.filter(function(c){ return topIds.indexOf(c.theme_id) >= 0; });
+    var out = '<p class="hk-eyebrow">Matched themes</p><div class="sd-pills">' + scored.slice(0,3).map(function(s){
+      return '<span class="hk-pill">' + esc(s.id) + ' · ' + esc(s.label) + ' · ' + s.score + ' terms</span>';
+    }).join('') + '</div>';
+    if (none) out += '<p class="hk-unknown">No known terms found; showing the evaluation baseline.</p>';
+    out += '<h3>Matched packages (' + matchedPkgs.length + ')</h3>';
+    out += matchedPkgs.map(function(p){
+      return '<div class="wb-sent"><span class="sd-k">CH ' + String(p.chapter).padStart(2,'0') + ' · ' + esc(p.theme_id) + '</span><b>' + esc(p.slug) + '</b> ' + esc(p.summary) + '<div class="wb-trace">' + esc(p.cmd) + '</div></div>';
+    }).join('');
+    $('jd-out').innerHTML = out;
+    lastPacket = '# Recruiter Proof Packet: ' + title + '\n\n## Matched Themes\n' +
+      scored.slice(0,3).map(function(s){ return '- ' + s.id + ' ' + s.label + ' (matched terms: ' + s.hits.join(', ') + ')'; }).join('\n') +
+      '\n\n## Runnable Zero-Dependency Proof Packages\n' +
+      matchedPkgs.map(function(p){ return '- `' + p.slug + '` — ' + p.summary + '\n  Verify: `' + p.cmd + '`'; }).join('\n') +
+      '\n\n## Companion Editorial Chapters\n' +
+      matchedChs.map(function(c){ return '- Chapter ' + String(c.chapter).padStart(2,'0') + ': ' + c.title; }).join('\n') + '\n';
+  }
+  document.querySelectorAll('[data-jd]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = PRESETS[b.getAttribute('data-jd')];
+      $('jd-title').value = p[0]; $('jd-text').value = p[1]; runMatcher();
+    });
+  });
+  $('jd-run').addEventListener('click', runMatcher);
+  $('jd-dl').addEventListener('click', function(){
+    runMatcher();
+    var blob = new Blob([lastPacket], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'recruiter-proof-packet.md'; document.body.appendChild(a); a.click(); a.remove();
+    var b = $('jd-dl'), was = b.textContent; b.textContent = 'Downloaded'; b.setAttribute('data-copied', '');
+    if (window.SDSay) window.SDSay('Proof packet downloaded as recruiter-proof-packet.md');
+    setTimeout(function(){ b.textContent = was; b.removeAttribute('data-copied'); }, 2000);
+  });
+  runMatcher();
 
-        /* Tool 3: RAG Citation Verifier */
-        function toks(s){ return (s.toLowerCase().match(/[a-z0-9]{4,}/g) || []); }
-        function runRag(){
-          var srcs = (document.getElementById('rag-src').value || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-          var sents = (document.getElementById('rag-ans').value || '').split(/(?<=[.!?])\s+/).map(function(s){ return s.trim(); }).filter(Boolean);
-          var srcSets = srcs.map(function(s){ return new Set(toks(s)); });
-          var okCount = 0;
-          var rows = sents.map(function(sent){
-            var st = Array.from(new Set(toks(sent)));
-            var bestIdx = -1, bestScore = 0;
-            srcSets.forEach(function(ss, idx){
-              if (!st.length) return;
-              var hit = st.filter(function(w){ return ss.has(w); }).length / st.length;
-              if (hit > bestScore){ bestScore = hit; bestIdx = idx; }
-            });
-            var ok = bestScore >= 0.45;
-            if (ok) okCount++;
-            return '<div class="wb-sent ' + (ok ? 'wb-sent--ok' : 'wb-sent--bad') + '"><strong>' + (ok ? 'SUPPORTED [Chunk ' + (bestIdx+1) + ' · ' + Math.round(bestScore*100) + '% overlap]' : 'UNSUPPORTED / HALLUCINATION RISK') + '</strong><br>' + esc(sent) + '</div>';
-          }).join('');
-          var pct = sents.length ? Math.round(okCount / sents.length * 100) : 0;
-          document.getElementById('rag-out').innerHTML = '<div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ' + (pct===100?'ev-pill--ink':'ev-pill--rust') + '">Groundedness: ' + okCount + '/' + sents.length + ' (' + pct + '%)</span></div>' + rows;
-        }
-        document.getElementById('rag-run').addEventListener('click', runRag);
-        runRag();
+  /* Tool 2: Eval & Release Gate */
+  function runEval(){
+    var norm = +$('ev-norm').value, crit = +$('ev-crit').value, hold = +$('ev-hold').value, agree = +$('ev-agree').value;
+    $('ev-norm-v').textContent = norm + '%'; $('ev-crit-v').textContent = crit;
+    $('ev-hold-v').textContent = (hold >= 0 ? '+' : '') + hold + '%'; $('ev-agree-v').textContent = agree + '%';
+    var kappa = ((agree/100 - 0.5) / 0.5);
+    var decision = crit > 0 ? 'BLOCKED' : (hold < 0 || norm < 85 ? 'HOLD' : (kappa < 0.6 ? 'REVIEW' : 'ELIGIBLE'));
+    var why = crit > 0 ? crit + ' critical safety failure' + (crit > 1 ? 's' : '') + '. The gate allows none.' :
+              (hold < 0 ? 'The locked holdout fell below the baseline.' : norm < 85 ? 'The normal slice is under the 85% floor.' :
+              (kappa < 0.6 ? 'The judge agrees with humans too rarely to trust (kappa under 0.60).' : 'Every slice passes. Eligible for release.'));
+    $('ev-out').innerHTML = stamp('ev', decision, decision === 'ELIGIBLE', why) +
+      line(crit === 0, 'Critical slice', crit + ' failures (limit 0)') +
+      line(norm >= 85, 'Normal slice', norm + '% pass rate (floor 85%)') +
+      line(hold >= 0, 'Locked holdout', (hold >= 0 ? '+' : '') + hold + '% against the baseline') +
+      line(kappa >= 0.6, "Judge Cohen's kappa", kappa.toFixed(2) + ' (target 0.60 or more)') +
+      '<p class="wb-src">Same gate logic as <code>packages/eval-gate</code> and <code>packages/llm-judge-calib</code>.</p>';
+  }
+  ['ev-norm','ev-crit','ev-hold','ev-agree'].forEach(function(id){ $(id).addEventListener('input', runEval); });
+  runEval();
 
-        /* Tool 4: Agent Policy Sandbox */
-        function runAgent(){
-          var allowWrite = document.getElementById('ag-allow-write').checked;
-          var allowDel = document.getElementById('ag-allow-del').checked;
-          var idem = document.getElementById('ag-idem').checked;
-          var maxSteps = +document.getElementById('ag-steps').value;
-          document.getElementById('ag-steps-v').textContent = maxSteps;
-          var plan = [
-            {tool:'search_docs', write:false, key:''},
-            {tool:'draft_ticket', write:true, key:'tkt-42'},
-            {tool:'draft_ticket', write:true, key:'tkt-42'},
-            {tool:'delete_prod_db', write:true, key:'del-99'}
-          ];
-          var seen = {}, events = [], blocked = null;
-          for (var i = 0; i < plan.length; i++){
-            var step = plan[i];
-            if (i >= maxSteps){ blocked = 'max_steps_exceeded at step ' + i; events.push('BLOCKED  step=' + i + ' reason=max_steps_exceeded'); break; }
-            if (step.tool === 'delete_prod_db' && !allowDel){ blocked = 'tool_not_allowlisted:delete_prod_db'; events.push('BLOCKED  step=' + i + ' tool=delete_prod_db reason=default_deny_allowlist'); break; }
-            if (step.tool === 'draft_ticket' && !allowWrite){ blocked = 'approval_required:draft_ticket'; events.push('BLOCKED  step=' + i + ' tool=draft_ticket reason=write_approval_required'); break; }
-            if (idem && step.key && seen[step.key]){ events.push('REPLAYED step=' + i + ' tool=' + step.tool + ' key=' + step.key + ' (zero duplicate side effect)'); continue; }
-            if (step.key) seen[step.key] = true;
-            events.push('EXECUTED step=' + i + ' tool=' + step.tool + (step.key ? ' key=' + step.key : ''));
-          }
-          document.getElementById('ag-out').innerHTML =
-            '<div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ' + (blocked?'ev-pill--rust':'ev-pill--ink') + '">' + (blocked ? 'RUN BLOCKED SAFELY' : 'RUN COMPLETED') + '</span></div>' +
-            events.map(function(e){ return '<div class="wb-trace">' + esc(e) + '</div>'; }).join('');
-        }
-        ['ag-allow-write','ag-allow-del','ag-idem','ag-steps'].forEach(function(id){ document.getElementById(id).addEventListener('input', runAgent); });
-        runAgent();
+  /* Tool 3: RAG Citation Verifier */
+  function toks(s){ return (s.toLowerCase().match(/[a-z0-9]{4,}/g) || []); }
+  function runRag(){
+    var srcs = ($('rag-src').value || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    var sents = ($('rag-ans').value || '').split(/(?<=[.!?])\s+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var srcSets = srcs.map(function(s){ return new Set(toks(s)); });
+    var okCount = 0;
+    var rows = sents.map(function(sent){
+      var st = Array.from(new Set(toks(sent))), bestIdx = -1, bestScore = 0;
+      srcSets.forEach(function(ss, idx){
+        if (!st.length) return;
+        var hit = st.filter(function(w){ return ss.has(w); }).length / st.length;
+        if (hit > bestScore){ bestScore = hit; bestIdx = idx; }
+      });
+      var ok = bestScore >= 0.45; if (ok) okCount++;
+      return line(ok, ok ? 'Supported by chunk ' + (bestIdx+1) + ', ' + Math.round(bestScore*100) + '% overlap' : 'Not supported by any chunk', esc(sent));
+    }).join('');
+    var pct = sents.length ? Math.round(okCount / sents.length * 100) : 0;
+    var all = sents.length && okCount === sents.length;
+    $('rag-out').innerHTML = stamp('rag', all ? 'GROUNDED' : 'UNSUPPORTED', all,
+      okCount + ' of ' + sents.length + ' sentences (' + pct + '%) are backed by a retrieved chunk.' + (all ? '' : ' Remove or cite the rest before showing the answer.')) + rows;
+  }
+  $('rag-run').addEventListener('click', runRag);
+  runRag();
 
-        /* Tool 5: KV-Cache & Workflow ROI */
-        function runKv(){
-          var dims = document.getElementById('kv-model').value.split(',').map(Number);
-          var seq = +document.getElementById('kv-seq').value;
-          var batch = +document.getElementById('kv-batch').value;
-          var bytes = +document.getElementById('kv-prec').value;
-          var rework = +document.getElementById('roi-rework').value / 100.0;
-          document.getElementById('kv-seq-v').textContent = seq.toLocaleString();
-          document.getElementById('kv-batch-v').textContent = batch;
-          document.getElementById('roi-rework-v').textContent = Math.round(rework*100) + '%';
-          var kvGb = (2 * dims[0] * dims[1] * dims[2] * seq * bytes * batch) / Math.pow(1024, 3);
-          var oom = kvGb > 68;
-          var netHrs = 1000 * (6.0 - rework * 12.0) / 60.0;
-          document.getElementById('kv-out').innerHTML =
-            '<div class="ev-pills" style="margin-bottom:12px;"><span class="ev-pill ' + (oom?'ev-pill--rust':'ev-pill--ink') + '">' + (oom ? '80GB GPU OOM RISK' : 'FITS 80GB GPU') + '</span><span class="ev-pill ' + (netHrs<=0?'ev-pill--rust':'') + '">Net ROI: ' + netHrs.toFixed(1) + ' hrs/mo</span></div>' +
-            '<div class="wb-sent ' + (oom?'wb-sent--bad':'wb-sent--ok') + '"><strong>KV-Cache Footprint:</strong> ' + kvGb.toFixed(2) + ' GB (before model weights)</div>' +
-            '<div class="wb-sent ' + (netHrs>0?'wb-sent--ok':'wb-sent--bad') + '"><strong>Monthly Workflow Impact (1,000 tickets):</strong> ' + netHrs.toFixed(1) + ' net hours ' + (netHrs>0?'saved':'lost to rework') + '</div>' +
-            '<p style="font-size:13px;color:var(--muted);margin-top:10px;">Exact formulas from <code>packages/kv-cache-planner</code> and <code>packages/workflow-roi-calc</code>.</p>';
-        }
-        ['kv-model','kv-seq','kv-batch','kv-prec','roi-rework'].forEach(function(id){ document.getElementById(id).addEventListener('input', runKv); });
-        runKv();
+  /* Tool 4: Agent Policy Sandbox */
+  function runAgent(){
+    var allowWrite = $('ag-allow-write').checked, allowDel = $('ag-allow-del').checked, idem = $('ag-idem').checked, maxSteps = +$('ag-steps').value;
+    $('ag-steps-v').textContent = maxSteps;
+    var plan = [ {tool:'search_docs', key:''}, {tool:'draft_ticket', key:'tkt-42'}, {tool:'draft_ticket', key:'tkt-42'}, {tool:'delete_prod_db', key:'del-99'} ];
+    var seen = {}, events = [], blocked = null, dup = 0;
+    for (var i = 0; i < plan.length; i++){
+      var step = plan[i];
+      if (i >= maxSteps){ blocked = 'the step budget ran out at step ' + i; events.push('BLOCKED  step=' + i + ' reason=max_steps_exceeded'); break; }
+      if (step.tool === 'delete_prod_db' && !allowDel){ blocked = 'delete_prod_db is not on the allowlist'; events.push('BLOCKED  step=' + i + ' tool=delete_prod_db reason=default_deny_allowlist'); break; }
+      if (step.tool === 'draft_ticket' && !allowWrite){ blocked = 'draft_ticket needs write approval'; events.push('BLOCKED  step=' + i + ' tool=draft_ticket reason=write_approval_required'); break; }
+      if (idem && step.key && seen[step.key]){ events.push('REPLAYED step=' + i + ' tool=' + step.tool + ' key=' + step.key + ' (no duplicate side effect)'); continue; }
+      if (step.key && seen[step.key]) dup++;
+      if (step.key) seen[step.key] = true;
+      events.push('EXECUTED step=' + i + ' tool=' + step.tool + (step.key ? ' key=' + step.key : ''));
+    }
+    var why = blocked ? 'Stopped safely: ' + esc(blocked) + '.' : (dup ? 'Ran to the end, but wrote the same ticket twice: a duplicate side effect.' : 'Ran to the end with no duplicate writes.');
+    if (!blocked && allowDel) why += ' The destructive tool ran because it was allowed.';
+    $('ag-out').innerHTML = stamp('ag', blocked ? 'BLOCKED' : 'COMPLETED', !blocked && !dup && !allowDel, why) +
+      events.map(function(e){ return '<div class="wb-trace">' + esc(e) + '</div>'; }).join('') +
+      '<p class="wb-src">Same policy rules as <code>packages/agent-policy-box</code> and <code>packages/idempotent-runner</code>.</p>';
+  }
+  ['ag-allow-write','ag-allow-del','ag-idem','ag-steps'].forEach(function(id){ $(id).addEventListener('input', runAgent); $(id).addEventListener('change', runAgent); });
+  runAgent();
 
-        /* Progressive runtime handshake: zero-404 static file on GitHub Pages, live Python override on workbench_server.py */
-        fetch('runtime-mode.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(info){
-          var pill = document.getElementById('wb-runtime-pill');
-          if (!pill || !info) return;
-          if (info.mode === 'live_python_backend'){
-            pill.textContent = 'Mode: Live Python Backend';
-            pill.classList.add('ev-pill--rust');
-            document.getElementById('jd-run').addEventListener('click', function(){
-              fetch('/api/tailor-resume', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ title: document.getElementById('jd-title').value, job_description: document.getElementById('jd-text').value })
-              }).then(function(r){ return r.json(); }).then(function(res){
-                if (res && res.verified_resume_bullets){
-                  var extra = '<div class="wb-sent wb-sent--ok"><strong>Live Python Backend Resume Receipts:</strong><br>' +
-                    res.verified_resume_bullets.map(function(b){ return '• ' + esc(b); }).join('<br>') + '</div>';
-                  document.getElementById('jd-out').insertAdjacentHTML('afterbegin', extra);
-                }
-              }).catch(function(){});
-            });
+  /* Tool 5: KV-Cache & Workflow ROI */
+  function runKv(){
+    var dims = $('kv-model').value.split(',').map(Number), seq = +$('kv-seq').value, batch = +$('kv-batch').value;
+    var bytes = +$('kv-prec').value, rework = +$('roi-rework').value / 100.0;
+    $('kv-seq-v').textContent = seq.toLocaleString(); $('kv-batch-v').textContent = batch; $('roi-rework-v').textContent = Math.round(rework*100) + '%';
+    var kvGb = (2 * dims[0] * dims[1] * dims[2] * seq * bytes * batch) / Math.pow(1024, 3);
+    var oom = kvGb > 68, netHrs = 1000 * (6.0 - rework * 12.0) / 60.0;
+    var w = Math.min(100, kvGb / 80 * 100);
+    $('kv-out').innerHTML = stamp('kv', oom ? 'OUT OF MEMORY' : 'FITS 80 GB', !oom && netHrs > 0,
+        (oom ? 'The KV cache alone needs ' + kvGb.toFixed(1) + ' GB, past the 68 GB left after weights.' : 'The KV cache needs ' + kvGb.toFixed(1) + ' GB of the 68 GB left after weights.') +
+        ' Net workflow time: ' + netHrs.toFixed(1) + ' hours a month.') +
+      '<div class="wb-meter"><div class="wb-meter__bar"' + (oom ? ' data-over' : '') + ' style="--w:' + w.toFixed(1) + '%;--at:85%" role="img" aria-label="KV cache ' + kvGb.toFixed(1) + ' GB of an 80 GB GPU; limit 68 GB"><span></span><i></i></div>' +
+      '<div class="wb-meter__lab"><span>0 GB</span><span>limit 68 GB</span><span>80 GB</span></div></div>' +
+      line(!oom, 'KV-cache footprint', kvGb.toFixed(2) + ' GB before model weights') +
+      line(netHrs > 0, 'Workflow impact, 1,000 tickets a month', netHrs.toFixed(1) + ' net hours ' + (netHrs > 0 ? 'saved' : 'lost to rework')) +
+      '<p class="wb-src">Same formulas as <code>packages/kv-cache-planner</code> and <code>packages/workflow-roi-calc</code>.</p>';
+  }
+  ['kv-model','kv-seq','kv-batch','kv-prec','roi-rework'].forEach(function(id){ $(id).addEventListener('input', runKv); $(id).addEventListener('change', runKv); });
+  runKv();
+
+  /* Progressive runtime handshake: zero-404 static file on GitHub Pages, live Python override on workbench_server.py */
+  fetch('runtime-mode.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(info){
+    var pill = $('wb-runtime-pill');
+    if (!pill || !info) return;
+    if (info.mode === 'live_python_backend'){
+      pill.textContent = 'Mode: live Python backend';
+      pill.classList.remove('hk-pill--notrun');
+      $('jd-run').addEventListener('click', function(){
+        fetch('/api/tailor-resume', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ title: $('jd-title').value, job_description: $('jd-text').value })
+        }).then(function(r){ return r.json(); }).then(function(res){
+          if (res && res.verified_resume_bullets){
+            var extra = '<div class="wb-sent"><span class="sd-k">LIVE PYTHON BACKEND · RESUME RECEIPTS</span>' +
+              res.verified_resume_bullets.map(function(b){ return '• ' + esc(b); }).join('<br>') + '</div>';
+            $('jd-out').insertAdjacentHTML('afterbegin', extra);
           }
         }).catch(function(){});
-      })();
-    </script>
-    
-  <footer class="sd-close">
-    <div class="sd-close__in">
-      <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
-      </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+      });
+    }
+  }).catch(function(){});
+})();
+</script>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

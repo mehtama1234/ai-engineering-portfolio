@@ -3,154 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 04: AI Platform &amp; Inference Engineer — AI Jobs · Sense to Silicon</title>
+  <title>Chapter 04: AI Platform &amp; Inference Engineer · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a is-on">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html" aria-current="page">Chapters</a><a href="workbench.html">Workbench</a><a href="packages.html">Packages</a><a href="interview.html">Interview</a><a href="pulse.html">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html" aria-current="page">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-        <main class="sd-wrap">
-          <div class="ev-pills" style="margin-bottom:12px;">
-            <span class="ev-pill ev-pill--ink">Chapter 04 of 10</span>
-            <span class="ev-pill ev-pill--rust">T04</span>
-            <span class="ev-pill">AI Platform &amp; Inference Engineer</span>
-          </div>
-          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Tokens Under Load: AI Infrastructure, Inference &amp; Serving</h1>
-          <p class="sd-lead">Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p>
-          <section class="sd-sec"><svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter 04 4-Beat Conceptual Arc">
-  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
-  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER 04 · AI PLATFORM &amp; INFERENCE ENGINEER</text>
-  <g transform="translate(24,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
-  </g>
-  <g transform="translate(254,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
-  </g>
-  <g transform="translate(484,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
-  </g>
-  <g transform="translate(714,54)">
-    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
-  </g>
-</svg></section>
-          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack"><article class="beat"><div class="beat__head"><span class="ev-pill">01 · The Problem</span></div><h3>Single-user speed hides multi-user memory and bandwidth walls</h3><p>When one developer tests a 70-billion-parameter language model on a dedicated GPU node, words stream across the screen smoothly and latency looks solved. Put fifty real users on that same endpoint with long documents and the service grinds to a halt. Requests sit in a queue for ten seconds before the first word appears, streaming stutters mid-sentence, or the server crashes with an out-of-memory error. The root cause is that serving a language model has two completely different workloads hiding inside one API call: prefill (reading the entire input prompt in parallel, which is compute-heavy) and decode (generating one output token at a time, which is memory-bandwidth-heavy). During decode, the GPU must read all model weights plus every active user&#x27;s KV cache (the Key-Value cache—saved attention vectors from earlier tokens so the model does not re-read the whole prompt on every word) from high-bandwidth memory just to produce a single new token per request. As concurrency and context length grow, KV cache memory fills the GPU long before compute cores saturate, turning a fast demo into a congested bottleneck.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">02 · Why the Obvious Shortcut Fails</span></div><h3>Buying more GPUs or using static batching burns budget without fixing tail latency</h3><p>The obvious reaction to slow inference is either to spin up more GPU replicas behind a load balancer or to group incoming requests into fixed static batches. Both shortcuts fail under real traffic. Simply adding GPU nodes multiplies fixed hourly cloud spend while leaving each GPU under-utilized during decode, because each replica still hits the same memory-capacity ceiling when long-context prompts arrive. Static batching (waiting until, say, 16 requests arrive and running them together until the longest answer finishes) wastes compute on finished slots while forcing short, urgent requests to wait behind a single 2,000-token essay. Worse, reserving a contiguous maximum-length memory block for every request in the batch throws away most of the GPU&#x27;s memory on unused padding. Even naive quantization—blindly shrinking every weight and cache entry to 4-bit integers—can silently degrade structured JSON output, code generation, or long-context recall if you do not measure the accuracy drop on your own workload.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">03 · The Mechanism</span></div><h3>Treat serving as a memory, scheduling, and routing system under explicit SLOs</h3><p>Reliable inference engineering replaces guesswork with four coupled mechanisms measured against concrete Service Level Objectives (SLOs—explicit targets such as 95% of requests starting within 1.5 seconds). First, budget memory explicitly before deploying: use tools like kv-cache-planner to compute exact KV bytes per token under Grouped-Query Attention (GQA, where multiple query heads share fewer key-value heads) and pair it with PagedAttention (splitting the KV cache into fixed-size memory blocks like virtual memory pages so requests only consume the memory they actually need). Second, schedule work dynamically: continuous batching inserts new requests at each token step and evicts finished ones immediately, while chunked prefill slices huge prompts into smaller pieces so one 32k-token prompt does not freeze streaming for everyone else—dynamics you can stress-test in batch-slo-sim. Third, match precision to the task using quant-tradeoff-lab: moving weights and KV cache from 16-bit floats (BF16) to 8-bit floats (FP8) often doubles memory headroom and boosts decode throughput with negligible quality loss, whereas 4-bit quantization requires stricter task-level checks. Fourth, protect both latency and unit economics at the gateway: routing-fallback-sim models how to send simple queries to smaller, faster models and spill gracefully during spikes, while serving-cost-model converts GPU hourly rates, batch utilization, and token throughput into true dollars per million tokens.</p></article><article class="beat beat--limit"><div class="beat__head"><span class="ev-pill ev-pill--rust">04 · Where Proof Stops</span></div><h3>Simulators predict capacity bounds, not production traffic shapes or silent quality drift</h3><p>Capacity calculators and discrete-event simulators give you defensible ceilings, not guarantees. Real production traffic is bursty, bimodal, and adversarial: a single client retry loop or a sudden wave of 30,000-token pasted logs can blow past average-case batch assumptions in seconds. Similarly, quantization benchmarks on public multiple-choice datasets do not prove that an FP8 or INT4 checkpoint will preserve rare domain jargon, subtle refusal boundaries, or strict tool-calling schemas in your application. Finally, hardware kernels evolve faster than analytical cost models: driver updates, speculative decoding (using a tiny draft model to propose multiple tokens that the large model verifies in one pass), and prefix caching (reusing shared system-prompt KV blocks across users) can shift the break-even point between self-hosting and managed APIs by 2x or more. An inference engineer&#x27;s proof stops at the simulation boundary; beyond it, you need live shadow traffic, p95/p99 TTFT (Time to First Token) and TPOT (Time Per Output Token) telemetry, and automated canary evaluations.</p></article></div></section>
-          <section class="sd-sec"><h2>Shortcut vs. Mechanism</h2><div class="vs-grid"><div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>Static batching + throwing more GPUs at slow p95 latency</h3><p>Teams keep default 16-bit weights, pre-allocate full context buffers per slot, wait for static batches to drain, and scale out GPU replicas whenever latency alerts fire. Utilization stays low, long prompts block short ones, and cost per million tokens climbs linearly with traffic spikes.</p></div><div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>KV-budgeted continuous batching, calibrated precision, and tiered routing</h3><p>Engineers size the KV cache pool from model geometry, pack active requests with PagedAttention and chunked prefill, validate FP8 precision against task accuracy thresholds, and route routine traffic to smaller models while tracking live TTFT, TPOT, and dollar-per-million-token SLOs.</p></div></div></section>
-          <section class="sd-sec"><div class="sd-card"><h3>Worked Numerical Example: 70B GQA-8 KV Cache Capacity at 32k Context on a 4x H100 (80 GiB) Node</h3><p>Consider a 70B-parameter Transformer using Grouped-Query Attention with 8 KV heads (GQA-8), 80 layers, and a head dimension of 128, deployed across 4 H100 80 GiB GPUs (320 GiB total high-bandwidth memory). Reserve 20 GiB across the node for activations, CUDA graphs, and runtime buffers. Users send prompts and generate replies totaling 32,768 tokens (32k context) per active request.</p><pre class="sd-code">1) KV cache per token in BF16 (2 bytes per value, 2 tensors for K and V): 2 x 80 layers x 8 KV heads x 128 dims x 2 bytes = 327,680 bytes = 320 KiB per token.
+  
+  <div class="sd-progress sd-js" aria-hidden="true"><span></span></div>
+  <main class="sd-wrap" id="main">
+    <header class="sd-head"><p class="hk-eyebrow">Chapter 04 of 10 · T04</p><h1>Tokens Under Load: AI Infrastructure, Inference &amp; Serving</h1><p class="hk-lede">Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p><div class="sd-pills"><span class="hk-pill">AI Platform &amp; Inference Engineer</span></div></header>
+    <details class="hk-fold sd-toc-fold"><summary><span>Contents</span></summary><div class="hk-fold__body"><ol><li><a href="#beat-1">01 The Problem</a></li><li><a href="#beat-2">02 Why the Obvious Shortcut Fails</a></li><li><a href="#beat-3">03 The Mechanism</a></li><li><a href="#beat-4">04 Where Proof Stops</a></li><li><a href="#packages">Five packages</a></li><li><a href="#limits">Counterevidence</a></li></ol></div></details>
+    <div class="sd-chap">
+      <nav class="sd-toc" aria-label="Chapter contents"><div class="hk-plate"><svg class="dk" viewBox="-65 -42 173 128" role="img" aria-label="A shelf of ten chapter books; book 04, this chapter, is pulled forward."><title>A shelf of ten chapter books; book 04, this chapter, is pulled forward.</title><polygon class="gp" points="0.0,-13.0 102.5,46.1 43.9,80.0 -58.5,20.8"/><polygon class="sh" points="0.0,7.8 73.2,50.0 43.9,67.0 -29.3,24.7"/><polygon class="ft e" points="0.0,-3.2 73.2,39.0 43.9,55.9 -29.3,13.7"/><polygon class="fl e" points="-29.3,16.9 43.9,59.1 43.9,55.9 -29.3,13.7"/><polygon class="fr e" points="73.2,42.2 43.9,59.1 43.9,55.9 73.2,39.0"/><polygon class="ft e" points="-1.1,-34.5 5.0,-30.9 -18.7,-17.3 -24.8,-20.8"/><polygon class="fl e" points="-24.8,13.0 -18.7,16.5 -18.7,-17.3 -24.8,-20.8"/><polygon class="fr e" points="5.0,2.9 -18.7,16.5 -18.7,-17.3 5.0,-30.9"/><polygon class="ft e" points="5.9,-35.6 11.9,-32.1 -11.7,-18.5 -17.8,-22.0"/><polygon class="fl e" points="-17.8,17.0 -11.7,20.5 -11.7,-18.5 -17.8,-22.0"/><polygon class="fr e" points="11.9,6.9 -11.7,20.5 -11.7,-18.5 11.9,-32.1"/><polygon class="ft e" points="12.8,-23.8 18.9,-20.3 -4.7,-6.6 -10.8,-10.1"/><polygon class="fl e" points="-10.8,21.1 -4.7,24.6 -4.7,-6.6 -10.8,-10.1"/><polygon class="fr e" points="18.9,10.9 -4.7,24.6 -4.7,-6.6 18.9,-20.3"/><polygon class="ft e" points="26.8,-26.1 32.9,-22.6 9.2,-9.0 3.2,-12.5"/><polygon class="fl e" points="3.2,29.1 9.2,32.6 9.2,-9.0 3.2,-12.5"/><polygon class="fr e" points="32.9,19.0 9.2,32.6 9.2,-9.0 32.9,-22.6"/><polygon class="ft e" points="33.8,-13.0 39.9,-9.5 16.2,4.2 10.1,0.6"/><polygon class="fl e" points="10.1,33.1 16.2,36.7 16.2,4.2 10.1,0.6"/><polygon class="fr e" points="39.9,23.0 16.2,36.7 16.2,4.2 39.9,-9.5"/><polygon class="ft e" points="40.8,-14.2 46.8,-10.7 23.2,3.0 17.1,-0.5"/><polygon class="fl e" points="17.1,37.2 23.2,40.7 23.2,3.0 17.1,-0.5"/><polygon class="fr e" points="46.8,27.0 23.2,40.7 23.2,3.0 46.8,-10.7"/><polygon class="ft e" points="47.7,-2.3 53.8,1.2 30.2,14.8 24.1,11.3"/><polygon class="fl e" points="24.1,41.2 30.2,44.7 30.2,14.8 24.1,11.3"/><polygon class="fr e" points="53.8,31.1 30.2,44.7 30.2,14.8 53.8,1.2"/><polygon class="ft e" points="11.9,-20.4 18.0,-16.9 -5.6,-3.2 -11.7,-6.8"/><polygon class="fl e" points="-11.7,29.6 -5.6,33.1 -5.6,-3.2 -11.7,-6.8"/><polygon class="fr e" points="18.0,19.5 -5.6,33.1 -5.6,-3.2 18.0,-16.9"/><polygon class="ft e" points="54.7,-8.7 60.8,-5.2 37.2,8.4 31.1,4.9"/><polygon class="fl e" points="31.1,45.2 37.2,48.8 37.2,8.4 31.1,4.9"/><polygon class="fr e" points="60.8,35.1 37.2,48.8 37.2,8.4 60.8,-5.2"/><polygon class="ft e" points="61.7,0.5 67.8,4.0 44.1,17.7 38.1,14.2"/><polygon class="fl e" points="38.1,49.3 44.1,52.8 44.1,17.7 38.1,14.2"/><polygon class="fr e" points="67.8,39.1 44.1,52.8 44.1,17.7 67.8,4.0"/><path class="ln-fill" d="M-23.9 -14.4L-19.6 -12.0"/><path class="ln-fill" d="M-16.9 -15.6L-12.6 -13.1"/><path class="ln-fill" d="M-9.9 -3.8L-5.6 -1.3"/><path class="ln-fill" d="M-10.8 -0.4L-6.5 2.1"/><path class="ln-fill" d="M4.1 -6.1L8.3 -3.6"/><path class="ln-fill" d="M11.0 7.0L15.3 9.5"/><path class="ln-fill" d="M18.0 5.9L22.3 8.3"/><path class="ln-fill" d="M25.0 17.7L29.3 20.2"/><path class="ln-fill" d="M32.0 11.3L36.3 13.8"/><path class="ln-fill" d="M39.0 20.5L43.2 23.0"/></svg></div><ol><li><a href="#beat-1">01 The Problem</a></li><li><a href="#beat-2">02 Why the Obvious Shortcut Fails</a></li><li><a href="#beat-3">03 The Mechanism</a></li><li><a href="#beat-4">04 Where Proof Stops</a></li><li><a href="#packages">Five packages</a></li><li><a href="#limits">Counterevidence</a></li></ol></nav>
+      <article class="sd-read">
+        <section id="beat-1" class="sd-beat"><span class="sd-k">01</span><h2>The Problem</h2><p class="sd-sub">Single-user speed hides multi-user memory and bandwidth walls</p><div class="hk-prose"><p>When one developer tests a 70-billion-parameter language model on a dedicated GPU node, words stream across the screen smoothly and latency looks solved. Put fifty real users on that same endpoint with long documents and the service grinds to a halt. Requests sit in a queue for ten seconds before the first word appears, streaming stutters mid-sentence, or the server crashes with an out-of-memory error. The root cause is that serving a language model has two completely different workloads hiding inside one API call: prefill (reading the entire input prompt in parallel, which is compute-heavy) and decode (generating one output token at a time, which is memory-bandwidth-heavy). During decode, the GPU must read all model weights plus every active user&#x27;s KV cache (the Key-Value cache—saved attention vectors from earlier tokens so the model does not re-read the whole prompt on every word) from high-bandwidth memory just to produce a single new token per request. As concurrency and context length grow, KV cache memory fills the GPU long before compute cores saturate, turning a fast demo into a congested bottleneck.</p></div></section><section id="beat-2" class="sd-beat"><span class="sd-k">02</span><h2>Why the Obvious Shortcut Fails</h2><p class="sd-sub">Buying more GPUs or using static batching burns budget without fixing tail latency</p><div class="hk-prose"><p>The obvious reaction to slow inference is either to spin up more GPU replicas behind a load balancer or to group incoming requests into fixed static batches. Both shortcuts fail under real traffic. Simply adding GPU nodes multiplies fixed hourly cloud spend while leaving each GPU under-utilized during decode, because each replica still hits the same memory-capacity ceiling when long-context prompts arrive. Static batching (waiting until, say, 16 requests arrive and running them together until the longest answer finishes) wastes compute on finished slots while forcing short, urgent requests to wait behind a single 2,000-token essay. Worse, reserving a contiguous maximum-length memory block for every request in the batch throws away most of the GPU&#x27;s memory on unused padding. Even naive quantization—blindly shrinking every weight and cache entry to 4-bit integers—can silently degrade structured JSON output, code generation, or long-context recall if you do not measure the accuracy drop on your own workload.</p></div><div class="sd-vs"><div class="is-short"><span class="sd-k">THE SHORTCUT</span><h3>Static batching + throwing more GPUs at slow p95 latency</h3><p>Teams keep default 16-bit weights, pre-allocate full context buffers per slot, wait for static batches to drain, and scale out GPU replicas whenever latency alerts fire. Utilization stays low, long prompts block short ones, and cost per million tokens climbs linearly with traffic spikes.</p></div><div><span class="sd-k">THE MECHANISM</span><h3>KV-budgeted continuous batching, calibrated precision, and tiered routing</h3><p>Engineers size the KV cache pool from model geometry, pack active requests with PagedAttention and chunked prefill, validate FP8 precision against task accuracy thresholds, and route routine traffic to smaller models while tracking live TTFT, TPOT, and dollar-per-million-token SLOs.</p></div></div></section><section id="beat-3" class="sd-beat"><span class="sd-k">03</span><h2>The Mechanism</h2><p class="sd-sub">Treat serving as a memory, scheduling, and routing system under explicit SLOs</p><div class="hk-prose"><p>Reliable inference engineering replaces guesswork with four coupled mechanisms measured against concrete Service Level Objectives (SLOs—explicit targets such as 95% of requests starting within 1.5 seconds). First, budget memory explicitly before deploying: use tools like kv-cache-planner to compute exact KV bytes per token under Grouped-Query Attention (GQA, where multiple query heads share fewer key-value heads) and pair it with PagedAttention (splitting the KV cache into fixed-size memory blocks like virtual memory pages so requests only consume the memory they actually need). Second, schedule work dynamically: continuous batching inserts new requests at each token step and evicts finished ones immediately, while chunked prefill slices huge prompts into smaller pieces so one 32k-token prompt does not freeze streaming for everyone else—dynamics you can stress-test in batch-slo-sim. Third, match precision to the task using quant-tradeoff-lab: moving weights and KV cache from 16-bit floats (BF16) to 8-bit floats (FP8) often doubles memory headroom and boosts decode throughput with negligible quality loss, whereas 4-bit quantization requires stricter task-level checks. Fourth, protect both latency and unit economics at the gateway: routing-fallback-sim models how to send simple queries to smaller, faster models and spill gracefully during spikes, while serving-cost-model converts GPU hourly rates, batch utilization, and token throughput into true dollars per million tokens.</p></div><aside class="sd-worked"><span class="hk-pill">Worked example</span><h3>70B GQA-8 KV Cache Capacity at 32k Context on a 4x H100 (80 GiB) Node</h3><p>Consider a 70B-parameter Transformer using Grouped-Query Attention with 8 KV heads (GQA-8), 80 layers, and a head dimension of 128, deployed across 4 H100 80 GiB GPUs (320 GiB total high-bandwidth memory). Reserve 20 GiB across the node for activations, CUDA graphs, and runtime buffers. Users send prompts and generate replies totaling 32,768 tokens (32k context) per active request.</p><pre class="sd-code">1) KV cache per token in BF16 (2 bytes per value, 2 tensors for K and V): 2 x 80 layers x 8 KV heads x 128 dims x 2 bytes = 327,680 bytes = 320 KiB per token.
 2) KV cache for one 32,768-token request: 320 KiB/token x 32,768 tokens = 10,485,760 KiB = 10.0 GiB per active request.
 3) Baseline BF16 deployment: 70B weights consume ~140 GiB, plus 20 GiB runtime overhead, leaving 320 - 140 - 20 = 160 GiB for the KV cache pool. Maximum concurrent 32k requests = 160 GiB / 10.0 GiB = 16 concurrent users. If 50 users arrive simultaneously, 34 must wait in the queue or trigger KV preemption.
-4) FP8 weights + FP8 KV cache (1 byte per value): weights drop to ~70 GiB, leaving 320 - 70 - 20 = 230 GiB for KV cache, and each 32k request shrinks to 5.0 GiB. Maximum concurrent 32k requests = floor(230 / 5.0) = 46 concurrent users—nearly 3x higher concurrency on the exact same 4 GPUs.</pre><p><strong>Takeaway:</strong> Long-context concurrency is governed by KV cache arithmetic, not just parameter count. Cutting weights and KV precision from BF16 to FP8 nearly triples 32k-context capacity on the same hardware before you spend a dollar on additional GPUs.</p></div></section>
-          <section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "70B GQA-8 KV-Cache Footprint at 32k Context (GB)", "axisLabel": "VRAM required for KV cache (GB)", "unit": " GB", "items": [{"label": "Batch 1 (FP16)", "value": 10.0}, {"label": "Batch 8 (FP8)", "value": 40.0}, {"label": "Batch 8 (FP16)", "value": 80.0}, {"label": "Batch 16 (FP16 \u2014 OOM on 80GB)", "value": 160.0, "em": true}]}</script></figure></section>
-          <section class="sd-sec">
-            <h2>5 Standalone Packages for This Profile</h2>
-            <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">kv-cache-planner</span><span class="ev-pill">done</span></div><p>Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes.</p><pre class="sd-code">PYTHONPATH=packages/kv-cache-planner/src python3 -m kv_cache_planner.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">batch-slo-sim</span><span class="ev-pill">done</span></div><p>Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.</p><pre class="sd-code">PYTHONPATH=packages/batch-slo-sim/src python3 -m batch_slo_sim.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">quant-tradeoff-lab</span><span class="ev-pill">done</span></div><p>Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.</p><pre class="sd-code">PYTHONPATH=packages/quant-tradeoff-lab/src python3 -m quant_tradeoff_lab.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">routing-fallback-sim</span><span class="ev-pill">done</span></div><p>Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades.</p><pre class="sd-code">PYTHONPATH=packages/routing-fallback-sim/src python3 -m routing_fallback_sim.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">serving-cost-model</span><span class="ev-pill">done</span></div><p>Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.</p><pre class="sd-code">PYTHONPATH=packages/serving-cost-model/src python3 -m serving_cost_model.cli --help</pre></article></div>
-          </section>
-          <section class="sd-sec">
-            <details class="sd-card">
-              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
-              <div style="margin-top:12px;">
-                <h3>Counterevidence</h3><ul><li>In short-prompt, low-concurrency workloads (for example, 500-token prompts with fewer than 8 concurrent users), KV cache memory is tiny (&lt; 1.5 GiB total) and decode latency is dominated by reading model weights from GPU memory—so PagedAttention or KV quantization yields almost no speedup compared to smaller models or speculative decoding.</li><li>Heavy quantization (such as 4-bit weights combined with 4-bit KV cache) can pass general perplexity checks yet still cause measurable regressions in needle-in-a-haystack long-context retrieval, strict JSON schema adherence, and multi-step arithmetic.</li><li>Self-hosting a 4x H100 node with optimized continuous batching only beats pay-per-token API pricing when average GPU utilization stays high enough across the full day; spiky daytime-only traffic with 12% average utilization often costs more per million tokens self-hosted than calling a metered API.</li></ul>
-                <h3>Open Questions</h3><ul><li>When workloads mix 500-token chat turns with 64k-token document reviews, where is the exact break-even point for disaggregating prefill and decode onto separate GPU pools?</li><li>How should automated canary pipelines detect subtle long-context degradation when upgrading a serving stack from BF16 KV cache to FP8 KV cache?</li><li>At what daily traffic curve and prefix-cache hit rate does self-hosted inference reliably beat managed API endpoints once engineering on-call and idle night-time GPU capacity are included?</li></ul>
-              </div>
-            </details>
-          </section>
-          <nav class="sd-ch-nav" aria-label="Chapter navigation"><a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="chapter-03.html">← Chapter 03</a><a class="sd-btn sd-btn--rust" href="chapter-05.html">Chapter 05 →</a></nav>
-        </main>
-        
-  <footer class="sd-close">
-    <div class="sd-close__in">
-      <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
-      </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+4) FP8 weights + FP8 KV cache (1 byte per value): weights drop to ~70 GiB, leaving 320 - 70 - 20 = 230 GiB for KV cache, and each 32k request shrinks to 5.0 GiB. Maximum concurrent 32k requests = floor(230 / 5.0) = 46 concurrent users—nearly 3x higher concurrency on the exact same 4 GPUs.</pre><p><b>What it shows.</b> Long-context concurrency is governed by KV cache arithmetic, not just parameter count. Cutting weights and KV precision from BF16 to FP8 nearly triples 32k-context capacity on the same hardware before you spend a dollar on additional GPUs.</p></aside><figure class="hk-figure sd-fig"><div class="hk-plate"><figure data-chart><script type="application/json">{"type": "bars", "title": "70B GQA-8 KV-Cache Footprint at 32k Context (GB)", "axisLabel": "VRAM required for KV cache (GB)", "unit": " GB", "items": [{"label": "Batch 1 (FP16)", "value": 10.0}, {"label": "Batch 8 (FP8)", "value": 40.0}, {"label": "Batch 8 (FP16)", "value": 80.0}, {"label": "Batch 16 (FP16 \u2014 OOM on 80GB)", "value": 160.0, "em": true}]}</script></figure></div><figcaption><span class="hk-pill">Measured</span><span>Rerun with <code>python3 experiments/run_all.py</code>; written to <code>experiments/results/summary.json</code>.</span></figcaption></figure></section><section id="beat-4" class="sd-beat"><span class="sd-k">04</span><h2>Where Proof Stops</h2><p class="sd-sub">Simulators predict capacity bounds, not production traffic shapes or silent quality drift</p><div class="hk-prose"><p>Capacity calculators and discrete-event simulators give you defensible ceilings, not guarantees. Real production traffic is bursty, bimodal, and adversarial: a single client retry loop or a sudden wave of 30,000-token pasted logs can blow past average-case batch assumptions in seconds. Similarly, quantization benchmarks on public multiple-choice datasets do not prove that an FP8 or INT4 checkpoint will preserve rare domain jargon, subtle refusal boundaries, or strict tool-calling schemas in your application. Finally, hardware kernels evolve faster than analytical cost models: driver updates, speculative decoding (using a tiny draft model to propose multiple tokens that the large model verifies in one pass), and prefix caching (reusing shared system-prompt KV blocks across users) can shift the break-even point between self-hosting and managed APIs by 2x or more. An inference engineer&#x27;s proof stops at the simulation boundary; beyond it, you need live shadow traffic, p95/p99 TTFT (Time to First Token) and TPOT (Time Per Output Token) telemetry, and automated canary evaluations.</p></div></section>
+        <section id="packages" class="sd-beat"><span class="sd-k">BUILD</span><h2>Five packages for this profile</h2>
+          <p class="sd-k">Each runs with the standard library only. Copy a command to run its benchmark.</p><ul class="sd-pkgs"><li><h3>kv-cache-planner</h3><p>Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 155.4 ms · throughput_ops_per_sec=18336.1</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/kv-cache-planner/src python3 -m kv_cache_planner.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>batch-slo-sim</h3><p>Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 211.2 ms · elapsed_ms=94.835</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/batch-slo-sim/src python3 -m batch_slo_sim.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>quant-tradeoff-lab</h3><p>Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 218.4 ms · elapsed_ms=105.0</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/quant-tradeoff-lab/src python3 -m quant_tradeoff_lab.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>routing-fallback-sim</h3><p>Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 168.3 ms · elapsed_ms=49.474</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/routing-fallback-sim/src python3 -m routing_fallback_sim.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>serving-cost-model</h3><p>Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 180.8 ms · elapsed_ms=70.42</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/serving-cost-model/src python3 -m serving_cost_model.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li></ul></section>
+        <section id="limits" class="sd-beat"><span class="sd-k">LIMITS</span><h2>Counterevidence and open questions</h2>
+          <details class="hk-fold"><summary><span>What cuts against this chapter</span></summary><div class="hk-fold__body sd-fold-body"><ul><li>In short-prompt, low-concurrency workloads (for example, 500-token prompts with fewer than 8 concurrent users), KV cache memory is tiny (&lt; 1.5 GiB total) and decode latency is dominated by reading model weights from GPU memory—so PagedAttention or KV quantization yields almost no speedup compared to smaller models or speculative decoding.</li><li>Heavy quantization (such as 4-bit weights combined with 4-bit KV cache) can pass general perplexity checks yet still cause measurable regressions in needle-in-a-haystack long-context retrieval, strict JSON schema adherence, and multi-step arithmetic.</li><li>Self-hosting a 4x H100 node with optimized continuous batching only beats pay-per-token API pricing when average GPU utilization stays high enough across the full day; spiky daytime-only traffic with 12% average utilization often costs more per million tokens self-hosted than calling a metered API.</li></ul></div></details>
+          <details class="hk-fold"><summary><span>What is still open</span></summary><div class="hk-fold__body sd-fold-body"><ul><li>When workloads mix 500-token chat turns with 64k-token document reviews, where is the exact break-even point for disaggregating prefill and decode onto separate GPU pools?</li><li>How should automated canary pipelines detect subtle long-context degradation when upgrading a serving stack from BF16 KV cache to FP8 KV cache?</li><li>At what daily traffic curve and prefix-cache hit rate does self-hosted inference reliably beat managed API endpoints once engineering on-call and idle night-time GPU capacity are included?</li></ul></div></details>
+        </section>
+        <nav class="sd-pager" aria-label="Chapters"><a class="hk-btn hk-btn--ghost" href="chapter-03.html">Back: chapter 03</a><a class="hk-btn" href="chapter-05.html">Next: chapter 05</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

@@ -3,171 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Start — AI Jobs · Sense to Silicon</title>
+  <title>Start · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a is-on">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html" aria-current="page">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html">Chapters</a><a href="workbench.html">Workbench</a><a href="packages.html">Packages</a><a href="interview.html">Interview</a><a href="pulse.html">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html" aria-current="page">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-    <section class="sd-hero">
-      <div class="sd-hero__in">
-        <div>
-          <p class="ev-pill ev-pill--rust" style="margin-bottom:14px;">SENSE TO SILICON · TWO-STREAM PLATFORM</p>
-          <h1>What skills do real AI jobs demand—and what runnable proof earns the role?</h1>
-          <p class="sd-hero__ans">Not another keyword list: 3,341 deduplicated postings across 389 companies distilled into 10 sequential plain-language chapters and 50 standalone, zero-dependency Python packages you can install, test, and showcase.</p>
-          <div class="sd-btns">
-            <a class="sd-btn sd-btn--rust" href="chapter-01.html">Start Chapter 01</a>
-            <a class="sd-btn" href="packages.html">Explore 50 Packages</a>
-            <a class="sd-btn" href="themes.html">Theme Atlas</a>
-          </div>
-        </div>
-        <div class="sd-stats">
-          <div class="sd-stat"><strong>3,341</strong><span>Unique Postings</span></div>
-          <div class="sd-stat"><strong>389</strong><span>Companies</span></div>
-          <div class="sd-stat"><strong>50/50</strong><span>Verified Packages</span></div>
-          <div class="sd-stat"><strong>10/10</strong><span>Published Chapters</span></div>
-        </div>
-      </div>
-    </section>
-    <main class="sd-wrap">
-      <section class="sd-sec">
-        <h2>How the Platform Connects Hiring Evidence to Portfolio Proof</h2>
-        <p class="sd-lead">Every chapter translates real employer requirements into plain-language engineering mechanics, then hands you five standalone zero-dependency Python packages to run and prove the skill.</p>
-        <svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Sense to Silicon Pipeline">
-  <rect x="8" y="8" width="1144" height="344" rx="10" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.5"/>
-  <text x="36" y="46" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--muted)" letter-spacing="1.4">END-TO-END PORTFOLIO PIPELINE · ONE RUST ACCENT ON THE PROOF GATE</text>
-  <g transform="translate(36,80)">
-    <rect x="0" y="0" width="200" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
-    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · HIRING SIGNAL</text>
-    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">3,341 Postings</text>
-    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">389 companies, URL-</text>
-    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">deduplicated into 15</text>
-    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">controlled themes.</text>
-  </g>
-  <path d="M236 165 L278 165" stroke="var(--ink)" stroke-width="2" marker-end="none"/>
-  <polygon points="278,165 268,159 268,171" fill="var(--ink)"/>
-  <g transform="translate(284,80)">
-    <rect x="0" y="0" width="200" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
-    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">02 · 10 CHAPTERS</text>
-    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">4-Beat Arcs</text>
-    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">Problem, shortcut</text>
-    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">failure, mechanism,</text>
-    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">and proof limits.</text>
-  </g>
-  <path d="M484 165 L526 165" stroke="var(--ink)" stroke-width="2"/>
-  <polygon points="526,165 516,159 516,171" fill="var(--ink)"/>
-  <g transform="translate(532,80)">
-    <rect x="0" y="0" width="220" height="170" rx="8" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.5"/>
-    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · 50 PACKAGES</text>
-    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">Zero-Dep CLIs</text>
-    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--muted)">5 installable Python</text>
-    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--muted)">tools per job profile,</text>
-    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--muted)">typed &amp; unit-tested.</text>
-  </g>
-  <path d="M752 165 L794 165" stroke="var(--rust)" stroke-width="2.5"/>
-  <polygon points="794,165 784,159 784,171" fill="var(--rust)"/>
-  <g transform="translate(800,80)">
-    <rect x="0" y="0" width="320" height="170" rx="8" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="2.2"/>
-    <text x="16" y="30" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">04 · VERIFICATION &amp; SHOWCASE GATE</text>
-    <text x="16" y="62" font-family="var(--font-display)" font-size="20" fill="var(--ink)">Measured Proof</text>
-    <text x="16" y="92" font-family="var(--font-body)" font-size="14" fill="var(--ink)">Deterministic zero-GPU reruns,</text>
-    <text x="16" y="112" font-family="var(--font-body)" font-size="14" fill="var(--ink)">SHA-256 site manifest, Playwright</text>
-    <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--ink)">layout checks, and Pages deploy.</text>
-  </g>
-  <text x="36" y="315" font-family="var(--font-body)" font-size="14" fill="var(--muted)">Every job profile moves left-to-right: real employer requirements → plain-language mechanics → runnable code → auditable launch.</text>
-</svg>
-        <div class="sd-strip"><strong>Meaning:</strong> Reading builds mental models; running the 50 zero-dependency CLIs and tests produces auditable proof for every target AI job profile.</div>
-      </section>
-      <section class="sd-sec">
-        <h2>Reading-Depth Ladder (Live Status)</h2>
-        <svg class="sd-svg" viewBox="0 0 960 310" role="img" aria-label="Reading-Depth Ladder"><g transform="translate(24,26)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 1 · Raw Hiring Signal</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">11,741 captures → 3,341 unique URLs (389 companies)</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,80)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 2 · Controlled Taxonomy</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">2,779 raw labels → 15 stable themes</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,134)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 3 · Sequential Chapters</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 plain-language 4-Beat chapters</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,188)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 4 · Production Packages</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">50/50 installable zero-dependency Python CLIs</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,242)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 5 · Local Verification Lab</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 deterministic zero-GPU reruns measured</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g></svg>
-      </section>
-      <section class="sd-sec">
-        <h2>10 Sequential Chapters · Full AI Engineering Lifecycle</h2>
-        <p class="sd-lead">Read in order from evaluation gates and retrieval through agents, inference, post-training, security, product ROI, clinical safety, robotics, and domain frontiers.</p>
-        <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 01</span><span class="ev-pill ev-pill--rust">T01</span></div><h3><a href="chapter-01.html" style="color:inherit;text-decoration:none;">From Guesswork to Measured Gates: AI Evaluation &amp; Observability</a></h3><p>How do teams tell whether a model update actually improved the product instead of breaking it quietly?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Evaluation &amp; Observability Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 02</span><span class="ev-pill ev-pill--rust">T02</span></div><h3><a href="chapter-02.html" style="color:inherit;text-decoration:none;">Context Before Answers: AI Data, Retrieval &amp; Knowledge Systems</a></h3><p>Why does a strong language model still hallucinate when handed a messy document store?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Data &amp; Retrieval Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 03</span><span class="ev-pill ev-pill--rust">T03</span></div><h3><a href="chapter-03.html" style="color:inherit;text-decoration:none;">Bounded Autonomy: AI Agents &amp; Developer Workflows</a></h3><p>What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Agent &amp; Developer Tools Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 04</span><span class="ev-pill ev-pill--rust">T04</span></div><h3><a href="chapter-04.html" style="color:inherit;text-decoration:none;">Tokens Under Load: AI Infrastructure, Inference &amp; Serving</a></h3><p>Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Platform &amp; Inference Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 05</span><span class="ev-pill ev-pill--rust">T05</span></div><h3><a href="chapter-05.html" style="color:inherit;text-decoration:none;">Shaping Behavior: Frontier Model Training &amp; Post-Training</a></h3><p>When does fine-tuning or preference optimization actually beat prompting, and how do you prove it?</p><p style="font-size:13px;color:var(--muted);">Profile: Post-Training &amp; ML Research Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 06</span><span class="ev-pill ev-pill--rust">T06</span></div><h3><a href="chapter-06.html" style="color:inherit;text-decoration:none;">Trust as Code: AI Security, Privacy &amp; Governance</a></h3><p>How do organizations turn privacy rules and AI risk policies into checks that run on every release?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Security, Safety &amp; Governance Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 07</span><span class="ev-pill ev-pill--rust">T11</span></div><h3><a href="chapter-07.html" style="color:inherit;text-decoration:none;">From Demo to Workflow Value: AI Product &amp; Customer Deployment</a></h3><p>Why do most AI pilots stall after a great demo, and what math proves real workflow value?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Product &amp; Forward-Deployed Solutions Lead</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 08</span><span class="ev-pill ev-pill--rust">T10</span></div><h3><a href="chapter-08.html" style="color:inherit;text-decoration:none;">High-Consequence Decisions: Clinical &amp; Regulated Healthcare AI</a></h3><p>What extra engineering controls are mandatory when a wrong model prediction can harm a patient or violate law?</p><p style="font-size:13px;color:var(--muted);">Profile: Clinical &amp; Regulated AI Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 09</span><span class="ev-pill ev-pill--rust">T07</span></div><h3><a href="chapter-09.html" style="color:inherit;text-decoration:none;">Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</a></h3><p>Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p><p style="font-size:13px;color:var(--muted);">Profile: Robotics, Physical AI &amp; Hardware Systems Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 10</span><span class="ev-pill ev-pill--rust">T09</span></div><h3><a href="chapter-10.html" style="color:inherit;text-decoration:none;">Domain Frontiers &amp; Your Portfolio: Science, Voice, Energy &amp; Job Intelligence</a></h3><p>How do scientific, real-time voice, and grid AI systems close the loop—and how do you prove these skills to employers?</p><p style="font-size:13px;color:var(--muted);">Profile: Domain AI Specialist &amp; Career Portfolio Builder</p></article></div>
-      </section>
-    </main>
-    
-  <footer class="sd-close">
-    <div class="sd-close__in">
+  <section class="sd-hero sd-on-dark" aria-labelledby="hero-h">
+    <div class="sd-hero__in">
       <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+        <p class="hk-eyebrow">Sense to Silicon · an open AI engineering portfolio</p>
+        <h1 id="hero-h">What do real AI jobs ask for, and what proof earns the role?</h1>
+        <p class="hk-lede">3,341 public postings from 389 companies, read into 10 plain-language chapters and 50 small Python packages you can install, test and show.</p>
+        <div class="sd-btns"><a class="hk-btn" href="chapter-01.html">Start chapter 01</a><a class="hk-btn hk-btn--ghost" href="workbench.html">Open the workbench</a></div>
       </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+      <figure class="hk-figure sd-fig"><div class="hk-plate"><svg class="dk" viewBox="-48 -42 398 100" role="img" aria-label="Five objects in a row, left to right: a pile of job postings, a shelf of chapter books, taped package cartons, a beam snapped between two posts, and a release gate with a block waiting in front. A dashed path runs back from the gate to the postings. Prove and launch is the one in focus."><title>Five objects in a row, left to right: a pile of job postings, a shelf of chapter books, taped package cartons, a beam snapped between two posts, and a release gate with a block waiting in front. A dashed path runs back from the gate to the postings. Prove and launch is the one in focus.</title><g data-sp="Sense"><g transform="translate(0.0,0)"><polygon class="sh" points="0.0,7.8 36.0,28.6 -4.5,52.0 -40.5,31.2"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="sh" points="0.0,7.8 38.3,29.9 9.0,46.8 -29.3,24.7"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><polygon class="sh" points="0.0,9.1 40.5,32.5 6.8,52.0 -33.8,28.6"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="sh" points="-9.0,13.0 33.8,37.7 15.8,48.1 -27.0,23.4"/></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><polygon class="sh" points="-6.8,13.0 38.3,39.0 22.5,48.1 -22.5,22.1"/></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><polygon class="sh" points="-14.6,29.2 5.6,41.0 -10.1,50.1 -30.4,38.4"/></g></g><path class="dash" d="M342.3 5.2 L36.0 5.2"/><g data-sp="Sense"><g transform="translate(0.0,0)"><polygon class="ft e" points="0.0,-1.6 33.8,17.9 -4.5,40.0 -38.3,20.5"/><polygon class="fl e" points="-38.3,22.1 -4.5,41.6 -4.5,40.0 -38.3,20.5"/><polygon class="fr e" points="33.8,19.5 -4.5,41.6 -4.5,40.0 33.8,17.9"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><polygon class="ft e" points="1.1,-1.8 34.9,17.7 -3.4,39.8 -37.2,20.3"/><polygon class="fl e" points="-37.2,21.8 -3.4,41.3 -3.4,39.8 -37.2,20.3"/><polygon class="fr e" points="34.9,19.2 -3.4,41.3 -3.4,39.8 34.9,17.7"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><polygon class="ft e" points="-3.4,-5.3 30.4,14.2 -7.9,36.3 -41.7,16.8"/><polygon class="fl e" points="-41.7,18.3 -7.9,37.8 -7.9,36.3 -41.7,16.8"/><polygon class="fr e" points="30.4,15.7 -7.9,37.8 -7.9,36.3 30.4,14.2"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><polygon class="ft e" points="-2.3,-5.6 31.5,13.9 -6.8,36.0 -40.5,16.5"/><polygon class="fl e" points="-40.5,18.1 -6.8,37.6 -6.8,36.0 -40.5,16.5"/><polygon class="fr e" points="31.5,15.5 -6.8,37.6 -6.8,36.0 31.5,13.9"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln" d="M-1.7 -1.4L21.4 11.9"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln" d="M-3.0 -0.7L15.5 10.1"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln-fill" d="M-8.4 2.5L15.8 16.4"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln-fill" d="M-13.2 5.2L3.2 14.6"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln-fill" d="M-17.9 7.9L6.3 21.9"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln-fill" d="M-22.6 10.7L-6.3 20.1"/></g></g><g data-sp="Sense"><g transform="translate(0.0,0)"><path class="ln-fill" d="M-27.4 13.4L-3.2 27.4"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="0.0,-3.2 38.3,18.8 9.0,35.8 -29.3,13.7"/><polygon class="fl e" points="-29.3,16.9 9.0,39.0 9.0,35.8 -29.3,13.7"/><polygon class="fr e" points="38.3,22.1 9.0,39.0 9.0,35.8 38.3,18.8"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="-1.1,-34.5 5.0,-30.9 -18.7,-17.3 -24.8,-20.8"/><polygon class="fl e" points="-24.8,13.0 -18.7,16.5 -18.7,-17.3 -24.8,-20.8"/><polygon class="fr e" points="5.0,2.9 -18.7,16.5 -18.7,-17.3 5.0,-30.9"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="5.9,-35.6 11.9,-32.1 -11.7,-18.5 -17.8,-22.0"/><polygon class="fl e" points="-17.8,17.0 -11.7,20.5 -11.7,-18.5 -17.8,-22.0"/><polygon class="fr e" points="11.9,6.9 -11.7,20.5 -11.7,-18.5 11.9,-32.1"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="19.8,-25.0 25.9,-21.4 2.3,-7.8 -3.8,-11.3"/><polygon class="fl e" points="-3.8,25.1 2.3,28.6 2.3,-7.8 -3.8,-11.3"/><polygon class="fr e" points="25.9,14.9 2.3,28.6 2.3,-7.8 25.9,-21.4"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="26.8,-26.1 32.9,-22.6 9.2,-9.0 3.2,-12.5"/><polygon class="fl e" points="3.2,29.1 9.2,32.6 9.2,-9.0 3.2,-12.5"/><polygon class="fr e" points="32.9,19.0 9.2,32.6 9.2,-9.0 32.9,-22.6"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><polygon class="ft e" points="5.0,-19.2 11.0,-15.7 -12.6,-2.1 -18.7,-5.6"/><polygon class="fl e" points="-18.7,25.6 -12.6,29.1 -12.6,-2.1 -18.7,-5.6"/><polygon class="fr e" points="11.0,15.5 -12.6,29.1 -12.6,-2.1 11.0,-15.7"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><path class="ln-fill" d="M-23.9 -14.4L-19.6 -12.0"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><path class="ln-fill" d="M-16.9 -15.6L-12.6 -13.1"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><path class="ln-fill" d="M-17.8 0.8L-13.5 3.2"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><path class="ln-fill" d="M-2.9 -4.9L1.4 -2.5"/></g></g><g data-sp="Understand"><g transform="translate(76.6,0)"><path class="ln-fill" d="M4.1 -6.1L8.3 -3.6"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><polygon class="ft e" points="0.0,-19.5 19.7,-8.1 -14.1,11.4 -33.8,0.0"/><polygon class="fl e" points="-33.8,19.5 -14.1,30.9 -14.1,11.4 -33.8,0.0"/><polygon class="fr e" points="19.7,11.4 -14.1,30.9 -14.1,11.4 19.7,-8.1"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M9.9 -13.9L-23.9 5.6"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M-24.0 5.7L-24.0 11.6"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><polygon class="ft e" points="20.8,-7.5 40.5,3.9 6.8,23.4 -12.9,12.0"/><polygon class="fl e" points="-12.9,31.5 6.8,42.9 6.8,23.4 -12.9,12.0"/><polygon class="fr e" points="40.5,23.4 6.8,42.9 6.8,23.4 40.5,3.9"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M30.7 -1.9L-3.1 17.6"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M-3.2 17.7L-3.2 23.6"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><polygon class="ft e" points="6.8,-28.6 27.0,-16.9 0.0,-1.3 -20.3,-13.0"/><polygon class="fl e" points="-20.3,3.9 0.0,15.6 0.0,-1.3 -20.3,-13.0"/><polygon class="fr e" points="27.0,0.0 0.0,15.6 0.0,-1.3 27.0,-16.9"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M16.9 -22.8L-10.1 -7.2"/></g></g><g data-sp="Build"><g transform="translate(153.1,0)"><path class="ln" d="M-10.2 -7.1L-10.2 -1.3"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="tex" points="7.9,16.1 19.1,22.6 7.9,29.1 -3.4,22.6"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><path class="dash" d="M7.9 16.1L19.1 22.6"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><path class="dash" d="M19.1 22.6L7.9 29.1"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><path class="dash" d="M7.9 29.1L-3.4 22.6"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><path class="dash" d="M-3.4 22.6L7.9 16.1"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="ft e" points="-11.3,-27.3 -4.5,-23.4 -11.3,-19.5 -18.0,-23.4"/><polygon class="fl e" points="-18.0,10.4 -11.3,14.3 -11.3,-19.5 -18.0,-23.4"/><polygon class="fr e" points="-4.5,10.4 -11.3,14.3 -11.3,-19.5 -4.5,-23.4"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="ft e" points="24.8,-6.5 31.5,-2.6 24.8,1.3 18.0,-2.6"/><polygon class="fl e" points="18.0,31.2 24.8,35.1 24.8,1.3 18.0,-2.6"/><polygon class="fr e" points="31.5,31.2 24.8,35.1 24.8,1.3 31.5,-2.6"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="ft e" points="-5.1,-21.8 -10.7,-18.5 2.8,-10.7 8.4,-14.0"/><polygon class="fl e" points="-10.7,-18.5 -10.7,-13.3 2.8,-5.5 2.8,-10.7"/><polygon class="fr e" points="8.4,-14.0 2.8,-10.7 2.8,-5.5 8.4,-8.8"/></g></g><g data-sp="Break"><g transform="translate(229.7,0)"><polygon class="fr e" points="26.2,-0.0 20.6,3.2 9.9,23.7 15.6,20.5"/><polygon class="fl e" points="20.6,3.2 16.5,-1.3 5.8,19.2 9.9,23.7"/><polygon class="ft e" points="20.6,3.2 26.2,-0.0 22.2,-4.5 16.5,-1.3"/></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><polygon class="ft e" points="-9.0,-33.8 -2.3,-29.9 -9.0,-26.0 -15.8,-29.9"/><polygon class="fl e" points="-15.8,9.1 -9.0,13.0 -9.0,-26.0 -15.8,-29.9"/><polygon class="fr e" points="-2.3,9.1 -9.0,13.0 -9.0,-26.0 -2.3,-29.9"/></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><polygon class="ft e" points="29.3,-11.7 36.0,-7.8 29.3,-3.9 22.5,-7.8"/><polygon class="fl e" points="22.5,31.2 29.3,35.1 29.3,-3.9 22.5,-7.8"/><polygon class="fr e" points="36.0,31.2 29.3,35.1 29.3,-3.9 36.0,-7.8"/></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><g class="focus"><polygon class="ft e" points="-3.4,-22.1 28.1,-3.9 23.6,-1.3 -7.9,-19.5"/><polygon class="fl e" points="-7.9,-13.7 23.6,4.6 23.6,-1.3 -7.9,-19.5"/><polygon class="fr e" points="28.1,1.9 23.6,4.6 23.6,-1.3 28.1,-3.9"/></g></g></g><g data-sp="Prove and launch"><g transform="translate(306.2,0)"><polygon class="ft e" points="-14.6,7.2 5.6,18.9 -10.1,28.0 -30.4,16.2"/><polygon class="fl e" points="-30.4,31.9 -10.1,43.6 -10.1,28.0 -30.4,16.2"/><polygon class="fr e" points="5.6,34.5 -10.1,43.6 -10.1,28.0 5.6,18.9"/></g></g></svg><ol class="sd-strip-labels" aria-hidden="true"><li>Postings</li><li>Chapters</li><li>Packages</li><li>Incidents</li><li>Proof</li></ol></div><figcaption><span class="hk-pill">Illustrative</span><span>The loop: new postings start it again. The gate, the proof, is in focus.</span></figcaption></figure>
+    </div>
+  </section>
+  
+  <main class="sd-wrap" id="main">
+    <section aria-label="Counts">
+      <dl class="hk-title-block sd-counts"><div><dt>POSTINGS</dt><dd>3,341</dd></div><div><dt>COMPANIES</dt><dd>389</dd></div><div><dt>PACKAGES</dt><dd>50 / 50</dd></div><div><dt>CHAPTERS</dt><dd>10 / 10</dd></div></dl>
+      <p class="sd-note"><span class="hk-pill">Public-capture sample</span>Postings and companies come from public job boards: a sample, not a census. Package and chapter counts come from <code>factory/state.json</code>.</p>
+    </section>
+    <section class="sd-sec" aria-labelledby="loop-h">
+      <h2 id="loop-h">One loop, five stages</h2>
+      <p class="sd-lead">Each stage feeds the next. Hiring signal decides what the chapters teach; the chapters point to packages; the labs break them; the workbench turns all of it into proof. New captures start the loop again.</p>
+      <ol class="sd-loop"><li><h3>Sense</h3><p>Weekly captures from a 50-company public job-board panel, deduplicated into canonical postings.</p><a href="pulse.html">See the hiring pulse</a></li><li><h3>Understand</h3><p>Ten chapters, each in four beats: the problem, why the shortcut fails, the mechanism, where proof stops.</p><a href="chapter-01.html">Read chapter 01</a></li><li><h3>Build</h3><p>Fifty small Python packages, standard library only, each with tests and a --bench receipt.</p><a href="packages.html">Browse the packages</a></li><li><h3>Break</h3><p>Ten broken production systems to debug, graded the same way every time, plus interview rubrics.</p><a href="interview.html">Open the trainer</a></li><li data-here><h3>Prove and launch</h3><p>A workbench that turns a job post into matched packages, labs and a proof packet you can download.</p><a href="workbench.html">Open the workbench</a></li></ol>
+    </section>
+    <section class="sd-sec" aria-labelledby="ladder-h">
+      <h2 id="ladder-h">How deep you can read</h2>
+      <p class="sd-lead">Five rungs, from raw captures to runnable proof. Stop at any rung; each one stands on the one below.</p>
+      <div class="sd-ladder"><figure class="hk-figure sd-fig"><div class="hk-plate"><svg class="dk" viewBox="-79 -70 230 188" role="img" aria-label="A flight of 5 stairs rising away from the viewer; each step is one rung of reading depth."><title>A flight of 5 stairs rising away from the viewer; each step is one rung of reading depth.</title><polygon class="gp" points="0.0,-14.0 145.5,70.0 72.7,112.0 -72.7,28.0"/><polygon class="sh" points="0.0,14.0 109.1,77.0 72.7,98.0 -36.4,35.0"/><polygon class="ft e" points="0.0,-64.4 21.8,-51.8 -14.5,-30.8 -36.4,-43.4"/><polygon class="fl e" points="-36.4,21.0 -14.5,33.6 -14.5,-30.8 -36.4,-43.4"/><polygon class="fr e" points="21.8,12.6 -14.5,33.6 -14.5,-30.8 21.8,-51.8"/><polygon class="ft e" points="21.8,-39.2 43.6,-26.6 7.3,-5.6 -14.5,-18.2"/><polygon class="fl e" points="-14.5,33.6 7.3,46.2 7.3,-5.6 -14.5,-18.2"/><polygon class="fr e" points="43.6,25.2 7.3,46.2 7.3,-5.6 43.6,-26.6"/><polygon class="ft e" points="43.6,-14.0 65.5,-1.4 29.1,19.6 7.3,7.0"/><polygon class="fl e" points="7.3,46.2 29.1,58.8 29.1,19.6 7.3,7.0"/><polygon class="fr e" points="65.5,37.8 29.1,58.8 29.1,19.6 65.5,-1.4"/><polygon class="ft e" points="65.5,11.2 87.3,23.8 50.9,44.8 29.1,32.2"/><polygon class="fl e" points="29.1,58.8 50.9,71.4 50.9,44.8 29.1,32.2"/><polygon class="fr e" points="87.3,50.4 50.9,71.4 50.9,44.8 87.3,23.8"/><polygon class="ft e" points="87.3,36.4 109.1,49.0 72.7,70.0 50.9,57.4"/><polygon class="fl e" points="50.9,71.4 72.7,84.0 72.7,70.0 50.9,57.4"/><polygon class="fr e" points="109.1,63.0 72.7,84.0 72.7,70.0 109.1,49.0"/></svg></div><figcaption><span class="hk-pill">Illustrative</span><span>Five steps, lowest nearest you. Each rung stands on the one below.</span></figcaption></figure><ol class="sd-rungs"><li><b>01 · Raw hiring signal</b><span class="d">11,741 captures collapsed to 3,341 unique postings from 389 companies.</span><span class="hk-pill">Done</span></li><li><b>02 · Controlled themes</b><span class="d">2,779 raw labels mapped onto 15 stable themes.</span><span class="hk-pill">Done</span></li><li><b>03 · Chapters</b><span class="d">10 of 10 plain-language chapters published.</span><span class="hk-pill">Done</span></li><li><b>04 · Packages</b><span class="d">50 of 50 standard-library packages pass their tests.</span><span class="hk-pill">Done</span></li><li><b>05 · Local reruns</b><span class="d">10 of 10 zero-GPU experiments rerun and measured.</span><span class="hk-pill">Done</span></li></ol></div>
+    </section>
+    <section class="sd-sec" aria-labelledby="ch-h">
+      <h2 id="ch-h">Ten chapters, read in order</h2>
+      <p class="sd-lead">From evaluation gates and retrieval, through agents, serving and post-training, to security, product, clinical, robotics and voice.</p>
+      <div class="sd-chapters"><a class="sd-ch" href="chapter-01.html"><span class="sd-ch__n">01</span><h3>From Guesswork to Measured Gates: AI Evaluation &amp; Observability</h3><p>How do teams tell whether a model update actually improved the product instead of breaking it quietly?</p><span class="sd-k">AI Evaluation &amp; Observability Engineer</span></a><a class="sd-ch" href="chapter-02.html"><span class="sd-ch__n">02</span><h3>Context Before Answers: AI Data, Retrieval &amp; Knowledge Systems</h3><p>Why does a strong language model still hallucinate when handed a messy document store?</p><span class="sd-k">AI Data &amp; Retrieval Engineer</span></a><a class="sd-ch" href="chapter-03.html"><span class="sd-ch__n">03</span><h3>Bounded Autonomy: AI Agents &amp; Developer Workflows</h3><p>What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?</p><span class="sd-k">AI Agent &amp; Developer Tools Engineer</span></a><a class="sd-ch" href="chapter-04.html"><span class="sd-ch__n">04</span><h3>Tokens Under Load: AI Infrastructure, Inference &amp; Serving</h3><p>Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p><span class="sd-k">AI Platform &amp; Inference Engineer</span></a><a class="sd-ch" href="chapter-05.html"><span class="sd-ch__n">05</span><h3>Shaping Behavior: Frontier Model Training &amp; Post-Training</h3><p>When does fine-tuning or preference optimization actually beat prompting, and how do you prove it?</p><span class="sd-k">Post-Training &amp; ML Research Engineer</span></a><a class="sd-ch" href="chapter-06.html"><span class="sd-ch__n">06</span><h3>Trust as Code: AI Security, Privacy &amp; Governance</h3><p>How do organizations turn privacy rules and AI risk policies into checks that run on every release?</p><span class="sd-k">AI Security, Safety &amp; Governance Engineer</span></a><a class="sd-ch" href="chapter-07.html"><span class="sd-ch__n">07</span><h3>From Demo to Workflow Value: AI Product &amp; Customer Deployment</h3><p>Why do most AI pilots stall after a great demo, and what math proves real workflow value?</p><span class="sd-k">AI Product &amp; Forward-Deployed Solutions Lead</span></a><a class="sd-ch" href="chapter-08.html"><span class="sd-ch__n">08</span><h3>High-Consequence Decisions: Clinical &amp; Regulated Healthcare AI</h3><p>What extra engineering controls are mandatory when a wrong model prediction can harm a patient or violate law?</p><span class="sd-k">Clinical &amp; Regulated AI Engineer</span></a><a class="sd-ch" href="chapter-09.html"><span class="sd-ch__n">09</span><h3>Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</h3><p>Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p><span class="sd-k">Robotics, Physical AI &amp; Hardware Systems Engineer</span></a><a class="sd-ch" href="chapter-10.html"><span class="sd-ch__n">10</span><h3>Domain Frontiers &amp; Your Portfolio: Science, Voice, Energy &amp; Job Intelligence</h3><p>How do scientific, real-time voice, and grid AI systems close the loop—and how do you prove these skills to employers?</p><span class="sd-k">Domain AI Specialist &amp; Career Portfolio Builder</span></a></div>
+    </section>
+  </main>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

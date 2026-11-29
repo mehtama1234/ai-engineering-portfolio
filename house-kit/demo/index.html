@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather station demo</title>
+<meta name="description" content="A sample page that uses every part of the house kit, about an invented weather station.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../drawkit/drawkit.css">
+<style>
+/* page-only rules: layout and spacing only, all values from tokens */
+.demo-hero{padding-block:var(--s5) var(--s3)}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
+.demo-row{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;margin:var(--s2) 0}
+.demo-list{margin:0 0 var(--s2);padding-left:1.2em;max-width:var(--measure)}
+.demo-list li{margin-bottom:var(--s1)}
+.demo-foot{padding-block:var(--s5) var(--s6);color:var(--quiet);font:400 var(--t-body)/1.5 var(--font-ui)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<div class="hk-wrap">
+  <div class="hk-bar">
+    <b>Weather station</b>
+    <button class="hk-btn hk-btn--ghost" type="button" data-hk-theme>Theme: auto</button>
+  </div>
+</div>
+
+<main id="main">
+<div class="hk-wrap">
+  <header class="demo-hero">
+    <p class="hk-eyebrow">A sample page for the house kit</p>
+    <h1>A weather station you can read in one sitting</h1>
+    <p class="hk-lede">This page is made of the kit's parts and nothing else. Every part below works without script, in light and dark, on a phone.</p>
+    <dl class="hk-title-block" aria-label="Page details">
+      <div><dt>DWG</dt><dd>WS-01</dd></div>
+      <div><dt>REV</dt><dd>B</dd></div>
+      <div><dt>SCALE</dt><dd>1 : 10</dd></div>
+      <div><dt>STATUS</dt><dd>Demo</dd></div>
+    </dl>
+    <div class="demo-row">
+      <button class="hk-btn hk-start" type="button" data-hk-tour-start>Take the tour</button>
+      <a class="hk-btn hk-btn--ghost" href="#parts">Jump to the parts</a>
+      <a class="hk-pill-btn" href="#evidence" data-hk-open="evidence"><span class="hk-pill">Illustrative</span></a>
+    </div>
+  </header>
+
+  <ol class="hk-steps" aria-label="The five sections">
+    <li data-state="here"><a href="#parts" aria-current="location">The parts</a></li>
+    <li><a href="#drawings">The drawings</a></li>
+    <li><a href="#unknowns">What we do not know</a></li>
+    <li><a href="#words">Plain words</a></li>
+  </ol>
+</div>
+
+<section class="hk-section" id="parts" data-hk-stop data-hk-code="A1" aria-labelledby="h-parts">
+<div class="hk-wrap">
+  <h2 id="h-parts" class="hk-reveal">Three small parts, one job</h2>
+  <aside class="hk-here hk-reveal" style="--i:1"><span class="hk-here__k">This section</span><p>Names the three parts of the station and says which one the rest of the page is about.</p></aside>
+  <div class="hk-prose">
+    <p class="hk-reveal" style="--i:2">A weather station has a housing, a stack of plates that shield the sensor from sun, and a tray that holds the logger. We take the plates as the one thing in focus, so they alone carry the accent.</p>
+    <aside class="hk-margin"><b>Margin note.</b> A note that belongs to the sentence beside it sits in the margin on a wide screen and inline on a phone.</aside>
+    <p>Plain words keep it readable: the sensor sits <em>inside</em> the plates, and the plates let air through but not direct light.</p>
+  </div>
+  <div class="demo-row">
+    <span class="hk-pill">Planning estimate</span>
+    <span class="hk-pill">Planning example</span>
+    <span class="hk-pill">Borrowed reference</span>
+    <span class="hk-pill">Illustrative</span>
+    <span class="hk-pill">Teaching example</span>
+    <span class="hk-pill hk-pill--focus">In focus</span>
+    <span class="hk-pill hk-pill--notrun">Not run</span>
+    <span class="hk-stamp" title="Seen">&#10003;</span>
+    <span class="hk-stamp hk-stamp--rect">Checked</span>
+  </div>
+</div>
+</section>
+
+<section class="hk-section" id="drawings" data-hk-stop data-hk-code="A2" aria-labelledby="h-draw">
+<div class="hk-wrap">
+  <h2 id="h-draw">Drawn, not decorated</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>Three drawings from the kit's drawing library. Each says one thing.</p></aside>
+  <div class="demo-grid">
+    <figure class="hk-figure">
+      <div class="hk-plate"><svg class="dk" viewBox="-115 -69 261 201" role="img" aria-label="A closed box on the ground with a hatched shadow"><title>A closed box on the ground with a hatched shadow</title><polygon class="gp" points="0.0,-18.0 140.3,63.0 31.2,126.0 -109.1,45.0"/><polygon class="sh" points="0.0,18.0 93.5,72.0 31.2,108.0 -62.4,54.0"/><g data-sp="box"><polygon class="ft e" points="0.0,-63.0 93.5,-9.0 31.2,27.0 -62.4,-27.0"/><polygon class="fl e" points="-62.4,36.0 31.2,90.0 31.2,27.0 -62.4,-27.0"/><polygon class="fr e" points="93.5,54.0 31.2,90.0 31.2,27.0 93.5,-9.0"/></g><g data-sp="lid line"><path class="ln" d="M-62.4 -7.2L31.2 46.8"/></g><g data-sp="lid line"><path class="ln" d="M93.5 10.8L31.2 46.8"/></g></svg></div>
+      <figcaption><b>FIG. 1</b><span>The housing, closed.</span><span class="hk-pill">Illustrative</span></figcaption>
+    </figure>
+    <figure class="hk-figure">
+      <div class="hk-plate"><svg class="dk" viewBox="-126 -129 277 273" role="img" aria-label="A stack of four plates on corner posts; the second plate is the one in focus"><title>A stack of four plates on corner posts; the second plate is the one in focus</title><polygon class="gp" points="0.0,-15.0 145.5,69.0 26.0,138.0 -119.5,54.0"/><polygon class="sh" points="0.0,18.0 103.9,78.0 26.0,123.0 -77.9,63.0"/><g data-sp="posts"><polygon class="fl e" points="25.1,94.3 26.9,94.3 26.9,61.3 25.1,61.3"/><polygon class="fr e" points="26.9,94.3 28.2,93.5 28.2,60.5 26.9,61.3"/><polygon class="fl e" points="23.8,93.5 25.1,94.3 25.1,61.3 23.8,60.5"/><polygon class="ft e" points="25.1,61.3 26.9,61.3 28.2,60.5 28.2,59.5 26.9,58.7 25.1,58.7 23.8,59.5 23.8,60.5"/></g><g data-sp="posts"><polygon class="fl e" points="92.6,55.3 94.4,55.3 94.4,22.3 92.6,22.3"/><polygon class="fr e" points="94.4,55.3 95.7,54.5 95.7,21.5 94.4,22.3"/><polygon class="fl e" points="91.3,54.5 92.6,55.3 92.6,22.3 91.3,21.5"/><polygon class="ft e" points="92.6,22.3 94.4,22.3 95.7,21.5 95.7,20.5 94.4,19.7 92.6,19.7 91.3,20.5 91.3,21.5"/></g><g data-sp="posts"><polygon class="fl e" points="-68.5,40.3 -66.6,40.3 -66.6,7.3 -68.5,7.3"/><polygon class="fr e" points="-66.6,40.3 -65.3,39.5 -65.3,6.5 -66.6,7.3"/><polygon class="fl e" points="-69.8,39.5 -68.5,40.3 -68.5,7.3 -69.8,6.5"/><polygon class="ft e" points="-68.5,7.3 -66.6,7.3 -65.3,6.5 -65.3,5.5 -66.6,4.7 -68.5,4.7 -69.8,5.5 -69.8,6.5"/></g><g data-sp="posts"><polygon class="fl e" points="-0.9,1.3 0.9,1.3 0.9,-31.7 -0.9,-31.7"/><polygon class="fr e" points="0.9,1.3 2.2,0.5 2.2,-32.5 0.9,-31.7"/><polygon class="fl e" points="-2.2,0.5 -0.9,1.3 -0.9,-31.7 -2.2,-32.5"/><polygon class="ft e" points="-0.9,-31.7 0.9,-31.7 2.2,-32.5 2.2,-33.5 0.9,-34.3 -0.9,-34.3 -2.2,-33.5 -2.2,-32.5"/></g><g data-sp="posts"><polygon class="fr e" points="25.1,55.3 26.9,55.3 26.9,22.3 25.1,22.3"/><polygon class="fr e" points="26.9,55.3 28.2,54.5 28.2,21.5 26.9,22.3"/><polygon class="fl e" points="23.8,54.5 25.1,55.3 25.1,22.3 23.8,21.5"/><polygon class="ft e" points="25.1,22.3 26.9,22.3 28.2,21.5 28.2,20.5 26.9,19.7 25.1,19.7 23.8,20.5 23.8,21.5"/></g><g data-sp="posts"><polygon class="fr e" points="92.6,16.3 94.4,16.3 94.4,-16.7 92.6,-16.7"/><polygon class="fr e" points="94.4,16.3 95.7,15.5 95.7,-17.5 94.4,-16.7"/><polygon class="fl e" points="91.3,15.5 92.6,16.3 92.6,-16.7 91.3,-17.5"/><polygon class="ft e" points="92.6,-16.7 94.4,-16.7 95.7,-17.5 95.7,-18.5 94.4,-19.3 92.6,-19.3 91.3,-18.5 91.3,-17.5"/></g><g data-sp="posts"><polygon class="fl e" points="-68.5,1.3 -66.6,1.3 -66.6,-31.7 -68.5,-31.7"/><polygon class="fr e" points="-66.6,1.3 -65.3,0.5 -65.3,-32.5 -66.6,-31.7"/><polygon class="fl e" points="-69.8,0.5 -68.5,1.3 -68.5,-31.7 -69.8,-32.5"/><polygon class="ft e" points="-68.5,-31.7 -66.6,-31.7 -65.3,-32.5 -65.3,-33.5 -66.6,-34.3 -68.5,-34.3 -69.8,-33.5 -69.8,-32.5"/></g><g data-sp="posts"><polygon class="fl e" points="-0.9,-37.7 0.9,-37.7 0.9,-70.7 -0.9,-70.7"/><polygon class="fr e" points="0.9,-37.7 2.2,-38.5 2.2,-71.5 0.9,-70.7"/><polygon class="fl e" points="-2.2,-38.5 -0.9,-37.7 -0.9,-70.7 -2.2,-71.5"/><polygon class="ft e" points="-0.9,-70.7 0.9,-70.7 2.2,-71.5 2.2,-72.5 0.9,-73.3 -0.9,-73.3 -2.2,-72.5 -2.2,-71.5"/></g><g data-sp="posts"><polygon class="fl e" points="25.1,16.3 26.9,16.3 26.9,-16.7 25.1,-16.7"/><polygon class="fr e" points="26.9,16.3 28.2,15.5 28.2,-17.5 26.9,-16.7"/><polygon class="fl e" points="23.8,15.5 25.1,16.3 25.1,-16.7 23.8,-17.5"/><polygon class="ft e" points="25.1,-16.7 26.9,-16.7 28.2,-17.5 28.2,-18.5 26.9,-19.3 25.1,-19.3 23.8,-18.5 23.8,-17.5"/></g><g data-sp="posts"><polygon class="fl e" points="92.6,-22.7 94.4,-22.7 94.4,-55.7 92.6,-55.7"/><polygon class="fr e" points="94.4,-22.7 95.7,-23.5 95.7,-56.5 94.4,-55.7"/><polygon class="fl e" points="91.3,-23.5 92.6,-22.7 92.6,-55.7 91.3,-56.5"/><polygon class="ft e" points="92.6,-55.7 94.4,-55.7 95.7,-56.5 95.7,-57.5 94.4,-58.3 92.6,-58.3 91.3,-57.5 91.3,-56.5"/></g><g data-sp="posts"><polygon class="fl e" points="-68.5,-37.7 -66.6,-37.7 -66.6,-70.7 -68.5,-70.7"/><polygon class="fr e" points="-66.6,-37.7 -65.3,-38.5 -65.3,-71.5 -66.6,-70.7"/><polygon class="fl e" points="-69.8,-38.5 -68.5,-37.7 -68.5,-70.7 -69.8,-71.5"/><polygon class="ft e" points="-68.5,-70.7 -66.6,-70.7 -65.3,-71.5 -65.3,-72.5 -66.6,-73.3 -68.5,-73.3 -69.8,-72.5 -69.8,-71.5"/></g><g data-sp="posts"><polygon class="fl e" points="-0.9,-76.7 0.9,-76.7 0.9,-109.7 -0.9,-109.7"/><polygon class="fr e" points="0.9,-76.7 2.2,-77.5 2.2,-110.5 0.9,-109.7"/><polygon class="fl e" points="-2.2,-77.5 -0.9,-76.7 -0.9,-109.7 -2.2,-110.5"/><polygon class="ft e" points="-0.9,-109.7 0.9,-109.7 2.2,-110.5 2.2,-111.5 0.9,-112.3 -0.9,-112.3 -2.2,-111.5 -2.2,-110.5"/></g><g data-sp="plate 1"><polygon class="ft e" points="0.0,-6.0 103.9,54.0 26.0,99.0 -77.9,39.0"/><polygon class="fl e" points="-77.9,45.0 26.0,105.0 26.0,99.0 -77.9,39.0"/><polygon class="fr e" points="103.9,60.0 26.0,105.0 26.0,99.0 103.9,54.0"/></g><g data-sp="plate 1"><polygon class="ln-fill" points="0.0,6.0 83.1,54.0 26.0,87.0 -57.2,39.0"/></g><g data-sp="plate 2"><g class="focus"><polygon class="ft e" points="0.0,-45.0 103.9,15.0 26.0,60.0 -77.9,0.0"/><polygon class="fl e" points="-77.9,6.0 26.0,66.0 26.0,60.0 -77.9,0.0"/><polygon class="fr e" points="103.9,21.0 26.0,66.0 26.0,60.0 103.9,15.0"/></g></g><g data-sp="plate 2"><polygon class="ln-fill" points="0.0,-33.0 83.1,15.0 26.0,48.0 -57.2,-0.0"/></g><g data-sp="plate 3"><polygon class="ft e" points="0.0,-84.0 103.9,-24.0 26.0,21.0 -77.9,-39.0"/><polygon class="fl e" points="-77.9,-33.0 26.0,27.0 26.0,21.0 -77.9,-39.0"/><polygon class="fr e" points="103.9,-18.0 26.0,27.0 26.0,21.0 103.9,-24.0"/></g><g data-sp="plate 3"><polygon class="ln-fill" points="0.0,-72.0 83.1,-24.0 26.0,9.0 -57.2,-39.0"/></g><g data-sp="plate 4"><polygon class="ft e" points="0.0,-123.0 103.9,-63.0 26.0,-18.0 -77.9,-78.0"/><polygon class="fl e" points="-77.9,-72.0 26.0,-12.0 26.0,-18.0 -77.9,-78.0"/><polygon class="fr e" points="103.9,-57.0 26.0,-12.0 26.0,-18.0 103.9,-63.0"/></g><g data-sp="plate 4"><polygon class="ln-fill" points="0.0,-111.0 83.1,-63.0 26.0,-30.0 -57.2,-78.0"/></g></svg></div>
+      <figcaption><b>FIG. 2</b><span>The shield plates; the second is in focus.</span><span class="hk-pill">Teaching example</span></figcaption>
+    </figure>
+    <figure class="hk-figure">
+      <div class="hk-plate"><svg class="dk" viewBox="-123 -36 298 192" role="img" aria-label="A shallow tray with dividers; one cell is hatched and dashed: not filled yet"><title>A shallow tray with dividers; one cell is hatched and dashed: not filled yet</title><polygon class="gp" points="0.0,-15.0 168.9,82.5 52.0,150.0 -116.9,52.5"/><polygon class="sh" points="0.0,15.0 129.9,90.0 52.0,135.0 -77.9,60.0"/><g data-sp="floor"><polygon class="ft e" points="0.0,-6.0 129.9,69.0 52.0,114.0 -77.9,39.0"/><polygon class="fl e" points="-77.9,45.0 52.0,120.0 52.0,114.0 -77.9,39.0"/><polygon class="fr e" points="129.9,75.0 52.0,120.0 52.0,114.0 129.9,69.0"/></g><g data-sp="far walls"><polygon class="ft e" points="0.0,-30.0 3.9,-27.8 -74.0,17.2 -77.9,15.0"/><polygon class="fl e" points="-77.9,39.0 -74.0,41.2 -74.0,17.2 -77.9,15.0"/><polygon class="fr e" points="3.9,-3.8 -74.0,41.2 -74.0,17.2 3.9,-27.8"/></g><g data-sp="far walls"><polygon class="ft e" points="3.9,-27.8 129.9,45.0 126.0,47.2 0.0,-25.5"/><polygon class="fl e" points="0.0,-1.5 126.0,71.2 126.0,47.2 0.0,-25.5"/><polygon class="fr e" points="129.9,69.0 126.0,71.2 126.0,47.2 129.9,45.0"/></g><g data-sp="dividers"><polygon class="ft e" points="39.0,4.5 41.6,6.0 -32.5,48.8 -35.1,47.2"/><polygon class="fl e" points="-35.1,63.8 -32.5,65.2 -32.5,48.8 -35.1,47.2"/><polygon class="fr e" points="41.6,22.5 -32.5,65.2 -32.5,48.8 41.6,6.0"/></g><g data-sp="dividers"><polygon class="ft e" points="81.8,29.2 84.4,30.8 10.4,73.5 7.8,72.0"/><polygon class="fl e" points="7.8,88.5 10.4,90.0 10.4,73.5 7.8,72.0"/><polygon class="fr e" points="84.4,47.2 10.4,90.0 10.4,73.5 84.4,30.8"/></g><g data-sp="dividers"><polygon class="ft e" points="-35.1,2.2 90.9,75.0 88.3,76.5 -37.7,3.8"/><polygon class="fl e" points="-37.7,20.2 88.3,93.0 88.3,76.5 -37.7,3.8"/><polygon class="fr e" points="90.9,91.5 88.3,93.0 88.3,76.5 90.9,75.0"/></g><g data-sp="contents"><g class="focus"><polygon class="ft e" points="1.3,-8.2 24.7,5.2 3.9,17.3 -19.5,3.8"/><polygon class="fl e" points="-19.5,18.8 3.9,32.3 3.9,17.3 -19.5,3.8"/><polygon class="fr e" points="24.7,20.2 3.9,32.3 3.9,17.3 24.7,5.2"/></g></g><g data-sp="contents"><polygon class="fr e" points="30.0,29.2 30.2,28.1 30.6,27.0 31.4,25.9 32.5,24.9 33.8,24.0 35.3,23.2 37.0,22.6 38.9,22.2 40.9,21.9 42.9,21.8 44.9,21.9 46.8,22.2 48.7,22.6 50.4,23.2 52.0,24.0 53.3,24.9 54.3,25.9 55.1,27.0 55.6,28.1 55.7,29.2 55.7,42.8 55.6,43.9 55.1,45.0 54.3,46.1 53.3,47.1 52.0,48.0 50.4,48.8 48.7,49.4 46.8,49.8 44.9,50.1 42.9,50.2 40.9,50.1 38.9,49.8 37.0,49.4 35.3,48.8 33.8,48.0 32.5,47.1 31.4,46.1 30.6,45.0 30.2,43.9 30.0,42.8"/><polygon class="ft e" points="52.0,34.5 50.4,35.3 48.7,35.9 46.8,36.3 44.9,36.6 42.9,36.7 40.9,36.6 38.9,36.3 37.0,35.9 35.3,35.3 33.8,34.5 32.5,33.6 31.4,32.6 30.6,31.5 30.2,30.4 30.0,29.2 30.2,28.1 30.6,27.0 31.4,25.9 32.5,24.9 33.8,24.0 35.3,23.2 37.0,22.6 38.9,22.2 40.9,21.9 42.9,21.8 44.9,21.9 46.8,22.2 48.7,22.6 50.4,23.2 52.0,24.0 53.3,24.9 54.3,25.9 55.1,27.0 55.6,28.1 55.7,29.2 55.6,30.4 55.1,31.5 54.3,32.6 53.3,33.6"/></g><g data-sp="contents"><polygon class="fr e" points="72.9,57.0 73.0,55.8 73.5,54.7 74.3,53.6 75.3,52.6 76.6,51.8 78.2,51.0 79.9,50.4 81.8,49.9 83.7,49.7 85.7,49.6 87.8,49.7 89.7,49.9 91.6,50.4 93.3,51.0 94.8,51.8 96.1,52.6 97.2,53.6 98.0,54.7 98.4,55.8 98.6,57.0 98.6,67.5 98.4,68.7 98.0,69.8 97.2,70.9 96.1,71.9 94.8,72.8 93.3,73.5 91.6,74.1 89.7,74.6 87.8,74.8 85.7,74.9 83.7,74.8 81.8,74.6 79.9,74.1 78.2,73.5 76.6,72.8 75.3,71.9 74.3,70.9 73.5,69.8 73.0,68.7 72.9,67.5"/><polygon class="ft e" points="94.8,62.2 93.3,63.0 91.6,63.6 89.7,64.1 87.7,64.3 85.7,64.4 83.7,64.3 81.8,64.1 79.9,63.6 78.2,63.0 76.6,62.2 75.3,61.4 74.3,60.4 73.5,59.3 73.0,58.2 72.9,57.0 73.0,55.8 73.5,54.7 74.3,53.6 75.3,52.6 76.6,51.8 78.2,51.0 79.9,50.4 81.8,49.9 83.7,49.7 85.7,49.6 87.7,49.7 89.7,49.9 91.6,50.4 93.3,51.0 94.8,51.8 96.1,52.6 97.2,53.6 98.0,54.7 98.4,55.8 98.6,57.0 98.4,58.2 98.0,59.3 97.2,60.4 96.1,61.4"/></g><g data-sp="contents"><polygon class="fr e" points="-47.4,33.0 -47.3,32.0 -46.9,31.0 -46.2,30.1 -45.3,29.3 -44.2,28.5 -42.9,27.9 -41.4,27.3 -39.8,26.9 -38.1,26.7 -36.4,26.6 -34.6,26.7 -33.0,26.9 -31.4,27.3 -29.9,27.9 -28.6,28.5 -27.5,29.3 -26.6,30.1 -25.9,31.0 -25.5,32.0 -25.4,33.0 -25.4,42.0 -25.5,43.0 -25.9,44.0 -26.6,44.9 -27.5,45.7 -28.6,46.5 -29.9,47.1 -31.4,47.7 -33.0,48.0 -34.6,48.3 -36.4,48.4 -38.1,48.3 -39.8,48.0 -41.4,47.7 -42.9,47.1 -44.2,46.5 -45.3,45.7 -46.2,44.9 -46.9,44.0 -47.3,43.0 -47.4,42.0"/><polygon class="ft e" points="-28.6,37.5 -29.9,38.1 -31.4,38.7 -33.0,39.1 -34.6,39.3 -36.4,39.4 -38.1,39.3 -39.8,39.1 -41.4,38.7 -42.9,38.1 -44.2,37.5 -45.3,36.7 -46.2,35.9 -46.9,35.0 -47.3,34.0 -47.4,33.0 -47.3,32.0 -46.9,31.0 -46.2,30.1 -45.3,29.3 -44.2,28.5 -42.9,27.9 -41.4,27.3 -39.8,26.9 -38.1,26.7 -36.4,26.6 -34.6,26.7 -33.0,26.9 -31.4,27.3 -29.9,27.9 -28.6,28.5 -27.5,29.3 -26.6,30.1 -25.9,31.0 -25.5,32.0 -25.4,33.0 -25.5,34.0 -25.9,35.0 -26.6,35.9 -27.5,36.7"/></g><g data-sp="contents"><polygon class="tex" points="2.6,44.9 40.3,66.6 7.8,85.3 -29.9,63.6"/></g><g data-sp="contents"><path class="dash" d="M2.6 44.9L40.3 66.6"/></g><g data-sp="contents"><path class="dash" d="M40.3 66.6L7.8 85.3"/></g><g data-sp="contents"><path class="dash" d="M7.8 85.3L-29.9 63.6"/></g><g data-sp="contents"><path class="dash" d="M-29.9 63.6L2.6 44.9"/></g><g data-sp="near walls"><polygon class="ft e" points="-77.9,15.0 55.9,92.2 52.0,94.5 -81.8,17.2"/><polygon class="fl e" points="-81.8,47.2 52.0,124.5 52.0,94.5 -81.8,17.2"/><polygon class="fr e" points="55.9,122.2 52.0,124.5 52.0,94.5 55.9,92.2"/></g><g data-sp="near walls"><polygon class="ft e" points="129.9,45.0 133.8,47.2 52.0,94.5 48.1,92.2"/><polygon class="fl e" points="48.1,122.2 52.0,124.5 52.0,94.5 48.1,92.2"/><polygon class="fr e" points="133.8,77.2 52.0,124.5 52.0,94.5 133.8,47.2"/></g></svg></div>
+      <figcaption><b>FIG. 3</b><span>The logger tray; one cell is not filled yet.</span><span class="hk-pill hk-pill--notrun">Not run</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section class="hk-section" id="unknowns" data-hk-stop data-hk-code="A3" aria-labelledby="h-unk">
+<div class="hk-wrap">
+  <h2 id="h-unk">A gap is drawn as a gap</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>What the demo has not measured, and how a page should say so.</p></aside>
+  <div class="hk-prose">
+    <p>Wind gust reading: <span class="hk-unknown">not run</span>. It is not zero. A blank, a dash or a zero would all claim something; a hatched dash and the words say that nobody has looked yet.</p>
+    <p>Likewise a test that is <em>blocked</em> has not failed. Say which one it is.</p>
+  </div>
+  <p class="hk-answer" aria-label="An answer numeral">12 <em>of 12</em></p>
+  <p class="hk-eyebrow">A made-up teaching number, labelled</p>
+  <div class="demo-row"><span class="hk-pill">Teaching example</span></div>
+</div>
+</section>
+
+<section class="hk-section" id="words" data-hk-stop data-hk-code="A4" aria-labelledby="h-words">
+<div class="hk-wrap">
+  <h2 id="h-words">More, when you ask for it</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>Folds keep a long answer short until the reader opens it.</p></aside>
+  <details class="hk-fold"><summary><span>How the plates keep the sensor in the shade</span></summary>
+    <div class="hk-fold__body"><p>Each plate is a shallow dish turned over the one below. Air moves between them; sunlight does not reach the sensor.</p></div></details>
+  <details class="hk-fold"><summary><span>Why the housing is closed</span></summary>
+    <div class="hk-fold__body"><p>Rain and dust stay out. The logger tray sits inside and is reached from below.</p></div></details>
+  <details class="hk-fold"><summary><span>What this page leaves out</span></summary>
+    <div class="hk-fold__body"><p>Anything it cannot show. A page should say so rather than guess.</p></div></details>
+  <div class="demo-row">
+    <a class="hk-btn" href="#evidence" data-hk-open="evidence">Where the proof stands</a>
+  </div>
+</div>
+</section>
+</main>
+
+<div class="hk-wrap"><footer class="demo-foot">The weather station is invented. This page is a demonstration of the kit and states no real measurement.</footer></div>
+
+<dialog id="evidence" class="hk-dialog" aria-labelledby="evidence-h">
+  <div class="hk-dialog__head">
+    <h2 id="evidence-h" data-hk-focus>Where the proof stands</h2>
+    <form method="dialog"><button class="hk-btn hk-btn--ghost hk-icon-btn" aria-label="Close">Close</button></form>
+  </div>
+  <div class="hk-dialog__body">
+    <p>Every figure carries one label. Scope (model, circuit, board, product) is separate from status (planned, blocked, simulated, measured, not run).</p>
+    <ul class="demo-list">
+      <li><span class="hk-pill">Planning estimate</span> our own sums, before anything is built.</li>
+      <li><span class="hk-pill">Borrowed reference</span> someone else's published number.</li>
+      <li><span class="hk-pill">Illustrative</span> drawn to explain, not measured.</li>
+      <li><span class="hk-pill hk-pill--notrun">Not run</span> nobody has tested it yet. This is not zero.</li>
+    </ul>
+  </div>
+</dialog>
+<script src="../components.js"></script>
+</body>
+</html>

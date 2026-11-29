@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather station demo</title>
+<meta name="description" content="A sample page that uses every part of the house kit, about an invented weather station.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../drawkit/drawkit.css">
+<style>
+/* page-only rules: layout and spacing only, all values from tokens */
+.demo-hero{padding-block:var(--s5) var(--s3)}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
+.demo-row{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;margin:var(--s2) 0}
+.demo-list{margin:0 0 var(--s2);padding-left:1.2em;max-width:var(--measure)}
+.demo-list li{margin-bottom:var(--s1)}
+.demo-foot{padding-block:var(--s5) var(--s6);color:var(--quiet);font:400 var(--t-body)/1.5 var(--font-ui)}
+</style>
+</head>
+<body>
+<!--DEFS-->
+<a class="hk-skip" href="#main">Skip to the page</a>
+<div class="hk-wrap">
+  <div class="hk-bar">
+    <b>Weather station</b>
+    <button class="hk-btn hk-btn--ghost" type="button" data-hk-theme>Theme: auto</button>
+  </div>
+</div>
+
+<main id="main">
+<div class="hk-wrap">
+  <header class="demo-hero">
+    <p class="hk-eyebrow">A sample page for the house kit</p>
+    <h1>A weather station you can read in one sitting</h1>
+    <p class="hk-lede">This page is made of the kit's parts and nothing else. Every part below works without script, in light and dark, on a phone.</p>
+    <dl class="hk-title-block" aria-label="Page details">
+      <div><dt>DWG</dt><dd>WS-01</dd></div>
+      <div><dt>REV</dt><dd>B</dd></div>
+      <div><dt>SCALE</dt><dd>1 : 10</dd></div>
+      <div><dt>STATUS</dt><dd>Demo</dd></div>
+    </dl>
+    <div class="demo-row">
+      <button class="hk-btn hk-start" type="button" data-hk-tour-start>Take the tour</button>
+      <a class="hk-btn hk-btn--ghost" href="#parts">Jump to the parts</a>
+      <a class="hk-pill-btn" href="#evidence" data-hk-open="evidence"><span class="hk-pill">Illustrative</span></a>
+    </div>
+  </header>
+
+  <ol class="hk-steps" aria-label="The five sections">
+    <li data-state="here"><a href="#parts" aria-current="location">The parts</a></li>
+    <li><a href="#drawings">The drawings</a></li>
+    <li><a href="#unknowns">What we do not know</a></li>
+    <li><a href="#words">Plain words</a></li>
+  </ol>
+</div>
+
+<section class="hk-section" id="parts" data-hk-stop data-hk-code="A1" aria-labelledby="h-parts">
+<div class="hk-wrap">
+  <h2 id="h-parts" class="hk-reveal">Three small parts, one job</h2>
+  <aside class="hk-here hk-reveal" style="--i:1"><span class="hk-here__k">This section</span><p>Names the three parts of the station and says which one the rest of the page is about.</p></aside>
+  <div class="hk-prose">
+    <p class="hk-reveal" style="--i:2">A weather station has a housing, a stack of plates that shield the sensor from sun, and a tray that holds the logger. We take the plates as the one thing in focus, so they alone carry the accent.</p>
+    <aside class="hk-margin"><b>Margin note.</b> A note that belongs to the sentence beside it sits in the margin on a wide screen and inline on a phone.</aside>
+    <p>Plain words keep it readable: the sensor sits <em>inside</em> the plates, and the plates let air through but not direct light.</p>
+  </div>
+  <div class="demo-row">
+    <span class="hk-pill">Planning estimate</span>
+    <span class="hk-pill">Planning example</span>
+    <span class="hk-pill">Borrowed reference</span>
+    <span class="hk-pill">Illustrative</span>
+    <span class="hk-pill">Teaching example</span>
+    <span class="hk-pill hk-pill--focus">In focus</span>
+    <span class="hk-pill hk-pill--notrun">Not run</span>
+    <span class="hk-stamp" title="Seen">&#10003;</span>
+    <span class="hk-stamp hk-stamp--rect">Checked</span>
+  </div>
+</div>
+</section>
+
+<section class="hk-section" id="drawings" data-hk-stop data-hk-code="A2" aria-labelledby="h-draw">
+<div class="hk-wrap">
+  <h2 id="h-draw">Drawn, not decorated</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>Three drawings from the kit's drawing library. Each says one thing.</p></aside>
+  <div class="demo-grid">
+    <figure class="hk-figure">
+      <div class="hk-plate"><!--DRAW:box--></div>
+      <figcaption><b>FIG. 1</b><span>The housing, closed.</span><span class="hk-pill">Illustrative</span></figcaption>
+    </figure>
+    <figure class="hk-figure">
+      <div class="hk-plate"><!--DRAW:plates--></div>
+      <figcaption><b>FIG. 2</b><span>The shield plates; the second is in focus.</span><span class="hk-pill">Teaching example</span></figcaption>
+    </figure>
+    <figure class="hk-figure">
+      <div class="hk-plate"><!--DRAW:tray--></div>
+      <figcaption><b>FIG. 3</b><span>The logger tray; one cell is not filled yet.</span><span class="hk-pill hk-pill--notrun">Not run</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section class="hk-section" id="unknowns" data-hk-stop data-hk-code="A3" aria-labelledby="h-unk">
+<div class="hk-wrap">
+  <h2 id="h-unk">A gap is drawn as a gap</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>What the demo has not measured, and how a page should say so.</p></aside>
+  <div class="hk-prose">
+    <p>Wind gust reading: <span class="hk-unknown">not run</span>. It is not zero. A blank, a dash or a zero would all claim something; a hatched dash and the words say that nobody has looked yet.</p>
+    <p>Likewise a test that is <em>blocked</em> has not failed. Say which one it is.</p>
+  </div>
+  <p class="hk-answer" aria-label="An answer numeral">12 <em>of 12</em></p>
+  <p class="hk-eyebrow">A made-up teaching number, labelled</p>
+  <div class="demo-row"><span class="hk-pill">Teaching example</span></div>
+</div>
+</section>
+
+<section class="hk-section" id="words" data-hk-stop data-hk-code="A4" aria-labelledby="h-words">
+<div class="hk-wrap">
+  <h2 id="h-words">More, when you ask for it</h2>
+  <aside class="hk-here"><span class="hk-here__k">This section</span><p>Folds keep a long answer short until the reader opens it.</p></aside>
+  <details class="hk-fold"><summary><span>How the plates keep the sensor in the shade</span></summary>
+    <div class="hk-fold__body"><p>Each plate is a shallow dish turned over the one below. Air moves between them; sunlight does not reach the sensor.</p></div></details>
+  <details class="hk-fold"><summary><span>Why the housing is closed</span></summary>
+    <div class="hk-fold__body"><p>Rain and dust stay out. The logger tray sits inside and is reached from below.</p></div></details>
+  <details class="hk-fold"><summary><span>What this page leaves out</span></summary>
+    <div class="hk-fold__body"><p>Anything it cannot show. A page should say so rather than guess.</p></div></details>
+  <div class="demo-row">
+    <a class="hk-btn" href="#evidence" data-hk-open="evidence">Where the proof stands</a>
+  </div>
+</div>
+</section>
+</main>
+
+<div class="hk-wrap"><footer class="demo-foot">The weather station is invented. This page is a demonstration of the kit and states no real measurement.</footer></div>
+
+<dialog id="evidence" class="hk-dialog" aria-labelledby="evidence-h">
+  <div class="hk-dialog__head">
+    <h2 id="evidence-h" data-hk-focus>Where the proof stands</h2>
+    <form method="dialog"><button class="hk-btn hk-btn--ghost hk-icon-btn" aria-label="Close">Close</button></form>
+  </div>
+  <div class="hk-dialog__body">
+    <p>Every figure carries one label. Scope (model, circuit, board, product) is separate from status (planned, blocked, simulated, measured, not run).</p>
+    <ul class="demo-list">
+      <li><span class="hk-pill">Planning estimate</span> our own sums, before anything is built.</li>
+      <li><span class="hk-pill">Borrowed reference</span> someone else's published number.</li>
+      <li><span class="hk-pill">Illustrative</span> drawn to explain, not measured.</li>
+      <li><span class="hk-pill hk-pill--notrun">Not run</span> nobody has tested it yet. This is not zero.</li>
+    </ul>
+  </div>
+</dialog>
+<script src="../components.js"></script>
+</body>
+</html>

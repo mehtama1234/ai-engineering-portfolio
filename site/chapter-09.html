@@ -3,151 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 09: Robotics, Physical AI &amp; Hardware Systems Engineer — AI Jobs · Sense to Silicon</title>
+  <title>Chapter 09: Robotics, Physical AI &amp; Hardware Systems Engineer · AI Jobs · Sense to Silicon</title>
   <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="kit/boards.css">
-  <link rel="stylesheet" href="kit/course.css">
-  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="kit/components.css">
+  <link rel="stylesheet" href="kit/drawkit.css">
+  <link rel="stylesheet" href="kit/charts.css">
   <link rel="stylesheet" href="reader.css">
-  <style>
-    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
-    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
-    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
-    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
-    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
-    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
-    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
-    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
-    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
-    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
-    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
-    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
-    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
-    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
-    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
-    .sd-sec { margin:36px 0; }
-    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
-    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
-    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
-    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
-    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
-    .sd-svg { width:100%; height:auto; display:block; }
-    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
-    .sd-table-wrap { width:100%; overflow-x:auto; }
-    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
-    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
-    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
-    @media (max-width:820px) {
-      .sd-hero__in { grid-template-columns:1fr; }
-      .vs-grid { grid-template-columns:1fr; }
-    }
-    
-  </style>
 </head>
 <body>
+  <a class="hk-skip" href="#main">Skip to the page</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern></defs></svg>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="architecture.html" class="sd-nav__a">Vision & Arch</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a is-on">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="showcase.html" class="sd-nav__a">Showcase</a><a href="themes.html" class="sd-nav__a">Themes</a><a href="deep-reads.html" class="sd-nav__a">Deep Reads</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
-        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
-      </nav>
+      <a class="sd-brand" href="index.html">Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Main"><a href="chapter-01.html" aria-current="page">Chapters</a><a href="workbench.html">Workbench</a><a href="packages.html">Packages</a><a href="interview.html">Interview</a><a href="pulse.html">Pulse</a></nav>
+      <details class="sd-menu">
+        <summary class="hk-btn hk-btn--ghost">Menu</summary>
+        <nav class="sd-menu__panel" aria-label="All pages"><div class="sd-menu__grid">
+          <div><p class="sd-menu__k">00 Start</p><ul><li><a href="index.html">Home</a></li></ul></div><div><p class="sd-menu__k">01 Sense</p><ul><li><a href="pulse.html">Hiring pulse</a></li><li><a href="themes.html">Theme atlas</a></li></ul></div><div><p class="sd-menu__k">02 Understand</p><ul><li><a href="chapter-01.html" aria-current="page">Chapters</a></li><li><a href="deep-reads.html">Deep reads</a></li><li><a href="bridge.html">The bridge</a></li></ul></div><div><p class="sd-menu__k">03 Build</p><ul><li><a href="packages.html">Packages</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div><p class="sd-menu__k">04 Break</p><ul><li><a href="interview.html">Interview trainer</a></li><li><a href="deep-live-http-lab.html">HTTP lab</a></li></ul></div><div><p class="sd-menu__k">05 Prove and launch</p><ul><li><a href="workbench.html">Workbench</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="ledger.html">Ledger</a></li></ul></div>
+        </div></nav>
+      </details>
+      <button class="hk-btn hk-btn--ghost hk-start sd-theme" type="button" data-hk-theme>Theme: auto</button>
     </div>
   </header>
   
-        <main class="sd-wrap">
-          <div class="ev-pills" style="margin-bottom:12px;">
-            <span class="ev-pill ev-pill--ink">Chapter 09 of 10</span>
-            <span class="ev-pill ev-pill--rust">T07</span>
-            <span class="ev-pill">Robotics, Physical AI &amp; Hardware Systems Engineer</span>
-          </div>
-          <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</h1>
-          <p class="sd-lead">Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p>
-          <section class="sd-sec"><svg class="sd-svg" viewBox="0 0 960 220" role="img" aria-label="Chapter 09 4-Beat Conceptual Arc">
-  <rect x="4" y="4" width="952" height="212" rx="8" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.2"/>
-  <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">CHAPTER 09 · ROBOTICS, PHYSICAL AI &amp; HARDWARE SYSTEMS ENGINEER</text>
-  <g transform="translate(24,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">01 · THE PROBLEM</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">What breaks in real</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">production systems</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">and why teams hire.</text>
-  </g>
-  <g transform="translate(254,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.8"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">02 · SHORTCUT FAILS</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Where the obvious</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">demo or prompt fix</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">collapses under load.</text>
-  </g>
-  <g transform="translate(484,54)">
-    <rect x="0" y="0" width="210" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">03 · THE MECHANISM</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Concrete contracts,</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">math, and 5 runnable</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Python packages.</text>
-  </g>
-  <g transform="translate(714,54)">
-    <rect x="0" y="0" width="220" height="132" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
-    <text x="14" y="26" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--muted)">04 · WHERE PROOF STOPS</text>
-    <text x="14" y="54" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">Explicit boundaries,</text>
-    <text x="14" y="74" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">counterevidence, and</text>
-    <text x="14" y="94" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">unsolved open risks.</text>
-  </g>
-</svg></section>
-          <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack"><article class="beat"><div class="beat__head"><span class="ev-pill">01 · The Problem</span></div><h3>Physical world errors cannot be undone with a retry button</h3><p>Cloud software lives in a forgiving environment: if a web API stalls for two seconds or returns a bad answer, the client retries and nobody gets hurt. Robotics and physical AI systems operate under hard physical laws—gravity, momentum, contact friction, finite battery energy, and strict millisecond deadlines. A mobile manipulator running a 100 Hz control loop has 10 milliseconds per step to read cameras and joint encoders, run a neural policy on embedded silicon, and command motor torques. Missing that window, misreading a noisy depth frame, or overheating an onboard accelerator does not merely degrade a dashboard metric; it drops cargo, strips gears, or endangers people sharing the workspace.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">02 · Why the Obvious Shortcut Fails</span></div><h3>Peak TOPS ratings and clean simulators hide the failure modes that break hardware</h3><p>Two shortcuts repeatedly derail physical AI deployments. The first is sizing edge hardware by headline TOPS (trillions of operations per second) without checking memory bandwidth or sustained thermal dissipation. Real-time robotic control runs at batch size 1, where moving model weights from memory to compute units takes far longer than the math itself—and an enclosure with passive cooling will throttle clock speeds minutes into a shift. The second shortcut is trusting a policy that scores 99% in a physics simulator with clean sensors, exact friction coefficients, and zero communication jitter. Once deployed on real hardware, unmodeled cable drag, specular glare on metal parts, and occasional dropped camera frames push the policy outside its training distribution.</p></article><article class="beat"><div class="beat__head"><span class="ev-pill">03 · The Mechanism</span></div><h3>Co-designing envelopes, rooflines, thermal budgets, and deterministic aborts</h3><p>Reliable physical AI treats the learned policy as one component inside a tightly budgeted cyber-physical stack. Engineers bound the gap between simulation and hardware using explicit perturbation envelopes (sim2real-envelope) that vary mass, friction, sensor noise, and transport delay before code ever touches a robot. They size embedded inference with roofline analysis (accel-roofline-calc)—comparing a model&#x27;s arithmetic intensity (operations per byte moved) against the chip&#x27;s memory bandwidth—and verify that continuous power draw fits within the chassis cooling limit (edge-thermal-budget). Around the neural controller sits a deterministic safety supervisor (sensor-fault-abort) that monitors frame staleness, cross-sensor disagreement, and joint torque bounds, triggering a controlled stop whenever limits trip. Finally, on-device telemetry packers (fleet-telemetry-pack) compress high-frequency state, fault, and thermal traces so rare field anomalies can be replayed in simulation without saturating wireless links.</p></article><article class="beat beat--limit"><div class="beat__head"><span class="ev-pill ev-pill--rust">04 · Where Proof Stops</span></div><h3>Bench passes do not certify open-world edge cases or multi-month mechanical wear</h3><p>Even well-engineered hardware-software stacks hit clear limits of proof. Contact-rich manipulation involving deformable cloth, tangled cables, or wet surfaces still resists fast, high-fidelity physics simulation, leaving a residual sim-to-real gap that only field data exposes. Over months of operation, gear backlash, belt stretch, thermal paste aging, and subtle camera-mount shifts gradually move a robot away from its factory calibration in ways short lab tests cannot capture. Meanwhile, formal safety guarantees remain difficult to prove directly over end-to-end neural networks, forcing teams to rely on conservative runtime safety cages that trade away speed whenever uncertainty rises.</p></article></div></section>
-          <section class="sd-sec"><h2>Shortcut vs. Mechanism</h2><div class="vs-grid"><div class="vs-card vs-card--fail"><p class="vs-card__k">Obvious Shortcut</p><h3>The Shortcut: Peak TOPS + Clean Simulation</h3><p>Train a control policy until it clears 99% of idealized simulated episodes, choose an embedded accelerator from its headline peak TOPS spec sheet, and deploy directly to the robot while treating thermal throttling and dropped sensor frames as rare exceptions.</p></div><div class="vs-card vs-card--work"><p class="vs-card__k">Working Mechanism</p><h3>The Mechanism: Coupled Physics, Silicon, and Safety Envelopes</h3><p>Model memory-bandwidth rooflines and sustained thermal ceilings alongside worst-case sim-to-real perturbation envelopes, wrap every learned policy in a deterministic sensor-fault abort supervisor, and capture compact fleet telemetry to close the loop on real-world anomalies.</p></div></div></section>
-          <section class="sd-sec"><div class="sd-card"><h3>Worked Numerical Example: Roofline Latency and Thermal Throttling Inside a 10 ms Robot Control Loop</h3><p>A warehouse robot arm runs a 100 Hz control loop (10.0 ms total budget per step) using a 120M-parameter INT8 vision-action policy (1 byte per weight). Each step executes 24 GOPS (billion INT8 operations) and transfers 128 MB of weights and activations (120 MB weights + 8 MB activations). The onboard accelerator advertises 40 TOPS peak INT8 compute, 64 GB/s memory bandwidth, and a 15 W sustained thermal ceiling. Outside inference, camera capture and sensor fusion take 2.5 ms, and motor-bus messaging plus actuator response take 2.0 ms.</p><pre class="sd-code">1) Chip ridge point (peak compute / bandwidth) = 40,000 GOPS/s / 64 GB/s = 625 ops/byte. 2) Policy arithmetic intensity = 24 GOPS / 0.128 GB = 187.5 ops/byte. Because 187.5 &lt; 625, inference is memory-bandwidth bound, not compute bound. 3) Naive peak-TOPS estimate: 24 GOPS / 40,000 GOPS/s = 0.60 ms (misleading by more than 3x). 4) True roofline latency at full bandwidth: 0.128 GB / 64 GB/s = 2.00 ms. 5) Sustained 15 W thermal throttling trims effective memory bandwidth to 75% (48 GB/s), raising inference time to 0.128 GB / 48 GB/s = 2.67 ms. 6) End-to-end nominal loop latency = 2.5 ms (sensing) + 2.67 ms (throttled inference) + 2.0 ms (actuation) = 7.17 ms, leaving 2.83 ms of margin. 7) If a real-world camera frame or bus packet stalls by 3.5 ms (sim-to-real jitter absent from an ideal simulator), total loop time hits 10.67 ms, breaching the 10.0 ms deadline and requiring sensor-fault-abort to execute a controlled stop.</pre><p><strong>Takeaway:</strong> Headline TOPS understated inference latency by more than 3x, and thermal throttling plus realistic sensor jitter consumed the entire safety margin. Only modeling memory bandwidth, thermal ceilings, and transport jitter together reveals whether a physical AI loop will hold its deadline on the factory floor.</p></div></section>
-          <section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2><figure data-chart><script type="application/json">{"type": "bars", "title": "Sim-to-Real Field Success Rate Under Domain Shift (%)", "axisLabel": "Safe task completion (%)", "unit": "%", "items": [{"label": "Nominal sim policy only", "value": 42}, {"label": "Domain randomization", "value": 68}, {"label": "Randomization + latency bound", "value": 83}, {"label": "Envelope check + sensor watchdog", "value": 94, "em": true}]}</script></figure></section>
-          <section class="sd-sec">
-            <h2>5 Standalone Packages for This Profile</h2>
-            <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">sim2real-envelope</span><span class="ev-pill">done</span></div><p>Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.</p><pre class="sd-code">PYTHONPATH=packages/sim2real-envelope/src python3 -m sim2real_envelope.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">sensor-fault-abort</span><span class="ev-pill">done</span></div><p>Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.</p><pre class="sd-code">PYTHONPATH=packages/sensor-fault-abort/src python3 -m sensor_fault_abort.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">accel-roofline-calc</span><span class="ev-pill">done</span></div><p>Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.</p><pre class="sd-code">PYTHONPATH=packages/accel-roofline-calc/src python3 -m accel_roofline_calc.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">edge-thermal-budget</span><span class="ev-pill">done</span></div><p>Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.</p><pre class="sd-code">PYTHONPATH=packages/edge-thermal-budget/src python3 -m edge_thermal_budget.cli --help</pre></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">fleet-telemetry-pack</span><span class="ev-pill">done</span></div><p>Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.</p><pre class="sd-code">PYTHONPATH=packages/fleet-telemetry-pack/src python3 -m fleet_telemetry_pack.cli --help</pre></article></div>
-          </section>
-          <section class="sd-sec">
-            <details class="sd-card">
-              <summary style="cursor:pointer;font:600 14px/1.3 var(--font-label);text-transform:uppercase;letter-spacing:0.06em;">Counterevidence &amp; Open Questions</summary>
-              <div style="margin-top:12px;">
-                <h3>Counterevidence</h3><ul><li>End-to-end vision-language-action policies trained on large real-world teleoperation datasets sometimes generalize across clutter and lighting changes better than modular classical pipelines, even when individual learned layers lack tight analytical error bounds.</li><li>Aggressive domain randomization in simulation can over-regularize a controller, producing timid, slow, and power-hungry motions compared to a policy fine-tuned directly on a modest set of real hardware trajectories.</li><li>Custom fixed-function accelerators (ASICs) can beat general-purpose edge GPUs on watts-per-inference by an order of magnitude, but multi-year design and fabrication cycles risk locking hardware into outdated model operators before silicon arrives.</li></ul>
-                <h3>Open Questions</h3><ul><li>How can engineers tighten runtime safety cages around neural controllers so they guarantee collision-free operation without cutting task throughput below economic viability?</li><li>What is the minimum real-world fine-tuning dataset required to close the remaining sim-to-real gap on contact-rich tasks such as deformable-object handling or cable routing?</li><li>How should embedded accelerator architectures allocate die area across compute arrays, on-chip SRAM, and memory bandwidth when physical AI model architectures shift every 12 to 18 months?</li></ul>
-              </div>
-            </details>
-          </section>
-          <nav class="sd-ch-nav" aria-label="Chapter navigation"><a class="sd-btn" style="color:var(--ink);border-color:var(--line-strong);" href="chapter-08.html">← Chapter 08</a><a class="sd-btn sd-btn--rust" href="chapter-10.html">Chapter 10 →</a></nav>
-        </main>
-        
-  <footer class="sd-close">
-    <div class="sd-close__in">
-      <div>
-        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
-        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
-      </div>
-      <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
-        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
-      </div>
+  
+  <div class="sd-progress sd-js" aria-hidden="true"><span></span></div>
+  <main class="sd-wrap" id="main">
+    <header class="sd-head"><p class="hk-eyebrow">Chapter 09 of 10 · T07</p><h1>Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</h1><p class="hk-lede">Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p><div class="sd-pills"><span class="hk-pill">Robotics, Physical AI &amp; Hardware Systems Engineer</span></div></header>
+    <details class="hk-fold sd-toc-fold"><summary><span>Contents</span></summary><div class="hk-fold__body"><ol><li><a href="#beat-1">01 The Problem</a></li><li><a href="#beat-2">02 Why the Obvious Shortcut Fails</a></li><li><a href="#beat-3">03 The Mechanism</a></li><li><a href="#beat-4">04 Where Proof Stops</a></li><li><a href="#packages">Five packages</a></li><li><a href="#limits">Counterevidence</a></li></ol></div></details>
+    <div class="sd-chap">
+      <nav class="sd-toc" aria-label="Chapter contents"><div class="hk-plate"><svg class="dk" viewBox="-65 -42 173 128" role="img" aria-label="A shelf of ten chapter books; book 09, this chapter, is pulled forward."><title>A shelf of ten chapter books; book 09, this chapter, is pulled forward.</title><polygon class="gp" points="0.0,-13.0 102.5,46.1 43.9,80.0 -58.5,20.8"/><polygon class="sh" points="0.0,7.8 73.2,50.0 43.9,67.0 -29.3,24.7"/><polygon class="ft e" points="0.0,-3.2 73.2,39.0 43.9,55.9 -29.3,13.7"/><polygon class="fl e" points="-29.3,16.9 43.9,59.1 43.9,55.9 -29.3,13.7"/><polygon class="fr e" points="73.2,42.2 43.9,59.1 43.9,55.9 73.2,39.0"/><polygon class="ft e" points="-1.1,-34.5 5.0,-30.9 -18.7,-17.3 -24.8,-20.8"/><polygon class="fl e" points="-24.8,13.0 -18.7,16.5 -18.7,-17.3 -24.8,-20.8"/><polygon class="fr e" points="5.0,2.9 -18.7,16.5 -18.7,-17.3 5.0,-30.9"/><polygon class="ft e" points="5.9,-35.6 11.9,-32.1 -11.7,-18.5 -17.8,-22.0"/><polygon class="fl e" points="-17.8,17.0 -11.7,20.5 -11.7,-18.5 -17.8,-22.0"/><polygon class="fr e" points="11.9,6.9 -11.7,20.5 -11.7,-18.5 11.9,-32.1"/><polygon class="ft e" points="12.8,-23.8 18.9,-20.3 -4.7,-6.6 -10.8,-10.1"/><polygon class="fl e" points="-10.8,21.1 -4.7,24.6 -4.7,-6.6 -10.8,-10.1"/><polygon class="fr e" points="18.9,10.9 -4.7,24.6 -4.7,-6.6 18.9,-20.3"/><polygon class="ft e" points="19.8,-25.0 25.9,-21.4 2.3,-7.8 -3.8,-11.3"/><polygon class="fl e" points="-3.8,25.1 2.3,28.6 2.3,-7.8 -3.8,-11.3"/><polygon class="fr e" points="25.9,14.9 2.3,28.6 2.3,-7.8 25.9,-21.4"/><polygon class="ft e" points="26.8,-26.1 32.9,-22.6 9.2,-9.0 3.2,-12.5"/><polygon class="fl e" points="3.2,29.1 9.2,32.6 9.2,-9.0 3.2,-12.5"/><polygon class="fr e" points="32.9,19.0 9.2,32.6 9.2,-9.0 32.9,-22.6"/><polygon class="ft e" points="33.8,-13.0 39.9,-9.5 16.2,4.2 10.1,0.6"/><polygon class="fl e" points="10.1,33.1 16.2,36.7 16.2,4.2 10.1,0.6"/><polygon class="fr e" points="39.9,23.0 16.2,36.7 16.2,4.2 39.9,-9.5"/><polygon class="ft e" points="40.8,-14.2 46.8,-10.7 23.2,3.0 17.1,-0.5"/><polygon class="fl e" points="17.1,37.2 23.2,40.7 23.2,3.0 17.1,-0.5"/><polygon class="fr e" points="46.8,27.0 23.2,40.7 23.2,3.0 46.8,-10.7"/><polygon class="ft e" points="47.7,-2.3 53.8,1.2 30.2,14.8 24.1,11.3"/><polygon class="fl e" points="24.1,41.2 30.2,44.7 30.2,14.8 24.1,11.3"/><polygon class="fr e" points="53.8,31.1 30.2,44.7 30.2,14.8 53.8,1.2"/><polygon class="ft e" points="61.7,0.5 67.8,4.0 44.1,17.7 38.1,14.2"/><polygon class="fl e" points="38.1,49.3 44.1,52.8 44.1,17.7 38.1,14.2"/><polygon class="fr e" points="67.8,39.1 44.1,52.8 44.1,17.7 67.8,4.0"/><polygon class="ft e" points="46.8,-4.2 52.9,-0.6 29.3,13.0 23.2,9.5"/><polygon class="fl e" points="23.2,49.8 29.3,53.3 29.3,13.0 23.2,9.5"/><polygon class="fr e" points="52.9,39.7 29.3,53.3 29.3,13.0 52.9,-0.6"/><path class="ln-fill" d="M-23.9 -14.4L-19.6 -12.0"/><path class="ln-fill" d="M-16.9 -15.6L-12.6 -13.1"/><path class="ln-fill" d="M-9.9 -3.8L-5.6 -1.3"/><path class="ln-fill" d="M-2.9 -4.9L1.4 -2.5"/><path class="ln-fill" d="M4.1 -6.1L8.3 -3.6"/><path class="ln-fill" d="M11.0 7.0L15.3 9.5"/><path class="ln-fill" d="M18.0 5.9L22.3 8.3"/><path class="ln-fill" d="M25.0 17.7L29.3 20.2"/><path class="ln-fill" d="M24.1 15.9L28.4 18.3"/><path class="ln-fill" d="M39.0 20.5L43.2 23.0"/></svg></div><ol><li><a href="#beat-1">01 The Problem</a></li><li><a href="#beat-2">02 Why the Obvious Shortcut Fails</a></li><li><a href="#beat-3">03 The Mechanism</a></li><li><a href="#beat-4">04 Where Proof Stops</a></li><li><a href="#packages">Five packages</a></li><li><a href="#limits">Counterevidence</a></li></ol></nav>
+      <article class="sd-read">
+        <section id="beat-1" class="sd-beat"><span class="sd-k">01</span><h2>The Problem</h2><p class="sd-sub">Physical world errors cannot be undone with a retry button</p><div class="hk-prose"><p>Cloud software lives in a forgiving environment: if a web API stalls for two seconds or returns a bad answer, the client retries and nobody gets hurt. Robotics and physical AI systems operate under hard physical laws—gravity, momentum, contact friction, finite battery energy, and strict millisecond deadlines. A mobile manipulator running a 100 Hz control loop has 10 milliseconds per step to read cameras and joint encoders, run a neural policy on embedded silicon, and command motor torques. Missing that window, misreading a noisy depth frame, or overheating an onboard accelerator does not merely degrade a dashboard metric; it drops cargo, strips gears, or endangers people sharing the workspace.</p></div></section><section id="beat-2" class="sd-beat"><span class="sd-k">02</span><h2>Why the Obvious Shortcut Fails</h2><p class="sd-sub">Peak TOPS ratings and clean simulators hide the failure modes that break hardware</p><div class="hk-prose"><p>Two shortcuts repeatedly derail physical AI deployments. The first is sizing edge hardware by headline TOPS (trillions of operations per second) without checking memory bandwidth or sustained thermal dissipation. Real-time robotic control runs at batch size 1, where moving model weights from memory to compute units takes far longer than the math itself—and an enclosure with passive cooling will throttle clock speeds minutes into a shift. The second shortcut is trusting a policy that scores 99% in a physics simulator with clean sensors, exact friction coefficients, and zero communication jitter. Once deployed on real hardware, unmodeled cable drag, specular glare on metal parts, and occasional dropped camera frames push the policy outside its training distribution.</p></div><div class="sd-vs"><div class="is-short"><span class="sd-k">THE SHORTCUT</span><h3>The Shortcut: Peak TOPS + Clean Simulation</h3><p>Train a control policy until it clears 99% of idealized simulated episodes, choose an embedded accelerator from its headline peak TOPS spec sheet, and deploy directly to the robot while treating thermal throttling and dropped sensor frames as rare exceptions.</p></div><div><span class="sd-k">THE MECHANISM</span><h3>The Mechanism: Coupled Physics, Silicon, and Safety Envelopes</h3><p>Model memory-bandwidth rooflines and sustained thermal ceilings alongside worst-case sim-to-real perturbation envelopes, wrap every learned policy in a deterministic sensor-fault abort supervisor, and capture compact fleet telemetry to close the loop on real-world anomalies.</p></div></div></section><section id="beat-3" class="sd-beat"><span class="sd-k">03</span><h2>The Mechanism</h2><p class="sd-sub">Co-designing envelopes, rooflines, thermal budgets, and deterministic aborts</p><div class="hk-prose"><p>Reliable physical AI treats the learned policy as one component inside a tightly budgeted cyber-physical stack. Engineers bound the gap between simulation and hardware using explicit perturbation envelopes (sim2real-envelope) that vary mass, friction, sensor noise, and transport delay before code ever touches a robot. They size embedded inference with roofline analysis (accel-roofline-calc)—comparing a model&#x27;s arithmetic intensity (operations per byte moved) against the chip&#x27;s memory bandwidth—and verify that continuous power draw fits within the chassis cooling limit (edge-thermal-budget). Around the neural controller sits a deterministic safety supervisor (sensor-fault-abort) that monitors frame staleness, cross-sensor disagreement, and joint torque bounds, triggering a controlled stop whenever limits trip. Finally, on-device telemetry packers (fleet-telemetry-pack) compress high-frequency state, fault, and thermal traces so rare field anomalies can be replayed in simulation without saturating wireless links.</p></div><aside class="sd-worked"><span class="hk-pill">Worked example</span><h3>Roofline Latency and Thermal Throttling Inside a 10 ms Robot Control Loop</h3><p>A warehouse robot arm runs a 100 Hz control loop (10.0 ms total budget per step) using a 120M-parameter INT8 vision-action policy (1 byte per weight). Each step executes 24 GOPS (billion INT8 operations) and transfers 128 MB of weights and activations (120 MB weights + 8 MB activations). The onboard accelerator advertises 40 TOPS peak INT8 compute, 64 GB/s memory bandwidth, and a 15 W sustained thermal ceiling. Outside inference, camera capture and sensor fusion take 2.5 ms, and motor-bus messaging plus actuator response take 2.0 ms.</p><pre class="sd-code">1) Chip ridge point (peak compute / bandwidth) = 40,000 GOPS/s / 64 GB/s = 625 ops/byte. 2) Policy arithmetic intensity = 24 GOPS / 0.128 GB = 187.5 ops/byte. Because 187.5 &lt; 625, inference is memory-bandwidth bound, not compute bound. 3) Naive peak-TOPS estimate: 24 GOPS / 40,000 GOPS/s = 0.60 ms (misleading by more than 3x). 4) True roofline latency at full bandwidth: 0.128 GB / 64 GB/s = 2.00 ms. 5) Sustained 15 W thermal throttling trims effective memory bandwidth to 75% (48 GB/s), raising inference time to 0.128 GB / 48 GB/s = 2.67 ms. 6) End-to-end nominal loop latency = 2.5 ms (sensing) + 2.67 ms (throttled inference) + 2.0 ms (actuation) = 7.17 ms, leaving 2.83 ms of margin. 7) If a real-world camera frame or bus packet stalls by 3.5 ms (sim-to-real jitter absent from an ideal simulator), total loop time hits 10.67 ms, breaching the 10.0 ms deadline and requiring sensor-fault-abort to execute a controlled stop.</pre><p><b>What it shows.</b> Headline TOPS understated inference latency by more than 3x, and thermal throttling plus realistic sensor jitter consumed the entire safety margin. Only modeling memory bandwidth, thermal ceilings, and transport jitter together reveals whether a physical AI loop will hold its deadline on the factory floor.</p></aside><figure class="hk-figure sd-fig"><div class="hk-plate"><figure data-chart><script type="application/json">{"type": "bars", "title": "Sim-to-Real Field Success Rate Under Domain Shift (%)", "axisLabel": "Safe task completion (%)", "unit": "%", "items": [{"label": "Nominal sim policy only", "value": 42}, {"label": "Domain randomization", "value": 68}, {"label": "Randomization + latency bound", "value": 83}, {"label": "Envelope check + sensor watchdog", "value": 94, "em": true}]}</script></figure></div><figcaption><span class="hk-pill">Measured</span><span>Rerun with <code>python3 experiments/run_all.py</code>; written to <code>experiments/results/summary.json</code>.</span></figcaption></figure></section><section id="beat-4" class="sd-beat"><span class="sd-k">04</span><h2>Where Proof Stops</h2><p class="sd-sub">Bench passes do not certify open-world edge cases or multi-month mechanical wear</p><div class="hk-prose"><p>Even well-engineered hardware-software stacks hit clear limits of proof. Contact-rich manipulation involving deformable cloth, tangled cables, or wet surfaces still resists fast, high-fidelity physics simulation, leaving a residual sim-to-real gap that only field data exposes. Over months of operation, gear backlash, belt stretch, thermal paste aging, and subtle camera-mount shifts gradually move a robot away from its factory calibration in ways short lab tests cannot capture. Meanwhile, formal safety guarantees remain difficult to prove directly over end-to-end neural networks, forcing teams to rely on conservative runtime safety cages that trade away speed whenever uncertainty rises.</p></div></section>
+        <section id="packages" class="sd-beat"><span class="sd-k">BUILD</span><h2>Five packages for this profile</h2>
+          <p class="sd-k">Each runs with the standard library only. Copy a command to run its benchmark.</p><ul class="sd-pkgs"><li><h3>sim2real-envelope</h3><p>Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 158.4 ms · elapsed_ms=44.344</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/sim2real-envelope/src python3 -m sim2real_envelope.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>sensor-fault-abort</h3><p>Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 213.1 ms · elapsed_ms=88.727</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/sensor-fault-abort/src python3 -m sensor_fault_abort.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>accel-roofline-calc</h3><p>Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 118.7 ms · elapsed_ms=7.158</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/accel-roofline-calc/src python3 -m accel_roofline_calc.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>edge-thermal-budget</h3><p>Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 152.4 ms · elapsed_ms=37.392</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/edge-thermal-budget/src python3 -m edge_thermal_budget.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li><li><h3>fleet-telemetry-pack</h3><p>Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.</p><div class="sd-pills"><span class="hk-pill sd-bench">bench: 185.9 ms · elapsed_ms=55.826</span></div><div class="sd-cmd"><pre>PYTHONPATH=packages/fleet-telemetry-pack/src python3 -m fleet_telemetry_pack.cli --bench</pre><button class="hk-btn hk-btn--ghost sd-js" type="button" data-copy aria-label="Copy command">Copy</button></div></li></ul></section>
+        <section id="limits" class="sd-beat"><span class="sd-k">LIMITS</span><h2>Counterevidence and open questions</h2>
+          <details class="hk-fold"><summary><span>What cuts against this chapter</span></summary><div class="hk-fold__body sd-fold-body"><ul><li>End-to-end vision-language-action policies trained on large real-world teleoperation datasets sometimes generalize across clutter and lighting changes better than modular classical pipelines, even when individual learned layers lack tight analytical error bounds.</li><li>Aggressive domain randomization in simulation can over-regularize a controller, producing timid, slow, and power-hungry motions compared to a policy fine-tuned directly on a modest set of real hardware trajectories.</li><li>Custom fixed-function accelerators (ASICs) can beat general-purpose edge GPUs on watts-per-inference by an order of magnitude, but multi-year design and fabrication cycles risk locking hardware into outdated model operators before silicon arrives.</li></ul></div></details>
+          <details class="hk-fold"><summary><span>What is still open</span></summary><div class="hk-fold__body sd-fold-body"><ul><li>How can engineers tighten runtime safety cages around neural controllers so they guarantee collision-free operation without cutting task throughput below economic viability?</li><li>What is the minimum real-world fine-tuning dataset required to close the remaining sim-to-real gap on contact-rich tasks such as deformable-object handling or cable routing?</li><li>How should embedded accelerator architectures allocate die area across compute arrays, on-chip SRAM, and memory bandwidth when physical AI model architectures shift every 12 to 18 months?</li></ul></div></details>
+        </section>
+        <nav class="sd-pager" aria-label="Chapters"><a class="hk-btn hk-btn--ghost" href="chapter-08.html">Back: chapter 08</a><a class="hk-btn" href="chapter-10.html">Next: chapter 10</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="sd-foot">
+    <div class="sd-foot__in">
+      <div><b>Sense to Silicon</b><p>50 standard-library Python packages · 10 plain-language chapters · 3,341 deduplicated public postings from 389 companies.</p></div>
+      <div class="sd-btns sd-on-dark"><a class="hk-btn" href="packages.html">Browse the packages</a><a class="hk-btn hk-btn--ghost" href="ledger.html">Open the ledger</a></div>
     </div>
   </footer>
+  <p id="sd-live" class="hk-sr" aria-live="polite"></p>
   <script src="kit/charts.js"></script>
-  <script src="kit/course.js"></script>
-  <script src="kit/site.js"></script>
+  <script src="kit/components.js"></script>
   <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
+(function(){
+  'use strict';
+  /* Copy: [data-copy] copies the text of the <pre> (or [data-copy-from]) beside it, says so, and goes back after 2s */
+  var live = document.getElementById('sd-live');
+  function say(t){ if (live){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); } }
+  function copyText(t, btn){
+    function done(ok){
+      var was = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', was);
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if (ok) btn.setAttribute('data-copied', ''); say(ok ? 'Copied to the clipboard' : 'Copy is not available here');
+      setTimeout(function(){ btn.textContent = was; btn.removeAttribute('data-copied'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (e) { done(false); } }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var src = b.getAttribute('data-copy-from'), el = src ? document.getElementById(src) : b.parentNode.querySelector('pre');
+    if (el) copyText((el.value != null ? el.value : el.innerText).trim(), b);
+  });
+  window.SDCopy = copyText; window.SDSay = say;
+  /* Menu: close on Escape or a click outside */
+  var menu = document.querySelector('.sd-menu');
+  if (menu){
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+  /* Chapter: reading progress line and the contents entry for the section on screen */
+  var bar = document.querySelector('.sd-progress span');
+  var toc = [].slice.call(document.querySelectorAll('.sd-toc a[href^="#"]'));
+  if (bar || toc.length){
+    var secs = toc.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+    var tick = false;
+    function paint(){
+      tick = false;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.parentNode.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(3) : '0');
+      var on = -1;
+      secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < h.clientHeight * 0.35) on = i; });
+      toc.forEach(function(a, i){ if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
+})();
+</script>
 </body>
 </html>

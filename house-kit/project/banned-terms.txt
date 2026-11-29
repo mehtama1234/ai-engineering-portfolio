@@ -1,0 +1,8 @@
+# Banned terms for the Sense to Silicon site. Whole-word, case-insensitive (see house-kit/guards/terms_guard.py).
+# Kept outside site/ so it is never published. Add to it whenever the claims review finds an over-claim.
+revolutionary
+paradigm shift
+state-of-the-art
+holistic
+unlocks
+seamless

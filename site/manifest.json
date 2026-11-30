@@ -6,7 +6,7 @@
   "files": {
     "architecture.html": {
       "bytes": 14424,
-      "sha256": "cc2917e51b1c634cd350b2c1dd6aa167e7d6dbec7ee9a5999e7b815f3d8e909e"
+      "sha256": "bd369e96ea44bc2add4a271803707117b2344751903240cc807e84774d608387"
     },
     "bridge.html": {
       "bytes": 11197,
@@ -50,7 +50,7 @@
     },
     "chapter-10.html": {
       "bytes": 23582,
-      "sha256": "fb18c13366332dd35c3e4af768af99c23933cfdbf5ff8386f9a5f1990b88499a"
+      "sha256": "be89936363b2dab842891d6ad7b6392be278c0dbb9dd73e399e02a05484a1bf9"
     },
     "deep-eval-gates.html": {
       "bytes": 8531,
@@ -61,8 +61,8 @@
       "sha256": "ac4a509623ef5fc990790abc5640359f0893c8fb06eb54872acb1f1bf23117f7"
     },
     "deep-live-http-lab.html": {
-      "bytes": 11372,
-      "sha256": "585dfaf604331bad8091082b29e8e3375a08c9928d56b704a8366f0c9018be83"
+      "bytes": 11361,
+      "sha256": "5dbb0c84033c74f6c3ef33f9bd33ebc78545d41215a6f5c5d0301da7b679f421"
     },
     "deep-reads.html": {
       "bytes": 9298,
@@ -74,7 +74,7 @@
     },
     "index.html": {
       "bytes": 21566,
-      "sha256": "a20516e647574b5ec624a5a30e9f0fd893d56d3ea2b829d5c5e7cea0598f21ef"
+      "sha256": "52f01a6103d876ccc1efd3741f0fea35aff98e4427ad0b782cc4b28f9189dd7f"
     },
     "interview.html": {
       "bytes": 23877,
@@ -289,16 +289,16 @@
       "sha256": "0322c791baed59df5d85b74dbdde8f2c8467f02b9aa60356ebf53df987c1ce35"
     },
     "ledger.html": {
-      "bytes": 17519,
-      "sha256": "c9deb78bb84a0a09859127816ea1f930bc6eee30920499fe635f6c6629b18b2c"
+      "bytes": 17518,
+      "sha256": "e7b927dc8fb95cd1ff77d7d080ef4f81a5a31470d98d5ca07a6ee7ee5f5edcd5"
     },
     "packages.html": {
       "bytes": 51048,
       "sha256": "5dcb9f436a6dd1a4cbd8bab88146d9794dd3ea68fcbe5dff75bc0743b22261fb"
     },
     "pulse.html": {
-      "bytes": 12186,
-      "sha256": "9c0fcc9fea5f3a9a0e152450417149a52780731263daf84b0f1e23229f81eaf4"
+      "bytes": 12218,
+      "sha256": "e627ab6be7f62cde6980fa9ca0f2e978c416892b140b282e7a0638121d750b53"
     },
     "reader.css": {
       "bytes": 6705,
@@ -318,7 +318,7 @@
     },
     "theme-ai-agents-developer-workflows.html": {
       "bytes": 8088,
-      "sha256": "e8c7e1b3c6a6f8deddcb1843e06b5023ee14f9d061c0f43b1a8d221c2e9c1d2a"
+      "sha256": "df71ad2be5982ee3c68d922ca4e0d336cfc12a4e9242aec7a14ee75dcda5476d"
     },
     "theme-ai-data-retrieval-knowledge.html": {
       "bytes": 8115,
@@ -330,27 +330,27 @@
     },
     "theme-ai-hardware-accelerator-systems.html": {
       "bytes": 8100,
-      "sha256": "d360783da9814c2f30dc20df56465466a5d5bf7006085b0a01da9da813a5c2cb"
+      "sha256": "b87ac1bb2edd04ed742d01950883856aefcdf10454a4358d3ead13c55dcd7457"
     },
     "theme-ai-infrastructure-inference-serving.html": {
       "bytes": 8112,
-      "sha256": "8595ddf5fdcfed413651fb0c6bc9f91f5b61a995eea7a755cffcc7331183bc64"
+      "sha256": "0d5052dafefd750c352eb193aac8bb0d8d06373df590b79a418fdefa4c12f195"
     },
     "theme-ai-security-privacy-governance.html": {
       "bytes": 8100,
-      "sha256": "ebd36f5b1a9cd4387a13898aa2d0ebb93573db2ea618cf694de872f732845222"
+      "sha256": "2b80c8b36fdce118d6be7d0243a7cb17afa1ddd918280ba90146f00f2b4c8446"
     },
     "theme-applied-ai-product-customer-deployment.html": {
       "bytes": 8121,
-      "sha256": "3a6207ad335baa115c55196cbdd3edcdf77754e783afbf7beb617814f02320df"
+      "sha256": "1dd4209852b46fd121e68348ddc1ce4f998238c7409b1f35d9c6a6e4829d0bea"
     },
     "theme-clinical-regulated-ai.html": {
       "bytes": 8103,
-      "sha256": "92cd88d06bd2b3c54365fa9653069119ea9a20bf7d7bf86ff161f5e4e9585469"
+      "sha256": "3291ee57a8c88ad66fa3fecb264d9c248fc79479f810e26d55c50ae1b1b5685d"
     },
     "theme-energy-climate-industrial-ai.html": {
       "bytes": 8101,
-      "sha256": "3e9004d3582f2acf7cf4b5c7770c876bfc55704fefbb2d31db73e01de4083414"
+      "sha256": "fc3370c1999b807e07be36051a4605e896bdfffaa3eddb7bef3156983e6cf90e"
     },
     "theme-frontier-model-training-posttraining.html": {
       "bytes": 8104,
@@ -366,7 +366,7 @@
     },
     "theme-vertical-enterprise-domain-ai.html": {
       "bytes": 8108,
-      "sha256": "b71278a2d1fbcd4883037e6a7a6e67aad5cb0bf3f3c86593926be8d0b6b472d5"
+      "sha256": "d20294b906a70b7e4868cac799f0265a3faf3067da40d54ed9ae928ea5c63b5f"
     },
     "theme-voice-audio-realtime-multimodal.html": {
       "bytes": 8114,
@@ -374,7 +374,7 @@
     },
     "themes.html": {
       "bytes": 15331,
-      "sha256": "751c1d94615f3462684862e84fd3720188cf1791fe4c2379bcfd23a45ac241fe"
+      "sha256": "30228993b22e26ba8f084155196c11d63152e6130a6c2546d7b5d5e227be1167"
     },
     "workbench.html": {
       "bytes": 53750,

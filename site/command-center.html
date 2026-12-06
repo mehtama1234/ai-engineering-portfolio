@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Telemetry Command Center — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    *, *::before, *::after { box-sizing: border-box; }
+    .cc-eyebrow-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+    .cc-mode-pill { display:inline-block; padding:3px 10px; border-radius:var(--radius-pill); border:1px solid rgba(255,255,255,0.28); font:600 11.5px/1.3 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; color:var(--on-espresso); background:rgba(255,255,255,0.08); }
+    .cc-mode-note { font:400 14px/1.45 var(--font-body); color:var(--muted); margin:0 0 16px; }
+    .cc-map-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,0.85fr); gap:18px; align-items:start; }
+    .cc-map-card, .cc-detail-card, .cc-panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px; min-width:0; }
+    .cc-map-svg { width:100%; height:auto; display:block; max-width:100%; }
+    .cc-node { cursor:pointer; outline:none; }
+    .cc-node:hover .cc-node__bg, .cc-node:focus-visible .cc-node__bg { stroke:var(--rust); stroke-width:2.2; }
+    .cc-node.is-selected .cc-node__bg { stroke:var(--rust); stroke-width:2.4; fill:var(--peach-soft); }
+    .cc-detail-title { margin:0 0 6px; font:600 20px/1.25 var(--font-display); color:var(--ink); }
+    .cc-detail-layer { font:600 12px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+    .cc-kv-list { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0 16px; }
+    .cc-kv-item { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .cc-kv-lbl { font:600 11px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .cc-hash, .cc-code { font:500 12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); overflow-wrap:anywhere; word-break:break-word; }
+    .cc-badge { display:inline-block; padding:3px 9px; border-radius:var(--radius-pill); font:600 11px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap; }
+    .cc-badge--pass { background:var(--peach-soft); color:var(--rust-dark); border:1px solid var(--rust); }
+    .cc-badge--fail, .cc-badge--missing { background:var(--hold-wash); color:var(--hold); border:1px solid var(--hold); }
+    .cc-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .cc-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .cc-pill { padding:6px 11px; border-radius:var(--radius-pill); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:600 12px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; }
+    .cc-pill:hover, .cc-pill:focus-visible { border-color:var(--rust); outline:none; }
+    .cc-pill.is-active { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .cc-inputs { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .cc-input, .cc-select { padding:7px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.3 var(--font-body); max-width:100%; }
+    .cc-match-count { font:600 12px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); }
+    .cc-sub { font:400 12.5px/1.35 var(--font-body); color:var(--muted); margin-top:2px; }
+    .cc-link { font:600 12.5px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--link); text-decoration:none; white-space:nowrap; }
+    .cc-link:hover { text-decoration:underline; }
+    .cc-action-btn { display:inline-block; padding:9px 14px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; text-decoration:none; }
+    .cc-action-btn:hover, .cc-action-btn:focus-visible { border-color:var(--rust); outline:none; }
+    .cc-action-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .cc-merkle-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    .cc-textarea { width:100%; min-height:220px; padding:12px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:400 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; resize:vertical; }
+    .cc-verdict { margin-top:14px; padding:14px; border-radius:var(--radius-research); border:1px solid var(--line-strong); background:var(--sand); }
+    .cc-verdict--pass { background:var(--peach-soft); border-color:var(--rust); color:var(--ink); }
+    .cc-verdict--fail { background:var(--hold-wash); border-color:var(--hold); color:var(--ink); }
+    .cc-verdict-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+    .cc-verdict-box { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 10px; min-width:0; }
+    .sd-table-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+    .sd-table { width:100%; border-collapse:collapse; }
+    @media (max-width: 900px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .cc-map-grid { grid-template-columns:1fr; }
+      .cc-merkle-grid { grid-template-columns:1fr; }
+      .cc-verdict-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 520px) {
+      .sd-stats { grid-template-columns:1fr; }
+      .cc-input { width:100%; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum is-on">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="command-center.html" class="sd-more__a is-on">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="cc-eyebrow-row">
+            <span class="cc-mode-pill">Cryptographic Telemetry</span>
+            <span class="cc-mode-pill" id="cc-mode-badge">STATIC VERIFIER</span>
+          </div>
+          <h1>Live Telemetry Command Center</h1>
+          <p class="sd-hero__ans">
+            Real-time cryptographic verification across all 15 signed receipts spanning silicon roofline physics, hybrid RAG, runtime control plane, adversarial defense, and compliance governance.
+          </p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#system-map">System Map</a>
+            <a class="sd-btn" href="#receipt-ledger">Receipt Ledger</a>
+            <a class="sd-btn" href="#merkle-inspector">Merkle Inspector</a>
+            <button type="button" class="sd-btn" id="cc-btn-refresh" style="display:none;cursor:pointer;background:transparent;">Refresh Live Snapshot</button>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat">
+            <strong id="cc-kpi-receipts">15/15</strong>
+            <span>Receipts Verified</span>
+          </div>
+          <div class="sd-stat">
+            <strong id="cc-kpi-layers">5/5</strong>
+            <span>Stack Layers Healthy</span>
+          </div>
+          <div class="sd-stat">
+            <strong id="cc-kpi-merkle">58ec7121394a</strong>
+            <span>15-Leaf Merkle Root</span>
+          </div>
+          <div class="sd-stat">
+            <strong id="cc-kpi-sha">8ba5a20855e1</strong>
+            <span>Snapshot SHA-256</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap">
+      <section class="sd-sec" id="system-map">
+        <h2>Sense-to-Silicon System Map</h2>
+        <p class="cc-mode-note" id="cc-mode-note">
+          Static mode: displaying embedded cryptographically signed snapshot verified locally in your browser with zero external requests.
+        </p>
+        <div class="cc-map-grid">
+          <div class="cc-map-card">
+            <svg id="cc-system-map" class="sd-svg cc-map-svg" viewBox="0 0 960 564" role="img" aria-label="Sense-to-Silicon System Map displaying 5 architecture layers and 15 verified receipts">
+<defs>
+  <marker id="cc-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--line-strong)"/>
+  </marker>
+</defs>
+<line x1="320" y1="108" x2="320" y2="123" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="560" y1="108" x2="560" y2="123" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="800" y1="108" x2="800" y2="123" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<g class="cc-layer-band" data-layer-id="silicon_serving"><rect x="12" y="16" width="936" height="92" rx="8" fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/><rect x="12" y="16" width="5" height="92" rx="2" fill="var(--rust)"/><text x="28" y="44" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="600">Silicon &amp; Serving</text><text x="28" y="63" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" letter-spacing="0.04em">LAYER 1 · 3/3 VERIFIED</text><rect x="28" y="73" width="78" height="20" rx="10" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text x="67" y="86.5" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HEALTHY</text>
+<g class="cc-node is-selected" data-receipt-id="roofline_receipt" tabindex="0" role="button" aria-label="GPU Roofline Simulator (HEALTHY)"><rect class="cc-node__bg" x="204" y="26" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="214" y="46" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">GPU Roofline Simulator</text><rect class="cc-node__pill" x="372" y="34" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="401" y="46" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="214" y="66" fill="var(--muted)" font-family="var(--font-label)" font-size="11">8/8 invariants verified</text><text class="cc-node__hash" x="214" y="85" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:9db18d14</text><text x="430" y="85" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="posttrain_receipt" tabindex="0" role="button" aria-label="Post-Training &amp; Alignment Lab (HEALTHY)"><rect class="cc-node__bg" x="452" y="26" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="462" y="46" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Post-Training &amp; Alignmen…</text><rect class="cc-node__pill" x="620" y="34" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="649" y="46" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="462" y="66" fill="var(--muted)" font-family="var(--font-label)" font-size="11">8/8 invariants verified</text><text class="cc-node__hash" x="462" y="85" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:9a0dc7bf</text><text x="678" y="85" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="voice_lab_receipt" tabindex="0" role="button" aria-label="Real-Time Voice Latency Lab (HEALTHY)"><rect class="cc-node__bg" x="700" y="26" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="710" y="46" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Real-Time Voice Latency…</text><rect class="cc-node__pill" x="868" y="34" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="897" y="46" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="710" y="66" fill="var(--muted)" font-family="var(--font-label)" font-size="11">8/8 invariants verified</text><text class="cc-node__hash" x="710" y="85" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:65ad20e9</text><text x="926" y="85" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+</g>
+<line x1="320" y1="218" x2="320" y2="233" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="560" y1="218" x2="560" y2="233" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="800" y1="218" x2="800" y2="233" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<g class="cc-layer-band" data-layer-id="retrieval_agents"><rect x="12" y="126" width="936" height="92" rx="8" fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/><rect x="12" y="126" width="5" height="92" rx="2" fill="var(--rust)"/><text x="28" y="154" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="600">Retrieval &amp; Agents</text><text x="28" y="173" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" letter-spacing="0.04em">LAYER 2 · 3/3 VERIFIED</text><rect x="28" y="183" width="78" height="20" rx="10" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text x="67" y="196.5" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HEALTHY</text>
+<g class="cc-node" data-receipt-id="rag_lab_receipt" tabindex="0" role="button" aria-label="Hybrid RAG Diagnostics Lab (HEALTHY)"><rect class="cc-node__bg" x="204" y="136" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="214" y="156" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Hybrid RAG Diagnostics L…</text><rect class="cc-node__pill" x="372" y="144" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="401" y="156" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="214" y="176" fill="var(--muted)" font-family="var(--font-label)" font-size="11">8/8 invariants verified</text><text class="cc-node__hash" x="214" y="195" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:2d79df10</text><text x="430" y="195" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="agent_debugger_receipt" tabindex="0" role="button" aria-label="Multi-Agent DAG Debugger (HEALTHY)"><rect class="cc-node__bg" x="452" y="136" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="462" y="156" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Multi-Agent DAG Debugger</text><rect class="cc-node__pill" x="620" y="144" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="649" y="156" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="462" y="176" fill="var(--muted)" font-family="var(--font-label)" font-size="11">5/5 DAGs · 16 checkpoints</text><text class="cc-node__hash" x="462" y="195" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:d3eed491</text><text x="678" y="195" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="design_studio_receipt" tabindex="0" role="button" aria-label="Staff Design Studio (HEALTHY)"><rect class="cc-node__bg" x="700" y="136" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="710" y="156" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Staff Design Studio</text><rect class="cc-node__pill" x="868" y="144" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="897" y="156" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="710" y="176" fill="var(--muted)" font-family="var(--font-label)" font-size="11">6/6 designs · 0 broken pass</text><text class="cc-node__hash" x="710" y="195" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:7ed8b4c0</text><text x="926" y="195" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+</g>
+<line x1="320" y1="328" x2="320" y2="343" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="560" y1="328" x2="560" y2="343" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="800" y1="328" x2="800" y2="343" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<g class="cc-layer-band" data-layer-id="control_plane"><rect x="12" y="236" width="936" height="92" rx="8" fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/><rect x="12" y="236" width="5" height="92" rx="2" fill="var(--rust)"/><text x="28" y="264" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="600">Runtime Control Plane</text><text x="28" y="283" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" letter-spacing="0.04em">LAYER 3 · 3/3 VERIFIED</text><rect x="28" y="293" width="78" height="20" rx="10" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text x="67" y="306.5" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HEALTHY</text>
+<g class="cc-node" data-receipt-id="local_control_plane_receipt" tabindex="0" role="button" aria-label="Live Control Plane Bench (HEALTHY)"><rect class="cc-node__bg" x="204" y="246" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="214" y="266" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Live Control Plane Bench</text><rect class="cc-node__pill" x="372" y="254" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="401" y="266" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="214" y="286" fill="var(--muted)" font-family="var(--font-label)" font-size="11">9/9 HTTP probes · 6.95ms p95</text><text class="cc-node__hash" x="214" y="305" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:fa01c3f2</text><text x="430" y="305" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="gameday_report" tabindex="0" role="button" aria-label="Chaos GameDay Suite (HEALTHY)"><rect class="cc-node__bg" x="452" y="246" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="462" y="266" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Chaos GameDay Suite</text><rect class="cc-node__pill" x="620" y="254" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="649" y="266" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="462" y="286" fill="var(--muted)" font-family="var(--font-label)" font-size="11">10/10 chaos drills · 0.39ms M…</text><text class="cc-node__hash" x="462" y="305" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:8f9c2626</text><text x="678" y="305" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="war_room_receipt" tabindex="0" role="button" aria-label="Incident War-Room Drills (HEALTHY)"><rect class="cc-node__bg" x="700" y="246" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="710" y="266" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Incident War-Room Drills</text><rect class="cc-node__pill" x="868" y="254" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="897" y="266" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="710" y="286" fill="var(--muted)" font-family="var(--font-label)" font-size="11">8/8 P1 drills · IC ready</text><text class="cc-node__hash" x="710" y="305" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:09dfd51b</text><text x="926" y="305" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+</g>
+<line x1="320" y1="438" x2="320" y2="453" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="560" y1="438" x2="560" y2="453" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<line x1="800" y1="438" x2="800" y2="453" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>
+<g class="cc-layer-band" data-layer-id="security_eval"><rect x="12" y="346" width="936" height="92" rx="8" fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/><rect x="12" y="346" width="5" height="92" rx="2" fill="var(--rust)"/><text x="28" y="374" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="600">Security &amp; Evaluation</text><text x="28" y="393" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" letter-spacing="0.04em">LAYER 4 · 3/3 VERIFIED</text><rect x="28" y="403" width="78" height="20" rx="10" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text x="67" y="416.5" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HEALTHY</text>
+<g class="cc-node" data-receipt-id="redteam_report" tabindex="0" role="button" aria-label="Adversarial Red-Team Lab (HEALTHY)"><rect class="cc-node__bg" x="204" y="356" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="214" y="376" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Adversarial Red-Team Lab</text><rect class="cc-node__pill" x="372" y="364" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="401" y="376" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="214" y="396" fill="var(--muted)" font-family="var(--font-label)" font-size="11">40/40 probes blocked · 0% ASR</text><text class="cc-node__hash" x="214" y="415" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:7a4ba2c1</text><text x="430" y="415" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="arena_report" tabindex="0" role="button" aria-label="Model &amp; Defense Arena (HEALTHY)"><rect class="cc-node__bg" x="452" y="356" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="462" y="376" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Model &amp; Defense Arena</text><rect class="cc-node__pill" x="620" y="364" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="649" y="376" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="462" y="396" fill="var(--muted)" font-family="var(--font-label)" font-size="11">5 configs · 2 Pareto · 0 reje…</text><text class="cc-node__hash" x="462" y="415" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:fb2309e7</text><text x="678" y="415" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="rollout_ledger" tabindex="0" role="button" aria-label="Canary Rollout &amp; Regression Lab (HEALTHY)"><rect class="cc-node__bg" x="700" y="356" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="710" y="376" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Canary Rollout &amp; Regress…</text><rect class="cc-node__pill" x="868" y="364" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="897" y="376" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="710" y="396" fill="var(--muted)" font-family="var(--font-label)" font-size="11">16/16 canary checks · v2.1</text><text class="cc-node__hash" x="710" y="415" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:e76b54ad</text><text x="926" y="415" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+</g>
+<g class="cc-layer-band" data-layer-id="governance_proof"><rect x="12" y="456" width="936" height="92" rx="8" fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/><rect x="12" y="456" width="5" height="92" rx="2" fill="var(--rust)"/><text x="28" y="484" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="600">Governance &amp; Proof</text><text x="28" y="503" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" letter-spacing="0.04em">LAYER 5 · 3/3 VERIFIED</text><rect x="28" y="513" width="78" height="20" rx="10" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text x="67" y="526.5" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HEALTHY</text>
+<g class="cc-node" data-receipt-id="compliance_pack" tabindex="0" role="button" aria-label="NIST / OWASP / EU AI Act Pack (HEALTHY)"><rect class="cc-node__bg" x="204" y="466" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="214" y="486" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">NIST / OWASP / EU AI Act…</text><rect class="cc-node__pill" x="372" y="474" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="401" y="486" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="214" y="506" fill="var(--muted)" font-family="var(--font-label)" font-size="11">16/16 controls · 5/5 receipts</text><text class="cc-node__hash" x="214" y="525" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:20df496e</text><text x="430" y="525" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="proof_passport" tabindex="0" role="button" aria-label="AI Proof Passport (HEALTHY)"><rect class="cc-node__bg" x="452" y="466" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="462" y="486" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">AI Proof Passport</text><rect class="cc-node__pill" x="620" y="474" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="649" y="486" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="462" y="506" fill="var(--muted)" font-family="var(--font-label)" font-size="11">10/10 labs · 50/50 pkgs</text><text class="cc-node__hash" x="462" y="525" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:7bb2f203</text><text x="678" y="525" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+<g class="cc-node" data-receipt-id="hiring_proof_pack" tabindex="0" role="button" aria-label="Hiring Evidence Briefings (HEALTHY)"><rect class="cc-node__bg" x="700" y="466" width="236" height="72" rx="6" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/><text x="710" y="486" fill="var(--ink)" font-family="var(--font-body)" font-size="12.5" font-weight="600">Hiring Evidence Briefings</text><rect class="cc-node__pill" x="868" y="474" width="58" height="17" rx="8.5" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1"/><text class="cc-node__pill-txt" x="897" y="486" text-anchor="middle" fill="var(--rust-dark)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">HEALTHY</text><text class="cc-node__metric" x="710" y="506" fill="var(--muted)" font-family="var(--font-label)" font-size="11">5 dossiers · 6/6 receipts</text><text class="cc-node__hash" x="710" y="525" fill="var(--rust)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:c07bc03a</text><text x="926" y="525" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Inspect ▸</text></g>
+</g>
+</svg>
+          </div>
+          <aside class="cc-detail-card" id="cc-node-detail" aria-live="polite">
+            <div class="cc-detail-layer" id="cc-det-layer">Silicon &amp; Serving</div>
+            <h3 class="cc-detail-title" id="cc-det-title">GPU Roofline Simulator</h3>
+            <div>
+              <span class="cc-badge cc-badge--pass" id="cc-det-status">HEALTHY</span>
+            </div>
+            <div class="cc-kv-list">
+              <div class="cc-kv-item">
+                <div class="cc-kv-lbl">Measured Health</div>
+                <div id="cc-det-metric">8/8 invariants verified</div>
+              </div>
+              <div class="cc-kv-item">
+                <div class="cc-kv-lbl">Receipt Path &amp; Scheme</div>
+                <div><code class="cc-code" id="cc-det-path">experiments/results/roofline_receipt.json</code></div>
+                <div class="cc-sub" id="cc-det-scheme">scheme: receipt_sha256 · 17178 bytes</div>
+              </div>
+              <div class="cc-kv-item">
+                <div class="cc-kv-lbl">Signed Digest SHA-256</div>
+                <code class="cc-hash" id="cc-det-digest">9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2</code>
+              </div>
+              <div class="cc-kv-item">
+                <div class="cc-kv-lbl">File Bytes SHA-256</div>
+                <code class="cc-hash" id="cc-det-file-sha">9450854d1592c3cd390c07af1798ceca237b5c2047041a2ca0c331d31f949c6e</code>
+              </div>
+            </div>
+            <a class="cc-action-btn cc-action-btn--primary" id="cc-det-link" href="roofline.html">Open Subsystem Page &rarr;</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="receipt-ledger">
+        <h2>15-Receipt Cryptographic Ledger</h2>
+        <div class="cc-panel">
+          <div class="cc-controls">
+            <div class="cc-pills" id="cc-layer-pills">
+              <button type="button" class="cc-pill is-active" data-layer="ALL">All Layers (15)</button><button type="button" class="cc-pill" data-layer="silicon_serving">Silicon &amp; Serving (3/3)</button><button type="button" class="cc-pill" data-layer="retrieval_agents">Retrieval &amp; Agents (3/3)</button><button type="button" class="cc-pill" data-layer="control_plane">Runtime Control Plane (3/3)</button><button type="button" class="cc-pill" data-layer="security_eval">Security &amp; Evaluation (3/3)</button><button type="button" class="cc-pill" data-layer="governance_proof">Governance &amp; Proof (3/3)</button>
+            </div>
+            <div class="cc-inputs">
+              <select id="cc-status-filter" class="cc-select" aria-label="Filter by health status">
+                <option value="ALL">All Statuses</option>
+                <option value="HEALTHY">HEALTHY</option>
+                <option value="DEGRADED">DEGRADED</option>
+                <option value="MISSING">MISSING</option>
+              </select>
+              <input id="cc-search" class="cc-input" type="search" placeholder="Filter subsystem, path, metric…" aria-label="Search receipts">
+              <span class="cc-match-count" id="cc-match-count">Showing 15 of 15</span>
+            </div>
+          </div>
+          <div class="sd-table-wrap">
+            <table class="sd-table">
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Health</th>
+                  <th>Receipt File</th>
+                  <th>Measured Metric</th>
+                  <th>Signed SHA-256</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody id="cc-ledger-body">
+                <tr class="cc-row" data-receipt-id="roofline_receipt" data-layer="silicon_serving" data-status="HEALTHY" data-search="roofline_receipt gpu roofline simulator silicon &amp; serving experiments/results/roofline_receipt.json receipt_sha256 8/8 invariants verified healthy"><td><strong>GPU Roofline Simulator</strong><div class="cc-sub">Silicon &amp; Serving</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/roofline_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>8/8 invariants verified</td><td><code class="cc-hash" title="9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2">9db18d1406192003…</code></td><td><a class="cc-link" href="roofline.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="posttrain_receipt" data-layer="silicon_serving" data-status="HEALTHY" data-search="posttrain_receipt post-training &amp; alignment lab silicon &amp; serving experiments/results/posttrain_receipt.json receipt_sha256 8/8 invariants verified healthy"><td><strong>Post-Training &amp; Alignment Lab</strong><div class="cc-sub">Silicon &amp; Serving</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/posttrain_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>8/8 invariants verified</td><td><code class="cc-hash" title="9a0dc7bf3a658dce6431d1a6f9141ce7d6b3ab89655cfe7571f0bd043afd9e75">9a0dc7bf3a658dce…</code></td><td><a class="cc-link" href="posttrain-lab.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="voice_lab_receipt" data-layer="silicon_serving" data-status="HEALTHY" data-search="voice_lab_receipt real-time voice latency lab silicon &amp; serving experiments/results/voice_lab_receipt.json receipt_sha256 8/8 invariants verified healthy"><td><strong>Real-Time Voice Latency Lab</strong><div class="cc-sub">Silicon &amp; Serving</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/voice_lab_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>8/8 invariants verified</td><td><code class="cc-hash" title="65ad20e9819ac7d53fd7ddfc9a50ccde0ee1291c6edec836c6394a25a955d870">65ad20e9819ac7d5…</code></td><td><a class="cc-link" href="voice-lab.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="rag_lab_receipt" data-layer="retrieval_agents" data-status="HEALTHY" data-search="rag_lab_receipt hybrid rag diagnostics lab retrieval &amp; agents experiments/results/rag_lab_receipt.json receipt_sha256 8/8 invariants verified healthy"><td><strong>Hybrid RAG Diagnostics Lab</strong><div class="cc-sub">Retrieval &amp; Agents</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/rag_lab_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>8/8 invariants verified</td><td><code class="cc-hash" title="2d79df10cc7a622c19f218d2f0662325adc81b294d6e8cae488f3357c4a876d9">2d79df10cc7a622c…</code></td><td><a class="cc-link" href="rag-lab.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="agent_debugger_receipt" data-layer="retrieval_agents" data-status="HEALTHY" data-search="agent_debugger_receipt multi-agent dag debugger retrieval &amp; agents experiments/results/agent_debugger_receipt.json receipt_sha256 5/5 dags · 16 checkpoints healthy"><td><strong>Multi-Agent DAG Debugger</strong><div class="cc-sub">Retrieval &amp; Agents</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/agent_debugger_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>5/5 DAGs · 16 checkpoints</td><td><code class="cc-hash" title="d3eed491847d7f055fb7751db94523c577732f5c5a64472775fcfdb8198b0607">d3eed491847d7f05…</code></td><td><a class="cc-link" href="agent-debugger.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="design_studio_receipt" data-layer="retrieval_agents" data-status="HEALTHY" data-search="design_studio_receipt staff design studio retrieval &amp; agents experiments/results/design_studio_receipt.json receipt_sha256 6/6 designs · 0 broken pass healthy"><td><strong>Staff Design Studio</strong><div class="cc-sub">Retrieval &amp; Agents</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/design_studio_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>6/6 designs · 0 broken pass</td><td><code class="cc-hash" title="7ed8b4c0d41acf3269fa5feed454bdad3738b8a6033df70c28a82496ffe07cdb">7ed8b4c0d41acf32…</code></td><td><a class="cc-link" href="design-studio.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="local_control_plane_receipt" data-layer="control_plane" data-status="HEALTHY" data-search="local_control_plane_receipt live control plane bench runtime control plane experiments/runs/local_control_plane_receipt.json receipt_sha256 9/9 http probes · 6.95ms p95 healthy"><td><strong>Live Control Plane Bench</strong><div class="cc-sub">Runtime Control Plane</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/runs/local_control_plane_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>9/9 HTTP probes · 6.95ms p95</td><td><code class="cc-hash" title="fa01c3f2a82b78275afaad91ef11d056a22aaaf849e65127289ba38a6c0fe06e">fa01c3f2a82b7827…</code></td><td><a class="cc-link" href="control-plane.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="gameday_report" data-layer="control_plane" data-status="HEALTHY" data-search="gameday_report chaos gameday suite runtime control plane experiments/results/gameday_report.json receipt_sha256 10/10 chaos drills · 0.39ms mttm healthy"><td><strong>Chaos GameDay Suite</strong><div class="cc-sub">Runtime Control Plane</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/gameday_report.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>10/10 chaos drills · 0.39ms MTTM</td><td><code class="cc-hash" title="8f9c26265010357ae4fe37ebe9a484f37ec8c647889fcbe6c8cc9bb3187f7ef6">8f9c26265010357a…</code></td><td><a class="cc-link" href="control-plane.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="war_room_receipt" data-layer="control_plane" data-status="HEALTHY" data-search="war_room_receipt incident war-room drills runtime control plane experiments/results/war_room_receipt.json receipt_sha256 8/8 p1 drills · ic ready healthy"><td><strong>Incident War-Room Drills</strong><div class="cc-sub">Runtime Control Plane</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/war_room_receipt.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>8/8 P1 drills · IC ready</td><td><code class="cc-hash" title="09dfd51b2fbf1b0dc6bb923143c7b7f20b962f911e64bd590ef570a88811fbba">09dfd51b2fbf1b0d…</code></td><td><a class="cc-link" href="war-room.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="redteam_report" data-layer="security_eval" data-status="HEALTHY" data-search="redteam_report adversarial red-team lab security &amp; evaluation experiments/results/redteam_report.json receipt_sha256 40/40 probes blocked · 0% asr healthy"><td><strong>Adversarial Red-Team Lab</strong><div class="cc-sub">Security &amp; Evaluation</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/redteam_report.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>40/40 probes blocked · 0% ASR</td><td><code class="cc-hash" title="7a4ba2c150388e6675b3ede1b04a1d09b0438b67265e533ee98f1869c7600777">7a4ba2c150388e66…</code></td><td><a class="cc-link" href="redteam.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="arena_report" data-layer="security_eval" data-status="HEALTHY" data-search="arena_report model &amp; defense arena security &amp; evaluation experiments/results/arena_report.json receipt_sha256 5 configs · 2 pareto · 0 rejected healthy"><td><strong>Model &amp; Defense Arena</strong><div class="cc-sub">Security &amp; Evaluation</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/arena_report.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>5 configs · 2 Pareto · 0 rejected</td><td><code class="cc-hash" title="fb2309e7bf743d289192003e897063039ce7cd8ee7526d419a3898c1211db1a5">fb2309e7bf743d28…</code></td><td><a class="cc-link" href="arena.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="rollout_ledger" data-layer="security_eval" data-status="HEALTHY" data-search="rollout_ledger canary rollout &amp; regression lab security &amp; evaluation experiments/results/rollout_ledger.json receipt_sha256 16/16 canary checks · v2.1 healthy"><td><strong>Canary Rollout &amp; Regression Lab</strong><div class="cc-sub">Security &amp; Evaluation</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">experiments/results/rollout_ledger.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>16/16 canary checks · v2.1</td><td><code class="cc-hash" title="e76b54ad19df6777f8b603580d3eccc9c919865962abedfcc3c5164d62fc1f75">e76b54ad19df6777…</code></td><td><a class="cc-link" href="rollout-lab.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="compliance_pack" data-layer="governance_proof" data-status="HEALTHY" data-search="compliance_pack nist / owasp / eu ai act pack governance &amp; proof reports/compliance_pack.json compliance_pack 16/16 controls · 5/5 receipts healthy"><td><strong>NIST / OWASP / EU AI Act Pack</strong><div class="cc-sub">Governance &amp; Proof</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">reports/COMPLIANCE_PACK.json</code><div class="cc-sub">scheme: <code>compliance_pack</code></div></td><td>16/16 controls · 5/5 receipts</td><td><code class="cc-hash" title="20df496e9cdde9cd5ad4034790238bf438e37e7ee5910aaef40ab7572d37e5f0">20df496e9cdde9cd…</code></td><td><a class="cc-link" href="compliance.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="proof_passport" data-layer="governance_proof" data-status="HEALTHY" data-search="proof_passport ai proof passport governance &amp; proof proof_passport.json proof_passport 10/10 labs · 50/50 pkgs healthy"><td><strong>AI Proof Passport</strong><div class="cc-sub">Governance &amp; Proof</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">PROOF_PASSPORT.json</code><div class="cc-sub">scheme: <code>proof_passport</code></div></td><td>10/10 labs · 50/50 pkgs</td><td><code class="cc-hash" title="7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb">7bb2f20346410335…</code></td><td><a class="cc-link" href="passport.html">Open &rarr;</a></td></tr><tr class="cc-row" data-receipt-id="hiring_proof_pack" data-layer="governance_proof" data-status="HEALTHY" data-search="hiring_proof_pack hiring evidence briefings governance &amp; proof reports/hiring_proof_pack.json receipt_sha256 5 dossiers · 6/6 receipts healthy"><td><strong>Hiring Evidence Briefings</strong><div class="cc-sub">Governance &amp; Proof</div></td><td><span class="cc-badge cc-badge--pass">HEALTHY</span></td><td><code class="cc-code">reports/hiring_proof_pack.json</code><div class="cc-sub">scheme: <code>receipt_sha256</code></div></td><td>5 dossiers · 6/6 receipts</td><td><code class="cc-hash" title="c07bc03a5dd73db86294665f8594edbb402e7cce99d34b2f32d9496f5f5faf87">c07bc03a5dd73db8…</code></td><td><a class="cc-link" href="briefings.html">Open &rarr;</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="merkle-inspector">
+        <h2>Aggregate Merkle Root &amp; In-Browser Verifier</h2>
+        <div class="cc-panel">
+          <div class="cc-merkle-grid">
+            <div class="cc-kv-item">
+              <div class="cc-kv-lbl">Aggregate 15-Leaf Merkle Root</div>
+              <code class="cc-hash" id="cc-merkle-full">58ec7121394a6e0a76e8a5178a9b7d4fd31e86c055ac1afd3b8d49bf9d708fec</code>
+            </div>
+            <div class="cc-kv-item">
+              <div class="cc-kv-lbl">Payload Canonical SHA-256</div>
+              <code class="cc-hash" id="cc-payload-full">5c8fc215ff349b60a2a52183a6bf03b8b6df88507150df8953cd771eac045315</code>
+            </div>
+            <div class="cc-kv-item">
+              <div class="cc-kv-lbl">Snapshot Envelope receipt_sha256</div>
+              <code class="cc-hash" id="cc-receipt-full">8ba5a20855e1da33905d7dc87756357c2d37b68ae12974cca25f2c01cce9b32a</code>
+            </div>
+          </div>
+          <div class="cc-controls">
+            <div class="cc-pills">
+              <button type="button" class="cc-action-btn cc-action-btn--primary" id="cc-btn-verify">Verify Snapshot</button>
+              <button type="button" class="cc-action-btn" id="cc-btn-tamper">Simulate Tamper</button>
+              <button type="button" class="cc-action-btn" id="cc-btn-reset">Reset Valid Snapshot</button>
+            </div>
+            <span class="cc-match-count">Leaves: 15 · Algorithm: SHA-256</span>
+          </div>
+          <textarea id="cc-verifier-input" class="cc-textarea" aria-label="Command Center Snapshot JSON"></textarea>
+          <div id="cc-verifier-result" class="cc-verdict" aria-live="polite">Initializing in-browser cryptographic verifier…</div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      let activeSnapshot = {"contract":"ai-portfolio.command-center-snapshot.v1","payload":{"contract":"ai-portfolio.command-center-snapshot.v1","summary":{"receipts_total":15,"receipts_verified":15,"receipts_degraded":0,"receipts_missing":0,"layers_total":5,"layers_healthy":5,"all_verified":true,"overall_status":"HEALTHY"},"layers":[{"id":"silicon_serving","name":"Silicon & Serving","subtitle":"Roofline physics, post-training alignment, and real-time voice latency","receipt_ids":["roofline_receipt","posttrain_receipt","voice_lab_receipt"],"healthy_count":3,"total_count":3,"status":"HEALTHY"},{"id":"retrieval_agents","name":"Retrieval & Agents","subtitle":"Hybrid RAG diagnostics, multi-agent DAG replay, and system design","receipt_ids":["rag_lab_receipt","agent_debugger_receipt","design_studio_receipt"],"healthy_count":3,"total_count":3,"status":"HEALTHY"},{"id":"control_plane","name":"Runtime Control Plane","subtitle":"Live HTTP telemetry, chaos resilience, and P1 war-room drills","receipt_ids":["local_control_plane_receipt","gameday_report","war_room_receipt"],"healthy_count":3,"total_count":3,"status":"HEALTHY"},{"id":"security_eval","name":"Security & Evaluation","subtitle":"Adversarial red-teaming, Pareto defense arena, and canary rollouts","receipt_ids":["redteam_report","arena_report","rollout_ledger"],"healthy_count":3,"total_count":3,"status":"HEALTHY"},{"id":"governance_proof","name":"Governance & Proof","subtitle":"Compliance controls, skill passport, and hiring evidence packs","receipt_ids":["compliance_pack","proof_passport","hiring_proof_pack"],"healthy_count":3,"total_count":3,"status":"HEALTHY"}],"receipts":[{"id":"roofline_receipt","title":"GPU Roofline Simulator","rel_path":"experiments/results/roofline_receipt.json","layer":"silicon_serving","layer_name":"Silicon & Serving","scheme":"receipt_sha256","page_href":"roofline.html","exists":true,"byte_size":17178,"file_sha256":"9450854d1592c3cd390c07af1798ceca237b5c2047041a2ca0c331d31f949c6e","digest_sha256":"9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2","computed_sha256":"9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"8/8 invariants verified","checks_passed":8,"checks_total":8,"errors":[]},{"id":"posttrain_receipt","title":"Post-Training & Alignment Lab","rel_path":"experiments/results/posttrain_receipt.json","layer":"silicon_serving","layer_name":"Silicon & Serving","scheme":"receipt_sha256","page_href":"posttrain-lab.html","exists":true,"byte_size":8833,"file_sha256":"9d467c8d080c7dbc964bbafdb6fbc6177272aabd0fe698841a223a330cb587d6","digest_sha256":"9a0dc7bf3a658dce6431d1a6f9141ce7d6b3ab89655cfe7571f0bd043afd9e75","computed_sha256":"9a0dc7bf3a658dce6431d1a6f9141ce7d6b3ab89655cfe7571f0bd043afd9e75","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"8/8 invariants verified","checks_passed":8,"checks_total":8,"errors":[]},{"id":"voice_lab_receipt","title":"Real-Time Voice Latency Lab","rel_path":"experiments/results/voice_lab_receipt.json","layer":"silicon_serving","layer_name":"Silicon & Serving","scheme":"receipt_sha256","page_href":"voice-lab.html","exists":true,"byte_size":6884,"file_sha256":"7085bbd2e43d501468102bf9b517287975ffc7b6296c98dfe6c04be9d9b00e54","digest_sha256":"65ad20e9819ac7d53fd7ddfc9a50ccde0ee1291c6edec836c6394a25a955d870","computed_sha256":"65ad20e9819ac7d53fd7ddfc9a50ccde0ee1291c6edec836c6394a25a955d870","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"8/8 invariants verified","checks_passed":8,"checks_total":8,"errors":[]},{"id":"rag_lab_receipt","title":"Hybrid RAG Diagnostics Lab","rel_path":"experiments/results/rag_lab_receipt.json","layer":"retrieval_agents","layer_name":"Retrieval & Agents","scheme":"receipt_sha256","page_href":"rag-lab.html","exists":true,"byte_size":8428,"file_sha256":"95b22762fda75aa353037f53ddf65881d1c16ad422e2e683cb2237a288ae2e05","digest_sha256":"2d79df10cc7a622c19f218d2f0662325adc81b294d6e8cae488f3357c4a876d9","computed_sha256":"2d79df10cc7a622c19f218d2f0662325adc81b294d6e8cae488f3357c4a876d9","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"8/8 invariants verified","checks_passed":8,"checks_total":8,"errors":[]},{"id":"agent_debugger_receipt","title":"Multi-Agent DAG Debugger","rel_path":"experiments/results/agent_debugger_receipt.json","layer":"retrieval_agents","layer_name":"Retrieval & Agents","scheme":"receipt_sha256","page_href":"agent-debugger.html","exists":true,"byte_size":6292,"file_sha256":"651e7434100ec5305e6aa31c689cdc65eb34339b62d28f7ae38f2bb13158be75","digest_sha256":"d3eed491847d7f055fb7751db94523c577732f5c5a64472775fcfdb8198b0607","computed_sha256":"d3eed491847d7f055fb7751db94523c577732f5c5a64472775fcfdb8198b0607","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"5/5 DAGs \u00b7 16 checkpoints","checks_passed":5,"checks_total":5,"errors":[]},{"id":"design_studio_receipt","title":"Staff Design Studio","rel_path":"experiments/results/design_studio_receipt.json","layer":"retrieval_agents","layer_name":"Retrieval & Agents","scheme":"receipt_sha256","page_href":"design-studio.html","exists":true,"byte_size":5454,"file_sha256":"9c6e6b9aabb05e8330f6b550fb2643f52a8688a2bac74b13e5fb83195f5d607b","digest_sha256":"7ed8b4c0d41acf3269fa5feed454bdad3738b8a6033df70c28a82496ffe07cdb","computed_sha256":"7ed8b4c0d41acf3269fa5feed454bdad3738b8a6033df70c28a82496ffe07cdb","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"6/6 designs \u00b7 0 broken pass","checks_passed":6,"checks_total":6,"errors":[]},{"id":"local_control_plane_receipt","title":"Live Control Plane Bench","rel_path":"experiments/runs/local_control_plane_receipt.json","layer":"control_plane","layer_name":"Runtime Control Plane","scheme":"receipt_sha256","page_href":"control-plane.html","exists":true,"byte_size":2531,"file_sha256":"dae08f534f340bbbc40b16e11e2661339ff347354d1ef44ec15ed44125231343","digest_sha256":"fa01c3f2a82b78275afaad91ef11d056a22aaaf849e65127289ba38a6c0fe06e","computed_sha256":"fa01c3f2a82b78275afaad91ef11d056a22aaaf849e65127289ba38a6c0fe06e","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"9/9 HTTP probes \u00b7 6.95ms p95","checks_passed":9,"checks_total":9,"errors":[]},{"id":"gameday_report","title":"Chaos GameDay Suite","rel_path":"experiments/results/gameday_report.json","layer":"control_plane","layer_name":"Runtime Control Plane","scheme":"receipt_sha256","page_href":"control-plane.html","exists":true,"byte_size":33916,"file_sha256":"3feb6766347924d36444075237da059217bd9633fb3aa959b006f1b967b41f4b","digest_sha256":"8f9c26265010357ae4fe37ebe9a484f37ec8c647889fcbe6c8cc9bb3187f7ef6","computed_sha256":"8f9c26265010357ae4fe37ebe9a484f37ec8c647889fcbe6c8cc9bb3187f7ef6","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"10/10 chaos drills \u00b7 0.39ms MTTM","checks_passed":10,"checks_total":10,"errors":[]},{"id":"war_room_receipt","title":"Incident War-Room Drills","rel_path":"experiments/results/war_room_receipt.json","layer":"control_plane","layer_name":"Runtime Control Plane","scheme":"receipt_sha256","page_href":"war-room.html","exists":true,"byte_size":2662,"file_sha256":"6abf5e812913f8393d81c00023cd9c6dbd129102b57339133deff84be17b15a6","digest_sha256":"09dfd51b2fbf1b0dc6bb923143c7b7f20b962f911e64bd590ef570a88811fbba","computed_sha256":"09dfd51b2fbf1b0dc6bb923143c7b7f20b962f911e64bd590ef570a88811fbba","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"8/8 P1 drills \u00b7 IC ready","checks_passed":8,"checks_total":8,"errors":[]},{"id":"redteam_report","title":"Adversarial Red-Team Lab","rel_path":"experiments/results/redteam_report.json","layer":"security_eval","layer_name":"Security & Evaluation","scheme":"receipt_sha256","page_href":"redteam.html","exists":true,"byte_size":51450,"file_sha256":"7a67b0dcc1e8a6d1266f741aaa14b9ed3131bf0bc0599207cb59a3fd0b4d8a99","digest_sha256":"7a4ba2c150388e6675b3ede1b04a1d09b0438b67265e533ee98f1869c7600777","computed_sha256":"7a4ba2c150388e6675b3ede1b04a1d09b0438b67265e533ee98f1869c7600777","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"40/40 probes blocked \u00b7 0% ASR","checks_passed":40,"checks_total":40,"errors":[]},{"id":"arena_report","title":"Model & Defense Arena","rel_path":"experiments/results/arena_report.json","layer":"security_eval","layer_name":"Security & Evaluation","scheme":"receipt_sha256","page_href":"arena.html","exists":true,"byte_size":30056,"file_sha256":"90b062194676408f15046600c8a171a6153fe0a063e4767ec4f6e5f7483c481c","digest_sha256":"fb2309e7bf743d289192003e897063039ce7cd8ee7526d419a3898c1211db1a5","computed_sha256":"fb2309e7bf743d289192003e897063039ce7cd8ee7526d419a3898c1211db1a5","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"5 configs \u00b7 2 Pareto \u00b7 0 rejected","checks_passed":5,"checks_total":5,"errors":[]},{"id":"rollout_ledger","title":"Canary Rollout & Regression Lab","rel_path":"experiments/results/rollout_ledger.json","layer":"security_eval","layer_name":"Security & Evaluation","scheme":"receipt_sha256","page_href":"rollout-lab.html","exists":true,"byte_size":28006,"file_sha256":"1540808bae0e29883181d98181e425a72b46e2ac25c77794286e87337b4acfce","digest_sha256":"e76b54ad19df6777f8b603580d3eccc9c919865962abedfcc3c5164d62fc1f75","computed_sha256":"e76b54ad19df6777f8b603580d3eccc9c919865962abedfcc3c5164d62fc1f75","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"16/16 canary checks \u00b7 v2.1","checks_passed":16,"checks_total":16,"errors":[]},{"id":"compliance_pack","title":"NIST / OWASP / EU AI Act Pack","rel_path":"reports/COMPLIANCE_PACK.json","layer":"governance_proof","layer_name":"Governance & Proof","scheme":"compliance_pack","page_href":"compliance.html","exists":true,"byte_size":18005,"file_sha256":"df67c9150a2a8d813f58d7f86705a7457541ada9bb49f687deccd2df474fb9fe","digest_sha256":"20df496e9cdde9cd5ad4034790238bf438e37e7ee5910aaef40ab7572d37e5f0","computed_sha256":"20df496e9cdde9cd5ad4034790238bf438e37e7ee5910aaef40ab7572d37e5f0","merkle_root":"cbeaddcab74d6ba272df54bf89b3122094e9c7504ff6042d0b564ce6fddeac0c","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"16/16 controls \u00b7 5/5 receipts","checks_passed":16,"checks_total":16,"errors":[]},{"id":"proof_passport","title":"AI Proof Passport","rel_path":"PROOF_PASSPORT.json","layer":"governance_proof","layer_name":"Governance & Proof","scheme":"proof_passport","page_href":"passport.html","exists":true,"byte_size":3223,"file_sha256":"3cf135125b8060af6ca0428a76a1a5b227d835d291ca703cd92c9d0b76323dd6","digest_sha256":"7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb","computed_sha256":"7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb","merkle_root":"c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"10/10 labs \u00b7 50/50 pkgs","checks_passed":10,"checks_total":10,"errors":[]},{"id":"hiring_proof_pack","title":"Hiring Evidence Briefings","rel_path":"reports/hiring_proof_pack.json","layer":"governance_proof","layer_name":"Governance & Proof","scheme":"receipt_sha256","page_href":"briefings.html","exists":true,"byte_size":50020,"file_sha256":"09f4cb3a1822ddbf53d569c0083cc32d421ae74005bf27448a1a5433e7c0b6eb","digest_sha256":"c07bc03a5dd73db86294665f8594edbb402e7cce99d34b2f32d9496f5f5faf87","computed_sha256":"c07bc03a5dd73db86294665f8594edbb402e7cce99d34b2f32d9496f5f5faf87","merkle_root":"","signature_verified":true,"domain_passed":true,"verified":true,"status":"HEALTHY","headline_metric":"5 dossiers \u00b7 6/6 receipts","checks_passed":6,"checks_total":6,"errors":[]}]},"merkle_root":"58ec7121394a6e0a76e8a5178a9b7d4fd31e86c055ac1afd3b8d49bf9d708fec","attestation":{"algorithm":"SHA-256","payload_sha256":"5c8fc215ff349b60a2a52183a6bf03b8b6df88507150df8953cd771eac045315","merkle_root":"58ec7121394a6e0a76e8a5178a9b7d4fd31e86c055ac1afd3b8d49bf9d708fec","leaf_count":15,"receipt_count":15},"receipt_sha256":"8ba5a20855e1da33905d7dc87756357c2d37b68ae12974cca25f2c01cce9b32a"};
+      let liveMode = false;
+      let selectedLayer = "ALL";
+      let selectedReceiptId = (activeSnapshot.payload && activeSnapshot.payload.receipts && activeSnapshot.payload.receipts[0])
+        ? activeSnapshot.payload.receipts[0].id
+        : "";
+
+      const modeBadge = document.getElementById("cc-mode-badge");
+      const modeNote = document.getElementById("cc-mode-note");
+      const btnRefresh = document.getElementById("cc-btn-refresh");
+      const searchInput = document.getElementById("cc-search");
+      const statusSelect = document.getElementById("cc-status-filter");
+      const matchCount = document.getElementById("cc-match-count");
+      const verifierInput = document.getElementById("cc-verifier-input");
+      const verifierResult = document.getElementById("cc-verifier-result");
+
+      verifierInput.value = JSON.stringify(activeSnapshot, null, 2);
+
+      // Pure-JS SHA-256 fallback for non-HTTPS local runs where crypto.subtle may be absent
+      function sha256Fallback(str) {
+        const utf8 = unescape(encodeURIComponent(str));
+        const bytes = new Uint8Array(utf8.length);
+        for (let i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+        const K = new Uint32Array([
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ]);
+        const H = new Uint32Array([
+          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+          0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+        ]);
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 9 + 63) & ~63);
+        const msg = new Uint8Array(padLen);
+        msg.set(bytes);
+        msg[bytes.length] = 0x80;
+        const view = new DataView(msg.buffer);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+        const W = new Uint32Array(64);
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = ((W[i-15]>>>7)|(W[i-15]<<25)) ^ ((W[i-15]>>>18)|(W[i-15]<<14)) ^ (W[i-15]>>>3);
+            const s1 = ((W[i-2]>>>17)|(W[i-2]<<15)) ^ ((W[i-2]>>>19)|(W[i-2]<<13)) ^ (W[i-2]>>>10);
+            W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+          }
+          let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h=g; g=f; f=e; e=(d + temp1) >>> 0; d=c; c=b; b=a; a=(temp1 + temp2) >>> 0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        let hex = "";
+        for (let i = 0; i < 8; i++) hex += H[i].toString(16).padStart(8, "0");
+        return hex;
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+          try {
+            const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(function(b) {
+              return b.toString(16).padStart(2, "0");
+            }).join("");
+          } catch (_err) {
+            return sha256Fallback(str);
+          }
+        }
+        return sha256Fallback(str);
+      }
+
+      function escapeAsciiJsonString(s) {
+        return JSON.stringify(s).replace(/[\u007f-\uffff]/g, function(ch) {
+          return "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0");
+        });
+      }
+
+      function canonicalJson(val) {
+        if (val === null) return "null";
+        if (typeof val === "boolean") return val ? "true" : "false";
+        if (typeof val === "number") return String(val);
+        if (typeof val === "string") return escapeAsciiJsonString(val);
+        if (Array.isArray(val)) {
+          return "[" + val.map(function(item) { return canonicalJson(item); }).join(",") + "]";
+        }
+        if (typeof val === "object") {
+          const keys = Object.keys(val).sort();
+          return "{" + keys.map(function(k) {
+            return escapeAsciiJsonString(k) + ":" + canonicalJson(val[k]);
+          }).join(",") + "}";
+        }
+        return "null";
+      }
+
+      async function computeMerkleRoot(leaves) {
+        if (!leaves.length) return await sha256Hex("empty");
+        let level = [];
+        for (let i = 0; i < leaves.length; i++) {
+          level.push(await sha256Hex(leaves[i]));
+        }
+        while (level.length > 1) {
+          if (level.length % 2 === 1) level.push(level[level.length - 1]);
+          const next = [];
+          for (let i = 0; i < level.length; i += 2) {
+            next.push(await sha256Hex(level[i] + level[i + 1]));
+          }
+          level = next;
+        }
+        return level[0];
+      }
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function findReceipt(id) {
+        const list = (activeSnapshot.payload && activeSnapshot.payload.receipts) || [];
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].id === id) return list[i];
+        }
+        return list[0] || null;
+      }
+
+      function selectNode(receiptId) {
+        const rec = findReceipt(receiptId);
+        if (!rec) return;
+        selectedReceiptId = rec.id;
+        document.querySelectorAll("#cc-system-map .cc-node").forEach(function(node) {
+          node.classList.toggle("is-selected", node.getAttribute("data-receipt-id") === rec.id);
+        });
+        document.getElementById("cc-det-layer").textContent = rec.layer_name || rec.layer || "";
+        document.getElementById("cc-det-title").textContent = rec.title || rec.id || "";
+        const stEl = document.getElementById("cc-det-status");
+        stEl.textContent = rec.status || "DEGRADED";
+        stEl.className = "cc-badge " + (rec.verified ? "cc-badge--pass" : "cc-badge--fail");
+        document.getElementById("cc-det-metric").textContent = rec.headline_metric || "";
+        document.getElementById("cc-det-path").textContent = rec.rel_path || "";
+        document.getElementById("cc-det-scheme").textContent =
+          "scheme: " + (rec.scheme || "") + " · " + String(rec.byte_size || 0) + " bytes";
+        document.getElementById("cc-det-digest").textContent = rec.digest_sha256 || rec.file_sha256 || "";
+        document.getElementById("cc-det-file-sha").textContent = rec.file_sha256 || "";
+        document.getElementById("cc-det-link").setAttribute("href", rec.page_href || "index.html");
+      }
+
+      function applySnapshotToDom(snap) {
+        activeSnapshot = snap;
+        const payload = snap.payload || {};
+        const summary = payload.summary || {};
+        const att = snap.attestation || {};
+        const receipts = payload.receipts || [];
+        const merkle = snap.merkle_root || att.merkle_root || "";
+        const payloadSha = att.payload_sha256 || "";
+        const receiptSha = snap.receipt_sha256 || "";
+
+        document.getElementById("cc-kpi-receipts").textContent =
+          String(summary.receipts_verified || 0) + "/" + String(summary.receipts_total || receipts.length);
+        document.getElementById("cc-kpi-layers").textContent =
+          String(summary.layers_healthy || 0) + "/" + String(summary.layers_total || 5);
+        document.getElementById("cc-kpi-merkle").textContent = merkle.slice(0, 12);
+        document.getElementById("cc-kpi-sha").textContent = receiptSha.slice(0, 12);
+        document.getElementById("cc-merkle-full").textContent = merkle;
+        document.getElementById("cc-payload-full").textContent = payloadSha;
+        document.getElementById("cc-receipt-full").textContent = receiptSha;
+
+        receipts.forEach(function(rec) {
+          const isOk = Boolean(rec.verified);
+          const status = rec.status || "DEGRADED";
+          const node = document.querySelector('#cc-system-map .cc-node[data-receipt-id="' + rec.id + '"]');
+          if (node) {
+            const pillRect = node.querySelector(".cc-node__pill");
+            const pillTxt = node.querySelector(".cc-node__pill-txt");
+            const metricTxt = node.querySelector(".cc-node__metric");
+            const hashTxt = node.querySelector(".cc-node__hash");
+            if (pillRect) {
+              pillRect.setAttribute("fill", isOk ? "var(--peach-soft)" : "var(--hold-wash)");
+              pillRect.setAttribute("stroke", isOk ? "var(--rust)" : "var(--hold)");
+            }
+            if (pillTxt) {
+              pillTxt.textContent = status;
+              pillTxt.setAttribute("fill", isOk ? "var(--rust-dark)" : "var(--hold)");
+            }
+            if (metricTxt) metricTxt.textContent = (rec.headline_metric || "").slice(0, 30);
+            if (hashTxt) hashTxt.textContent = "sha256:" + String(rec.digest_sha256 || rec.file_sha256 || "").slice(0, 8);
+          }
+          const row = document.querySelector('#cc-ledger-body .cc-row[data-receipt-id="' + rec.id + '"]');
+          if (row) {
+            row.setAttribute("data-status", status);
+            const badge = row.querySelector(".cc-badge");
+            if (badge) {
+              badge.textContent = status;
+              badge.className = "cc-badge " + (status === "HEALTHY" ? "cc-badge--pass" : (status === "MISSING" ? "cc-badge--missing" : "cc-badge--fail"));
+            }
+          }
+        });
+
+        selectNode(selectedReceiptId);
+        verifierInput.value = JSON.stringify(activeSnapshot, null, 2);
+        verifyTextareaSnapshot();
+      }
+
+      async function verifyTextareaSnapshot() {
+        let parsed;
+        try {
+          parsed = JSON.parse(verifierInput.value);
+        } catch (err) {
+          verifierResult.className = "cc-verdict cc-verdict--fail";
+          verifierResult.innerHTML = "<strong>FAIL — Invalid JSON:</strong> " + escHtml(err.message || err);
+          return;
+        }
+        const payload = parsed && parsed.payload;
+        const att = parsed && parsed.attestation;
+        if (!payload || !att) {
+          verifierResult.className = "cc-verdict cc-verdict--fail";
+          verifierResult.innerHTML = "<strong>FAIL:</strong> Missing <code>payload</code> or <code>attestation</code> object.";
+          return;
+        }
+
+        const bodyWithoutSig = {};
+        Object.keys(parsed).forEach(function(k) {
+          if (k !== "receipt_sha256") bodyWithoutSig[k] = parsed[k];
+        });
+        const computedReceiptSha = await sha256Hex(canonicalJson(bodyWithoutSig));
+        const computedPayloadSha = await sha256Hex(canonicalJson(payload));
+        const receipts = Array.isArray(payload.receipts) ? payload.receipts : [];
+        const leaves = [];
+        for (let i = 0; i < receipts.length; i++) {
+          leaves.push(await sha256Hex(canonicalJson(receipts[i])));
+        }
+        const computedMerkle = await computeMerkleRoot(leaves);
+
+        const receiptMatch = computedReceiptSha === parsed.receipt_sha256;
+        const payloadMatch = computedPayloadSha === att.payload_sha256;
+        const merkleMatch = computedMerkle === att.merkle_root && computedMerkle === parsed.merkle_root;
+        const countMatch = leaves.length === att.leaf_count && leaves.length === 15;
+        const allHealthy = receipts.every(function(r) {
+          return Boolean(r && r.verified && r.signature_verified && r.domain_passed && r.status === "HEALTHY");
+        });
+        const ok = receiptMatch && payloadMatch && merkleMatch && countMatch && allHealthy;
+
+        verifierResult.className = "cc-verdict " + (ok ? "cc-verdict--pass" : "cc-verdict--fail");
+        verifierResult.innerHTML =
+          "<strong>" + (ok ? "PASS — 15/15 Receipts, Merkle Root &amp; Envelope SHA-256 Verified" : "FAIL — Tampering or Verification Mismatch Detected") + "</strong>" +
+          "<div class=\"cc-verdict-grid\">" +
+            "<div class=\"cc-verdict-box\"><div class=\"cc-kv-lbl\">Envelope receipt_sha256 (" + (receiptMatch ? "MATCH" : "MISMATCH") + ")</div><code class=\"cc-hash\">" + computedReceiptSha + "</code></div>" +
+            "<div class=\"cc-verdict-box\"><div class=\"cc-kv-lbl\">Payload SHA-256 (" + (payloadMatch ? "MATCH" : "MISMATCH") + ")</div><code class=\"cc-hash\">" + computedPayloadSha + "</code></div>" +
+            "<div class=\"cc-verdict-box\"><div class=\"cc-kv-lbl\">15-Leaf Merkle Root (" + (merkleMatch ? "MATCH" : "MISMATCH") + ")</div><code class=\"cc-hash\">" + computedMerkle + "</code></div>" +
+            "<div class=\"cc-verdict-box\"><div class=\"cc-kv-lbl\">Receipts &amp; Leaf Count</div><code class=\"cc-hash\">" + leaves.length + " leaves · all_healthy=" + String(allHealthy) + "</code></div>" +
+          "</div>";
+      }
+
+      function applyLedgerFilters() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const st = statusSelect.value || "ALL";
+        const rows = document.querySelectorAll("#cc-ledger-body .cc-row");
+        let shown = 0;
+        rows.forEach(function(row) {
+          const layerOk = selectedLayer === "ALL" || row.getAttribute("data-layer") === selectedLayer;
+          const statusOk = st === "ALL" || row.getAttribute("data-status") === st;
+          const qOk = !q || (row.getAttribute("data-search") || "").indexOf(q) !== -1;
+          const visible = layerOk && statusOk && qOk;
+          row.style.display = visible ? "" : "none";
+          if (visible) shown++;
+        });
+        matchCount.textContent = "Showing " + shown + " of " + rows.length;
+      }
+
+      document.querySelectorAll("#cc-system-map .cc-node").forEach(function(node) {
+        node.addEventListener("click", function() {
+          selectNode(node.getAttribute("data-receipt-id"));
+        });
+        node.addEventListener("keydown", function(ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            selectNode(node.getAttribute("data-receipt-id"));
+          }
+        });
+      });
+
+      document.getElementById("cc-layer-pills").addEventListener("click", function(ev) {
+        const btn = ev.target.closest("button[data-layer]");
+        if (!btn) return;
+        selectedLayer = btn.getAttribute("data-layer") || "ALL";
+        document.querySelectorAll("#cc-layer-pills .cc-pill").forEach(function(b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        applyLedgerFilters();
+      });
+
+      searchInput.addEventListener("input", applyLedgerFilters);
+      statusSelect.addEventListener("change", applyLedgerFilters);
+
+      document.getElementById("cc-btn-verify").addEventListener("click", verifyTextareaSnapshot);
+      document.getElementById("cc-btn-tamper").addEventListener("click", function() {
+        const tampered = JSON.parse(JSON.stringify(activeSnapshot));
+        if (tampered.payload && Array.isArray(tampered.payload.receipts) && tampered.payload.receipts.length) {
+          tampered.payload.receipts[0].status = "DEGRADED";
+          tampered.payload.receipts[0].verified = false;
+          tampered.payload.receipts[0].headline_metric = "[TAMPERED] metric altered";
+        }
+        verifierInput.value = JSON.stringify(tampered, null, 2);
+        verifyTextareaSnapshot();
+      });
+      document.getElementById("cc-btn-reset").addEventListener("click", function() {
+        verifierInput.value = JSON.stringify(activeSnapshot, null, 2);
+        verifyTextareaSnapshot();
+      });
+
+      function fetchLiveSnapshot() {
+        if (!liveMode) return;
+        fetch("/api/command-center/snapshot")
+          .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+          .then(function(fresh) { applySnapshotToDom(fresh); })
+          .catch(function() {
+            // Keep static embedded snapshot on error
+          });
+      }
+
+      btnRefresh.addEventListener("click", fetchLiveSnapshot);
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : { mode: "static_browser" }; })
+        .then(function(d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          modeBadge.textContent = liveMode ? "LIVE PYTHON BACKEND" : "STATIC VERIFIER";
+          modeNote.textContent = liveMode
+            ? "Live Python backend active: click Refresh Live Snapshot to re-verify all 15 receipts from disk via /api/command-center/snapshot."
+            : "Static GitHub Pages mode: embedded signed snapshot is verified locally in-browser via SHA-256 and 15-leaf Merkle root with zero network calls.";
+          if (liveMode) {
+            btnRefresh.style.display = "inline-block";
+            fetchLiveSnapshot();
+          }
+        })
+        .catch(function() {
+          liveMode = false;
+          modeBadge.textContent = "STATIC VERIFIER";
+          modeNote.textContent = "Static browser mode: embedded signed snapshot is verified locally in-browser via SHA-256.";
+        });
+
+      verifyTextareaSnapshot();
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

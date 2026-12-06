@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 35,
-    "total": 133
+    "pages": 38,
+    "total": 136
   },
   "items": [
     {
@@ -641,6 +641,64 @@
         "turn-taking"
       ],
       "keywords": "voice-lab Real-Time Voice & Multimodal Turn-Taking Latency Lab 5 Network Profiles · Mouth-to-Ear < 500ms · Barge-In & $/hr Deterministic voice-to-voice turn-taking latency simulator modeling VAD, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter, barge-in cancellation, and $/hour voice economics. voice-lab.html voice multimodal vad asr tts webrtc barge-in latency turn-taking"
+    },
+    {
+      "id": "page:command-center",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Live Telemetry Command Center",
+      "subtitle": "15 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+      "summary": "Aggregates and cryptographically verifies all 15 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+      "href": "command-center.html",
+      "tags": [
+        "command-center",
+        "telemetry",
+        "merkle",
+        "receipts",
+        "verification",
+        "system-map",
+        "health"
+      ],
+      "keywords": "command-center Live Telemetry Command Center 15 Signed Receipts · Merkle Root · Sense-to-Silicon System Map Aggregates and cryptographically verifies all 15 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG. command-center.html command-center telemetry merkle receipts verification system-map health"
+    },
+    {
+      "id": "page:certification",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Staff AI Engineering Practical Capstone Exam",
+      "subtitle": "Timed 12-Challenge Exam · 6 Domains · Web Crypto SHA-256 Transcript",
+      "summary": "Timed 12-challenge practical Staff AI Engineering capstone spanning Serving Roofline, Hybrid RAG, Post-Training/KL, Red-Team Defense, P1 Incident Patching, and Canary Rollout Statistics.",
+      "href": "certification.html",
+      "tags": [
+        "certification",
+        "capstone",
+        "exam",
+        "staff",
+        "transcript",
+        "scorecard",
+        "grading"
+      ],
+      "keywords": "certification Staff AI Engineering Practical Capstone Exam Timed 12-Challenge Exam · 6 Domains · Web Crypto SHA-256 Transcript Timed 12-challenge practical Staff AI Engineering capstone spanning Serving Roofline, Hybrid RAG, Post-Training/KL, Red-Team Defense, P1 Incident Patching, and Canary Rollout Statistics. certification.html certification capstone exam staff transcript scorecard grading"
+    },
+    {
+      "id": "page:api-docs",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "API Explorer & Embeddable Profile Cards",
+      "subtitle": "OpenAPI 3.1.0 · 44 Live Routes · Try-It Console · Light/Dark SVG Cards",
+      "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 44 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+      "href": "api-docs.html",
+      "tags": [
+        "api",
+        "openapi",
+        "swagger",
+        "explorer",
+        "endpoints",
+        "profile-card",
+        "svg",
+        "embed"
+      ],
+      "keywords": "api-docs API Explorer & Embeddable Profile Cards OpenAPI 3.1.0 · 44 Live Routes · Try-It Console · Light/Dark SVG Cards Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 44 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards. api-docs.html api openapi swagger explorer endpoints profile-card svg embed"
     },
     {
       "id": "prod:gatekeeper",
@@ -2347,5 +2405,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "e5bd4a2d7f1e78db7b6aa065755f8e923f18c3c8a86d84a5c738f78643a84660"
+  "index_sha256": "c3fa8bcbfa6faba9650d7c9f7695f8890c8cd3a3a5286f27082b3d539ec0f4b9"
 }

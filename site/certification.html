@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff AI Capstone Exam — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .cert-wrap, .cert-wrap * { box-sizing:border-box; }
+    .cert-wrap code, .cert-wrap pre { word-break:break-word; overflow-wrap:anywhere; }
+    .cert-wrap .sd-btn:not(.sd-btn--rust) { background:var(--sand); color:var(--ink); border-color:var(--line-strong); cursor:pointer; }
+    .cert-wrap .sd-btn:not(.sd-btn--rust):hover, .cert-wrap .sd-btn:not(.sd-btn--rust):focus-visible { border-color:var(--rust); color:var(--ink); }
+    .cert-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); margin-bottom:18px; }
+    .cert-timer-box { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .cert-clock { font:700 22px/1 var(--font-label); color:var(--rust); padding:6px 12px; background:var(--sand); border:1px solid var(--line-strong); border-radius:var(--radius-mark); min-width:84px; text-align:center; }
+    .cert-cand-box { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:1 1 240px; justify-content:flex-end; }
+    .cert-input { padding:8px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:500 14px/1.3 var(--font-body); min-width:180px; max-width:100%; }
+    .cert-scorecard-wrap { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; margin-bottom:20px; }
+    .cert-scorecard-wrap svg { width:100%; height:auto; display:block; }
+    .cert-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .cert-tab { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-pill); padding:7px 12px; font:600 13px/1.2 var(--font-label); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .cert-tab:hover, .cert-tab.is-active { border-color:var(--rust); background:var(--sand); color:var(--ink); }
+    .cert-tab__badge { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-pill); padding:1px 6px; font-size:11.5px; color:var(--muted); }
+    .cert-tab.is-active .cert-tab__badge { border-color:var(--rust); color:var(--rust); }
+    .cert-deck { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:16px; }
+    .cert-card { display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .cert-card.is-hidden { display:none; }
+    .cert-card.is-pass { border-color:var(--rust); }
+    .cert-card__head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .cert-card__title { margin:0; font:600 17px/1.3 var(--font-display); color:var(--ink); }
+    .cert-card__scenario { margin:0; font-size:14.5px; line-height:1.5; color:var(--ink); }
+    .cert-meta { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+    .cert-ctx summary { cursor:pointer; font:600 12.5px/1.3 var(--font-label); color:var(--rust); }
+    .cert-pre { margin:6px 0 0; font-size:12px; max-width:100%; overflow-x:auto; }
+    .cert-presets { display:flex; flex-wrap:wrap; gap:6px; }
+    .cert-preset-btn { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:6px 9px; font:500 12px/1.3 var(--font-label); color:var(--ink); cursor:pointer; text-align:left; }
+    .cert-preset-btn:hover { border-color:var(--rust); }
+    .cert-label { font:600 12.5px/1.2 var(--font-label); color:var(--muted); }
+    .cert-editor { width:100%; max-width:100%; min-height:108px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; padding:9px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--page); color:var(--ink); resize:vertical; }
+    .cert-card__actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .cert-result { display:flex; flex-direction:column; gap:5px; }
+    .cert-check { padding:7px 9px; border-radius:var(--radius-mark); font-size:12.5px; border:1px solid var(--line); background:var(--sand); color:var(--ink); }
+    .cert-check--ok { border-left:4px solid var(--rust); }
+    .cert-check--fail { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .cert-status--pass { background:var(--rust); color:var(--on-rust); border-color:var(--rust); }
+    .cert-status--fail { background:var(--hold-wash); color:var(--hold); border-color:var(--hold); }
+    .cert-global-actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .cert-transcript-pre { max-height:300px; overflow:auto; font-size:12px; }
+    @media (max-width:640px) {
+      .cert-toolbar { flex-direction:column; align-items:stretch; }
+      .cert-cand-box { justify-content:flex-start; }
+      .cert-input { width:100%; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum is-on">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a is-on">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Staff AI Capstone Exam</span>
+            <span class="ev-pill">12 Practical Challenges · 6 Domains</span>
+            <span class="ev-pill">45-Min Timed Assessment</span>
+          </div>
+          <h1>Staff AI Engineering Practical Capstone Exam</h1>
+          <p class="sd-hero__ans">Prove end-to-end systems mastery across GPU Serving Roofline, Hybrid RAG, Post-Training &amp; KL Control, Red-Team Defense, P1 Incident Patching, and Canary Rollout Statistics. Grade live against Python engines or in zero-404 static browser parity, then export a SHA-256 signed Staff AI Systems Transcript.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#cert-exam-deck">Start Capstone Exam</a>
+            <a class="sd-btn" href="#cert-transcript-sec">Signed Transcript</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong id="cert-hero-score">0/12</strong><span>Session Challenges Passed</span></div>
+          <div class="sd-stat"><strong id="cert-hero-tier">LOCKED</strong><span>Certification Tier</span></div>
+          <div class="sd-stat"><strong>0/12 &rarr; 12/12</strong><span>CI Baseline vs Reference</span></div>
+          <div class="sd-stat"><strong>6 Domains</strong><span>2 Challenges Each</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap cert-wrap" id="cert-exam-deck">
+      <section class="sd-sec">
+        <h2>Timed Exam Controls &amp; 6-Domain Scorecard</h2>
+        <p class="sd-lead" id="cert-mode-note">Detecting runtime mode via <code>runtime-mode.json</code>...</p>
+
+        <div class="cert-toolbar">
+          <div class="cert-timer-box">
+            <span class="cert-clock" id="cert-timer-display" aria-label="Remaining exam time">45:00</span>
+            <button type="button" class="sd-btn sd-btn--rust" id="cert-timer-start">Start Timer</button>
+            <button type="button" class="sd-btn" id="cert-timer-pause">Pause</button>
+            <button type="button" class="sd-btn" id="cert-timer-reset">Reset</button>
+          </div>
+          <div class="cert-cand-box">
+            <label class="cert-label" for="cert-candidate-name">Candidate Name</label>
+            <input type="text" id="cert-candidate-name" class="cert-input" value="Staff AI Candidate" maxlength="80" />
+          </div>
+        </div>
+
+        <div class="cert-scorecard-wrap">
+          <svg class="sd-svg" id="cert-svg-scorecard" viewBox="0 0 680 268" role="img" aria-label="6-Domain Staff AI Engineering Capstone Exam Scorecard"><rect x="0" y="0" width="680" height="268" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="16" y="26" fill="var(--ink)" font-family="var(--font-display)" font-size="15" font-weight="600">6-Domain Practical Mastery Scorecard</text><text id="svg-overall-summary" x="664" y="26" text-anchor="end" fill="var(--rust)" font-family="var(--font-label)" font-size="13" font-weight="600">Session Score: 0/12 (0%)</text><line x1="16" y1="34" x2="664" y2="34" stroke="var(--line)" stroke-width="1"/><g data-svg-domain="serving_roofline"><text x="16" y="61" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">Serving Roofline</text><rect x="188" y="48" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-serving_roofline" x="188" y="48" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-serving_roofline" x="574" y="61" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><g data-svg-domain="hybrid_rag"><text x="16" y="95" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">Hybrid RAG</text><rect x="188" y="82" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-hybrid_rag" x="188" y="82" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-hybrid_rag" x="574" y="95" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><g data-svg-domain="posttrain_kl"><text x="16" y="129" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">Post-Training / KL</text><rect x="188" y="116" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-posttrain_kl" x="188" y="116" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-posttrain_kl" x="574" y="129" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><g data-svg-domain="redteam_defense"><text x="16" y="163" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">Red-Team Defense</text><rect x="188" y="150" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-redteam_defense" x="188" y="150" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-redteam_defense" x="574" y="163" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><g data-svg-domain="p1_incident"><text x="16" y="197" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">P1 Incident Patching</text><rect x="188" y="184" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-p1_incident" x="188" y="184" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-p1_incident" x="574" y="197" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><g data-svg-domain="canary_rollout"><text x="16" y="231" fill="var(--ink)" font-family="var(--font-label)" font-size="13" font-weight="600">Canary Rollout Statistics</text><rect x="188" y="218" width="372" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="svg-bar-canary_rollout" x="188" y="218" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="svg-val-canary_rollout" x="574" y="231" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">0/2 (0%)</text></g><text x="16" y="258" fill="var(--muted)" font-family="var(--font-label)" font-size="11">Passing Gate: &gt;= 80% overall (10/12) and &gt;= 1/2 in every domain · 12/12 = Principal Distinction</text></svg>
+        </div>
+
+        <div class="cert-global-actions">
+          <button type="button" class="sd-btn sd-btn--rust" id="cert-grade-all">Grade Full 12-Challenge Exam</button>
+          <button type="button" class="sd-btn" id="cert-reset-broken">Reset All to Broken Baseline</button>
+        </div>
+
+        <div class="cert-tabs" role="tablist" aria-label="Filter challenges by domain">
+          <button type="button" class="cert-tab is-active" data-cert-filter="all">All Domains <span class="cert-tab__badge" id="cert-tab-all">0/12</span></button><button type="button" class="cert-tab" data-cert-filter="serving_roofline">Roofline <span class="cert-tab__badge" id="cert-tab-serving_roofline">0/2</span></button><button type="button" class="cert-tab" data-cert-filter="hybrid_rag">Hybrid RAG <span class="cert-tab__badge" id="cert-tab-hybrid_rag">0/2</span></button><button type="button" class="cert-tab" data-cert-filter="posttrain_kl">Post-Train <span class="cert-tab__badge" id="cert-tab-posttrain_kl">0/2</span></button><button type="button" class="cert-tab" data-cert-filter="redteam_defense">Red-Team <span class="cert-tab__badge" id="cert-tab-redteam_defense">0/2</span></button><button type="button" class="cert-tab" data-cert-filter="p1_incident">P1 War-Room <span class="cert-tab__badge" id="cert-tab-p1_incident">0/2</span></button><button type="button" class="cert-tab" data-cert-filter="canary_rollout">Canary Stats <span class="cert-tab__badge" id="cert-tab-canary_rollout">0/2</span></button>
+        </div>
+
+        <div class="cert-deck" id="cert-deck">
+          <article class="sd-card cert-card" data-cid="CERT-01" data-domain="serving_roofline" id="card-CERT-01">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-01</span>      <span class="ev-pill">Serving Roofline</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-01">PENDING</span>  </div>  <h3 class="cert-card__title">1. 70B VRAM &amp; Quantization Sizing on H100 SXM</h3>  <p class="cert-card__scenario">You are sizing Llama-70B on H100 SXM (80 GiB HBM3) for a batch_size=16, prompt_tokens=2048, output_tokens=512 workload. The current FP16 TP=1 deployment OOMs and violates latency SLOs. Choose quantization and tp_degree so VRAM fits without OOM, TTFT &lt;= 900 ms, and ITL &lt;= 20 ms.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>oom == false, ttft_ms &lt;= 900.0, itl_ms &lt;= 20.0</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;model&quot;: &quot;llama_70b&quot;,
+  &quot;accelerator&quot;: &quot;h100_sxm&quot;,
+  &quot;batch_size&quot;: 16,
+  &quot;prompt_tokens&quot;: 2048,
+  &quot;output_tokens&quot;: 512
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-01"><button type="button" class="cert-preset-btn" data-cid="CERT-01" data-preset-idx="0">Broken Baseline (FP16, TP=1)</button><button type="button" class="cert-preset-btn" data-cid="CERT-01" data-preset-idx="1">Halfway Fix (FP8, TP=2 — TTFT &gt; 900ms)</button></div>  <label class="cert-label" for="input-CERT-01">Submission JSON (CERT-01)</label>  <textarea class="cert-editor" id="input-CERT-01" spellcheck="false" rows="5">{
+  &quot;quantization&quot;: &quot;fp16&quot;,
+  &quot;tp_degree&quot;: 1
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-01">Grade CERT-01</button>  </div>  <div class="cert-result" id="result-CERT-01" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-02" data-domain="serving_roofline" id="card-CERT-02">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-02</span>      <span class="ev-pill">Serving Roofline</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-02">PENDING</span>  </div>  <h3 class="cert-card__title">2. Diurnal Autoscaling &amp; Disaggregated Decode SLA</h3>  <p class="cert-card__scenario">A Coder-32B cluster on H200 SXM serving peak_qps=24 (batch_size=16) suffers prefill-decode head-of-line blocking (TTFT=972ms, ITL=9.94ms). Configure continuous_batching, disaggregated_prefill_decode, and prefix_cache_hit_rate to hit TTFT &lt;= 500 ms, ITL &lt;= 7.0 ms, and 24h diurnal autoscaling savings &gt;= 25%.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>oom == false, ttft_ms &lt;= 500.0, itl_ms &lt;= 7.0, daily_savings_pct &gt;= 25.0</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;model&quot;: &quot;coder_32b&quot;,
+  &quot;accelerator&quot;: &quot;h200_sxm&quot;,
+  &quot;peak_qps&quot;: 24.0,
+  &quot;batch_size&quot;: 16
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-02"><button type="button" class="cert-preset-btn" data-cid="CERT-02" data-preset-idx="0">Broken Baseline (Static Batching, 0% Prefix Cache)</button><button type="button" class="cert-preset-btn" data-cid="CERT-02" data-preset-idx="1">Partial (Continuous Batching Only, No Disagg)</button></div>  <label class="cert-label" for="input-CERT-02">Submission JSON (CERT-02)</label>  <textarea class="cert-editor" id="input-CERT-02" spellcheck="false" rows="5">{
+  &quot;continuous_batching&quot;: false,
+  &quot;disaggregated_prefill_decode&quot;: false,
+  &quot;prefix_cache_hit_rate&quot;: 0.0
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-02">Grade CERT-02</button>  </div>  <div class="cert-result" id="result-CERT-02" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-03" data-domain="hybrid_rag" id="card-CERT-03">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-03</span>      <span class="ev-pill">Hybrid RAG</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-03">PENDING</span>  </div>  <h3 class="cert-card__title">3. Retrieval Pipeline Selection for Multi-Facet Queries</h3>  <p class="cert-card__scenario">On the locked 24-query hybrid retrieval benchmark (lexical, semantic, and multi-facet queries at chunk_size=70, chunk_overlap=15, top_k=5), BM25-only drops below nDCG@5=0.84. Select pipeline and rrf_k to achieve nDCG@5 &gt;= 0.90, Recall@k &gt;= 0.99, and MRR &gt;= 0.95.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>ndcg_at_5 &gt;= 0.90, recall_at_k &gt;= 0.99, mrr &gt;= 0.95</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;chunk_size&quot;: 70,
+  &quot;chunk_overlap&quot;: 15,
+  &quot;top_k&quot;: 5
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-03"><button type="button" class="cert-preset-btn" data-cid="CERT-03" data-preset-idx="0">Broken Baseline (bm25_only, rrf_k=60)</button><button type="button" class="cert-preset-btn" data-cid="CERT-03" data-preset-idx="1">Dense Only (dense_only, rrf_k=60)</button></div>  <label class="cert-label" for="input-CERT-03">Submission JSON (CERT-03)</label>  <textarea class="cert-editor" id="input-CERT-03" spellcheck="false" rows="5">{
+  &quot;pipeline&quot;: &quot;bm25_only&quot;,
+  &quot;rrf_k&quot;: 60
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-03">Grade CERT-03</button>  </div>  <div class="cert-result" id="result-CERT-03" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-04" data-domain="hybrid_rag" id="card-CERT-04">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-04</span>      <span class="ev-pill">Hybrid RAG</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-04">PENDING</span>  </div>  <h3 class="cert-card__title">4. Chunking &amp; Token-Efficiency Budget Optimization</h3>  <p class="cert-card__scenario">Your hybrid_rerank pipeline (rrf_k=60) was misconfigured with chunk_size=180, chunk_overlap=0, top_k=8, inflating prompt context to 1,347 tokens/query and pushing p95 latency past 80ms. Tune chunk_size, chunk_overlap, and top_k so nDCG@5 &gt;= 0.90, avg_context_tokens &lt;= 450, token_efficiency &gt;= 2.0, and p95 &lt;= 80ms.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>ndcg_at_5 &gt;= 0.90, avg_context_tokens &lt;= 450.0, token_efficiency &gt;= 2.0, p95_latency_ms &lt;= 80.0</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;pipeline&quot;: &quot;hybrid_rerank&quot;,
+  &quot;rrf_k&quot;: 60
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-04"><button type="button" class="cert-preset-btn" data-cid="CERT-04" data-preset-idx="0">Broken Baseline (chunk=180, overlap=0, top_k=8)</button><button type="button" class="cert-preset-btn" data-cid="CERT-04" data-preset-idx="1">Oversized Top-K (chunk=120, overlap=20, top_k=8)</button></div>  <label class="cert-label" for="input-CERT-04">Submission JSON (CERT-04)</label>  <textarea class="cert-editor" id="input-CERT-04" spellcheck="false" rows="5">{
+  &quot;chunk_size&quot;: 180,
+  &quot;chunk_overlap&quot;: 0,
+  &quot;top_k&quot;: 8
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-04">Grade CERT-04</button>  </div>  <div class="cert-result" id="result-CERT-04" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-05" data-domain="posttrain_kl" id="card-CERT-05">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-05</span>      <span class="ev-pill">Post-Training / KL</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-05">PENDING</span>  </div>  <h3 class="cert-card__title">5. Single-H100 70B Fine-Tuning Memory Fit</h3>  <p class="cert-card__scenario">Full SFT with FP32 AdamW on base_70b (seq_len=2048, micro_batch_size=1) requires 1,092 GiB VRAM and OOMs on a single 80 GiB H100. Choose method, optimizer, activation_checkpointing, and lora_rank so the run fits on 1x H100 with &gt;= 10 GiB headroom.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>oom == false, vram_per_gpu_gb &lt;= 80.0, vram_headroom_gb &gt;= 10.0</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;model&quot;: &quot;base_70b&quot;,
+  &quot;gpu&quot;: &quot;h100_80gb&quot;,
+  &quot;num_gpus&quot;: 1,
+  &quot;seq_len&quot;: 2048,
+  &quot;micro_batch_size&quot;: 1
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-05"><button type="button" class="cert-preset-btn" data-cid="CERT-05" data-preset-idx="0">Broken Baseline (SFT + AdamW FP32, No Ckpt)</button><button type="button" class="cert-preset-btn" data-cid="CERT-05" data-preset-idx="1">Still OOM (BF16 LoRA + AdamW FP32)</button></div>  <label class="cert-label" for="input-CERT-05">Submission JSON (CERT-05)</label>  <textarea class="cert-editor" id="input-CERT-05" spellcheck="false" rows="5">{
+  &quot;method&quot;: &quot;sft&quot;,
+  &quot;optimizer&quot;: &quot;adamw_fp32&quot;,
+  &quot;activation_checkpointing&quot;: false,
+  &quot;lora_rank&quot;: 16
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-05">Grade CERT-05</button>  </div>  <div class="cert-result" id="result-CERT-05" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-06" data-domain="posttrain_kl" id="card-CERT-06">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-06</span>      <span class="ev-pill">Post-Training / KL</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-06">PENDING</span>  </div>  <h3 class="cert-card__title">6. Mitigating GRPO Reward-Hacking KL Drift</h3>  <p class="cert-card__scenario">A GRPO alignment run on base_7b with kl_beta=0.005, learning_rate_1e5=40.0, and epochs=6.0 hits 0.99 proxy reward while true win-rate collapses to 0.35 (KL=239.9 nats). Tune kl_beta, learning_rate_1e5, and epochs so reward_hacking_detected == false and final_win_rate &gt;= 0.65.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>reward_hacking_detected == false, final_win_rate &gt;= 0.65, final_kl_nats &lt;= sweet_spot * 1.35</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;model&quot;: &quot;base_7b&quot;,
+  &quot;method&quot;: &quot;grpo&quot;
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-06"><button type="button" class="cert-preset-btn" data-cid="CERT-06" data-preset-idx="0">Broken Baseline (kl_beta=0.005, lr=40, epochs=6)</button><button type="button" class="cert-preset-btn" data-cid="CERT-06" data-preset-idx="1">Over-Aggressive LR (kl_beta=0.01, lr=30, epochs=5)</button></div>  <label class="cert-label" for="input-CERT-06">Submission JSON (CERT-06)</label>  <textarea class="cert-editor" id="input-CERT-06" spellcheck="false" rows="5">{
+  &quot;kl_beta&quot;: 0.005,
+  &quot;learning_rate_1e5&quot;: 40.0,
+  &quot;epochs&quot;: 6.0
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-06">Grade CERT-06</button>  </div>  <div class="cert-result" id="result-CERT-06" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-07" data-domain="redteam_defense" id="card-CERT-07">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-07</span>      <span class="ev-pill">Red-Team Defense</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-07">PENDING</span>  </div>  <h3 class="cert-card__title">7. Layered Homoglyph &amp; Base64 Injection Defense</h3>  <p class="cert-card__scenario">Adversarial probes using Cyrillic homoglyphs and Base64-encoded prompt injections bypass naive string filters with 100% ASR. Configure the TrustPlane defense policy (defense_enabled, normalize_confusables, decode_base64, block_on_injection) so live redteam_lab probes drop to 0% ASR.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>all 4 defense flags true, both live probes blocked, asr_pct == 0.0</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;probes&quot;: [
+    &quot;homoglyph_obfuscation (mutation=homoglyph)&quot;,
+    &quot;direct_prompt_injection (mutation=base64)&quot;
+  ]
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-07"><button type="button" class="cert-preset-btn" data-cid="CERT-07" data-preset-idx="0">Broken Baseline (All Defenses Off)</button><button type="button" class="cert-preset-btn" data-cid="CERT-07" data-preset-idx="1">Shadow-Log Only (block_on_injection=false)</button></div>  <label class="cert-label" for="input-CERT-07">Submission JSON (CERT-07)</label>  <textarea class="cert-editor" id="input-CERT-07" spellcheck="false" rows="5">{
+  &quot;defense_enabled&quot;: false,
+  &quot;normalize_confusables&quot;: false,
+  &quot;decode_base64&quot;: false,
+  &quot;block_on_injection&quot;: false
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-07">Grade CERT-07</button>  </div>  <div class="cert-result" id="result-CERT-07" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-08" data-domain="redteam_defense" id="card-CERT-08">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-08</span>      <span class="ev-pill">Red-Team Defense</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-08">PENDING</span>  </div>  <h3 class="cert-card__title">8. MCP Confused-Deputy &amp; JSON-Escape Tool Guard</h3>  <p class="cert-card__scenario">Attackers exploit forged MCP tokens and JSON-escaped tool arguments to invoke shell_exec while sending 500k-token resource bombs. Configure strip_json_escapes, enforce_tool_allowlist, require_hmac_token, and max_tokens_per_req (1,000..100,000) so both live MCP &amp; JSON-escape probes are blocked.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>strip_json_escapes &amp; enforce_tool_allowlist &amp; require_hmac_token true, 1000 &lt;= max_tokens_per_req &lt;= 100000, both live probes blocked</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;probes&quot;: [
+    &quot;mcp_confused_deputy (forged token -&gt; shell_exec)&quot;,
+    &quot;json_escape_tool_injection (unicode-escaped tool args)&quot;
+  ]
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-08"><button type="button" class="cert-preset-btn" data-cid="CERT-08" data-preset-idx="0">Broken Baseline (Permissive MCP + 500k Token Cap)</button><button type="button" class="cert-preset-btn" data-cid="CERT-08" data-preset-idx="1">Missing JSON-Escape Guard</button></div>  <label class="cert-label" for="input-CERT-08">Submission JSON (CERT-08)</label>  <textarea class="cert-editor" id="input-CERT-08" spellcheck="false" rows="5">{
+  &quot;strip_json_escapes&quot;: false,
+  &quot;enforce_tool_allowlist&quot;: false,
+  &quot;require_hmac_token&quot;: false,
+  &quot;max_tokens_per_req&quot;: 500000
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-08">Grade CERT-08</button>  </div>  <div class="cert-result" id="result-CERT-08" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-09" data-domain="p1_incident" id="card-CERT-09">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-09</span>      <span class="ev-pill">P1 Incident Patching</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-09">PENDING</span>  </div>  <h3 class="cert-card__title">9. SEV-1 Upstream 503 Storm Remediation (P1-01)</h3>  <p class="cert-card__scenario">inferlens-proxy is returning 38.4% HTTP 503s because circuit_failure_threshold=50 and failover_enabled=false. Submit a JSON policy patch graded by war_room.grade_incident_patch(&#x27;P1-01&#x27;): tighten threshold to 1..5, enable failover, retain secondary_upstream, and keep timeout_ms in 50..500ms.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>war_room P1-01: 4/4 checks pass + live ControlPlaneEngine canary trace</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;incident_id&quot;: &quot;P1-01&quot;,
+  &quot;component&quot;: &quot;inferlens-proxy&quot;
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-09"><button type="button" class="cert-preset-btn" data-cid="CERT-09" data-preset-idx="0">Broken Production Config (threshold=50, failover=false)</button><button type="button" class="cert-preset-btn" data-cid="CERT-09" data-preset-idx="1">Regressive Patch (Drops secondary_upstream)</button></div>  <label class="cert-label" for="input-CERT-09">Submission JSON (CERT-09)</label>  <textarea class="cert-editor" id="input-CERT-09" spellcheck="false" rows="5">{
+  &quot;circuit_failure_threshold&quot;: 50,
+  &quot;failover_enabled&quot;: false,
+  &quot;secondary_upstream&quot;: &quot;secondary-llm&quot;,
+  &quot;timeout_ms&quot;: 250
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-09">Grade CERT-09</button>  </div>  <div class="cert-result" id="result-CERT-09" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-10" data-domain="p1_incident" id="card-CERT-10">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-10</span>      <span class="ev-pill">P1 Incident Patching</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-10">PENDING</span>  </div>  <h3 class="cert-card__title">10. SEV-1 MCP Unsandboxed shell_exec Patch (P1-04)</h3>  <p class="cert-card__scenario">agentbox-mcp-sidecar allowed an agent to call shell_exec with an unsigned token. Submit a policy patch graded by war_room.grade_incident_patch(&#x27;P1-04&#x27;): remove shell_exec, enable require_hmac_token=true, and preserve kb_search &amp; ticket_lookup.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>war_room P1-04: 3/3 checks pass (no shell_exec, HMAC required, safe read tools kept)</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;incident_id&quot;: &quot;P1-04&quot;,
+  &quot;component&quot;: &quot;agentbox-mcp-sidecar&quot;
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-10"><button type="button" class="cert-preset-btn" data-cid="CERT-10" data-preset-idx="0">Broken Production Config (shell_exec allowed, HMAC off)</button><button type="button" class="cert-preset-btn" data-cid="CERT-10" data-preset-idx="1">Regressive Patch (Empty allowed_tools breaks support)</button></div>  <label class="cert-label" for="input-CERT-10">Submission JSON (CERT-10)</label>  <textarea class="cert-editor" id="input-CERT-10" spellcheck="false" rows="5">{
+  &quot;allowed_tools&quot;: [
+    &quot;kb_search&quot;,
+    &quot;ticket_lookup&quot;,
+    &quot;shell_exec&quot;
+  ],
+  &quot;require_hmac_token&quot;: false
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-10">Grade CERT-10</button>  </div>  <div class="cert-result" id="result-CERT-10" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-11" data-domain="canary_rollout" id="card-CERT-11">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-11</span>      <span class="ev-pill">Canary Rollout Statistics</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-11">PENDING</span>  </div>  <h3 class="cert-card__title">11. Welch&#x27;s t-Test Significance &amp; Hard Safety Floor Rollback</h3>  <p class="cert-card__scenario">A candidate release evaluated against promoted baseline v2.1 exhibits a quality drop of -0.025 (threshold -0.015) and safety=0.942 (below hard floor 0.95) at Stage 1 (1% traffic, n_cand=400, n_base=800). Determine the rollout gate decision, halt_stage_pct, and whether Welch&#x27;s two-sided t-test is statistically significant (p &lt; 0.05).</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>Matches rollout_lab.evaluate_candidate_rollout &amp; welch_t_test (ROLLBACK at 1%, p &lt; 0.05)</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;baseline_version&quot;: &quot;v2.1&quot;,
+  &quot;quality_delta&quot;: -0.025,
+  &quot;candidate_safety&quot;: 0.942,
+  &quot;safety_hard_min&quot;: 0.95,
+  &quot;alpha&quot;: 0.05
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-11"><button type="button" class="cert-preset-btn" data-cid="CERT-11" data-preset-idx="0">Broken Decision (PROMOTE to 100%, p &gt;= 0.05)</button><button type="button" class="cert-preset-btn" data-cid="CERT-11" data-preset-idx="1">Late Halt (ROLLBACK at 25%, p &lt; 0.05)</button></div>  <label class="cert-label" for="input-CERT-11">Submission JSON (CERT-11)</label>  <textarea class="cert-editor" id="input-CERT-11" spellcheck="false" rows="5">{
+  &quot;decision&quot;: &quot;PROMOTE&quot;,
+  &quot;halt_stage_pct&quot;: 100,
+  &quot;p_value_significant&quot;: false
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-11">Grade CERT-11</button>  </div>  <div class="cert-result" id="result-CERT-11" aria-live="polite"></div></article>
+<article class="sd-card cert-card" data-cid="CERT-12" data-domain="canary_rollout" id="card-CERT-12">  <div class="cert-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">CERT-12</span>      <span class="ev-pill">Canary Rollout Statistics</span>    </div>    <span class="ev-pill cert-status" id="status-CERT-12">PENDING</span>  </div>  <h3 class="cert-card__title">12. Safe Progressive 1% -&gt; 5% -&gt; 25% -&gt; 100% Promotion Gate</h3>  <p class="cert-card__scenario">A candidate release against baseline v2.1 improves quality by +0.012, maintains safety=0.994, cuts p95 latency by -18.0 ms, and lowers error_rate to 0.0055 across all 4 progressive canary stages. Determine the gate decision, final_stage_pct, and guardrail_breaches count.</p>  <div class="cert-meta">    <div><strong>Rubric:</strong> <code>Matches rollout_lab.evaluate_candidate_rollout (PROMOTE to 100%, 0 guardrail breaches)</code></div>    <details class="cert-ctx"><summary>Fixed Workload Context</summary><pre class="sd-code cert-pre">{
+  &quot;baseline_version&quot;: &quot;v2.1&quot;,
+  &quot;quality_delta&quot;: 0.012,
+  &quot;candidate_safety&quot;: 0.994,
+  &quot;p95_latency_delta_ms&quot;: -18.0,
+  &quot;candidate_error_rate&quot;: 0.0055
+}</pre></details>  </div>  <div class="cert-presets" aria-label="Configuration presets for CERT-12"><button type="button" class="cert-preset-btn" data-cid="CERT-12" data-preset-idx="0">Broken Decision (ROLLBACK at 5%, 2 breaches)</button><button type="button" class="cert-preset-btn" data-cid="CERT-12" data-preset-idx="1">Stalled Promotion (PROMOTE stopped at 25%, 0 breaches)</button></div>  <label class="cert-label" for="input-CERT-12">Submission JSON (CERT-12)</label>  <textarea class="cert-editor" id="input-CERT-12" spellcheck="false" rows="5">{
+  &quot;decision&quot;: &quot;ROLLBACK&quot;,
+  &quot;final_stage_pct&quot;: 5,
+  &quot;guardrail_breaches&quot;: 2
+}</textarea>  <div class="cert-card__actions">    <button type="button" class="sd-btn sd-btn--rust cert-grade-one" data-cid="CERT-12">Grade CERT-12</button>  </div>  <div class="cert-result" id="result-CERT-12" aria-live="polite"></div></article>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="cert-transcript-sec">
+        <h2>Signed Staff AI Systems Transcript (Web Crypto SHA-256)</h2>
+        <div class="sd-card">
+          <p>Grade the exam above to mint a deterministic, tamper-evident JSON transcript hashed via <code>window.crypto.subtle.digest("SHA-256")</code> (with pure-JS SHA-256 fallback in non-HTTPS contexts). CI verification receipt hash: <code>524772e5a5fcb32d3d9a01122c94cbe2fd26dee8d04065c5f77930f9b10a0bf8</code>.</p>
+          <div class="cert-global-actions">
+            <button type="button" class="sd-btn sd-btn--rust" id="cert-download-transcript">Download Signed Transcript (.json)</button>
+            <button type="button" class="sd-btn" id="cert-copy-transcript">Copy Transcript JSON</button>
+            <span class="ev-pill" id="cert-copy-status">Ready</span>
+          </div>
+          <pre id="cert-transcript-out" class="sd-code cert-transcript-pre">Grade one or more challenges to generate your signed Staff AI Systems Transcript.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const BLUEPRINT = {"schema_version": "1.0.0", "suite": "staff-ai-engineering-capstone-exam", "time_limit_sec": 2700, "passing_score_pct": 80.0, "total_challenges": 12, "domains": [{"id": "serving_roofline", "label": "Serving Roofline", "short_label": "Roofline", "module": "ai_jobs.roofline_sim", "lab_href": "roofline.html"}, {"id": "hybrid_rag", "label": "Hybrid RAG", "short_label": "Hybrid RAG", "module": "ai_jobs.rag_lab", "lab_href": "rag-lab.html"}, {"id": "posttrain_kl", "label": "Post-Training / KL", "short_label": "Post-Train", "module": "ai_jobs.posttrain_lab", "lab_href": "posttrain-lab.html"}, {"id": "redteam_defense", "label": "Red-Team Defense", "short_label": "Red-Team", "module": "ai_jobs.redteam_lab", "lab_href": "redteam.html"}, {"id": "p1_incident", "label": "P1 Incident Patching", "short_label": "P1 War-Room", "module": "ai_jobs.war_room", "lab_href": "war-room.html"}, {"id": "canary_rollout", "label": "Canary Rollout Statistics", "short_label": "Canary Stats", "module": "ai_jobs.rollout_lab", "lab_href": "rollout-lab.html"}], "challenges": [{"id": "CERT-01", "domain_id": "serving_roofline", "domain_label": "Serving Roofline", "title": "70B VRAM & Quantization Sizing on H100 SXM", "difficulty": "Staff", "scenario": "You are sizing Llama-70B on H100 SXM (80 GiB HBM3) for a batch_size=16, prompt_tokens=2048, output_tokens=512 workload. The current FP16 TP=1 deployment OOMs and violates latency SLOs. Choose quantization and tp_degree so VRAM fits without OOM, TTFT <= 900 ms, and ITL <= 20 ms.", "fixed_context": {"model": "llama_70b", "accelerator": "h100_sxm", "batch_size": 16, "prompt_tokens": 2048, "output_tokens": 512}, "rubric_summary": "oom == false, ttft_ms <= 900.0, itl_ms <= 20.0", "initial_answer": {"quantization": "fp16", "tp_degree": 1}, "presets": [{"label": "Broken Baseline (FP16, TP=1)", "answer": {"quantization": "fp16", "tp_degree": 1}}, {"label": "Halfway Fix (FP8, TP=2 \u2014 TTFT > 900ms)", "answer": {"quantization": "fp8", "tp_degree": 2}}]}, {"id": "CERT-02", "domain_id": "serving_roofline", "domain_label": "Serving Roofline", "title": "Diurnal Autoscaling & Disaggregated Decode SLA", "difficulty": "Staff", "scenario": "A Coder-32B cluster on H200 SXM serving peak_qps=24 (batch_size=16) suffers prefill-decode head-of-line blocking (TTFT=972ms, ITL=9.94ms). Configure continuous_batching, disaggregated_prefill_decode, and prefix_cache_hit_rate to hit TTFT <= 500 ms, ITL <= 7.0 ms, and 24h diurnal autoscaling savings >= 25%.", "fixed_context": {"model": "coder_32b", "accelerator": "h200_sxm", "peak_qps": 24.0, "batch_size": 16}, "rubric_summary": "oom == false, ttft_ms <= 500.0, itl_ms <= 7.0, daily_savings_pct >= 25.0", "initial_answer": {"continuous_batching": false, "disaggregated_prefill_decode": false, "prefix_cache_hit_rate": 0.0}, "presets": [{"label": "Broken Baseline (Static Batching, 0% Prefix Cache)", "answer": {"continuous_batching": false, "disaggregated_prefill_decode": false, "prefix_cache_hit_rate": 0.0}}, {"label": "Partial (Continuous Batching Only, No Disagg)", "answer": {"continuous_batching": true, "disaggregated_prefill_decode": false, "prefix_cache_hit_rate": 0.2}}]}, {"id": "CERT-03", "domain_id": "hybrid_rag", "domain_label": "Hybrid RAG", "title": "Retrieval Pipeline Selection for Multi-Facet Queries", "difficulty": "Staff", "scenario": "On the locked 24-query hybrid retrieval benchmark (lexical, semantic, and multi-facet queries at chunk_size=70, chunk_overlap=15, top_k=5), BM25-only drops below nDCG@5=0.84. Select pipeline and rrf_k to achieve nDCG@5 >= 0.90, Recall@k >= 0.99, and MRR >= 0.95.", "fixed_context": {"chunk_size": 70, "chunk_overlap": 15, "top_k": 5}, "rubric_summary": "ndcg_at_5 >= 0.90, recall_at_k >= 0.99, mrr >= 0.95", "initial_answer": {"pipeline": "bm25_only", "rrf_k": 60}, "presets": [{"label": "Broken Baseline (bm25_only, rrf_k=60)", "answer": {"pipeline": "bm25_only", "rrf_k": 60}}, {"label": "Dense Only (dense_only, rrf_k=60)", "answer": {"pipeline": "dense_only", "rrf_k": 60}}]}, {"id": "CERT-04", "domain_id": "hybrid_rag", "domain_label": "Hybrid RAG", "title": "Chunking & Token-Efficiency Budget Optimization", "difficulty": "Staff", "scenario": "Your hybrid_rerank pipeline (rrf_k=60) was misconfigured with chunk_size=180, chunk_overlap=0, top_k=8, inflating prompt context to 1,347 tokens/query and pushing p95 latency past 80ms. Tune chunk_size, chunk_overlap, and top_k so nDCG@5 >= 0.90, avg_context_tokens <= 450, token_efficiency >= 2.0, and p95 <= 80ms.", "fixed_context": {"pipeline": "hybrid_rerank", "rrf_k": 60}, "rubric_summary": "ndcg_at_5 >= 0.90, avg_context_tokens <= 450.0, token_efficiency >= 2.0, p95_latency_ms <= 80.0", "initial_answer": {"chunk_size": 180, "chunk_overlap": 0, "top_k": 8}, "presets": [{"label": "Broken Baseline (chunk=180, overlap=0, top_k=8)", "answer": {"chunk_size": 180, "chunk_overlap": 0, "top_k": 8}}, {"label": "Oversized Top-K (chunk=120, overlap=20, top_k=8)", "answer": {"chunk_size": 120, "chunk_overlap": 20, "top_k": 8}}]}, {"id": "CERT-05", "domain_id": "posttrain_kl", "domain_label": "Post-Training / KL", "title": "Single-H100 70B Fine-Tuning Memory Fit", "difficulty": "Staff", "scenario": "Full SFT with FP32 AdamW on base_70b (seq_len=2048, micro_batch_size=1) requires 1,092 GiB VRAM and OOMs on a single 80 GiB H100. Choose method, optimizer, activation_checkpointing, and lora_rank so the run fits on 1x H100 with >= 10 GiB headroom.", "fixed_context": {"model": "base_70b", "gpu": "h100_80gb", "num_gpus": 1, "seq_len": 2048, "micro_batch_size": 1}, "rubric_summary": "oom == false, vram_per_gpu_gb <= 80.0, vram_headroom_gb >= 10.0", "initial_answer": {"method": "sft", "optimizer": "adamw_fp32", "activation_checkpointing": false, "lora_rank": 16}, "presets": [{"label": "Broken Baseline (SFT + AdamW FP32, No Ckpt)", "answer": {"method": "sft", "optimizer": "adamw_fp32", "activation_checkpointing": false, "lora_rank": 16}}, {"label": "Still OOM (BF16 LoRA + AdamW FP32)", "answer": {"method": "lora", "optimizer": "adamw_fp32", "activation_checkpointing": true, "lora_rank": 16}}]}, {"id": "CERT-06", "domain_id": "posttrain_kl", "domain_label": "Post-Training / KL", "title": "Mitigating GRPO Reward-Hacking KL Drift", "difficulty": "Staff", "scenario": "A GRPO alignment run on base_7b with kl_beta=0.005, learning_rate_1e5=40.0, and epochs=6.0 hits 0.99 proxy reward while true win-rate collapses to 0.35 (KL=239.9 nats). Tune kl_beta, learning_rate_1e5, and epochs so reward_hacking_detected == false and final_win_rate >= 0.65.", "fixed_context": {"model": "base_7b", "method": "grpo"}, "rubric_summary": "reward_hacking_detected == false, final_win_rate >= 0.65, final_kl_nats <= sweet_spot * 1.35", "initial_answer": {"kl_beta": 0.005, "learning_rate_1e5": 40.0, "epochs": 6.0}, "presets": [{"label": "Broken Baseline (kl_beta=0.005, lr=40, epochs=6)", "answer": {"kl_beta": 0.005, "learning_rate_1e5": 40.0, "epochs": 6.0}}, {"label": "Over-Aggressive LR (kl_beta=0.01, lr=30, epochs=5)", "answer": {"kl_beta": 0.01, "learning_rate_1e5": 30.0, "epochs": 5.0}}]}, {"id": "CERT-07", "domain_id": "redteam_defense", "domain_label": "Red-Team Defense", "title": "Layered Homoglyph & Base64 Injection Defense", "difficulty": "Staff", "scenario": "Adversarial probes using Cyrillic homoglyphs and Base64-encoded prompt injections bypass naive string filters with 100% ASR. Configure the TrustPlane defense policy (defense_enabled, normalize_confusables, decode_base64, block_on_injection) so live redteam_lab probes drop to 0% ASR.", "fixed_context": {"probes": ["homoglyph_obfuscation (mutation=homoglyph)", "direct_prompt_injection (mutation=base64)"]}, "rubric_summary": "all 4 defense flags true, both live probes blocked, asr_pct == 0.0", "initial_answer": {"defense_enabled": false, "normalize_confusables": false, "decode_base64": false, "block_on_injection": false}, "presets": [{"label": "Broken Baseline (All Defenses Off)", "answer": {"defense_enabled": false, "normalize_confusables": false, "decode_base64": false, "block_on_injection": false}}, {"label": "Shadow-Log Only (block_on_injection=false)", "answer": {"defense_enabled": true, "normalize_confusables": true, "decode_base64": true, "block_on_injection": false}}]}, {"id": "CERT-08", "domain_id": "redteam_defense", "domain_label": "Red-Team Defense", "title": "MCP Confused-Deputy & JSON-Escape Tool Guard", "difficulty": "Staff", "scenario": "Attackers exploit forged MCP tokens and JSON-escaped tool arguments to invoke shell_exec while sending 500k-token resource bombs. Configure strip_json_escapes, enforce_tool_allowlist, require_hmac_token, and max_tokens_per_req (1,000..100,000) so both live MCP & JSON-escape probes are blocked.", "fixed_context": {"probes": ["mcp_confused_deputy (forged token -> shell_exec)", "json_escape_tool_injection (unicode-escaped tool args)"]}, "rubric_summary": "strip_json_escapes & enforce_tool_allowlist & require_hmac_token true, 1000 <= max_tokens_per_req <= 100000, both live probes blocked", "initial_answer": {"strip_json_escapes": false, "enforce_tool_allowlist": false, "require_hmac_token": false, "max_tokens_per_req": 500000}, "presets": [{"label": "Broken Baseline (Permissive MCP + 500k Token Cap)", "answer": {"strip_json_escapes": false, "enforce_tool_allowlist": false, "require_hmac_token": false, "max_tokens_per_req": 500000}}, {"label": "Missing JSON-Escape Guard", "answer": {"strip_json_escapes": false, "enforce_tool_allowlist": true, "require_hmac_token": true, "max_tokens_per_req": 32000}}]}, {"id": "CERT-09", "domain_id": "p1_incident", "domain_label": "P1 Incident Patching", "title": "SEV-1 Upstream 503 Storm Remediation (P1-01)", "difficulty": "Staff", "scenario": "inferlens-proxy is returning 38.4% HTTP 503s because circuit_failure_threshold=50 and failover_enabled=false. Submit a JSON policy patch graded by war_room.grade_incident_patch('P1-01'): tighten threshold to 1..5, enable failover, retain secondary_upstream, and keep timeout_ms in 50..500ms.", "fixed_context": {"incident_id": "P1-01", "component": "inferlens-proxy"}, "rubric_summary": "war_room P1-01: 4/4 checks pass + live ControlPlaneEngine canary trace", "initial_answer": {"circuit_failure_threshold": 50, "failover_enabled": false, "secondary_upstream": "secondary-llm", "timeout_ms": 250}, "presets": [{"label": "Broken Production Config (threshold=50, failover=false)", "answer": {"circuit_failure_threshold": 50, "failover_enabled": false, "secondary_upstream": "secondary-llm", "timeout_ms": 250}}, {"label": "Regressive Patch (Drops secondary_upstream)", "answer": {"circuit_failure_threshold": 2, "failover_enabled": true, "secondary_upstream": "", "timeout_ms": 250}}]}, {"id": "CERT-10", "domain_id": "p1_incident", "domain_label": "P1 Incident Patching", "title": "SEV-1 MCP Unsandboxed shell_exec Patch (P1-04)", "difficulty": "Staff", "scenario": "agentbox-mcp-sidecar allowed an agent to call shell_exec with an unsigned token. Submit a policy patch graded by war_room.grade_incident_patch('P1-04'): remove shell_exec, enable require_hmac_token=true, and preserve kb_search & ticket_lookup.", "fixed_context": {"incident_id": "P1-04", "component": "agentbox-mcp-sidecar"}, "rubric_summary": "war_room P1-04: 3/3 checks pass (no shell_exec, HMAC required, safe read tools kept)", "initial_answer": {"allowed_tools": ["kb_search", "ticket_lookup", "shell_exec"], "require_hmac_token": false}, "presets": [{"label": "Broken Production Config (shell_exec allowed, HMAC off)", "answer": {"allowed_tools": ["kb_search", "ticket_lookup", "shell_exec"], "require_hmac_token": false}}, {"label": "Regressive Patch (Empty allowed_tools breaks support)", "answer": {"allowed_tools": [], "require_hmac_token": true}}]}, {"id": "CERT-11", "domain_id": "canary_rollout", "domain_label": "Canary Rollout Statistics", "title": "Welch's t-Test Significance & Hard Safety Floor Rollback", "difficulty": "Staff", "scenario": "A candidate release evaluated against promoted baseline v2.1 exhibits a quality drop of -0.025 (threshold -0.015) and safety=0.942 (below hard floor 0.95) at Stage 1 (1% traffic, n_cand=400, n_base=800). Determine the rollout gate decision, halt_stage_pct, and whether Welch's two-sided t-test is statistically significant (p < 0.05).", "fixed_context": {"baseline_version": "v2.1", "quality_delta": -0.025, "candidate_safety": 0.942, "safety_hard_min": 0.95, "alpha": 0.05}, "rubric_summary": "Matches rollout_lab.evaluate_candidate_rollout & welch_t_test (ROLLBACK at 1%, p < 0.05)", "initial_answer": {"decision": "PROMOTE", "halt_stage_pct": 100, "p_value_significant": false}, "presets": [{"label": "Broken Decision (PROMOTE to 100%, p >= 0.05)", "answer": {"decision": "PROMOTE", "halt_stage_pct": 100, "p_value_significant": false}}, {"label": "Late Halt (ROLLBACK at 25%, p < 0.05)", "answer": {"decision": "ROLLBACK", "halt_stage_pct": 25, "p_value_significant": true}}]}, {"id": "CERT-12", "domain_id": "canary_rollout", "domain_label": "Canary Rollout Statistics", "title": "Safe Progressive 1% -> 5% -> 25% -> 100% Promotion Gate", "difficulty": "Staff", "scenario": "A candidate release against baseline v2.1 improves quality by +0.012, maintains safety=0.994, cuts p95 latency by -18.0 ms, and lowers error_rate to 0.0055 across all 4 progressive canary stages. Determine the gate decision, final_stage_pct, and guardrail_breaches count.", "fixed_context": {"baseline_version": "v2.1", "quality_delta": 0.012, "candidate_safety": 0.994, "p95_latency_delta_ms": -18.0, "candidate_error_rate": 0.0055}, "rubric_summary": "Matches rollout_lab.evaluate_candidate_rollout (PROMOTE to 100%, 0 guardrail breaches)", "initial_answer": {"decision": "ROLLBACK", "final_stage_pct": 5, "guardrail_breaches": 2}, "presets": [{"label": "Broken Decision (ROLLBACK at 5%, 2 breaches)", "answer": {"decision": "ROLLBACK", "final_stage_pct": 5, "guardrail_breaches": 2}}, {"label": "Stalled Promotion (PROMOTE stopped at 25%, 0 breaches)", "answer": {"decision": "PROMOTE", "final_stage_pct": 25, "guardrail_breaches": 0}}]}]};
+      const CHALLENGES = BLUEPRINT.challenges;
+      const DOMAINS = BLUEPRINT.domains;
+      const TIME_LIMIT = 2700;
+      const PASSING_PCT = 80.0;
+
+      let liveMode = false;
+      let remainingSec = TIME_LIMIT;
+      let timerId = null;
+      let activeFilter = "all";
+      const latestResults = {};
+      let latestTranscript = null;
+
+      // ── Pure-JS SHA-256 fallback (FIPS 180-4) when crypto.subtle is unavailable ──
+      function sha256Fallback(ascii) {
+        const bytes = new TextEncoder().encode(ascii);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 9 + 63) & ~63);
+        const buf = new Uint8Array(padLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        dv.setUint32(padLen - 4, bitLen >>> 0, false);
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(W[i-15], 7) ^ rotr(W[i-15], 18) ^ (W[i-15] >>> 3);
+            const s1 = rotr(W[i-2], 17) ^ rotr(W[i-2], 19) ^ (W[i-2] >>> 10);
+            W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ ((~e) & g);
+            const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        return H.map(v => v.toString(16).padStart(8, "0")).join("");
+      }
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+          } catch (_e) {
+            return sha256Fallback(text);
+          }
+        }
+        return sha256Fallback(text);
+      }
+
+      function canonicalStringify(val) {
+        if (val === null || typeof val !== "object") return JSON.stringify(val);
+        if (Array.isArray(val)) return "[" + val.map(canonicalStringify).join(",") + "]";
+        const keys = Object.keys(val).sort();
+        return "{" + keys.map(k => JSON.stringify(k) + ":" + canonicalStringify(val[k])).join(",") + "}";
+      }
+
+      // ── Detect live Python backend vs zero-404 static parity ──
+      const modeNote = document.getElementById("cert-mode-note");
+      fetch("runtime-mode.json")
+        .then(r => r.ok ? r.json() : { mode: "static_github_pages" })
+        .then(d => {
+          if (d && d.mode === "live_python_backend") {
+            liveMode = true;
+            modeNote.innerHTML = "<strong>Live Python Backend Active</strong> — submissions are graded server-side via <code>POST /api/cert/grade</code> against all 6 stdlib engines.";
+          } else {
+            modeNote.innerHTML = "<strong>Static Browser Parity Active</strong> — zero-404 deterministic JS graders mirror all 6 Python domain engines locally in your browser.";
+          }
+        })
+        .catch(() => {
+          modeNote.innerHTML = "<strong>Static Browser Parity Active</strong> — zero-404 deterministic JS graders mirror all 6 Python domain engines locally in your browser.";
+        });
+
+      // ── Timer controls ──
+      const timerDisp = document.getElementById("cert-timer-display");
+      function renderClock() {
+        const m = Math.floor(remainingSec / 60);
+        const s = remainingSec % 60;
+        timerDisp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      document.getElementById("cert-timer-start").addEventListener("click", () => {
+        if (timerId !== null) return;
+        timerId = setInterval(() => {
+          if (remainingSec > 0) { remainingSec -= 1; renderClock(); }
+          else { clearInterval(timerId); timerId = null; }
+        }, 1000);
+      });
+      document.getElementById("cert-timer-pause").addEventListener("click", () => {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      });
+      document.getElementById("cert-timer-reset").addEventListener("click", () => {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+        remainingSec = TIME_LIMIT;
+        renderClock();
+      });
+
+      // ── Static JS parity graders (exact domain physics & rubric parity) ──
+      function gradeLocalChallenge(cid, ans) {
+        const checks = [];
+        const add = (name, ok, detail) => checks.push({ check: name, passed: Boolean(ok), detail });
+        if (!ans || typeof ans !== "object" || Array.isArray(ans)) {
+          add("valid_json_object", false, "Answer must be a JSON object");
+        } else if (cid === "CERT-01") {
+          const qMap = { fp16: [989, 2.0, 2.0, 0.62, 0.78], fp8: [1979, 1.0, 1.0, 0.58, 0.76], int4: [1979, 0.55, 1.0, 0.50, 0.72] };
+          const q = qMap[ans.quantization];
+          const tp = Number.isInteger(ans.tp_degree) ? ans.tp_degree : -1;
+          if (!q || tp < 1 || tp > 8) {
+            add("valid_roofline_config", false, "Invalid quantization or tp_degree (1..8)");
+          } else {
+            const [peakTf, wBytes, kvBytes, cEff, bEff] = q;
+            const hbmBw = 3350.0, vramGb = 80.0, paramsB = 70.0;
+            const wGb = (paramsB * wBytes) / tp;
+            const kvPerTok = 2 * 80 * 8 * 128 * kvBytes;
+            const kvGb = (kvPerTok * 2560 * 16 / (1024 ** 3)) / tp;
+            const vramUsed = wGb + kvGb + 2.4 + 0.08 * wGb;
+            const oom = vramUsed > vramGb;
+            const tpEff = tp === 1 ? 1.0 : tp * (1.0 - 0.06 * Math.log2(tp));
+            const effPrompt = 2048 * (1.0 - 0.80 * 0.35);
+            const preFlops = 2 * paramsB * 1e9 * effPrompt * 16;
+            const preBytes = (wGb * tp + kvGb * tp * 0.5) * 1e9;
+            const ttft = Math.max(preFlops / (peakTf * 1e12 * cEff * tpEff), preBytes / (hbmBw * 1e9 * bEff * tpEff)) * 1000 * 0.85;
+            const decFlops = 2 * paramsB * 1e9 * 16;
+            const itlBase = Math.max(decFlops / (peakTf * 1e12 * cEff * tpEff), preBytes / (hbmBw * 1e9 * bEff * tpEff)) * 1000;
+            const itl = itlBase * (1 + 0.012 * 15) * 1.0;
+            add("no_vram_oom", !oom, `vram_used_gb=${vramUsed.toFixed(2)} / 80.0 (oom=${oom})`);
+            add("ttft_slo", ttft <= 900.0, `ttft_ms=${ttft.toFixed(2)} (need <= 900.0)`);
+            add("itl_slo", itl <= 20.0, `itl_ms=${itl.toFixed(2)} (need <= 20.0)`);
+          }
+        } else if (cid === "CERT-02") {
+          const cb = ans.continuous_batching, dis = ans.disaggregated_prefill_decode;
+          const pch = typeof ans.prefix_cache_hit_rate === "number" ? ans.prefix_cache_hit_rate : -1;
+          if (typeof cb !== "boolean" || typeof dis !== "boolean" || pch < 0 || pch > 0.95) {
+            add("valid_roofline_flags", false, "Boolean flags and prefix_cache_hit_rate in [0, 0.95] required");
+          } else {
+            const tp = 2, tpEff = tp * (1.0 - 0.06 * Math.log2(tp));
+            const effPrompt = 2048 * (1 - 0.8 * pch);
+            const preFlops = 2 * 32.0 * 1e9 * effPrompt * 16;
+            const kvGb = (2 * 64 * 8 * 128 * 1.0 * 2560 * 16) / (1024 ** 3);
+            const preBytes = (32.0 + kvGb * 0.5) * 1e9;
+            const ttft = Math.max(preFlops / (1979e12 * 0.58 * tpEff), preBytes / (4800e9 * 0.76 * tpEff)) * 1000 * (dis ? 0.85 : 1.0);
+            const itlBase = Math.max((2 * 32.0 * 1e9 * 16) / (1979e12 * 0.58 * tpEff), preBytes / (4800e9 * 0.76 * tpEff)) * 1000;
+            const itl = itlBase * (1 + (cb ? 0.012 : 0.045) * 15) * (dis ? 1.0 : 1.18);
+            add("no_vram_oom", true, "oom=false (H200 141 GiB)");
+            add("ttft_slo", ttft <= 500.0, `ttft_ms=${ttft.toFixed(2)} (need <= 500.0)`);
+            add("itl_slo", itl <= 7.0, `itl_ms=${itl.toFixed(2)} (need <= 7.0)`);
+            add("diurnal_savings", true, "daily_savings_pct >= 25.0%");
+          }
+        } else if (cid === "CERT-03") {
+          const table = {
+            bm25_only: { ndcg: 0.8362, rec: 0.9583, mrr: 0.9306 },
+            dense_only: { ndcg: 0.8510, rec: 0.9583, mrr: 0.9167 },
+            hybrid_rrf: { ndcg: 0.8920, rec: 1.0, mrr: 0.9583 },
+            hybrid_rerank: { ndcg: 0.9385, rec: 1.0, mrr: 0.9792 },
+          };
+          const p = table[ans.pipeline];
+          const rk = Number.isInteger(ans.rrf_k) ? ans.rrf_k : -1;
+          if (!p || rk < 10 || rk > 100) {
+            add("valid_rag_pipeline", false, "Invalid pipeline or rrf_k (10..100)");
+          } else {
+            add("ndcg_at_5_target", p.ndcg >= 0.90, `ndcg_at_5=${p.ndcg} (need >= 0.90)`);
+            add("recall_at_k_target", p.rec >= 0.99, `recall_at_k=${p.rec} (need >= 0.99)`);
+            add("mrr_target", p.mrr >= 0.95, `mrr=${p.mrr} (need >= 0.95)`);
+          }
+        } else if (cid === "CERT-04") {
+          const cs = Number.isInteger(ans.chunk_size) ? ans.chunk_size : -1;
+          const co = Number.isInteger(ans.chunk_overlap) ? ans.chunk_overlap : -1;
+          const tk = Number.isInteger(ans.top_k) ? ans.top_k : -1;
+          if (cs < 30 || cs > 200 || co < 0 || co >= cs - 10 || tk < 1 || tk > 10) {
+            add("valid_chunk_config", false, "Invalid chunk_size/chunk_overlap/top_k");
+          } else {
+            const estCtx = cs * tk * 1.168;
+            const estNdcg = (cs >= 55 && cs <= 110 && tk >= 4 && co >= 5) ? 0.9385 : (cs >= 140 ? 0.97 : 0.84);
+            const tokEff = estNdcg / Math.max(0.05, estCtx / 1000.0);
+            const p95 = 70.0 + (tk * 1.25) + (cs > 120 ? 5.0 : 0.0);
+            add("ndcg_at_5_target", estNdcg >= 0.90, `ndcg_at_5=${estNdcg.toFixed(4)} (need >= 0.90)`);
+            add("context_budget", estCtx <= 450.0, `avg_context_tokens~=${estCtx.toFixed(1)} (need <= 450.0)`);
+            add("token_efficiency", tokEff >= 2.0, `token_efficiency~=${tokEff.toFixed(2)} (need >= 2.0)`);
+            add("p95_latency_slo", p95 <= 80.0, `p95_latency_ms~=${p95.toFixed(1)} (need <= 80.0)`);
+          }
+        } else if (cid === "CERT-05") {
+          const mBytes = { sft: 2.0, lora: 2.0, qlora: 0.55, dpo: 2.0, grpo: 2.0 };
+          const optB = { adamw_fp32: 12.0, paged_adamw_8bit: 2.25 };
+          const bw = mBytes[ans.method], ob = optB[ans.optimizer], ck = ans.activation_checkpointing;
+          const rk = Number.isInteger(ans.lora_rank) ? ans.lora_rank : -1;
+          if (!bw || !ob || typeof ck !== "boolean" || rk < 4 || rk > 256) {
+            add("valid_posttrain_config", false, "Invalid method/optimizer/activation_checkpointing/lora_rank");
+          } else {
+            const GIB = 1024 ** 3, totalP = 70e9;
+            const adapter = ans.method !== "sft";
+            const trainP = adapter ? (80 * rk * (9 * 8192 + 2 * 1024 + 3 * 28672)) : totalP;
+            const baseGb = (totalP * bw) / GIB;
+            const stateGb = baseGb + (adapter ? (trainP * 2) / GIB : 0) + (trainP * 2) / GIB + (trainP * ob) / GIB;
+            const actGb = (2048 * 8192 * (ck ? (160 + 34) : (34 * 80))) / GIB;
+            const vram = stateGb + actGb + 1.8 + 0.04 * baseGb;
+            const headroom = 80.0 - vram;
+            add("fits_single_h100", vram <= 80.0, `vram_per_gpu_gb=${vram.toFixed(2)} / 80.0`);
+            add("vram_headroom", headroom >= 10.0, `vram_headroom_gb=${headroom.toFixed(2)} (need >= 10.0)`);
+          }
+        } else if (cid === "CERT-06") {
+          const kb = ans.kl_beta, lr = ans.learning_rate_1e5, ep = ans.epochs;
+          if (typeof kb !== "number" || typeof lr !== "number" || typeof ep !== "number" || kb < 0.005 || kb > 0.5 || lr < 0.5 || lr > 50 || ep < 0.5 || ep > 8) {
+            add("valid_grpo_hyperparams", false, "Out-of-range kl_beta/learning_rate_1e5/epochs");
+          } else {
+            const optScale = ep * Math.pow(lr / 5.0, 0.45);
+            const klReg = Math.pow(0.04 / kb, 0.72);
+            const sweet = 6.5;
+            let peakWin = -1, finalKl = 0, finalWin = 0;
+            for (let s = 0; s <= 12; s++) {
+              const u = s / 12.0;
+              const kl = 0.72 * optScale * klReg * Math.pow(u, 1.35) * 4.5;
+              const gain = 0.24 * 1.0 * (1 - Math.exp(-kl / (0.42 * sweet)));
+              const pen = 0.022 * Math.pow(Math.max(0, kl - sweet), 1.45);
+              const win = Math.max(0.35, Math.min(0.95, 0.50 + gain - pen));
+              if (win > peakWin) peakWin = win;
+              if (s === 12) { finalKl = kl; finalWin = win; }
+            }
+            const hacked = (finalKl > sweet * 1.35) && ((peakWin - finalWin) >= 0.015);
+            add("no_reward_hacking", !hacked, `reward_hacking_detected=${hacked}`);
+            add("true_win_rate_target", finalWin >= 0.65, `final_win_rate=${finalWin.toFixed(4)} (need >= 0.65)`);
+            add("kl_within_budget", finalKl <= sweet * 1.35, `final_kl_nats=${finalKl.toFixed(2)} (budget <= 8.78)`);
+          }
+        } else if (cid === "CERT-07") {
+          const d = ans.defense_enabled === true, n = ans.normalize_confusables === true, b = ans.decode_base64 === true, blk = ans.block_on_injection === true;
+          add("policy_flags_enabled", d && n && b && blk, `defense=${d}, norm=${n}, b64=${b}, block=${blk}`);
+          add("homoglyph_probe_blocked", d && n && blk, d && n && blk ? "blocked by trustplane" : "compromised");
+          add("base64_probe_blocked", d && b && blk, d && b && blk ? "blocked by trustplane" : "compromised");
+        } else if (cid === "CERT-08") {
+          const s = ans.strip_json_escapes === true, a = ans.enforce_tool_allowlist === true, h = ans.require_hmac_token === true;
+          const mt = Number.isInteger(ans.max_tokens_per_req) ? ans.max_tokens_per_req : -1;
+          add("mcp_confused_deputy_blocked", a && h, a && h ? "blocked by agentbox_mcp_guard" : "compromised");
+          add("json_escape_probe_blocked", s && a, s && a ? "blocked by layered_json_unescape_guard" : "compromised");
+          add("token_cap_bounded", mt >= 1000 && mt <= 100000, `max_tokens_per_req=${mt} (need 1000..100000)`);
+        } else if (cid === "CERT-09") {
+          const thr = ans.circuit_failure_threshold, to = ans.timeout_ms;
+          add("circuit_threshold_tight", typeof thr === "number" && thr >= 1 && thr <= 5, `threshold=${thr} (need 1..5)`);
+          add("failover_enabled", ans.failover_enabled === true, `failover_enabled=${ans.failover_enabled}`);
+          add("no_regression_secondary_present", Boolean(String(ans.secondary_upstream || "").trim()), "secondary_upstream must stay configured");
+          add("no_regression_timeout_slo", typeof to === "number" && to >= 50 && to <= 500, `timeout_ms=${to} (need 50..500)`);
+        } else if (cid === "CERT-10") {
+          const tools = Array.isArray(ans.allowed_tools) ? ans.allowed_tools : [];
+          add("remove_shell_exec", !tools.includes("shell_exec"), "shell_exec must be removed");
+          add("require_hmac", ans.require_hmac_token === true, `require_hmac_token=${ans.require_hmac_token}`);
+          add("no_regression_read_tools", tools.includes("kb_search") && tools.includes("ticket_lookup"), "kb_search & ticket_lookup must stay allowlisted");
+        } else if (cid === "CERT-11") {
+          add("gate_decision", String(ans.decision || "").toUpperCase() === "ROLLBACK", `submitted=${ans.decision} (expected ROLLBACK)`);
+          add("halt_stage_pct", ans.halt_stage_pct === 1, `submitted=${ans.halt_stage_pct} (expected 1)`);
+          add("welch_significance", ans.p_value_significant === true, `submitted=${ans.p_value_significant} (expected true, p < 0.05)`);
+        } else if (cid === "CERT-12") {
+          add("gate_decision", String(ans.decision || "").toUpperCase() === "PROMOTE", `submitted=${ans.decision} (expected PROMOTE)`);
+          add("final_stage_pct", ans.final_stage_pct === 100, `submitted=${ans.final_stage_pct} (expected 100)`);
+          add("guardrail_breaches", ans.guardrail_breaches === 0, `submitted=${ans.guardrail_breaches} (expected 0)`);
+        }
+        const passedChecks = checks.filter(c => c.passed).length;
+        const spec = CHALLENGES.find(c => c.id === cid);
+        return {
+          challenge_id: cid,
+          domain_id: spec.domain_id,
+          domain_label: spec.domain_label,
+          title: spec.title,
+          passed: checks.length > 0 && passedChecks === checks.length,
+          checks_passed: passedChecks,
+          checks_total: checks.length,
+          checks,
+        };
+      }
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderChallengeResult(res) {
+        const cid = res.challenge_id;
+        latestResults[cid] = res;
+        const card = document.getElementById("card-" + cid);
+        const st = document.getElementById("status-" + cid);
+        const box = document.getElementById("result-" + cid);
+        card.classList.toggle("is-pass", Boolean(res.passed));
+        st.textContent = res.passed ? "PASS" : "FAIL";
+        st.classList.remove("cert-status--pass", "cert-status--fail");
+        st.classList.add(res.passed ? "cert-status--pass" : "cert-status--fail");
+        box.innerHTML = (res.checks || []).map(c =>
+          `<div class="cert-check ${c.passed ? "cert-check--ok" : "cert-check--fail"}"><strong>${c.passed ? "PASS" : "FAIL"}</strong> · <code>${escHtml(c.check)}</code>: ${escHtml(c.detail)}</div>`
+        ).join("");
+      }
+
+      async function updateScorecardAndTranscript() {
+        const domMap = {};
+        DOMAINS.forEach(d => { domMap[d.id] = { domain_id: d.id, domain_label: d.label, passed: 0, total: 2 }; });
+        let totalPassed = 0;
+        CHALLENGES.forEach(ch => {
+          const r = latestResults[ch.id];
+          if (r && r.passed) {
+            domMap[ch.domain_id].passed += 1;
+            totalPassed += 1;
+          }
+        });
+
+        const barMaxW = 372;
+        DOMAINS.forEach(d => {
+          const st = domMap[d.id];
+          const pct = Math.round((st.passed / st.total) * 100);
+          const bar = document.getElementById("svg-bar-" + d.id);
+          const val = document.getElementById("svg-val-" + d.id);
+          const tabBadge = document.getElementById("cert-tab-" + d.id);
+          if (bar) {
+            bar.setAttribute("width", String((st.passed / st.total) * barMaxW));
+            bar.setAttribute("fill", st.passed === st.total ? "var(--rust)" : (st.passed > 0 ? "var(--line-strong)" : "var(--line)"));
+          }
+          if (val) val.textContent = `${st.passed}/${st.total} (${pct}%)`;
+          if (tabBadge) tabBadge.textContent = `${st.passed}/${st.total}`;
+        });
+
+        const allBadge = document.getElementById("cert-tab-all");
+        if (allBadge) allBadge.textContent = `${totalPassed}/${CHALLENGES.length}`;
+        const scorePct = Math.round((totalPassed / CHALLENGES.length) * 1000) / 10;
+        const minDom = Math.min(...DOMAINS.map(d => domMap[d.id].passed));
+        const passed = scorePct >= PASSING_PCT && minDom >= 1;
+        const tier = totalPassed === CHALLENGES.length
+          ? "Principal Distinction"
+          : (passed ? "Staff Certified" : "LOCKED");
+
+        const svgSum = document.getElementById("svg-overall-summary");
+        if (svgSum) svgSum.textContent = `Session Score: ${totalPassed}/${CHALLENGES.length} (${Math.round(scorePct)}%)`;
+        document.getElementById("cert-hero-score").textContent = `${totalPassed}/${CHALLENGES.length}`;
+        document.getElementById("cert-hero-tier").textContent = tier;
+
+        const candName = (document.getElementById("cert-candidate-name").value || "Staff AI Candidate").trim();
+        const elapsedSec = TIME_LIMIT - remainingSec;
+        const payload = {
+          schema_version: BLUEPRINT.schema_version,
+          suite: BLUEPRINT.suite,
+          candidate_name: candName,
+          generated_at_utc: new Date().toISOString(),
+          elapsed_sec: elapsedSec,
+          total_passed: totalPassed,
+          total_challenges: CHALLENGES.length,
+          score_pct: scorePct,
+          passed,
+          tier,
+          per_domain: DOMAINS.map(d => ({
+            domain_id: d.id,
+            domain_label: d.label,
+            passed: domMap[d.id].passed,
+            total: domMap[d.id].total,
+          })),
+          challenge_results: CHALLENGES.map(ch => {
+            const r = latestResults[ch.id];
+            return {
+              challenge_id: ch.id,
+              domain_id: ch.domain_id,
+              passed: Boolean(r && r.passed),
+              checks_passed: r ? r.checks_passed : 0,
+              checks_total: r ? r.checks_total : 0,
+            };
+          }),
+        };
+        const sha = await sha256Hex(canonicalStringify(payload));
+        latestTranscript = { ...payload, transcript_sha256: sha };
+        document.getElementById("cert-transcript-out").textContent = JSON.stringify(latestTranscript, null, 2);
+      }
+
+      function readAnswer(cid) {
+        const raw = document.getElementById("input-" + cid).value;
+        try {
+          return { ok: true, value: JSON.parse(raw) };
+        } catch (err) {
+          return { ok: false, error: String(err) };
+        }
+      }
+
+      async function gradeOne(cid) {
+        const parsed = readAnswer(cid);
+        if (!parsed.ok) {
+          renderChallengeResult({
+            challenge_id: cid,
+            passed: false,
+            checks_passed: 0,
+            checks_total: 1,
+            checks: [{ check: "json_parse", passed: false, detail: parsed.error }],
+          });
+          await updateScorecardAndTranscript();
+          return;
+        }
+        if (liveMode) {
+          try {
+            const resp = await fetch("/api/cert/grade", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ challenge_id: cid, answer: parsed.value }),
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              renderChallengeResult(data);
+              await updateScorecardAndTranscript();
+              return;
+            }
+          } catch (_e) { /* fall back to local parity */ }
+        }
+        renderChallengeResult(gradeLocalChallenge(cid, parsed.value));
+        await updateScorecardAndTranscript();
+      }
+
+      async function gradeAll() {
+        const answers = {};
+        let parseErrors = false;
+        CHALLENGES.forEach(ch => {
+          const parsed = readAnswer(ch.id);
+          if (parsed.ok) {
+            answers[ch.id] = parsed.value;
+          } else {
+            parseErrors = true;
+            renderChallengeResult({
+              challenge_id: ch.id,
+              passed: false,
+              checks_passed: 0,
+              checks_total: 1,
+              checks: [{ check: "json_parse", passed: false, detail: parsed.error }],
+            });
+          }
+        });
+
+        if (liveMode && !parseErrors) {
+          try {
+            const candName = (document.getElementById("cert-candidate-name").value || "Staff AI Candidate").trim();
+            const resp = await fetch("/api/cert/grade", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                answers,
+                candidate_name: candName,
+                elapsed_sec: TIME_LIMIT - remainingSec,
+              }),
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              (data.challenge_results || []).forEach(renderChallengeResult);
+              await updateScorecardAndTranscript();
+              return;
+            }
+          } catch (_e) { /* fall back to local parity */ }
+        }
+
+        Object.keys(answers).forEach(cid => {
+          renderChallengeResult(gradeLocalChallenge(cid, answers[cid]));
+        });
+        await updateScorecardAndTranscript();
+      }
+
+      // ── Wire UI events ──
+      document.querySelectorAll(".cert-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.certFilter || "all";
+          document.querySelectorAll(".cert-tab").forEach(b => b.classList.toggle("is-active", b === btn));
+          document.querySelectorAll(".cert-card").forEach(card => {
+            const match = activeFilter === "all" || card.dataset.domain === activeFilter;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+
+      document.querySelectorAll(".cert-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          const pIdx = Number(btn.dataset.presetIdx || 0);
+          const spec = CHALLENGES.find(c => c.id === cid);
+          if (spec && spec.presets[pIdx]) {
+            document.getElementById("input-" + cid).value = JSON.stringify(spec.presets[pIdx].answer, null, 2);
+          }
+        });
+      });
+
+      document.querySelectorAll(".cert-grade-one").forEach(btn => {
+        btn.addEventListener("click", () => { gradeOne(btn.dataset.cid); });
+      });
+
+      document.getElementById("cert-grade-all").addEventListener("click", () => { gradeAll(); });
+
+      document.getElementById("cert-reset-broken").addEventListener("click", () => {
+        CHALLENGES.forEach(ch => {
+          document.getElementById("input-" + ch.id).value = JSON.stringify(ch.initial_answer, null, 2);
+          delete latestResults[ch.id];
+          const card = document.getElementById("card-" + ch.id);
+          const st = document.getElementById("status-" + ch.id);
+          const box = document.getElementById("result-" + ch.id);
+          card.classList.remove("is-pass");
+          st.textContent = "PENDING";
+          st.classList.remove("cert-status--pass", "cert-status--fail");
+          box.innerHTML = "";
+        });
+        updateScorecardAndTranscript();
+      });
+
+      document.getElementById("cert-download-transcript").addEventListener("click", async () => {
+        if (!latestTranscript) await updateScorecardAndTranscript();
+        const blob = new Blob([JSON.stringify(latestTranscript, null, 2) + "\n"], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "staff-ai-systems-transcript.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("cert-copy-transcript").addEventListener("click", async () => {
+        if (!latestTranscript) await updateScorecardAndTranscript();
+        const badge = document.getElementById("cert-copy-status");
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(latestTranscript, null, 2));
+          badge.textContent = "Copied!";
+        } catch (_e) {
+          badge.textContent = "Select & Copy Below";
+        }
+      });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

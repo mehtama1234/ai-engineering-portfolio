@@ -99,6 +99,9 @@ def run_browser_checks() -> tuple[list[str], dict]:
     priority_pages = [
         "products.html",
         "index.html",
+        "command-center.html",
+        "certification.html",
+        "api-docs.html",
         "posttrain-lab.html",
         "rag-lab.html",
         "voice-lab.html",

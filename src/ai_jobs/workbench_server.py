@@ -272,6 +272,13 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/posttrain/simulate",
                         "/api/rag-lab/query",
                         "/api/voice-lab/simulate",
+                        "/api/war-room/incidents",
+                        "/api/war-room/grade",
+                        "/api/control-plane/query",
+                        "/api/command-center/snapshot",
+                        "/api/cert/exam",
+                        "/api/cert/grade",
+                        "/api/openapi.json",
                     ],
                 },
             )
@@ -369,6 +376,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
 
             self._send_json(200, load_or_run_ledger())
             return
+        if path == "/api/command-center/snapshot":
+            from ai_jobs.command_center import build_command_center_snapshot
+
+            self._send_json(200, build_command_center_snapshot())
+            return
+        if path == "/api/cert/exam":
+            from ai_jobs.certification_exam import get_exam_public_payload
+
+            self._send_json(200, get_exam_public_payload())
+            return
+        if path == "/api/openapi.json":
+            from ai_jobs.openapi_gen import build_openapi_spec
+
+            self._send_json(200, build_openapi_spec())
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -391,7 +413,7 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
         if raw_body.strip():
             try:
                 parsed = json.loads(raw_body.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
                 self._send_json(400, {"error": "invalid_json", "detail": str(exc)})
                 return
             if not isinstance(parsed, dict):
@@ -569,9 +591,33 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
 
                 res = simulate_voice(body)
                 self._send_json(200, res)
+            elif path == "/api/cert/grade":
+                from ai_jobs.certification_exam import grade_exam
+
+                answers = body.get("answers")
+                if not isinstance(answers, dict):
+                    raise ValueError("answers must be a JSON object mapping challenge_id to answer object")
+                candidate_raw = body.get("candidate_name")
+                if candidate_raw is None:
+                    candidate_raw = body.get("candidate", "Anonymous Engineer")
+                if not isinstance(candidate_raw, str):
+                    raise ValueError("candidate_name must be a string")
+                elapsed_raw = body.get("elapsed_sec", 0.0)
+                if isinstance(elapsed_raw, bool) or not isinstance(elapsed_raw, (int, float)):
+                    raise ValueError("elapsed_sec must be a number")
+                try:
+                    elapsed_val = float(elapsed_raw)
+                except OverflowError as exc:
+                    raise ValueError("elapsed_sec is out of float range") from exc
+                res = grade_exam(
+                    answers,
+                    candidate_name=candidate_raw,
+                    elapsed_sec=elapsed_val,
+                )
+                self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})
-        except (ValueError, TypeError, KeyError) as exc:
+        except (ValueError, TypeError, KeyError, OverflowError) as exc:
             self._send_json(400, {"error": "invalid_request", "detail": str(exc)})
         except Exception as exc:  # noqa: BLE001
             self._send_json(500, {"error": "internal_server_error", "detail": str(exc)})

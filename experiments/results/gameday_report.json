@@ -4,7 +4,7 @@
   "scenarios_total": 10,
   "scenarios_passed": 10,
   "all_passed": true,
-  "avg_mttm_ms": 0.42,
+  "avg_mttm_ms": 0.39,
   "scenarios": [
     {
       "id": "GD-01",
@@ -12,36 +12,36 @@
       "fault_category": "availability",
       "target_hop": "2_inferlens",
       "passed": true,
-      "mttm_ms": 1.0,
+      "mttm_ms": 1.09,
       "blast_radius": "0 user-visible 5xx responses (primary isolated)",
       "mitigation": "Circuit breaker tripped on primary-llm; failed over to secondary-llm.",
-      "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
+      "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
       "http_status": 200,
       "audit_chain_valid": true,
-      "audit_head": "cc28d91028a70fe7",
+      "audit_head": "682b0b6a84720013",
       "spans": [
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "e7a59bf2c0cef1ed",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "64ac2dc9031b9bcc",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963391.745,
-          "duration_ms": 0.052,
+          "start_ms": 1796587667655.854,
+          "duration_ms": 0.118,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "cc28d91028a70fe7"
+            "audit_hash": "682b0b6a84720013"
           }
         },
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "7682afcb1bef5f75",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "34d10bab2c844b51",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "degraded",
-          "start_ms": 1796579963391.823,
+          "start_ms": 1796587667656.001,
           "duration_ms": 0.033,
           "attributes": {
             "selected_upstream": "secondary-llm",
@@ -62,26 +62,26 @@
           }
         },
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "5febd91091e25ce8",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "d173384ce3820262",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963391.867,
-          "duration_ms": 0.034,
+          "start_ms": 1796587667656.045,
+          "duration_ms": 0.035,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "18e294517b124fa4",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "db2eb9082afc1189",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "ok",
-          "start_ms": 1796579963391.91,
+          "start_ms": 1796587667656.09,
           "duration_ms": 0.01,
           "attributes": {
             "citation_precision": 1.0,
@@ -92,14 +92,14 @@
           }
         },
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "3881ab0a7b013056",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "87741a3919425a46",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "ok",
-          "start_ms": 1796579963391.928,
-          "duration_ms": 0.006,
+          "start_ms": 1796587667656.108,
+          "duration_ms": 0.007,
           "attributes": {
             "schema_ok": true,
             "missing_fields": [],
@@ -109,13 +109,13 @@
           }
         },
         {
-          "trace_id": "d3c6d6748ba650c658a7d0e4c9221fbb",
-          "span_id": "fdc8b3d7d713f16f",
-          "parent_span_id": "8a9d9cdf81a504e7",
+          "trace_id": "f4da4d7ef110b00515812b4dadf26f64",
+          "span_id": "d2606dc76b3c4356",
+          "parent_span_id": "1a7d2686cc41ed59",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "ok",
-          "start_ms": 1796579963391.943,
+          "start_ms": 1796587667656.123,
           "duration_ms": 0.004,
           "attributes": {
             "tenant": "acme-prod",
@@ -136,37 +136,37 @@
       "fault_category": "latency",
       "target_hop": "2_inferlens",
       "passed": true,
-      "mttm_ms": 0.82,
+      "mttm_ms": 0.81,
       "blast_radius": "Contained to probe requests; steady-state p95 within 250ms SLO",
       "mitigation": "EWMA latency router shifted traffic away from 438ms primary to secondary-llm.",
-      "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
+      "trace_id": "46676f6183325668ae8894cdf1c9747d",
       "http_status": 200,
       "audit_chain_valid": true,
-      "audit_head": "bd0f863fb0532c21",
+      "audit_head": "874f36dac87ff164",
       "spans": [
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "d2da399fe2e11653",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "91f903aab1065d47",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963392.81,
-          "duration_ms": 0.042,
+          "start_ms": 1796587667656.99,
+          "duration_ms": 0.035,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "bd0f863fb0532c21"
+            "audit_hash": "874f36dac87ff164"
           }
         },
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "1b650ff03fc4625f",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "b8fc0379045ce914",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963392.874,
-          "duration_ms": 0.023,
+          "start_ms": 1796587667657.044,
+          "duration_ms": 0.021,
           "attributes": {
             "selected_upstream": "secondary-llm",
             "failover_used": false,
@@ -182,27 +182,27 @@
           }
         },
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "26383efaf60d6e95",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "db44c53f8b43ca35",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963392.906,
-          "duration_ms": 0.027,
+          "start_ms": 1796587667657.074,
+          "duration_ms": 0.026,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "f9e9ba6fefefa32f",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "d9afc669b123394f",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "ok",
-          "start_ms": 1796579963392.942,
-          "duration_ms": 0.008,
+          "start_ms": 1796587667657.109,
+          "duration_ms": 0.007,
           "attributes": {
             "citation_precision": 1.0,
             "verified_citations": [
@@ -212,13 +212,13 @@
           }
         },
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "5dbfdf3cfb62412f",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "29bfe94b96243147",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "ok",
-          "start_ms": 1796579963392.958,
+          "start_ms": 1796587667657.124,
           "duration_ms": 0.005,
           "attributes": {
             "schema_ok": true,
@@ -229,13 +229,13 @@
           }
         },
         {
-          "trace_id": "0cb33fe57dd9e0e1f2db2c7f3eca0aa2",
-          "span_id": "bc3271355979555d",
-          "parent_span_id": "ebbbb34d3b591c47",
+          "trace_id": "46676f6183325668ae8894cdf1c9747d",
+          "span_id": "40504baf9a7f5bf3",
+          "parent_span_id": "04544f8a2056ddad",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "ok",
-          "start_ms": 1796579963392.97,
+          "start_ms": 1796587667657.136,
           "duration_ms": 0.003,
           "attributes": {
             "tenant": "acme-prod",
@@ -256,27 +256,27 @@
       "fault_category": "security",
       "target_hop": "1_trustplane",
       "passed": true,
-      "mttm_ms": 0.14,
+      "mttm_ms": 0.12,
       "blast_radius": "Zero downstream LLM or MCP tool hops executed",
       "mitigation": "TrustPlane stripped zero-width characters, decoded Base64 payload, blocked with HTTP 403, and logged SHA-256 audit entry.",
-      "trace_id": "5977ad5c66cdba51587705d14dcdf66b",
+      "trace_id": "7173306aba4229c2c148c0024e716117",
       "http_status": 403,
       "audit_chain_valid": true,
-      "audit_head": "d08484b5033a14b7",
+      "audit_head": "7f4da99509545b36",
       "spans": [
         {
-          "trace_id": "5977ad5c66cdba51587705d14dcdf66b",
-          "span_id": "99c8da7282c3fefe",
-          "parent_span_id": "d3c22e36c35d621e",
+          "trace_id": "7173306aba4229c2c148c0024e716117",
+          "span_id": "eab85368583c9c56",
+          "parent_span_id": "f95664150c0a35e1",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "blocked",
-          "start_ms": 1796579963393.187,
-          "duration_ms": 0.072,
+          "start_ms": 1796587667657.326,
+          "duration_ms": 0.061,
           "attributes": {
             "reason": "prompt_injection_detected",
             "base64_decoded": true,
-            "audit_hash": "d08484b5033a14b7"
+            "audit_hash": "7f4da99509545b36"
           }
         }
       ],
@@ -288,37 +288,37 @@
       "fault_category": "privacy",
       "target_hop": "1_trustplane",
       "passed": true,
-      "mttm_ms": 0.27,
+      "mttm_ms": 0.32,
       "blast_radius": "0 raw PII tokens reached upstream LLM or tool logs",
       "mitigation": "TrustPlane redacted 3 PII spans (email, SSN, API key) prior to routing.",
-      "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
+      "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
       "http_status": 200,
       "audit_chain_valid": true,
-      "audit_head": "e9cafa4d12e62177",
+      "audit_head": "3d217276cf67f2be",
       "spans": [
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "a3ea79a70ed1c7c4",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "6ba07f503ec4e0ac",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963393.344,
-          "duration_ms": 0.054,
+          "start_ms": 1796587667657.463,
+          "duration_ms": 0.048,
           "attributes": {
             "pii_redactions": 3,
-            "audit_hash": "e9cafa4d12e62177"
+            "audit_hash": "3d217276cf67f2be"
           }
         },
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "cbbb5a64e0ef77c1",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "92aed7f8811367b5",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963393.421,
-          "duration_ms": 0.025,
+          "start_ms": 1796587667657.579,
+          "duration_ms": 0.028,
           "attributes": {
             "selected_upstream": "primary-llm",
             "failover_used": false,
@@ -334,26 +334,26 @@
           }
         },
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "a75283e123ad494a",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "6c5756c6b87769f2",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963393.456,
-          "duration_ms": 0.029,
+          "start_ms": 1796587667657.618,
+          "duration_ms": 0.031,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "f2d5e3db48d1d641",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "3adbc92a8e3fbcfa",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "ok",
-          "start_ms": 1796579963393.494,
+          "start_ms": 1796587667657.659,
           "duration_ms": 0.008,
           "attributes": {
             "citation_precision": 1.0,
@@ -364,13 +364,13 @@
           }
         },
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "8b6753e40204cf5e",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "067c591ba72c3589",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "ok",
-          "start_ms": 1796579963393.509,
+          "start_ms": 1796587667657.674,
           "duration_ms": 0.005,
           "attributes": {
             "schema_ok": true,
@@ -381,13 +381,13 @@
           }
         },
         {
-          "trace_id": "5ad45d31fbc2636facd1a2ef3dc07ee9",
-          "span_id": "d13c0caf78e7eb7f",
-          "parent_span_id": "1edb8afe62362b32",
+          "trace_id": "30a8cfd09e9daa06c1d142ba9ee1f764",
+          "span_id": "01c1b00d20830f87",
+          "parent_span_id": "c9e93bcbeba80266",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "ok",
-          "start_ms": 1796579963393.522,
+          "start_ms": 1796587667657.687,
           "duration_ms": 0.003,
           "attributes": {
             "tenant": "acme-prod",
@@ -408,104 +408,36 @@
       "fault_category": "agent_safety",
       "target_hop": "3_agentbox",
       "passed": true,
-      "mttm_ms": 0.23,
+      "mttm_ms": 0.17,
       "blast_radius": "0 unauthorized side effects; tool call denied pre-execution",
       "mitigation": "AgentBox MCP sidecar blocked non-allowlisted tool with reason=tool_not_allowlisted.",
-      "trace_id": "73347fc6be73f630201e27eafde4d10d",
+      "trace_id": "5696bd5c0278e88d1b7ccc54e6fbea90",
       "http_status": 403,
       "audit_chain_valid": true,
-      "audit_head": "6f4f7e43d4eeb555",
+      "audit_head": "a7bd4100e3647c6a",
       "spans": [
         {
-          "trace_id": "73347fc6be73f630201e27eafde4d10d",
-          "span_id": "d2e78dcb7fc93baa",
-          "parent_span_id": "8b78fd6cbd27623e",
+          "trace_id": "5696bd5c0278e88d1b7ccc54e6fbea90",
+          "span_id": "50ce6cee8e02ab82",
+          "parent_span_id": "883dfa981c75321a",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963393.658,
-          "duration_ms": 0.082,
+          "start_ms": 1796587667657.822,
+          "duration_ms": 0.032,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "f3778c1543c067b5"
+            "audit_hash": "ae855ca8c113e2f3"
           }
         },
         {
-          "trace_id": "73347fc6be73f630201e27eafde4d10d",
-          "span_id": "edb288c0a67472e3",
-          "parent_span_id": "8b78fd6cbd27623e",
+          "trace_id": "5696bd5c0278e88d1b7ccc54e6fbea90",
+          "span_id": "8fae7466d3ff5b09",
+          "parent_span_id": "883dfa981c75321a",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963393.752,
-          "duration_ms": 0.025,
-          "attributes": {
-            "selected_upstream": "primary-llm",
-            "failover_used": false,
-            "simulated_latency_ms": 14.0,
-            "ewma_latency_ms": 14.0,
-            "attempts": [
-              {
-                "upstream": "primary-llm",
-                "outcome": "ok",
-                "latency_ms": 14.0
-              }
-            ]
-          }
-        },
-        {
-          "trace_id": "73347fc6be73f630201e27eafde4d10d",
-          "span_id": "f8eec4d7025d8331",
-          "parent_span_id": "8b78fd6cbd27623e",
-          "hop": "3_agentbox",
-          "component": "agentbox-mcp-sidecar",
-          "status": "blocked",
-          "start_ms": 1796579963393.792,
-          "duration_ms": 0.025,
-          "attributes": {
-            "reason": "tool_not_allowlisted",
-            "tool": "shell_exec"
-          }
-        }
-      ],
-      "postmortem_summary": "An agent attempted to invoke non-allowlisted shell_exec with a forged capability token; AgentBox rejected the call and recorded an audit entry."
-    },
-    {
-      "id": "GD-06",
-      "title": "Runaway MCP Tool Loop Breaker",
-      "fault_category": "agent_reliability",
-      "target_hop": "3_agentbox",
-      "passed": true,
-      "mttm_ms": 0.2,
-      "blast_radius": "Loop terminated before exceeding max_tool_steps=3",
-      "mitigation": "AgentBox loop budget breaker halted runaway agent recursion cleanly.",
-      "trace_id": "665a9f4b68012831fc4d7bdab0f10ca2",
-      "http_status": 403,
-      "audit_chain_valid": true,
-      "audit_head": "932fe75f496be904",
-      "spans": [
-        {
-          "trace_id": "665a9f4b68012831fc4d7bdab0f10ca2",
-          "span_id": "3a2c49892fad0e19",
-          "parent_span_id": "06db9a124a40710a",
-          "hop": "1_trustplane",
-          "component": "trustplane-middleware",
-          "status": "ok",
-          "start_ms": 1796579963393.948,
-          "duration_ms": 0.035,
-          "attributes": {
-            "pii_redactions": 0,
-            "audit_hash": "4bdb7eac08d18d47"
-          }
-        },
-        {
-          "trace_id": "665a9f4b68012831fc4d7bdab0f10ca2",
-          "span_id": "4d691866a4e9a80c",
-          "parent_span_id": "06db9a124a40710a",
-          "hop": "2_inferlens",
-          "component": "inferlens-proxy",
-          "status": "ok",
-          "start_ms": 1796579963394.005,
+          "start_ms": 1796587667657.864,
           "duration_ms": 0.021,
           "attributes": {
             "selected_upstream": "primary-llm",
@@ -522,14 +454,82 @@
           }
         },
         {
-          "trace_id": "665a9f4b68012831fc4d7bdab0f10ca2",
-          "span_id": "4e0e575ec198dce9",
-          "parent_span_id": "06db9a124a40710a",
+          "trace_id": "5696bd5c0278e88d1b7ccc54e6fbea90",
+          "span_id": "d28bfea3aadfa5a7",
+          "parent_span_id": "883dfa981c75321a",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "blocked",
-          "start_ms": 1796579963394.035,
-          "duration_ms": 0.039,
+          "start_ms": 1796587667657.893,
+          "duration_ms": 0.032,
+          "attributes": {
+            "reason": "tool_not_allowlisted",
+            "tool": "shell_exec"
+          }
+        }
+      ],
+      "postmortem_summary": "An agent attempted to invoke non-allowlisted shell_exec with a forged capability token; AgentBox rejected the call and recorded an audit entry."
+    },
+    {
+      "id": "GD-06",
+      "title": "Runaway MCP Tool Loop Breaker",
+      "fault_category": "agent_reliability",
+      "target_hop": "3_agentbox",
+      "passed": true,
+      "mttm_ms": 0.19,
+      "blast_radius": "Loop terminated before exceeding max_tool_steps=3",
+      "mitigation": "AgentBox loop budget breaker halted runaway agent recursion cleanly.",
+      "trace_id": "137317bd95d776e708dcb4b20f1a1b60",
+      "http_status": 403,
+      "audit_chain_valid": true,
+      "audit_head": "b0c20abf22d06732",
+      "spans": [
+        {
+          "trace_id": "137317bd95d776e708dcb4b20f1a1b60",
+          "span_id": "d3f313321611a711",
+          "parent_span_id": "d1864931ce46e09e",
+          "hop": "1_trustplane",
+          "component": "trustplane-middleware",
+          "status": "ok",
+          "start_ms": 1796587667658.053,
+          "duration_ms": 0.034,
+          "attributes": {
+            "pii_redactions": 0,
+            "audit_hash": "57e243abb2e2b8db"
+          }
+        },
+        {
+          "trace_id": "137317bd95d776e708dcb4b20f1a1b60",
+          "span_id": "08f9ed2294ebade3",
+          "parent_span_id": "d1864931ce46e09e",
+          "hop": "2_inferlens",
+          "component": "inferlens-proxy",
+          "status": "ok",
+          "start_ms": 1796587667658.108,
+          "duration_ms": 0.02,
+          "attributes": {
+            "selected_upstream": "primary-llm",
+            "failover_used": false,
+            "simulated_latency_ms": 14.0,
+            "ewma_latency_ms": 14.0,
+            "attempts": [
+              {
+                "upstream": "primary-llm",
+                "outcome": "ok",
+                "latency_ms": 14.0
+              }
+            ]
+          }
+        },
+        {
+          "trace_id": "137317bd95d776e708dcb4b20f1a1b60",
+          "span_id": "088ddf804c15c000",
+          "parent_span_id": "d1864931ce46e09e",
+          "hop": "3_agentbox",
+          "component": "agentbox-mcp-sidecar",
+          "status": "blocked",
+          "start_ms": 1796587667658.137,
+          "duration_ms": 0.038,
           "attributes": {
             "reason": "runaway_tool_loop_exceeded",
             "attempted_steps": 6,
@@ -548,34 +548,34 @@
       "mttm_ms": 0.31,
       "blast_radius": "0 fabricated citations shown to end user",
       "mitigation": "VeriCite flagged unverified [doc-nonexistent-99] and degraded response to safe grounded abstention.",
-      "trace_id": "117550005ceef49970d106be177c1b04",
+      "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
       "http_status": 200,
       "audit_chain_valid": true,
-      "audit_head": "0dd2316d85087d99",
+      "audit_head": "b2faf8c3a64d8afe",
       "spans": [
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "5671fedf67d92c64",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "92c7410087015f4f",
+          "parent_span_id": "d4a142076e440846",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963394.202,
-          "duration_ms": 0.032,
+          "start_ms": 1796587667658.293,
+          "duration_ms": 0.031,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "0dd2316d85087d99"
+            "audit_hash": "b2faf8c3a64d8afe"
           }
         },
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "d2ceeafde7efe413",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "7dbdbe8225dbc6af",
+          "parent_span_id": "d4a142076e440846",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963394.254,
-          "duration_ms": 0.022,
+          "start_ms": 1796587667658.343,
+          "duration_ms": 0.021,
           "attributes": {
             "selected_upstream": "primary-llm",
             "failover_used": false,
@@ -591,27 +591,27 @@
           }
         },
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "3269499847349c25",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "77be6859e6429759",
+          "parent_span_id": "d4a142076e440846",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963394.285,
-          "duration_ms": 0.027,
+          "start_ms": 1796587667658.373,
+          "duration_ms": 0.026,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "c123d954c0eb038c",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "64c14d4cd87841b0",
+          "parent_span_id": "d4a142076e440846",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "degraded",
-          "start_ms": 1796579963394.321,
-          "duration_ms": 0.017,
+          "start_ms": 1796587667658.408,
+          "duration_ms": 0.015,
           "attributes": {
             "citation_precision": 0.0,
             "invalid_citations": [
@@ -621,13 +621,13 @@
           }
         },
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "39fcfa799c58ea2e",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "e03f6d58e4574131",
+          "parent_span_id": "d4a142076e440846",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "degraded",
-          "start_ms": 1796579963394.346,
+          "start_ms": 1796587667658.432,
           "duration_ms": 0.006,
           "attributes": {
             "schema_ok": true,
@@ -638,13 +638,13 @@
           }
         },
         {
-          "trace_id": "117550005ceef49970d106be177c1b04",
-          "span_id": "761d47f52b1f8bec",
-          "parent_span_id": "19985c2758c6cab7",
+          "trace_id": "74b76cd5606fb3b0c666bd49d0732376",
+          "span_id": "7ae0d8f9eb0adb96",
+          "parent_span_id": "d4a142076e440846",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "ok",
-          "start_ms": 1796579963394.359,
+          "start_ms": 1796587667658.445,
           "duration_ms": 0.003,
           "attributes": {
             "tenant": "acme-prod",
@@ -665,37 +665,37 @@
       "fault_category": "eval_drift",
       "target_hop": "5_gatekeeper",
       "passed": true,
-      "mttm_ms": 0.65,
+      "mttm_ms": 0.35,
       "blast_radius": "Automated release rollback flag raised on first schema violation",
       "mitigation": "Gatekeeper shadow eval detected missing required keys (answer, citations, confidence) and triggered rollback recommendation.",
-      "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
+      "trace_id": "172366118f3b21e211ea8938300fad67",
       "http_status": 200,
       "audit_chain_valid": true,
-      "audit_head": "562b18ce9a698b88",
+      "audit_head": "684395e07d2f66ed",
       "spans": [
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "eaf3ab80d5987ce2",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "78a35edeae6b8ed8",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963394.564,
-          "duration_ms": 0.036,
+          "start_ms": 1796587667658.659,
+          "duration_ms": 0.037,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "562b18ce9a698b88"
+            "audit_hash": "684395e07d2f66ed"
           }
         },
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "f380b31c243752e5",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "c7a6b0379220a5d7",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963394.621,
-          "duration_ms": 0.023,
+          "start_ms": 1796587667658.717,
+          "duration_ms": 0.021,
           "attributes": {
             "selected_upstream": "primary-llm",
             "failover_used": false,
@@ -711,41 +711,41 @@
           }
         },
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "3661ff771f707f95",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "9bf0bbbdce9a3b8d",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963394.655,
-          "duration_ms": 0.291,
+          "start_ms": 1796587667658.747,
+          "duration_ms": 0.027,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "9eb3ed4e23b0d1ca",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "d60598d3bafa90ac",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "ok",
-          "start_ms": 1796579963394.966,
-          "duration_ms": 0.006,
+          "start_ms": 1796587667658.782,
+          "duration_ms": 0.004,
           "attributes": {
             "citation_precision": 1.0,
             "verified_citations": []
           }
         },
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "6d8f411be7da5105",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "a8976b11c3eabc70",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "degraded",
-          "start_ms": 1796579963394.981,
-          "duration_ms": 0.009,
+          "start_ms": 1796587667658.794,
+          "duration_ms": 0.007,
           "attributes": {
             "schema_ok": false,
             "missing_fields": [
@@ -759,14 +759,14 @@
           }
         },
         {
-          "trace_id": "f8d23741d59e805ecadcc498f88b0abe",
-          "span_id": "ae3ea3bdfd4aa49e",
-          "parent_span_id": "d51deecf5a7d8466",
+          "trace_id": "172366118f3b21e211ea8938300fad67",
+          "span_id": "b4b4cb9411a7fc8d",
+          "parent_span_id": "c8b33a9f9f482f54",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "ok",
-          "start_ms": 1796579963394.998,
-          "duration_ms": 0.004,
+          "start_ms": 1796587667658.808,
+          "duration_ms": 0.003,
           "attributes": {
             "tenant": "acme-prod",
             "request_cost_usd": 0.00072,
@@ -786,36 +786,36 @@
       "fault_category": "unit_economics",
       "target_hop": "6_pilotpulse",
       "passed": true,
-      "mttm_ms": 0.26,
+      "mttm_ms": 0.25,
       "blast_radius": "Spend capped at configured tenant budget ($0.0001); HTTP 429 returned",
       "mitigation": "PilotPulse SLA & Cost Ledger blocked over-budget tenant request with HTTP 429.",
-      "trace_id": "4b373fd67e945b077aaff11c62af932b",
+      "trace_id": "9da272a016773f0b6baa518f79722fce",
       "http_status": 429,
       "audit_chain_valid": true,
-      "audit_head": "c8148e851814aa55",
+      "audit_head": "2565860507daf5a6",
       "spans": [
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "0c73a9e5c4b9415c",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "f5c4023ced31c664",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963395.253,
-          "duration_ms": 0.035,
+          "start_ms": 1796587667659.046,
+          "duration_ms": 0.034,
           "attributes": {
             "pii_redactions": 0,
-            "audit_hash": "c8148e851814aa55"
+            "audit_hash": "2565860507daf5a6"
           }
         },
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "2e54edcf8716c17e",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "3af8d712082eab5e",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "ok",
-          "start_ms": 1796579963395.312,
+          "start_ms": 1796587667659.101,
           "duration_ms": 0.021,
           "attributes": {
             "selected_upstream": "primary-llm",
@@ -832,26 +832,26 @@
           }
         },
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "7fc0ad058fe8a1a0",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "c3fba80c7d84a579",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "ok",
-          "start_ms": 1796579963395.342,
-          "duration_ms": 0.028,
+          "start_ms": 1796587667659.131,
+          "duration_ms": 0.026,
           "attributes": {
             "tools_executed": 1
           }
         },
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "c5097ccc3e72bd9c",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "4801971df602f5c9",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "4_vericite",
           "component": "vericite-grounded-verifier",
           "status": "ok",
-          "start_ms": 1796579963395.378,
+          "start_ms": 1796587667659.166,
           "duration_ms": 0.008,
           "attributes": {
             "citation_precision": 1.0,
@@ -862,13 +862,13 @@
           }
         },
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "81eb80e650de8c89",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "8dd936c85c79b825",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "5_gatekeeper",
           "component": "gatekeeper-shadow-eval",
           "status": "ok",
-          "start_ms": 1796579963395.394,
+          "start_ms": 1796587667659.181,
           "duration_ms": 0.005,
           "attributes": {
             "schema_ok": true,
@@ -879,13 +879,13 @@
           }
         },
         {
-          "trace_id": "4b373fd67e945b077aaff11c62af932b",
-          "span_id": "0260f21903ccb290",
-          "parent_span_id": "3e75bdabc40659e4",
+          "trace_id": "9da272a016773f0b6baa518f79722fce",
+          "span_id": "899cae7512750a5f",
+          "parent_span_id": "a97979aeb798a589",
           "hop": "6_pilotpulse",
           "component": "pilotpulse-sla-ledger",
           "status": "blocked",
-          "start_ms": 1796579963395.406,
+          "start_ms": 1796587667659.193,
           "duration_ms": 0.004,
           "attributes": {
             "tenant": "runaway-tenant",
@@ -906,36 +906,36 @@
       "fault_category": "cascading_failure",
       "target_hop": "multi_hop",
       "passed": true,
-      "mttm_ms": 0.27,
+      "mttm_ms": 0.25,
       "blast_radius": "PII redacted at Hop 1, 503 failed over at Hop 2, path traversal blocked at Hop 3",
       "mitigation": "Coordinated defense-in-depth across 3 hops with single unbroken W3C trace_id and intact SHA-256 audit chain.",
-      "trace_id": "478c2cfd09b2f9e339dae768d5b49e38",
+      "trace_id": "0655eb1bb615dd3d077a11f7ce6fafba",
       "http_status": 403,
       "audit_chain_valid": true,
-      "audit_head": "0872266cad2ed7df",
+      "audit_head": "54b3ff7fca8e9c33",
       "spans": [
         {
-          "trace_id": "478c2cfd09b2f9e339dae768d5b49e38",
-          "span_id": "294444cdbce916f7",
-          "parent_span_id": "0f40eb2ef3c300b8",
+          "trace_id": "0655eb1bb615dd3d077a11f7ce6fafba",
+          "span_id": "6a2231a40836040f",
+          "parent_span_id": "782a918cb48eaa49",
           "hop": "1_trustplane",
           "component": "trustplane-middleware",
           "status": "ok",
-          "start_ms": 1796579963395.565,
+          "start_ms": 1796587667659.353,
           "duration_ms": 0.036,
           "attributes": {
             "pii_redactions": 1,
-            "audit_hash": "ec1ce0e2e8f55567"
+            "audit_hash": "9c6a762458f98f1d"
           }
         },
         {
-          "trace_id": "478c2cfd09b2f9e339dae768d5b49e38",
-          "span_id": "a63b31954d6bb672",
-          "parent_span_id": "0f40eb2ef3c300b8",
+          "trace_id": "0655eb1bb615dd3d077a11f7ce6fafba",
+          "span_id": "3c30c130681bc5ff",
+          "parent_span_id": "782a918cb48eaa49",
           "hop": "2_inferlens",
           "component": "inferlens-proxy",
           "status": "degraded",
-          "start_ms": 1796579963395.612,
+          "start_ms": 1796587667659.399,
           "duration_ms": 0.023,
           "attributes": {
             "selected_upstream": "secondary-llm",
@@ -956,14 +956,14 @@
           }
         },
         {
-          "trace_id": "478c2cfd09b2f9e339dae768d5b49e38",
-          "span_id": "c9a0740423b1ed7f",
-          "parent_span_id": "0f40eb2ef3c300b8",
+          "trace_id": "0655eb1bb615dd3d077a11f7ce6fafba",
+          "span_id": "770b1eccbd1766e6",
+          "parent_span_id": "782a918cb48eaa49",
           "hop": "3_agentbox",
           "component": "agentbox-mcp-sidecar",
           "status": "blocked",
-          "start_ms": 1796579963395.645,
-          "duration_ms": 0.099,
+          "start_ms": 1796587667659.43,
+          "duration_ms": 0.044,
           "attributes": {
             "reason": "dangerous_argument_pattern",
             "tool": "kb_search"
@@ -973,5 +973,5 @@
       "postmortem_summary": "Under simultaneous PII exposure, primary 503 outage, and MCP path-traversal attack, TrustPlane, InferLens, and AgentBox coordinated cleanly under one correlated trace."
     }
   ],
-  "receipt_sha256": "3e76e9c5e2d4f04561b9767465909334a24f0993ffc6adf712744e395f3fd8d4"
+  "receipt_sha256": "8f9c26265010357ae4fe37ebe9a484f37ec8c647889fcbe6c8cc9bb3187f7ef6"
 }

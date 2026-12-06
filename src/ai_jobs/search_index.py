@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 35,
+    "pages": 38,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -340,6 +340,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic voice-to-voice turn-taking latency simulator modeling VAD, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter, barge-in cancellation, and $/hour voice economics.",
         "href": "voice-lab.html",
         "tags": ["voice", "multimodal", "vad", "asr", "tts", "webrtc", "barge-in", "latency", "turn-taking"],
+    },
+    # New v6 Flagship Synthesis & Productization Pages (3)
+    {
+        "id": "command-center",
+        "title": "Live Telemetry Command Center",
+        "subtitle": "15 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+        "summary": "Aggregates and cryptographically verifies all 15 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+        "href": "command-center.html",
+        "tags": ["command-center", "telemetry", "merkle", "receipts", "verification", "system-map", "health"],
+    },
+    {
+        "id": "certification",
+        "title": "Staff AI Engineering Practical Capstone Exam",
+        "subtitle": "Timed 12-Challenge Exam · 6 Domains · Web Crypto SHA-256 Transcript",
+        "summary": "Timed 12-challenge practical Staff AI Engineering capstone spanning Serving Roofline, Hybrid RAG, Post-Training/KL, Red-Team Defense, P1 Incident Patching, and Canary Rollout Statistics.",
+        "href": "certification.html",
+        "tags": ["certification", "capstone", "exam", "staff", "transcript", "scorecard", "grading"],
+    },
+    {
+        "id": "api-docs",
+        "title": "API Explorer & Embeddable Profile Cards",
+        "subtitle": "OpenAPI 3.1.0 · 44 Live Routes · Try-It Console · Light/Dark SVG Cards",
+        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 44 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+        "href": "api-docs.html",
+        "tags": ["api", "openapi", "swagger", "explorer", "endpoints", "profile-card", "svg", "embed"],
     },
 )
 

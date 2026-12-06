@@ -89,9 +89,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert counts["war_room"] == 8
     assert counts["design_studio"] == 6
     assert counts["agent_dags"] == 5
-    assert counts["pages"] == 35
-    assert counts["total"] == 133
-    assert len(index["items"]) == 133
+    assert counts["pages"] == 38
+    assert counts["total"] == 136
+    assert len(index["items"]) == 136
 
     hrefs = {item["href"] for item in index["items"]}
     assert "roofline.html" in hrefs
@@ -100,6 +100,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert "posttrain-lab.html" in hrefs
     assert "rag-lab.html" in hrefs
     assert "voice-lab.html" in hrefs
+    assert "command-center.html" in hrefs
+    assert "certification.html" in hrefs
+    assert "api-docs.html" in hrefs
 
 
 def test_build_search_index_is_deterministic_and_timestamp_free() -> None:

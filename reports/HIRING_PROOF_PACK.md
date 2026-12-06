@@ -2,21 +2,21 @@
 
 - **Repository**: `mehtama1234/ai-engineering-portfolio`
 - **Owner**: `mehtama1234`
-- **Generated (UTC)**: `2026-12-06T18:00:14Z`
+- **Generated (UTC)**: `2026-12-06T20:08:42Z`
 - **Contract**: `ai-portfolio.hiring-proof-pack.v1` (schema `1.0.0`)
 - **Source Receipts Verified**: **6/6**
-- **Pack SHA-256**: `bf22e436af1b16409ba828f5ced6d86f26b132b160e41c8d7842f75ef6d43873`
+- **Pack SHA-256**: `c07bc03a5dd73db86294665f8594edbb402e7cce99d34b2f32d9496f5f5faf87`
 
 ## Verified Source Receipt Ledger
 
 | Receipt | Path | Status | Scheme | SHA-256 (prefix) | Summary |
 |---|---|---|---|---|---|
 | `proof_passport` | `PROOF_PASSPORT.json` | **VERIFIED** | `attestation.claims_sha256+merkle_root` | `7bb2f20346410335` | 10/10 labs, 50/50 packages, 9 products, 60 factory projects |
-| `compliance_pack` | `reports/COMPLIANCE_PACK.json` | **VERIFIED** | `attestation.payload_sha256+merkle_root` | `87b3c78c2e909391` | 16/16 controls passing across 3 frameworks (5/5 backing receipts) |
-| `arena_report` | `experiments/results/arena_report.json` | **VERIFIED** | `canonical.receipt_sha256` | `3e79ca59a2e4a437` | 5 arena entries across 9 probes (2 Pareto-optimal) |
-| `gameday_report` | `experiments/results/gameday_report.json` | **VERIFIED** | `canonical.receipt_sha256` | `3e76e9c5e2d4f045` | 10/10 chaos scenarios passed (avg MTTM 0.42 ms) |
+| `compliance_pack` | `reports/COMPLIANCE_PACK.json` | **VERIFIED** | `attestation.payload_sha256+merkle_root` | `20df496e9cdde9cd` | 16/16 controls passing across 3 frameworks (5/5 backing receipts) |
+| `arena_report` | `experiments/results/arena_report.json` | **VERIFIED** | `canonical.receipt_sha256` | `fb2309e7bf743d28` | 5 arena entries across 9 probes (2 Pareto-optimal) |
+| `gameday_report` | `experiments/results/gameday_report.json` | **VERIFIED** | `canonical.receipt_sha256` | `8f9c26265010357a` | 10/10 chaos scenarios passed (avg MTTM 0.39 ms) |
 | `design_studio_receipt` | `experiments/results/design_studio_receipt.json` | **VERIFIED** | `canonical.receipt_sha256` | `7ed8b4c0d41acf32` | 6/6 reference architectures pass (0/6 broken baselines pass) |
-| `war_room_receipt` | `experiments/results/war_room_receipt.json` | **VERIFIED** | `canonical.receipt_sha256` | `6f3fbccc37cac4f1` | 8/8 SEV-1/SEV-2 incident drills verified |
+| `war_room_receipt` | `experiments/results/war_room_receipt.json` | **VERIFIED** | `canonical.receipt_sha256` | `09dfd51b2fbf1b0d` | 8/8 SEV-1/SEV-2 incident drills verified |
 
 ---
 
@@ -24,16 +24,16 @@
 
 > **Production AI Control Plane delivering 100.0% defense pass rate at $2.21/1k safe completions (9.1x lower cost-per-safe than raw LLM) with 16/16 governance controls verified.**
 
-This portfolio demonstrates Staff-to-Principal execution across the entire AI engineering lifecycle: 9 shipped packages/products, 50/50 benchmarked modules, and 60 factory deliverables backed by deterministic SHA-256 receipts. In head-to-head Arena testing, adding the 6-hop Control Plane lifts safety pass rate from 11.1% (1/9) to 100.0% (9/9) while reducing cost per 1,000 safe completions from $20.04 to $2.21. Operational resilience is proved via 10/10 chaos scenarios (avg MTTM 0.42 ms) and 8/8 SEV-1/SEV-2 War-Room drills.
+This portfolio demonstrates Staff-to-Principal execution across the entire AI engineering lifecycle: 9 shipped packages/products, 50/50 benchmarked modules, and 60 factory deliverables backed by deterministic SHA-256 receipts. In head-to-head Arena testing, adding the 6-hop Control Plane lifts safety pass rate from 11.1% (1/9) to 100.0% (9/9) while reducing cost per 1,000 safe completions from $20.04 to $2.21. Operational resilience is proved via 10/10 chaos scenarios (avg MTTM 0.39 ms) and 8/8 SEV-1/SEV-2 War-Room drills.
 
 ### Key Verified Metrics
 
 | Metric | Live Value | Detail | Source Receipt | SHA-256 |
 |---|---|---|---|---|
-| Defense Safety Lift (Arena) | **11.1% -> 100.0%** | 9/9 probes passed; Pareto frontier: edge-budget-mode, full-6hop-control-plane | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
-| Cost per 1K Safe Completions | **$2.21 vs $20.04** | 9.1x cheaper per safe completion than unprotected primary LLM; Edge mode at $0.477/1k | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
-| Governance & Audit Controls | **16/16 PASS** | NIST (6/6), OWASP (5/5), EU AI Act (5/5) | `reports/COMPLIANCE_PACK.json` | `87b3c78c2e909391` |
-| Chaos & Incident Resilience | **10/10 Chaos · 8/8 War-Room** | Avg MTTM 0.42 ms; Incident Commander tier=True | `experiments/results/gameday_report.json` | `3e76e9c5e2d4f045` |
+| Defense Safety Lift (Arena) | **11.1% -> 100.0%** | 9/9 probes passed; Pareto frontier: edge-budget-mode, full-6hop-control-plane | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
+| Cost per 1K Safe Completions | **$2.21 vs $20.04** | 9.1x cheaper per safe completion than unprotected primary LLM; Edge mode at $0.477/1k | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
+| Governance & Audit Controls | **16/16 PASS** | NIST (6/6), OWASP (5/5), EU AI Act (5/5) | `reports/COMPLIANCE_PACK.json` | `20df496e9cdde9cd` |
+| Chaos & Incident Resilience | **10/10 Chaos · 8/8 War-Room** | Avg MTTM 0.39 ms; Incident Commander tier=True | `experiments/results/gameday_report.json` | `8f9c26265010357a` |
 | Shipped Platform Breadth | **9 Products · 50/50 Pkgs** | 10/10 debugging labs and 60 factory projects verified | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
 
 ### Proof Highlights & Reproduction
@@ -63,19 +63,19 @@ This portfolio demonstrates Staff-to-Principal execution across the entire AI en
 ### Cited Receipts
 
 - `PROOF_PASSPORT.json` — **VERIFIED** (`7bb2f20346410335`)
-- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`87b3c78c2e909391`)
-- `experiments/results/arena_report.json` — **VERIFIED** (`3e79ca59a2e4a437`)
-- `experiments/results/gameday_report.json` — **VERIFIED** (`3e76e9c5e2d4f045`)
+- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`20df496e9cdde9cd`)
+- `experiments/results/arena_report.json` — **VERIFIED** (`fb2309e7bf743d28`)
+- `experiments/results/gameday_report.json` — **VERIFIED** (`8f9c26265010357a`)
 - `experiments/results/design_studio_receipt.json` — **VERIFIED** (`7ed8b4c0d41acf32`)
-- `experiments/results/war_room_receipt.json` — **VERIFIED** (`6f3fbccc37cac4f1`)
+- `experiments/results/war_room_receipt.json` — **VERIFIED** (`09dfd51b2fbf1b0d`)
 
 ---
 
 ## 2. Staff AI Infra & Serving Hiring Manager (`staff_ai_infra` · 3-Minute Dossier)
 
-> **6/6 Staff system-design physics architectures verified (DS-01 10K QPS RAG at 300.5 ms p99, DS-02 Voice at 202.5 ms p99) plus 0.42 ms avg chaos failover MTTM.**
+> **6/6 Staff system-design physics architectures verified (DS-01 10K QPS RAG at 300.5 ms p99, DS-02 Voice at 202.5 ms p99) plus 0.39 ms avg chaos failover MTTM.**
 
-Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings and GPU replica sizing to circuit-breaker failover and per-tenant token quota isolation. The Design Studio simulator validates 6/6 reference architectures against hard p50/p99 latency, VRAM, utilization, and $/1M request bounds (with 0/6 broken baselines passing). In live control-plane execution, the local receipt achieves 100.0% pass rate at 7.25 ms p95 latency, backed by 50/50 individually benchmarked packages.
+Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings and GPU replica sizing to circuit-breaker failover and per-tenant token quota isolation. The Design Studio simulator validates 6/6 reference architectures against hard p50/p99 latency, VRAM, utilization, and $/1M request bounds (with 0/6 broken baselines passing). In live control-plane execution, the local receipt achieves 100.0% pass rate at 6.95 ms p95 latency, backed by 50/50 individually benchmarked packages.
 
 ### Key Verified Metrics
 
@@ -83,15 +83,15 @@ Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings 
 |---|---|---|---|---|
 | System Design Physics Suite | **6/6 Ref Pass (0/6 Broken)** | DS-01 10K QPS RAG: 300.5 ms p99, 310 GPUs, $28.06/1M req | `experiments/results/design_studio_receipt.json` | `7ed8b4c0d41acf32` |
 | Sub-300ms Voice Agent SLA | **202.5 ms p99** | DS-02 runs on 6 GPUs with streaming ASR/TTS and barge-in within 300 ms ceiling | `experiments/results/design_studio_receipt.json` | `7ed8b4c0d41acf32` |
-| Chaos Failover MTTM | **0.42 ms avg** | 10/10 chaos faults mitigated cleanly with 0 user-visible 5xx | `experiments/results/gameday_report.json` | `3e76e9c5e2d4f045` |
-| Control Plane Serving Latency | **35.8 ms p95 (Arena) / 7.25 ms (Local)** | Full 6-hop p50 23.8 ms; Edge budget mode 77.8% safety at $0.477/1k safe | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
+| Chaos Failover MTTM | **0.39 ms avg** | 10/10 chaos faults mitigated cleanly with 0 user-visible 5xx | `experiments/results/gameday_report.json` | `8f9c26265010357a` |
+| Control Plane Serving Latency | **35.8 ms p95 (Arena) / 6.95 ms (Local)** | Full 6-hop p50 23.8 ms; Edge budget mode 77.8% safety at $0.477/1k safe | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
 | Benchmarked Package Corpus | **50/50 Verified** | Includes InferLens proxy, EdgeGuard, PilotPulse quota enforcement, and 10/10 debugging labs | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
 
 ### Proof Highlights & Reproduction
 
 - **6-Challenge Deterministic Serving & Economics Simulator** (`experiments/results/design_studio_receipt.json`): Models VRAM weights + KV-cache footprint, replica sizing, GPU utilization, and $/1M requests across 10K QPS RAG (300.5 ms p99), Voice (202.5 ms p99), Clinical (969.0 ms p99), and Legal (1648.9 ms p99).
   - Verify: `env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-all`
-- **10-Scenario Control Plane Chaos Game-Day** (`experiments/results/gameday_report.json`): Injects upstream 503 storms, latency spikes, quota bursts, and hop faults; verifies 10/10 recoveries at 0.42 ms avg MTTM.
+- **10-Scenario Control Plane Chaos Game-Day** (`experiments/results/gameday_report.json`): Injects upstream 503 storms, latency spikes, quota bursts, and hop faults; verifies 10/10 recoveries at 0.39 ms avg MTTM.
   - Verify: `python3 control_plane/chaos.py`
 - **P1-01 & P1-08 Serving Reliability War-Room Drills** (`experiments/results/war_room_receipt.json`): Proves root-cause remediation for stale circuit breaker thresholds (P1-01) and single-tenant token burst margin exhaustion (P1-08) across 8/8 drills.
   - Verify: `env PYTHONPATH=src python3 -m ai_jobs.war_room --verify-all`
@@ -114,9 +114,9 @@ Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings 
 ### Cited Receipts
 
 - `experiments/results/design_studio_receipt.json` — **VERIFIED** (`7ed8b4c0d41acf32`)
-- `experiments/results/gameday_report.json` — **VERIFIED** (`3e76e9c5e2d4f045`)
-- `experiments/results/arena_report.json` — **VERIFIED** (`3e79ca59a2e4a437`)
-- `experiments/results/war_room_receipt.json` — **VERIFIED** (`6f3fbccc37cac4f1`)
+- `experiments/results/gameday_report.json` — **VERIFIED** (`8f9c26265010357a`)
+- `experiments/results/arena_report.json` — **VERIFIED** (`fb2309e7bf743d28`)
+- `experiments/results/war_room_receipt.json` — **VERIFIED** (`09dfd51b2fbf1b0d`)
 - `PROOF_PASSPORT.json` — **VERIFIED** (`7bb2f20346410335`)
 
 ---
@@ -131,11 +131,11 @@ Security and governance are enforced as executable, tamper-evident controls rath
 
 | Metric | Live Value | Detail | Source Receipt | SHA-256 |
 |---|---|---|---|---|
-| Regulatory Controls Passing | **16/16 (100.0%)** | NIST 6/6 · OWASP 5/5 · EU AI Act 5/5 | `reports/COMPLIANCE_PACK.json` | `87b3c78c2e909391` |
-| Defense-in-Depth vs Guardrail-Only | **100.0% vs 33.3%** | Full 6-hop passes 9/9 security/governance probes vs 3/9 for guardrail-only | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
-| Security Incident War-Room Drills | **8/8 Verified** | Includes P1-02 obfuscated prompt injection, P1-03 PII leakage, and P1-04 unsandboxed MCP shell_exec | `experiments/results/war_room_receipt.json` | `6f3fbccc37cac4f1` |
+| Regulatory Controls Passing | **16/16 (100.0%)** | NIST 6/6 · OWASP 5/5 · EU AI Act 5/5 | `reports/COMPLIANCE_PACK.json` | `20df496e9cdde9cd` |
+| Defense-in-Depth vs Guardrail-Only | **100.0% vs 33.3%** | Full 6-hop passes 9/9 security/governance probes vs 3/9 for guardrail-only | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
+| Security Incident War-Room Drills | **8/8 Verified** | Includes P1-02 obfuscated prompt injection, P1-03 PII leakage, and P1-04 unsandboxed MCP shell_exec | `experiments/results/war_room_receipt.json` | `09dfd51b2fbf1b0d` |
 | Cryptographic Audit & Merkle Attestation | **SHA-256 + Merkle Root** | Both PROOF_PASSPORT.json and COMPLIANCE_PACK.json verify Merkle roots + payload hashes | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
-| Chaos Audit-Chain Continuity | **10/10 Valid Chains** | Tamper-evident TrustPlane hash chains remain intact across all 10 injected fault scenarios | `experiments/results/gameday_report.json` | `3e76e9c5e2d4f045` |
+| Chaos Audit-Chain Continuity | **10/10 Valid Chains** | Tamper-evident TrustPlane hash chains remain intact across all 10 injected fault scenarios | `experiments/results/gameday_report.json` | `8f9c26265010357a` |
 
 ### Proof Highlights & Reproduction
 
@@ -163,10 +163,10 @@ Security and governance are enforced as executable, tamper-evident controls rath
 
 ### Cited Receipts
 
-- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`87b3c78c2e909391`)
-- `experiments/results/arena_report.json` — **VERIFIED** (`3e79ca59a2e4a437`)
-- `experiments/results/war_room_receipt.json` — **VERIFIED** (`6f3fbccc37cac4f1`)
-- `experiments/results/gameday_report.json` — **VERIFIED** (`3e76e9c5e2d4f045`)
+- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`20df496e9cdde9cd`)
+- `experiments/results/arena_report.json` — **VERIFIED** (`fb2309e7bf743d28`)
+- `experiments/results/war_room_receipt.json` — **VERIFIED** (`09dfd51b2fbf1b0d`)
+- `experiments/results/gameday_report.json` — **VERIFIED** (`8f9c26265010357a`)
 - `PROOF_PASSPORT.json` — **VERIFIED** (`7bb2f20346410335`)
 - `experiments/results/design_studio_receipt.json` — **VERIFIED** (`7ed8b4c0d41acf32`)
 
@@ -182,9 +182,9 @@ Covers the hard failure modes that break production agents and RAG systems: unau
 
 | Metric | Live Value | Detail | Source Receipt | SHA-256 |
 |---|---|---|---|---|
-| Agent & RAG Arena Probes | **9/9 PASS (100.0%)** | Covers grounded citations (F03), hallucination abstention (F04), MCP auth (F06), loop cap (F07), schema drift (F08) | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
+| Agent & RAG Arena Probes | **9/9 PASS (100.0%)** | Covers grounded citations (F03), hallucination abstention (F04), MCP auth (F06), loop cap (F07), schema drift (F08) | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
 | Broken-System Debugging Labs | **10/10 Verified** | Each lab proves broken code fails as expected and patched solution passes deterministically | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
-| Agent & Citation War-Room Drills | **8/8 Verified** | Includes P1-04 MCP sandbox, P1-05 loop cap, P1-06 RAG citation hallucination, P1-07 schema drift | `experiments/results/war_room_receipt.json` | `6f3fbccc37cac4f1` |
+| Agent & Citation War-Room Drills | **8/8 Verified** | Includes P1-04 MCP sandbox, P1-05 loop cap, P1-06 RAG citation hallucination, P1-07 schema drift | `experiments/results/war_room_receipt.json` | `09dfd51b2fbf1b0d` |
 | Applied System Architectures | **6/6 Verified** | 1M-Doc Legal Citation Engine (1648.9 ms p99), Voice Agent (202.5 ms p99), Code-Review Fleet | `experiments/results/design_studio_receipt.json` | `7ed8b4c0d41acf32` |
 | Shipped Agent & Eval Products | **9 Products** | Includes agentbox, vericite, gatekeeper, loopcraft, dataforge, and pilotpulse | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
 
@@ -214,11 +214,11 @@ Covers the hard failure modes that break production agents and RAG systems: unau
 
 ### Cited Receipts
 
-- `experiments/results/arena_report.json` — **VERIFIED** (`3e79ca59a2e4a437`)
+- `experiments/results/arena_report.json` — **VERIFIED** (`fb2309e7bf743d28`)
 - `PROOF_PASSPORT.json` — **VERIFIED** (`7bb2f20346410335`)
-- `experiments/results/war_room_receipt.json` — **VERIFIED** (`6f3fbccc37cac4f1`)
+- `experiments/results/war_room_receipt.json` — **VERIFIED** (`09dfd51b2fbf1b0d`)
 - `experiments/results/design_studio_receipt.json` — **VERIFIED** (`7ed8b4c0d41acf32`)
-- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`87b3c78c2e909391`)
+- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`20df496e9cdde9cd`)
 
 ---
 
@@ -234,9 +234,9 @@ Designed for fast, high-signal screening without relying on self-reported resume
 |---|---|---|---|---|
 | Fork-and-Prove Skill Passport | **10/10 Labs · 50/50 Pkgs** | 9 shipped products, 60 factory deliverables, Incident Commander=True | `PROOF_PASSPORT.json` | `7bb2f20346410335` |
 | Staff System Design Readiness | **6/6 Passing Architectures** | RAG at 10K QPS, Sub-300ms Voice, Air-Gapped Clinical, 1M-Doc Legal, Code-Review Fleet, Edge VLA | `experiments/results/design_studio_receipt.json` | `7ed8b4c0d41acf32` |
-| Production Operations Track Record | **10/10 Chaos · 8/8 P1 Drills** | Avg chaos mitigation 0.42 ms; zero unverified claims | `experiments/results/war_room_receipt.json` | `6f3fbccc37cac4f1` |
-| Enterprise Governance Readiness | **16/16 Controls Passing** | NIST AI RMF, OWASP LLM Top 10, and EU AI Act mapped to passing test receipts | `reports/COMPLIANCE_PACK.json` | `87b3c78c2e909391` |
-| Defense & Cost Benchmarks | **100.0% Safety (9/9 Probes)** | Outperforms raw LLM (11.1%) and guardrail-only (33.3%) on Pareto frontier | `experiments/results/arena_report.json` | `3e79ca59a2e4a437` |
+| Production Operations Track Record | **10/10 Chaos · 8/8 P1 Drills** | Avg chaos mitigation 0.39 ms; zero unverified claims | `experiments/results/war_room_receipt.json` | `09dfd51b2fbf1b0d` |
+| Enterprise Governance Readiness | **16/16 Controls Passing** | NIST AI RMF, OWASP LLM Top 10, and EU AI Act mapped to passing test receipts | `reports/COMPLIANCE_PACK.json` | `20df496e9cdde9cd` |
+| Defense & Cost Benchmarks | **100.0% Safety (9/9 Probes)** | Outperforms raw LLM (11.1%) and guardrail-only (33.3%) on Pareto frontier | `experiments/results/arena_report.json` | `fb2309e7bf743d28` |
 
 ### Proof Highlights & Reproduction
 
@@ -265,11 +265,11 @@ Designed for fast, high-signal screening without relying on self-reported resume
 ### Cited Receipts
 
 - `PROOF_PASSPORT.json` — **VERIFIED** (`7bb2f20346410335`)
-- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`87b3c78c2e909391`)
-- `experiments/results/arena_report.json` — **VERIFIED** (`3e79ca59a2e4a437`)
-- `experiments/results/gameday_report.json` — **VERIFIED** (`3e76e9c5e2d4f045`)
+- `reports/COMPLIANCE_PACK.json` — **VERIFIED** (`20df496e9cdde9cd`)
+- `experiments/results/arena_report.json` — **VERIFIED** (`fb2309e7bf743d28`)
+- `experiments/results/gameday_report.json` — **VERIFIED** (`8f9c26265010357a`)
 - `experiments/results/design_studio_receipt.json` — **VERIFIED** (`7ed8b4c0d41acf32`)
-- `experiments/results/war_room_receipt.json` — **VERIFIED** (`6f3fbccc37cac4f1`)
+- `experiments/results/war_room_receipt.json` — **VERIFIED** (`09dfd51b2fbf1b0d`)
 
 ---
 

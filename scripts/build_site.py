@@ -19,6 +19,13 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from ai_jobs.certification_exam import (
+    load_or_run_receipt as load_or_run_certification_receipt,
+)
+from ai_jobs.command_center import (
+    load_or_build_snapshot as load_or_build_command_center_snapshot,
+)
+from ai_jobs.openapi_gen import build_openapi_spec, write_openapi_and_cards
 from ai_jobs.posttrain_lab import load_or_run_receipt as load_or_run_posttrain_receipt
 from ai_jobs.rag_lab import load_or_run_receipt as load_or_run_rag_lab_receipt
 from ai_jobs.rollout_lab import load_or_run_ledger
@@ -27,9 +34,12 @@ from ai_jobs.search_index import write_search_index
 from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
+from scripts.api_docs_page import build_api_docs_html
 from scripts.arena_page import build_arena_html
 from scripts.briefings_page import build_briefings_html
 from scripts.career_os_page import build_career_os_html
+from scripts.certification_page import build_certification_html
+from scripts.command_center_page import build_command_center_html
 from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
 from scripts.design_studio_page import build_design_studio_html
@@ -77,6 +87,8 @@ ROLLOUT_LEDGER = REPO_ROOT / "experiments/results/rollout_ledger.json"
 POSTTRAIN_RECEIPT = REPO_ROOT / "experiments/results/posttrain_receipt.json"
 RAG_LAB_RECEIPT = REPO_ROOT / "experiments/results/rag_lab_receipt.json"
 VOICE_LAB_RECEIPT = REPO_ROOT / "experiments/results/voice_lab_receipt.json"
+COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
+CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -95,54 +107,93 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
-    primary_nav_items = [
-        ("index.html", "Start", "start"),
-        ("control-plane.html", "Control Plane", "control-plane"),
-        ("posttrain-lab.html", "Post-Train", "posttrain-lab"),
-        ("rag-lab.html", "RAG Lab", "rag-lab"),
-        ("voice-lab.html", "Voice Lab", "voice-lab"),
-        ("roofline.html", "Roofline", "roofline"),
-        ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
-        ("quickstart.html", "Quickstart", "quickstart"),
+    nav_groups: list[tuple[str, str, bool, list[tuple[str, str, str]]]] = [
+        (
+            "start",
+            "Start",
+            False,
+            [
+                ("index.html", "Home", "start"),
+                ("command-center.html", "Command Center", "command-center"),
+                ("quickstart.html", "Quickstart", "quickstart"),
+                ("showcase.html", "Showcase", "showcase"),
+                ("chapter-01.html", "Chapters", "chapters"),
+                ("deep-reads.html", "Deep Reads", "deep"),
+                ("bridge.html", "Market Bridge", "bridge"),
+            ],
+        ),
+        (
+            "systems",
+            "Systems",
+            False,
+            [
+                ("control-plane.html", "Control Plane", "control-plane"),
+                ("architecture.html", "Architecture", "architecture"),
+                ("products.html", "Products", "products"),
+                ("packages.html", "Packages", "packages"),
+                ("workbench.html", "Workbench", "workbench"),
+                ("api-docs.html", "API Explorer", "api-docs"),
+                ("themes.html", "Themes", "themes"),
+            ],
+        ),
+        (
+            "labs",
+            "Labs",
+            False,
+            [
+                ("roofline.html", "Roofline", "roofline"),
+                ("posttrain-lab.html", "Post-Train", "posttrain-lab"),
+                ("rag-lab.html", "RAG Lab", "rag-lab"),
+                ("voice-lab.html", "Voice Lab", "voice-lab"),
+                ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
+                ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
+                ("lab-studio.html", "Lab Studio", "lab-studio"),
+                ("sandbox.html", "Sandbox", "sandbox"),
+                ("design-studio.html", "Design Studio", "design-studio"),
+            ],
+        ),
+        (
+            "security",
+            "Security",
+            True,
+            [
+                ("redteam.html", "Red-Team", "redteam"),
+                ("war-room.html", "War Room", "war-room"),
+                ("arena.html", "Arena", "arena"),
+                ("compliance.html", "Compliance", "compliance"),
+                ("leaderboard.html", "Leaderboard", "leaderboard"),
+                ("ledger.html", "Ledger", "ledger"),
+            ],
+        ),
+        (
+            "career",
+            "Career",
+            True,
+            [
+                ("certification.html", "Capstone Exam", "certification"),
+                ("briefings.html", "Briefings", "briefings"),
+                ("career-os.html", "Career OS", "career-os"),
+                ("passport.html", "Passport", "passport"),
+                ("interview.html", "Interview", "interview"),
+                ("pulse.html", "Pulse", "pulse"),
+            ],
+        ),
     ]
-    more_nav_items = [
-        ("redteam.html", "Red-Team", "redteam"),
-        ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
-        ("arena.html", "Arena", "arena"),
-        ("briefings.html", "Briefings", "briefings"),
-        ("design-studio.html", "Design Studio", "design-studio"),
-        ("compliance.html", "Compliance", "compliance"),
-        ("war-room.html", "War Room", "war-room"),
-        ("career-os.html", "Career OS", "career-os"),
-        ("lab-studio.html", "Lab Studio", "lab-studio"),
-        ("products.html", "Products", "products"),
-        ("sandbox.html", "Sandbox", "sandbox"),
-        ("leaderboard.html", "Leaderboard", "leaderboard"),
-        ("passport.html", "Passport", "passport"),
-        ("workbench.html", "Workbench", "workbench"),
-        ("interview.html", "Interview", "interview"),
-        ("chapter-01.html", "Chapters", "chapters"),
-        ("packages.html", "Packages", "packages"),
-        ("pulse.html", "Pulse", "pulse"),
-        ("architecture.html", "Architecture", "architecture"),
-        ("ledger.html", "Ledger", "ledger"),
-    ]
-    more_active = any(key == active for _, _, key in more_nav_items)
-    primary_html = "".join(
-        f'<a href="{href}" class="sd-nav__a{" is-on" if key == active else ""}">{label}</a>'
-        for href, label, key in primary_nav_items
-    )
-    more_html = "".join(
-        f'<a href="{href}" class="sd-more__a{" is-on" if key == active else ""}">{label}</a>'
-        for href, label, key in more_nav_items
-    )
-    nav_html = (
-        f"{primary_html}"
-        f'<details class="sd-more">'
-        f'<summary class="sd-more__sum{" is-on" if more_active else ""}">More &#9662;</summary>'
-        f'<div class="sd-more__menu">{more_html}</div>'
-        f"</details>"
-    )
+    group_chunks: list[str] = []
+    for group_id, group_label, align_right, items in nav_groups:
+        group_active = any(key == active for _, _, key in items)
+        links_html = "".join(
+            f'<a href="{href}" class="sd-more__a{" is-on" if key == active else ""}">{label}</a>'
+            for href, label, key in items
+        )
+        align_attr = ' data-align="right"' if align_right else ""
+        group_chunks.append(
+            f'<details class="sd-more" name="sd-nav-group" data-nav-group="{group_id}"{align_attr}>'
+            f'<summary class="sd-more__sum{" is-on" if group_active else ""}">{group_label} &#9662;</summary>'
+            f'<div class="sd-more__menu" role="menu">{links_html}</div>'
+            f"</details>"
+        )
+    nav_html = "".join(group_chunks)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -156,7 +207,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
   <link rel="stylesheet" href="reader.css">
   <style>
     .sd-bar {{ position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }}
-    .sd-bar__in {{ max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
+    .sd-bar__in {{ position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
     .sd-brand {{ font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }}
     .sd-nav {{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }}
     .sd-nav__a {{ font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }}
@@ -164,10 +215,11 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     .sd-more {{ position:relative; }}
     .sd-more__sum {{ list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }}
     .sd-more__sum::-webkit-details-marker {{ display:none; }}
-    .sd-more__sum:hover, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum {{ color:var(--ink); border-bottom-color:var(--rust); }}
-    .sd-more__menu {{ position:absolute; right:0; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }}
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum {{ color:var(--ink); border-bottom-color:var(--rust); outline:none; }}
+    .sd-more__menu {{ position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }}
+    .sd-more[data-align="right"] > .sd-more__menu {{ right:0; left:auto; }}
     .sd-more__a {{ display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }}
-    .sd-more__a:hover, .sd-more__a.is-on {{ background:var(--sand); color:var(--ink); }}
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on {{ background:var(--sand); color:var(--ink); outline:none; }}
     .sd-more__a.is-on {{ border-left:3px solid var(--rust); padding-left:7px; }}
     .sd-search-btn {{ display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }}
     .sd-search-btn:hover, .sd-search-btn:focus-visible {{ background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }}
@@ -211,7 +263,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     }}
     @media (max-width:640px) {{
       .sd-more {{ position:static; }}
-      .sd-more__menu {{ left:12px; right:12px; top:calc(100% + 4px); max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }}
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu {{ left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }}
     }}
     {extra_style}
   </style>
@@ -775,6 +827,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     voice_lab_data = load_json(VOICE_LAB_RECEIPT, None) or load_or_run_voice_lab_receipt()
     (SITE_DIR / "voice-lab.html").write_text(
         build_voice_lab_html(page_shell, receipt=voice_lab_data),
+        encoding="utf-8",
+    )
+    command_center_data = load_json(COMMAND_CENTER_SNAPSHOT, None) or load_or_build_command_center_snapshot()
+    (SITE_DIR / "command-center.html").write_text(
+        build_command_center_html(page_shell, snapshot=command_center_data),
+        encoding="utf-8",
+    )
+    certification_data = load_json(CERTIFICATION_RECEIPT, None) or load_or_run_certification_receipt()
+    (SITE_DIR / "certification.html").write_text(
+        build_certification_html(page_shell, receipt=certification_data),
+        encoding="utf-8",
+    )
+    write_openapi_and_cards(root=REPO_ROOT)
+    (SITE_DIR / "api-docs.html").write_text(
+        build_api_docs_html(page_shell, spec=build_openapi_spec(REPO_ROOT), root=REPO_ROOT),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

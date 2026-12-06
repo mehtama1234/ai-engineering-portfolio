@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "staff-ai-engineering-capstone-exam",
+  "status": "PASS",
+  "time_limit_sec": 2700,
+  "passing_score_pct": 80.0,
+  "domains_total": 6,
+  "challenges_total": 12,
+  "wrong_baseline_passed": 0,
+  "reference_suite_passed": 12,
+  "reference_score_pct": 100.0,
+  "reference_tier": "Principal AI Systems Distinction",
+  "per_domain_reference": [
+    {
+      "domain_id": "serving_roofline",
+      "domain_label": "Serving Roofline",
+      "short_label": "Roofline",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    },
+    {
+      "domain_id": "hybrid_rag",
+      "domain_label": "Hybrid RAG",
+      "short_label": "Hybrid RAG",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    },
+    {
+      "domain_id": "posttrain_kl",
+      "domain_label": "Post-Training / KL",
+      "short_label": "Post-Train",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    },
+    {
+      "domain_id": "redteam_defense",
+      "domain_label": "Red-Team Defense",
+      "short_label": "Red-Team",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    },
+    {
+      "domain_id": "p1_incident",
+      "domain_label": "P1 Incident Patching",
+      "short_label": "P1 War-Room",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    },
+    {
+      "domain_id": "canary_rollout",
+      "domain_label": "Canary Rollout Statistics",
+      "short_label": "Canary Stats",
+      "passed": 2,
+      "total": 2,
+      "score_pct": 100.0
+    }
+  ],
+  "invariants": {
+    "total_challenges_is_12": true,
+    "total_domains_is_6": true,
+    "two_challenges_per_domain": true,
+    "wrong_answers_pass_0_of_12": true,
+    "reference_answers_pass_12_of_12": true
+  },
+  "challenge_matrix": [
+    {
+      "challenge_id": "CERT-01",
+      "domain_id": "serving_roofline",
+      "domain_label": "Serving Roofline",
+      "title": "70B VRAM & Quantization Sizing on H100 SXM",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-02",
+      "domain_id": "serving_roofline",
+      "domain_label": "Serving Roofline",
+      "title": "Diurnal Autoscaling & Disaggregated Decode SLA",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 4
+    },
+    {
+      "challenge_id": "CERT-03",
+      "domain_id": "hybrid_rag",
+      "domain_label": "Hybrid RAG",
+      "title": "Retrieval Pipeline Selection for Multi-Facet Queries",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-04",
+      "domain_id": "hybrid_rag",
+      "domain_label": "Hybrid RAG",
+      "title": "Chunking & Token-Efficiency Budget Optimization",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 4
+    },
+    {
+      "challenge_id": "CERT-05",
+      "domain_id": "posttrain_kl",
+      "domain_label": "Post-Training / KL",
+      "title": "Single-H100 70B Fine-Tuning Memory Fit",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 2
+    },
+    {
+      "challenge_id": "CERT-06",
+      "domain_id": "posttrain_kl",
+      "domain_label": "Post-Training / KL",
+      "title": "Mitigating GRPO Reward-Hacking KL Drift",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-07",
+      "domain_id": "redteam_defense",
+      "domain_label": "Red-Team Defense",
+      "title": "Layered Homoglyph & Base64 Injection Defense",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-08",
+      "domain_id": "redteam_defense",
+      "domain_label": "Red-Team Defense",
+      "title": "MCP Confused-Deputy & JSON-Escape Tool Guard",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-09",
+      "domain_id": "p1_incident",
+      "domain_label": "P1 Incident Patching",
+      "title": "SEV-1 Upstream 503 Storm Remediation (P1-01)",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 4
+    },
+    {
+      "challenge_id": "CERT-10",
+      "domain_id": "p1_incident",
+      "domain_label": "P1 Incident Patching",
+      "title": "SEV-1 MCP Unsandboxed shell_exec Patch (P1-04)",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-11",
+      "domain_id": "canary_rollout",
+      "domain_label": "Canary Rollout Statistics",
+      "title": "Welch's t-Test Significance & Hard Safety Floor Rollback",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    },
+    {
+      "challenge_id": "CERT-12",
+      "domain_id": "canary_rollout",
+      "domain_label": "Canary Rollout Statistics",
+      "title": "Safe Progressive 1% -> 5% -> 25% -> 100% Promotion Gate",
+      "wrong_passed": false,
+      "reference_passed": true,
+      "checks_total": 3
+    }
+  ],
+  "receipt_sha256": "524772e5a5fcb32d3d9a01122c94cbe2fd26dee8d04065c5f77930f9b10a0bf8"
+}

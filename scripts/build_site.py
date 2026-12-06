@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build the Sense-to-Silicon Signal Desk editorial site in site/.
 
 Uses only local vendored assets under site/kit/ + site/reader.css (zero CDN,
@@ -21,7 +20,9 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
+from scripts.agent_debugger_page import build_agent_debugger_html
 from scripts.arena_page import build_arena_html
+from scripts.briefings_page import build_briefings_html
 from scripts.career_os_page import build_career_os_html
 from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
@@ -33,6 +34,7 @@ from scripts.horizon_pages import (
 )
 from scripts.lab_studio_page import build_lab_studio_html
 from scripts.product_pages import build_products_html
+from scripts.redteam_page import build_redteam_html
 from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
     build_architecture_html,
@@ -55,6 +57,9 @@ EMPIRICAL_PATH = REPO_ROOT / "experiments/runs/local_control_plane_receipt.json"
 ARENA_REPORT = REPO_ROOT / "experiments/results/arena_report.json"
 DESIGN_STUDIO_RECEIPT = REPO_ROOT / "experiments/results/design_studio_receipt.json"
 COMPLIANCE_PACK = REPO_ROOT / "reports/COMPLIANCE_PACK.json"
+REDTEAM_REPORT = REPO_ROOT / "experiments/results/redteam_report.json"
+AGENT_DEBUGGER_RECEIPT = REPO_ROOT / "experiments/results/agent_debugger_receipt.json"
+HIRING_PROOF_PACK = REPO_ROOT / "reports/hiring_proof_pack.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -73,13 +78,18 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
-    nav_items = [
+    primary_nav_items = [
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
+        ("redteam.html", "Red-Team", "redteam"),
+        ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
+        ("briefings.html", "Briefings", "briefings"),
         ("arena.html", "Arena", "arena"),
         ("design-studio.html", "Design Studio", "design-studio"),
         ("compliance.html", "Compliance", "compliance"),
         ("war-room.html", "War Room", "war-room"),
+    ]
+    more_nav_items = [
         ("career-os.html", "Career OS", "career-os"),
         ("lab-studio.html", "Lab Studio", "lab-studio"),
         ("products.html", "Products", "products"),
@@ -94,9 +104,21 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
         ("architecture.html", "Architecture", "architecture"),
         ("ledger.html", "Ledger", "ledger"),
     ]
-    nav_html = "".join(
+    more_active = any(key == active for _, _, key in more_nav_items)
+    primary_html = "".join(
         f'<a href="{href}" class="sd-nav__a{" is-on" if key == active else ""}">{label}</a>'
-        for href, label, key in nav_items
+        for href, label, key in primary_nav_items
+    )
+    more_html = "".join(
+        f'<a href="{href}" class="sd-more__a{" is-on" if key == active else ""}">{label}</a>'
+        for href, label, key in more_nav_items
+    )
+    nav_html = (
+        f"{primary_html}"
+        f'<details class="sd-more">'
+        f'<summary class="sd-more__sum{" is-on" if more_active else ""}">More &#9662;</summary>'
+        f'<div class="sd-more__menu">{more_html}</div>'
+        f"</details>"
     )
     return f"""<!doctype html>
 <html lang="en">
@@ -114,8 +136,18 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     .sd-bar__in {{ max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
     .sd-brand {{ font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }}
     .sd-nav {{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }}
-    .sd-nav__a {{ font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }}
+    .sd-nav__a {{ font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }}
     .sd-nav__a:hover, .sd-nav__a.is-on {{ color:var(--ink); border-bottom-color:var(--rust); }}
+    .sd-more {{ position:relative; }}
+    .sd-more__sum {{ list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }}
+    .sd-more__sum::-webkit-details-marker {{ display:none; }}
+    .sd-more__sum:hover, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum {{ color:var(--ink); border-bottom-color:var(--rust); }}
+    .sd-more__menu {{ position:absolute; right:0; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }}
+    .sd-more__a {{ display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }}
+    .sd-more__a:hover, .sd-more__a.is-on {{ background:var(--sand); color:var(--ink); }}
+    .sd-more__a.is-on {{ border-left:3px solid var(--rust); padding-left:7px; }}
+    .sd-bar .ck-theme {{ color:var(--ink); border-color:var(--line-strong); background:transparent; }}
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible {{ background:var(--sand); border-color:var(--rust); color:var(--ink); }}
     .sd-wrap {{ max-width:1160px; margin:0 auto; padding:28px 20px 56px; }}
     .sd-hero {{ background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }}
     .sd-hero__in {{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }}
@@ -150,6 +182,10 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     @media (max-width:820px) {{
       .sd-hero__in {{ grid-template-columns:1fr; }}
       .vs-grid {{ grid-template-columns:1fr; }}
+    }}
+    @media (max-width:640px) {{
+      .sd-more {{ position:static; }}
+      .sd-more__menu {{ left:12px; right:12px; top:calc(100% + 4px); max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }}
     }}
     {extra_style}
   </style>
@@ -663,6 +699,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     compliance_data = load_json(COMPLIANCE_PACK, None)
     (SITE_DIR / "compliance.html").write_text(
         build_compliance_html(page_shell, pack=compliance_data),
+        encoding="utf-8",
+    )
+    redteam_data = load_json(REDTEAM_REPORT, None)
+    (SITE_DIR / "redteam.html").write_text(
+        build_redteam_html(page_shell, report=redteam_data),
+        encoding="utf-8",
+    )
+    agent_debugger_data = load_json(AGENT_DEBUGGER_RECEIPT, None)
+    (SITE_DIR / "agent-debugger.html").write_text(
+        build_agent_debugger_html(page_shell, receipt=agent_debugger_data),
+        encoding="utf-8",
+    )
+    briefings_data = load_json(HIRING_PROOF_PACK, None)
+    (SITE_DIR / "briefings.html").write_text(
+        build_briefings_html(page_shell, pack=briefings_data),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

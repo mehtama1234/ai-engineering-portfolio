@@ -261,6 +261,11 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/design-studio/challenges",
                         "/api/design-studio/grade",
                         "/api/compliance/pack",
+                        "/api/redteam/report",
+                        "/api/redteam/probe",
+                        "/api/agent-debugger/workflows",
+                        "/api/agent-debugger/replay",
+                        "/api/briefings/pack",
                     ],
                 },
             )
@@ -326,11 +331,32 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     ok, _ = verify_compliance_pack(loaded)
                     if ok:
                         pack = loaded
-                except Exception:
+                except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
                     pack = None
             if pack is None:
                 pack = build_compliance_pack(write_path=None)
             self._send_json(200, pack)
+            return
+        if path == "/api/redteam/report":
+            from ai_jobs.redteam_lab import load_or_run_redteam_report
+
+            self._send_json(200, load_or_run_redteam_report())
+            return
+        if path == "/api/agent-debugger/workflows":
+            from ai_jobs.agent_debugger import list_workflows, load_or_run_receipt
+
+            self._send_json(
+                200,
+                {
+                    "workflows": list_workflows(),
+                    "receipt": load_or_run_receipt(),
+                },
+            )
+            return
+        if path == "/api/briefings/pack":
+            from ai_jobs.briefings import load_or_build_hiring_proof_pack
+
+            self._send_json(200, load_or_build_hiring_proof_pack())
             return
         super().do_GET()
 
@@ -452,11 +478,59 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     raise ValueError("preset must be a string or null")
                 res = grade_design(challenge_id, config, preset=preset)
                 self._send_json(200, res)
+            elif path == "/api/redteam/probe":
+                from ai_jobs.redteam_lab import evaluate_custom_probe
+
+                payload = body.get("payload")
+                family = body.get("family", "direct_prompt_injection")
+                mutation = body.get("mutation", "none")
+                defense_enabled = body.get("defense_enabled", True)
+                if not isinstance(payload, str) or not payload.strip():
+                    raise ValueError("payload must be a non-empty string")
+                if not isinstance(family, str):
+                    raise ValueError("family must be a string")
+                if not isinstance(mutation, str):
+                    raise ValueError("mutation must be a string")
+                if not isinstance(defense_enabled, bool):
+                    raise ValueError("defense_enabled must be a boolean")
+                res = evaluate_custom_probe(
+                    payload,
+                    family=family,
+                    mutation=mutation,
+                    defense_enabled=defense_enabled,
+                )
+                self._send_json(200, res)
+            elif path == "/api/agent-debugger/replay":
+                from ai_jobs.agent_debugger import replay_from_checkpoint
+
+                workflow_id = body.get("workflow_id")
+                fork_node_id = body.get("fork_node_id")
+                policy_mode = body.get("policy_mode", "strict")
+                model_tier = body.get("model_tier", "primary-llm")
+                prompt_guard = body.get("prompt_guard", "strict")
+                if not isinstance(workflow_id, str) or not workflow_id.strip():
+                    raise ValueError("workflow_id must be a non-empty string")
+                if not isinstance(fork_node_id, str) or not fork_node_id.strip():
+                    raise ValueError("fork_node_id must be a non-empty string")
+                if not isinstance(policy_mode, str):
+                    raise ValueError("policy_mode must be a string")
+                if not isinstance(model_tier, str):
+                    raise ValueError("model_tier must be a string")
+                if not isinstance(prompt_guard, str):
+                    raise ValueError("prompt_guard must be a string")
+                res = replay_from_checkpoint(
+                    workflow_id,
+                    fork_node_id,
+                    policy_mode=policy_mode,
+                    model_tier=model_tier,
+                    prompt_guard=prompt_guard,
+                )
+                self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})
         except (ValueError, TypeError, KeyError) as exc:
             self._send_json(400, {"error": "invalid_request", "detail": str(exc)})
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self._send_json(500, {"error": "internal_server_error", "detail": str(exc)})
 
 

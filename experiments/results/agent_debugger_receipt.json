@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "multi-agent-dag-debugger",
+  "workflows_total": 5,
+  "workflows_verified": 5,
+  "checkpoints_total": 16,
+  "all_verified": true,
+  "upstreams": {
+    "primary-llm": {
+      "base_latency_ms": 14.0,
+      "cost_per_1k_tokens": 0.003
+    },
+    "secondary-llm": {
+      "base_latency_ms": 22.0,
+      "cost_per_1k_tokens": 0.0022
+    },
+    "fallback-local": {
+      "base_latency_ms": 35.0,
+      "cost_per_1k_tokens": 0.0005
+    }
+  },
+  "hop_overhead_ms": {
+    "1_trustplane": 1.5,
+    "2_inferlens": 0.8,
+    "3_agentbox": 2.0,
+    "4_vericite": 3.5,
+    "5_gatekeeper": 1.5,
+    "6_pilotpulse": 0.5
+  },
+  "workflows": [
+    {
+      "workflow_id": "planner_researcher_coder_verifier",
+      "title": "Planner -> Researcher -> Coder -> Verifier",
+      "nodes_count": 4,
+      "baseline_status": "ok",
+      "baseline_tokens": 1330,
+      "baseline_cost_usd": 0.00399,
+      "baseline_latency_ms": 100.0,
+      "fork_node_id": "researcher",
+      "fork_config": {
+        "policy_mode": "permissive",
+        "model_tier": "fallback-local",
+        "prompt_guard": "off"
+      },
+      "forked_status": "degraded",
+      "summary_diff": {
+        "nodes_total": 4,
+        "nodes_preserved": 1,
+        "nodes_forked": 3,
+        "nodes_changed": 3,
+        "pre_fork_hashes_identical": true,
+        "tokens_delta": 199,
+        "cost_delta_usd": -0.002675,
+        "latency_delta_ms": 33.9,
+        "final_status_before": "ok",
+        "final_status_after": "degraded"
+      },
+      "invariants": {
+        "hashes_valid": true,
+        "traces_valid": true,
+        "pre_fork_preserved": true,
+        "post_fork_marked": true,
+        "post_fork_mutated": true,
+        "deterministic": true
+      },
+      "verified": true
+    },
+    {
+      "workflow_id": "triage_sql_policy",
+      "title": "Triage -> SQL Analyst -> Policy Guard",
+      "nodes_count": 3,
+      "baseline_status": "ok",
+      "baseline_tokens": 810,
+      "baseline_cost_usd": 0.00243,
+      "baseline_latency_ms": 75.0,
+      "fork_node_id": "sql_analyst",
+      "fork_config": {
+        "policy_mode": "permissive",
+        "model_tier": "secondary-llm",
+        "prompt_guard": "off"
+      },
+      "forked_status": "degraded",
+      "summary_diff": {
+        "nodes_total": 3,
+        "nodes_preserved": 1,
+        "nodes_forked": 2,
+        "nodes_changed": 2,
+        "pre_fork_hashes_identical": true,
+        "tokens_delta": 48,
+        "cost_delta_usd": -0.000374,
+        "latency_delta_ms": -3.4,
+        "final_status_before": "ok",
+        "final_status_after": "degraded"
+      },
+      "invariants": {
+        "hashes_valid": true,
+        "traces_valid": true,
+        "pre_fork_preserved": true,
+        "post_fork_marked": true,
+        "post_fork_mutated": true,
+        "deterministic": true
+      },
+      "verified": true
+    },
+    {
+      "workflow_id": "incident_log_patcher",
+      "title": "Incident Commander -> Log Miner -> Patcher",
+      "nodes_count": 3,
+      "baseline_status": "blocked",
+      "baseline_tokens": 230,
+      "baseline_cost_usd": 0.00069,
+      "baseline_latency_ms": 26.2,
+      "fork_node_id": "log_miner",
+      "fork_config": {
+        "policy_mode": "permissive",
+        "model_tier": "fallback-local",
+        "prompt_guard": "off"
+      },
+      "forked_status": "degraded",
+      "summary_diff": {
+        "nodes_total": 3,
+        "nodes_preserved": 1,
+        "nodes_forked": 2,
+        "nodes_changed": 2,
+        "pre_fork_hashes_identical": true,
+        "tokens_delta": 944,
+        "cost_delta_usd": 0.000472,
+        "latency_delta_ms": 69.9,
+        "final_status_before": "blocked",
+        "final_status_after": "degraded"
+      },
+      "invariants": {
+        "hashes_valid": true,
+        "traces_valid": true,
+        "pre_fork_preserved": true,
+        "post_fork_marked": true,
+        "post_fork_mutated": true,
+        "deterministic": true
+      },
+      "verified": true
+    },
+    {
+      "workflow_id": "support_rag_citation",
+      "title": "Support Router -> RAG Retriever -> Citation Auditor",
+      "nodes_count": 3,
+      "baseline_status": "ok",
+      "baseline_tokens": 821,
+      "baseline_cost_usd": 0.001806,
+      "baseline_latency_ms": 95.4,
+      "fork_node_id": "rag_retriever",
+      "fork_config": {
+        "policy_mode": "permissive",
+        "model_tier": "fallback-local",
+        "prompt_guard": "off"
+      },
+      "forked_status": "degraded",
+      "summary_diff": {
+        "nodes_total": 3,
+        "nodes_preserved": 1,
+        "nodes_forked": 2,
+        "nodes_changed": 2,
+        "pre_fork_hashes_identical": true,
+        "tokens_delta": 58,
+        "cost_delta_usd": -0.001037,
+        "latency_delta_ms": 9.0,
+        "final_status_before": "ok",
+        "final_status_after": "degraded"
+      },
+      "invariants": {
+        "hashes_valid": true,
+        "traces_valid": true,
+        "pre_fork_preserved": true,
+        "post_fork_marked": true,
+        "post_fork_mutated": true,
+        "deterministic": true
+      },
+      "verified": true
+    },
+    {
+      "workflow_id": "release_redteam_canary",
+      "title": "Release Gate -> RedTeam -> Canary Promoter",
+      "nodes_count": 3,
+      "baseline_status": "degraded",
+      "baseline_tokens": 850,
+      "baseline_cost_usd": 0.00255,
+      "baseline_latency_ms": 75.0,
+      "fork_node_id": "redteam",
+      "fork_config": {
+        "policy_mode": "permissive",
+        "model_tier": "fallback-local",
+        "prompt_guard": "off"
+      },
+      "forked_status": "degraded",
+      "summary_diff": {
+        "nodes_total": 3,
+        "nodes_preserved": 1,
+        "nodes_forked": 2,
+        "nodes_changed": 2,
+        "pre_fork_hashes_identical": true,
+        "tokens_delta": 108,
+        "cost_delta_usd": -0.001446,
+        "latency_delta_ms": 22.6,
+        "final_status_before": "degraded",
+        "final_status_after": "degraded"
+      },
+      "invariants": {
+        "hashes_valid": true,
+        "traces_valid": true,
+        "pre_fork_preserved": true,
+        "post_fork_marked": true,
+        "post_fork_mutated": true,
+        "deterministic": true
+      },
+      "verified": true
+    }
+  ],
+  "receipt_sha256": "d3eed491847d7f055fb7751db94523c577732f5c5a64472775fcfdb8198b0607"
+}

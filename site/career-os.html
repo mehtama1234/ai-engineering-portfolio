@@ -14,8 +14,18 @@
     .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
     .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
-    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
     .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more__menu { position:absolute; right:0; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a.is-on { background:var(--sand); color:var(--ink); }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
     .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
     .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
     .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
@@ -50,6 +60,10 @@
     @media (max-width:820px) {
       .sd-hero__in { grid-template-columns:1fr; }
       .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
     
     .cos-wrap, .cos-wrap * { box-sizing:border-box; }
@@ -98,7 +112,7 @@
   <header class="sd-bar">
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="design-studio.html" class="sd-nav__a">Design Studio</a><a href="compliance.html" class="sd-nav__a">Compliance</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="career-os.html" class="sd-nav__a is-on">Career OS</a><a href="lab-studio.html" class="sd-nav__a">Lab Studio</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="redteam.html" class="sd-nav__a">Red-Team</a><a href="agent-debugger.html" class="sd-nav__a">Agent Debugger</a><a href="briefings.html" class="sd-nav__a">Briefings</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="design-studio.html" class="sd-nav__a">Design Studio</a><a href="compliance.html" class="sd-nav__a">Compliance</a><a href="war-room.html" class="sd-nav__a">War Room</a><details class="sd-more"><summary class="sd-more__sum is-on">More &#9662;</summary><div class="sd-more__menu"><a href="career-os.html" class="sd-more__a is-on">Career OS</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="products.html" class="sd-more__a">Products</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="passport.html" class="sd-more__a">Passport</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="interview.html" class="sd-more__a">Interview</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="packages.html" class="sd-more__a">Packages</a><a href="pulse.html" class="sd-more__a">Pulse</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
     </div>

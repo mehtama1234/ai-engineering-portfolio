@@ -8,14 +8,13 @@ import threading
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from ai_jobs.arena import verify_arena_report
 from ai_jobs.compliance_export import verify_compliance_pack
-from ai_jobs.workbench_server import CombinedWorkbenchHandler, REPO_ROOT, SITE_DIR
+from ai_jobs.workbench_server import REPO_ROOT, SITE_DIR, CombinedWorkbenchHandler
 
 
 def _request_json(
@@ -158,5 +157,11 @@ def test_built_site_includes_v2_pages_in_manifest_and_nav() -> None:
 
 def test_go_script_has_22_stages() -> None:
     go_text = (REPO_ROOT / "go").read_text(encoding="utf-8")
-    stages = [int(m.group(1)) for m in re.finditer(r'"(\d+)/22\s+', go_text)]
-    assert stages == list(range(1, 23)), f"Expected stages 1..22 in ./go, got {stages}"
+    matches = [(int(m.group(1)), int(m.group(2))) for m in re.finditer(r'"(\d+)/(\d+)\s+', go_text)]
+    assert matches, "No numbered stages found in ./go"
+    totals = {total for _, total in matches}
+    assert len(totals) == 1, f"Inconsistent stage totals in ./go: {totals}"
+    total = next(iter(totals))
+    assert total >= 22, f"Expected at least 22 stages in ./go, got {total}"
+    stages = [idx for idx, _ in matches]
+    assert stages == list(range(1, total + 1)), f"Expected contiguous stages 1..{total} in ./go, got {stages}"

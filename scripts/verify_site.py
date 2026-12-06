@@ -78,9 +78,9 @@ def check_static_integrity() -> list[str]:
             if re.search(rf"\b{re.escape(word)}\b", visible):
                 errors.append(f"Banned cliché '{word}' in {hfile.name}")
         for tag, ref in parser.refs:
-            if ref.startswith("#") or ref.startswith("mailto:"):
+            if ref.startswith(("#", "mailto:")):
                 continue
-            if ref.startswith("http://") or ref.startswith("https://"):
+            if ref.startswith(("http://", "https://")):
                 if tag in ("link", "script", "img"):
                     errors.append(f"External CDN asset in {hfile.name}: <{tag}> {ref}")
                 continue
@@ -99,6 +99,9 @@ def run_browser_checks() -> tuple[list[str], dict]:
     priority_pages = [
         "products.html",
         "index.html",
+        "redteam.html",
+        "agent-debugger.html",
+        "briefings.html",
         "arena.html",
         "design-studio.html",
         "compliance.html",

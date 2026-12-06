@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gatekeeper"
+version = "0.1.0"
+description = "Gatekeeper — CI/CD LLM Eval & Trace Diff Studio composing eval-gate, llm-judge-calib, trace-replay-diff, drift-sentinel, and redteam-harness."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+gatekeeper = "gatekeeper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

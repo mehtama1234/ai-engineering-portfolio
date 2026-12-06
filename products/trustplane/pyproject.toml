@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustplane"
+version = "0.1.0"
+description = "Policy-as-Code AI Firewall & Regulated Audit Vault composing 10 zero-dependency trust, safety, clinical, and compliance packages."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+trustplane = "trustplane.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

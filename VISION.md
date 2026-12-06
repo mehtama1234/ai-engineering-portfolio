@@ -19,12 +19,13 @@ Most AI learning resources and job portals are disconnected and passive:
    - Polls a matched 50-company public ATS panel weekly (unpaid Greenhouse, Ashby, Lever endpoints), collapses duplicate captures into canonical postings in SQLite (`11,741 → 3,341` unique roles across `389` companies), and tracks multi-cycle persistence and weekly velocity across 15 controlled themes.
 2. **Understand — First-Principles Editorial Curriculum (`content/chapters/` → `site/chapter-01..10.html`)**
    - Distills each of the 10 hiring tracks into a plain-language, zero-cliché chapter built on a **4-Beat Conceptual Arc** (*01 · The Problem → 02 · Why the Obvious Shortcut Fails → 03 · The Mechanism → 04 · Where Proof Stops*), paired with worked numerical math and measured `charts.js` plots.
-3. **Build & Operate — 50 Production-Grade Packages (`packages/` + `ai-jobs-suite`)**
+3. **Build & Operate — 50 Production-Grade Packages & 9 Flagship Products (`packages/` + `products/` + `ai-jobs-suite`)**
    - Every chapter is backed by 5 standalone, installable, zero-dependency Python 3.10+ packages with production extensions (JUnit/SARIF CI gates, OpenTelemetry span diffs, SQLite WAL ledgers, JSON-RPC 2.0 MCP proxies, PagedAttention/roofline/thermal models, Merkle audit chains, Monte Carlo ROI) and deterministic `--bench` harnesses.
+   - All 50 packages are further composed into **9 deployable flagship products** (`gatekeeper`, `vericite`, `agentbox`, `inferlens`, `trustplane`, `dataforge`, `pilotpulse`, `edgeguard`, `loopcraft`), each shipping realistic zero-PII scenario datasets, multi-stage workflow engines, CLI runners, and standalone HTTP APIs/UIs.
 4. **Break & Defend — 10 Incident Labs & Live HTTP Benchmark Lab (`labs/` + `experiments/live_benchmark_lab.py`)**
    - Engineers debug 10 realistic production incidents (`lab01`–`lab10`) graded deterministically, practice Weak / Strong / Staff interview defenses in `site/interview.html`, and benchmark real OpenAI-compatible endpoints (loopback or live APIs) on latency, cost, groundedness, and prompt-injection containment.
-5. **Match, Prove & Launch — Interactive Workbench & Recruiter Proof Engine (`site/workbench.html` + `workbench_server.py`)**
-   - A candidate or hiring manager pastes any target LinkedIn job description into the Workbench to extract required capabilities, inspect matching packages/labs/benchmarks, and export a tailored, zero-fabrication **Recruiter Proof Packet** and resume bullets backed by passing CI receipts.
+5. **Match, Prove & Launch — Interactive Workbench, Unified Product Hub & Recruiter Proof Engine (`site/workbench.html` + `site/products.html` + `workbench_server.py`)**
+   - A candidate or hiring manager pastes any target LinkedIn job description into the Workbench to extract required capabilities, tests all 9 flagship products interactively in `site/products.html` (backed by live `GET /api/products` and `POST /api/products/<name>/run` routes when running locally or in Docker), and exports a tailored, zero-fabrication **Recruiter Proof Packet** backed by passing CI receipts.
 
 ---
 

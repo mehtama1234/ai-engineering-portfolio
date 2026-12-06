@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pilotpulse"
+version = "0.1.0"
+description = "AI Workflow ROI & Canary Rollout Studio wrapping 5 zero-dependency economics, rework, PRD, rollout, and TCO packages."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pilotpulse = "pilotpulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataforge"
+version = "0.1.0"
+description = "Post-Training Data Hygiene & Ablation Workbench composing pref-pair-auditor, dpo-rlhf-sim, synth-data-filter, leakage-detector, and ablation-ledger."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+dataforge = "dataforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

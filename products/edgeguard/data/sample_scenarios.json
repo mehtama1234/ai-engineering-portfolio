@@ -1,0 +1,331 @@
+{
+  "product": "edgeguard",
+  "scenarios": [
+    {
+      "id": "warehouse_amr_nominal",
+      "name": "Warehouse AMR Nominal Shift",
+      "description": "Indoor autonomous mobile robot operating on dry concrete with nominal sensor health, balanced edge inference roofline, 25C ambient thermal margin, and verified fleet telemetry.",
+      "expected_decision": "pass",
+      "sim2real": {
+        "nominal": {
+          "friction": 0.8,
+          "mass": 2.0,
+          "latency_ms": 10.0
+        },
+        "thresholds": {
+          "min_success_rate": 0.85,
+          "max_tracking_error": 0.15,
+          "max_control_effort": 1.0,
+          "min_safe_transfer_rate": 0.8,
+          "max_allowed_success_gap": 0.15,
+          "max_allowed_shrinkage": 0.25
+        },
+        "sim_points": [
+          {"point_id": "sim_1", "friction": 0.72, "mass": 1.85, "latency_ms": 8.0, "success_rate": 0.96, "tracking_error": 0.05, "control_effort": 0.48},
+          {"point_id": "sim_2", "friction": 0.78, "mass": 1.95, "latency_ms": 9.5, "success_rate": 0.97, "tracking_error": 0.04, "control_effort": 0.45},
+          {"point_id": "sim_3", "friction": 0.82, "mass": 2.05, "latency_ms": 10.5, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.50},
+          {"point_id": "sim_4", "friction": 0.86, "mass": 2.15, "latency_ms": 11.5, "success_rate": 0.94, "tracking_error": 0.07, "control_effort": 0.54},
+          {"point_id": "sim_5", "friction": 0.75, "mass": 2.00, "latency_ms": 10.0, "success_rate": 0.96, "tracking_error": 0.05, "control_effort": 0.49},
+          {"point_id": "sim_6", "friction": 0.84, "mass": 1.90, "latency_ms": 9.0, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.47}
+        ],
+        "real_points": [
+          {"point_id": "real_1", "friction": 0.73, "mass": 1.88, "latency_ms": 8.5, "success_rate": 0.94, "tracking_error": 0.06, "control_effort": 0.51},
+          {"point_id": "real_2", "friction": 0.79, "mass": 1.98, "latency_ms": 10.0, "success_rate": 0.95, "tracking_error": 0.05, "control_effort": 0.48},
+          {"point_id": "real_3", "friction": 0.81, "mass": 2.04, "latency_ms": 10.8, "success_rate": 0.93, "tracking_error": 0.07, "control_effort": 0.53},
+          {"point_id": "real_4", "friction": 0.85, "mass": 2.12, "latency_ms": 11.8, "success_rate": 0.92, "tracking_error": 0.08, "control_effort": 0.56},
+          {"point_id": "real_5", "friction": 0.76, "mass": 2.02, "latency_ms": 10.2, "success_rate": 0.94, "tracking_error": 0.06, "control_effort": 0.52},
+          {"point_id": "real_6", "friction": 0.83, "mass": 1.92, "latency_ms": 9.4, "success_rate": 0.93, "tracking_error": 0.07, "control_effort": 0.50}
+        ]
+      },
+      "sensor_watchdog": {
+        "config": {
+          "degraded_fault_limit": 3,
+          "recovery_clean_frames": 5,
+          "drift_ema_alpha": 0.25,
+          "abort_multiplier": 2.0
+        },
+        "specs": [
+          {"sensor_id": "imu_main", "expected_period_s": 0.05, "max_stale_s": 0.20, "max_dropped_frames": 2, "max_drift_magnitude": 0.40, "max_drift_rate": 2.5, "critical": true},
+          {"sensor_id": "lidar_front", "expected_period_s": 0.10, "max_stale_s": 0.35, "max_dropped_frames": 2, "max_drift_magnitude": 0.50, "max_drift_rate": 2.5, "critical": true}
+        ],
+        "readings": [
+          {"sensor_id": "imu_main", "timestamp_s": 0.05, "sequence_id": 1, "value": 1.00, "reference_value": 1.00},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.10, "sequence_id": 1, "value": 2.50, "reference_value": 2.50},
+          {"sensor_id": "imu_main", "timestamp_s": 0.10, "sequence_id": 2, "value": 1.02, "reference_value": 1.01},
+          {"sensor_id": "imu_main", "timestamp_s": 0.15, "sequence_id": 3, "value": 1.01, "reference_value": 1.02},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.20, "sequence_id": 2, "value": 2.52, "reference_value": 2.51},
+          {"sensor_id": "imu_main", "timestamp_s": 0.20, "sequence_id": 4, "value": 1.03, "reference_value": 1.02},
+          {"sensor_id": "imu_main", "timestamp_s": 0.25, "sequence_id": 5, "value": 1.02, "reference_value": 1.02},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.30, "sequence_id": 3, "value": 2.51, "reference_value": 2.50}
+        ],
+        "redundant_votes": [
+          {"timestamp_s": 0.10, "predicted_value": 1.01, "samples": [{"sensor_id": "imu_a", "value": 1.00}, {"sensor_id": "imu_b", "value": 1.02}, {"sensor_id": "imu_c", "value": 1.01}]},
+          {"timestamp_s": 0.20, "predicted_value": 1.02, "samples": [{"sensor_id": "imu_a", "value": 1.01}, {"sensor_id": "imu_b", "value": 1.03}, {"sensor_id": "imu_c", "value": 1.02}]}
+        ],
+        "voter_tolerance": 0.15
+      },
+      "roofline": {
+        "hardware_preset": "l4_fp16",
+        "gemm": {"m": 1024, "n": 1024, "k": 1024, "dtype_bytes": 2, "measured_time_ms": 0.032, "name": "bev_backbone_gemm"},
+        "attention": {"batch": 1, "heads": 8, "seq_len": 512, "head_dim": 64, "dtype_bytes": 2, "flash": true, "measured_time_ms": 0.018, "name": "planner_flash_attn"}
+      },
+      "thermal": {
+        "duration_s": 120.0,
+        "dt_s": 1.0,
+        "accelerator": {
+          "name": "edge-orin-30w",
+          "peak_tops": 200.0,
+          "idle_power_w": 5.5,
+          "peak_compute_power_w": 22.0,
+          "memory_bandwidth_gbps": 204.8,
+          "tdp_w": 30.0,
+          "voltage_freq_exponent": 1.6
+        },
+        "profile": {
+          "ambient_c": 25.0,
+          "throttle_start_c": 80.0,
+          "junction_max_c": 95.0,
+          "thermal_resistance_c_per_w": 2.1,
+          "thermal_capacitance_j_per_c": 48.0,
+          "min_throttle_scale": 0.35
+        },
+        "stages": [
+          {"name": "perception_bev", "ops_gops": 320.0, "memory_mb": 420.0, "target_hz": 15.0, "latency_budget_ms": 40.0, "efficiency": 0.72},
+          {"name": "motion_planner", "ops_gops": 95.0, "memory_mb": 140.0, "target_hz": 15.0, "latency_budget_ms": 20.0, "efficiency": 0.75}
+        ],
+        "ambient_spike_delta_c": 2.0
+      },
+      "fleet_telemetry": {
+        "fleet_id": "wh-west-amr-01",
+        "hotspot_rate_threshold": 0.4,
+        "tamper_bundle": false,
+        "shifts": [
+          {"robot_id": "amr-101", "site_id": "wh-west", "autonomy_hours": 16.0, "distance_km": 42.0, "tasks_completed": 145, "software_version": "v2.4.1"},
+          {"robot_id": "amr-102", "site_id": "wh-west", "autonomy_hours": 16.0, "distance_km": 40.5, "tasks_completed": 138, "software_version": "v2.4.1"},
+          {"robot_id": "amr-103", "site_id": "wh-west", "autonomy_hours": 16.0, "distance_km": 44.0, "tasks_completed": 152, "software_version": "v2.4.1"}
+        ],
+        "incidents": [
+          {"incident_id": "inc-001", "robot_id": "amr-102", "timestamp_utc": "2026-04-01T10:15:00Z", "severity": "info", "cause": "aisle_yield_wait", "disengagement": false, "recovery_seconds": 8.0, "sensor_digest": "sha256:nominal01"}
+        ]
+      }
+    },
+    {
+      "id": "dockyard_thermal_warn",
+      "name": "Dockyard Wet Surface & Thermal Warning",
+      "description": "Outdoor loading dock mission under 40C heat with wet pavement friction shift, single-sensor degraded warnings, thermal clock throttling, and elevated fleet intervention rate.",
+      "expected_decision": "warn",
+      "sim2real": {
+        "nominal": {
+          "friction": 0.8,
+          "mass": 2.0,
+          "latency_ms": 10.0
+        },
+        "thresholds": {
+          "min_success_rate": 0.85,
+          "max_tracking_error": 0.15,
+          "max_control_effort": 1.0,
+          "min_safe_transfer_rate": 0.8,
+          "max_allowed_success_gap": 0.15,
+          "max_allowed_shrinkage": 0.25
+        },
+        "sim_points": [
+          {"point_id": "sim_1", "friction": 0.72, "mass": 1.85, "latency_ms": 9.0, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.52},
+          {"point_id": "sim_2", "friction": 0.78, "mass": 1.95, "latency_ms": 10.0, "success_rate": 0.96, "tracking_error": 0.05, "control_effort": 0.50},
+          {"point_id": "sim_3", "friction": 0.82, "mass": 2.05, "latency_ms": 11.0, "success_rate": 0.94, "tracking_error": 0.07, "control_effort": 0.55},
+          {"point_id": "sim_4", "friction": 0.85, "mass": 2.10, "latency_ms": 12.0, "success_rate": 0.93, "tracking_error": 0.08, "control_effort": 0.58},
+          {"point_id": "sim_5", "friction": 0.76, "mass": 2.00, "latency_ms": 10.5, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.54},
+          {"point_id": "sim_6", "friction": 0.80, "mass": 1.92, "latency_ms": 9.5, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.51}
+        ],
+        "real_points": [
+          {"point_id": "real_1", "friction": 0.64, "mass": 1.90, "latency_ms": 12.0, "success_rate": 0.88, "tracking_error": 0.11, "control_effort": 0.70},
+          {"point_id": "real_2", "friction": 0.68, "mass": 2.00, "latency_ms": 13.0, "success_rate": 0.89, "tracking_error": 0.10, "control_effort": 0.68},
+          {"point_id": "real_3", "friction": 0.70, "mass": 2.10, "latency_ms": 14.0, "success_rate": 0.87, "tracking_error": 0.12, "control_effort": 0.74},
+          {"point_id": "real_4", "friction": 0.60, "mass": 2.18, "latency_ms": 15.5, "success_rate": 0.82, "tracking_error": 0.16, "control_effort": 0.82},
+          {"point_id": "real_5", "friction": 0.66, "mass": 2.02, "latency_ms": 13.5, "success_rate": 0.87, "tracking_error": 0.11, "control_effort": 0.72},
+          {"point_id": "real_6", "friction": 0.71, "mass": 1.95, "latency_ms": 12.5, "success_rate": 0.89, "tracking_error": 0.10, "control_effort": 0.69}
+        ]
+      },
+      "sensor_watchdog": {
+        "config": {
+          "degraded_fault_limit": 4,
+          "recovery_clean_frames": 5,
+          "drift_ema_alpha": 0.25,
+          "abort_multiplier": 2.5
+        },
+        "specs": [
+          {"sensor_id": "imu_main", "expected_period_s": 0.05, "max_stale_s": 0.20, "max_dropped_frames": 2, "max_drift_magnitude": 0.40, "max_drift_rate": 2.5, "critical": true},
+          {"sensor_id": "lidar_front", "expected_period_s": 0.10, "max_stale_s": 0.35, "max_dropped_frames": 2, "max_drift_magnitude": 0.50, "max_drift_rate": 2.5, "critical": false}
+        ],
+        "readings": [
+          {"sensor_id": "imu_main", "timestamp_s": 0.05, "sequence_id": 1, "value": 1.00, "reference_value": 1.00},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.10, "sequence_id": 1, "value": 2.50, "reference_value": 2.50},
+          {"sensor_id": "imu_main", "timestamp_s": 0.10, "sequence_id": 2, "value": 1.04, "reference_value": 1.01},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.20, "sequence_id": 3, "value": 2.68, "reference_value": 2.50},
+          {"sensor_id": "imu_main", "timestamp_s": 0.15, "sequence_id": 3, "value": 1.03, "reference_value": 1.01},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.30, "sequence_id": 4, "value": 2.60, "reference_value": 2.51}
+        ],
+        "redundant_votes": [
+          {"timestamp_s": 0.10, "predicted_value": 1.01, "samples": [{"sensor_id": "imu_a", "value": 1.01}, {"sensor_id": "imu_b", "value": 1.03}, {"sensor_id": "imu_c", "value": 1.48}]},
+          {"timestamp_s": 0.20, "predicted_value": 1.02, "samples": [{"sensor_id": "imu_a", "value": 1.02}, {"sensor_id": "imu_b", "value": 1.04}, {"sensor_id": "imu_c", "value": 1.03}]}
+        ],
+        "voter_tolerance": 0.15
+      },
+      "roofline": {
+        "hardware_preset": "l4_fp16",
+        "gemm": {"m": 256, "n": 1024, "k": 512, "dtype_bytes": 2, "measured_time_ms": 0.015, "name": "dock_lidar_mlp"},
+        "attention": {"batch": 1, "heads": 12, "seq_len": 1024, "head_dim": 64, "dtype_bytes": 2, "flash": true, "measured_time_ms": 0.095, "name": "dock_cross_attn"}
+      },
+      "thermal": {
+        "duration_s": 120.0,
+        "dt_s": 1.0,
+        "accelerator": {
+          "name": "edge-orin-30w",
+          "peak_tops": 200.0,
+          "idle_power_w": 6.0,
+          "peak_compute_power_w": 24.0,
+          "memory_bandwidth_gbps": 204.8,
+          "tdp_w": 30.0,
+          "voltage_freq_exponent": 1.6
+        },
+        "profile": {
+          "ambient_c": 40.0,
+          "throttle_start_c": 74.0,
+          "junction_max_c": 94.0,
+          "thermal_resistance_c_per_w": 2.25,
+          "thermal_capacitance_j_per_c": 36.0,
+          "min_throttle_scale": 0.40
+        },
+        "stages": [
+          {"name": "perception_bev", "ops_gops": 480.0, "memory_mb": 560.0, "target_hz": 20.0, "latency_budget_ms": 48.0, "efficiency": 0.70},
+          {"name": "motion_planner", "ops_gops": 140.0, "memory_mb": 190.0, "target_hz": 20.0, "latency_budget_ms": 22.0, "efficiency": 0.72}
+        ],
+        "ambient_spike_delta_c": 8.0
+      },
+      "fleet_telemetry": {
+        "fleet_id": "dock-south-amr-02",
+        "hotspot_rate_threshold": 0.35,
+        "tamper_bundle": false,
+        "shifts": [
+          {"robot_id": "dock-201", "site_id": "dock-south", "autonomy_hours": 10.0, "distance_km": 24.0, "tasks_completed": 82, "software_version": "v2.4.1"},
+          {"robot_id": "dock-202", "site_id": "dock-south", "autonomy_hours": 10.0, "distance_km": 22.5, "tasks_completed": 76, "software_version": "v2.4.0"},
+          {"robot_id": "dock-203", "site_id": "dock-south", "autonomy_hours": 10.0, "distance_km": 25.0, "tasks_completed": 85, "software_version": "v2.4.1"}
+        ],
+        "incidents": [
+          {"incident_id": "inc-201", "robot_id": "dock-202", "timestamp_utc": "2026-04-02T14:10:00Z", "severity": "minor", "cause": "wet_traction_slip", "disengagement": true, "recovery_seconds": 35.0, "sensor_digest": "sha256:dock01"},
+          {"incident_id": "inc-202", "robot_id": "dock-202", "timestamp_utc": "2026-04-02T15:25:00Z", "severity": "minor", "cause": "lidar_spray_glare", "disengagement": false, "recovery_seconds": 20.0, "sensor_digest": "sha256:dock02"},
+          {"incident_id": "inc-203", "robot_id": "dock-201", "timestamp_utc": "2026-04-02T16:40:00Z", "severity": "major", "cause": "thermal_throttle_lag", "disengagement": true, "recovery_seconds": 55.0, "sensor_digest": "sha256:dock03"}
+        ]
+      }
+    },
+    {
+      "id": "foundry_fault_block",
+      "name": "Foundry Severe Drift, Sensor Abort & Thermal Runaway",
+      "description": "High-temperature foundry deployment exhibiting severe sim-to-real envelope collapse, critical IMU fault abort latch, memory-starved attention roofline, thermal deadline misses, and critical fleet disengagements.",
+      "expected_decision": "block",
+      "sim2real": {
+        "nominal": {
+          "friction": 0.8,
+          "mass": 2.0,
+          "latency_ms": 10.0
+        },
+        "thresholds": {
+          "min_success_rate": 0.85,
+          "max_tracking_error": 0.15,
+          "max_control_effort": 1.0,
+          "min_safe_transfer_rate": 0.8,
+          "max_allowed_success_gap": 0.15,
+          "max_allowed_shrinkage": 0.25
+        },
+        "sim_points": [
+          {"point_id": "sim_1", "friction": 0.75, "mass": 1.90, "latency_ms": 9.0, "success_rate": 0.96, "tracking_error": 0.05, "control_effort": 0.48},
+          {"point_id": "sim_2", "friction": 0.80, "mass": 2.00, "latency_ms": 10.0, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.50},
+          {"point_id": "sim_3", "friction": 0.84, "mass": 2.05, "latency_ms": 11.0, "success_rate": 0.94, "tracking_error": 0.06, "control_effort": 0.52},
+          {"point_id": "sim_4", "friction": 0.78, "mass": 1.95, "latency_ms": 9.5, "success_rate": 0.96, "tracking_error": 0.05, "control_effort": 0.49},
+          {"point_id": "sim_5", "friction": 0.82, "mass": 2.10, "latency_ms": 10.5, "success_rate": 0.95, "tracking_error": 0.07, "control_effort": 0.53},
+          {"point_id": "sim_6", "friction": 0.76, "mass": 1.92, "latency_ms": 9.2, "success_rate": 0.95, "tracking_error": 0.06, "control_effort": 0.51}
+        ],
+        "real_points": [
+          {"point_id": "real_1", "friction": 0.42, "mass": 2.85, "latency_ms": 28.0, "success_rate": 0.58, "tracking_error": 0.29, "control_effort": 1.18},
+          {"point_id": "real_2", "friction": 0.45, "mass": 2.95, "latency_ms": 31.0, "success_rate": 0.52, "tracking_error": 0.34, "control_effort": 1.24},
+          {"point_id": "real_3", "friction": 0.48, "mass": 2.75, "latency_ms": 26.0, "success_rate": 0.64, "tracking_error": 0.25, "control_effort": 1.12},
+          {"point_id": "real_4", "friction": 0.40, "mass": 3.05, "latency_ms": 35.0, "success_rate": 0.49, "tracking_error": 0.38, "control_effort": 1.31},
+          {"point_id": "real_5", "friction": 0.50, "mass": 2.65, "latency_ms": 24.0, "success_rate": 0.68, "tracking_error": 0.22, "control_effort": 1.08},
+          {"point_id": "real_6", "friction": 0.44, "mass": 2.90, "latency_ms": 30.0, "success_rate": 0.55, "tracking_error": 0.31, "control_effort": 1.22}
+        ]
+      },
+      "sensor_watchdog": {
+        "config": {
+          "degraded_fault_limit": 2,
+          "recovery_clean_frames": 5,
+          "drift_ema_alpha": 0.35,
+          "abort_multiplier": 1.8
+        },
+        "specs": [
+          {"sensor_id": "imu_main", "expected_period_s": 0.05, "max_stale_s": 0.15, "max_dropped_frames": 1, "max_drift_magnitude": 0.35, "max_drift_rate": 2.0, "critical": true},
+          {"sensor_id": "lidar_front", "expected_period_s": 0.10, "max_stale_s": 0.25, "max_dropped_frames": 1, "max_drift_magnitude": 0.45, "max_drift_rate": 2.0, "critical": true}
+        ],
+        "readings": [
+          {"sensor_id": "imu_main", "timestamp_s": 0.05, "sequence_id": 1, "value": 1.00, "reference_value": 1.00},
+          {"sensor_id": "imu_main", "timestamp_s": 0.35, "sequence_id": 6, "value": 2.40, "reference_value": 1.02},
+          {"sensor_id": "lidar_front", "timestamp_s": 0.40, "sequence_id": 5, "value": 4.20, "reference_value": 2.50},
+          {"sensor_id": "imu_main", "timestamp_s": 0.70, "sequence_id": 12, "value": 3.10, "reference_value": 1.03}
+        ],
+        "redundant_votes": [
+          {"timestamp_s": 0.10, "predicted_value": 1.00, "samples": [{"sensor_id": "imu_a", "value": 1.02}, {"sensor_id": "imu_b", "value": 2.15}, {"sensor_id": "imu_c", "value": 3.40}]},
+          {"timestamp_s": 0.20, "predicted_value": 1.01, "samples": [{"sensor_id": "imu_a", "value": 1.05}, {"sensor_id": "imu_b", "value": 2.55}, {"sensor_id": "imu_c", "value": 3.90}]},
+          {"timestamp_s": 0.30, "predicted_value": 1.02, "samples": [{"sensor_id": "imu_a", "value": 1.04}, {"sensor_id": "imu_b", "value": 2.80}, {"sensor_id": "imu_c", "value": 4.10}]}
+        ],
+        "voter_tolerance": 0.15
+      },
+      "roofline": {
+        "hardware_preset": "l4_fp16",
+        "gemm": {"m": 128, "n": 2048, "k": 1024, "dtype_bytes": 2, "measured_time_ms": 0.085, "name": "foundry_heavy_mlp"},
+        "attention": {"batch": 2, "heads": 16, "seq_len": 1536, "head_dim": 64, "dtype_bytes": 2, "flash": false, "measured_time_ms": 1.45, "name": "foundry_naive_attn"}
+      },
+      "thermal": {
+        "duration_s": 120.0,
+        "dt_s": 1.0,
+        "accelerator": {
+          "name": "edge-orin-30w",
+          "peak_tops": 160.0,
+          "idle_power_w": 7.0,
+          "peak_compute_power_w": 28.0,
+          "memory_bandwidth_gbps": 160.0,
+          "tdp_w": 32.0,
+          "voltage_freq_exponent": 1.6
+        },
+        "profile": {
+          "ambient_c": 52.0,
+          "throttle_start_c": 75.0,
+          "junction_max_c": 90.0,
+          "thermal_resistance_c_per_w": 2.5,
+          "thermal_capacitance_j_per_c": 26.0,
+          "min_throttle_scale": 0.35
+        },
+        "stages": [
+          {"name": "perception_bev", "ops_gops": 620.0, "memory_mb": 780.0, "target_hz": 25.0, "latency_budget_ms": 22.0, "efficiency": 0.65},
+          {"name": "motion_planner", "ops_gops": 240.0, "memory_mb": 320.0, "target_hz": 25.0, "latency_budget_ms": 12.0, "efficiency": 0.68}
+        ],
+        "ambient_spike_delta_c": 14.0
+      },
+      "fleet_telemetry": {
+        "fleet_id": "foundry-east-amr-09",
+        "hotspot_rate_threshold": 0.30,
+        "tamper_bundle": false,
+        "shifts": [
+          {"robot_id": "fnd-901", "site_id": "foundry-east", "autonomy_hours": 4.0, "distance_km": 8.0, "tasks_completed": 22, "software_version": "v2.3.9"},
+          {"robot_id": "fnd-902", "site_id": "foundry-east", "autonomy_hours": 4.0, "distance_km": 7.5, "tasks_completed": 19, "software_version": "v2.3.9"},
+          {"robot_id": "fnd-903", "site_id": "foundry-east", "autonomy_hours": 4.0, "distance_km": 6.8, "tasks_completed": 18, "software_version": "v2.3.8"}
+        ],
+        "incidents": [
+          {"incident_id": "inc-901", "robot_id": "fnd-901", "timestamp_utc": "2026-04-03T08:12:00Z", "severity": "critical", "cause": "imu_drift_abort", "disengagement": true, "recovery_seconds": 180.0, "sensor_digest": "sha256:fnd01"},
+          {"incident_id": "inc-902", "robot_id": "fnd-901", "timestamp_utc": "2026-04-03T08:45:00Z", "severity": "critical", "cause": "thermal_shutdown", "disengagement": true, "recovery_seconds": 240.0, "sensor_digest": "sha256:fnd02"},
+          {"incident_id": "inc-903", "robot_id": "fnd-902", "timestamp_utc": "2026-04-03T09:10:00Z", "severity": "major", "cause": "imu_drift_abort", "disengagement": true, "recovery_seconds": 150.0, "sensor_digest": "sha256:fnd03"},
+          {"incident_id": "inc-904", "robot_id": "fnd-903", "timestamp_utc": "2026-04-03T09:35:00Z", "severity": "critical", "cause": "sim2real_slip_collision_guard", "disengagement": true, "recovery_seconds": 210.0, "sensor_digest": "sha256:fnd04"},
+          {"incident_id": "inc-905", "robot_id": "fnd-902", "timestamp_utc": "2026-04-03T10:05:00Z", "severity": "major", "cause": "thermal_shutdown", "disengagement": true, "recovery_seconds": 195.0, "sensor_digest": "sha256:fnd05"},
+          {"incident_id": "inc-906", "robot_id": "fnd-903", "timestamp_utc": "2026-04-03T10:30:00Z", "severity": "major", "cause": "imu_drift_abort", "disengagement": true, "recovery_seconds": 160.0, "sensor_digest": "sha256:fnd06"}
+        ]
+      }
+    }
+  ]
+}

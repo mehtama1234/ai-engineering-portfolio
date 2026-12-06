@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.product_pages import build_products_html
 from scripts.workbench_pages import (
     build_architecture_html,
     build_interview_html,
@@ -49,6 +50,7 @@ def load_json(path: Path, default: Any) -> Any:
 def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
     nav_items = [
         ("index.html", "Start", "start"),
+        ("products.html", "Products", "products"),
         ("architecture.html", "Vision & Arch", "architecture"),
         ("workbench.html", "Workbench", "workbench"),
         ("interview.html", "Interview", "interview"),
@@ -137,7 +139,8 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
         <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
       </div>
       <div class="sd-btns">
-        <a class="sd-btn sd-btn--rust" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
         <a class="sd-btn" href="ledger.html">Audit Ledger</a>
       </div>
     </div>
@@ -335,7 +338,8 @@ def build_site() -> dict[str, Any]:
           <h1>What skills do real AI jobs demand—and what runnable proof earns the role?</h1>
           <p class="sd-hero__ans">Not another keyword list: 3,341 deduplicated postings across 389 companies distilled into 10 sequential plain-language chapters and 50 standalone, zero-dependency Python packages you can install, test, and showcase.</p>
           <div class="sd-btns">
-            <a class="sd-btn sd-btn--rust" href="chapter-01.html">Start Chapter 01</a>
+            <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+            <a class="sd-btn" href="chapter-01.html">Start Chapter 01</a>
             <a class="sd-btn" href="packages.html">Explore 50 Packages</a>
             <a class="sd-btn" href="themes.html">Theme Atlas</a>
           </div>
@@ -607,6 +611,7 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     (SITE_DIR / "deep-reads.html").write_text(page_shell("Deep Reads", "deep", deep_index_body), encoding="utf-8")
     (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
     (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
+    (SITE_DIR / "products.html").write_text(build_products_html(page_shell), encoding="utf-8")
     (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8")
     (SITE_DIR / "architecture.html").write_text(build_architecture_html(page_shell, canon_sum, bench_data), encoding="utf-8")
     (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8")

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopcraft"
+version = "0.1.0"
+description = "Real-Time Voice, Science, Energy & Career Proof Suite composing five zero-dependency closed-loop packages."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+loopcraft = "loopcraft.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

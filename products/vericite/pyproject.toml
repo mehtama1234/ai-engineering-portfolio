@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericite"
+version = "0.1.0"
+description = "Multi-Tenant Grounded Knowledge Engine composing chunk-provenance, hybrid-rag-eval, context-budgeter, citation-verifier, and lineage-guard."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vericite = "vericite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

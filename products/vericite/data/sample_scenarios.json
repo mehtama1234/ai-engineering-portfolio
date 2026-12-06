@@ -1,0 +1,288 @@
+{
+  "product": "vericite",
+  "scenarios": [
+    {
+      "scenario_id": "tenant_grounded_pass",
+      "title": "Tenant Grounded Pass (Fresh Lineage & Full Citations)",
+      "description": "Multi-tenant cloud security corpus with fresh upstream lineage, ample context window, and fully cited claims matching retrieved spans.",
+      "tenant_id": "acme-cloud",
+      "chunk_size": 360,
+      "chunk_overlap": 40,
+      "chunk_strategy": "sentence",
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "dense_weight": 1.0,
+      "top_k": 4,
+      "window_limit": 900,
+      "reserve_output": 160,
+      "max_age_hours": 24.0,
+      "max_upstream_age_hours": 48.0,
+      "evaluated_at": "2026-06-15T12:00:00Z",
+      "system_prompt": "Answer tenant policy questions strictly from verified retrieval spans and cite every claim with [S#] identifiers.",
+      "history": [
+        {
+          "item_id": "hist-1",
+          "content": "User asked for a quick summary of encryption and backup standards for acme-cloud.",
+          "priority": 0.4,
+          "recency": 0.8
+        }
+      ],
+      "query": {
+        "query_id": "q-sec-01",
+        "text": "What are the encryption, key rotation, and backup retention policies for customer records?",
+        "embedding": [0.92, 0.85, 0.78, 0.12, 0.08, 0.15]
+      },
+      "documents": [
+        {
+          "doc_id": "doc-enc-01",
+          "span_id": "S1",
+          "source_uri": "s3://acme-cloud/policies/encryption-v3.md",
+          "content": "All customer records must be encrypted at rest using AES-256 and in transit using TLS 1.3.",
+          "embedding": [0.95, 0.80, 0.40, 0.10, 0.05, 0.10],
+          "relevance": 3.0
+        },
+        {
+          "doc_id": "doc-key-02",
+          "span_id": "S2",
+          "source_uri": "s3://acme-cloud/policies/key-rotation-v2.md",
+          "content": "Production KMS access keys rotate automatically every 30 days with dual-control approval.",
+          "embedding": [0.88, 0.90, 0.45, 0.10, 0.05, 0.12],
+          "relevance": 3.0
+        },
+        {
+          "doc_id": "doc-bak-03",
+          "span_id": "S3",
+          "source_uri": "s3://acme-cloud/policies/backup-retention-v4.md",
+          "content": "Encrypted database backups remain immutable for 90 days across two separate availability regions.",
+          "embedding": [0.76, 0.65, 0.92, 0.15, 0.10, 0.18],
+          "relevance": 2.0
+        },
+        {
+          "doc_id": "doc-sla-04",
+          "span_id": "S4",
+          "source_uri": "s3://acme-cloud/policies/incident-sla-v1.md",
+          "content": "Severity-1 incidents require initial triage within 15 minutes and executive notification within 1 hour.",
+          "embedding": [0.15, 0.18, 0.20, 0.92, 0.88, 0.75],
+          "relevance": 0.0
+        }
+      ],
+      "candidate_answer": "All customer records must be encrypted at rest using AES-256 and in transit using TLS 1.3 [S1]. Production KMS access keys rotate automatically every 30 days with dual-control approval [S2]. Encrypted database backups remain immutable for 90 days across two separate availability regions [S3].",
+      "lineage": {
+        "slice_id": "slice-acme-20260615",
+        "produced_at": "2026-06-15T10:30:00Z",
+        "nodes": [
+          {
+            "node_id": "src-policy-repo",
+            "kind": "source",
+            "digest": "sha256:acme-src-001",
+            "produced_at": "2026-06-15T08:00:00Z",
+            "upstream_ids": []
+          },
+          {
+            "node_id": "tx-chunk-embed",
+            "kind": "transform",
+            "digest": "sha256:acme-tx-002",
+            "produced_at": "2026-06-15T09:15:00Z",
+            "upstream_ids": ["src-policy-repo"]
+          },
+          {
+            "node_id": "idx-tenant-acme",
+            "kind": "index",
+            "digest": "sha256:acme-idx-003",
+            "produced_at": "2026-06-15T10:30:00Z",
+            "upstream_ids": ["tx-chunk-embed"]
+          }
+        ],
+        "leaf_node_id": "idx-tenant-acme"
+      }
+    },
+    {
+      "scenario_id": "budget_tight_warn",
+      "title": "Tight Context Budget Warning (Eviction Telemetry Active)",
+      "description": "Financial compliance corpus packed into a tight token window, triggering priority-queue eviction of lower-ranked history and retrieval context while preserving top citations.",
+      "tenant_id": "northwind-fin",
+      "chunk_size": 360,
+      "chunk_overlap": 40,
+      "chunk_strategy": "sentence",
+      "rrf_k": 45,
+      "bm25_weight": 1.2,
+      "dense_weight": 0.8,
+      "top_k": 4,
+      "window_limit": 240,
+      "reserve_output": 80,
+      "max_age_hours": 24.0,
+      "max_upstream_age_hours": 48.0,
+      "evaluated_at": "2026-06-15T12:00:00Z",
+      "system_prompt": "Answer compliance questions using verified spans with [S#] citations.",
+      "history": [
+        {
+          "item_id": "hist-fin-1",
+          "content": "Prior turn requested quarterly ledger reconciliation notes, settlement cutoff times, and regional wire limits across all active treasury desks.",
+          "priority": 0.25,
+          "recency": 0.4
+        },
+        {
+          "item_id": "hist-fin-2",
+          "content": "Follow-up turn asked about archival storage formats for historical audit schedules and vendor onboarding checklists.",
+          "priority": 0.2,
+          "recency": 0.3
+        }
+      ],
+      "query": {
+        "query_id": "q-fin-01",
+        "text": "What are the wire transfer approval thresholds and daily settlement cutoffs?",
+        "embedding": [0.90, 0.84, 0.30, 0.15, 0.10, 0.08]
+      },
+      "documents": [
+        {
+          "doc_id": "doc-wire-01",
+          "span_id": "S1",
+          "source_uri": "s3://northwind-fin/controls/wire-thresholds.md",
+          "content": "Wire transfers exceeding $50,000 require dual treasury sign-off before release.",
+          "embedding": [0.96, 0.82, 0.25, 0.10, 0.08, 0.05],
+          "relevance": 3.0
+        },
+        {
+          "doc_id": "doc-cut-02",
+          "span_id": "S2",
+          "source_uri": "s3://northwind-fin/controls/settlement-cutoff.md",
+          "content": "Same-day domestic wire settlement closes at 1700 UTC on business days.",
+          "embedding": [0.85, 0.91, 0.30, 0.12, 0.09, 0.06],
+          "relevance": 3.0
+        },
+        {
+          "doc_id": "doc-rec-03",
+          "span_id": "S3",
+          "source_uri": "s3://northwind-fin/controls/reconciliation.md",
+          "content": "Automated ledger reconciliation runs every 6 hours and flags variances above $100 for manual review by the regional controller team.",
+          "embedding": [0.45, 0.40, 0.85, 0.30, 0.20, 0.15],
+          "relevance": 1.0
+        },
+        {
+          "doc_id": "doc-vnd-04",
+          "span_id": "S4",
+          "source_uri": "s3://northwind-fin/controls/vendor-audit.md",
+          "content": "Third-party payment processors undergo annual SOC-2 Type II attestation reviews and quarterly penetration tests across all production gateways.",
+          "embedding": [0.10, 0.12, 0.22, 0.94, 0.88, 0.76],
+          "relevance": 0.0
+        }
+      ],
+      "candidate_answer": "Wire transfers exceeding $50,000 require dual treasury sign-off before release [S1]. Same-day domestic wire settlement closes at 1700 UTC on business days [S2].",
+      "lineage": {
+        "slice_id": "slice-northwind-20260615",
+        "produced_at": "2026-06-15T11:00:00Z",
+        "nodes": [
+          {
+            "node_id": "src-controls-db",
+            "kind": "source",
+            "digest": "sha256:nw-src-010",
+            "produced_at": "2026-06-15T06:00:00Z",
+            "upstream_ids": []
+          },
+          {
+            "node_id": "snap-controls-clean",
+            "kind": "snapshot",
+            "digest": "sha256:nw-snap-011",
+            "produced_at": "2026-06-15T09:00:00Z",
+            "upstream_ids": ["src-controls-db"]
+          },
+          {
+            "node_id": "idx-tenant-northwind",
+            "kind": "index",
+            "digest": "sha256:nw-idx-012",
+            "produced_at": "2026-06-15T11:00:00Z",
+            "upstream_ids": ["snap-controls-clean"]
+          }
+        ],
+        "leaf_node_id": "idx-tenant-northwind"
+      }
+    },
+    {
+      "scenario_id": "stale_contradicted_block",
+      "title": "Stale Lineage & Contradicted Claim Block",
+      "description": "Biotech protocol index with a stale upstream source node (96 hours old) and a candidate answer containing numeric contradictions against cited spans.",
+      "tenant_id": "helios-bio",
+      "chunk_size": 360,
+      "chunk_overlap": 40,
+      "chunk_strategy": "sentence",
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "dense_weight": 1.0,
+      "top_k": 3,
+      "window_limit": 800,
+      "reserve_output": 160,
+      "max_age_hours": 24.0,
+      "max_upstream_age_hours": 36.0,
+      "evaluated_at": "2026-06-15T12:00:00Z",
+      "system_prompt": "Answer lab safety protocol queries strictly from verified current spans with [S#] citations.",
+      "history": [
+        {
+          "item_id": "hist-bio-1",
+          "content": "Operator asked for cold-chain storage temperature limits and reagent hold times.",
+          "priority": 0.35,
+          "recency": 0.7
+        }
+      ],
+      "query": {
+        "query_id": "q-bio-01",
+        "text": "What are the cold-chain storage temperature and reagent stability limits?",
+        "embedding": [0.91, 0.87, 0.35, 0.14, 0.12, 0.08]
+      },
+      "documents": [
+        {
+          "doc_id": "doc-cold-01",
+          "span_id": "S1",
+          "source_uri": "s3://helios-bio/sops/cold-chain-v5.md",
+          "content": "Assay reagent kits must be stored at 4 C and discarded after 14 days once opened.",
+          "embedding": [0.95, 0.86, 0.28, 0.10, 0.09, 0.06],
+          "relevance": 3.0
+        },
+        {
+          "doc_id": "doc-stab-02",
+          "span_id": "S2",
+          "source_uri": "s3://helios-bio/sops/stability-window-v2.md",
+          "content": "Calibration buffers remain valid for 48 hours at ambient bench temperature.",
+          "embedding": [0.84, 0.90, 0.32, 0.14, 0.11, 0.07],
+          "relevance": 2.0
+        },
+        {
+          "doc_id": "doc-waste-03",
+          "span_id": "S3",
+          "source_uri": "s3://helios-bio/sops/disposal-v1.md",
+          "content": "Autoclave waste logs are signed daily by the shift supervisor before disposal.",
+          "embedding": [0.12, 0.15, 0.92, 0.85, 0.70, 0.65],
+          "relevance": 0.0
+        }
+      ],
+      "candidate_answer": "Assay reagent kits must be stored at 18 C and discarded after 90 days once opened [S1]. Calibration buffers remain valid for 120 hours at ambient bench temperature [S2].",
+      "lineage": {
+        "slice_id": "slice-helios-20260611",
+        "produced_at": "2026-06-13T12:00:00Z",
+        "nodes": [
+          {
+            "node_id": "src-lims-export",
+            "kind": "source",
+            "digest": "sha256:hb-src-099",
+            "produced_at": "2026-06-11T12:00:00Z",
+            "upstream_ids": []
+          },
+          {
+            "node_id": "tx-sop-parser",
+            "kind": "transform",
+            "digest": "sha256:hb-tx-100",
+            "produced_at": "2026-06-12T12:00:00Z",
+            "upstream_ids": ["src-lims-export"]
+          },
+          {
+            "node_id": "idx-tenant-helios",
+            "kind": "index",
+            "digest": "sha256:hb-idx-101",
+            "produced_at": "2026-06-13T12:00:00Z",
+            "upstream_ids": ["tx-sop-parser"]
+          }
+        ],
+        "leaf_node_id": "idx-tenant-helios"
+      }
+    }
+  ]
+}

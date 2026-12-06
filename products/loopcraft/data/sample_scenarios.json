@@ -1,0 +1,594 @@
+{
+  "product": "loopcraft",
+  "version": "1.0",
+  "scenarios": [
+    {
+      "scenario_id": "production_closed_loop_pass",
+      "title": "Production Closed-Loop Fleet (All 5 Gates Pass)",
+      "description": "Low-latency edge voice pipeline, high Z-prime bio-assay round, feasible battery dispatch with positive savings, strong skill coverage, and cryptographically verified portfolio proof bundle.",
+      "voice": {
+        "preset": "edge_low_latency",
+        "samples": 400,
+        "seed": 42,
+        "target_turn_ms": 900.0,
+        "barge_in_target_cutoff_ms": 280.0,
+        "burst_probability": 0.03,
+        "burst_multiplier": 1.3
+      },
+      "bio_assay": {
+        "strategy": "ucb",
+        "batch_size": 3,
+        "hit_threshold": 7.0,
+        "target_hit_rate": 0.30,
+        "base_beta": 1.5,
+        "diversity_weight": 0.25,
+        "candidates": [
+          {"candidate_id": "CMPD-101", "predicted_mean": 7.8, "predicted_std": 0.6, "cost_units": 1.0, "features": [0.9, 0.2, 0.7]},
+          {"candidate_id": "CMPD-102", "predicted_mean": 7.4, "predicted_std": 0.9, "cost_units": 1.2, "features": [0.4, 0.8, 0.3]},
+          {"candidate_id": "CMPD-103", "predicted_mean": 6.9, "predicted_std": 1.1, "cost_units": 0.9, "features": [0.2, 0.3, 0.9]},
+          {"candidate_id": "CMPD-104", "predicted_mean": 7.2, "predicted_std": 0.7, "cost_units": 1.1, "features": [0.7, 0.6, 0.4]},
+          {"candidate_id": "CMPD-105", "predicted_mean": 6.3, "predicted_std": 0.8, "cost_units": 1.0, "features": [0.1, 0.9, 0.2]}
+        ],
+        "measurements": [
+          {
+            "candidate_id": "CMPD-101",
+            "measured_activity": 8.1,
+            "measurement_std": 0.35,
+            "is_hit": true,
+            "provenance": {
+              "assay_id": "ASY-9001",
+              "protocol_version": "v2.4",
+              "instrument_id": "PLATE-READER-A",
+              "operator": "lab_auto_01",
+              "batch_id": "BATCH-01",
+              "control_z_prime": 0.78,
+              "timestamp_iso": "2026-06-01T10:00:00Z",
+              "replicate_count": 3
+            }
+          },
+          {
+            "candidate_id": "CMPD-102",
+            "measured_activity": 7.5,
+            "measurement_std": 0.40,
+            "is_hit": true,
+            "provenance": {
+              "assay_id": "ASY-9002",
+              "protocol_version": "v2.4",
+              "instrument_id": "PLATE-READER-A",
+              "operator": "lab_auto_01",
+              "batch_id": "BATCH-01",
+              "control_z_prime": 0.74,
+              "timestamp_iso": "2026-06-01T10:15:00Z",
+              "replicate_count": 3
+            }
+          },
+          {
+            "candidate_id": "CMPD-105",
+            "measured_activity": 5.9,
+            "measurement_std": 0.45,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9003",
+              "protocol_version": "v2.4",
+              "instrument_id": "PLATE-READER-B",
+              "operator": "lab_auto_02",
+              "batch_id": "BATCH-02",
+              "control_z_prime": 0.71,
+              "timestamp_iso": "2026-06-01T11:00:00Z",
+              "replicate_count": 2
+            }
+          }
+        ]
+      },
+      "grid_dispatch": {
+        "history_days": 5,
+        "lookahead_steps": 6,
+        "battery": {
+          "capacity_mwh": 24.0,
+          "max_charge_mw": 6.0,
+          "max_discharge_mw": 6.0,
+          "max_ramp_mw_per_step": 4.0,
+          "round_trip_efficiency": 0.90,
+          "initial_soc_fraction": 0.50
+        },
+        "grid": {
+          "max_grid_import_mw": 140.0,
+          "thermal_ramp_mw_per_step": 50.0,
+          "initial_grid_import_mw": 55.0,
+          "spinning_reserve_fraction": 0.08
+        },
+        "forecast_inputs": [
+          {"step": 0, "hour_of_day": 6, "temperature_c": 18.0, "price_per_mwh": 38.0, "is_weekend": false},
+          {"step": 1, "hour_of_day": 7, "temperature_c": 19.5, "price_per_mwh": 42.0, "is_weekend": false},
+          {"step": 2, "hour_of_day": 8, "temperature_c": 21.0, "price_per_mwh": 48.0, "is_weekend": false},
+          {"step": 3, "hour_of_day": 9, "temperature_c": 22.5, "price_per_mwh": 55.0, "is_weekend": false},
+          {"step": 4, "hour_of_day": 10, "temperature_c": 24.0, "price_per_mwh": 62.0, "is_weekend": false},
+          {"step": 5, "hour_of_day": 11, "temperature_c": 25.5, "price_per_mwh": 74.0, "is_weekend": false},
+          {"step": 6, "hour_of_day": 12, "temperature_c": 27.0, "price_per_mwh": 88.0, "is_weekend": false},
+          {"step": 7, "hour_of_day": 13, "temperature_c": 28.5, "price_per_mwh": 102.0, "is_weekend": false},
+          {"step": 8, "hour_of_day": 14, "temperature_c": 29.5, "price_per_mwh": 128.0, "is_weekend": false},
+          {"step": 9, "hour_of_day": 15, "temperature_c": 30.0, "price_per_mwh": 145.0, "is_weekend": false},
+          {"step": 10, "hour_of_day": 16, "temperature_c": 29.0, "price_per_mwh": 132.0, "is_weekend": false},
+          {"step": 11, "hour_of_day": 17, "temperature_c": 27.5, "price_per_mwh": 95.0, "is_weekend": false}
+        ]
+      },
+      "ats_career": {
+        "role_title": "Staff Applied AI Systems Engineer",
+        "hours_per_week": 10.0,
+        "job_posting": "Required: production LLM evaluation harnesses, hybrid RAG retrieval with citation grounding, inference serving latency budgets, and safety guardrails for tool-calling agents. Preferred: cost observability and telemetry.",
+        "owned_packages": [
+          {
+            "package_id": "eval-gate",
+            "name": "Eval Gate",
+            "summary": "Deterministic CI evaluation harness with holdout locking, regression slices, and judge calibration benchmarks.",
+            "capabilities": ["llm_evals"],
+            "evidence_types": ["benchmark", "test_suite", "ci_gate"],
+            "metrics_documented": true,
+            "reproducible": true
+          },
+          {
+            "package_id": "hybrid-rag-eval",
+            "name": "Hybrid RAG Eval",
+            "summary": "BM25 and dense hybrid retrieval with reciprocal rank fusion, citation verification, and recall@k metrics.",
+            "capabilities": ["rag_retrieval"],
+            "evidence_types": ["benchmark", "evaluation_report", "test_suite"],
+            "metrics_documented": true,
+            "reproducible": true
+          },
+          {
+            "package_id": "voice-turn-latency",
+            "name": "Voice Turn Latency",
+            "summary": "Real-time inference serving latency modeling, TTFT/TTFB tail budgets, and streaming barge-in SLO verification.",
+            "capabilities": ["inference_serving", "observability_cost"],
+            "evidence_types": ["benchmark", "slo_report", "latency_profile"],
+            "metrics_documented": true,
+            "reproducible": true
+          },
+          {
+            "package_id": "agent-policy-box",
+            "name": "Agent Policy Box",
+            "summary": "Tool-calling agent orchestration firewall with capability tokens, prompt injection guardrails, and replay audit.",
+            "capabilities": ["agent_orchestration", "safety_guardrails"],
+            "evidence_types": ["policy_spec", "test_suite", "audit_log"],
+            "metrics_documented": true,
+            "reproducible": true
+          }
+        ]
+      },
+      "portfolio_proof": {
+        "candidate_name": "Candidate-Alpha",
+        "role_target": "Staff Applied AI Systems Engineer",
+        "signing_key": "loopcraft-prod-key-v1",
+        "verify_signing_key": "loopcraft-prod-key-v1",
+        "generated_at_utc": "2026-06-01T12:00:00Z",
+        "architecture": {
+          "project_name": "LoopCraft Closed-Loop Suite",
+          "problem_statement": "Coordinate real-time voice SLOs, active bio-assay batch ranking, probabilistic grid dispatch, and verifiable career proof artifacts under strict deterministic budgets.",
+          "components": [
+            "voice-turn-latency Monte Carlo SLO analyzer",
+            "bio-assay-loop Bayesian ranker & batch selector",
+            "grid-forecast-dispatch receding-horizon DP scheduler",
+            "ats-skill-mapper capability coverage & 4-week planner",
+            "portfolio-proof-cli Merkle packet & HMAC manifest verifier"
+          ],
+          "constraints": [
+            "Python 3.10+ standard library only",
+            "Deterministic seeds for reproducible verification",
+            "Sub-900ms p95 voice turn budget"
+          ],
+          "tradeoffs": [
+            "Discrete DP grid resolution balances optimality against sub-50ms solve time",
+            "Conjugate Bayesian updates trade nonparametric flexibility for exact provenance weighting"
+          ],
+          "repo_url": "https://example.invalid/loopcraft",
+          "entry_command": "python3 -m loopcraft.cli --demo"
+        },
+        "test_receipts": [
+          {
+            "suite_name": "loopcraft_unit_and_integration",
+            "passed": 42,
+            "failed": 0,
+            "skipped": 0,
+            "duration_ms": 480.5,
+            "command": "pytest -q products/loopcraft/tests",
+            "commit_sha": "a1b2c3d4",
+            "timestamp_utc": "2026-06-01T11:55:00Z"
+          },
+          {
+            "suite_name": "wrapped_package_contracts",
+            "passed": 65,
+            "failed": 0,
+            "skipped": 0,
+            "duration_ms": 612.0,
+            "command": "pytest -q packages/",
+            "commit_sha": "a1b2c3d4",
+            "timestamp_utc": "2026-06-01T11:57:00Z"
+          }
+        ],
+        "benchmarks": [
+          {
+            "name": "voice_turn_p95_ms",
+            "value": 640.0,
+            "unit": "ms",
+            "direction": "lower_is_better",
+            "baseline": 1120.0,
+            "target": 900.0,
+            "sample_size": 400,
+            "environment": "python3.12-linux"
+          },
+          {
+            "name": "grid_dispatch_savings_usd",
+            "value": 340.0,
+            "unit": "USD",
+            "direction": "higher_is_better",
+            "baseline": 0.0,
+            "target": 150.0,
+            "sample_size": 12,
+            "environment": "python3.12-linux"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "CLM-01",
+            "statement": "Edge streaming voice pipeline satisfies p95 turn latency under 900ms.",
+            "evidence_refs": ["voice_turn_p95_ms", "loopcraft_unit_and_integration"]
+          },
+          {
+            "claim_id": "CLM-02",
+            "statement": "Receding-horizon battery dispatch reduces peak import cost with zero unserved load.",
+            "evidence_refs": ["grid_dispatch_savings_usd", "wrapped_package_contracts"]
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "borderline_voice_skill_warn",
+      "title": "Borderline Latency & Skill Gap Review (Warn)",
+      "description": "Cascade streaming voice pipeline under bursty jitter, low Z-prime bio-assay batch warning, modest battery savings, and partial ATS skill coverage requiring a 4-week study plan.",
+      "voice": {
+        "preset": "cascade_streaming",
+        "samples": 400,
+        "seed": 42,
+        "target_turn_ms": 1100.0,
+        "barge_in_target_cutoff_ms": 230.0,
+        "burst_probability": 0.09,
+        "burst_multiplier": 1.65
+      },
+      "bio_assay": {
+        "strategy": "ei",
+        "batch_size": 2,
+        "hit_threshold": 7.2,
+        "target_hit_rate": 0.35,
+        "base_beta": 1.8,
+        "diversity_weight": 0.2,
+        "candidates": [
+          {"candidate_id": "CMPD-201", "predicted_mean": 7.1, "predicted_std": 0.8, "cost_units": 1.0, "features": [0.5, 0.5, 0.2]},
+          {"candidate_id": "CMPD-202", "predicted_mean": 6.8, "predicted_std": 1.0, "cost_units": 1.3, "features": [0.8, 0.1, 0.4]},
+          {"candidate_id": "CMPD-203", "predicted_mean": 6.5, "predicted_std": 0.9, "cost_units": 0.8, "features": [0.2, 0.7, 0.8]},
+          {"candidate_id": "CMPD-204", "predicted_mean": 6.2, "predicted_std": 0.7, "cost_units": 1.1, "features": [0.3, 0.4, 0.9]}
+        ],
+        "measurements": [
+          {
+            "candidate_id": "CMPD-201",
+            "measured_activity": 7.4,
+            "measurement_std": 0.5,
+            "is_hit": true,
+            "provenance": {
+              "assay_id": "ASY-9101",
+              "protocol_version": "v2.3",
+              "instrument_id": "PLATE-READER-C",
+              "operator": "lab_auto_03",
+              "batch_id": "BATCH-10",
+              "control_z_prime": 0.62,
+              "timestamp_iso": "2026-06-02T09:00:00Z",
+              "replicate_count": 2
+            }
+          },
+          {
+            "candidate_id": "CMPD-202",
+            "measured_activity": 6.1,
+            "measurement_std": 0.7,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9102",
+              "protocol_version": "v2.3",
+              "instrument_id": "PLATE-READER-C",
+              "operator": "lab_auto_03",
+              "batch_id": "BATCH-11",
+              "control_z_prime": 0.42,
+              "timestamp_iso": "2026-06-02T10:30:00Z",
+              "replicate_count": 1
+            }
+          },
+          {
+            "candidate_id": "CMPD-203",
+            "measured_activity": 5.8,
+            "measurement_std": 0.6,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9103",
+              "protocol_version": "v2.3",
+              "instrument_id": "PLATE-READER-C",
+              "operator": "lab_auto_03",
+              "batch_id": "BATCH-11",
+              "control_z_prime": 0.44,
+              "timestamp_iso": "2026-06-02T11:00:00Z",
+              "replicate_count": 1
+            }
+          },
+          {
+            "candidate_id": "CMPD-204",
+            "measured_activity": 5.5,
+            "measurement_std": 0.6,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9104",
+              "protocol_version": "v2.3",
+              "instrument_id": "PLATE-READER-C",
+              "operator": "lab_auto_03",
+              "batch_id": "BATCH-11",
+              "control_z_prime": 0.68,
+              "timestamp_iso": "2026-06-02T11:30:00Z",
+              "replicate_count": 2
+            }
+          }
+        ]
+      },
+      "grid_dispatch": {
+        "history_days": 5,
+        "lookahead_steps": 4,
+        "battery": {
+          "capacity_mwh": 12.0,
+          "max_charge_mw": 3.0,
+          "max_discharge_mw": 3.0,
+          "max_ramp_mw_per_step": 2.5,
+          "round_trip_efficiency": 0.86,
+          "initial_soc_fraction": 0.45
+        },
+        "grid": {
+          "max_grid_import_mw": 130.0,
+          "thermal_ramp_mw_per_step": 45.0,
+          "initial_grid_import_mw": 55.0,
+          "spinning_reserve_fraction": 0.08
+        },
+        "forecast_inputs": [
+          {"step": 0, "hour_of_day": 8, "temperature_c": 21.0, "price_per_mwh": 45.0, "is_weekend": false},
+          {"step": 1, "hour_of_day": 9, "temperature_c": 22.5, "price_per_mwh": 52.0, "is_weekend": false},
+          {"step": 2, "hour_of_day": 10, "temperature_c": 24.0, "price_per_mwh": 60.0, "is_weekend": false},
+          {"step": 3, "hour_of_day": 11, "temperature_c": 25.5, "price_per_mwh": 72.0, "is_weekend": false},
+          {"step": 4, "hour_of_day": 12, "temperature_c": 27.0, "price_per_mwh": 85.0, "is_weekend": false},
+          {"step": 5, "hour_of_day": 13, "temperature_c": 28.5, "price_per_mwh": 98.0, "is_weekend": false},
+          {"step": 6, "hour_of_day": 14, "temperature_c": 29.5, "price_per_mwh": 115.0, "is_weekend": false},
+          {"step": 7, "hour_of_day": 15, "temperature_c": 30.0, "price_per_mwh": 122.0, "is_weekend": false}
+        ]
+      },
+      "ats_career": {
+        "role_title": "Senior ML Platform Engineer",
+        "hours_per_week": 12.0,
+        "job_posting": "Required: LLM evaluation gates, hybrid RAG retrieval, distributed training clusters, DPO fine-tuning pipelines, inference serving optimization, and safety guardrails.",
+        "owned_packages": [
+          {
+            "package_id": "eval-gate",
+            "name": "Eval Gate",
+            "summary": "CI evaluation harness for regression gating and calibration.",
+            "capabilities": ["llm_evals"],
+            "evidence_types": ["benchmark", "test_suite"],
+            "metrics_documented": true,
+            "reproducible": true
+          },
+          {
+            "package_id": "hybrid-rag-eval",
+            "name": "Hybrid RAG Eval",
+            "summary": "Hybrid retrieval evaluation with BM25 and dense fusion.",
+            "capabilities": ["rag_retrieval"],
+            "evidence_types": ["benchmark"],
+            "metrics_documented": true,
+            "reproducible": true
+          }
+        ]
+      },
+      "portfolio_proof": {
+        "candidate_name": "Candidate-Beta",
+        "role_target": "Senior ML Platform Engineer",
+        "signing_key": "loopcraft-warn-key-v1",
+        "verify_signing_key": "loopcraft-warn-key-v1",
+        "generated_at_utc": "2026-06-02T12:00:00Z",
+        "architecture": {
+          "project_name": "LoopCraft Staging Loop",
+          "problem_statement": "Evaluate streaming voice SLO headroom alongside active learning assay batches and career readiness gaps.",
+          "components": [
+            "voice-turn-latency analyzer",
+            "bio-assay-loop ranker",
+            "grid-forecast-dispatch scheduler",
+            "ats-skill-mapper gap planner"
+          ],
+          "constraints": ["Zero external dependencies", "Reproducible seeds"],
+          "tradeoffs": ["Smaller lookahead window lowers compute cost at modest savings penalty"],
+          "repo_url": "https://example.invalid/loopcraft-staging",
+          "entry_command": "python3 -m loopcraft.cli --demo --scenario borderline_voice_skill_warn"
+        },
+        "test_receipts": [
+          {
+            "suite_name": "staging_smoke_suite",
+            "passed": 24,
+            "failed": 0,
+            "skipped": 1,
+            "duration_ms": 310.0,
+            "command": "pytest -q products/loopcraft/tests",
+            "commit_sha": "b2c3d4e5",
+            "timestamp_utc": "2026-06-02T11:50:00Z"
+          }
+        ],
+        "benchmarks": [
+          {
+            "name": "voice_turn_p95_ms",
+            "value": 1080.0,
+            "unit": "ms",
+            "direction": "lower_is_better",
+            "baseline": 1250.0,
+            "target": 1100.0,
+            "sample_size": 400,
+            "environment": "python3.12-linux"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "CLM-10",
+            "statement": "Staging pipeline passes unit tests while flagging skill and assay quality warnings.",
+            "evidence_refs": ["staging_smoke_suite", "voice_turn_p95_ms"]
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "degraded_loop_block",
+      "title": "Degraded Voice, Grid Overload & Tampered Proof (Block)",
+      "description": "Batch voice pipeline breaching p95 SLO under heavy jitter, zero-hit low-Z-prime assay round, undersized grid import causing unserved load, and failed tests with invalid manifest signature.",
+      "voice": {
+        "preset": "cascade_batch",
+        "samples": 400,
+        "seed": 42,
+        "target_turn_ms": 800.0,
+        "barge_in_target_cutoff_ms": 200.0,
+        "burst_probability": 0.20,
+        "burst_multiplier": 2.2
+      },
+      "bio_assay": {
+        "strategy": "ucb",
+        "batch_size": 2,
+        "hit_threshold": 7.5,
+        "target_hit_rate": 0.35,
+        "base_beta": 2.0,
+        "diversity_weight": 0.1,
+        "candidates": [
+          {"candidate_id": "CMPD-301", "predicted_mean": 5.8, "predicted_std": 0.9, "cost_units": 1.5, "features": [0.1, 0.2, 0.1]},
+          {"candidate_id": "CMPD-302", "predicted_mean": 5.4, "predicted_std": 1.1, "cost_units": 1.2, "features": [0.2, 0.1, 0.3]},
+          {"candidate_id": "CMPD-303", "predicted_mean": 5.1, "predicted_std": 0.8, "cost_units": 1.0, "features": [0.3, 0.3, 0.2]}
+        ],
+        "measurements": [
+          {
+            "candidate_id": "CMPD-301",
+            "measured_activity": 4.9,
+            "measurement_std": 0.9,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9201",
+              "protocol_version": "v1.9",
+              "instrument_id": "PLATE-READER-D",
+              "operator": "lab_auto_04",
+              "batch_id": "BATCH-99",
+              "control_z_prime": 0.28,
+              "timestamp_iso": "2026-06-03T08:00:00Z",
+              "replicate_count": 1
+            }
+          },
+          {
+            "candidate_id": "CMPD-302",
+            "measured_activity": 4.6,
+            "measurement_std": 0.95,
+            "is_hit": false,
+            "provenance": {
+              "assay_id": "ASY-9202",
+              "protocol_version": "v1.9",
+              "instrument_id": "PLATE-READER-D",
+              "operator": "lab_auto_04",
+              "batch_id": "BATCH-99",
+              "control_z_prime": 0.31,
+              "timestamp_iso": "2026-06-03T08:30:00Z",
+              "replicate_count": 1
+            }
+          }
+        ]
+      },
+      "grid_dispatch": {
+        "history_days": 5,
+        "lookahead_steps": 4,
+        "battery": {
+          "capacity_mwh": 8.0,
+          "max_charge_mw": 2.0,
+          "max_discharge_mw": 2.0,
+          "max_ramp_mw_per_step": 1.5,
+          "round_trip_efficiency": 0.82,
+          "initial_soc_fraction": 0.25
+        },
+        "grid": {
+          "max_grid_import_mw": 45.0,
+          "thermal_ramp_mw_per_step": 12.0,
+          "initial_grid_import_mw": 35.0,
+          "spinning_reserve_fraction": 0.12
+        },
+        "forecast_inputs": [
+          {"step": 0, "hour_of_day": 12, "temperature_c": 31.0, "price_per_mwh": 95.0, "is_weekend": false},
+          {"step": 1, "hour_of_day": 13, "temperature_c": 33.0, "price_per_mwh": 120.0, "is_weekend": false},
+          {"step": 2, "hour_of_day": 14, "temperature_c": 35.0, "price_per_mwh": 165.0, "is_weekend": false},
+          {"step": 3, "hour_of_day": 15, "temperature_c": 36.0, "price_per_mwh": 180.0, "is_weekend": false},
+          {"step": 4, "hour_of_day": 16, "temperature_c": 35.0, "price_per_mwh": 155.0, "is_weekend": false},
+          {"step": 5, "hour_of_day": 17, "temperature_c": 33.0, "price_per_mwh": 130.0, "is_weekend": false}
+        ]
+      },
+      "ats_career": {
+        "role_title": "Principal AI Infrastructure Architect",
+        "hours_per_week": 14.0,
+        "job_posting": "Required: distributed training, inference serving, LLM evaluation, RAG retrieval, agent orchestration, safety guardrails, fine-tuning, and data curation.",
+        "owned_packages": [
+          {
+            "package_id": "basic-prompt-script",
+            "name": "Basic Prompt Script",
+            "summary": "Small structured prompting helper without benchmarks.",
+            "capabilities": ["structured_prompting"],
+            "evidence_types": ["script"],
+            "metrics_documented": false,
+            "reproducible": false
+          }
+        ]
+      },
+      "portfolio_proof": {
+        "candidate_name": "Candidate-Gamma",
+        "role_target": "Principal AI Infrastructure Architect",
+        "signing_key": "loopcraft-block-key-v1",
+        "verify_signing_key": "mismatched-verification-key",
+        "generated_at_utc": "2026-06-03T12:00:00Z",
+        "architecture": {
+          "project_name": "Unverified Draft Loop",
+          "problem_statement": "Draft submission with failing test receipts and unverified bundle signature.",
+          "components": ["voice-turn-latency", "grid-forecast-dispatch"],
+          "constraints": ["Incomplete constraints"],
+          "tradeoffs": [],
+          "repo_url": "https://example.invalid/draft",
+          "entry_command": "python3 -m loopcraft.cli --demo --scenario degraded_loop_block"
+        },
+        "test_receipts": [
+          {
+            "suite_name": "degraded_regression_suite",
+            "passed": 12,
+            "failed": 4,
+            "skipped": 2,
+            "duration_ms": 940.0,
+            "command": "pytest -q products/loopcraft/tests",
+            "commit_sha": "deadbeef",
+            "timestamp_utc": "2026-06-03T11:45:00Z"
+          }
+        ],
+        "benchmarks": [
+          {
+            "name": "voice_turn_p95_ms",
+            "value": 2450.0,
+            "unit": "ms",
+            "direction": "lower_is_better",
+            "baseline": 1200.0,
+            "target": 800.0,
+            "sample_size": 400,
+            "environment": "python3.12-linux"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "CLM-99",
+            "statement": "Unverified claim with failing receipts.",
+            "evidence_refs": ["degraded_regression_suite"]
+          }
+        ]
+      }
+    }
+  ]
+}

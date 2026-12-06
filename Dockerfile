@@ -4,6 +4,7 @@ WORKDIR /app
 COPY pyproject.toml VISION.md ARCHITECTURE.md ./
 COPY src/ ./src/
 COPY packages/ ./packages/
+COPY products/ ./products/
 COPY labs/ ./labs/
 COPY site/ ./site/
 COPY factory/manifest.json ./factory/manifest.json

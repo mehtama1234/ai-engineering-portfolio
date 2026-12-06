@@ -1,0 +1,341 @@
+[
+  {
+    "id": "claims-triage-ready",
+    "title": "Claims Triage Copilot — Ready for Canary Promotion",
+    "description": "High-volume insurance claims triage workflow with strong unit economics, low rework overhead, a quantified PRD, healthy canary telemetry, and clear 36-month TCO savings.",
+    "expected_decision": "pass",
+    "workflow_roi": {
+      "name": "Claims Triage Copilot",
+      "monthly_volume": 18000,
+      "horizon_months": 24,
+      "rework_model": "geometric",
+      "baseline": {
+        "handle_time_minutes": 22.0,
+        "rework_rate": 0.06,
+        "rework_time_multiplier": 0.85,
+        "qa_review_minutes": 2.0,
+        "hourly_labor_cost": 85.0,
+        "variable_tool_cost_per_unit": 0.05
+      },
+      "assisted": {
+        "handle_time_minutes": 9.5,
+        "rework_rate": 0.08,
+        "rework_time_multiplier": 0.9,
+        "qa_review_minutes": 2.5,
+        "hourly_labor_cost": 85.0,
+        "variable_tool_cost_per_unit": 0.22
+      },
+      "adoption": {
+        "start_rate": 0.25,
+        "target_rate": 0.85,
+        "ramp_months": 5,
+        "curve_type": "s_curve"
+      },
+      "investment": {
+        "upfront_implementation_cost": 42000.0,
+        "monthly_fixed_cost": 3500.0,
+        "discount_rate_annual": 0.08
+      },
+      "monte_carlo_trials": 120,
+      "seed": 42
+    },
+    "adoption_rework": {
+      "arrival_rate_per_hour": 14.0,
+      "horizon_hours": 40.0,
+      "num_humans": 5,
+      "human_exec_minutes": 20.0,
+      "baseline_review_minutes": 2.0,
+      "human_error_rate": 0.05,
+      "human_rework_minutes": 10.0,
+      "ai_adoption_rate": 0.85,
+      "ai_draft_minutes": 1.0,
+      "human_prompt_minutes": 1.5,
+      "ai_review_minutes": 5.0,
+      "ai_error_rate": 0.08,
+      "error_detection_rate": 0.92,
+      "ai_rework_minutes": 16.0,
+      "re_review_minutes": 3.0,
+      "escaped_defect_minutes": 35.0,
+      "induced_demand_multiplier": 1.05,
+      "service_time_cv": 0.2,
+      "seed": 42
+    },
+    "prd": {
+      "title": "Claims Triage Copilot PRD",
+      "named_user": "Senior claims adjuster during first-notice-of-loss intake queue review.",
+      "non_ai_baseline": "Deterministic rules engine and keyword search triage handles 62% of tickets at 22 minutes per claim and 6% rework rate; rules engine fails on unstructured adjuster notes and causes intake backlog.",
+      "failure_cost": "Hallucinations or misclassifications create 16 minutes of rework and $45 escalation cost per claim; mitigated via human-in-the-loop review, confidence threshold abstention, and audit log verification.",
+      "exit_criteria": "Achieve >= 94% precision and <= 8% override rate on n=600 labeled cases across a 14 day canary run; rollback to shadow mode if critical error rate exceeds 0.3% or latency exceeds 700ms.",
+      "markdown": "# Claims Triage Copilot PRD\n\n## Named User\nSenior claims adjuster during first-notice-of-loss intake queue review.\n\n## Non-AI Baseline\nDeterministic rules engine and keyword search triage handles 62% of tickets at 22 minutes per claim and 6% rework rate; rules engine fails on unstructured adjuster notes and causes intake backlog.\n\n## Hypotheses\n- Assisted drafting reduces median adjuster handle time from 22 minutes to under 12 minutes while keeping precision >= 94%.\n\n## Failure Cost\nHallucinations or misclassifications create 16 minutes of rework and $45 escalation cost per claim; mitigated via human-in-the-loop review, confidence threshold abstention, and audit log verification.\n\n## Budgets\n- Latency budget: p95 <= 700 ms\n- Cost budget: <= $0.25 per claim\n\n## Exit Criteria\nAchieve >= 94% precision and <= 8% override rate on n=600 labeled cases across a 14 day canary run; rollback to shadow mode if critical error rate exceeds 0.3% or latency exceeds 700 ms.\n"
+    },
+    "rollout": {
+      "stage": "canary",
+      "sample_count": 600,
+      "quality_passes": 578,
+      "override_count": 18,
+      "critical_error_count": 0,
+      "latency_p95_ms": 410.0,
+      "baseline_quality": 0.94,
+      "shadow_agreement_count": 565,
+      "window_minutes": 120,
+      "sprt": {
+        "p0": 0.01,
+        "p1": 0.03,
+        "alpha": 0.01,
+        "beta": 0.05,
+        "trials": 600,
+        "events": 3
+      }
+    },
+    "tco": {
+      "monthly_requests": 4500000,
+      "avg_input_tokens": 1100,
+      "avg_output_tokens": 300,
+      "monthly_growth_rate": 0.05,
+      "peak_to_average_ratio": 2.3,
+      "horizon_months": 12,
+      "hosted_api": {
+        "input_cost_per_million": 2.5,
+        "output_cost_per_million": 10.0,
+        "cache_hit_rate": 0.3,
+        "monthly_platform_fee": 1200.0
+      },
+      "finetuned_open": {
+        "input_cost_per_million": 0.45,
+        "output_cost_per_million": 1.2,
+        "upfront_data_and_training_cost": 32000.0
+      },
+      "self_hosted_gpu": {
+        "gpu_hourly_rate": 3.2,
+        "gpu_tokens_per_second": 12000.0,
+        "min_gpus": 2
+      }
+    }
+  },
+  {
+    "id": "support-drafting-hold",
+    "title": "Support Reply Drafter — Borderline Rework & Thin Sample Window (Hold)",
+    "description": "Mid-volume support drafting workflow with positive long-term economics but elevated AI rework and an undersized canary sample window that requires holding before promotion.",
+    "expected_decision": "warn",
+    "workflow_roi": {
+      "name": "Support Reply Drafter",
+      "monthly_volume": 7500,
+      "horizon_months": 24,
+      "rework_model": "geometric",
+      "baseline": {
+        "handle_time_minutes": 15.0,
+        "rework_rate": 0.05,
+        "rework_time_multiplier": 0.8,
+        "qa_review_minutes": 1.5,
+        "hourly_labor_cost": 62.0,
+        "variable_tool_cost_per_unit": 0.02
+      },
+      "assisted": {
+        "handle_time_minutes": 8.0,
+        "rework_rate": 0.24,
+        "rework_time_multiplier": 1.0,
+        "qa_review_minutes": 4.0,
+        "hourly_labor_cost": 62.0,
+        "variable_tool_cost_per_unit": 0.18
+      },
+      "adoption": {
+        "start_rate": 0.2,
+        "target_rate": 0.7,
+        "ramp_months": 8,
+        "curve_type": "linear"
+      },
+      "investment": {
+        "upfront_implementation_cost": 55000.0,
+        "monthly_fixed_cost": 4800.0,
+        "discount_rate_annual": 0.08
+      },
+      "monte_carlo_trials": 120,
+      "seed": 42
+    },
+    "adoption_rework": {
+      "arrival_rate_per_hour": 12.0,
+      "horizon_hours": 40.0,
+      "num_humans": 4,
+      "human_exec_minutes": 16.0,
+      "baseline_review_minutes": 2.0,
+      "human_error_rate": 0.05,
+      "human_rework_minutes": 10.0,
+      "ai_adoption_rate": 0.75,
+      "ai_draft_minutes": 1.0,
+      "human_prompt_minutes": 2.0,
+      "ai_review_minutes": 6.5,
+      "ai_error_rate": 0.24,
+      "error_detection_rate": 0.84,
+      "ai_rework_minutes": 22.0,
+      "re_review_minutes": 4.0,
+      "escaped_defect_minutes": 40.0,
+      "induced_demand_multiplier": 1.0,
+      "service_time_cv": 0.25,
+      "seed": 42
+    },
+    "prd": {
+      "title": "Support Reply Drafter PRD",
+      "named_user": "Tier-1 support agent during ticket triage queue.",
+      "non_ai_baseline": "Static template macros cover 48% of tickets at 15 minutes average handle time; misses multi-product billing questions.",
+      "failure_cost": "False positives and wrong citations cause 12 minutes of rework; mitigated by human review and fallback to templates.",
+      "exit_criteria": "Maintain >= 92% accuracy on 300 sampled tickets across a 7 day canary; pause rollout if override rate exceeds 8%.",
+      "markdown": "# Support Reply Drafter PRD\n\n## Named User\nTier-1 support agent during ticket triage queue.\n\n## Non-AI Baseline\nStatic template macros cover 48% of tickets at 15 minutes average handle time; misses multi-product billing questions.\n\n## Failure Cost\nFalse positives and wrong citations cause 12 minutes of rework; mitigated by human review and fallback to templates.\n\n## Budgets\n- Latency budget: p95 <= 700 ms\n\n## Exit Criteria\nMaintain >= 92% accuracy on 300 sampled tickets across a 7 day canary; pause rollout if override rate exceeds 8%.\n"
+    },
+    "rollout": {
+      "stage": "canary",
+      "sample_count": 180,
+      "quality_passes": 168,
+      "override_count": 13,
+      "critical_error_count": 0,
+      "latency_p95_ms": 590.0,
+      "baseline_quality": 0.93,
+      "shadow_agreement_count": 162,
+      "window_minutes": 60,
+      "sprt": {
+        "p0": 0.01,
+        "p1": 0.03,
+        "alpha": 0.01,
+        "beta": 0.05,
+        "trials": 180,
+        "events": 3
+      }
+    },
+    "tco": {
+      "monthly_requests": 650000,
+      "avg_input_tokens": 900,
+      "avg_output_tokens": 250,
+      "monthly_growth_rate": 0.04,
+      "peak_to_average_ratio": 2.2,
+      "horizon_months": 12,
+      "hosted_api": {
+        "input_cost_per_million": 2.5,
+        "output_cost_per_million": 10.0,
+        "cache_hit_rate": 0.25,
+        "monthly_platform_fee": 1000.0
+      },
+      "finetuned_open": {
+        "input_cost_per_million": 0.45,
+        "output_cost_per_million": 1.2,
+        "upfront_data_and_training_cost": 35000.0
+      },
+      "self_hosted_gpu": {
+        "gpu_hourly_rate": 3.2,
+        "gpu_tokens_per_second": 12000.0,
+        "min_gpus": 2
+      }
+    }
+  },
+  {
+    "id": "contract-review-block",
+    "title": "Contract Clause Redliner — Unready PRD & Failing Canary (Rollback)",
+    "description": "High-risk contract redlining rollout showing negative workflow NPV, rework queue overload, an under-specified PRD, and critical canary errors requiring immediate rollback.",
+    "expected_decision": "block",
+    "workflow_roi": {
+      "name": "Contract Clause Redliner",
+      "monthly_volume": 2200,
+      "horizon_months": 24,
+      "rework_model": "geometric",
+      "baseline": {
+        "handle_time_minutes": 24.0,
+        "rework_rate": 0.04,
+        "rework_time_multiplier": 0.9,
+        "qa_review_minutes": 3.0,
+        "hourly_labor_cost": 110.0,
+        "variable_tool_cost_per_unit": 0.1
+      },
+      "assisted": {
+        "handle_time_minutes": 15.0,
+        "rework_rate": 0.42,
+        "rework_time_multiplier": 1.15,
+        "qa_review_minutes": 9.5,
+        "hourly_labor_cost": 110.0,
+        "variable_tool_cost_per_unit": 0.85
+      },
+      "adoption": {
+        "start_rate": 0.15,
+        "target_rate": 0.6,
+        "ramp_months": 9,
+        "curve_type": "linear"
+      },
+      "investment": {
+        "upfront_implementation_cost": 160000.0,
+        "monthly_fixed_cost": 14000.0,
+        "discount_rate_annual": 0.1
+      },
+      "monte_carlo_trials": 120,
+      "seed": 42
+    },
+    "adoption_rework": {
+      "arrival_rate_per_hour": 14.0,
+      "horizon_hours": 40.0,
+      "num_humans": 4,
+      "human_exec_minutes": 18.0,
+      "baseline_review_minutes": 2.0,
+      "human_error_rate": 0.04,
+      "human_rework_minutes": 12.0,
+      "ai_adoption_rate": 0.85,
+      "ai_draft_minutes": 1.5,
+      "human_prompt_minutes": 3.0,
+      "ai_review_minutes": 9.0,
+      "ai_error_rate": 0.45,
+      "error_detection_rate": 0.72,
+      "ai_rework_minutes": 30.0,
+      "re_review_minutes": 6.0,
+      "escaped_defect_minutes": 65.0,
+      "induced_demand_multiplier": 1.15,
+      "service_time_cv": 0.3,
+      "seed": 42
+    },
+    "prd": {
+      "title": "Contract Clause Redliner Draft",
+      "named_user": "General users and teams across the company.",
+      "non_ai_baseline": "We want to use AI to speed up reviews.",
+      "failure_cost": "Errors could be bad.",
+      "exit_criteria": "Ship when quality looks good.",
+      "markdown": "# Contract Clause Redliner Draft\n\n## Named User\nGeneral users and teams across the company.\n\n## Non-AI Baseline\nWe want to use AI to speed up reviews.\n\n## Failure Cost\nErrors could be bad.\n\n## Exit Criteria\nShip when quality looks good.\n"
+    },
+    "rollout": {
+      "stage": "canary",
+      "sample_count": 500,
+      "quality_passes": 412,
+      "override_count": 78,
+      "critical_error_count": 12,
+      "latency_p95_ms": 1180.0,
+      "baseline_quality": 0.95,
+      "shadow_agreement_count": 380,
+      "window_minutes": 60,
+      "sprt": {
+        "p0": 0.01,
+        "p1": 0.03,
+        "alpha": 0.01,
+        "beta": 0.05,
+        "trials": 500,
+        "events": 28
+      }
+    },
+    "tco": {
+      "monthly_requests": 12000000,
+      "avg_input_tokens": 2200,
+      "avg_output_tokens": 550,
+      "monthly_growth_rate": 0.08,
+      "peak_to_average_ratio": 2.8,
+      "horizon_months": 12,
+      "hosted_api": {
+        "input_cost_per_million": 2.5,
+        "output_cost_per_million": 10.0,
+        "cache_hit_rate": 0.15,
+        "monthly_platform_fee": 1500.0
+      },
+      "finetuned_open": {
+        "input_cost_per_million": 0.45,
+        "output_cost_per_million": 1.2,
+        "upfront_data_and_training_cost": 45000.0
+      },
+      "self_hosted_gpu": {
+        "gpu_hourly_rate": 3.2,
+        "gpu_tokens_per_second": 12000.0,
+        "min_gpus": 2
+      }
+    }
+  }
+]

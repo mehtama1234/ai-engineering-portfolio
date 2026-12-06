@@ -8,6 +8,7 @@ when hosted statically on GitHub Pages.
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import subprocess
@@ -16,6 +17,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -35,6 +37,132 @@ from labs.grade import LABS, grade_lab
 
 SITE_DIR = REPO_ROOT / "site"
 MANIFEST_PATH = REPO_ROOT / "factory/manifest.json"
+PRODUCTS_DIR = REPO_ROOT / "products"
+MAX_POST_BODY_BYTES = 1024 * 1024  # 1 MiB cap for JSON POST payloads
+
+PRODUCT_CATALOG: tuple[dict[str, str], ...] = (
+    {
+        "name": "gatekeeper",
+        "title": "Gatekeeper",
+        "subtitle": "CI/CD LLM Eval & Trace Diff Studio",
+        "domain": "Eval & Observability",
+    },
+    {
+        "name": "vericite",
+        "title": "VeriCite",
+        "subtitle": "Multi-Tenant Grounded Knowledge Engine",
+        "domain": "Data & Retrieval",
+    },
+    {
+        "name": "agentbox",
+        "title": "AgentBox",
+        "subtitle": "Bounded Agent Runtime & MCP Firewall",
+        "domain": "Agents & Tooling",
+    },
+    {
+        "name": "inferlens",
+        "title": "InferLens",
+        "subtitle": "Serving Capacity, KV-Cache & Cost Control Plane",
+        "domain": "Inference & Serving",
+    },
+    {
+        "name": "trustplane",
+        "title": "TrustPlane",
+        "subtitle": "Policy-as-Code AI Firewall & Regulated Audit Vault",
+        "domain": "Security & Regulated AI",
+    },
+    {
+        "name": "dataforge",
+        "title": "DataForge",
+        "subtitle": "Post-Training Data Hygiene & Ablation Workbench",
+        "domain": "Post-Training & Data",
+    },
+    {
+        "name": "pilotpulse",
+        "title": "PilotPulse",
+        "subtitle": "AI Workflow ROI & Canary Rollout Studio",
+        "domain": "Product & Deployment",
+    },
+    {
+        "name": "edgeguard",
+        "title": "EdgeGuard",
+        "subtitle": "Sim-to-Real, Roofline & Thermal Safety Suite",
+        "domain": "Robotics & Hardware",
+    },
+    {
+        "name": "loopcraft",
+        "title": "LoopCraft",
+        "subtitle": "Real-Time Voice, Science, Energy & Career Proof Suite",
+        "domain": "Domain Frontiers",
+    },
+)
+PRODUCT_ALLOWLIST: frozenset[str] = frozenset(p["name"] for p in PRODUCT_CATALOG)
+_PRODUCT_ENGINES: dict[str, Any] = {}
+
+
+def _load_product_engine(name: str) -> Any:
+    if name not in PRODUCT_ALLOWLIST:
+        raise KeyError(f"unknown_product:{name}")
+    if name not in _PRODUCT_ENGINES:
+        src_dir = (PRODUCTS_DIR / name / "src").resolve()
+        if str(src_dir) not in sys.path:
+            sys.path.insert(0, str(src_dir))
+        mod = importlib.import_module(name)
+        _PRODUCT_ENGINES[name] = {
+            "module": mod,
+            "engine": mod.ProductEngine(),
+            "wrapped_packages": list(mod.WRAPPED_PACKAGES),
+        }
+    return _PRODUCT_ENGINES[name]
+
+
+def list_products_live() -> dict[str, Any]:
+    items: list[dict[str, Any]] = []
+    total_pkgs = 0
+    for meta in PRODUCT_CATALOG:
+        name = meta["name"]
+        loaded = _load_product_engine(name)
+        engine = loaded["engine"]
+        wrapped = list(loaded["wrapped_packages"])
+        total_pkgs += len(wrapped)
+        raw_scenarios = engine.list_scenarios()
+        scenarios = []
+        for s in raw_scenarios:
+            sid = s.get("id") or s.get("scenario_id") or ""
+            stitle = s.get("title") or s.get("name") or sid
+            scenarios.append(
+                {
+                    "id": sid,
+                    "title": stitle,
+                    "description": s.get("description", ""),
+                }
+            )
+        items.append(
+            {
+                "name": name,
+                "title": meta["title"],
+                "subtitle": meta["subtitle"],
+                "domain": meta["domain"],
+                "wrapped_packages": wrapped,
+                "package_count": len(wrapped),
+                "scenarios": scenarios,
+            }
+        )
+    return {
+        "product_count": len(items),
+        "total_wrapped_packages": total_pkgs,
+        "products": items,
+    }
+
+
+def run_product_live(name: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    loaded = _load_product_engine(name)
+    engine = loaded["engine"]
+    body = dict(payload) if payload is not None else {}
+    scenario_id = body.get("scenario_id")
+    if scenario_id is not None and not isinstance(scenario_id, str):
+        raise ValueError("scenario_id must be a string")
+    return engine.run_workflow(body, scenario_id=scenario_id)
 
 
 def _package_map() -> dict[str, dict[str, Any]]:
@@ -117,6 +245,8 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     "mode": "live_python_backend",
                     "endpoints": [
                         "/api/health",
+                        "/api/products",
+                        "/api/products/<name>/run",
                         "/api/match-jd",
                         "/api/kv-cache",
                         "/api/citation-check",
@@ -129,36 +259,91 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
             return
         if path == "/api/health":
             info = health()
-            info.update({"mode": "live_python_backend", "packages": len(_package_map()), "labs": len(LABS)})
+            info.update(
+                {
+                    "mode": "live_python_backend",
+                    "packages": len(_package_map()),
+                    "labs": len(LABS),
+                    "products": len(PRODUCT_CATALOG),
+                }
+            )
             self._send_json(200, info)
+            return
+        if path == "/api/products":
+            self._send_json(200, list_products_live())
             return
         super().do_GET()
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        length = int(self.headers.get("Content-Length", "0"))
-        body = json.loads(self.rfile.read(length).decode("utf-8")) if length else {}
-        if path == "/api/match-jd":
-            self._send_json(200, match_jd(JobMatchRequest(**body)))
-        elif path == "/api/kv-cache":
-            self._send_json(200, kv_cache(KvCacheRequest(**body)))
-        elif path == "/api/citation-check":
-            self._send_json(200, citation_check(CitationCheckRequest(**body)))
-        elif path == "/api/tailor-resume":
-            self._send_json(200, tailor_resume(body.get("title", ""), body.get("job_description", "")))
-        elif path == "/api/run-bench":
-            self._send_json(200, run_package_bench_live(str(body.get("slug", ""))))
-        elif path == "/api/grade-lab":
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._send_json(400, {"error": "invalid_content_length"})
+            return
+        if length < 0:
+            self._send_json(400, {"error": "invalid_content_length"})
+            return
+        if length > MAX_POST_BODY_BYTES:
             self._send_json(
-                200,
-                grade_lab_live(
-                    str(body.get("lab_id", "")),
-                    submission=body.get("submission"),
-                    preset=body.get("preset"),
-                ),
+                413,
+                {"error": "payload_too_large", "max_bytes": MAX_POST_BODY_BYTES},
             )
+            return
+        raw_body = self.rfile.read(length) if length > 0 else b""
+        if raw_body.strip():
+            try:
+                parsed = json.loads(raw_body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                self._send_json(400, {"error": "invalid_json", "detail": str(exc)})
+                return
+            if not isinstance(parsed, dict):
+                self._send_json(400, {"error": "invalid_payload", "detail": "JSON body must be an object"})
+                return
+            body: dict[str, Any] = parsed
         else:
-            self._send_json(404, {"error": "not_found"})
+            body = {}
+
+        try:
+            if path.startswith("/api/products/") and path.endswith("/run"):
+                raw_name = path[len("/api/products/") : -len("/run")]
+                name = unquote(raw_name)
+                if "/" in name or "\\" in name or ".." in name or name not in PRODUCT_ALLOWLIST:
+                    self._send_json(404, {"error": f"unknown_product:{name}"})
+                    return
+                try:
+                    result = run_product_live(name, body)
+                except (ValueError, TypeError, KeyError) as exc:
+                    self._send_json(400, {"error": "invalid_workflow_input", "detail": str(exc)})
+                    return
+                self._send_json(200, result)
+                return
+
+            if path == "/api/match-jd":
+                self._send_json(200, match_jd(JobMatchRequest(**body)))
+            elif path == "/api/kv-cache":
+                self._send_json(200, kv_cache(KvCacheRequest(**body)))
+            elif path == "/api/citation-check":
+                self._send_json(200, citation_check(CitationCheckRequest(**body)))
+            elif path == "/api/tailor-resume":
+                self._send_json(200, tailor_resume(body.get("title", ""), body.get("job_description", "")))
+            elif path == "/api/run-bench":
+                self._send_json(200, run_package_bench_live(str(body.get("slug", ""))))
+            elif path == "/api/grade-lab":
+                self._send_json(
+                    200,
+                    grade_lab_live(
+                        str(body.get("lab_id", "")),
+                        submission=body.get("submission"),
+                        preset=body.get("preset"),
+                    ),
+                )
+            else:
+                self._send_json(404, {"error": "not_found"})
+        except (ValueError, TypeError, KeyError) as exc:
+            self._send_json(400, {"error": "invalid_request", "detail": str(exc)})
+        except Exception as exc:
+            self._send_json(500, {"error": "internal_server_error", "detail": str(exc)})
 
 
 def main(argv: list[str] | None = None) -> int:

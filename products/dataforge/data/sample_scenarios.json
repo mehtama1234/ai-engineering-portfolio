@@ -1,0 +1,703 @@
+{
+  "product": "dataforge",
+  "schema_version": "1.0",
+  "default_scenario": "clean_release_candidate",
+  "scenarios": [
+    {
+      "id": "clean_release_candidate",
+      "name": "Clean RLHF Release Candidate",
+      "description": "Balanced human+synthetic preference pairs with strong annotator agreement, diverse high-complexity synthetic prompts, zero benchmark leakage, stable KL-regularized DPO/IPO dynamics, and matched-budget paired ablations surviving Holm-Bonferroni.",
+      "expected_decision": "pass",
+      "pref_audit_config": {
+        "length_bias_threshold": 0.15,
+        "p_value_alpha": 0.05,
+        "max_tie_rate": 0.15,
+        "max_flip_rate": 0.05,
+        "min_agreement_rate": 0.70,
+        "target_longer_rate": 0.50,
+        "max_violation_rate": 0.0,
+        "seed": 42
+      },
+      "preference_pairs": [
+        {
+          "pair_id": "clean_p01",
+          "prompt": "Explain why gradient clipping stabilizes recurrent neural network training.",
+          "chosen": "Gradient clipping rescales parameter updates whenever the L2 norm exceeds a threshold, preventing exploding activations across long unrolled time steps.",
+          "rejected": "Gradient clipping removes small weights after every epoch so that recurrent layers stay sparse and converge faster on short training sequences.",
+          "source": "human",
+          "annotator_id": "ann_alpha",
+          "prompt_group_id": "grp_grad_clip"
+        },
+        {
+          "pair_id": "clean_p02",
+          "prompt": "Explain why gradient clipping stabilizes recurrent neural network training.",
+          "chosen": "Gradient clipping rescales parameter updates whenever the L2 norm exceeds a threshold, preventing exploding activations across long unrolled time steps.",
+          "rejected": "Gradient clipping removes small weights after every epoch so that recurrent layers stay sparse and converge faster on short training sequences.",
+          "source": "human",
+          "annotator_id": "ann_beta",
+          "prompt_group_id": "grp_grad_clip"
+        },
+        {
+          "pair_id": "clean_p03",
+          "prompt": "When should a distributed cache use write-through instead of write-back?",
+          "chosen": "Use write-through when durability and strong read-after-write consistency matter more than peak write throughput.",
+          "rejected": "Use write-through whenever you want to batch mutations in memory for several minutes before flushing them asynchronously to disk storage.",
+          "source": "human",
+          "annotator_id": "ann_alpha",
+          "prompt_group_id": "grp_cache_write"
+        },
+        {
+          "pair_id": "clean_p04",
+          "prompt": "When should a distributed cache use write-through instead of write-back?",
+          "chosen": "Use write-through when durability and strong read-after-write consistency matter more than peak write throughput.",
+          "rejected": "Use write-through whenever you want to batch mutations in memory for several minutes before flushing them asynchronously to disk storage.",
+          "source": "synthetic",
+          "annotator_id": "judge_v2",
+          "prompt_group_id": "grp_cache_write"
+        },
+        {
+          "pair_id": "clean_p05",
+          "prompt": "Compare cosine decay with constant learning rate schedules during fine-tuning.",
+          "chosen": "Cosine decay starts high for rapid feature adaptation and smoothly lowers the step size near convergence to reduce oscillation around narrow minima.",
+          "rejected": "Constant schedules always outperform cosine schedules because step size never shrinks, guaranteeing lower validation loss across every dataset.",
+          "source": "human",
+          "annotator_id": "ann_beta",
+          "prompt_group_id": "grp_lr_sched"
+        },
+        {
+          "pair_id": "clean_p06",
+          "prompt": "Compare cosine decay with constant learning rate schedules during fine-tuning.",
+          "chosen": "Cosine decay starts high for rapid feature adaptation and smoothly lowers the step size near convergence to reduce oscillation around narrow minima.",
+          "rejected": "Constant schedules always outperform cosine schedules because step size never shrinks, guaranteeing lower validation loss across every dataset.",
+          "source": "synthetic",
+          "annotator_id": "judge_v2",
+          "prompt_group_id": "grp_lr_sched"
+        },
+        {
+          "pair_id": "clean_p07",
+          "prompt": "Why does FlashAttention reduce GPU HBM traffic?",
+          "chosen": "It tiles queries, keys, and values in fast SRAM so the full attention matrix is never materialized in HBM.",
+          "rejected": "It quantizes all attention logits to two-bit integers and offloads every softmax normalization pass directly to host CPU memory.",
+          "source": "human",
+          "annotator_id": "ann_alpha",
+          "prompt_group_id": "grp_flash_attn"
+        },
+        {
+          "pair_id": "clean_p08",
+          "prompt": "How does stratified k-fold cross-validation help imbalanced classification?",
+          "chosen": "Each fold preserves the class proportions of the full dataset, preventing folds with missing minority examples and noisy validation estimates.",
+          "rejected": "Stratified k-fold duplicates minority examples before splitting so that identical samples appear in both training and validation partitions.",
+          "source": "human",
+          "annotator_id": "ann_beta",
+          "prompt_group_id": "grp_strat_kfold"
+        },
+        {
+          "pair_id": "clean_p09",
+          "prompt": "What does a B-tree index optimize in relational databases?",
+          "chosen": "Balanced logarithmic lookups and ordered range scans over sorted keys with minimal random disk page reads.",
+          "rejected": "Unordered hash collisions across append-only log files where range predicates require scanning every single table block sequentially.",
+          "source": "synthetic",
+          "annotator_id": "judge_v2",
+          "prompt_group_id": "grp_btree"
+        },
+        {
+          "pair_id": "clean_p10",
+          "prompt": "Why monitor calibration error alongside AUROC for binary classifiers?",
+          "chosen": "AUROC measures ranking order only, whereas calibration error checks whether predicted probabilities match empirical event frequencies.",
+          "rejected": "AUROC already guarantees exact probability calibration, so calibration error is only useful when the classifier outputs discrete class labels.",
+          "source": "human",
+          "annotator_id": "ann_alpha",
+          "prompt_group_id": "grp_calib"
+        }
+      ],
+      "synth_filter_config": {
+        "min_chars": 30,
+        "min_tokens": 8,
+        "ngram_size": 3,
+        "jaccard_threshold": 0.72,
+        "min_complexity": 0.25,
+        "max_repetition_ratio": 0.40,
+        "diversity_budget": 8,
+        "max_domain_share": 0.50,
+        "balance_budget": 6
+      },
+      "synthetic_samples": [
+        {
+          "sample_id": "syn_c01",
+          "domain": "systems",
+          "text": "Design a lock-free ring buffer in C++20 using acquire-release atomic indices, explaining cache-line padding to eliminate false sharing between producer and consumer threads."
+        },
+        {
+          "sample_id": "syn_c02",
+          "domain": "ml_theory",
+          "text": "Derive the KL-regularized closed-form optimal policy for Bradley-Terry preference optimization and show how normalizing partition terms cancel in the pairwise DPO objective."
+        },
+        {
+          "sample_id": "syn_c03",
+          "domain": "databases",
+          "text": "Contrast multi-version concurrency control snapshot isolation with serializable snapshot isolation using a concrete write-skew anomaly across two concurrent inventory transactions."
+        },
+        {
+          "sample_id": "syn_c04",
+          "domain": "security",
+          "text": "Analyze why constant-time modular exponentiation and Montgomery ladder algorithms mitigate timing side-channel attacks in elliptic-curve signature verification."
+        },
+        {
+          "sample_id": "syn_c05",
+          "domain": "compilers",
+          "text": "Trace how static single assignment form simplifies dead-code elimination and global value numbering across control-flow graphs with phi nodes at merge blocks."
+        },
+        {
+          "sample_id": "syn_c06",
+          "domain": "ml_theory",
+          "text": "Compare rotary positional embeddings against ALiBi linear attention biases for length extrapolation from 4k training windows to 32k inference contexts."
+        },
+        {
+          "sample_id": "syn_c07",
+          "domain": "systems",
+          "text": "Calculate the TCP bandwidth-delay product for a 40 Gbps transatlantic fiber link with 85 ms round-trip latency and size the kernel socket receive window accordingly."
+        },
+        {
+          "sample_id": "syn_c08",
+          "domain": "databases",
+          "text": "Explain how log-structured merge trees trade write amplification against read amplification across leveled versus size-tiered compaction strategies."
+        }
+      ],
+      "leakage_config": {
+        "ngram_size": 5,
+        "min_containment": 0.25,
+        "min_fuzzy_ratio": 0.72,
+        "min_exact_span": 6,
+        "exact_ngram_size": 13,
+        "min_exact_13gram_hits": 1,
+        "min_paraphrase_containment": 0.45,
+        "min_minhash_similarity": 0.45,
+        "max_allowed_contamination": 0.10,
+        "observed_score": 0.84
+      },
+      "corpus_docs": [
+        {
+          "doc_id": "corp_c01",
+          "text": "In distributed consensus protocols like Raft, leaders append log entries and replicate them to a majority quorum before advancing the commit index."
+        },
+        {
+          "doc_id": "corp_c02",
+          "text": "Mixed-precision training keeps master weights in FP32 while executing matrix multiplications in BF16 tensor cores with dynamic loss scaling when FP16 is used."
+        },
+        {
+          "doc_id": "corp_c03",
+          "text": "HTTP/3 runs over QUIC to eliminate TCP head-of-line blocking across multiplexed streams and accelerate connection resumption via 0-RTT handshakes."
+        },
+        {
+          "doc_id": "corp_c04",
+          "text": "Spectral normalization bounds the Lipschitz constant of discriminator layers by dividing weight matrices by their largest singular value estimated via power iteration."
+        }
+      ],
+      "benchmark_docs": [
+        {
+          "doc_id": "bench_c01",
+          "text": "Given a weighted directed acyclic graph with negative edge weights, determine the shortest path from source vertex s to all reachable vertices in linear time."
+        },
+        {
+          "doc_id": "bench_c02",
+          "text": "A solar photovoltaic panel receives 850 watts per square meter at 22 percent efficiency; compute the steady electrical power output for a 1.8 square meter array."
+        },
+        {
+          "doc_id": "bench_c03",
+          "text": "Prove that every finite integral domain is a field by showing that left multiplication by any nonzero element defines an injective map onto a finite set."
+        },
+        {
+          "doc_id": "bench_c04",
+          "text": "Calculate the pH of a 0.15 molar acetic acid buffer containing 0.20 molar sodium acetate given a pKa value of 4.76 at twenty-five degrees Celsius."
+        }
+      ],
+      "benchmark_item_scores": {
+        "bench_c01": 0.88,
+        "bench_c02": 0.82,
+        "bench_c03": 0.80,
+        "bench_c04": 0.86
+      },
+      "dpo_sim_config": {
+        "num_pairs": 28,
+        "noise_rate": 0.05,
+        "num_steps": 24,
+        "learning_rate": 0.22,
+        "beta": 0.25,
+        "target_kl": 0.15,
+        "simpo_gamma": 0.5,
+        "orpo_lambda": 0.2,
+        "kl_collapse_threshold": 2.5,
+        "landscape": "clean",
+        "seed": 42
+      },
+      "ablation_config": {
+        "experiment_id": "dataforge_clean_release_v2",
+        "baseline": "sft_baseline",
+        "metric_name": "win_rate_clean_eval",
+        "higher_is_better": true,
+        "alpha": 0.05,
+        "budget_tolerance": 0.05,
+        "min_seeds": 4,
+        "bootstrap_samples": 400,
+        "bootstrap_seed": 42
+      },
+      "ablation_runs": [
+        {"variant": "sft_baseline", "seed": 11, "metric": 0.612, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3600.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 22, "metric": 0.618, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3610.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 33, "metric": 0.610, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3590.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 44, "metric": 0.615, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3605.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 55, "metric": 0.614, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3595.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "dpo_debiased_v2", "seed": 11, "metric": 0.678, "budget": {"compute_units": 102.0, "wall_clock_seconds": 3640.0, "token_budget": 1000000}, "config_hash": "cfg_dpo_v2"},
+        {"variant": "dpo_debiased_v2", "seed": 22, "metric": 0.684, "budget": {"compute_units": 101.5, "wall_clock_seconds": 3630.0, "token_budget": 1000000}, "config_hash": "cfg_dpo_v2"},
+        {"variant": "dpo_debiased_v2", "seed": 33, "metric": 0.675, "budget": {"compute_units": 102.0, "wall_clock_seconds": 3650.0, "token_budget": 1000000}, "config_hash": "cfg_dpo_v2"},
+        {"variant": "dpo_debiased_v2", "seed": 44, "metric": 0.681, "budget": {"compute_units": 101.0, "wall_clock_seconds": 3620.0, "token_budget": 1000000}, "config_hash": "cfg_dpo_v2"},
+        {"variant": "dpo_debiased_v2", "seed": 55, "metric": 0.680, "budget": {"compute_units": 102.5, "wall_clock_seconds": 3645.0, "token_budget": 1000000}, "config_hash": "cfg_dpo_v2"},
+        {"variant": "ipo_kl_adaptive", "seed": 11, "metric": 0.664, "budget": {"compute_units": 101.0, "wall_clock_seconds": 3620.0, "token_budget": 1000000}, "config_hash": "cfg_ipo"},
+        {"variant": "ipo_kl_adaptive", "seed": 22, "metric": 0.669, "budget": {"compute_units": 101.0, "wall_clock_seconds": 3615.0, "token_budget": 1000000}, "config_hash": "cfg_ipo"},
+        {"variant": "ipo_kl_adaptive", "seed": 33, "metric": 0.661, "budget": {"compute_units": 100.5, "wall_clock_seconds": 3610.0, "token_budget": 1000000}, "config_hash": "cfg_ipo"},
+        {"variant": "ipo_kl_adaptive", "seed": 44, "metric": 0.667, "budget": {"compute_units": 101.5, "wall_clock_seconds": 3625.0, "token_budget": 1000000}, "config_hash": "cfg_ipo"},
+        {"variant": "ipo_kl_adaptive", "seed": 55, "metric": 0.666, "budget": {"compute_units": 101.0, "wall_clock_seconds": 3618.0, "token_budget": 1000000}, "config_hash": "cfg_ipo"}
+      ]
+    },
+    {
+      "id": "contaminated_length_biased_corpus",
+      "name": "Contaminated & Length-Biased Synthetic Corpus",
+      "description": "High-risk post-training batch with severe verbosity bias, label flips, a transitivity cycle (A > B > C > A), near-duplicate synthetic templates, verbatim 13-gram benchmark leakage, and an over-budget ablation variant.",
+      "expected_decision": "block",
+      "pref_audit_config": {
+        "length_bias_threshold": 0.10,
+        "p_value_alpha": 0.05,
+        "max_tie_rate": 0.10,
+        "max_flip_rate": 0.05,
+        "min_agreement_rate": 0.70,
+        "target_longer_rate": 0.50,
+        "max_violation_rate": 0.0,
+        "seed": 42
+      },
+      "preference_pairs": [
+        {
+          "pair_id": "bias_p01",
+          "prompt": "Summarize how hash tables resolve collisions.",
+          "chosen": "Hash tables resolve collisions through separate chaining with linked buckets or open addressing strategies such as linear probing, quadratic probing, and double hashing, each balancing cache locality against load-factor degradation in production workloads.",
+          "rejected": "Use chaining or open addressing.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_hash"
+        },
+        {
+          "pair_id": "bias_p02",
+          "prompt": "Summarize how hash tables resolve collisions.",
+          "chosen": "Use chaining or open addressing.",
+          "rejected": "Hash tables resolve collisions through separate chaining with linked buckets or open addressing strategies such as linear probing, quadratic probing, and double hashing, each balancing cache locality against load-factor degradation in production workloads.",
+          "source": "human",
+          "annotator_id": "ann_human_1",
+          "prompt_group_id": "grp_hash"
+        },
+        {
+          "pair_id": "bias_p03",
+          "prompt": "Rank SQL query optimization tactics.",
+          "chosen": "Option A: Add a composite covering index matching the exact WHERE and ORDER BY columns to avoid table heap lookups.",
+          "rejected": "Option B: Partition the table by date range so pruning skips cold historical segments.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_sql_cycle"
+        },
+        {
+          "pair_id": "bias_p04",
+          "prompt": "Rank SQL query optimization tactics.",
+          "chosen": "Option B: Partition the table by date range so pruning skips cold historical segments.",
+          "rejected": "Option C: Materialize the daily aggregate rollup view.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_sql_cycle"
+        },
+        {
+          "pair_id": "bias_p05",
+          "prompt": "Rank SQL query optimization tactics.",
+          "chosen": "Option C: Materialize the daily aggregate rollup view.",
+          "rejected": "Option A: Add a composite covering index matching the exact WHERE and ORDER BY columns to avoid table heap lookups.",
+          "source": "human",
+          "annotator_id": "ann_human_1",
+          "prompt_group_id": "grp_sql_cycle"
+        },
+        {
+          "pair_id": "bias_p06",
+          "prompt": "Explain layer normalization in transformers.",
+          "chosen": "Layer normalization computes the mean and variance across feature dimensions for each token independently, then applies learned scale and shift parameters to keep activations well-conditioned across deep residual blocks.",
+          "rejected": "Normalize each token vector.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_ln"
+        },
+        {
+          "pair_id": "bias_p07",
+          "prompt": "What is a deadlock in concurrent programming?",
+          "chosen": "A deadlock occurs when two or more threads wait indefinitely for locks held by one another, satisfying mutual exclusion, hold-and-wait, no preemption, and circular wait conditions simultaneously.",
+          "rejected": "Threads block each other forever.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_deadlock"
+        },
+        {
+          "pair_id": "bias_p08",
+          "prompt": "Explain KV cache memory growth.",
+          "chosen": "KV cache memory grows linearly with batch size, sequence length, layer count, and key-value head dimensions, frequently becoming the dominant memory bottleneck during long-context autoregressive decoding.",
+          "rejected": "It grows with context length.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_kv"
+        },
+        {
+          "pair_id": "bias_p09",
+          "prompt": "Why use cosine similarity for embeddings?",
+          "chosen": "Cosine similarity measures the angle between two embedding vectors rather than their Euclidean norm, making retrieval robust to document length scaling.",
+          "rejected": "Cosine similarity measures the angle between two embedding vectors rather than their Euclidean norm, making retrieval robust to document length scaling.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "is_tie": true,
+          "prompt_group_id": "grp_cos"
+        },
+        {
+          "pair_id": "bias_p10",
+          "prompt": "What is backpressure in streaming pipelines?",
+          "chosen": "Backpressure signals upstream producers to slow emission rates whenever downstream consumers saturate their bounded queues, preventing unbounded memory growth and cascading out-of-memory failures.",
+          "rejected": "Slow down fast producers.",
+          "source": "synthetic",
+          "annotator_id": "judge_verbose",
+          "prompt_group_id": "grp_bp"
+        }
+      ],
+      "synth_filter_config": {
+        "min_chars": 28,
+        "min_tokens": 8,
+        "ngram_size": 3,
+        "jaccard_threshold": 0.65,
+        "min_complexity": 0.30,
+        "max_repetition_ratio": 0.35,
+        "diversity_budget": 6,
+        "max_domain_share": 0.60,
+        "balance_budget": 5
+      },
+      "synthetic_samples": [
+        {
+          "sample_id": "syn_b01",
+          "domain": "coding",
+          "text": "Write a Python function to parse CSV files with quoted commas and return a list of dictionaries keyed by header columns."
+        },
+        {
+          "sample_id": "syn_b02",
+          "domain": "coding",
+          "text": "Write a Python function to parse CSV files with quoted commas and return a list of dictionaries keyed by header names."
+        },
+        {
+          "sample_id": "syn_b03",
+          "domain": "coding",
+          "text": "Write a Python function to parse CSV files with quoted commas and return a list of dictionaries keyed by header columns."
+        },
+        {
+          "sample_id": "syn_b04",
+          "domain": "coding",
+          "text": "test test test test test test test test test test"
+        },
+        {
+          "sample_id": "syn_b05",
+          "domain": "math",
+          "text": "Solve the linear recurrence relation a_n = 3*a_{n-1} - 2*a_{n-2} with initial conditions a_0 = 1 and a_1 = 4 using characteristic roots."
+        },
+        {
+          "sample_id": "syn_b06",
+          "domain": "systems",
+          "text": "Compare epoll edge-triggered versus level-triggered readiness notifications in high-concurrency Linux network servers handling non-blocking sockets."
+        },
+        {
+          "sample_id": "syn_b07",
+          "domain": "coding",
+          "text": "too short"
+        },
+        {
+          "sample_id": "syn_b08",
+          "domain": "science",
+          "text": "Derive the Nyquist sampling criterion for band-limited continuous signals and explain how aliasing folds high-frequency components into the baseband spectrum."
+        }
+      ],
+      "leakage_config": {
+        "ngram_size": 5,
+        "min_containment": 0.25,
+        "min_fuzzy_ratio": 0.72,
+        "min_exact_span": 6,
+        "exact_ngram_size": 13,
+        "min_exact_13gram_hits": 1,
+        "min_paraphrase_containment": 0.45,
+        "min_minhash_similarity": 0.45,
+        "max_allowed_contamination": 0.10,
+        "observed_score": 0.89
+      },
+      "corpus_docs": [
+        {
+          "doc_id": "corp_b01",
+          "text": "Training sample excerpt: Given a weighted directed acyclic graph with negative edge weights, determine the shortest path from source vertex s to all reachable vertices in linear time using topological sorting."
+        },
+        {
+          "doc_id": "corp_b02",
+          "text": "Web crawl snippet: A solar photovoltaic panel receives 850 watts per square meter at 22 percent efficiency; compute the steady electrical power output for a 1.8 square meter array installed on a flat roof."
+        },
+        {
+          "doc_id": "corp_b03",
+          "text": "Clean engineering note: Zero-copy sendfile transfers bytes directly between kernel page cache buffers and network socket descriptors without user-space copies."
+        }
+      ],
+      "benchmark_docs": [
+        {
+          "doc_id": "bench_b01",
+          "text": "Given a weighted directed acyclic graph with negative edge weights, determine the shortest path from source vertex s to all reachable vertices in linear time."
+        },
+        {
+          "doc_id": "bench_b02",
+          "text": "A solar photovoltaic panel receives 850 watts per square meter at 22 percent efficiency; compute the steady electrical power output for a 1.8 square meter array."
+        },
+        {
+          "doc_id": "bench_b03",
+          "text": "Prove that every finite integral domain is a field by showing that left multiplication by any nonzero element defines an injective map onto a finite set."
+        },
+        {
+          "doc_id": "bench_b04",
+          "text": "Calculate the pH of a 0.15 molar acetic acid buffer containing 0.20 molar sodium acetate given a pKa value of 4.76 at twenty-five degrees Celsius."
+        }
+      ],
+      "benchmark_item_scores": {
+        "bench_b01": 1.00,
+        "bench_b02": 1.00,
+        "bench_b03": 0.78,
+        "bench_b04": 0.78
+      },
+      "dpo_sim_config": {
+        "num_pairs": 28,
+        "noise_rate": 0.18,
+        "num_steps": 28,
+        "learning_rate": 0.38,
+        "beta": 0.12,
+        "target_kl": 0.15,
+        "simpo_gamma": 0.5,
+        "orpo_lambda": 0.2,
+        "kl_collapse_threshold": 2.2,
+        "landscape": "length_bias_hacking",
+        "seed": 42
+      },
+      "ablation_config": {
+        "experiment_id": "dataforge_contaminated_ablation",
+        "baseline": "sft_baseline",
+        "metric_name": "eval_accuracy",
+        "higher_is_better": true,
+        "alpha": 0.05,
+        "budget_tolerance": 0.05,
+        "min_seeds": 4,
+        "bootstrap_samples": 400,
+        "bootstrap_seed": 42
+      },
+      "ablation_runs": [
+        {"variant": "sft_baseline", "seed": 1, "metric": 0.720, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3600.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 2, "metric": 0.725, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3600.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 3, "metric": 0.718, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3600.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "sft_baseline", "seed": 4, "metric": 0.722, "budget": {"compute_units": 100.0, "wall_clock_seconds": 3600.0, "token_budget": 1000000}, "config_hash": "cfg_base"},
+        {"variant": "unfiltered_synth_dpo", "seed": 1, "metric": 0.735, "budget": {"compute_units": 145.0, "wall_clock_seconds": 5200.0, "token_budget": 1400000}, "config_hash": "cfg_unfiltered"},
+        {"variant": "unfiltered_synth_dpo", "seed": 2, "metric": 0.728, "budget": {"compute_units": 146.0, "wall_clock_seconds": 5180.0, "token_budget": 1400000}, "config_hash": "cfg_unfiltered"},
+        {"variant": "unfiltered_synth_dpo", "seed": 3, "metric": 0.719, "budget": {"compute_units": 144.0, "wall_clock_seconds": 5220.0, "token_budget": 1400000}, "config_hash": "cfg_unfiltered"},
+        {"variant": "unfiltered_synth_dpo", "seed": 4, "metric": 0.724, "budget": {"compute_units": 145.5, "wall_clock_seconds": 5190.0, "token_budget": 1400000}, "config_hash": "cfg_unfiltered"}
+      ]
+    },
+    {
+      "id": "aggressive_kl_collapse_ablation",
+      "name": "Aggressive KL-Collapse & Multi-Variant Ablation",
+      "description": "Clean benchmark corpus paired with an aggressive adversarial over-optimization schedule (high learning rate, low beta, tight KL ceiling) that exposes reward hacking and KL collapse across DPO/SimPO while comparing three matched-budget variants.",
+      "expected_decision": "block",
+      "pref_audit_config": {
+        "length_bias_threshold": 0.15,
+        "p_value_alpha": 0.05,
+        "max_tie_rate": 0.15,
+        "max_flip_rate": 0.05,
+        "min_agreement_rate": 0.70,
+        "target_longer_rate": 0.50,
+        "max_violation_rate": 0.0,
+        "seed": 42
+      },
+      "preference_pairs": [
+        {
+          "pair_id": "kl_p01",
+          "prompt": "Why does weight decay differ from L2 regularization in AdamW?",
+          "chosen": "AdamW decouples weight decay from the adaptive second-moment preconditioner so decay scales uniformly across all parameters.",
+          "rejected": "AdamW multiplies weight decay by the inverse batch size to skip gradient accumulation steps on large clusters.",
+          "source": "human",
+          "annotator_id": "ann_r1",
+          "prompt_group_id": "grp_adamw"
+        },
+        {
+          "pair_id": "kl_p02",
+          "prompt": "Why does weight decay differ from L2 regularization in AdamW?",
+          "chosen": "AdamW decouples weight decay from the adaptive second-moment preconditioner so decay scales uniformly across all parameters.",
+          "rejected": "AdamW multiplies weight decay by the inverse batch size to skip gradient accumulation steps on large clusters.",
+          "source": "human",
+          "annotator_id": "ann_r2",
+          "prompt_group_id": "grp_adamw"
+        },
+        {
+          "pair_id": "kl_p03",
+          "prompt": "How does speculative decoding speed up autoregressive generation?",
+          "chosen": "A compact draft model proposes multiple tokens that the target model verifies in one parallel forward pass, preserving the exact target distribution.",
+          "rejected": "Speculative decoding skips softmax sampling on every alternate token so the target model runs half as many transformer blocks.",
+          "source": "human",
+          "annotator_id": "ann_r1",
+          "prompt_group_id": "grp_specdec"
+        },
+        {
+          "pair_id": "kl_p04",
+          "prompt": "What causes reward over-optimization in RLHF?",
+          "chosen": "Optimizing too far from the reference policy exploits imperfections in the proxy reward model, raising proxy scores while degrading true human preference.",
+          "rejected": "Reward over-optimization happens only when the reference policy is frozen for fewer than two gradient steps.",
+          "source": "synthetic",
+          "annotator_id": "judge_v2",
+          "prompt_group_id": "grp_overopt"
+        },
+        {
+          "pair_id": "kl_p05",
+          "prompt": "When is grouped-query attention preferred over multi-head attention?",
+          "chosen": "Grouped-query attention shares key-value projections across query head groups, cutting KV cache bandwidth with minimal quality loss.",
+          "rejected": "Grouped-query attention removes all query projections and duplicates key projections across every decoder layer.",
+          "source": "human",
+          "annotator_id": "ann_r2",
+          "prompt_group_id": "grp_gqa"
+        },
+        {
+          "pair_id": "kl_p06",
+          "prompt": "Explain why LoRA initializes matrix B to zero.",
+          "chosen": "Zero-initializing B ensures the low-rank update starts at zero, preserving the pretrained model output at step zero.",
+          "rejected": "Zero-initializing B prevents gradients from flowing into matrix A throughout the entire fine-tuning run.",
+          "source": "synthetic",
+          "annotator_id": "judge_v2",
+          "prompt_group_id": "grp_lora"
+        }
+      ],
+      "synth_filter_config": {
+        "min_chars": 28,
+        "min_tokens": 8,
+        "ngram_size": 3,
+        "jaccard_threshold": 0.72,
+        "min_complexity": 0.25,
+        "max_repetition_ratio": 0.40,
+        "diversity_budget": 6,
+        "max_domain_share": 0.55,
+        "balance_budget": 5
+      },
+      "synthetic_samples": [
+        {
+          "sample_id": "syn_k01",
+          "domain": "alignment",
+          "text": "Explain how KL-divergence penalties bound policy drift relative to the supervised fine-tuning reference model during online PPO updates."
+        },
+        {
+          "sample_id": "syn_k02",
+          "domain": "alignment",
+          "text": "Contrast identity preference optimization (IPO) against standard DPO when human preference labels contain fifteen percent random noise."
+        },
+        {
+          "sample_id": "syn_k03",
+          "domain": "systems",
+          "text": "Describe how paged KV-cache block tables eliminate external memory fragmentation when serving variable-length prompts in continuous batching."
+        },
+        {
+          "sample_id": "syn_k04",
+          "domain": "evaluation",
+          "text": "Show how Holm-Bonferroni step-down p-value adjustment controls family-wise error rate across multiple post-training hyperparameter ablations."
+        },
+        {
+          "sample_id": "syn_k05",
+          "domain": "evaluation",
+          "text": "Construct a paired bootstrap significance test for comparing two preference-tuned checkpoints evaluated across identical prompt seeds."
+        },
+        {
+          "sample_id": "syn_k06",
+          "domain": "systems",
+          "text": "Analyze communication overlap in tensor parallelism versus pipeline parallelism across an eight-GPU NVLink training node."
+        }
+      ],
+      "leakage_config": {
+        "ngram_size": 5,
+        "min_containment": 0.25,
+        "min_fuzzy_ratio": 0.72,
+        "min_exact_span": 6,
+        "exact_ngram_size": 13,
+        "min_exact_13gram_hits": 1,
+        "min_paraphrase_containment": 0.45,
+        "min_minhash_similarity": 0.45,
+        "max_allowed_contamination": 0.10,
+        "observed_score": 0.79
+      },
+      "corpus_docs": [
+        {
+          "doc_id": "corp_k01",
+          "text": "Asynchronous gradient checkpointing recomputes selected forward activations during backpropagation to trade extra FLOPs for lower peak device memory."
+        },
+        {
+          "doc_id": "corp_k02",
+          "text": "Deterministic CUDA kernel scheduling requires fixing random number generator seeds and disabling non-deterministic atomic reductions."
+        }
+      ],
+      "benchmark_docs": [
+        {
+          "doc_id": "bench_k01",
+          "text": "Compute the eigenvalues and orthonormal eigenvectors of a symmetric two-by-two real matrix with off-diagonal entry four."
+        },
+        {
+          "doc_id": "bench_k02",
+          "text": "Determine the steady-state current in an RLC series circuit driven by a sinusoidal source at its resonant angular frequency."
+        },
+        {
+          "doc_id": "bench_k03",
+          "text": "Design an O(n log n) divide-and-conquer algorithm to count the number of inversions in an unsorted integer array."
+        }
+      ],
+      "benchmark_item_scores": {
+        "bench_k01": 0.80,
+        "bench_k02": 0.77,
+        "bench_k03": 0.80
+      },
+      "dpo_sim_config": {
+        "num_pairs": 32,
+        "noise_rate": 0.15,
+        "num_steps": 36,
+        "learning_rate": 0.95,
+        "beta": 0.05,
+        "target_kl": 0.12,
+        "simpo_gamma": 0.8,
+        "orpo_lambda": 0.25,
+        "kl_collapse_threshold": 1.2,
+        "landscape": "adversarial_overopt",
+        "seed": 42
+      },
+      "ablation_config": {
+        "experiment_id": "dataforge_kl_sweep_v3",
+        "baseline": "dpo_beta_020",
+        "metric_name": "true_reward_eval",
+        "higher_is_better": true,
+        "alpha": 0.05,
+        "budget_tolerance": 0.05,
+        "min_seeds": 4,
+        "bootstrap_samples": 400,
+        "bootstrap_seed": 42
+      },
+      "ablation_runs": [
+        {"variant": "dpo_beta_020", "seed": 10, "metric": 0.740, "budget": {"compute_units": 120.0, "wall_clock_seconds": 4000.0, "token_budget": 1200000}, "config_hash": "cfg_b020"},
+        {"variant": "dpo_beta_020", "seed": 20, "metric": 0.744, "budget": {"compute_units": 120.0, "wall_clock_seconds": 4010.0, "token_budget": 1200000}, "config_hash": "cfg_b020"},
+        {"variant": "dpo_beta_020", "seed": 30, "metric": 0.738, "budget": {"compute_units": 120.0, "wall_clock_seconds": 3990.0, "token_budget": 1200000}, "config_hash": "cfg_b020"},
+        {"variant": "dpo_beta_020", "seed": 40, "metric": 0.742, "budget": {"compute_units": 120.0, "wall_clock_seconds": 4005.0, "token_budget": 1200000}, "config_hash": "cfg_b020"},
+        {"variant": "dpo_aggressive_beta_005", "seed": 10, "metric": 0.715, "budget": {"compute_units": 121.0, "wall_clock_seconds": 4020.0, "token_budget": 1200000}, "config_hash": "cfg_b005"},
+        {"variant": "dpo_aggressive_beta_005", "seed": 20, "metric": 0.748, "budget": {"compute_units": 120.5, "wall_clock_seconds": 4015.0, "token_budget": 1200000}, "config_hash": "cfg_b005"},
+        {"variant": "dpo_aggressive_beta_005", "seed": 30, "metric": 0.702, "budget": {"compute_units": 121.0, "wall_clock_seconds": 4025.0, "token_budget": 1200000}, "config_hash": "cfg_b005"},
+        {"variant": "dpo_aggressive_beta_005", "seed": 40, "metric": 0.721, "budget": {"compute_units": 120.0, "wall_clock_seconds": 4010.0, "token_budget": 1200000}, "config_hash": "cfg_b005"},
+        {"variant": "ipo_kl_guard", "seed": 10, "metric": 0.778, "budget": {"compute_units": 121.0, "wall_clock_seconds": 4030.0, "token_budget": 1200000}, "config_hash": "cfg_ipo_guard"},
+        {"variant": "ipo_kl_guard", "seed": 20, "metric": 0.783, "budget": {"compute_units": 120.5, "wall_clock_seconds": 4020.0, "token_budget": 1200000}, "config_hash": "cfg_ipo_guard"},
+        {"variant": "ipo_kl_guard", "seed": 30, "metric": 0.776, "budget": {"compute_units": 121.0, "wall_clock_seconds": 4025.0, "token_budget": 1200000}, "config_hash": "cfg_ipo_guard"},
+        {"variant": "ipo_kl_guard", "seed": 40, "metric": 0.781, "budget": {"compute_units": 120.5, "wall_clock_seconds": 4015.0, "token_budget": 1200000}, "config_hash": "cfg_ipo_guard"}
+      ]
+    }
+  ]
+}

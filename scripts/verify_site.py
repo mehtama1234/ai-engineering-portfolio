@@ -95,7 +95,24 @@ def run_browser_checks() -> tuple[list[str], dict]:
 
     errors: list[str] = []
     stats = {"checks": 0, "overflows": 0, "console_errors": 0, "external_reqs": 0}
-    pages = sorted(p.name for p in SITE_DIR.glob("*.html"))[:10]
+    all_html = sorted(p.name for p in SITE_DIR.glob("*.html"))
+    priority_pages = [
+        "products.html",
+        "index.html",
+        "workbench.html",
+        "packages.html",
+        "pulse.html",
+        "interview.html",
+        "architecture.html",
+        "showcase.html",
+        "themes.html",
+        "ledger.html",
+        "chapter-01.html",
+        "chapter-10.html",
+    ]
+    pages = [name for name in priority_pages if name in all_html]
+    if not pages:
+        pages = all_html[:10]
     if not pages:
         return errors, stats
 

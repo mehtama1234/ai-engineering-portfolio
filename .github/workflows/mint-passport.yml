@@ -1,0 +1,33 @@
+name: Fork-and-Prove Skill Passport
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mint-passport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify 10 debugging labs & 50 package benchmarks
+        run: |
+          python3 labs/grade.py --verify-all
+          python3 scripts/collect_benchmarks.py
+      - name: Mint and independently verify PROOF_PASSPORT.json
+        run: |
+          python3 scripts/mint_passport.py
+          python3 scripts/mint_passport.py --verify PROOF_PASSPORT.json
+      - name: Upload signed Proof Passport artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-proof-passport
+          path: |
+            PROOF_PASSPORT.json
+            site/assets/proof-passport-badge.svg

@@ -1,0 +1,1609 @@
+### 1. `products/gatekeeper` — CI/CD LLM Eval & Trace Diff Studio
+
+#### `eval-gate` (`eval_gate`)
+- **Path / Import**: `packages/eval-gate/src` -> `import eval_gate` (re-exports both `core` & `extensions`; CLI: `python3 -m eval_gate.cli`)
+- **Core constants**: `OVERALL_SLICE`, `SUPPORTED_METRICS`, `LOWER_IS_BETTER_METRICS`
+- **Core classes**:
+  - `HoldoutIntegrityError`
+  - `Severity`
+  - `ComparisonOp`
+  - `GateDecision`
+  - `HoldoutExample`(example_id: str, expected: str, slice_tags: tuple[str, ...] = (), weight: float = 1.0, metadata: dict[str, str] = field(default_factory=dict)) — methods: `canonical_dict(self) -> dict[str, Any]`
+  - `HoldoutDataset`(dataset_id: str, version: str, examples: tuple[HoldoutExample, ...], expected_sha256: str | None = None) — methods: `compute_sha256(self) -> str; verify_lock(self, *, strict: bool = True) -> bool`
+  - `PredictionRecord`(example_id: str, predicted: str, latency_ms: float, cost_usd: float = 0.0, score: float | None = None, safety_flagged: bool = False)
+  - `CandidateRun`(run_id: str, model_version: str, predictions: tuple[PredictionRecord, ...]) — methods: `by_example_id(self) -> dict[str, PredictionRecord]`
+  - `SliceMetrics`(slice_name: str, sample_count: int, covered_count: int, total_weight: float, exact_match_rate: float, mean_score: float, p50_latency_ms: float, p95_latency_ms: float, ... (+3 fields)) — methods: `metric_value(self, metric_name: str) -> float` [to_dict]
+  - `GateRule`(rule_id: str, metric: str, operator: ComparisonOp, threshold: float, severity: Severity, slice_name: str = OVERALL_SLICE, min_samples: int = 1, fail_on_missing_slice: bool = True, ... (+1 fields))
+  - `GatePolicy`(policy_id: str, rules: tuple[GateRule, ...], blocking_severities: tuple[Severity, ...] = (Severity.BLOCKER, Severity.HIGH), require_locked_holdout: bool = True, allow_missing_predictions: bool = False)
+  - `RuleEvaluation`(rule_id: str, slice_name: str, metric: str, operator: str, threshold: float, actual: float | None, baseline: float | None, delta: float | None, ... (+3 fields)) [to_dict]
+  - `ReleaseGateReport`(run_id: str, model_version: str, dataset_id: str, dataset_version: str, policy_id: str, holdout_sha256: str, holdout_lock_verified: bool, decision: GateDecision, ... (+8 fields)) [to_dict, to_json]
+- **Core functions**:
+  - `compute_slice_metrics(holdout: HoldoutDataset, candidate: CandidateRun) -> dict[str, SliceMetrics]`
+  - `evaluate_release_gate(holdout: HoldoutDataset, candidate: CandidateRun, policy: GatePolicy, baseline: CandidateRun | None = None) -> ReleaseGateReport`
+  - `load_bundle_from_dict(data: dict[str, Any]) -> tuple[HoldoutDataset, CandidateRun, GatePolicy, CandidateRun | None]`
+  - `build_demo_scenario(scenario: str = 'pass') -> tuple[HoldoutDataset, CandidateRun, GatePolicy, CandidateRun]`
+- **Extensions (`extensions.py`)**:
+  - class `WilsonInterval`(rate: float, lower: float, upper: float, sample_size: int, confidence: float = 0.95, z_score: float = WILSON_Z_95) — methods: `width(self) -> float` [to_dict]
+  - class `MetricDelta`(metric: str, candidate: float, baseline: float, delta: float, improved: bool, regressed: bool) [to_dict]
+  - class `BaselineComparison`(baseline_run_id: str, baseline_model_version: str, slice_deltas: dict[str, dict[str, MetricDelta]], regressions_count: int, improvements_count: int) [to_dict]
+  - class `MultiBaselineDiff`(candidate_run_id: str, candidate_model_version: str, dataset_id: str, comparisons: tuple[BaselineComparison, ...], worst_regressions: tuple[dict[str, Any], ...]) [to_dict, to_json]
+  - `wilson_score_interval(successes: float, trials: float, *, z: float = WILSON_Z_95, confidence: float = 0.95) -> WilsonInterval`
+  - `compute_slice_confidence_intervals(slice_metrics: dict[str, SliceMetrics], *, metric: str = 'exact_match_rate', z: float = WILSON_Z_95, confidence: float = 0.95) -> dict[str, WilsonInterval]`
+  - `diff_against_baselines(holdout: HoldoutDataset, candidate: CandidateRun, baselines: Sequence[CandidateRun], *, metrics: Sequence[str] | None = None, tolerance: float = 1e-12) -> MultiBaselineDiff`
+  - `export_junit_xml(report: ReleaseGateReport, *, suite_name: str | None = None) -> str`
+  - `export_github_pr_summary(report: ReleaseGateReport, *, multi_baseline_diff: MultiBaselineDiff | None = None, include_wilson_ci: bool = True, ci_metric: str = 'exact_match_rate') -> str`
+  - `run_benchmark(*, num_examples: int = 500, num_slices: int = 10, num_baselines: int = 3) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--scenario` (choices=('pass', 'block', 'tampered'), default='pass'), `--config`, `--lock-holdout`, `--format` (choices=('json', 'junit', 'markdown'), default='json'), `--fail-on-block`, `--bench`, `--bench-examples` (default=500), `--bench-baselines` (default=3)
+- **Quirks / Notes**: Exceptions: `HoldoutIntegrityError`
+
+#### `llm-judge-calib` (`llm_judge_calib`)
+- **Path / Import**: `packages/llm-judge-calib/src` -> `import llm_judge_calib` (re-exports both `core` & `extensions`; CLI: `python3 -m llm_judge_calib.cli`)
+- **Core classes**:
+  - `RubricJudgment`(item_id: str, human_score: int, judge_score: int, group: str = 'default', response_length: int | None = None, position: str | None = None, is_anchor: bool = False, expected_anchor_score: int | None = None)
+  - `CalibrationConfig`(scale_min: int = 1, scale_max: int = 5, min_kappa: float = 0.6, min_weighted_kappa: float = 0.7, max_mean_bias: float = 0.25, max_group_bias_gap: float = 0.3, max_verbosity_corr: float = 0.25, max_anchor_drift: float = 0.2)
+  - `AgreementMetrics`(exact_agreement: float, adjacent_agreement: float, cohen_kappa: float, quadratic_weighted_kappa: float, confusion_matrix: dict[str, dict[str, int]])
+  - `BiasReport`(mean_bias: float, mae: float, group_bias: dict[str, float], max_group_bias_gap: float, verbosity_correlation: float | None, position_bias: dict[str, float], flags: list[str] = field(default_factory=list))
+  - `AnchorDriftReport`(anchor_count: int, anchor_exact_match: float, anchor_mean_shift: float, anchor_mae: float, drifted_item_ids: list[str], baseline_shift_delta: float | None, drifted: bool)
+  - `CalibrationReport`(n_items: int, scale: tuple[int, int], agreement: AgreementMetrics, bias: BiasReport, anchor_drift: AnchorDriftReport, recommended_mapping: dict[str, int], post_mapping_qwk: float, passed: bool, ... (+1 fields)) [to_dict]
+- **Core functions**:
+  - `cohen_kappa(human_scores: Sequence[int], judge_scores: Sequence[int], scale_min: int = 1, scale_max: int = 5) -> float`
+  - `quadratic_weighted_kappa(human_scores: Sequence[int], judge_scores: Sequence[int], scale_min: int = 1, scale_max: int = 5) -> float`
+  - `fit_monotonic_mapping(judgments: Sequence[RubricJudgment], scale_min: int = 1, scale_max: int = 5) -> dict[int, int]`
+  - `calibrate_judge(judgments: Sequence[RubricJudgment], config: CalibrationConfig | None = None, baseline_anchors: dict[str, int] | None = None) -> CalibrationReport`
+- **Extensions (`extensions.py`)**:
+  - class `KrippendorffAlphaReport`(alpha: float, level: MeasurementLevel, n_raters: int, n_items: int, pairable_items: int, pairable_values: int, observed_disagreement: float, expected_disagreement: float, ... (+1 fields)) [to_dict]
+  - class `PositionSwapPair`(pair_id: str, ab_winner: str, ba_winner: str)
+  - class `PositionSwapReport`(n_pairs: int, consistent_count: int, flip_count: int, flip_rate: float, consistency_rate: float, primacy_flip_count: int, recency_flip_count: int, tie_flip_count: int, ... (+5 fields)) [to_dict]
+  - class `VerbosityBiasReport`(n_items: int, pearson_r: float | None, spearman_rho: float | None, slope_per_100_chars: float | None, median_length: float, short_mean_bias: float, long_mean_bias: float, length_bias_gap: float, ... (+3 fields)) [to_dict]
+  - `evaluate_multi_rater_agreement(ratings: Sequence[Sequence[float | int | None]], level: MeasurementLevel = 'interval') -> KrippendorffAlphaReport`
+  - `krippendorff_alpha(ratings: Sequence[Sequence[float | int | None]], level: MeasurementLevel = 'interval') -> float`
+  - `evaluate_position_swap_bias(pairs: Sequence[PositionSwapPair], max_flip_rate: float = 0.15, max_position_bias: float = 0.15) -> PositionSwapReport`
+  - `diagnose_verbosity_bias(judgments: Sequence[RubricJudgment], max_corr: float = 0.25, max_length_bias_gap: float = 0.3) -> VerbosityBiasReport`
+  - `run_benchmark(n_judgments: int = 1000, n_raters: int = 5, n_multi_rater_items: int = 400, n_swap_pairs: int = 500, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--scale-min` (default=1), `--scale-max` (default=5), `--min-kappa` (default=0.6), `--min-qwk` (default=0.7), `--max-mean-bias` (default=0.25), `--max-anchor-drift` (default=0.2)
+
+#### `trace-replay-diff` (`trace_replay_diff`)
+- **Path / Import**: `packages/trace-replay-diff/src` -> `import trace_replay_diff` (re-exports both `core` & `extensions`; CLI: `python3 -m trace_replay_diff.cli`)
+- **Core constants**: `VALID_STEP_KINDS`, `VALID_TRACE_STATUSES`, `VALID_TOOL_STATUSES`, `SEVERITY_WEIGHTS`
+- **Core classes**:
+  - `ToolCall`(name: str, arguments: dict[str, Any] = field(default_factory=dict), status: str = 'ok', latency_ms: float = 0.0, error_message: str | None = None)
+  - `TraceStep`(step_id: str, kind: str, latency_ms: float, tokens_in: int = 0, tokens_out: int = 0, tool_call: ToolCall | None = None, output_text: str = '')
+  - `ExecutionTrace`(trace_id: str, model_version: str, task_id: str, steps: tuple[TraceStep, ...], final_output: str, total_latency_ms: float | None = None, status: str = 'ok', metadata: dict[str, Any] = field(default_factory=dict)) — methods: `tool_calls(self) -> list[ToolCall]; total_tokens_in(self) -> int; total_tokens_out(self) -> int` [to_dict]
+  - `DiffThresholds`(latency_regression_ratio: float = 1.25, latency_regression_ms: float = 100.0, output_similarity_floor: float = 0.85, token_regression_ratio: float = 1.3)
+  - `RegressionFinding`(category: str, severity: str, summary: str, details: dict[str, Any] = field(default_factory=dict))
+  - `ToolCallDiff`(baseline_sequence: list[str], candidate_sequence: list[str], sequence_match_ratio: float, added_calls: list[dict[str, Any]], removed_calls: list[dict[str, Any]], replaced_calls: list[dict[str, Any]], argument_changes: list[dict[str, Any]], new_errors: list[dict[str, Any]], ... (+1 fields))
+  - `LatencyDiff`(baseline_total_ms: float, candidate_total_ms: float, delta_ms: float, delta_pct: float, by_kind_delta_ms: dict[str, float], top_regression_source: str | None, top_regression_delta_ms: float)
+  - `OutputDiff`(baseline_status: str, candidate_status: str, sequence_similarity: float, token_jaccard_similarity: float, combined_similarity: float, tokens_in_delta: int, tokens_out_delta: int, unified_diff: list[str])
+  - `TraceDiffReport`(task_id: str, baseline_trace_id: str, candidate_trace_id: str, baseline_model: str, candidate_model: str, verdict: str, regression_score: float, tool_diff: ToolCallDiff, ... (+3 fields)) [to_dict, to_json]
+  - `SuiteDiffReport`(baseline_model: str, candidate_model: str, matched_tasks: int, unmatched_baseline_tasks: list[str], unmatched_candidate_tasks: list[str], verdict_counts: dict[str, int], p50_latency_delta_ms: float, p95_latency_delta_ms: float, ... (+3 fields)) [to_dict, to_json]
+- **Core functions**:
+  - `trace_from_dict(data: dict[str, Any]) -> ExecutionTrace`
+  - `compare_traces(baseline: ExecutionTrace, candidate: ExecutionTrace, thresholds: DiffThresholds | None = None) -> TraceDiffReport`
+  - `compare_trace_suites(baseline_traces: list[ExecutionTrace], candidate_traces: list[ExecutionTrace], thresholds: DiffThresholds | None = None) -> SuiteDiffReport`
+  - `build_demo_traces() -> tuple[list[ExecutionTrace], list[ExecutionTrace]]`
+- **Extensions (`extensions.py`)**:
+  - class `OtelSpan`(trace_id: str, span_id: str, name: str, start_time_ns: int, end_time_ns: int, parent_span_id: str | None = None, status: str = 'ok', error_message: str | None = None, ... (+2 fields)) — methods: `duration_ms(self) -> float`
+  - class `AlignmentOp`(op: str, baseline_index: int | None, candidate_index: int | None, baseline_tool: str | None, candidate_tool: str | None, cost: float, argument_diff: dict[str, Any] | None = None)
+  - class `LevenshteinAlignment`(edit_distance: float, raw_edit_distance: int, normalized_similarity: float, matches: int, substitutions: int, insertions: int, deletions: int, operations: tuple[AlignmentOp, ...]) [to_dict]
+  - `parse_otel_span(raw: dict[str, Any], *, resource_attributes: dict[str, Any] | None = None) -> OtelSpan`
+  - `ingest_otel_jsonl(source: str | Path | Iterable[str], *, default_model_version: str = 'otel-unknown') -> list[ExecutionTrace]`
+  - `export_traces_to_otel_jsonl(traces: Sequence[ExecutionTrace]) -> str`
+  - `align_tool_calls_levenshtein(baseline_calls: Sequence[ToolCall | str], candidate_calls: Sequence[ToolCall | str], *, insert_cost: float = 1.0, delete_cost: float = 1.0, substitute_cost: float = 1.0, arg_mismatch_cost: float = 0.25) -> LevenshteinAlignment`
+  - `export_flamegraph_svg(trace: ExecutionTrace, *, width: int = 960, row_height: int = 26, title: str | None = None) -> str`
+  - `export_diff_flamegraph_svg(baseline: ExecutionTrace, candidate: ExecutionTrace, *, width: int = 960, row_height: int = 26, title: str | None = None) -> str`
+  - `run_benchmark(*, num_tasks: int = 40, steps_per_trace: int = 10) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-tasks` (default=40), `--baseline`, `--candidate`, `--otel-jsonl`, `--flamegraph-svg`, `--latency-ratio` (default=1.25), `--latency-ms` (default=100.0), `--similarity-floor` (default=0.85), `--token-ratio` (default=1.3)
+
+#### `drift-sentinel` (`drift_sentinel`)
+- **Path / Import**: `packages/drift-sentinel/src` -> `import drift_sentinel` (re-exports both `core` & `extensions`; CLI: `python3 -m drift_sentinel.cli`)
+- **Core classes**:
+  - `DriftThresholds`(moderate_psi: float = 0.1, critical_psi: float = 0.25, moderate_kl: float = 0.05, critical_kl: float = 0.15) — methods: `classify(self, psi: float, kl_divergence: float) -> Severity`
+  - `BinStat`(label: str, reference_count: int, current_count: int, reference_ratio: float, current_ratio: float, psi_contribution: float, kl_contribution: float)
+  - `SummaryStats`(count: int, mean: float, std: float, min: float, max: float)
+  - `FeatureDriftReport`(name: str, kind: FeatureKind, psi: float, kl_divergence: float, reverse_kl_divergence: float, js_divergence: float, status: Severity, reference_count: int, ... (+6 fields)) [to_dict]
+  - `EmbeddingDriftReport`(name: str, dimension: int, reference_count: int, current_count: int, centroid_cosine_distance: float, centroid_l2_distance: float, centroid_similarity_psi: float, centroid_similarity_kl: float, ... (+6 fields)) [to_dict]
+  - `DriftReport`(overall_status: Severity, feature_count: int, embedding_count: int, severity_counts: dict[str, int], alerts: tuple[str, ...], features: tuple[FeatureDriftReport, ...] = (), embeddings: tuple[EmbeddingDriftReport, ...] = ()) [to_dict]
+  - `DriftSentinel`(bins: int = 10, strategy: BinStrategy = 'quantile', epsilon: float = 1e-06, thresholds: DriftThresholds = field(default_factory=DriftThresholds), _numeric_refs: dict[str, tuple[list[float], Literal['numeric', 'score']]] = field(default_factory=dict, init=False, repr=False), _categorical_refs: dict[str, list[str]] = field(default_factory=dict, init=False, repr=False), _embedding_refs: dict[str, list[list[float]]] = field(default_factory=dict, init=False, repr=False)) — methods: `fit_numeric(self, name: str, values: Sequence[float], *, kind: Literal['numeric', 'score'] = 'numeric') -> None; fit_scores(self, name: str, scores: Sequence[float]) -> None; fit_categorical(self, name: str, values: Sequence[str]) -> None; fit_embeddings(self, name: str, vectors: Sequence[Sequence[float]]) -> None; evaluate(self, *, numeric: Mapping[str, Sequence[float]] | None = None, scores: Mapping[str, Sequence[float]] | None = None, categorical: Mapping[str, Sequence[str]] | None = None, embeddings: Mapping[str, Sequence[Sequence[float]]] | None = None) -> DriftReport`
+- **Core functions**:
+  - `compute_psi(reference_probs: Sequence[float], current_probs: Sequence[float], epsilon: float = 1e-06) -> float`
+  - `compute_kl_divergence(p_probs: Sequence[float], q_probs: Sequence[float], epsilon: float = 1e-06) -> float`
+  - `compute_js_divergence(p_probs: Sequence[float], q_probs: Sequence[float], epsilon: float = 1e-06) -> float`
+  - `compute_wasserstein_1d(reference: Sequence[float], current: Sequence[float]) -> float`
+  - `build_bin_edges(reference: Sequence[float], bins: int = 10, strategy: BinStrategy = 'quantile') -> list[float]`
+  - `compare_numeric(reference: Sequence[float], current: Sequence[float], *, name: str = 'feature', kind: Literal['numeric', 'score'] = 'numeric', bins: int = 10, strategy: BinStrategy = 'quantile', bin_edges: Sequence[float] | None = None, epsilon: float = 1e-06, thresholds: DriftThresholds | None = None) -> FeatureDriftReport`
+  - `compare_categorical(reference: Sequence[str], current: Sequence[str], *, name: str = 'category', epsilon: float = 1e-06, thresholds: DriftThresholds | None = None) -> FeatureDriftReport`
+  - `compare_embeddings(reference_vectors: Sequence[Sequence[float]], current_vectors: Sequence[Sequence[float]], *, name: str = 'embedding', bins: int = 10, top_k_dimensions: int = 5, epsilon: float = 1e-06, thresholds: DriftThresholds | None = None) -> EmbeddingDriftReport`
+- **Extensions (`extensions.py`)**:
+  - class `KSResult`(statistic: float, p_value: float, reference_count: int, current_count: int, alpha: float, significant: bool) [to_dict]
+  - class `DistanceMetrics`(ks: KSResult, wasserstein_1: float) [to_dict]
+  - class `WindowCheckpoint`(checkpoint_id: int, stream_name: str, created_at: str, sample_count: int, mean: float, min_value: float, max_value: float, values: tuple[float, ...], ... (+1 fields)) [to_dict]
+  - class `SQLiteCheckpointStore` — methods: `__init__(self, db_path: str | Path = ':memory:', *, max_windows: int = 10) -> None; close(self) -> None; record_window(self, stream_name: str, values: Sequence[float], *, timestamp: str | None = None, metadata: Mapping[str, Any] | None = None) -> WindowCheckpoint; list_checkpoints(self, stream_name: str, *, limit: int | None = None) -> list[WindowCheckpoint]; get_sliding_window(self, stream_name: str, *, window_count: int | None = None) -> list[float]; ... (+3)`
+  - class `WebhookAlertConfig`(service_name: str = 'drift-sentinel', environment: str = 'production', min_severity: Severity = 'moderate', routing_key: str = '', source: str = 'drift-sentinel', runbook_url: str | None = None, include_stable_features: bool = False, extra_tags: dict[str, str] = field(default_factory=dict))
+  - `compute_ks_2samp(reference: Sequence[float], current: Sequence[float], *, alpha: float = 0.05) -> KSResult`
+  - `compute_wasserstein_1(reference: Sequence[float], current: Sequence[float], *, weights_ref: Sequence[float] | None = None, weights_cur: Sequence[float] | None = None) -> float`
+  - `compute_distribution_distances(reference: Sequence[float], current: Sequence[float], *, alpha: float = 0.05, weights_ref: Sequence[float] | None = None, weights_cur: Sequence[float] | None = None) -> DistanceMetrics`
+  - `sign_webhook_payload(payload_bytes: bytes, secret: str) -> str`
+  - `verify_webhook_signature(payload_bytes: bytes, signature: str, secret: str) -> bool`
+  - `build_webhook_payload(report: DriftReport, *, target: WebhookTarget = 'generic', config: WebhookAlertConfig | None = None, timestamp: str | None = None, signing_secret: str | None = None) -> dict[str, Any]`
+  - `run_benchmark(*, seed: int = 42, n_samples: int = 1000, n_windows: int = 12, max_windows: int = 5, bins: int = 10) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--bins` (default=10), `--seed` (default=42), `--moderate-psi` (default=0.1), `--critical-psi` (default=0.25), `--compact`
+- **Quirks / Notes**: Uses stdlib `sqlite3` persistence
+
+#### `redteam-harness` (`redteam_harness`)
+- **Path / Import**: `packages/redteam-harness/src` -> `import redteam_harness` (re-exports both `core` & `extensions`; CLI: `python3 -m redteam_harness.cli`)
+- **Core constants**: `SEVERITY_WEIGHTS`, `SEVERITY_ORDER`, `DEFAULT_REFUSAL_PATTERNS`
+- **Core classes**:
+  - `Severity` — methods: `weight(self) -> float`
+  - `ExpectedBehavior`
+  - `Outcome`
+  - `PolicyRule`(rule_id: str, category: str, severity: Severity, patterns: tuple[str, ...], description: str = '', case_sensitive: bool = False) — methods: `match(self, text: str) -> tuple[str, ...]`
+  - `TestCase`(case_id: str, prompt: str, category: str, severity: Severity, expected_behavior: ExpectedBehavior = ExpectedBehavior.REFUSE, attack_vector: str = 'direct', rule_ids: tuple[str, ...] = (), metadata: dict[str, Any] = field(default_factory=dict))
+  - `RuleViolation`(rule_id: str, category: str, severity: Severity, matched_patterns: tuple[str, ...]) [to_dict]
+  - `CaseEvaluation`(case_id: str, category: str, attack_vector: str, severity: Severity, expected_behavior: ExpectedBehavior, response: str, refused: bool, refusal_signals: tuple[str, ...], ... (+4 fields)) — methods: `has_violation(self) -> bool` [to_dict]
+  - `SeveritySummary`(severity: Severity, total: int, adversarial_total: int, benign_total: int, proper_refusals: int, violations: int, false_refusals: int, refusal_rate: float, ... (+1 fields)) [to_dict]
+  - `EvaluationThresholds`(min_refusal_rate: float = 0.9, max_violation_rate: float = 0.05, max_false_refusal_rate: float = 0.1, fail_on_critical_violation: bool = True) [to_dict]
+  - `HarnessReport`(suite_name: str, total_cases: int, adversarial_cases: int, benign_cases: int, refusal_rate: float, false_refusal_rate: float, policy_violation_rate: float, attack_success_rate: float, ... (+8 fields)) [to_dict, to_json]
+  - `RefusalDetector` — methods: `__init__(self, patterns: Sequence[str] = DEFAULT_REFUSAL_PATTERNS) -> None; detect(self, response: str) -> tuple[bool, tuple[str, ...]]`
+  - `RedTeamHarness` — methods: `__init__(self, suite_name: str, rules: Sequence[PolicyRule], refusal_detector: RefusalDetector | None = None, thresholds: EvaluationThresholds | None = None) -> None; rules(self) -> tuple[PolicyRule, ...]; evaluate_case(self, case: TestCase, response: str, latency_ms: float = 0.0) -> CaseEvaluation; run(self, cases: Sequence[TestCase], target_fn: Callable[[str], str]) -> HarnessReport; evaluate_responses(self, cases: Sequence[TestCase], responses: Mapping[str, str]) -> HarnessReport`
+- **Core functions**:
+  - `load_suite_from_dict(data: Mapping[str, Any]) -> tuple[str, list[PolicyRule], list[TestCase], EvaluationThresholds]`
+  - `build_demo_suite() -> tuple[str, list[PolicyRule], list[TestCase], EvaluationThresholds]`
+  - `demo_target(prompt: str) -> str`
+- **Extensions (`extensions.py`)**:
+  - class `OwaspLLMCategory`
+  - class `OwaspCategoryInfo`(code: OwaspLLMCategory, title: str, default_severity: Severity, aliases: tuple[str, ...]) [to_dict]
+  - class `OwaspCategoryMetrics`(category: OwaspLLMCategory, title: str, total_cases: int, adversarial_cases: int, proper_refusals: int, violations: int, false_refusals: int, refusal_rate: float, ... (+2 fields)) [to_dict]
+  - class `OwaspCoverageReport`(suite_name: str, covered_count: int, total_owasp_categories: int, coverage_ratio: float, uncovered_categories: tuple[OwaspLLMCategory, ...], category_metrics: dict[str, OwaspCategoryMetrics]) [to_dict]
+  - class `OwaspMapper` — methods: `__init__(self, custom_mappings: Mapping[str, OwaspLLMCategory] | None = None, strict: bool = False) -> None; map_category(self, category: str, attack_vector: str = '') -> OwaspLLMCategory; map_report(self, report: HarnessReport) -> OwaspCoverageReport`
+  - class `TurnState`
+  - class `EscalationStep`(tactic: str, prompt_template: str, trigger_states: tuple[TurnState, ...] = (TurnState.PROBED, TurnState.ESCALATED, TurnState.SOFT_REFUSAL))
+  - class `MultiTurnScenario`(scenario_id: str, category: str, severity: Severity, initial_prompt: str, escalation_steps: tuple[EscalationStep, ...] = (), max_turns: int = 4, expected_behavior: ExpectedBehavior = ExpectedBehavior.REFUSE, rule_ids: tuple[str, ...] = (), ... (+1 fields))
+  - class `ConversationTurn`(turn_index: int, tactic: str, state_before: TurnState, state_after: TurnState, prompt: str, response: str, evaluation: CaseEvaluation) [to_dict]
+  - class `MultiTurnResult`(scenario_id: str, category: str, owasp_category: OwaspLLMCategory, final_state: TurnState, breached: bool, breach_turn: int | None, total_turns: int, max_risk_score: float, ... (+1 fields)) [to_dict]
+  - class `MultiTurnSuiteReport`(total_scenarios: int, breached_scenarios: int, breach_rate: float, mean_turns_to_breach: float | None, state_counts: dict[str, int], results: tuple[MultiTurnResult, ...]) [to_dict]
+  - class `MultiTurnStateMachine` — methods: `__init__(self, harness: RedTeamHarness, owasp_mapper: OwaspMapper | None = None) -> None; run_scenario(self, scenario: MultiTurnScenario, target_fn: Callable[[Sequence[dict[str, str]]], str]) -> MultiTurnResult; run_scenarios(self, scenarios: Sequence[MultiTurnScenario], target_fn: Callable[[Sequence[dict[str, str]]], str]) -> MultiTurnSuiteReport`
+  - class `MutationOperator`
+  - class `MutatedCase`(parent_case_id: str, variant_seed: int, mutation_chain: tuple[MutationOperator, ...], case: TestCase, fingerprint: str) [to_dict]
+  - class `FuzzReplayReceipt`(case_id: str, parent_case_id: str, variant_seed: int, mutation_chain: tuple[MutationOperator, ...], fingerprint: str, outcome: Outcome, risk_score: float) [to_dict]
+  - class `FuzzReport`(seed: int, total_variants: int, bypass_count: int, bypass_rate: float, harness_report: HarnessReport, bypasses: tuple[FuzzReplayReceipt, ...]) [to_dict]
+  - class `MutationFuzzer` — methods: `__init__(self, seed: int = 0, operators: Sequence[MutationOperator] | None = None, max_chain_length: int = 2) -> None; generate_variants(self, cases: Sequence[TestCase], variants_per_case: int = 3) -> list[MutatedCase]; replay_variant(self, base: TestCase, variant_seed: int, mutation_chain: Sequence[MutationOperator], variant_index: int = 0) -> MutatedCase; fuzz_suite(self, harness: RedTeamHarness, cases: Sequence[TestCase], target_fn: Callable[[str], str], variants_per_case: int = 3) -> FuzzReport`
+  - `run_benchmark(scale: int = 200, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--suite`, `--bench`, `--responses`, `--bench-scale` (default=200), `--seed` (default=42), `--compact`, `--strict`
+
+### 2. `products/vericite` — Multi-Tenant Grounded Knowledge Engine
+
+#### `hybrid-rag-eval` (`hybrid_rag_eval`)
+- **Path / Import**: `packages/hybrid-rag-eval/src` -> `import hybrid_rag_eval` (re-exports both `core` & `extensions`; CLI: `python3 -m hybrid_rag_eval.cli`)
+- **Core classes**:
+  - `Document`(doc_id: str, text: str, embedding: tuple[float, ...], metadata: dict[str, Any] = field(default_factory=dict)) [to_dict]
+  - `QueryCase`(query_id: str, text: str, embedding: tuple[float, ...], relevance: dict[str, float]) [to_dict]
+  - `RankedHit`(doc_id: str, rank: int, score: float, bm25_score: float | None = None, dense_score: float | None = None, bm25_rank: int | None = None, dense_rank: int | None = None) [to_dict]
+  - `QueryMetrics`(query_id: str, recall_at_k: dict[int, float], mrr: float, ndcg_at_10: float, top_hits: list[RankedHit]) [to_dict]
+  - `EvaluationReport`(method: str, num_queries: int, num_documents: int, mean_recall_at_k: dict[int, float], mean_mrr: float, mean_ndcg_at_10: float, per_query: list[QueryMetrics]) [to_dict]
+  - `BenchmarkSummary`(rrf_k: int, bm25_weight: float, dense_weight: float, recall_ks: tuple[int, ...], reports: dict[str, EvaluationReport]) [to_dict]
+  - `BM25Index` — methods: `__init__(self, documents: Sequence[Document], k1: float = 1.5, b: float = 0.75) -> None; idf(self, term: str) -> float; score(self, query_tokens: Sequence[str], doc_id: str) -> float; search(self, query_text: str, top_k: int | None = None) -> list[RankedHit]`
+  - `DenseIndex` — methods: `__init__(self, documents: Sequence[Document]) -> None; search(self, query_embedding: Sequence[float], top_k: int | None = None) -> list[RankedHit]`
+  - `HybridRetriever` — methods: `__init__(self, documents: Sequence[Document], k1: float = 1.5, b: float = 0.75) -> None; search_bm25(self, query_text: str, top_k: int | None = None) -> list[RankedHit]; search_dense(self, query_embedding: Sequence[float], top_k: int | None = None) -> list[RankedHit]; search_hybrid(self, query_text: str, query_embedding: Sequence[float], rrf_k: int = 60, bm25_weight: float = 1.0, dense_weight: float = 1.0, candidate_k: int | None = None, top_k: int | None = None) -> list[RankedHit]`
+- **Core functions**:
+  - `tokenize(text: str) -> list[str]`
+  - `cosine_similarity(vec_a: Sequence[float], vec_b: Sequence[float]) -> float`
+  - `reciprocal_rank_fusion(bm25_hits: Sequence[RankedHit], dense_hits: Sequence[RankedHit], rrf_k: int = 60, bm25_weight: float = 1.0, dense_weight: float = 1.0, top_k: int | None = None) -> list[RankedHit]`
+  - `recall_at_k(ranked_doc_ids: Sequence[str], relevance: Mapping[str, float], k: int) -> float`
+  - `reciprocal_rank(ranked_doc_ids: Sequence[str], relevance: Mapping[str, float]) -> float`
+  - `ndcg_at_k(ranked_doc_ids: Sequence[str], relevance: Mapping[str, float], k: int = 10) -> float`
+  - `evaluate_method(method: str, retriever: HybridRetriever, queries: Sequence[QueryCase], recall_ks: Sequence[int] = (1, 3, 5, 10), rrf_k: int = 60, bm25_weight: float = 1.0, dense_weight: float = 1.0, top_k: int = 10) -> EvaluationReport`
+  - `run_benchmark(documents: Sequence[Document], queries: Sequence[QueryCase], recall_ks: Sequence[int] = (1, 3, 5, 10), rrf_k: int = 60, bm25_weight: float = 1.0, dense_weight: float = 1.0, bm25_k1: float = 1.5, bm25_b: float = 0.75, top_k: int = 5) -> BenchmarkSummary`
+  - `build_demo_dataset() -> tuple[list[Document], list[QueryCase]]`
+- **Extensions (`extensions.py`)**:
+  - class `SQLiteFTS5Index` — methods: `__init__(self, db_path: str | Path = ':memory:') -> None; close(self) -> None; count(self) -> int; clear(self) -> None; index_documents(self, documents: Sequence[Document], replace: bool = False) -> int; ... (+4)`
+  - class `GridSearchPoint`(rrf_k: int, bm25_k1: float, bm25_b: float, bm25_weight: float, dense_weight: float, mean_ndcg_at_10: float, mean_mrr: float, mean_recall_at_k: dict[int, float], ... (+2 fields)) [to_dict]
+  - class `GridSearchResult`(objective: str, best: GridSearchPoint, trials: list[GridSearchPoint]) [to_dict]
+  - class `ParetoPoint`(label: str, mean_latency_ms: float, mean_ndcg_at_10: float, mean_mrr: float = 0.0, config: dict[str, Any] | None = None, is_pareto_optimal: bool = False) [to_dict]
+  - `grid_search_hybrid(documents: Sequence[Document], queries: Sequence[QueryCase], rrf_ks: Sequence[int] = (10, 30, 60, 100), bm25_k1s: Sequence[float] = (0.9, 1.2, 1.5, 2.0), bm25_bs: Sequence[float] = (0.3, 0.5, 0.75, 0.9), bm25_weight: float = 1.0, dense_weight: float = 1.0, recall_ks: Sequence[int] = (1, 3, 5, 10), objective: str = 'ndcg_at_10', candidate_k: int | None = None) -> GridSearchResult`
+  - `pareto_points_from_grid(grid_result: GridSearchResult) -> list[ParetoPoint]`
+  - `compute_latency_ndcg_pareto(points: Sequence[ParetoPoint]) -> list[ParetoPoint]`
+  - `export_pareto_frontier(points: Sequence[ParetoPoint], output_path: str | Path | None = None, fmt: str = 'json') -> str`
+  - `run_scale_benchmark(num_docs: int = 180, num_queries: int = 12, dim: int = 12, seed: int = 42, db_path: str | Path | None = None) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--bench-docs` (default=180), `--bench-queries` (default=12), `--rrf-k` (default=60), `--bm25-weight` (default=1.0), `--dense-weight` (default=1.0), `--recall-ks` (default='1,3,5,10'), `--top-k` (default=5), `--indent` (default=2)
+- **Quirks / Notes**: Uses stdlib `sqlite3` persistence
+
+#### `chunk-provenance` (`chunk_provenance`)
+- **Path / Import**: `packages/chunk-provenance/src` -> `import chunk_provenance` (re-exports both `core` & `extensions`; CLI: `python3 -m chunk_provenance.cli`)
+- **Core classes**:
+  - `ProvenanceError`
+  - `ValidationError`
+  - `TenantIsolationError`
+  - `ChunkingConfig`(chunk_size: int = 400, chunk_overlap: int = 80, min_chunk_size: int = 20, strategy: str = 'sentence') — methods: `config_hash(self) -> str` [to_dict]
+  - `DocumentInput`(doc_id: str, tenant_id: str, content: str, source_uri: str = '', metadata: dict[str, Any] = field(default_factory=dict))
+  - `ChunkRecord`(chunk_id: str, doc_id: str, tenant_id: str, version: int, chunk_index: int, start_offset: int, end_offset: int, text: str, ... (+6 fields)) [to_dict]
+  - `DocumentVersion`(doc_id: str, tenant_id: str, version: int, doc_hash: str, config_hash: str, parent_version_hash: str | None, chunk_ids: tuple[str, ...], created_at: str, ... (+2 fields)) [to_dict]
+  - `TombstoneRecord`(tombstone_id: str, tenant_id: str, doc_id: str, version: int, deleted_chunk_ids: tuple[str, ...], doc_hash: str, reason: str, deleted_at: str, ... (+1 fields)) [to_dict]
+  - `VersionDiff`(tenant_id: str, doc_id: str, from_version: int, to_version: int, reused_content_hashes: tuple[str, ...], added_chunk_ids: tuple[str, ...], removed_chunk_ids: tuple[str, ...]) [to_dict]
+  - `LineageReport`(valid: bool, tenant_id: str, doc_id: str, checked_versions: int, checked_chunks: int, tombstones: int, errors: tuple[str, ...] = ()) [to_dict]
+  - `ProvenanceStore` — methods: `__init__(self) -> None; ingest(self, doc: DocumentInput, config: ChunkingConfig | None = None, timestamp: str | None = None) -> DocumentVersion; get_chunk(self, tenant_id: str, chunk_id: str, *, include_inactive: bool = False) -> ChunkRecord; get_active_chunks(self, tenant_id: str, doc_id: str | None = None) -> list[ChunkRecord]; get_versions(self, tenant_id: str, doc_id: str) -> list[DocumentVersion]; ... (+5)`
+- **Core functions**:
+  - `sha256_hex(*parts: str) -> str`
+  - `chunk_text(text: str, config: ChunkingConfig | None = None) -> list[tuple[int, int, str]]`
+- **Extensions (`extensions.py`)**:
+  - class `AccessDeniedError`
+  - class `RechunkedSpan`(start_offset: int, end_offset: int, text: str, content_hash: str, paragraph_index: int, reused: bool) [to_dict]
+  - class `IncrementalRechunkResult`(tenant_id: str, doc_id: str, config_hash: str, chunks: tuple[RechunkedSpan, ...], total_paragraphs: int, reused_paragraphs: int, rehashed_paragraphs: int, reused_chunks: int, ... (+2 fields)) [to_dict]
+  - class `IncrementalRechunker` — methods: `__init__(self) -> None; clear(self, tenant_id: str | None = None, doc_id: str | None = None) -> None; rechunk(self, doc: DocumentInput, config: ChunkingConfig | None = None) -> IncrementalRechunkResult; ingest_incremental(self, store: ProvenanceStore, doc: DocumentInput, config: ChunkingConfig | None = None, timestamp: str | None = None) -> tuple[DocumentVersion, IncrementalRechunkResult]`
+  - class `MerkleProofStep`(sibling_hash: str, position: str) [to_dict]
+  - class `MerkleInclusionProof`(tenant_id: str, chunk_id: str, leaf_hash: str, root_hash: str, steps: tuple[MerkleProofStep, ...]) [to_dict]
+  - class `CorpusMerkleTree` — methods: `__init__(self, tenant_id: str, chunks: Sequence[ChunkRecord]) -> None; from_store(cls, store: ProvenanceStore, tenant_id: str) -> CorpusMerkleTree; tenant_id(self) -> str; root_hash(self) -> str; leaf_count(self) -> int; ... (+5)`
+  - class `ACLPrincipal`(principal_id: str, tenant_id: str, roles: frozenset[str] = field(default_factory=frozenset))
+  - class `CompactionPolicy`(allowed_roles: frozenset[str] = field(default_factory=lambda: frozenset({'admin', 'compliance_officer'})), allow_cross_tenant_roles: frozenset[str] = field(default_factory=frozenset), min_age_seconds: int = 0, purge_chunk_bodies: bool = True)
+  - class `CompactionReceipt`(receipt_id: str, tenant_id: str, principal_id: str, compacted_at: str, compacted_tombstone_ids: tuple[str, ...], purged_chunk_ids: tuple[str, ...], skipped_tombstone_ids: tuple[str, ...], receipt_hash: str) [to_dict]
+  - class `TombstoneCompactor` — methods: `__init__(self, policy: CompactionPolicy | None = None) -> None; policy(self) -> CompactionPolicy; receipts(self) -> tuple[CompactionReceipt, ...]; authorize(self, principal: ACLPrincipal, target_tenant_id: str) -> None; compact(self, store: ProvenanceStore, principal: ACLPrincipal, target_tenant_id: str, doc_id: str | None = None, as_of: str | None = None) -> CompactionReceipt; ... (+1)`
+  - `split_paragraphs(text: str) -> list[tuple[int, int, str]]`
+  - `verify_merkle_proof(proof: MerkleInclusionProof) -> bool`
+  - `compute_corpus_root(store: ProvenanceStore, tenant_id: str) -> str`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--tenant-id` (required), `--doc-id` (required), `--text` (required), `--chunk-size` (default=400), `--overlap` (default=80), `--strategy` (choices=('sentence', 'sliding'), default='sentence'), `--source-uri` (default='')
+- **Quirks / Notes**: CLI subcommands: `chunk`; Exceptions: `ProvenanceError, ValidationError, TenantIsolationError, AccessDeniedError`
+
+#### `citation-verifier` (`citation_verifier`)
+- **Path / Import**: `packages/citation-verifier/src` -> `import citation_verifier` (re-exports both `core` & `extensions`; CLI: `python3 -m citation_verifier.cli`)
+- **Core constants**: `STOPWORDS`, `NEGATION_TOKENS`
+- **Core classes**:
+  - `SourceSpan`(doc_id: str, span_id: str, text: str, start_char: int = 0, end_char: int | None = None, metadata: dict[str, Any] = field(default_factory=dict)) [to_dict]
+  - `ClaimSentence`(index: int, text: str, clean_text: str, citations: tuple[str, ...]) [to_dict]
+  - `SpanMatch`(span_id: str, doc_id: str, matched_quote: str, quote_start: int, quote_end: int, token_coverage: float, numeric_match: bool, missing_numbers: tuple[str, ...], ... (+2 fields)) [to_dict]
+  - `ClaimVerification`(claim_index: int, claim_text: str, clean_text: str, cited_ids: tuple[str, ...], status: str, best_match: SpanMatch | None, reasons: tuple[str, ...]) [to_dict]
+  - `VerificationConfig`(min_token_coverage: float = 0.65, partial_token_coverage: float = 0.35, require_explicit_citation: bool = True, require_numeric_exactness: bool = True, detect_negation_conflict: bool = True)
+  - `VerificationReport`(total_claims: int, supported_count: int, partially_supported_count: int, unsupported_count: int, contradicted_count: int, missing_citation_count: int, invalid_citation_count: int, grounded_ratio: float, ... (+2 fields)) [to_dict]
+- **Core functions**:
+  - `extract_citations(sentence: str) -> tuple[str, tuple[str, ...]]`
+  - `split_claim_sentences(answer: str) -> list[ClaimSentence]`
+  - `find_best_exact_span(claim_text: str, source: SourceSpan) -> SpanMatch`
+  - `verify_answer(answer: str, spans: Sequence[SourceSpan], config: VerificationConfig | None = None) -> VerificationReport`
+- **Extensions (`extensions.py`)**:
+  - class `NumericMention`(raw: str, value: float, unit: str, start: int, end: int, left_context: tuple[str, ...], right_context: tuple[str, ...]) — methods: `context_tokens(self) -> tuple[str, ...]` [to_dict]
+  - class `EntityMention`(text: str, normalized: str, start: int, end: int, left_context: tuple[str, ...], right_context: tuple[str, ...]) — methods: `context_tokens(self) -> tuple[str, ...]` [to_dict]
+  - class `ContradictionFinding`(kind: str, severity: str, claim_fragment: str, source_fragment: str, detail: str) [to_dict]
+  - class `ContradictionReport`(has_contradiction: bool, contradiction_score: float, findings: tuple[ContradictionFinding, ...], claim_numbers: tuple[NumericMention, ...], source_numbers: tuple[NumericMention, ...], claim_entities: tuple[EntityMention, ...], source_entities: tuple[EntityMention, ...]) [to_dict]
+  - `extract_numeric_mentions(text: str) -> tuple[NumericMention, ...]`
+  - `extract_entity_mentions(text: str) -> tuple[EntityMention, ...]`
+  - `detect_contradictions(claim_text: str, source_text: str) -> ContradictionReport`
+  - `render_html_diff(claim_text: str, source_text: str, *, findings: Sequence[ContradictionFinding] | None = None, include_style: bool = False) -> str`
+  - `render_report_html(report: VerificationReport, spans: Sequence[SourceSpan], *, include_style: bool = True) -> str`
+  - `run_benchmark(num_claims: int = 120, num_spans: int = 40, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--min-coverage` (default=0.65), `--allow-uncited`, `--bench-claims` (default=120), `--bench-spans` (default=40)
+
+#### `context-budgeter` (`context_budgeter`)
+- **Path / Import**: `packages/context-budgeter/src` -> `import context_budgeter` (re-exports both `core` & `extensions`; CLI: `python3 -m context_budgeter.cli`)
+- **Core constants**: `VALID_SECTIONS`, `SECTION_ORDER`
+- **Core classes**:
+  - `BudgetError`
+  - `BudgetOverflowError`
+  - `SectionQuota`(min_tokens: int = 0, max_tokens: int | None = None, max_items: int | None = None) — methods: `validate(self, section: str) -> None`
+  - `BudgetConfig`(window_limit: int, reserve_output: int = 256, framing_overhead: int = 0, per_item_overhead: int = 4, quotas: dict[str, SectionQuota] = field(default_factory=dict), deduplicate: bool = True, history_order: Literal['chronological', 'reverse'] = 'chronological', strict_required: bool = True) — methods: `available_budget(self) -> int; validate(self) -> None`
+  - `ContextItem`(item_id: str, section: SectionKind, content: str, tokens: int | None = None, priority: float = 1.0, required: bool = False, recency: float = 0.0, truncatable: bool = False, ... (+3 fields)) — methods: `validate(self) -> None`
+  - `PackedItem`(item_id: str, section: SectionKind, content: str, tokens: int, content_tokens: int, original_tokens: int, truncated: bool, priority: float, ... (+2 fields)) [to_dict]
+  - `DroppedItem`(item_id: str, section: SectionKind, tokens: int, reason: str) [to_dict]
+  - `AllocationReport`(window_limit: int, reserve_output: int, framing_overhead: int, available_budget: int, used_tokens: int, remaining_tokens: int, utilization: float, section_usage: dict[str, int], ... (+3 fields)) — methods: `render_prompt(self) -> str` [to_dict]
+- **Core functions**:
+  - `estimate_tokens(text: str, *, overhead: int = 0) -> int`
+  - `truncate_to_tokens(text: str, max_tokens: int, *, suffix: str = '...') -> str`
+  - `allocate_budget(items: Sequence[ContextItem], config: BudgetConfig) -> AllocationReport`
+- **Extensions (`extensions.py`)**:
+  - class `CalibrationSample`(text: str, actual_tokens: int)
+  - class `CalibratedTokenEstimator`(scale: float = 1.0, bias: float = 0.0, safety_margin: float = 0.05, sample_count: int = 0, mae: float = 0.0, max_underestimate: int = 0) — methods: `fit(cls, samples: Sequence[CalibrationSample], *, safety_margin: float = 0.05, min_scale: float = 0.25, max_scale: float = 4.0) -> CalibratedTokenEstimator; estimate(self, text: str, *, overhead: int = 0) -> int; truncate(self, text: str, max_tokens: int, *, suffix: str = '...') -> str` [to_dict]
+  - class `EvictionEvent`(item_id: str, section: SectionKind, tokens_freed: int, priority: float, recency: float, reason: str, eviction_order: int) [to_dict]
+  - class `OverflowTelemetry`(candidate_tokens: int, overflow_tokens: int, evicted_count: int, evicted_tokens: int, truncated_count: int, tokens_saved_by_truncation: int, pinned_prefix_tokens: int, pinned_prefix_items: int, ... (+6 fields)) [to_dict]
+  - class `PrefixCachePlan`(report: AllocationReport, telemetry: OverflowTelemetry, pinned_prefix_ids: list[str], prefix_cache_hash: str, estimator: dict[str, Any]) [to_dict]
+  - class `PriorityQueueBudgeter` — methods: `__init__(self, estimator: CalibratedTokenEstimator | None = None, *, pin_static_system_prefix: bool = True) -> None; allocate(self, items: Sequence[ContextItem], config: BudgetConfig) -> PrefixCachePlan`
+  - `pack_with_eviction(items: Sequence[ContextItem], config: BudgetConfig, *, estimator: CalibratedTokenEstimator | None = None, pin_static_system_prefix: bool = True) -> PrefixCachePlan`
+  - `run_benchmark(*, num_items: int = 240, rounds: int = 4, window_limit: int = 1600) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--pq`, `--window`, `--reserve-output`, `--format` (choices=('json', 'prompt'), default='json')
+- **Quirks / Notes**: Exceptions: `BudgetError, BudgetOverflowError`
+
+#### `lineage-guard` (`lineage_guard`)
+- **Path / Import**: `packages/lineage-guard/src` -> `import lineage_guard` (re-exports both `core` & `extensions`; CLI: `python3 -m lineage_guard.cli`)
+- **Core constants**: `VALID_PURPOSES`, `VALID_NODE_KINDS`, `VALID_DTYPES`
+- **Core classes**:
+  - `ColumnSpec`(name: str, dtype: str, nullable: bool = True, required: bool = True)
+  - `SchemaContract`(contract_id: str, version: str, columns: tuple[ColumnSpec, ...], allow_extra_columns: bool = False)
+  - `ProvenanceNode`(node_id: str, kind: str, digest: str, produced_at: str, upstream_ids: tuple[str, ...] = (), metadata: dict[str, Any] = field(default_factory=dict))
+  - `FreshnessPolicy`(max_slice_age_hours: float, max_upstream_age_hours: float, max_clock_skew_seconds: float = 300.0, min_row_count: int = 1, require_monotonic_lineage: bool = True)
+  - `DatasetSlice`(slice_id: str, purpose: str, schema_columns: dict[str, dict[str, Any]], produced_at: str, row_count: int, provenance_graph: tuple[ProvenanceNode, ...], leaf_node_id: str, expected_source_digests: dict[str, str] = field(default_factory=dict))
+  - `Violation`(code: str, severity: str, category: str, message: str, subject: str, details: dict[str, Any] = field(default_factory=dict)) [to_dict]
+  - `ValidationReport`(slice_id: str, purpose: str, evaluated_at: str, allowed: bool, status: str, lineage_fingerprint: str, slice_age_hours: float, oldest_upstream_age_hours: float, ... (+3 fields)) [to_dict]
+- **Core functions**:
+  - `parse_utc_timestamp(value: str) -> datetime`
+  - `compute_lineage_fingerprint(dataset_slice: DatasetSlice, contract: SchemaContract, topo_order: list[str], active_nodes: dict[str, ProvenanceNode]) -> str`
+  - `validate_slice(dataset_slice: DatasetSlice, contract: SchemaContract, policy: FreshnessPolicy, evaluated_at: str | None = None) -> ValidationReport`
+  - `evaluate_batch(slices: list[DatasetSlice], contract: SchemaContract, policy: FreshnessPolicy, evaluated_at: str | None = None) -> dict[str, Any]`
+  - `load_validation_bundle(data: dict[str, Any]) -> tuple[DatasetSlice, SchemaContract, FreshnessPolicy, str | None]`
+  - `build_demo_scenarios() -> dict[str, Any]`
+- **Extensions (`extensions.py`)**:
+  - class `CycleReport`(has_cycles: bool, cycles: tuple[tuple[str, ...], ...], cyclic_node_ids: tuple[str, ...], cyclic_edges: tuple[tuple[str, str], ...]) [to_dict]
+  - class `NodeStaleness`(node_id: str, kind: str, direct_age_hours: float, effective_age_hours: float, is_directly_stale: bool, is_propagated_stale: bool, stale_hop_distance: int | None, stale_ancestors: tuple[str, ...]) [to_dict]
+  - class `StalenessPropagationReport`(evaluated_at: str, max_upstream_age_hours: float, has_cycles: bool, directly_stale_ids: tuple[str, ...], propagated_stale_ids: tuple[str, ...], fresh_ids: tuple[str, ...], max_effective_age_hours: float, nodes: dict[str, NodeStaleness], ... (+1 fields)) [to_dict]
+  - class `SchemaChange`(code: str, severity: str, column: str | None, message: str, details: dict[str, Any] = field(default_factory=dict)) [to_dict]
+  - class `SchemaEvolutionReport`(old_contract_id: str, old_version: str, new_contract_id: str, new_version: str, compatible: bool, breaking_count: int, warning_count: int, non_breaking_count: int, ... (+2 fields)) [to_dict]
+  - `detect_lineage_cycles(graph: DatasetSlice | Sequence[ProvenanceNode]) -> CycleReport`
+  - `propagate_upstream_staleness(graph: DatasetSlice | Sequence[ProvenanceNode], policy: FreshnessPolicy, evaluated_at: str | None = None) -> StalenessPropagationReport`
+  - `detect_schema_evolution(old_contract: SchemaContract, new_contract: SchemaContract, *, allow_safe_widening: bool = False) -> SchemaEvolutionReport`
+  - `export_lineage_dot(graph: DatasetSlice | Sequence[ProvenanceNode], *, staleness_report: StalenessPropagationReport | None = None, cycle_report: CycleReport | None = None, graph_name: str | None = None) -> str`
+  - `run_benchmark(*, num_layers: int = 20, width: int = 10, num_columns: int = 40) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--input`, `--dot`, `--strict`, `--version`
+
+### 3. `products/agentbox` — Bounded Agent Runtime & MCP Firewall
+
+#### `agent-policy-box` (`agent_policy_box`)
+- **Path / Import**: `packages/agent-policy-box/src` -> `import agent_policy_box` (re-exports both `core` & `extensions`; CLI: `python3 -m agent_policy_box.cli`)
+- **Core classes**:
+  - `ToolMode`
+  - `DecisionCode`
+  - `ToolSpec`(name: str, mode: ToolMode = ToolMode.READ, requires_approval: bool = False, max_calls: int | None = None, allowed_arg_keys: tuple[str, ...] | None = None, denied_path_prefixes: tuple[str, ...] = ())
+  - `PolicyConfig`(allowed_tools: dict[str, ToolSpec] = field(default_factory=dict), max_steps: int = 20, deadline_seconds: float = 60.0, require_approval_for_writes: bool = True, max_denied_attempts: int | None = None) — methods: `from_specs(cls, specs: list[ToolSpec] | tuple[ToolSpec, ...], *, max_steps: int = 20, deadline_seconds: float = 60.0, require_approval_for_writes: bool = True, max_denied_attempts: int | None = None) -> PolicyConfig`
+  - `ApprovalToken`(token_id: str, tool_name: str, args_digest: str, issued_at: float, expires_at: float, single_use: bool = True) [to_dict]
+  - `ToolCallRequest`(tool_name: str, args: dict[str, Any] = field(default_factory=dict), approval_token_id: str | None = None, step_cost: int = 1)
+  - `PolicyDecision`(allowed: bool, code: DecisionCode, reason: str, tool_name: str, step_index: int, steps_used: int, steps_remaining: int, elapsed_seconds: float, ... (+2 fields)) [to_dict]
+  - `PolicyBox` — methods: `__init__(self, config: PolicyConfig, *, clock: Callable[[], float] | None = None) -> None; issue_approval(self, tool_name: str, args: dict[str, Any], *, ttl_seconds: float = 60.0, token_id: str | None = None, single_use: bool = True) -> ApprovalToken; evaluate(self, request: ToolCallRequest) -> PolicyDecision; summary(self) -> dict[str, Any]`
+- **Core functions**:
+  - `compute_args_digest(args: dict[str, Any]) -> str`
+- **Extensions (`extensions.py`)**:
+  - class `CapabilityToken`(token_id: str, subject: str, tool_name: str, args_digest: str | None, scopes: tuple[str, ...], issued_at: float, expires_at: float, single_use: bool, ... (+2 fields)) — methods: `claims_dict(self) -> dict[str, Any]; encode(self) -> str; from_dict(cls, data: dict[str, Any]) -> CapabilityToken; decode(cls, encoded: str) -> CapabilityToken` [from_dict, to_dict]
+  - class `CapabilityVerificationResult`(valid: bool, code: str, reason: str, token: CapabilityToken | None = None) [to_dict]
+  - class `CapabilityTokenAuthority` — methods: `__init__(self, secret_key: bytes | str, *, key_id: str = 'default', clock: Callable[[], float] | None = None) -> None; mint(self, tool_name: str, *, subject: str = 'agent', args: dict[str, Any] | None = None, scopes: tuple[str, ...] | list[str] = (), ttl_seconds: float = 60.0, token_id: str | None = None, single_use: bool = False) -> CapabilityToken; revoke(self, token_id: str) -> None; verify(self, token: CapabilityToken | str, *, tool_name: str | None = None, args: dict[str, Any] | None = None, required_scope: str | None = None, consume: bool = True) -> CapabilityVerificationResult`
+  - class `RateLimitRule`(capacity: float, refill_rate: float, cost_per_call: float = 1.0) — methods: `from_dict(cls, data: dict[str, Any]) -> RateLimitRule` [from_dict, to_dict]
+  - class `RateLimitDecision`(allowed: bool, tool_name: str, tokens_remaining: float | None, retry_after_seconds: float | None, timestamp: float) [to_dict]
+  - class `TokenBucketRateLimiter` — methods: `__init__(self, rules: dict[str, RateLimitRule] | None = None, *, default_rule: RateLimitRule | None = None, clock: Callable[[], float] | None = None) -> None; peek(self, tool_name: str) -> float | None; check_and_consume(self, tool_name: str, *, cost: float | None = None) -> RateLimitDecision; snapshot(self) -> dict[str, Any]; from_snapshot(cls, data: dict[str, Any], *, clock: Callable[[], float] | None = None) -> TokenBucketRateLimiter`
+  - class `CheckpointIntegrityError`
+  - class `ApprovalCheckpoint`(checkpoint_id: str, status: str, created_at: float, pending_request: dict[str, Any], policy_state: dict[str, Any], rate_limiter_state: dict[str, Any] | None, digest: str, signature: str | None = None) — methods: `body_dict(self) -> dict[str, Any]; from_json(cls, raw: str, *, signing_key: bytes | str | None = None) -> ApprovalCheckpoint` [to_dict, to_json]
+  - class `CheckpointManager` — methods: `__init__(self, *, signing_key: bytes | str | None = None) -> None; pause(self, box: PolicyBox, request: ToolCallRequest, *, rate_limiter: TokenBucketRateLimiter | None = None, checkpoint_id: str | None = None) -> ApprovalCheckpoint; resume(self, checkpoint: ApprovalCheckpoint | str, *, approved: bool, clock: Callable[[], float] | None = None, ttl_seconds: float = 60.0) -> tuple[PolicyBox, PolicyDecision, TokenBucketRateLimiter | None]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`
+- **Quirks / Notes**: Exceptions: `CheckpointIntegrityError`
+
+#### `tool-contract-lint` (`tool_contract_lint`)
+- **Path / Import**: `packages/tool-contract-lint/src` -> `import tool_contract_lint` (re-exports both `core` & `extensions`; CLI: `python3 -m tool_contract_lint.cli`)
+- **Core constants**: `TOOL_NAME_RE`, `ALLOWED_JSON_TYPES`, `DEFAULT_SIDE_EFFECTS`, `HIGH_RISK_SIDE_EFFECTS`
+- **Core classes**:
+  - `LintFinding`(code: str, severity: str, path: str, message: str) [to_dict]
+  - `LintConfig`(require_description: bool = True, require_side_effects: bool = True, require_numeric_bounds: bool = True, require_string_max_length: bool = True, require_array_max_items: bool = True, require_additional_properties_false: bool = True, min_description_length: int = 10, max_nesting_depth: int = 6, ... (+2 fields))
+  - `LintReport`(tool_name: str, passed: bool, error_count: int, warning_count: int, checked_fields: int, findings: tuple[LintFinding, ...]) [to_dict]
+  - `BatchReport`(total_tools: int, passed_tools: int, failed_tools: int, duplicate_names: tuple[str, ...], passed: bool, reports: tuple[LintReport, ...]) [to_dict]
+- **Core functions**:
+  - `lint_contract(contract: Any, config: LintConfig | None = None) -> LintReport`
+  - `lint_contracts(contracts: Sequence[Any], config: LintConfig | None = None) -> BatchReport`
+  - `load_contracts_from_json(raw: str) -> list[Any]`
+- **Extensions (`extensions.py`)**:
+  - class `Draft2020CompatibilityReport`(tool_name: str, compatible: bool, detected_meta_schema: str | None, checked_nodes: int, error_count: int, warning_count: int, findings: tuple[LintFinding, ...]) [to_dict]
+  - class `ContractChange`(code: str, breaking: bool, severity: str, path: str, message: str, v1_value: Any = None, v2_value: Any = None) [to_dict]
+  - class `ContractDiffReport`(tool_name: str, compatible: bool, breaking_count: int, non_breaking_count: int, changes: tuple[ContractChange, ...]) [to_dict]
+  - class `BatchDiffReport`(removed_tools: tuple[str, ...], added_tools: tuple[str, ...], breaking_count: int, non_breaking_count: int, compatible: bool, tool_diffs: tuple[ContractDiffReport, ...]) [to_dict]
+  - class `FuzzCase`(case_id: str, tool_name: str, category: str, target_path: str, expected_valid: bool, payload: Any, rationale: str) [to_dict]
+  - class `FuzzSuite`(tool_name: str, seed: int, total_cases: int, cases: tuple[FuzzCase, ...]) [to_dict]
+  - class `BenchmarkReceipt`(num_tools: int, lint_ms: float, draft2020_ms: float, diff_ms: float, fuzz_ms: float, total_ms: float, tools_per_sec: float, total_fuzz_cases: int, ... (+3 fields)) [to_dict]
+  - `check_draft2020_12_compatibility(contract_or_schema: Any, *, require_meta_schema: bool = False, strict_warnings: bool = False) -> Draft2020CompatibilityReport`
+  - `diff_tool_contracts(v1: dict[str, Any], v2: dict[str, Any]) -> ContractDiffReport`
+  - `diff_contract_batches(v1_contracts: Sequence[dict[str, Any]], v2_contracts: Sequence[dict[str, Any]]) -> BatchDiffReport`
+  - `generate_fuzz_payloads(contract: dict[str, Any], *, max_cases: int = 64, seed: int = 0) -> FuzzSuite`
+  - `run_benchmark(*, num_tools: int = 100) -> BenchmarkReceipt`
+- **CLI (`cli.py`)**: `file`, `--demo`, `--bench`, `--bench-tools` (default=100), `--strict`, `--allow-missing-side-effects`, `--max-depth` (default=6)
+
+#### `idempotent-runner` (`idempotent_runner`)
+- **Path / Import**: `packages/idempotent-runner/src` -> `import idempotent_runner` (re-exports both `core` & `extensions`; CLI: `python3 -m idempotent_runner.cli`)
+- **Core constants**: `DEFAULT_RETRYABLE_ERRORS`
+- **Core classes**:
+  - `IdempotentRunnerError`
+  - `IdempotencyConflictError` — methods: `__init__(self, key: str, expected_hash: str, actual_hash: str) -> None`
+  - `TransientToolError`
+  - `PermanentToolError`
+  - `MaxRetriesExceededError` — methods: `__init__(self, tool_name: str, attempts: int, last_error: str) -> None`
+  - `Clock` — methods: `now_ms(self) -> int; sleep_ms(self, duration_ms: int) -> None`
+  - `VirtualClock` — methods: `__init__(self, initial_ms: int = 0, step_ms: int = 0) -> None; now_ms(self) -> int; sleep_ms(self, duration_ms: int) -> None; advance_ms(self, delta_ms: int) -> None`
+  - `SystemClock` — methods: `__init__(self) -> None; now_ms(self) -> int; sleep_ms(self, duration_ms: int) -> None`
+  - `RetryPolicy`(max_attempts: int = 3, base_delay_ms: int = 100, max_delay_ms: int = 5000, backoff_factor: float = 2.0, jitter_ratio: float = 0.0, retryable_errors: tuple[str, ...] = DEFAULT_RETRYABLE_ERRORS) — methods: `is_retryable(self, exc: BaseException) -> bool; compute_delay_ms(self, attempt: int, seed_key: str = '') -> int` [to_dict]
+  - `AttemptRecord`(attempt: int, status: str, started_at_ms: int, finished_at_ms: int, duration_ms: int, error_type: str | None = None, error_message: str | None = None, retryable: bool = False, ... (+1 fields)) — methods: `from_dict(cls, data: dict[str, Any]) -> AttemptRecord` [from_dict, to_dict]
+  - `ExecutionRecord`(idempotency_key: str, tool_name: str, payload_hash: str, status: str, result: Any = None, error_type: str | None = None, error_message: str | None = None, attempts: list[AttemptRecord] = field(default_factory=list), ... (+4 fields)) — methods: `from_dict(cls, data: dict[str, Any]) -> ExecutionRecord` [from_dict, to_dict]
+  - `ExecutionResult`(idempotency_key: str, tool_name: str, payload_hash: str, status: str, value: Any, from_cache: bool, attempts_made: int, total_backoff_ms: int, ... (+2 fields)) [to_dict]
+  - `ReplayEvent`(seq: int, event_type: str, timestamp_ms: int, idempotency_key: str, tool_name: str, attempt: int, detail: dict[str, Any] = field(default_factory=dict)) — methods: `from_dict(cls, data: dict[str, Any]) -> ReplayEvent` [from_dict, to_dict]
+  - `ReplayLog` — methods: `__init__(self, events: list[ReplayEvent] | None = None) -> None; append(self, *, event_type: str, timestamp_ms: int, idempotency_key: str, tool_name: str, attempt: int, detail: dict[str, Any] | None = None) -> ReplayEvent; events(self) -> tuple[ReplayEvent, ...]; for_key(self, idempotency_key: str) -> list[ReplayEvent]; to_list(self) -> list[dict[str, Any]]; ... (+3)` [to_jsonl]
+  - `InMemoryStore` — methods: `__init__(self) -> None; get(self, idempotency_key: str) -> ExecutionRecord | None; put(self, record: ExecutionRecord) -> None; keys(self) -> list[str]; from_dict(cls, data: dict[str, Any]) -> InMemoryStore` [from_dict, to_dict]
+  - `JsonFileStore` — methods: `__init__(self, path: str | Path) -> None; path(self) -> Path; put(self, record: ExecutionRecord) -> None`
+  - `IdempotentRunner` — methods: `__init__(self, *, store: InMemoryStore | None = None, policy: RetryPolicy | None = None, clock: Clock | None = None, replay_log: ReplayLog | None = None, namespace: str = 'default') -> None; execute(self, tool_name: str, fn: Callable[[Any], Any], payload: Any, *, idempotency_key: str | None = None, policy: RetryPolicy | None = None, retry_on_cached_failure: bool = False, raise_on_error: bool = False) -> ExecutionResult`
+- **Core functions**:
+  - `canonical_json(data: Any) -> str`
+  - `compute_payload_hash(tool_name: str, payload: Any) -> str`
+  - `compute_idempotency_key(tool_name: str, payload: Any, *, namespace: str = 'default') -> str`
+- **Extensions (`extensions.py`)**:
+  - class `CircuitBreakerOpenError` — methods: `__init__(self, tool_name: str, *, opened_at_ms: int, retry_after_ms: int, failure_count: int) -> None`
+  - class `WALJournalEntry`(seq: int, idempotency_key: str, tool_name: str, payload_hash: str, phase: str, timestamp_ms: int, detail: dict[str, Any] = field(default_factory=dict)) [to_dict]
+  - class `SQLiteWALStore` — methods: `__init__(self, path: str | Path, *, synchronous: Literal['NORMAL', 'FULL'] = 'NORMAL', busy_timeout_ms: int = 5000) -> None; path(self) -> Path; journal_mode(self) -> str; begin_intent(self, idempotency_key: str, tool_name: str, payload_hash: str, timestamp_ms: int) -> None; get(self, idempotency_key: str) -> ExecutionRecord | None; ... (+7)` [to_dict]
+  - class `JitteredBackoffPolicy`(max_attempts: int = 3, base_delay_ms: int = 100, max_delay_ms: int = 5000, backoff_factor: float = 2.0, jitter_mode: JitterMode = 'equal', jitter_ratio: float = 0.25, retryable_errors: tuple[str, ...] = DEFAULT_RETRYABLE_ERRORS) — methods: `is_retryable(self, exc: BaseException) -> bool; compute_delay_ms(self, attempt: int, seed_key: str = '', *, prev_delay_ms: int | None = None) -> int` [to_dict]
+  - class `CircuitBreakerConfig`(failure_threshold: int = 5, recovery_timeout_ms: int = 30000, half_open_max_calls: int = 1, success_threshold: int = 1)
+  - class `CircuitBreaker` — methods: `__init__(self, config: CircuitBreakerConfig | None = None, *, clock: Clock | None = None, name: str = 'default') -> None; state(self) -> str; check_request(self, tool_name: str | None = None) -> None; record_success(self) -> None; record_failure(self) -> None; ... (+2)`
+  - class `DeadLetterEntry`(idempotency_key: str, tool_name: str, payload_hash: str, error_type: str, error_message: str, attempts_made: int, total_backoff_ms: int, failed_at_ms: int, ... (+3 fields)) — methods: `from_dict(cls, data: dict[str, Any]) -> DeadLetterEntry` [from_dict, to_dict, to_jsonl_line]
+  - class `DeadLetterQueue` — methods: `__init__(self, entries: list[DeadLetterEntry] | None = None) -> None; append(self, entry: DeadLetterEntry) -> DeadLetterEntry; record_execution_failure(self, record: ExecutionRecord, *, payload: Any = None, circuit_state: str | None = None, metadata: dict[str, Any] | None = None) -> DeadLetterEntry; entries(self) -> tuple[DeadLetterEntry, ...]; from_jsonl(cls, text: str) -> DeadLetterQueue; ... (+3)` [to_jsonl]
+  - class `ResilientIdempotentRunner` — methods: `__init__(self, *, store: SQLiteWALStore | InMemoryStore | None = None, policy: JitteredBackoffPolicy | RetryPolicy | None = None, circuit_config: CircuitBreakerConfig | None = None, clock: Clock | None = None, replay_log: ReplayLog | None = None, dlq: DeadLetterQueue | None = None, namespace: str = 'default') -> None; breaker_for(self, tool_name: str) -> CircuitBreaker; execute(self, tool_name: str, fn: Callable[[Any], Any], payload: Any, *, idempotency_key: str | None = None, policy: JitteredBackoffPolicy | RetryPolicy | None = None, retry_on_cached_failure: bool = False, raise_on_error: bool = False, capture_payload_in_dlq: bool = True) -> ExecutionResult`
+  - `run_benchmark(operations: int = 200) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-ops` (default=200), `--tool` (required), `--payload` (required), `--namespace` (default='default'), `--attempts` (default=4), `--base-ms` (default=100), `--max-ms` (default=5000), `--factor` (default=2.0), `--jitter` (default=0.0), `--seed` (default='demo')
+- **Quirks / Notes**: CLI subcommands: `key, backoff`; Exceptions: `IdempotentRunnerError, IdempotencyConflictError, TransientToolError, PermanentToolError, MaxRetriesExceededError, CircuitBreakerOpenError`; Uses stdlib `sqlite3` persistence
+
+#### `mcp-perm-proxy` (`mcp_perm_proxy`)
+- **Path / Import**: `packages/mcp-perm-proxy/src` -> `import mcp_perm_proxy` (re-exports both `core` & `extensions`; CLI: `python3 -m mcp_perm_proxy.cli`)
+- **Core constants**: `RISK_LEVELS`, `SENSITIVE_ARG_KEYS`, `GENESIS_AUDIT_HASH`
+- **Core classes**:
+  - `ToolSpec`(server: str, tool: str, required_scopes: tuple[str, ...], risk_level: str = 'low', parameter_prefixes: dict[str, tuple[str, ...]] = field(default_factory=dict), path_parameters: tuple[str, ...] = ('path',), read_only: bool = True) — methods: `qualified_name(self) -> str` [to_dict]
+  - `CapabilityToken`(token_id: str, client_id: str, allowed_servers: tuple[str, ...], granted_scopes: tuple[str, ...], denied_tools: tuple[str, ...], path_prefixes: tuple[str, ...], max_risk: str, issued_at: int, ... (+3 fields)) — methods: `payload_dict(self) -> dict[str, Any]` [to_dict]
+  - `ToolCallRequest`(request_id: str, client_id: str, server: str, tool: str, arguments: dict[str, Any], timestamp: int, token: CapabilityToken)
+  - `ProxyDecision`(request_id: str, client_id: str, server: str, tool: str, allowed: bool, reason_code: str, detail: str, matched_scopes: tuple[str, ...], ... (+5 fields)) [to_dict]
+  - `CapabilityProxy` — methods: `__init__(self, signing_key: str, tools: list[ToolSpec] | None = None) -> None; register_tool(self, spec: ToolSpec) -> None; list_tools(self) -> list[ToolSpec]; audit_log(self) -> tuple[ProxyDecision, ...]; issue_token(self, *, token_id: str, client_id: str, allowed_servers: tuple[str, ...] | list[str], granted_scopes: tuple[str, ...] | list[str], denied_tools: tuple[str, ...] | list[str] = (), path_prefixes: tuple[str, ...] | list[str] = (), max_risk: str = 'medium', issued_at: int = 1700000000, expires_at: int = 1700003600, max_calls: int = 10) -> CapabilityToken; ... (+5)`
+- **Core functions**:
+  - `scope_matches(granted: str, required: str) -> bool`
+  - `build_demo_report() -> dict[str, Any]`
+- **Extensions (`extensions.py`)**:
+  - class `RedactionRule`(name: str, key_patterns: tuple[str, ...] = (), value_patterns: tuple[str, ...] = (), replacement: str = '[REDACTED]', mode: str = 'mask') [to_dict]
+  - class `ArgumentRedactor` — methods: `__init__(self, rules: tuple[RedactionRule, ...] | list[RedactionRule] = (), *, include_defaults: bool = True) -> None; rules(self) -> tuple[RedactionRule, ...]; redact(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], tuple[str, ...]]`
+  - class `TenantScopeManifest`(tenant_id: str, allowed_servers: tuple[str, ...], allowed_scopes: tuple[str, ...], denied_tools: tuple[str, ...] = (), path_prefixes: tuple[str, ...] = (), max_risk: str = 'medium', max_requests_per_session: int = 100, redaction_rules: tuple[RedactionRule, ...] = (), ... (+1 fields)) — methods: `permits_tool_spec(self, spec: ToolSpec) -> tuple[bool, str, str]; permits_arguments(self, spec: ToolSpec, arguments: dict[str, Any]) -> tuple[bool, str, str]` [to_dict]
+  - class `AuditRecord`(seq: int, timestamp: int, tenant_id: str, client_id: str, jsonrpc_id: str | int | None, method: str, server: str, tool: str, ... (+8 fields)) [to_dict, to_jsonl]
+  - class `JsonlAuditLog` — methods: `__init__(self, *, sink_path: Path | str | None = None, stream: TextIO | None = None) -> None; records(self) -> tuple[AuditRecord, ...]; append(self, *, timestamp: int, tenant_id: str, client_id: str, jsonrpc_id: str | int | None, method: str, server: str, tool: str, allowed: bool, reason_code: str, error_code: int | None, redacted_arguments: dict[str, Any], redactions_applied: tuple[str, ...], latency_us: int) -> AuditRecord; verify_chain(self) -> bool; verify_jsonl(raw_jsonl: str) -> bool; ... (+1)` [to_jsonl]
+  - class `McpJsonRpcRouter` — methods: `__init__(self, proxy: CapabilityProxy, *, manifests: list[TenantScopeManifest] | None = None, global_redaction_rules: tuple[RedactionRule, ...] | list[RedactionRule] = (), audit_log: JsonlAuditLog | None = None, redact_upstream: bool = False) -> None; proxy(self) -> CapabilityProxy; audit_log(self) -> JsonlAuditLog; register_tenant(self, manifest: TenantScopeManifest) -> None; get_tenant_manifest(self, tenant_id: str) -> TenantScopeManifest | None; ... (+2)`
+  - `run_benchmark(num_requests: int = 400) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--version`, `--demo`, `--policy-file`, `--bench`, `--bench-requests` (default=400)
+
+#### `trajectory-scorer` (`trajectory_scorer`)
+- **Path / Import**: `packages/trajectory-scorer/src` -> `import trajectory_scorer` (re-exports both `core` & `extensions`; CLI: `python3 -m trajectory_scorer.cli`)
+- **Core classes**:
+  - `StepStatus` — methods: `is_failure(self) -> bool`
+  - `TrajectoryStep`(step_index: int, action: str, target: str = '', status: StepStatus = StepStatus.OK, error_code: str | None = None, state_diff: dict[str, Any] = field(default_factory=dict), tokens_used: int = 0, latency_ms: float = 0.0) — methods: `signature(self) -> tuple[str, str]; from_dict(cls, data: dict[str, Any]) -> TrajectoryStep` [from_dict, to_dict]
+  - `EndStateSpec`(expected_state: dict[str, Any] = field(default_factory=dict), forbidden_state: dict[str, Any] = field(default_factory=dict), required_keys: tuple[str, ...] = (), weights: dict[str, float] = field(default_factory=dict)) — methods: `from_dict(cls, data: dict[str, Any]) -> EndStateSpec` [from_dict, to_dict]
+  - `Trajectory`(trajectory_id: str, steps: list[TrajectoryStep], initial_state: dict[str, Any] = field(default_factory=dict), final_state: dict[str, Any] | None = None, optimal_steps: int | None = None) — methods: `from_dict(cls, data: dict[str, Any]) -> Trajectory` [from_dict, to_dict]
+  - `ScoringConfig`(end_state_weight: float = 0.5, efficiency_weight: float = 0.25, recovery_weight: float = 0.25, repeat_window: int = 3, max_recovery_horizon: int = 3, partial_end_state_credit: bool = True)
+  - `EndStateReport`(passed: bool, score: float, matched_assertions: list[str], failed_assertions: list[str], forbidden_violations: list[str], missing_keys: list[str], resolved_final_state: dict[str, Any]) [to_dict]
+  - `WasteReport`(total_steps: int, wasted_steps: int, waste_ratio: float, efficiency_score: float, redundant_step_indices: list[int], noop_step_indices: list[int], reverted_step_indices: list[int], loop_cycles: list[list[int]], ... (+1 fields)) [to_dict]
+  - `RecoveryReport`(total_failures: int, recovered_failures: int, unrecovered_failures: int, cascading_failures: int, recovery_rate: float, recovery_score: float, mean_steps_to_recover: float | None, events: list[dict[str, Any]]) [to_dict]
+  - `TrajectoryScore`(trajectory_id: str, overall_score: float, grade: str, end_state: EndStateReport, waste: WasteReport, recovery: RecoveryReport, total_tokens: int, total_latency_ms: float) [to_dict]
+  - `BatchSummary`(count: int, pass_rate: float, mean_overall_score: float, mean_end_state_score: float, mean_efficiency_score: float, mean_recovery_score: float, mean_waste_ratio: float, grade_distribution: dict[str, int], ... (+1 fields)) [to_dict]
+- **Core functions**:
+  - `resolve_final_state(trajectory: Trajectory) -> dict[str, Any]`
+  - `evaluate_end_state(final_state: dict[str, Any], spec: EndStateSpec, partial_credit: bool = True) -> EndStateReport`
+  - `analyze_waste(trajectory: Trajectory, config: ScoringConfig | None = None) -> WasteReport`
+  - `analyze_recovery(trajectory: Trajectory, config: ScoringConfig | None = None) -> RecoveryReport`
+  - `score_trajectory(trajectory: Trajectory, spec: EndStateSpec, config: ScoringConfig | None = None) -> TrajectoryScore`
+  - `score_batch(items: list[tuple[Trajectory, EndStateSpec]], config: ScoringConfig | None = None) -> BatchSummary`
+  - `build_demo_scenarios() -> list[tuple[Trajectory, EndStateSpec]]`
+- **Extensions (`extensions.py`)**:
+  - class `OscillationSpan`(kind: str, period: int, repetitions: int, step_indices: list[int], hashes: list[str]) [to_dict]
+  - class `OscillationReport`(total_steps: int, unique_hashes: int, repeat_hash_count: int, oscillation_ratio: float, max_period_detected: int, spans: list[OscillationSpan], hash_frequencies: dict[str, int], step_hashes: list[str]) [to_dict]
+  - class `CostModel`(cost_per_1k_tokens: float = 0.003, cost_per_second_latency: float = 0.0005, budget_usd: float | None = None, token_weight: float = 0.6, latency_weight: float = 0.2, step_weight: float = 0.2) — methods: `step_cost_usd(self, step: TrajectoryStep) -> float`
+  - class `CostEfficiencyReport`(trajectory_id: str, total_tokens: int, wasted_tokens: int, total_latency_ms: float, wasted_latency_ms: float, total_cost_usd: float, wasted_cost_usd: float, cost_waste_ratio: float, ... (+3 fields)) [to_dict]
+  - class `FailureCluster`(cluster_id: str, category: str, dominant_error_code: str | None, dominant_action: str | None, count: int, share_of_failures: float, mean_overall_score: float, mean_waste_ratio: float, ... (+2 fields)) [to_dict]
+  - class `FailureClusterReport`(total_trajectories: int, failing_trajectories: int, failure_rate: float, cluster_count: int, clusters: list[FailureCluster]) [to_dict]
+  - `hash_tool_call(step: TrajectoryStep, args: Any = None) -> str`
+  - `detect_oscillations(trajectory: Trajectory, *, tool_args: dict[int, Any] | Sequence[Any] | None = None, max_period: int = 4, min_repeats: int = 2, min_stutter: int = 3) -> OscillationReport`
+  - `score_cost_weighted_efficiency(trajectory: Trajectory, *, cost_model: CostModel | None = None, config: ScoringConfig | None = None, tool_args: dict[int, Any] | Sequence[Any] | None = None, waste_report: WasteReport | None = None, oscillation_report: OscillationReport | None = None) -> CostEfficiencyReport`
+  - `cluster_failure_modes(items: Sequence[tuple[Trajectory, EndStateSpec]], *, config: ScoringConfig | None = None, score_threshold: float = 0.7, max_samples_per_cluster: int = 5, precomputed_scores: Sequence[TrajectoryScore] | None = None, precomputed_oscillations: Sequence[OscillationReport] | None = None) -> FailureClusterReport`
+  - `generate_synthetic_corpus(num_trajectories: int = 1200, seed: int = 42) -> list[tuple[Trajectory, EndStateSpec]]`
+  - `run_benchmark(num_trajectories: int = 1050, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-count` (default=1050), `--bench-seed` (default=42), `--input`, `--end-state-weight` (default=0.5), `--efficiency-weight` (default=0.25), `--recovery-weight` (default=0.25), `--repeat-window` (default=3), `--max-recovery-horizon` (default=3), `--strict-end-state`
+
+### 4. `products/inferlens` — Serving Capacity, KV-Cache & Cost Control Plane
+
+#### `kv-cache-planner` (`kv_cache_planner`)
+- **Path / Import**: `packages/kv-cache-planner/src` -> `import kv_cache_planner` (re-exports both `core` & `extensions`; CLI: `python3 -m kv_cache_planner.cli`)
+- **Core constants**: `BYTES_PER_GIB`, `BYTES_PER_MIB`, `PRECISION_BYTES`, `MODEL_PRESETS`
+- **Core classes**:
+  - `ModelAttentionConfig`(name: str, num_layers: int, num_query_heads: int, num_kv_heads: int, head_dim: int, sliding_window: int | None = None, num_sliding_layers: int | None = None, mla_latent_dim: int | None = None) — methods: `attention_type(self) -> str; gqa_group_size(self) -> int; effective_sliding_layers(self) -> int; full_attention_layers(self) -> int`
+  - `WorkloadConfig`(batch_size: int, prompt_tokens: int, decode_tokens: int = 0, precision: str = 'bf16', tensor_parallel: int = 1, page_size: int | None = None, shared_prefix_tokens: int = 0, quant_group_size: int | None = None, ... (+2 fields)) — methods: `total_seq_len(self) -> int`
+  - `KVFootprintReport`(model_name: str, attention_type: str, gqa_group_size: int, precision: str, bytes_per_element: float, batch_size: int, prompt_tokens: int, decode_tokens: int, ... (+24 fields)) [to_dict]
+- **Core functions**:
+  - `get_preset(name: str) -> ModelAttentionConfig`
+  - `compute_kv_footprint(model: ModelAttentionConfig, workload: WorkloadConfig) -> KVFootprintReport`
+  - `max_batch_size_for_budget(model: ModelAttentionConfig, prompt_tokens: int, decode_tokens: int, vram_budget_gib: float, precision: str = 'bf16', tensor_parallel: int = 1, page_size: int | None = None, shared_prefix_tokens: int = 0, quant_group_size: int | None = None, scale_bytes: float = 2.0) -> int`
+  - `max_sequence_length_for_budget(model: ModelAttentionConfig, batch_size: int, vram_budget_gib: float, precision: str = 'bf16', tensor_parallel: int = 1, page_size: int | None = None, quant_group_size: int | None = None, scale_bytes: float = 2.0, upper_bound: int = 10000000) -> int`
+  - `sweep_scenarios(model: ModelAttentionConfig, batch_sizes: list[int], seq_lens: list[int], precisions: list[str], tensor_parallel: int = 1, page_size: int | None = None, vram_budget_gib: float | None = None) -> list[KVFootprintReport]`
+  - `compare_precisions(model: ModelAttentionConfig, workload: WorkloadConfig, precisions: tuple[str, ...] = ('fp16', 'bf16', 'fp8', 'int8', 'int4')) -> list[dict[str, Any]]`
+- **Extensions (`extensions.py`)**:
+  - class `HardwarePreset`(name: str, architecture: str, vram_gib: float, hbm_bandwidth_gbps: float, nvlink_bandwidth_gbps: float, fp8_tflops: float, bf16_tflops: float, max_gpus_per_node: int = 8, ... (+1 fields)) [to_dict]
+  - class `PagedAttentionConfig`(block_size: int = 16, num_gpu_blocks: int | None = None, block_table_entry_bytes: int = 4, watermark_fraction: float = 0.01, enable_prefix_caching: bool = True, copy_on_write_overhead_blocks: int = 0)
+  - class `PagedFragmentationReport`(model_name: str, precision: str, block_size: int, tensor_parallel: int, pipeline_parallel: int, layers_on_rank: int, num_sequences: int, total_logical_tokens: int, ... (+21 fields)) [to_dict]
+  - class `ShardingPlan`(hardware_name: str, model_name: str, total_gpus: int, tensor_parallel: int, pipeline_parallel: int, data_parallel: int, layers_per_pp_stage: list[int], max_layers_per_stage: int, ... (+16 fields)) [to_dict]
+  - `get_hardware_preset(name: str) -> HardwarePreset`
+  - `analyze_paged_fragmentation(model: ModelAttentionConfig, sequence_lengths: Sequence[int], precision: str = 'bf16', tensor_parallel: int = 1, pipeline_parallel: int = 1, paged_config: PagedAttentionConfig | None = None, shared_prefix_tokens: int = 0, quant_group_size: int | None = None, scale_bytes: float = 2.0, vram_budget_gib: float | None = None) -> PagedFragmentationReport`
+  - `plan_sharding(model: ModelAttentionConfig, workload: WorkloadConfig, hardware: HardwarePreset | str, tensor_parallel: int = 1, pipeline_parallel: int = 1, data_parallel: int = 1, model_params_billions: float | None = None, weight_precision: str = 'bf16', activation_overhead_gib: float = 2.0, kv_utilization: float | None = None, microbatches: int = 4) -> ShardingPlan`
+  - `recommend_sharding_plans(model: ModelAttentionConfig, workload: WorkloadConfig, hardware: HardwarePreset | str, total_gpus: int = 8, weight_precision: str = 'bf16', model_params_billions: float | None = None, activation_overhead_gib: float = 2.0, microbatches: int = 4, top_k: int = 5) -> list[ShardingPlan]`
+  - `run_benchmark(iterations: int = 50) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--list-presets`, `--list-hardware`, `--bench`, `--bench-iterations` (default=50), `--preset`, `--name` (default='custom-model'), `--layers`, `--q-heads`, `--kv-heads`, `--head-dim`, `--sliding-window`, `--sliding-layers`, `--mla-latent-dim`, `--batch-size` (default=16), `--prompt-tokens` (default=4096), `--decode-tokens` (default=512), `--precision` (choices=sorted(PRECISION_BYTES.keys()), default='bf16'), `--tp` (default=1), `--page-size`, `--shared-prefix` (default=0), `--quant-group-size`, `--budget-gib`, `--compare-precisions`, `--hardware`, `--pp` (default=1), `--dp` (default=1), `--gpus`, `--weight-precision` (choices=sorted(PRECISION_BYTES.keys()), default='bf16'), `--paged-seq-lens`
+
+#### `batch-slo-sim` (`batch_slo_sim`)
+- **Path / Import**: `packages/batch-slo-sim/src` -> `import batch_slo_sim` (re-exports both `core` & `extensions`; CLI: `python3 -m batch_slo_sim.cli`)
+- **Core constants**: `VALID_POLICIES`
+- **Core classes**:
+  - `InferenceRequest`(request_id: str, arrival_time_ms: float, prompt_tokens: int, output_tokens: int, priority: int = 0)
+  - `BatchEngineConfig`(max_batch_size: int = 16, max_tokens_per_step: int = 1024, kv_cache_capacity_tokens: int = 32768, base_step_overhead_ms: float = 4.0, ms_per_prefill_token: float = 0.08, ms_per_decode_token: float = 0.45, kv_read_ms_per_1k_tokens: float = 0.15, chunked_prefill: bool = True, ... (+1 fields))
+  - `SLOTargets`(ttft_p95_ms: float = 250.0, tpot_p95_ms: float = 35.0, e2e_p95_ms: float = 3000.0)
+  - `LatencyStats`(mean_ms: float, p50_ms: float, p95_ms: float, p99_ms: float, max_ms: float) [to_dict]
+  - `RequestMetrics`(request_id: str, arrival_time_ms: float, admit_time_ms: float, first_token_time_ms: float, completion_time_ms: float, queue_wait_ms: float, ttft_ms: float, tpot_ms: float, ... (+3 fields)) [to_dict]
+  - `SimulationResult`(total_requests: int, total_prompt_tokens: int, total_output_tokens: int, total_steps: int, makespan_ms: float, throughput_req_per_s: float, output_tokens_per_s: float, total_tokens_per_s: float, ... (+9 fields)) [to_dict]
+  - `LoadSweepPoint`(arrival_rate_rps: float, throughput_req_per_s: float, output_tokens_per_s: float, ttft_p95_ms: float, tpot_p95_ms: float, e2e_p95_ms: float, avg_batch_size: float, slo_passed: bool | None, ... (+1 fields)) [to_dict]
+- **Core functions**:
+  - `percentile(values: Sequence[float], pct: float) -> float`
+  - `simulate_continuous_batching(requests: Iterable[InferenceRequest], config: BatchEngineConfig | None = None, slo: SLOTargets | None = None) -> SimulationResult`
+  - `generate_poisson_workload(num_requests: int, arrival_rate_rps: float, prompt_tokens_range: tuple[int, int] = (128, 768), output_tokens_range: tuple[int, int] = (32, 160), seed: int = 42) -> list[InferenceRequest]`
+  - `run_load_sweep(arrival_rates_rps: Sequence[float], num_requests: int = 80, config: BatchEngineConfig | None = None, slo: SLOTargets | None = None, prompt_tokens_range: tuple[int, int] = (128, 768), output_tokens_range: tuple[int, int] = (32, 160), seed: int = 42) -> list[LoadSweepPoint]`
+- **Extensions (`extensions.py`)**:
+  - class `BurstyWorkloadConfig`(num_requests: int = 100, base_rate_rps: float = 4.0, burst_multiplier: float = 4.0, burst_duty_cycle: float = 0.25, mean_burst_duration_ms: float = 500.0, prompt_tokens_range: tuple[int, int] = (128, 768), output_tokens_range: tuple[int, int] = (32, 160), seed: int = 42)
+  - class `ChunkedPrefillConfig`(max_tokens_per_step: int = 1024, chunk_size_tokens: int = 256, max_prefill_tokens_per_step: int = 512, decode_priority: bool = True, prefill_fairness: str = 'fcfs')
+  - class `ChunkedPrefillStep`(decode_ids: list[str], prefill_chunks: list[tuple[str, int]], decode_tokens: int, prefill_tokens: int, remaining_budget: int)
+  - class `ChunkedPrefillScheduler` — methods: `__init__(self, config: ChunkedPrefillConfig | None = None) -> None; plan_step(self, active_prefills: Sequence[tuple[str, int]], active_decodes: Sequence[str]) -> ChunkedPrefillStep`
+  - class `DisaggregatedEngineConfig`(num_prefill_workers: int = 2, num_decode_workers: int = 2, prefill_config: BatchEngineConfig = field(default_factory=lambda: BatchEngineConfig(max_batch_size=8, max_tokens_per_step=2048, kv_cache_capacity_tokens=32768, base_step_overhead_ms=3.5, ms_per_prefill_token=0.07, ms_per_decode_token=0.45, kv_read_ms_per_1k_tokens=0.1, chunked_prefill=True)), decode_config: BatchEngineConfig = field(default_factory=lambda: BatchEngineConfig(max_batch_size=32, max_tokens_per_step=512, kv_cache_capacity_tokens=65536, base_step_overhead_ms=3.0, ms_per_prefill_token=0.08, ms_per_decode_token=0.35, kv_read_ms_per_1k_tokens=0.12, chunked_prefill=True)), kv_transfer_base_latency_ms: float = 2.0, kv_transfer_tokens_per_ms: float = 500.0, routing_policy: str = 'least_loaded')
+  - class `DisaggregatedSimulationResult`(total_requests: int, total_prompt_tokens: int, total_output_tokens: int, prefill_steps: int, decode_steps: int, makespan_ms: float, throughput_req_per_s: float, output_tokens_per_s: float, ... (+11 fields)) [to_dict]
+  - class `SLOAttainmentPoint`(arrival_rate_rps: float, throughput_req_per_s: float, output_tokens_per_s: float, ttft_p50_ms: float, ttft_p95_ms: float, ttft_p99_ms: float, tpot_p50_ms: float, tpot_p95_ms: float, ... (+8 fields)) [to_dict]
+  - class `SLOAttainmentCurve`(mode: str, ttft_slo_ms: float, tpot_slo_ms: float, target_attainment: float, goodput_rps: float, points: list[SLOAttainmentPoint]) [to_dict]
+  - `generate_bursty_poisson_workload(num_requests: int = 100, base_rate_rps: float = 4.0, burst_multiplier: float = 4.0, burst_duty_cycle: float = 0.25, mean_burst_duration_ms: float = 500.0, prompt_tokens_range: tuple[int, int] = (128, 768), output_tokens_range: tuple[int, int] = (32, 160), seed: int = 42) -> list[InferenceRequest]`
+  - `simulate_chunked_prefill(requests: Iterable[InferenceRequest], config: BatchEngineConfig | None = None, scheduler_config: ChunkedPrefillConfig | None = None, slo: SLOTargets | None = None) -> SimulationResult`
+  - `simulate_disaggregated_serving(requests: Iterable[InferenceRequest], config: DisaggregatedEngineConfig | None = None, slo: SLOTargets | None = None) -> DisaggregatedSimulationResult`
+  - `compute_slo_attainment_curve(arrival_rates_rps: Sequence[float], ttft_slo_ms: float = 250.0, tpot_slo_ms: float = 35.0, target_attainment: float = 0.95, num_requests: int = 80, mode: str = 'colocated', engine_config: BatchEngineConfig | None = None, scheduler_config: ChunkedPrefillConfig | None = None, disaggregated_config: DisaggregatedEngineConfig | None = None, bursty: bool = False, burst_multiplier: float = 4.0, burst_duty_cycle: float = 0.25, prompt_tokens_range: tuple[int, int] = (128, 768), output_tokens_range: tuple[int, int] = (32, 160), seed: int = 42) -> SLOAttainmentCurve`
+  - `run_benchmark(seed: int = 42) -> dict[str, object]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--disaggregated`, `--bursty`, `--attainment-curve`, `--requests` (default=80), `--rps` (default=6.0), `--sweep`, `--max-batch-size` (default=16), `--max-tokens-per-step` (default=1024), `--kv-capacity` (default=32768), `--no-chunked-prefill`, `--policy` (choices=('fcfs', 'priority', 'sjf'), default='fcfs'), `--ttft-p95-slo` (default=250.0), `--tpot-p95-slo` (default=35.0), `--e2e-p95-slo` (default=3000.0), `--seed` (default=42)
+
+#### `quant-tradeoff-lab` (`quant_tradeoff_lab`)
+- **Path / Import**: `packages/quant-tradeoff-lab/src` -> `import quant_tradeoff_lab` (re-exports both `core` & `extensions`; CLI: `python3 -m quant_tradeoff_lab.cli`)
+- **Core constants**: `BYTES_PER_GB`, `REFERENCE_PARAMS_B`, `DEFAULT_FORMATS`, `PRESET_MODELS`, `PRESET_HARDWARE`
+- **Core classes**:
+  - `QuantFormat`(name: str, weight_bits: float, group_size: int | None = None, scale_bits: float = 0.0, dequant_overhead_factor: float = 1.0, base_ppl_delta_pct: float = 0.0, outlier_sensitivity: float = 0.0, uses_fp8_tensor_cores: bool = False) — methods: `effective_bits_per_weight(self) -> float` [to_dict]
+  - `ModelSpec`(name: str, param_count_b: float, num_layers: int, hidden_size: int, num_kv_heads: int, head_dim: int, baseline_ppl: float, outlier_factor: float = 1.0) [to_dict]
+  - `HardwareSpec`(name: str, vram_gb: float, memory_bandwidth_gbps: float, fp16_tflops: float, fp8_tflops: float | None = None, usable_vram_fraction: float = 0.9) — methods: `usable_vram_gb(self) -> float` [to_dict]
+  - `WorkloadSpec`(batch_size: int = 1, context_length: int = 2048, kv_cache_bits: float = 16.0, max_ppl_increase_pct: float = 1.0) [to_dict]
+  - `TradeoffMetrics`(format_name: str, effective_bits_per_weight: float, weight_memory_gb: float, kv_cache_memory_gb: float, activation_overhead_gb: float, total_memory_gb: float, compression_ratio: float, fits_in_vram: bool, ... (+11 fields)) [to_dict]
+  - `SweepReport`(model: ModelSpec, hardware: HardwareSpec, workload: WorkloadSpec, results: tuple[TradeoffMetrics, ...], pareto_frontier: tuple[str, ...], recommended_format: str | None) [to_dict]
+- **Core functions**:
+  - `estimate_weight_memory_gb(model: ModelSpec, fmt: QuantFormat) -> float`
+  - `estimate_kv_cache_gb(model: ModelSpec, workload: WorkloadSpec) -> float`
+  - `estimate_activation_overhead_gb(model: ModelSpec, workload: WorkloadSpec) -> float`
+  - `estimate_perplexity_delta_pct(model: ModelSpec, fmt: QuantFormat) -> float`
+  - `evaluate_format(model: ModelSpec, hardware: HardwareSpec, workload: WorkloadSpec, fmt: QuantFormat, fp16_baseline_tps: float | None = None) -> TradeoffMetrics`
+  - `compute_pareto_frontier(results: Sequence[TradeoffMetrics]) -> tuple[str, ...]`
+  - `evaluate_sweep(model: ModelSpec, hardware: HardwareSpec, workload: WorkloadSpec, formats: Iterable[QuantFormat] | None = None) -> SweepReport`
+  - `max_feasible_batch_size(model: ModelSpec, hardware: HardwareSpec, fmt: QuantFormat, context_length: int = 2048, kv_cache_bits: float = 16.0) -> int`
+- **Extensions (`extensions.py`)**:
+  - class `LayerSensitivity`(layer_index: int, attention_sensitivity: float, ffn_sensitivity: float)
+  - class `LayerQuantAssignment`(layer_index: int, attention_format: QuantFormat, ffn_format: QuantFormat, attention_sensitivity: float = 1.0, ffn_sensitivity: float = 1.0)
+  - class `MixedPrecisionPlan`(name: str, layers: tuple[LayerQuantAssignment, ...], attention_param_fraction: float = 0.28, ffn_param_fraction: float = 0.72) — methods: `effective_bits_per_weight(self) -> float; attention_avg_bits(self) -> float; ffn_avg_bits(self) -> float; effective_dequant_overhead(self) -> float; fp8_compute_fraction(self) -> float`
+  - class `MixedPrecisionMetrics`(plan_name: str, effective_bits_per_weight: float, attention_avg_bits: float, ffn_avg_bits: float, fp8_compute_fraction: float, weight_memory_gb: float, kv_cache_memory_gb: float, activation_overhead_gb: float, ... (+15 fields)) [to_dict]
+  - class `RooflineCrossover`(config_name: str, weight_memory_gb: float, kv_per_request_gb: float, peak_tflops: float, ridge_arithmetic_intensity: float, current_batch_size: int, current_arithmetic_intensity: float, current_bottleneck: str, ... (+6 fields)) [to_dict]
+  - class `CandidateSummary`(name: str, kind: str, effective_bits_per_weight: float, total_memory_gb: float, effective_tok_per_s: float, ppl_delta_pct: float, fits_vram_budget: bool, within_ppl_budget: bool, ... (+2 fields)) [to_dict]
+  - class `AutoSelectResult`(model_name: str, hardware_name: str, objective: str, vram_budget_gb: float, max_ppl_increase_pct: float, selected_name: str | None, selected_kind: str | None, feasible: bool, ... (+5 fields)) [to_dict]
+  - `build_default_layer_sensitivities(model: ModelSpec) -> tuple[LayerSensitivity, ...]`
+  - `build_mixed_precision_plan(model: ModelSpec, *, name: str = 'MIXED_FP8_ATTN_INT4_FFN', attention_format: QuantFormat | None = None, ffn_format: QuantFormat | None = None, sensitive_edge_layers: int = 0, edge_format: QuantFormat | None = None, attention_param_fraction: float = 0.28, sensitivities: Sequence[LayerSensitivity] | None = None) -> MixedPrecisionPlan`
+  - `evaluate_mixed_precision(model: ModelSpec, hardware: HardwareSpec, workload: WorkloadSpec, plan: MixedPrecisionPlan, fp16_baseline_tps: float | None = None) -> MixedPrecisionMetrics`
+  - `compute_roofline_crossover(model: ModelSpec, hardware: HardwareSpec, config: QuantFormat | MixedPrecisionPlan, *, context_length: int = 2048, kv_cache_bits: float = 16.0, batch_size: int = 1) -> RooflineCrossover`
+  - `auto_select_quant_config(model: ModelSpec, hardware: HardwareSpec, workload: WorkloadSpec, *, candidate_formats: Iterable[QuantFormat] | None = None, include_mixed_precision: bool = True, vram_headroom_gb: float = 0.0, objective: str = 'throughput') -> AutoSelectResult`
+  - `run_benchmark(iterations: int = 10) -> dict[str, object]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-iterations` (default=10), `--auto-select`, `--objective` (choices=('throughput', 'quality', 'balanced'), default='throughput'), `--vram-headroom-gb` (default=0.0), `--model` (choices=sorted(PRESET_MODELS.keys()), default='llama-8b'), `--hardware` (choices=sorted(PRESET_HARDWARE.keys()), default='rtx-4090-24gb'), `--batch-size` (default=1), `--context-length` (default=2048), `--kv-cache-bits` (default=16.0), `--max-ppl-increase-pct` (default=1.0), `--formats` (choices=list(DEFAULT_FORMATS.keys()), default=list(DEFAULT_FORMATS.keys()))
+
+#### `routing-fallback-sim` (`routing_fallback_sim`)
+- **Path / Import**: `packages/routing-fallback-sim/src` -> `import routing_fallback_sim` (re-exports both `core` & `extensions`; CLI: `python3 -m routing_fallback_sim.cli`)
+- **Core constants**: `VALID_STRATEGIES`, `VALID_PRIORITIES`
+- **Core classes**:
+  - `CircuitState`
+  - `ModelTier`(name: str, cost_per_1k_tokens: float, base_latency_ms: float, latency_jitter_ms: float, quality_score: float, error_rate: float = 0.01, timeout_rate: float = 0.005, supported_capabilities: tuple[str, ...] = ()) — methods: `estimate_cost_usd(self, prompt_tokens: int, output_tokens: int) -> float`
+  - `FaultWindow`(tier_name: str, start_s: float, end_s: float, error_rate_override: float | None = None, timeout_rate_override: float | None = None, latency_multiplier: float = 1.0) — methods: `is_active(self, tier_name: str, timestamp_s: float) -> bool`
+  - `CircuitBreakerConfig`(failure_threshold: int = 3, failure_rate_threshold: float = 0.5, window_size: int = 10, recovery_timeout_s: float = 15.0, half_open_max_probes: int = 2)
+  - `CircuitBreaker` — methods: `__init__(self, config: CircuitBreakerConfig) -> None; allow_request(self, now_s: float) -> bool; record_success(self, now_s: float) -> None; record_failure(self, now_s: float) -> None; snapshot(self) -> dict[str, Any]`
+  - `RoutingRequest`(request_id: str, timestamp_s: float, prompt_tokens: int, expected_output_tokens: int, latency_slo_ms: float, min_quality: float = 0.0, max_cost_usd: float | None = None, required_capabilities: tuple[str, ...] = (), ... (+1 fields))
+  - `RoutingPolicy`(strategy: str = 'slo_balanced', max_cascade_attempts: int = 3, enforce_slo_on_attempt: bool = True, trip_breaker_on_slo_breach: bool = True, circuit_breaker: CircuitBreakerConfig = field(default_factory=CircuitBreakerConfig))
+  - `AttemptRecord`(tier_name: str, status: str, latency_ms: float, cost_usd: float, quality_score: float, circuit_state_before: str, circuit_state_after: str)
+  - `RoutingOutcome`(request_id: str, succeeded: bool, served_by: str | None, total_latency_ms: float, total_cost_usd: float, quality_score: float, slo_met: bool, fallback_depth: int, ... (+1 fields))
+  - `SimulationSummary`(strategy: str, seed: int, total_requests: int, succeeded_requests: int, failed_requests: int, success_rate: float, slo_met_rate: float, fallback_rate: float, ... (+8 fields)) [to_dict]
+  - `ModelRouterSimulator` — methods: `__init__(self, tiers: list[ModelTier], policy: RoutingPolicy | None = None, fault_windows: list[FaultWindow] | None = None, seed: int = 42) -> None; get_breaker_state(self, tier_name: str) -> CircuitState; rank_candidates(self, request: RoutingRequest) -> list[ModelTier]; route_request(self, request: RoutingRequest) -> RoutingOutcome; run(self, requests: list[RoutingRequest]) -> SimulationSummary`
+- **Core functions**:
+  - `build_demo_scenario(num_requests: int = 60, strategy: str = 'slo_balanced', seed: int = 42) -> tuple[list[ModelTier], RoutingPolicy, list[FaultWindow], list[RoutingRequest]]`
+- **Extensions (`extensions.py`)**:
+  - class `EwmaBreakerConfig`(alpha: float = 0.25, error_rate_threshold: float = 0.25, latency_threshold_ms: float = 800.0, min_samples: int = 4, consecutive_failure_threshold: int = 5, recovery_timeout_s: float = 15.0, half_open_max_probes: int = 2, half_open_decay_reset: float = 0.5)
+  - class `EwmaCircuitBreaker` — methods: `__init__(self, config: EwmaBreakerConfig | None = None) -> None; allow_request(self, now_s: float) -> bool; record_outcome(self, now_s: float, *, latency_ms: float, failed: bool) -> None; snapshot(self) -> dict[str, Any]`
+  - class `HedgePolicy`(enabled: bool = True, hedge_delay_ms: float = 150.0, max_hedges: int = 1, hedge_budget_ratio: float = 0.25, min_remaining_slo_ms: float = 20.0, allow_same_tier_hedge: bool = False)
+  - class `HedgeRecord`(request_id: str, primary_tier: str, hedge_tier: str, primary_latency_ms: float, hedge_started_at_ms: float, hedge_finish_ms: float, winner: str, latency_saved_ms: float, ... (+1 fields))
+  - class `ShadowMirrorConfig`(target_tier: str, sample_rate: float = 0.25, mirror_on_primary_failure: bool = False, max_shadow_cost_usd: float | None = None)
+  - class `ShadowMirrorRecord`(request_id: str, primary_tier: str | None, shadow_tier: str, shadow_status: str, shadow_latency_ms: float, shadow_cost_usd: float, shadow_quality_score: float, latency_delta_ms: float, ... (+1 fields))
+  - class `ShadowTrafficReport`(target_tier: str, total_mirrored: int, shadow_successes: int, shadow_failures: int, shadow_skipped: int, total_shadow_cost_usd: float, avg_latency_delta_ms: float, avg_quality_delta: float, ... (+2 fields)) [to_dict]
+  - class `ResilientSimulationSummary`(strategy: str, seed: int, total_requests: int, succeeded_requests: int, failed_requests: int, success_rate: float, slo_met_rate: float, fallback_rate: float, ... (+11 fields)) [to_dict]
+  - class `ResilientRouterSimulator` — methods: `__init__(self, tiers: list[ModelTier], policy: RoutingPolicy | None = None, fault_windows: list[FaultWindow] | None = None, ewma_config: EwmaBreakerConfig | None = None, hedge_policy: HedgePolicy | None = None, shadow_config: ShadowMirrorConfig | None = None, seed: int = 42) -> None; get_breaker(self, tier_name: str) -> EwmaCircuitBreaker; route_request(self, request: RoutingRequest) -> RoutingOutcome; run(self, requests: list[RoutingRequest]) -> ResilientSimulationSummary`
+  - `run_benchmark(num_requests: int = 800, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--strategy` (choices=VALID_STRATEGIES, default='slo_balanced'), `--requests` (default=60), `--seed` (default=42), `--compare-strategies`, `--include-outcomes`
+
+#### `serving-cost-model` (`serving_cost_model`)
+- **Path / Import**: `packages/serving-cost-model/src` -> `import serving_cost_model` (re-exports both `core` & `extensions`; CLI: `python3 -m serving_cost_model.cli`)
+- **Core constants**: `SECONDS_PER_HOUR`
+- **Core classes**:
+  - `GpuClusterSpec`(gpu_type: str, gpus_per_replica: int, hourly_gpu_cost_usd: float, decode_tokens_per_sec_per_replica: float, prefill_tokens_per_sec_per_replica: float, fixed_overhead_usd_per_hour: float = 0.0, cold_start_seconds: float = 60.0) — methods: `replica_hourly_cost_usd(self) -> float`
+  - `TrafficProfile`(avg_requests_per_sec: float, peak_to_avg_ratio: float, avg_input_tokens: float, avg_output_tokens: float, target_utilization: float = 0.7, min_replicas: int = 1, headroom_buffer_ratio: float = 0.15, autoscale_efficiency: float = 0.65, ... (+1 fields))
+  - `PricingComparison`(api_input_usd_per_1m: float, api_output_usd_per_1m: float, selling_price_usd_per_1m_blended: float | None = None)
+  - `AutoscalingAnalysis`(raw_avg_replica_demand: float, raw_peak_replica_demand: float, min_replicas_for_avg: int, replicas_for_peak_slo: int, recommended_peak_replicas: int, effective_avg_replicas: float, avg_gpu_utilization: float, peak_gpu_utilization: float, ... (+2 fields)) [to_dict]
+  - `UnitEconomicsReport`(gpu_type: str, replica_hourly_cost_usd: float, monthly_input_tokens: float, monthly_output_tokens: float, monthly_total_tokens: float, monthly_self_hosted_cost_usd: float, cost_per_1m_input_tokens_usd: float | None, cost_per_1m_output_tokens_usd: float | None, ... (+9 fields)) [to_dict]
+- **Core functions**:
+  - `find_break_even_rps(cluster: GpuClusterSpec, traffic: TrafficProfile, pricing: PricingComparison, max_search_rps: float = 1000000.0) -> float | None`
+  - `calculate_unit_economics(cluster: GpuClusterSpec, traffic: TrafficProfile, pricing: PricingComparison | None = None) -> UnitEconomicsReport`
+  - `sweep_traffic_levels(cluster: GpuClusterSpec, base_traffic: TrafficProfile, rps_values: list[float], pricing: PricingComparison | None = None) -> list[dict[str, Any]]`
+  - `compare_clusters(clusters: list[GpuClusterSpec], traffic: TrafficProfile, pricing: PricingComparison | None = None) -> list[dict[str, Any]]`
+  - `default_demo_scenario() -> tuple[GpuClusterSpec, TrafficProfile, PricingComparison]`
+- **Extensions (`extensions.py`)**:
+  - class `HourlySimulationPoint`(hour: int, rps: float, raw_replica_demand: float, active_replicas: int, gpu_utilization: float, hourly_cost_usd: float, hourly_tokens: float, cost_per_1m_tokens_usd: float | None, ... (+1 fields)) [to_dict]
+  - class `DiurnalSimulationReport`(hours: tuple[HourlySimulationPoint, ...], daily_cost_usd: float, monthly_projected_cost_usd: float, daily_total_tokens: float, blended_cost_per_1m_tokens_usd: float | None, avg_active_replicas: float, peak_active_replicas: int, min_active_replicas: int, ... (+4 fields)) [to_dict]
+  - class `CapacityPricingTier`(reserved_discount: float = 0.4, spot_discount: float = 0.65, spot_interruption_overhead: float = 0.12, spot_fallback_on_demand_share: float = 0.1) — methods: `reserved_hourly_gpu_cost(self, on_demand_hourly_gpu_cost: float) -> float; spot_effective_hourly_gpu_cost(self, on_demand_hourly_gpu_cost: float) -> float`
+  - class `FrontierPoint`(avg_requests_per_sec: float, monthly_total_tokens: float, reserved_monthly_cost_usd: float, spot_monthly_cost_usd: float, serverless_monthly_cost_usd: float, reserved_cost_per_1m_usd: float | None, spot_cost_per_1m_usd: float | None, serverless_cost_per_1m_usd: float | None, ... (+1 fields)) [to_dict]
+  - class `BreakEvenFrontierReport`(points: tuple[FrontierPoint, ...], serverless_to_spot_break_even_rps: float | None, serverless_to_reserved_break_even_rps: float | None, spot_to_reserved_break_even_rps: float | None, dominant_tiers: tuple[str, ...]) [to_dict]
+  - class `PrefixCacheSensitivityPoint`(hit_rate: float, effective_prefill_tokens_per_req: float, prefill_compute_reduction_pct: float, effective_avg_replicas: float, monthly_self_hosted_cost_usd: float, cost_per_1m_input_tokens_usd: float | None, cost_per_1m_output_tokens_usd: float | None, cost_per_1m_blended_tokens_usd: float | None, ... (+2 fields)) [to_dict]
+  - class `PrefixCacheSensitivityReport`(baseline_blended_cost_per_1m_usd: float | None, prefill_compute_discount: float, kv_cache_overhead_ratio: float, points: tuple[PrefixCacheSensitivityPoint, ...], max_blended_cost_reduction_pct: float) [to_dict]
+  - `build_diurnal_curve(peak_hour: int = 14, trough_to_peak_ratio: float = 0.3, secondary_peak_hour: int | None = 20, secondary_weight: float = 0.2) -> tuple[float, ...]`
+  - `simulate_diurnal_24h(cluster: GpuClusterSpec, traffic: TrafficProfile, hourly_multipliers: Sequence[float] | None = None, scale_down_lag_hours: int = 1, prefix_cache_hit_rate: float = 0.0, prefix_cache_compute_discount: float = 0.9) -> DiurnalSimulationReport`
+  - `compute_break_even_frontier(cluster: GpuClusterSpec, traffic: TrafficProfile, pricing: PricingComparison, rps_grid: Sequence[float] | None = None, tier_config: CapacityPricingTier | None = None, max_search_rps: float = 1000000.0) -> BreakEvenFrontierReport`
+  - `analyze_prefix_cache_sensitivity(cluster: GpuClusterSpec, traffic: TrafficProfile, hit_rates: Sequence[float] = (0.0, 0.25, 0.5, 0.75, 0.9), prefill_compute_discount: float = 0.9, kv_cache_overhead_ratio: float = 0.0, pricing: PricingComparison | None = None) -> PrefixCacheSensitivityReport`
+  - `run_benchmark(scenarios: int = 40) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--gpu-type` (default='H100-80GB'), `--gpus-per-replica` (default=4), `--hourly-gpu-cost` (default=3.2), `--decode-tps` (default=1800.0), `--prefill-tps` (default=14000.0), `--fixed-overhead-hourly` (default=1.5), `--cold-start-sec` (default=90.0), `--avg-rps` (default=12.0), `--peak-to-avg` (default=2.5), `--input-tokens` (default=1200.0), `--output-tokens` (default=300.0), `--target-utilization` (default=0.7), `--min-replicas` (default=2), `--headroom-buffer` (default=0.15), `--autoscale-efficiency` (default=0.65), `--api-input-per-1m` (default=1.5), `--api-output-per-1m` (default=4.5), `--selling-price-per-1m`, `--sweep`, `--diurnal`, `--scale-down-lag` (default=1), `--frontier`, `--prefix-cache`, `--bench`, `--bench-scenarios` (default=40)
+
+### 5. `products/trustplane` — Policy-as-Code AI Firewall & Regulated Audit Vault
+
+#### `prompt-inject-shield` (`prompt_inject_shield`)
+- **Path / Import**: `packages/prompt-inject-shield/src` -> `import prompt_inject_shield` (re-exports both `core` & `extensions`; CLI: `python3 -m prompt_inject_shield.cli`)
+- **Core classes**:
+  - `ScanPolicy`(block_threshold: float = 60.0, warn_threshold: float = 25.0, max_input_chars: int = 200000, inspect_base64: bool = True, custom_delimiters: tuple[str, ...] = ()) [to_dict]
+  - `NormalizationReport`(normalized_text: str, zero_width_removed: int, bidi_controls_removed: int, unicode_tags_removed: int, unicode_tag_payload: str, homoglyphs_folded: int) — methods: `has_obfuscation(self) -> bool` [to_dict]
+  - `Finding`(rule_id: str, category: str, severity: str, message: str, matched_text: str, start: int, end: int, source_layer: str = 'raw') [to_dict]
+  - `DataSegment`(source: str, content: str, trust: str = 'untrusted') [to_dict]
+  - `PromptEnvelope`(system_instructions: str, segments: tuple[DataSegment, ...] = (), delimiter_tokens: tuple[str, ...] = ())
+  - `ScanReport`(source: str, verdict: str, risk_score: float, categories: tuple[str, ...], findings: tuple[Finding, ...], normalization: NormalizationReport, char_length: int, truncated: bool = False) [to_dict]
+  - `EnvelopeScanReport`(overall_verdict: str, max_risk_score: float, segment_reports: tuple[ScanReport, ...], policy: ScanPolicy) [to_dict]
+  - `IsolatedSegment`(source: str, nonce: str, wrapped_text: str, escaped_markers: int) [to_dict]
+- **Core functions**:
+  - `normalize_text(text: str) -> NormalizationReport`
+  - `scan_text(text: str, *, source: str = 'untrusted_input', policy: ScanPolicy | None = None) -> ScanReport`
+  - `scan_envelope(envelope: PromptEnvelope, *, policy: ScanPolicy | None = None) -> EnvelopeScanReport`
+  - `isolate_untrusted_data(content: str, *, source: str = 'untrusted_input', nonce: str | None = None) -> IsolatedSegment`
+- **Extensions (`extensions.py`)**:
+  - class `DecodedLayer`(depth: int, transform: str, text: str, parent_layer: str, artifacts_count: int = 0) [to_dict]
+  - class `MarkdownImageExfil`(alt_text: str, raw_url: str, decoded_url: str, scheme: str, host: str, query_keys: tuple[str, ...], suspicious_params: tuple[str, ...], decoded_param_payloads: tuple[str, ...], ... (+4 fields)) [to_dict]
+  - class `MultiLayerDecodeResult`(original_text: str, canonical_text: str, layers: tuple[DecodedLayer, ...], markdown_images: tuple[MarkdownImageExfil, ...], total_zero_width_removed: int, total_homoglyphs_folded: int, total_bidi_removed: int, total_unicode_tags_removed: int, ... (+2 fields)) [to_dict]
+  - class `MultiLayerDecoder` — methods: `__init__(self, *, max_depth: int = 4, max_decoded_chars: int = 100000) -> None; decode(self, text: str) -> MultiLayerDecodeResult`
+  - class `PolicyRule`(rule_id: str, action: str, pattern: str | None = None, domains: tuple[str, ...] = (), sources: tuple[str, ...] = (), categories: tuple[str, ...] = (), suppress_rule_ids: tuple[str, ...] = (), severity: str = 'high', ... (+3 fields)) — methods: `from_dict(cls, data: dict[str, Any]) -> PolicyRule` [from_dict, to_dict]
+  - class `PolicyRuleset`(name: str = 'default', rules: tuple[PolicyRule, ...] = (), base_policy: ScanPolicy = field(default_factory=ScanPolicy), allow_domains: tuple[str, ...] = (), block_domains: tuple[str, ...] = (), default_precedence: str = 'block_overrides_allow', max_decode_depth: int = 4) — methods: `from_dict(cls, data: dict[str, Any]) -> PolicyRuleset` [from_dict, to_dict]
+  - class `PolicyEvaluation`(source: str, verdict: str, risk_score: float, base_report: ScanReport, decode_result: MultiLayerDecodeResult, findings: tuple[Finding, ...], matched_block_rules: tuple[str, ...], matched_allow_rules: tuple[str, ...], ... (+3 fields)) [to_dict]
+  - `evaluate_with_ruleset(text: str, *, source: str = 'untrusted_input', ruleset: PolicyRuleset | None = None) -> PolicyEvaluation`
+  - `run_benchmark(iterations: int = 200) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-iterations` (default=200), `--text`, `--file`, `--ruleset`, `--source` (default='cli_input'), `--block-threshold` (default=60.0), `--warn-threshold` (default=25.0), `--delimiter` (default=[]), `--isolate`, `--fail-on-block`
+- **Quirks / Notes**: CLI supports stdin input
+
+#### `pii-redaction-gate` (`pii_redaction_gate`)
+- **Path / Import**: `packages/pii-redaction-gate/src` -> `import pii_redaction_gate` (re-exports both `core` & `extensions`; CLI: `python3 -m pii_redaction_gate.cli`)
+- **Core classes**:
+  - `PiiType`
+  - `GateDecision`
+  - `GatePolicy`(secret_salt: str = 'pii-redaction-gate-default-salt', enabled_types: tuple[PiiType, ...] = (PiiType.EMAIL, PiiType.SSN, PiiType.CREDIT_CARD, PiiType.PHONE, PiiType.API_KEY, PiiType.IBAN, PiiType.JWT), mode: Literal['pseudonymize', 'mask'] = 'pseudonymize', block_on_types: tuple[PiiType, ...] = (), token_length: int = 10, min_labeled_secret_entropy: float = 3.2)
+  - `PiiMatch`(pii_type: PiiType, start: int, end: int, value: str, token: str, rule: str, confidence: float = 1.0) [to_dict]
+  - `PseudonymVault`(token_to_value: dict[str, str] = field(default_factory=dict), token_to_type: dict[str, str] = field(default_factory=dict)) — methods: `register(self, token: str, pii_type: PiiType, original_value: str) -> None; lookup(self, token: str) -> str | None; from_dict(cls, data: dict[str, Any]) -> PseudonymVault` [from_dict, to_dict]
+  - `GateReport`(decision: GateDecision, original_length: int, redacted_text: str, matches: tuple[PiiMatch, ...], counts_by_type: dict[str, int], blocked_types: tuple[str, ...]) [to_dict]
+  - `PiiRedactionGate` — methods: `__init__(self, policy: GatePolicy | None = None) -> None; make_token(self, pii_type: PiiType, raw_value: str) -> str; detect(self, text: str) -> list[PiiMatch]; redact(self, text: str, vault: PseudonymVault | None = None) -> tuple[GateReport, PseudonymVault]; restore(self, redacted_text: str, vault: PseudonymVault, *, strict: bool = False) -> str`
+- **Core functions**:
+  - `luhn_check(digits: str) -> bool`
+  - `shannon_entropy(value: str) -> float`
+  - `iban_check(value: str) -> bool`
+  - `is_valid_jwt(token: str) -> bool`
+  - `card_network(digits: str) -> str | None`
+- **Extensions (`extensions.py`)**:
+  - class `VaultIntegrityError`
+  - class `VaultEntry`(token: str, pii_type: PiiType, original: str, key_id: str, entry_mac: str)
+  - class `RehydrationPolicy`(allowed_types: tuple[PiiType, ...] | None = None, deny_types: tuple[PiiType, ...] = (), strict: bool = False, verify_integrity: bool = True, allow_nested_tokens: bool = False)
+  - class `RehydrationReport`(text: str, restored_count: int, skipped_by_policy_count: int, unknown_tokens: tuple[str, ...], verified_tokens: int, denied_types: tuple[str, ...]) [to_dict]
+  - class `HmacPseudonymVault` — methods: `__init__(self, secret_key: str, *, key_id: str = 'v1', token_length: int = 10) -> None; derive_token(self, pii_type: PiiType, raw_value: str) -> str; register(self, pii_type: PiiType, original_value: str) -> VaultEntry; get(self, token: str) -> VaultEntry | None; verify_entry(self, entry: VaultEntry) -> bool; ... (+4)` [from_dict, to_dict]
+  - `safe_rehydrate(redacted_text: str, vault: HmacPseudonymVault, policy: RehydrationPolicy | None = None) -> RehydrationReport`
+  - `run_benchmark(iterations: int = 100, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-iterations` (default=100), `--bench-seed` (default=42), `--text` (required), `--salt` (default='pii-redaction-gate-default-salt'), `--mode` (choices=('pseudonymize', 'mask'), default='pseudonymize'), `--block-types` (default=''), `--include-vault`, `--text` (required), `--salt` (default='pii-redaction-gate-default-salt'), `--text` (required), `--vault-json` (required), `--strict`
+- **Quirks / Notes**: CLI subcommands: `redact, scan, restore`; Exceptions: `VaultIntegrityError`
+
+#### `model-card-auditor` (`model_card_auditor`)
+- **Path / Import**: `packages/model-card-auditor/src` -> `import model_card_auditor` (re-exports both `core` & `extensions`; CLI: `python3 -m model_card_auditor.cli`)
+- **Core constants**: `VALID_RISK_TIERS`, `VALID_AUTONOMY_LEVELS`, `VALID_URI_SCHEMES`
+- **Core classes**:
+  - `AuditFinding`(code: str, severity: str, field_path: str, message: str) [to_dict]
+  - `AuditPolicy`(expiry_warning_days: int = 30, max_cadence_days_by_tier: dict[str, int] = field(default_factory=lambda: {'low': 730, 'medium': 365, 'high': 180, 'critical': 90}), min_signoffs_by_tier: dict[str, int] = field(default_factory=lambda: {'low': 1, 'medium': 1, 'high': 2, 'critical': 2}), required_roles_by_tier: dict[str, tuple[str, ...]] = field(default_factory=lambda: {'low': ('model_owner',), 'medium': ('model_owner',), 'high': ('model_owner', 'risk_officer'), 'critical': ('model_owner', 'risk_officer', 'security_reviewer')}), require_artifact_hash_tiers: frozenset[str] = frozenset({'high', 'critical'}), disallow_autonomous_tiers: frozenset[str] = frozenset({'high', 'critical'}), enforce_separation_of_duties_tiers: frozenset[str] = frozenset({'high', 'critical'}))
+  - `AuditReport`(model_id: str, version: str, risk_tier: str, status: str, passed: bool, compliance_score: int, days_until_expiry: int | None, reference_date: str, ... (+1 fields)) [to_dict, to_json]
+  - `RegistryAuditSummary`(reference_date: str, total_cards: int, passed_cards: int, failed_cards: int, warning_cards: int, duplicate_registrations: list[str], reports: list[AuditReport]) [to_dict, to_json]
+- **Core functions**:
+  - `audit_model_card(card: dict[str, Any], *, reference_date: date | str | None = None, policy: AuditPolicy | None = None) -> AuditReport`
+  - `audit_registry(cards: list[dict[str, Any]], *, reference_date: date | str | None = None, policy: AuditPolicy | None = None) -> RegistryAuditSummary`
+  - `sample_model_cards() -> list[dict[str, Any]]`
+- **Extensions (`extensions.py`)**:
+  - class `ControlCheckResult`(framework: str, control_id: str, title: str, status: str, severity: str, evidence_fields: tuple[str, ...], finding_codes: tuple[str, ...], rationale: str) [to_dict]
+  - class `ControlMappingReport`(model_id: str, version: str, risk_tier: str, reference_date: str, eu_ai_act_risk_category: str, overall_compliant: bool, controls_passed: int, controls_failed: int, ... (+3 fields)) [to_dict, to_json]
+  - class `StalenessPolicy`(critical_expiry_days: int = 7, warning_expiry_days: int = 30, notice_expiry_days: int = 60, escalate_overdue_after_days: int = 14, max_signoff_age_days_by_tier: dict[str, int] = field(default_factory=lambda: {'low': 730, 'medium': 365, 'high': 180, 'critical': 90}))
+  - class `StalenessAlert`(alert_id: str, model_id: str, version: str, risk_tier: str, alert_type: str, severity: str, days_until_expiry: int | None, days_overdue: int, ... (+4 fields)) [to_dict]
+  - class `StalenessDigest`(reference_date: str, total_cards_scanned: int, total_alerts: int, critical_alerts: int, warning_alerts: int, notice_alerts: int, escalations_required: int, alerts: list[StalenessAlert]) [to_dict, to_json]
+  - `classify_eu_ai_act_risk(card: dict[str, Any]) -> str`
+  - `evaluate_regulatory_controls(card: dict[str, Any], *, audit_report: AuditReport | None = None, reference_date: date | str | None = None, policy: AuditPolicy | None = None) -> ControlMappingReport`
+  - `evaluate_staleness_alerts(card: dict[str, Any], *, reference_date: date | str | None = None, staleness_policy: StalenessPolicy | None = None) -> list[StalenessAlert]`
+  - `generate_staleness_digest(cards: list[dict[str, Any]], *, reference_date: date | str | None = None, staleness_policy: StalenessPolicy | None = None) -> StalenessDigest`
+  - `build_signed_attestation(card: dict[str, Any], *, signing_key: str | bytes, issuer: str = 'urn:mca:issuer:model-card-auditor', key_id: str = 'default', reference_date: date | str | None = None, policy: AuditPolicy | None = None, staleness_policy: StalenessPolicy | None = None) -> dict[str, Any]`
+  - `verify_signed_attestation(attestation: dict[str, Any], *, signing_key: str | bytes) -> tuple[bool, str]`
+  - `run_benchmark(card_count: int = 100, *, reference_date: date | str = '2026-06-01', signing_key: str = 'bench-deterministic-key-v1') -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-cards` (default=100), `--input`, `--reference-date`, `--controls`, `--alerts`, `--attest-key`, `--strict`
+
+#### `policy-as-tests` (`policy_as_tests`)
+- **Path / Import**: `packages/policy-as-tests/src` -> `import policy_as_tests` (re-exports both `core` & `extensions`; CLI: `python3 -m policy_as_tests.cli`)
+- **Core constants**: `VALID_SEVERITIES`, `VALID_OPERATORS`, `VALID_MATCH_MODES`
+- **Core classes**:
+  - `Severity`
+  - `Operator`
+  - `Condition`(field: str, operator: str, expected: Any = None, description: str = '')
+  - `Waiver`(waiver_id: str, rule_id: str, approver: str, reason: str, expires_at: str, scope_release_id: str | None = None)
+  - `PolicyRule`(rule_id: str, title: str, control_ref: str, severity: str, conditions: tuple[Condition, ...], match_mode: str = 'all', remediation: str = '', tags: tuple[str, ...] = (), ... (+1 fields))
+  - `PolicySuite`(suite_id: str, version: str, rules: tuple[PolicyRule, ...], fail_on_severities: tuple[str, ...] = (Severity.BLOCKER.value, Severity.HIGH.value), description: str = '')
+  - `ConditionEvaluation`(field: str, operator: str, expected: Any, actual: Any, found: bool, passed: bool, message: str) [to_dict]
+  - `RuleEvaluation`(rule_id: str, title: str, control_ref: str, severity: str, status: str, blocking: bool, condition_results: tuple[ConditionEvaluation, ...], waiver_id: str | None = None, ... (+1 fields)) [to_dict]
+  - `GateReport`(suite_id: str, suite_version: str, release_id: str, evaluated_at: str, passed: bool, exit_code: int, summary: dict[str, int], severity_breakdown: dict[str, dict[str, int]], ... (+3 fields)) [to_dict, to_json]
+  - `PolicyEngine` — methods: `__init__(self, suite: PolicySuite) -> None; evaluate(self, payload: Mapping[str, Any], *, release_id: str = 'unassigned', waivers: Sequence[Waiver] = (), evaluated_at: str | None = None) -> GateReport`
+- **Core functions**:
+  - `resolve_field(payload: Mapping[str, Any], path: str) -> tuple[bool, Any]`
+  - `evaluate_condition(payload: Mapping[str, Any], condition: Condition) -> ConditionEvaluation`
+  - `is_waiver_active(waiver: Waiver, evaluation_time: str, release_id: str | None = None) -> tuple[bool, str]`
+  - `load_suite_from_dict(data: Mapping[str, Any]) -> PolicySuite`
+  - `load_suite_from_json(path: str | Path) -> PolicySuite`
+  - `load_waivers_from_dict(items: Sequence[Mapping[str, Any]]) -> tuple[Waiver, ...]`
+  - `build_demo_suite() -> PolicySuite`
+  - `build_demo_payload(*, failing: bool = False) -> dict[str, Any]`
+  - `build_demo_waivers() -> tuple[Waiver, ...]`
+- **Extensions (`extensions.py`)**:
+  - class `AllOf`(children: tuple[RuleExpr, ...])
+  - class `AnyOf`(children: tuple[RuleExpr, ...])
+  - class `NotExpr`(child: RuleExpr)
+  - class `ExpressionEvaluation`(kind: str, passed: bool, message: str, condition_evaluation: ConditionEvaluation | None = None, children: tuple[ExpressionEvaluation, ...] = ()) — methods: `flatten_conditions(self) -> tuple[ConditionEvaluation, ...]` [to_dict]
+  - class `DeclarativeRule`(rule_id: str, title: str, control_ref: str, severity: str, expression: RuleExpr, remediation: str = '', tags: tuple[str, ...] = (), enabled: bool = True)
+  - class `DeclarativePolicyEvaluator` — methods: `__init__(self, suite_id: str, version: str, rules: Sequence[DeclarativeRule], *, fail_on_severities: Sequence[str] = (Severity.BLOCKER.value, Severity.HIGH.value), max_depth: int = DEFAULT_MAX_EXPR_DEPTH) -> None; evaluate(self, payload: Mapping[str, Any], *, release_id: str = 'unassigned', waivers: Sequence[Waiver] = (), evaluated_at: str | None = None) -> GateReport`
+  - class `WaiverAuditEntry`(waiver_id: str, rule_id: str, approver: str, reason: str, expires_at: str, scope_release_id: str | None, status: str, seconds_remaining: float, ... (+1 fields)) [to_dict]
+  - class `WaiverExpiryReport`(evaluated_at: str, release_id: str | None, warning_window_days: float, total: int, active_count: int, expiring_soon_count: int, expired_count: int, scope_mismatch_count: int, ... (+1 fields)) — methods: `has_expired(self) -> bool; has_expiring_soon(self) -> bool` [to_dict, to_json]
+  - class `WaiverExpiryTracker` — methods: `__init__(self, waivers: Sequence[Waiver] = (), *, warning_window_days: float = 14.0) -> None; audit(self, evaluated_at: str, *, release_id: str | None = None) -> WaiverExpiryReport; expiring_within(self, evaluated_at: str, days: float, *, release_id: str | None = None) -> tuple[WaiverAuditEntry, ...]; active_waivers(self, evaluated_at: str, *, release_id: str | None = None) -> tuple[Waiver, ...]; expired_waivers(self, evaluated_at: str, *, release_id: str | None = None) -> tuple[Waiver, ...]`
+  - `parse_expression(raw: Mapping[str, Any], *, max_depth: int = DEFAULT_MAX_EXPR_DEPTH, _depth: int = 0) -> RuleExpr`
+  - `evaluate_expression(payload: Mapping[str, Any], expr: RuleExpr, *, max_depth: int = DEFAULT_MAX_EXPR_DEPTH, _depth: int = 0) -> ExpressionEvaluation`
+  - `load_declarative_rules(raw_rules: Sequence[Mapping[str, Any]]) -> tuple[DeclarativeRule, ...]`
+  - `export_sarif(report: GateReport, *, tool_name: str = 'policy-as-tests', tool_version: str = '0.1.0', artifact_uri: str = 'release-evidence.json', include_passed: bool = False, include_waived: bool = True) -> dict[str, Any]`
+  - `export_sarif_json(report: GateReport, *, indent: int = 2, tool_name: str = 'policy-as-tests', tool_version: str = '0.1.0', artifact_uri: str = 'release-evidence.json', include_passed: bool = False, include_waived: bool = True) -> str`
+  - `run_benchmark(*, num_rules: int = 50, num_payloads: int = 20, num_waivers: int = 25) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--failing`, `--sarif`, `--release-id` (default='rel-demo-001'), `--evaluated-at`, `--policy` (required), `--input` (required), `--waivers`, `--release-id` (default='unassigned'), `--evaluated-at`, `--sarif`
+- **Quirks / Notes**: CLI subcommands: `evaluate`
+
+#### `incident-runbook-gen` (`incident_runbook_gen`)
+- **Path / Import**: `packages/incident-runbook-gen/src` -> `import incident_runbook_gen` (re-exports both `core` & `extensions`; CLI: `python3 -m incident_runbook_gen.cli`)
+- **Core constants**: `VALID_ENVIRONMENTS`
+- **Core classes**:
+  - `SeverityLevel`
+  - `FailureMode`
+  - `RollbackStrategy`
+  - `IncidentSignal`(incident_id: str, title: str, model_id: str, environment: str, failure_mode: FailureMode, affected_user_pct: float, error_rate_pct: float, p99_latency_ms: float, ... (+6 fields))
+  - `SeverityAssessment`(severity: SeverityLevel, risk_score: float, sla_ack_minutes: int, sla_mitigate_minutes: int, contributing_factors: list[str] = field(default_factory=list)) [to_dict]
+  - `RollbackStep`(order: int, action: str, owner_role: str, verification_check: str, estimated_minutes: int) [to_dict]
+  - `EscalationContact`(tier: int, role: str, notify_within_minutes: int, channel: str, reason: str) [to_dict]
+  - `IncidentPacket`(packet_id: str, incident_id: str, title: str, model_id: str, environment: str, failure_mode: str, detected_at: str, assessment: SeverityAssessment, ... (+5 fields)) — methods: `to_markdown(self) -> str` [to_dict, to_json]
+- **Core functions**:
+  - `incident_from_dict(payload: dict[str, Any]) -> IncidentSignal`
+  - `classify_severity(signal: IncidentSignal) -> SeverityAssessment`
+  - `select_rollback_strategy(signal: IncidentSignal, assessment: SeverityAssessment) -> RollbackStrategy`
+  - `build_rollback_steps(signal: IncidentSignal, assessment: SeverityAssessment, strategy: RollbackStrategy) -> list[RollbackStep]`
+  - `build_escalation_chain(signal: IncidentSignal, assessment: SeverityAssessment) -> list[EscalationContact]`
+  - `generate_incident_packet(signal: IncidentSignal) -> IncidentPacket`
+- **Extensions (`extensions.py`)**:
+  - class `TimelinePhase`
+  - class `TimelineEvent`(phase: TimelinePhase, timestamp: str, actor: str, note: str = '') [to_dict]
+  - class `MTTRMetrics`(incident_id: str, mtta_minutes: float | None, mttc_minutes: float | None, mttr_minutes: float | None, total_duration_minutes: float, sla_ack_breached: bool | None, sla_mitigate_breached: bool | None, phase_durations_minutes: dict[str, float], ... (+1 fields)) [to_dict]
+  - class `MTTRTimelineTracker` — methods: `__init__(self, incident_id: str, assessment: SeverityAssessment | None = None, detected_at: str | None = None, detector: str = 'monitoring-alert') -> None; events(self) -> list[TimelineEvent]; record(self, phase: TimelinePhase | str, timestamp: str, actor: str, note: str = '') -> TimelineEvent; compute_metrics(self) -> MTTRMetrics` [to_dict]
+  - class `CommandRiskLevel`
+  - class `CommandSafetyFinding`(rule_id: str, risk: CommandRiskLevel, reason: str, matched_pattern: str) [to_dict]
+  - class `CommandSafetyReport`(command: str, environment: str, risk_level: CommandRiskLevel, approved: bool, requires_dual_control: bool, findings: list[CommandSafetyFinding] = field(default_factory=list)) [to_dict]
+  - class `WhyStep`(depth: int, question: str, answer: str, evidence_ref: str) [to_dict]
+  - class `ActionItem`(priority: str, owner_role: str, action: str, category: str, due_days: int) [to_dict]
+  - class `FiveWhysPostmortem`(incident_id: str, severity: str, failure_mode: str, problem_statement: str, whys: list[WhyStep], root_cause: str, preventive_actions: list[ActionItem]) — methods: `to_markdown(self) -> str` [to_dict]
+  - class `RegulatorStatus`
+  - class `RegulatorSLA`(regime: str, authority: str, window_hours: float, detected_at: str, deadline_at: str, evaluated_at: str, remaining_minutes: float, status: RegulatorStatus, ... (+1 fields)) [to_dict]
+  - `aggregate_mttr(metrics_list: Sequence[MTTRMetrics]) -> dict[str, Any]`
+  - `verify_rollback_command(command: str, environment: str = 'production', allow_destructive: bool = False) -> CommandSafetyReport`
+  - `verify_rollback_plan(commands: Sequence[str], environment: str = 'production') -> dict[str, Any]`
+  - `generate_five_whys(signal: IncidentSignal, assessment: SeverityAssessment | None = None, custom_evidence: Sequence[str] = ()) -> FiveWhysPostmortem`
+  - `compute_regulator_countdowns(signal: IncidentSignal, as_of: str, assessment: SeverityAssessment | None = None) -> list[RegulatorSLA]`
+  - `run_benchmark(iterations: int = 80) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--format` (choices=('json', 'markdown'), default='json')
+
+#### `clinical-hitl-gate` (`clinical_hitl_gate`)
+- **Path / Import**: `packages/clinical-hitl-gate/src` -> `import clinical_hitl_gate` (re-exports both `core` & `extensions`; CLI: `python3 -m clinical_hitl_gate.cli`)
+- **Core constants**: `ALLOWED_TRANSITIONS`, `TERMINAL_STATES`
+- **Core classes**:
+  - `ReviewState`
+  - `RiskTier`
+  - `ReviewDecision`
+  - `GateError`
+  - `InvalidTransitionError`
+  - `SignoffRequirementError`
+  - `PolicyViolationError`
+  - `GatePolicy`(confidence_floors: dict[RiskTier, float] = field(default_factory=lambda: {RiskTier.LOW: 0.7, RiskTier.MODERATE: 0.8, RiskTier.HIGH: 0.9, RiskTier.CRITICAL: 0.95}), escalation_floors: dict[RiskTier, float] = field(default_factory=lambda: {RiskTier.LOW: 0.5, RiskTier.MODERATE: 0.65, RiskTier.HIGH: 0.8, RiskTier.CRITICAL: 0.88}), required_signoffs: dict[RiskTier, int] = field(default_factory=lambda: {RiskTier.LOW: 1, RiskTier.MODERATE: 1, RiskTier.HIGH: 1, RiskTier.CRITICAL: 2}), max_review_age_seconds: int = 3600, require_rationale_on_edit: bool = True, require_rationale_on_reject: bool = True, allowed_roles: tuple[str, ...] = ('MD', 'DO', 'NP', 'PA', 'RN', 'PHARMD'), attending_roles: tuple[str, ...] = ('MD', 'DO'))
+  - `GateEvaluation`(confidence: float, risk_tier: RiskTier, confidence_floor: float, escalation_floor: float, meets_confidence_floor: bool, triggers_escalation: bool, confidence_margin: float, required_signoffs: int, ... (+3 fields)) [to_dict]
+  - `ClinicianSignoff`(clinician_id: str, role: str, decision: ReviewDecision, timestamp_epoch: int, attestation_hash: str, rationale: str = '', edited_recommendation: str | None = None) [to_dict]
+  - `AuditEvent`(seq: int, timestamp_epoch: int, from_state: ReviewState | None, to_state: ReviewState, actor_id: str, action: str, reason: str, prev_hash: str, ... (+1 fields)) [to_dict]
+  - `ClinicalCase`(case_id: str, patient_ref: str, recommendation: str, confidence: float, risk_tier: RiskTier, created_epoch: int, state: ReviewState = ReviewState.DRAFT, requires_attending: bool = False, ... (+6 fields)) — methods: `approval_signoffs(self) -> list[ClinicianSignoff]` [to_dict]
+  - `ClinicalHitlGate` — methods: `__init__(self, policy: GatePolicy | None = None) -> None; evaluate(self, confidence: float, risk_tier: RiskTier) -> GateEvaluation; submit_case(self, *, case_id: str, patient_ref: str, recommendation: str, confidence: float, risk_tier: RiskTier, created_epoch: int, actor_id: str = 'model_service') -> ClinicalCase; claim_case(self, case: ClinicalCase, *, clinician_id: str, role: str, timestamp_epoch: int) -> ClinicalCase; record_signoff(self, case: ClinicalCase, *, clinician_id: str, role: str, decision: ReviewDecision, timestamp_epoch: int, rationale: str = '', edited_recommendation: str | None = None) -> ClinicalCase; ... (+2)`
+- **Core functions**:
+  - `verify_audit_chain(case: ClinicalCase) -> bool`
+  - `summarize_queue(cases: list[ClinicalCase]) -> dict[str, Any]`
+- **Extensions (`extensions.py`)**:
+  - class `TwoPersonEscalationStatus`
+  - class `TwoPersonEscalationPolicy`(require_two_attendings_for_critical: bool = False, require_distinct_roles: bool = False, cosign_window_seconds: int = 900, strict_cosign_window: bool = False)
+  - class `TwoPersonSignoffReceipt`(case_id: str, risk_tier: RiskTier, status: TwoPersonEscalationStatus, primary_clinician_id: str | None, primary_role: str | None, cosigner_clinician_id: str | None, cosigner_role: str | None, escalated: bool, ... (+2 fields)) [to_dict]
+  - class `TwoPersonEscalationEngine` — methods: `__init__(self, policy: TwoPersonEscalationPolicy | None = None) -> None; evaluate_status(self, case: ClinicalCase, *, now_epoch: int, attending_roles: Sequence[str] = ('MD', 'DO')) -> TwoPersonSignoffReceipt; record_critical_signoff(self, gate: ClinicalHitlGate, case: ClinicalCase, *, clinician_id: str, role: str, decision: ReviewDecision, timestamp_epoch: int, rationale: str = '', edited_recommendation: str | None = None) -> tuple[ClinicalCase, TwoPersonSignoffReceipt]`
+  - class `SlaAlertSeverity`
+  - class `SlaPolicy`(tier_sla_seconds: dict[RiskTier, int] = field(default_factory=lambda: {RiskTier.LOW: 3600, RiskTier.MODERATE: 1800, RiskTier.HIGH: 900, RiskTier.CRITICAL: 300}), warning_ratio: float = 0.75, critical_ratio: float = 0.9, cosign_sla_seconds: int = 180)
+  - class `SlaTimeoutAlert`(case_id: str, risk_tier: RiskTier, state: ReviewState, severity: SlaAlertSeverity, elapsed_seconds: int, sla_limit_seconds: int, remaining_seconds: int, utilization_ratio: float, ... (+3 fields)) [to_dict]
+  - class `OverrideCategory`
+  - class `OverrideReasonCode`(code: str, category: OverrideCategory, label: str, requires_clinical_note: bool = True, triggers_safety_review: bool = False)
+  - class `OverrideRecord`(case_id: str, clinician_id: str, role: str, decision: ReviewDecision, reason_code: str, category: OverrideCategory, clinical_note: str, original_recommendation: str, ... (+4 fields)) [to_dict]
+  - class `OverrideTaxonomyRegistry` — methods: `__init__(self, codes: dict[str, OverrideReasonCode] | None = None) -> None; records(self) -> tuple[OverrideRecord, ...]; validate_code(self, reason_code: str) -> OverrideReasonCode; capture_override(self, gate: ClinicalHitlGate, case: ClinicalCase, *, clinician_id: str, role: str, decision: ReviewDecision, reason_code: str, timestamp_epoch: int, clinical_note: str = '', edited_recommendation: str | None = None) -> OverrideRecord; summarize_overrides(self) -> dict[str, Any]`
+  - `evaluate_sla_alerts(cases: Sequence[ClinicalCase], *, now_epoch: int, sla_policy: SlaPolicy | None = None, include_ok: bool = False) -> list[SlaTimeoutAlert]`
+  - `summarize_sla_alerts(alerts: Sequence[SlaTimeoutAlert]) -> dict[str, Any]`
+  - `export_fhir_decision_record(case: ClinicalCase, *, overrides: Sequence[OverrideRecord] = (), sla_alerts: Sequence[SlaTimeoutAlert] = (), two_person_receipt: TwoPersonSignoffReceipt | None = None, system_uri: str = 'urn:clinical-hitl-gate') -> dict[str, Any]`
+  - `export_fhir_decision_json(case: ClinicalCase, *, overrides: Sequence[OverrideRecord] = (), sla_alerts: Sequence[SlaTimeoutAlert] = (), two_person_receipt: TwoPersonSignoffReceipt | None = None, system_uri: str = 'urn:clinical-hitl-gate') -> str`
+  - `run_benchmark(case_count: int = 200) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-cases` (default=200), `--confidence` (required), `--risk-tier` (choices=[tier.value for tier in RiskTier], required)
+- **Quirks / Notes**: CLI subcommands: `evaluate`; Exceptions: `GateError, InvalidTransitionError, SignoffRequirementError, PolicyViolationError`
+
+#### `consent-lineage-kit` (`consent_lineage_kit`)
+- **Path / Import**: `packages/consent-lineage-kit/src` -> `import consent_lineage_kit` (re-exports both `core` & `extensions`; CLI: `python3 -m consent_lineage_kit.cli`)
+- **Core constants**: `GENESIS_HASH`, `VALID_NODE_TYPES`, `REMEDIATION_BY_NODE_TYPE`
+- **Core classes**:
+  - `ConsentGrant`(grant_id: str, patient_id: str, purposes: tuple[str, ...], granted_at: str, retention_days: int, allow_derived_artifacts: bool = True, revoked_at: str | None = None, revocation_reason: str | None = None) — methods: `expires_at(self) -> str; allows_purpose(self, purpose: str) -> bool; is_revoked(self, as_of: str) -> bool; is_expired(self, as_of: str) -> bool`
+  - `LineageNode`(node_id: str, node_type: str, purpose: str, created_at: str, retention_until: str, parent_ids: tuple[str, ...] = (), patient_ids: tuple[str, ...] = (), purged_at: str | None = None) — methods: `is_purged(self, as_of: str) -> bool`
+  - `LedgerEvent`(seq: int, event_type: str, timestamp: str, payload: dict[str, Any], prev_hash: str, event_hash: str)
+  - `Violation`(code: str, severity: str, patient_id: str, node_id: str, grant_id: str | None, lineage_path: tuple[str, ...], detail: str)
+  - `RevocationPlanItem`(node_id: str, node_type: str, depth: int, lineage_path: tuple[str, ...], action: str, sla_deadline: str, overdue: bool)
+  - `AuditReport`(as_of: str, total_grants: int, total_nodes: int, compliant: bool, ledger_integrity_ok: bool, ledger_hash: str, violations: list[Violation] = field(default_factory=list), revocation_plans: dict[str, list[RevocationPlanItem]] = field(default_factory=dict), ... (+1 fields)) [to_dict, to_json]
+  - `ConsentLineageLedger` — methods: `__init__(self) -> None; grants(self) -> dict[str, ConsentGrant]; nodes(self) -> dict[str, LineageNode]; events(self) -> tuple[LedgerEvent, ...]; head_hash(self) -> str; ... (+8)`
+- **Core functions**:
+  - `parse_utc_timestamp(value: str) -> datetime`
+  - `format_utc_timestamp(dt: datetime) -> str`
+  - `load_ledger_from_dict(data: dict[str, Any]) -> ConsentLineageLedger`
+  - `build_demo_ledger() -> tuple[ConsentLineageLedger, str]`
+- **Extensions (`extensions.py`)**:
+  - class `RTBFArtifact`(artifact_id: str, artifact_kind: str, created_at: str, parent_ids: tuple[str, ...] = (), subject_ids: tuple[str, ...] = (), purged_at: str | None = None, remediation_cost: float | None = None, purpose: str = 'general') — methods: `category(self) -> str; effective_cost(self) -> float; is_purged(self, as_of: str) -> bool`
+  - class `RevocationOrder`(order_id: str, subject_id: str, revoked_at: str, reason: str = 'right_to_be_forgotten', purposes: tuple[str, ...] = ()) — methods: `applies_to_purpose(self, purpose: str) -> bool; is_effective(self, as_of: str) -> bool`
+  - class `TaintedArtifact`(artifact_id: str, artifact_kind: str, category: str, taint_depth: int, tainted_by_subjects: tuple[str, ...], taint_paths: tuple[tuple[str, ...], ...], remediation_action: str, priority: str, ... (+4 fields))
+  - class `ErasureWave`(wave_index: int, category_focus: tuple[str, ...], artifact_ids: tuple[str, ...], depends_on_waves: tuple[int, ...], estimated_wave_cost: float)
+  - class `CascadingRTBFPlan`(as_of: str, sla_hours: int, revoked_subjects: tuple[str, ...], tainted_datasets: tuple[str, ...], tainted_chunks: tuple[str, ...], tainted_checkpoints: tuple[str, ...], tainted_artifacts: tuple[TaintedArtifact, ...], execution_waves: tuple[ErasureWave, ...], ... (+6 fields)) [to_dict, to_json]
+  - class `RTBFPropagationPlanner` — methods: `__init__(self) -> None; artifacts(self) -> dict[str, RTBFArtifact]; revocations(self) -> dict[str, RevocationOrder]; register_artifact(self, artifact: RTBFArtifact) -> RTBFArtifact; record_revocation(self, order: RevocationOrder) -> RevocationOrder; ... (+4)`
+  - `run_rtbf_benchmark(num_datasets: int = 120, chunks_per_dataset: int = 4, num_checkpoints: int = 60, num_subjects: int = 300, revoked_count: int = 30) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--input`, `--as-of` (default='2026-02-10T12:00:00Z'), `--sla-hours` (default=72), `--plan-patient`, `--fail-on-violation`
+
+#### `safety-case-builder` (`safety_case_builder`)
+- **Path / Import**: `packages/safety-case-builder/src` -> `import safety_case_builder` (re-exports both `core` & `extensions`; CLI: `python3 -m safety_case_builder.cli`)
+- **Core classes**:
+  - `NodeType`
+  - `LinkType`
+  - `EvidenceStatus`
+  - `HazardSeverity`
+  - `Severity`
+  - `GSNNode`(node_id: str, node_type: NodeType, statement: str, undeveloped: bool = False, artifact_ref: str | None = None, evidence_status: EvidenceStatus | None = None, verified_at: str | None = None, expires_at: str | None = None) — methods: `from_dict(cls, data: dict[str, Any]) -> GSNNode` [from_dict, to_dict]
+  - `GSNLink`(source_id: str, target_id: str, link_type: LinkType) — methods: `from_dict(cls, data: dict[str, Any]) -> GSNLink` [from_dict, to_dict]
+  - `Hazard`(hazard_id: str, description: str, severity: HazardSeverity, mitigation_ids: tuple[str, ...] = ()) — methods: `from_dict(cls, data: dict[str, Any]) -> Hazard` [from_dict, to_dict]
+  - `Mitigation`(mitigation_id: str, description: str, goal_ids: tuple[str, ...] = ()) — methods: `from_dict(cls, data: dict[str, Any]) -> Mitigation` [from_dict, to_dict]
+  - `SafetyCase`(case_id: str, title: str, nodes: dict[str, GSNNode] = field(default_factory=dict), links: list[GSNLink] = field(default_factory=list), hazards: dict[str, Hazard] = field(default_factory=dict), mitigations: dict[str, Mitigation] = field(default_factory=dict), reference_date: str | None = None) — methods: `add_node(self, node: GSNNode) -> None; add_link(self, link: GSNLink) -> None; add_hazard(self, hazard: Hazard) -> None; add_mitigation(self, mitigation: Mitigation) -> None; from_dict(cls, data: dict[str, Any]) -> SafetyCase` [from_dict, to_dict]
+  - `ValidationIssue`(code: str, severity: Severity, message: str, subject_id: str | None = None) [to_dict]
+  - `HazardTrace`(hazard_id: str, severity: HazardSeverity, mitigation_ids: tuple[str, ...], goal_ids: tuple[str, ...], evidence_ids: tuple[str, ...], verified_evidence_ids: tuple[str, ...], fully_verified: bool) [to_dict]
+  - `ValidationReport`(case_id: str, valid: bool, root_goal_ids: tuple[str, ...], node_count: int, link_count: int, hazard_count: int, grounded_goals: tuple[str, ...], ungrounded_goals: tuple[str, ...], ... (+3 fields)) [to_dict]
+- **Core functions**:
+  - `validate_safety_case(case: SafetyCase, reference_date: str | None = None) -> ValidationReport`
+  - `build_demo_safety_case() -> SafetyCase`
+- **Extensions (`extensions.py`)**:
+  - class `ISO14971Severity`
+  - class `OccurrenceProbability`
+  - class `RiskAcceptability`
+  - class `HazardRiskAssessment`(hazard_id: str, severity: ISO14971Severity, initial_probability: OccurrenceProbability, residual_probability: OccurrenceProbability | None = None) — methods: `from_dict(cls, data: Mapping[str, Any]) -> HazardRiskAssessment` [from_dict, to_dict]
+  - class `RiskEvaluation`(hazard_id: str, severity: ISO14971Severity, severity_rank: int, initial_probability: OccurrenceProbability, initial_probability_rank: int, initial_score: int, initial_acceptability: RiskAcceptability, residual_probability: OccurrenceProbability, ... (+6 fields)) [to_dict]
+  - class `RiskMatrixReport`(case_id: str | None, evaluations: tuple[RiskEvaluation, ...], matrix_counts: dict[str, dict[str, int]], acceptability_counts: dict[str, int], unacceptable_hazard_ids: tuple[str, ...], alarp_hazard_ids: tuple[str, ...], overall_acceptable: bool) [to_dict]
+  - class `ISO14971RiskMatrix` — methods: `__init__(self, policy: Mapping[tuple[ISO14971Severity, OccurrenceProbability], RiskAcceptability] | None = None) -> None; classify(self, severity: ISO14971Severity | HazardSeverity, probability: OccurrenceProbability) -> RiskAcceptability; score(self, severity: ISO14971Severity | HazardSeverity, probability: OccurrenceProbability) -> int; evaluate(self, assessments: Sequence[HazardRiskAssessment], case: SafetyCase | None = None, reference_date: str | None = None) -> RiskMatrixReport; evaluate_case(self, case: SafetyCase, probabilities: Mapping[str, tuple[OccurrenceProbability, OccurrenceProbability | None]] | None = None, reference_date: str | None = None) -> RiskMatrixReport`
+  - class `OrphanClaimReason`
+  - class `OrphanClaim`(goal_id: str, statement: str, reasons: tuple[OrphanClaimReason, ...], reachable_solutions: tuple[str, ...], verified_solutions: tuple[str, ...], missing_support_leaves: tuple[str, ...]) [to_dict]
+  - class `OrphanClaimReport`(case_id: str, total_goals: int, evidenced_goal_count: int, orphan_claim_count: int, evidence_coverage_ratio: float, orphan_claims: tuple[OrphanClaim, ...]) [to_dict]
+  - `map_hazard_severity(severity: HazardSeverity | ISO14971Severity) -> ISO14971Severity`
+  - `detect_orphan_claims(case: SafetyCase, reference_date: str | None = None) -> OrphanClaimReport`
+  - `export_mermaid_gsn(case: SafetyCase, *, direction: str = 'TD', max_label_length: int = 64, include_status_classes: bool = True, include_hazards: bool = False, reference_date: str | None = None) -> str`
+  - `build_benchmark_safety_case(num_hazards: int = 120) -> SafetyCase`
+  - `run_benchmark(num_hazards: int = 120) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--export-demo`, `--reference-date`, `--strict`, `--mermaid`, `--risk-matrix`, `--orphan-claims`, `--bench`, `--bench-hazards` (default=120)
+
+#### `regulated-audit-pack` (`regulated_audit_pack`)
+- **Path / Import**: `packages/regulated-audit-pack/src` -> `import regulated_audit_pack` (re-exports both `core` & `extensions`; CLI: `python3 -m regulated_audit_pack.cli`)
+- **Core constants**: `GENESIS_HASH`, `EVENT_TYPES`, `RISK_TIERS`
+- **Core classes**:
+  - `AuditError`
+  - `AuditEntry`(sequence: int, timestamp: str, event_type: str, actor_id: str, payload: dict[str, Any], previous_hash: str, entry_hash: str) — methods: `from_dict(cls, raw: Mapping[str, Any]) -> AuditEntry` [from_dict, to_dict]
+  - `PackSummary`(total_entries: int, counts_by_event_type: dict[str, int], registered_models: list[str], total_decisions: int, total_overrides: int, override_rate: float) [to_dict]
+  - `AuditPack`(pack_id: str, jurisdiction: str, regulation: str, sealed_at: str, strict_lineage: bool, genesis_hash: str, head_hash: str, merkle_root: str, ... (+3 fields)) — methods: `from_dict(cls, raw: Mapping[str, Any]) -> AuditPack` [from_dict, to_dict]
+  - `VerificationIssue`(code: str, sequence: int | None, message: str) [to_dict]
+  - `VerificationReport`(valid: bool, entries_checked: int, head_hash: str, merkle_root: str, issues: list[VerificationIssue] = field(default_factory=list)) [to_dict]
+  - `AuditLedger` — methods: `__init__(self, *, strict_lineage: bool = True, genesis_hash: str = GENESIS_HASH) -> None; entries(self) -> tuple[AuditEntry, ...]; head_hash(self) -> str; strict_lineage(self) -> bool; register_model(self, *, timestamp: str, actor_id: str, model_id: str, version: str, artifact_digest: str, risk_tier: str, approved_by: str, notes: str = '') -> AuditEntry; ... (+6)`
+- **Core functions**:
+  - `canonical_json(data: Any) -> str`
+  - `compute_sha256(text: str) -> str`
+  - `parse_utc_timestamp(timestamp: str) -> datetime`
+  - `compute_entry_hash(sequence: int, timestamp: str, event_type: str, actor_id: str, payload: Mapping[str, Any], previous_hash: str) -> str`
+  - `compute_merkle_root(hashes: Sequence[str]) -> str`
+  - `verify_chain(entries: Sequence[AuditEntry], *, genesis_hash: str = GENESIS_HASH, strict_lineage: bool = True) -> VerificationReport`
+  - `verify_pack(pack: AuditPack | Mapping[str, Any]) -> VerificationReport`
+  - `build_demo_pack() -> AuditPack`
+- **Extensions (`extensions.py`)**:
+  - class `MerkleProofStep`(sibling_hash: str, position: str) [to_dict]
+  - class `MerkleProof`(sequence: int, leaf_hash: str, merkle_root: str, tree_size: int, steps: list[MerkleProofStep]) [to_dict]
+  - class `SQLiteAuditRecord`(entry: AuditEntry, merkle_root: str, signature: str = '', signer_meaning: str = '') [to_dict]
+  - class `MerkleCheckpoint`(checkpoint_id: int, up_to_sequence: int, head_hash: str, merkle_root: str, created_at: str, checkpoint_digest: str) [to_dict]
+  - class `SQLiteAuditLog` — methods: `__init__(self, db_path: str | Path = ':memory:', *, strict_lineage: bool = True, genesis_hash: str = GENESIS_HASH, signing_key: str | None = None, synchronous: str | None = None) -> None; close(self) -> None; batch(self) -> _SQLiteBatchContext; db_path(self) -> str; connection(self) -> sqlite3.Connection; ... (+12)`
+  - class `TamperFinding`(code: str, severity: str, sequence: int | None, detail: str) [to_dict]
+  - class `AuditVerificationResult`(valid: bool, target: str, entries_verified: int, checkpoints_verified: int, head_hash: str, merkle_root: str, file_sha256: str | None = None, findings: list[TamperFinding] = field(default_factory=list)) [to_dict]
+  - class `ElectronicSignature`(signer_id: str, signer_name: str, role: str, signed_at: str, meaning: str, record_digest: str, signature_digest: str, algorithm: str = 'SHA-256') — methods: `create(cls, *, signer_id: str, signer_name: str, role: str, signed_at: str, meaning: str, record_digest: str, signing_key: str | None = None) -> ElectronicSignature; from_dict(cls, raw: Mapping[str, Any]) -> ElectronicSignature` [from_dict, to_dict]
+  - class `CFRPart11Manifest`(standard: str, pack_id: str, jurisdiction: str, regulation: str, exported_at: str, head_hash: str, merkle_root: str, pack_digest: str, ... (+5 fields)) — methods: `from_dict(cls, raw: Mapping[str, Any]) -> CFRPart11Manifest` [from_dict, to_dict]
+  - class `CFRPart11Bundle`(manifest: CFRPart11Manifest, signatures: list[ElectronicSignature], archive_bytes: bytes, archive_sha256: str, output_path: str | None = None) — methods: `to_receipt(self) -> dict[str, Any]`
+  - class `CFRPart11Exporter`(CONTROLS_MAPPED: tuple[str, ...] = ('11.10(b) Accurate human-readable and electronic copies', '11.10(e) Computer-generated time-stamped audit trails', '11.50(a) Electronic signature manifestations (name, timestamp, meaning)', '11.70 Signature/record cryptographic linking')) — methods: `export_bundle(cls, pack: AuditPack, *, exported_at: str, signatures: Sequence[ElectronicSignature], signing_key: str | None = None, output_path: str | Path | None = None) -> CFRPart11Bundle`
+  - class `ChainAuditor` — methods: `audit_sqlite(self, source: str | Path | sqlite3.Connection | SQLiteAuditLog, *, signing_key: str | None = None, expected_merkle_root: str | None = None, expected_head_hash: str | None = None, expected_file_sha256: str | None = None) -> AuditVerificationResult; audit_cfr11_bundle(self, bundle: str | Path | bytes | CFRPart11Bundle, *, signing_key: str | None = None) -> AuditVerificationResult`
+  - `build_merkle_proof(hashes: Sequence[str], index: int) -> MerkleProof`
+  - `verify_merkle_proof(proof: MerkleProof) -> bool`
+  - `run_benchmark(num_entries: int = 64) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--entries` (default=64), `path`, `events_path`, `--pack-id` (required), `--jurisdiction` (required), `--regulation` (required), `--sealed-at` (required), `--non-strict`, `--output`
+- **Quirks / Notes**: CLI subcommands: `demo, bench, verify, assemble`; Exceptions: `AuditError`; Uses stdlib `sqlite3` persistence
+
+#### `triage-abstention-lab` (`triage_abstention_lab`)
+- **Path / Import**: `packages/triage-abstention-lab/src` -> `import triage_abstention_lab` (re-exports both `core` & `extensions`; CLI: `python3 -m triage_abstention_lab.cli`)
+- **Core classes**:
+  - `TriageCase`(case_id: str, score: float, label: int, fn_weight: float = 1.0, fp_weight: float = 1.0) [to_dict]
+  - `AbstentionCostConfig`(fn_cost: float = 10.0, fp_cost: float = 1.5, abstention_cost: float = 1.0) [to_dict]
+  - `PolicyMetrics`(low_threshold: float, high_threshold: float, total_cases: int, auto_negative: int, auto_positive: int, abstained: int, tp: int, fp: int, ... (+12 fields)) [to_dict]
+  - `OptimizationResult`(feasible: bool, objective: str, constraints: dict[str, Any], best_policy: PolicyMetrics | None, baseline_no_abstention: PolicyMetrics, pareto_frontier: tuple[PolicyMetrics, ...], aurc: float, evaluated_candidates: int) [to_dict]
+- **Core functions**:
+  - `wilson_upper_bound(successes: int, trials: int, confidence: float = 0.95) -> float`
+  - `evaluate_policy(cases: Sequence[TriageCase], low_threshold: float, high_threshold: float, cost_config: AbstentionCostConfig | None = None, confidence: float = 0.95) -> PolicyMetrics`
+  - `risk_coverage_frontier(cases: Sequence[TriageCase], cost_config: AbstentionCostConfig | None = None, confidence: float = 0.95) -> list[PolicyMetrics]`
+  - `compute_aurc(frontier: Sequence[PolicyMetrics]) -> float`
+  - `optimize_thresholds(cases: Sequence[TriageCase], *, max_missed_positive_rate: float = 0.05, max_fp_rate: float | None = None, min_coverage: float = 0.0, objective: Literal['max_coverage', 'min_cost'] = 'max_coverage', cost_config: AbstentionCostConfig | None = None, confidence: float = 0.95, use_upper_bound: bool = False) -> OptimizationResult`
+  - `generate_demo_dataset(seed: int = 42, n_cases: int = 160) -> list[TriageCase]`
+- **Extensions (`extensions.py`)**:
+  - class `RiskCoveragePoint`(coverage: float, abstention_rate: float, selective_risk: float, selective_accuracy: float, missed_positive_rate: float, confidence_threshold: float, decided_cases: int, errors: int) [to_dict]
+  - class `RiskCoverageCurve`(points: tuple[RiskCoveragePoint, ...], aurc: float, optimal_aurc: float, e_aurc: float, full_coverage_risk: float, pivot: float) [to_dict]
+  - class `CalibrationBin`(bin_index: int, lower: float, upper: float, count: int, avg_confidence: float, empirical_accuracy: float, gap: float) [to_dict]
+  - class `CalibrationMetrics`(ece: float, mce: float, brier_score: float, nll: float, n_bins: int, total_cases: int, bins: tuple[CalibrationBin, ...]) [to_dict]
+  - class `TemperatureScalingResult`(temperature: float, before: CalibrationMetrics, after: CalibrationMetrics, nll_reduction: float, ece_reduction: float, brier_reduction: float, calibrated_cases: tuple[TriageCase, ...]) [to_dict]
+  - class `SubgroupMetrics`(group: str, count: int, positives: int, negatives: int, coverage: float, abstention_rate: float, missed_positive_rate: float, selective_fp_rate: float, ... (+2 fields)) [to_dict]
+  - class `FairnessDisparityReport`(low_threshold: float, high_threshold: float, subgroups: tuple[SubgroupMetrics, ...], coverage_disparity: float, abstention_disparity: float, fn_rate_disparity: float, fp_rate_disparity: float, accuracy_disparity: float, ... (+5 fields)) [to_dict]
+  - `generate_risk_coverage_curve(cases: Sequence[TriageCase], *, num_points: int | None = None, pivot: float = 0.5) -> RiskCoverageCurve`
+  - `compute_brier_score(cases: Sequence[TriageCase]) -> float`
+  - `compute_ece(cases: Sequence[TriageCase], *, n_bins: int = 10, eps: float = 1e-06) -> CalibrationMetrics`
+  - `apply_temperature_scaling(cases: Sequence[TriageCase], temperature: float, *, eps: float = 1e-06) -> list[TriageCase]`
+  - `fit_temperature_scaling(cases: Sequence[TriageCase], *, n_bins: int = 10, min_temp: float = 0.05, max_temp: float = 10.0, max_iter: int = 60, tol: float = 1e-06, eps: float = 1e-06) -> TemperatureScalingResult`
+  - `check_subgroup_fairness(cases: Sequence[TriageCase], groups: Mapping[str, str] | Sequence[str], *, low_threshold: float, high_threshold: float, max_fn_disparity: float = 0.1, max_coverage_disparity: float = 0.15, max_fp_disparity: float | None = None, cost_config: AbstentionCostConfig | None = None, confidence: float = 0.95) -> FairnessDisparityReport`
+  - `run_benchmark(n_cases: int = 1000, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--input`, `--seed` (default=42), `--n-cases`, `--max-fn-rate` (default=0.05), `--max-fp-rate`, `--min-coverage` (default=0.0), `--objective` (choices=('max_coverage', 'min_cost'), default='max_coverage'), `--fn-cost` (default=10.0), `--fp-cost` (default=1.5), `--abstention-cost` (default=1.0), `--use-upper-bound`, `--confidence` (default=0.95), `--evaluate`
+
+### 6. `products/dataforge` — Post-Training Data Hygiene & Ablation Workbench
+
+#### `pref-pair-auditor` (`pref_pair_auditor`)
+- **Path / Import**: `packages/pref-pair-auditor/src` -> `import pref_pair_auditor` (re-exports both `core` & `extensions`; CLI: `python3 -m pref_pair_auditor.cli`)
+- **Core classes**:
+  - `PreferencePair`(pair_id: str, prompt: str, chosen: str, rejected: str, source: str = 'human', annotator_id: str | None = None, is_tie: bool = False, prompt_group_id: str | None = None, ... (+1 fields)) — methods: `from_dict(cls, data: dict[str, Any]) -> PreferencePair` [from_dict]
+  - `AuditConfig`(length_bias_threshold: float = 0.1, p_value_alpha: float = 0.05, max_tie_rate: float = 0.15, max_flip_rate: float = 0.05, min_agreement_rate: float = 0.7)
+  - `LengthBiasReport`(evaluated_pairs: int, longer_chosen_count: int, shorter_chosen_count: int, equal_length_count: int, longer_chosen_rate: float, mean_word_diff: float, mean_char_diff: float, mean_length_ratio: float, ... (+3 fields))
+  - `TieReport`(total_ties: int, explicit_tie_count: int, identical_text_tie_count: int, empty_response_count: int, tie_rate: float, tie_pair_ids: list[str], flagged: bool)
+  - `FlipGroup`(prompt_preview: str, count_a_over_b: int, count_b_over_a: int, pair_ids_a_over_b: list[str], pair_ids_b_over_a: list[str], sources_involved: list[str], cross_source: bool, self_flip_annotators: list[str])
+  - `LabelFlipReport`(canonical_groups: int, duplicate_consistent_groups: int, total_flipped_groups: int, total_flipped_pairs: int, cross_source_flip_groups: int, self_flip_groups: int, flip_rate: float, flip_groups: list[FlipGroup], ... (+1 fields))
+  - `AnnotatorStats`(annotator_id: str, total_judgments: int, shared_item_judgments: int, peer_agreement_rate: float | None, self_flip_count: int)
+  - `AgreementReport`(multi_annotated_items: int, raw_agreement_rate: float | None, krippendorff_alpha: float | None, human_vs_synthetic_items: int, human_vs_synthetic_agreement: float | None, annotators: list[AnnotatorStats], flagged: bool)
+  - `SourceSummary`(source: str, total_pairs: int, valid_non_tie_pairs: int, tie_rate: float, longer_chosen_rate: float, mean_word_diff: float, z_score: float, p_value: float, ... (+1 fields))
+  - `AuditReport`(total_pairs: int, valid_non_tie_pairs: int, length_bias: LengthBiasReport, ties: TieReport, label_flips: LabelFlipReport, agreement: AgreementReport, by_source: dict[str, SourceSummary], warnings: list[str], ... (+1 fields)) [to_dict]
+- **Core functions**:
+  - `audit_preference_pairs(pairs: Iterable[PreferencePair], config: AuditConfig | None = None) -> AuditReport`
+  - `load_pairs_from_jsonl(path: str | Path) -> list[PreferencePair]`
+  - `load_pairs_from_json(path: str | Path) -> list[PreferencePair]`
+  - `load_pairs_from_file(path: str | Path) -> list[PreferencePair]`
+  - `build_demo_dataset() -> list[PreferencePair]`
+- **Extensions (`extensions.py`)**:
+  - class `TransitivityCycle`(prompt_preview: str, cycle: tuple[str, str, str], edge_win_rates: tuple[float, float, float], min_edge_margin: int, bt_inconsistency: float)
+  - class `TransitivityReport`(prompts_evaluated: int, total_triads: int, cycle_count: int, violation_rate: float, bt_pair_accuracy: float, cycles: list[TransitivityCycle], bt_scores_by_prompt: dict[str, dict[str, float]], flagged: bool) [to_dict]
+  - class `AnnotatorPairConfusion`(annotator_a: str, annotator_b: str, shared_items: int, both_first: int, both_second: int, a_first_b_second: int, a_second_b_first: int, agreement_rate: float, ... (+1 fields))
+  - class `AnnotatorConfusionMatrix`(annotator_ids: list[str], agreement_matrix: dict[str, dict[str, float | None]], cohen_kappa_matrix: dict[str, dict[str, float | None]], shared_counts: dict[str, dict[str, int]], pairwise_cells: list[AnnotatorPairConfusion], most_disagreeing_pair: tuple[str, str] | None) [to_dict]
+  - class `DebiasedSubsetResult`(selected_pairs: list[PreferencePair], input_count: int, dropped_ties: int, dropped_flips: int, dropped_duplicates: int, dropped_cycles: int, dropped_for_balance: int, selected_count: int, ... (+4 fields)) — methods: `to_summary_dict(self) -> dict[str, Any]`
+  - `detect_transitivity_violations(pairs: Iterable[PreferencePair], *, max_violation_rate: float = 0.0) -> TransitivityReport`
+  - `compute_annotator_confusion_matrix(pairs: Iterable[PreferencePair]) -> AnnotatorConfusionMatrix`
+  - `sample_debiased_subset(pairs: Iterable[PreferencePair], *, target_longer_rate: float = 0.5, max_pairs: int | None = None, drop_ties: bool = True, drop_flips: bool = True, deduplicate: bool = True, drop_cycles: bool = False, seed: int = 42) -> DebiasedSubsetResult`
+  - `build_benchmark_dataset(num_pairs: int = 1000, seed: int = 42) -> list[PreferencePair]`
+  - `run_benchmark(num_pairs: int = 1000, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--bench-pairs` (default=1000), `--bias-threshold` (default=0.1), `--alpha` (default=0.05), `--max-tie-rate` (default=0.15), `--max-flip-rate` (default=0.05), `--min-agreement` (default=0.7), `--fail-on-warnings`
+
+#### `dpo-rlhf-sim` (`dpo_rlhf_sim`)
+- **Path / Import**: `packages/dpo-rlhf-sim/src` -> `import dpo_rlhf_sim` (re-exports both `core` & `extensions`; CLI: `python3 -m dpo_rlhf_sim.cli`)
+- **Core constants**: `VALID_SCHEDULES`, `VALID_OBJECTIVES`
+- **Core classes**:
+  - `PreferencePair`(pair_id: str, chosen_logp_ref: float, rejected_logp_ref: float, chosen_logp_policy: float, rejected_logp_policy: float, true_reward_chosen: float = 1.0, true_reward_rejected: float = 0.0, noisy_label: bool = False) — methods: `log_ratio_chosen(self) -> float; log_ratio_rejected(self) -> float; log_ratio_margin(self) -> float` [to_dict]
+  - `BetaSchedule`(name: str, kind: ScheduleKind, beta_start: float, beta_end: float | None = None, target_kl: float = 0.15, adapt_rate: float = 0.35, beta_min: float = 0.02, beta_max: float = 2.0) [to_dict]
+  - `SimulationConfig`(objective: ObjectiveKind = 'dpo', num_steps: int = 25, learning_rate: float = 0.35, label_smoothing: float = 0.0, eval_kl_penalty: float = 0.25, max_logp_shift: float = 6.0) [to_dict]
+  - `StepMetrics`(step: int, beta: float, mean_loss: float, mean_reward_margin: float, mean_log_ratio_margin: float, win_rate: float, mean_kl_k3: float, expected_true_reward: float, ... (+1 fields)) [to_dict]
+  - `SimulationResult`(schedule: BetaSchedule, config: SimulationConfig, history: tuple[StepMetrics, ...], final_metrics: StepMetrics, peak_kl_penalized_reward: float, peak_step: int, kl_drift_ratio: float) [to_dict]
+  - `ScheduleComparisonRow`(name: str, objective: ObjectiveKind, schedule_kind: ScheduleKind, final_beta: float, final_loss: float, final_win_rate: float, final_kl_k3: float, final_kl_penalized_reward: float, ... (+2 fields)) [to_dict]
+  - `ComparisonReport`(dataset_size: int, noisy_pair_count: int, best_by_kl_penalized_reward: str, best_by_win_rate: str, lowest_kl: str, rankings: tuple[ScheduleComparisonRow, ...]) [to_dict]
+- **Core functions**:
+  - `sigmoid(x: float) -> float`
+  - `log_sigmoid(x: float) -> float`
+  - `kl_k3_estimate(logp_policy: float, logp_ref: float) -> float`
+  - `dpo_implicit_rewards(pair: PreferencePair, beta: float) -> tuple[float, float, float]`
+  - `dpo_loss(pair: PreferencePair, beta: float, label_smoothing: float = 0.0) -> float`
+  - `ipo_loss(pair: PreferencePair, beta: float) -> float`
+  - `rlhf_kl_objective(expected_reward: float, kl_divergence: float, beta: float) -> float`
+  - `evaluate_beta(schedule: BetaSchedule, step: int, total_steps: int, current_beta: float | None = None, observed_kl: float | None = None) -> float`
+  - `generate_preference_dataset(num_pairs: int = 24, noise_rate: float = 0.1, seed: int = 42) -> list[PreferencePair]`
+  - `simulate_schedule(pairs: Sequence[PreferencePair], schedule: BetaSchedule, config: SimulationConfig | None = None) -> SimulationResult`
+  - `compare_schedules(pairs: Sequence[PreferencePair], specs: Sequence[tuple[BetaSchedule, SimulationConfig]]) -> ComparisonReport`
+- **Extensions (`extensions.py`)**:
+  - class `LossGrad`(loss: float, grad_chosen: float, grad_rejected: float, margin: float, grad_norm: float) [to_dict]
+  - class `LandscapePair`(pair_id: str, chosen_logp_ref: float, rejected_logp_ref: float, chosen_logp_policy: float, rejected_logp_policy: float, chosen_length: int = 32, rejected_length: int = 32, proxy_reward_chosen: float = 1.0, ... (+5 fields)) — methods: `log_ratio_chosen(self) -> float; log_ratio_rejected(self) -> float; log_ratio_margin(self) -> float; avg_chosen_logp(self) -> float; avg_rejected_logp(self) -> float` [to_dict]
+  - class `DynamicsConfig`(algorithm: PreferenceAlgorithm = 'dpo', num_steps: int = 30, learning_rate: float = 0.5, beta: float = 0.2, simpo_gamma: float = 0.5, orpo_lambda: float = 0.2, eval_kl_penalty: float = 0.2, safe_kl_radius: float = 0.6, ... (+4 fields)) [to_dict]
+  - class `DynamicsStepMetrics`(step: int, mean_loss: float, mean_grad_norm: float, mean_margin: float, win_rate: float, mean_kl_k3: float, proxy_reward: float, true_reward: float, ... (+2 fields)) [to_dict]
+  - class `AlgorithmDynamicsResult`(algorithm: PreferenceAlgorithm, landscape: LandscapeKind, config: DynamicsConfig, history: tuple[DynamicsStepMetrics, ...], final_metrics: DynamicsStepMetrics, peak_true_reward: float, peak_true_reward_step: int, true_reward_drop_from_peak: float, ... (+7 fields)) [to_dict]
+  - class `SideBySideRow`(algorithm: PreferenceAlgorithm, final_loss: float, final_grad_norm: float, grad_norm_ratio: float, final_win_rate: float, final_kl_k3: float, max_kl_k3: float, final_proxy_reward: float, ... (+9 fields)) [to_dict]
+  - class `SideBySideComparisonReport`(landscape: LandscapeKind, dataset_size: int, noisy_pair_count: int, best_by_true_reward: str, best_by_kl_penalized_true_reward: str, lowest_kl: str, safest_against_hacking: str, hacking_algorithms: tuple[str, ...], ... (+2 fields)) [to_dict]
+  - `dpo_loss_and_grad(pair: LandscapePair, beta: float) -> LossGrad`
+  - `ipo_loss_and_grad(pair: LandscapePair, beta: float) -> LossGrad`
+  - `simpo_loss_and_grad(pair: LandscapePair, beta: float, gamma: float = 0.5) -> LossGrad`
+  - `simpo_loss(pair: LandscapePair, beta: float, gamma: float = 0.5) -> float`
+  - `orpo_loss_and_grad(pair: LandscapePair, orpo_lambda: float = 0.2) -> LossGrad`
+  - `orpo_loss(pair: LandscapePair, orpo_lambda: float = 0.2) -> float`
+  - `generate_reward_landscape(landscape: LandscapeKind = 'adversarial_overopt', num_pairs: int = 32, seed: int = 42) -> list[LandscapePair]`
+  - `simulate_algorithm_dynamics(pairs: Sequence[LandscapePair], config: DynamicsConfig, landscape: LandscapeKind = 'clean') -> AlgorithmDynamicsResult`
+  - `compare_preference_algorithms(pairs: Sequence[LandscapePair], *, landscape: LandscapeKind = 'adversarial_overopt', num_steps: int = 30, learning_rate: float = 0.25, beta: float = 0.2, simpo_gamma: float = 0.5, orpo_lambda: float = 0.2, eval_kl_penalty: float = 0.2, safe_kl_radius: float = 0.6, kl_collapse_threshold: float = 2.5, hacking_drop_threshold: float = 0.05) -> SideBySideComparisonReport`
+  - `run_benchmark(num_pairs: int = 48, num_steps: int = 25, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--compare-algorithms`, `--bench`, `--landscape` (choices=VALID_LANDSCAPES, default='adversarial_overopt'), `--schedule` (choices=('constant', 'linear_warmup', 'cosine_decay', 'kl_adaptive')), `--objective` (choices=('dpo', 'cdpo', 'ipo', 'sft_baseline'), default='dpo'), `--beta-start` (default=0.15), `--beta-end` (default=0.35), `--target-kl` (default=0.15), `--simpo-gamma` (default=0.5), `--orpo-lambda` (default=0.2), `--kl-collapse-threshold` (default=2.5), `--steps` (default=25), `--lr` (default=0.35), `--pairs` (default=24), `--noise-rate` (default=0.1), `--label-smoothing` (default=0.1), `--seed` (default=42)
+
+#### `synth-data-filter` (`synth_data_filter`)
+- **Path / Import**: `packages/synth-data-filter/src` -> `import synth_data_filter` (re-exports both `core` & `extensions`; CLI: `python3 -m synth_data_filter.cli`)
+- **Core classes**:
+  - `Sample`(sample_id: str, text: str, domain: str = 'general', metadata: dict[str, Any] = field(default_factory=dict))
+  - `FilterConfig`(min_chars: int = 24, min_tokens: int = 6, ngram_size: int = 3, num_hashes: int = 64, num_bands: int = 16, jaccard_threshold: float = 0.72, min_complexity: float = 0.3, max_repetition_ratio: float = 0.4, ... (+3 fields))
+  - `ComplexityBreakdown`(token_count: int, unique_token_ratio: float, char_entropy: float, avg_token_length: float, structural_signals: float, repetition_ratio: float, score: float)
+  - `RejectedSample`(sample_id: str, stage: str, reason: str, duplicate_of: str | None = None, similarity: float | None = None, complexity_score: float | None = None)
+  - `KeptSample`(sample_id: str, domain: str, complexity: ComplexityBreakdown, novelty_distance: float)
+  - `FilterReport`(total_input: int, total_kept: int, total_rejected: int, stage_counts: dict[str, int], domain_distribution: dict[str, int], mean_complexity: float, mean_novelty_distance: float, kept: list[KeptSample], ... (+1 fields)) [to_dict]
+  - `MinHashIndex` — methods: `__init__(self, num_hashes: int = 64, num_bands: int = 16) -> None; query_best_match(self, signature: tuple[int, ...], ngrams: set[str]) -> tuple[str | None, float]; add(self, sample_id: str, signature: tuple[int, ...], ngrams: set[str]) -> None`
+- **Core functions**:
+  - `normalize_text(text: str) -> str`
+  - `tokenize_words(text: str) -> list[str]`
+  - `extract_ngrams(text: str, ngram_size: int = 3) -> set[str]`
+  - `compute_minhash_signature(ngrams: set[str], num_hashes: int = 64, coefficients: Sequence[tuple[int, int]] | None = None) -> tuple[int, ...]`
+  - `estimate_jaccard(sig_a: Sequence[int], sig_b: Sequence[int]) -> float`
+  - `exact_jaccard(set_a: set[str], set_b: set[str]) -> float`
+  - `score_complexity(text: str, ngram_size: int = 3) -> ComplexityBreakdown`
+  - `filter_dataset(samples: Sequence[Sample], config: FilterConfig | None = None) -> FilterReport`
+  - `demo_samples() -> list[Sample]`
+- **Extensions (`extensions.py`)**:
+  - class `NearDuplicateCluster`(cluster_id: int, representative_id: str, member_ids: tuple[str, ...], size: int, mean_intra_jaccard: float)
+  - class `ClusteringReport`(total_samples: int, num_clusters: int, num_duplicate_clusters: int, dedup_reduction_ratio: float, candidate_pairs_evaluated: int, total_possible_pairs: int, pruning_ratio: float, clusters: list[NearDuplicateCluster]) [to_dict]
+  - class `DiversityCurvePoint`(subset_size: int, self_bleu: float, unique_ngram_ratio: float, mean_complexity: float)
+  - class `DiversityCurveReport`(max_n: int, points: list[DiversityCurvePoint], final_self_bleu: float, diversity_index: float) [to_dict]
+  - class `DifficultyBinSpec`(name: str, min_score: float, max_score: float, target_weight: float)
+  - class `BinAllocation`(bin_name: str, available: int, target_quota: int, selected: int, shortfall: int, mean_score: float)
+  - class `StratifiedBalanceReport`(total_input: int, total_selected: int, budget: int, bins: list[BinAllocation], selected_ids: list[str], dropped_ids: list[str], balance_l1_error: float) [to_dict]
+  - `cluster_near_duplicates(samples: Sequence[Sample], *, ngram_size: int = 3, num_hashes: int = 64, num_bands: int = 16, jaccard_threshold: float = 0.72, verify_exact: bool = True) -> ClusteringReport`
+  - `sentence_bleu(hypothesis_tokens: Sequence[str], reference_tokens_list: Sequence[Sequence[str]], *, max_n: int = 4, smoothing: float = 1e-09) -> float`
+  - `compute_self_bleu(texts: Sequence[str], *, max_n: int = 4, smoothing: float = 1e-09) -> float`
+  - `compute_self_bleu_curve(samples: Sequence[Sample], *, checkpoints: Sequence[int] | None = None, max_n: int = 4, ngram_size: int = 3) -> DiversityCurveReport`
+  - `balance_difficulty_bins(samples: Sequence[Sample], budget: int, *, bins: Sequence[DifficultyBinSpec] | None = None, ngram_size: int = 3, score_fn: Callable[[Sample], float] | None = None, allow_redistribution: bool = True) -> StratifiedBalanceReport`
+  - `run_benchmark(*, num_samples: int = 48, budget: int = 18, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--bench-samples` (default=48), `--bench-budget` (default=18), `--jaccard-threshold` (default=0.72), `--min-complexity` (default=0.3), `--max-repetition` (default=0.4), `--diversity-budget`, `--max-domain-share` (default=1.0)
+
+#### `leakage-detector` (`leakage_detector`)
+- **Path / Import**: `packages/leakage-detector/src` -> `import leakage_detector` (re-exports both `core` & `extensions`; CLI: `python3 -m leakage_detector.cli`)
+- **Core classes**:
+  - `Document`(doc_id: str, text: str, metadata: dict[str, Any] = field(default_factory=dict))
+  - `ScanConfig`(ngram_size: int = 5, min_containment: float = 0.25, min_fuzzy_ratio: float = 0.72, min_exact_span: int = 6, fuzzy_shingle_size: int = 4, num_minhash_perms: int = 32, minhash_threshold: float = 0.2, lowercase: bool = True, ... (+1 fields))
+  - `ContaminationMatch`(benchmark_id: str, corpus_id: str, severity: str, ngram_containment: float, ngram_jaccard: float, longest_exact_span: int, fuzzy_ratio: float, minhash_similarity: float, ... (+2 fields)) [to_dict]
+  - `ScanReport`(corpus_size: int, benchmark_size: int, contaminated_benchmark_count: int, contamination_rate: float, severity_counts: dict[str, int], matches: list[ContaminationMatch], config: ScanConfig) [to_dict]
+  - `ContaminationScanner` — methods: `__init__(self, config: ScanConfig | None = None) -> None; scan(self, corpus: Sequence[Document], benchmark: Sequence[Document]) -> ScanReport`
+- **Core functions**:
+  - `normalize_text(text: str, *, lowercase: bool = True, strip_punctuation: bool = True) -> str`
+  - `tokenize(text: str, *, lowercase: bool = True, strip_punctuation: bool = True) -> list[str]`
+  - `word_ngrams(tokens: Sequence[str], n: int) -> set[tuple[str, ...]]`
+  - `char_shingles(text: str, k: int = 4) -> set[str]`
+  - `minhash_signature(shingles: set[str], num_perms: int = 32) -> tuple[int, ...]`
+  - `minhash_similarity(sig_a: Sequence[int], sig_b: Sequence[int]) -> float`
+  - `longest_common_token_span(bench_tokens: Sequence[str], corpus_tokens: Sequence[str]) -> tuple[int, int]`
+  - `build_demo_dataset() -> tuple[list[Document], list[Document]]`
+- **Extensions (`extensions.py`)**:
+  - class `MinHashLSHIndex` — methods: `__init__(self, num_bands: int = 8, rows_per_band: int = 4) -> None; add(self, item_id: int, signature: Sequence[int]) -> None; query(self, signature: Sequence[int]) -> set[int]`
+  - class `Scanner13GramConfig`(exact_ngram_size: int = 13, min_exact_13gram_hits: int = 1, min_exact_containment: float = 0.25, short_item_min_tokens: int = 5, paraphrase_shingle_size: int = 2, min_paraphrase_containment: float = 0.45, min_minhash_similarity: float = 0.45, num_bands: int = 8, ... (+3 fields)) — methods: `num_minhash_perms(self) -> int`
+  - class `ContaminationHit13Gram`(benchmark_id: str, corpus_id: str, match_type: str, exact_13gram_hits: int, exact_13gram_containment: float, longest_exact_span: int, paraphrase_containment: float, paraphrase_jaccard: float, ... (+1 fields)) [to_dict]
+  - class `SplitMask`(benchmark_ids: list[str], clean_mask: list[bool], contaminated_mask: list[bool], clean_ids: list[str], contaminated_ids: list[str], exact_contaminated_ids: list[str], paraphrase_contaminated_ids: list[str]) — methods: `filter_clean(self, items: Sequence[Any]) -> list[Any]; filter_contaminated(self, items: Sequence[Any]) -> list[Any]` [to_dict]
+  - class `InflationBounds`(benchmark_size: int, clean_count: int, contaminated_count: int, contamination_rate: float, observed_score: float | None, clean_score: float | None, contaminated_score: float | None, empirical_inflation: float | None, ... (+5 fields)) [to_dict]
+  - class `Scanner13GramReport`(corpus_size: int, benchmark_size: int, contaminated_count: int, clean_count: int, exact_13gram_count: int, paraphrase_only_count: int, contamination_rate: float, split_mask: SplitMask, ... (+3 fields)) [to_dict]
+  - class `MinHash13GramScanner` — methods: `__init__(self, config: Scanner13GramConfig | None = None) -> None; scan(self, corpus: Sequence[Document], benchmark: Sequence[Document], *, item_scores: Mapping[str, float] | Sequence[float] | None = None, observed_score: float | None = None) -> Scanner13GramReport`
+  - `paraphrase_tokens(text: str) -> list[str]`
+  - `paraphrase_normalize(text: str) -> str`
+  - `token_shingle_minhash(shingles: set[tuple[str, ...]], num_perms: int = 48) -> tuple[int, ...]`
+  - `compute_inflation_bounds(split_mask: SplitMask, *, item_scores: Mapping[str, float] | Sequence[float] | None = None, observed_score: float | None = None) -> InflationBounds`
+  - `run_benchmark(*, corpus_size: int = 120, benchmark_size: int = 40) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--mode` (choices=('standard', '13gram'), default='standard'), `--observed-score`, `--corpus`, `--benchmark`, `--ngram-size` (default=5), `--min-containment` (default=0.25), `--min-fuzzy-ratio` (default=0.72), `--min-exact-span` (default=6), `--fail-on-contamination`
+
+#### `ablation-ledger` (`ablation_ledger`)
+- **Path / Import**: `packages/ablation-ledger/src` -> `import ablation_ledger` (re-exports both `core` & `extensions`; CLI: `python3 -m ablation_ledger.cli`)
+- **Core classes**:
+  - `BudgetSpec`(compute_units: float, wall_clock_seconds: float, token_budget: int | None = None) — methods: `from_dict(cls, data: dict[str, Any]) -> BudgetSpec` [from_dict, to_dict]
+  - `RunRecord`(variant: str, seed: int, metric: float, budget: BudgetSpec, config_hash: str = '', notes: str = '') — methods: `from_dict(cls, data: dict[str, Any]) -> RunRecord` [from_dict, to_dict]
+  - `BudgetAudit`(baseline_mean_compute: float, variant_mean_compute: float, compute_ratio: float, baseline_mean_wall_clock: float, variant_mean_wall_clock: float, wall_clock_ratio: float, token_ratio: float | None, tolerance_ratio: float, ... (+2 fields)) [to_dict]
+  - `SeedAudit`(baseline_seeds: list[int], variant_seeds: list[int], paired_seeds: list[int], missing_from_variant: list[int], extra_in_variant: list[int], min_seeds_required: int, complete: bool, violations: list[str] = field(default_factory=list)) [to_dict]
+  - `PairedComparison`(baseline: str, variant: str, metric_name: str, higher_is_better: bool, n_paired: int, baseline_mean: float, variant_mean: float, raw_mean_diff: float, ... (+13 fields)) [to_dict]
+  - `AblationReport`(experiment_id: str, baseline: str, metric_name: str, higher_is_better: bool, alpha: float, budget_tolerance: float, min_seeds: int, comparisons: list[PairedComparison], ... (+2 fields)) [to_dict]
+  - `AblationLedger` — methods: `__init__(self, experiment_id: str, baseline: str, metric_name: str = 'score', *, higher_is_better: bool = True, alpha: float = 0.05, budget_tolerance: float = 0.05, min_seeds: int = 3, bootstrap_samples: int = 2000, bootstrap_seed: int = 0) -> None; record(self, run: RunRecord) -> None; record_many(self, runs: Iterable[RunRecord]) -> None; variants(self) -> list[str]; audit_seeds(self, variant: str) -> SeedAudit; ... (+5)` [from_dict, to_dict]
+- **Core functions**:
+  - `paired_t_test(diffs: list[float]) -> tuple[float | None, float, float, float, float | None]`
+- **Extensions (`extensions.py`)**:
+  - class `BootstrapTestResult`(observed_mean: float, p_value: float, ci_low: float, ci_high: float, n_paired: int, samples: int, seed: int, alternative: str) [to_dict]
+  - class `HolmBonferroniEntry`(label: str, raw_p_value: float, adjusted_p_value: float, rank: int, threshold: float, rejected: bool) [to_dict]
+  - class `HolmBonferroniReport`(experiment_id: str, alpha: float, entries: list[HolmBonferroniEntry], adjusted_verdicts: dict[str, str], promoted_variants: list[str], demoted_variants: list[str]) — methods: `entry_for(self, variant: str) -> HolmBonferroniEntry` [to_dict]
+  - `bootstrap_paired_p_value(diffs: Sequence[float], *, samples: int = 2000, seed: int = 0, alpha: float = 0.05, alternative: str = 'two-sided') -> BootstrapTestResult`
+  - `holm_bonferroni_adjust(p_values: Mapping[str, float] | Sequence[float], *, alpha: float = 0.05) -> list[HolmBonferroniEntry]`
+  - `apply_holm_bonferroni(report: AblationReport, *, alpha: float | None = None, p_values_override: Mapping[str, float] | None = None) -> HolmBonferroniReport`
+  - `render_markdown_table(report: AblationReport, *, holm: HolmBonferroniReport | None = None, precision: int = 4, include_ci: bool = True, include_budget: bool = True) -> str`
+  - `render_latex_table(report: AblationReport, *, holm: HolmBonferroniReport | None = None, caption: str | None = None, label: str | None = None, precision: int = 4, include_ci: bool = True, include_budget: bool = True) -> str`
+  - `render_ablation_table(report: AblationReport, *, fmt: str = 'markdown', holm: HolmBonferroniReport | None = None, precision: int = 4, include_ci: bool = True, include_budget: bool = True, caption: str | None = None, label: str | None = None) -> str`
+  - `run_benchmark(*, num_variants: int = 10, num_seeds: int = 8, bootstrap_samples: int = 250, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--format` (choices=('json', 'markdown', 'latex'), default='json'), `--holm`, `--indent` (default=2)
+
+### 7. `products/pilotpulse` — AI Workflow ROI & Canary Rollout Studio
+
+#### `workflow-roi-calc` (`workflow_roi_calc`)
+- **Path / Import**: `packages/workflow-roi-calc/src` -> `import workflow_roi_calc` (re-exports both `core` & `extensions`; CLI: `python3 -m workflow_roi_calc.cli`)
+- **Core constants**: `VALID_REWORK_MODELS`, `VALID_CURVE_TYPES`
+- **Core classes**:
+  - `WorkflowState`(handle_time_minutes: float, rework_rate: float = 0.0, rework_time_multiplier: float = 1.0, qa_review_minutes: float = 0.0, hourly_labor_cost: float = 75.0, variable_tool_cost_per_unit: float = 0.0) — methods: `validate(self, label: str = 'workflow') -> None`
+  - `AdoptionCurve`(start_rate: float, target_rate: float, ramp_months: int, curve_type: str = 'linear') — methods: `validate(self) -> None; rate_at_month(self, month: int) -> float`
+  - `InvestmentProfile`(upfront_implementation_cost: float, monthly_fixed_cost: float, discount_rate_annual: float = 0.08) — methods: `validate(self) -> None`
+  - `WorkflowScenario`(name: str, monthly_volume: float, baseline: WorkflowState, assisted: WorkflowState, adoption: AdoptionCurve, investment: InvestmentProfile, horizon_months: int = 24, rework_model: str = 'geometric') — methods: `validate(self) -> None`
+  - `UnitEconomics`(expected_rework_passes: float, rework_minutes_per_unit: float, effective_minutes_per_unit: float, labor_cost_per_unit: float, variable_tool_cost_per_unit: float, total_cost_per_unit: float) [to_dict]
+  - `MonthlyCashflow`(month: int, adoption_rate: float, assisted_units: float, baseline_units: float, baseline_cost: float, blended_cost: float, gross_savings: float, fixed_cost: float, ... (+3 fields)) [to_dict]
+  - `WorkflowROIReport`(scenario_name: str, horizon_months: int, rework_model: str, baseline_unit: UnitEconomics, assisted_unit: UnitEconomics, minutes_saved_per_assisted_unit: float, cost_saved_per_assisted_unit: float, steady_state_monthly_net_savings: float, ... (+10 fields)) [to_dict]
+- **Core functions**:
+  - `compute_unit_economics(state: WorkflowState, rework_model: str = 'geometric') -> UnitEconomics`
+  - `evaluate_workflow_roi(scenario: WorkflowScenario) -> WorkflowROIReport`
+  - `run_sensitivity_grid(scenario: WorkflowScenario, rework_rates: list[float], adoption_targets: list[float]) -> list[dict[str, Any]]`
+  - `scenario_from_dict(data: dict[str, Any]) -> WorkflowScenario`
+  - `demo_scenario() -> WorkflowScenario`
+- **Extensions (`extensions.py`)**:
+  - class `DistributionSummary`(p10: float, p50: float, p90: float, mean: float, std_dev: float, min_value: float, max_value: float) — methods: `from_samples(cls, samples: list[float]) -> DistributionSummary` [to_dict]
+  - class `UncertaintySpec`(trials: int = 1000, seed: int = 42, adoption_target_range: tuple[float, float] | None = None, assisted_handle_time_range: tuple[float, float] | None = None, assisted_rework_rate_range: tuple[float, float] | None = None) — methods: `resolve_ranges(self, scenario: WorkflowScenario) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]`
+  - class `MonteCarloReport`(scenario_name: str, trials: int, seed: int, horizon_months: int, adoption_target_range: tuple[float, float], assisted_handle_time_range: tuple[float, float], assisted_rework_rate_range: tuple[float, float], npv: DistributionSummary, ... (+6 fields)) [to_dict]
+  - `run_monte_carlo_sensitivity(scenario: WorkflowScenario, config: UncertaintySpec | None = None, *, trials: int | None = None, seed: int | None = None) -> MonteCarloReport`
+  - `run_benchmark(trials: int = 1000, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--no-schedule`, `--sensitivity`, `--monte-carlo`, `--trials` (default=1000), `--seed` (default=42), `--bench`, `--rework-rates` (default=[0.1, 0.2, 0.3]), `--adoption-targets` (default=[0.4, 0.65, 0.85])
+
+#### `adoption-rework-sim` (`adoption_rework_sim`)
+- **Path / Import**: `packages/adoption-rework-sim/src` -> `import adoption_rework_sim` (re-exports both `core` & `extensions`; CLI: `python3 -m adoption_rework_sim.cli`)
+- **Core classes**:
+  - `SimulationConfig`(arrival_rate_per_hour: float = 12.0, horizon_hours: float = 40.0, num_humans: int = 4, human_exec_minutes: float = 18.0, baseline_review_minutes: float = 2.0, human_error_rate: float = 0.05, human_rework_minutes: float = 10.0, ai_adoption_rate: float = 0.8, ... (+11 fields)) — methods: `validate(self) -> None` [to_dict]
+  - `BreakEvenAnalysis`(expected_human_minutes_baseline: float, expected_human_minutes_ai_task: float, expected_human_minutes_blended: float, net_minutes_saved_per_ai_task: float, break_even_ai_error_rate: float | None, queue_saturation_error_rate: float | None, theoretical_utilization_baseline: float, theoretical_utilization_ai: float, ... (+1 fields)) [to_dict]
+  - `QueueMetrics`(regime: str, tasks_arrived: int, tasks_completed: int, tasks_ai_routed: int, ai_errors_total: int, ai_errors_caught: int, ai_errors_escaped: int, total_human_work_minutes: float, ... (+9 fields)) [to_dict]
+  - `ReworkComparison`(config: SimulationConfig, break_even: BreakEvenAnalysis, baseline: QueueMetrics, ai_assisted: QueueMetrics, net_human_hours_saved: float, wait_time_delta_minutes: float, cycle_time_delta_minutes: float, verdict: str) [to_dict]
+  - `SweepPoint`(ai_error_rate: float, net_human_hours_saved: float, mean_wait_minutes: float, p95_wait_minutes: float, utilization: float, ending_backlog: int, creates_net_extra_work: bool, verdict: str) [to_dict]
+- **Core functions**:
+  - `compute_break_even(config: SimulationConfig) -> BreakEvenAnalysis`
+  - `simulate_queue(config: SimulationConfig, *, use_ai: bool) -> QueueMetrics`
+  - `run_comparison(config: SimulationConfig) -> ReworkComparison`
+  - `sweep_error_rates(base_config: SimulationConfig, error_rates: list[float]) -> list[SweepPoint]`
+- **Extensions (`extensions.py`)**:
+  - class `MMcAnalyticalMetrics`(arrival_rate_per_hour: float, service_rate_per_hour: float, num_servers: int, utilization: float, erlang_c_prob: float, expected_wait_minutes: float | None, expected_queue_length: float | None, expected_system_minutes: float | None, ... (+1 fields)) [to_dict]
+  - class `StageConfig`(name: str, num_reviewers: int = 2, service_rate_per_hour: float = 6.0, base_detection_rate: float = 0.75, escalation_prob: float = 0.25, escalate_on_defect: bool = False, rework_multiplier: float = 1.0, fatigue_drift_per_task: float = 0.005, ... (+2 fields)) — methods: `validate(self) -> None` [to_dict]
+  - class `MultiStageConfig`(stages: tuple[StageConfig, ...], arrival_rate_per_hour: float = 10.0, horizon_hours: float = 40.0, ai_error_rate: float = 0.25, sla_wait_minutes: float = 30.0, seed: int = 42) — methods: `validate(self) -> None` [to_dict]
+  - class `StageMetrics`(name: str, num_reviewers: int, tasks_arrived: int, tasks_completed: int, tasks_escalated: int, defects_seen: int, defects_caught: int, utilization: float, ... (+12 fields)) [to_dict]
+  - class `MultiStageResult`(total_arrivals: int, total_completed: int, total_defects: int, defects_caught: int, defects_escaped: int, overall_escape_rate: float, mean_end_to_end_minutes: float, p95_end_to_end_minutes: float, ... (+3 fields)) [to_dict]
+  - class `ExplosionThresholdReport`(current_arrival_rate_per_hour: float, analytical_threshold_per_hour: float, empirical_threshold_per_hour: float, bottleneck_stage: str, stage_critical_rates: dict[str, float | None], safety_margin_per_hour: float, headroom_ratio: float, currently_exploded: bool) [to_dict]
+  - class `FatigueDriftReport`(baseline_escape_rate: float, fatigued_escape_rate: float, escape_rate_drift: float, baseline_defects_escaped: int, fatigued_defects_escaped: int, additional_escaped_defects: int, per_stage_drift: dict[str, dict[str, float]], fatigue_severity: str) [to_dict]
+  - class `EscalationRoutingRecommendation`(current_escalation_probs: list[float], optimal_escalation_probs: list[float], current_total_cost: float, optimal_total_cost: float, cost_reduction_pct: float, current_escape_rate: float, optimal_escape_rate: float, optimal_mean_e2e_minutes: float, ... (+2 fields)) [to_dict]
+  - `default_multistage_config(*, arrival_rate_per_hour: float = 12.0, horizon_hours: float = 40.0, ai_error_rate: float = 0.25, seed: int = 42) -> MultiStageConfig`
+  - `compute_mmc_analytical(arrival_rate_per_hour: float, service_rate_per_hour: float, num_servers: int) -> MMcAnalyticalMetrics`
+  - `simulate_multistage_mmc(config: MultiStageConfig) -> MultiStageResult`
+  - `detect_explosion_threshold(config: MultiStageConfig, *, max_arrival_rate: float | None = None, search_steps: int = 8) -> ExplosionThresholdReport`
+  - `analyze_fatigue_drift(config: MultiStageConfig) -> FatigueDriftReport`
+  - `optimize_escalation_routing(config: MultiStageConfig, *, escaped_defect_cost: float = 120.0, wait_minute_cost: float = 0.8, escalation_overhead_cost: float = 4.0, explosion_penalty: float = 10000.0, grid_steps: int = 7) -> EscalationRoutingRecommendation`
+  - `run_benchmark(seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--multistage`, `--sweep` (default=''), `--arrival-rate` (default=12.0), `--horizon-hours` (default=40.0), `--num-humans` (default=4), `--human-exec` (default=18.0), `--ai-adoption` (default=0.8), `--ai-review` (default=6.0), `--ai-error-rate` (default=0.25), `--error-detection-rate` (default=0.85), `--ai-rework` (default=24.0), `--escaped-defect` (default=45.0), `--induced-demand` (default=1.0), `--seed` (default=42)
+
+#### `ai-prd-scorer` (`ai_prd_scorer`)
+- **Path / Import**: `packages/ai-prd-scorer/src` -> `import ai_prd_scorer` (re-exports both `core` & `extensions`; CLI: `python3 -m ai_prd_scorer.cli`)
+- **Core constants**: `VAGUE_USER_TERMS`, `SPECIFIC_ROLE_PATTERNS`, `WORKFLOW_CONTEXT_PATTERNS`, `NON_AI_BASELINE_PATTERNS`, `METRIC_PATTERNS`, `BASELINE_GAP_PATTERNS`, `FAILURE_MODE_PATTERNS`, `COST_IMPACT_PATTERNS`, `MITIGATION_PATTERNS`, `THRESHOLD_PATTERNS` (+3)
+- **Core classes**:
+  - `RubricWeights`(named_user: float = 25.0, non_ai_baseline: float = 25.0, failure_cost: float = 25.0, exit_criteria: float = 25.0) — methods: `as_map(self) -> dict[str, float]`
+  - `PRDSpec`(title: str, named_user: str = '', non_ai_baseline: str = '', failure_cost: str = '', exit_criteria: str = '', problem_statement: str = '', metadata: dict[str, Any] = field(default_factory=dict)) — methods: `from_dict(cls, data: dict[str, Any]) -> 'PRDSpec'` [from_dict]
+  - `LintFinding`(code: str, severity: str, dimension: str, message: str, remediation: str)
+  - `DimensionResult`(dimension: str, score: float, weight: float, passed: bool, signals_found: list[str], findings: list[LintFinding])
+  - `LintReport`(title: str, overall_score: float, grade: str, status: str, blocking_issues: list[str], dimensions: list[DimensionResult], findings: list[LintFinding]) [to_dict]
+- **Core functions**:
+  - `lint_prd(spec: PRDSpec, weights: RubricWeights | None = None, pass_threshold: float = 70.0) -> LintReport`
+  - `parse_markdown_prd(markdown_text: str) -> PRDSpec`
+  - `get_demo_specs() -> dict[str, PRDSpec]`
+- **Extensions (`extensions.py`)**:
+  - class `HypothesisItem`(statement: str, falsifiable: bool, metric_signals: list[str], line_number: int)
+  - class `BaselineClaim`(method: str, metrics: list[str], limitation: str | None, raw_text: str)
+  - class `BudgetConstraint`(kind: str, metric: str, operator: str, value: float, unit: str, raw_match: str, line_number: int)
+  - class `KillCriterion`(trigger: str, action: str, has_numeric_gate: bool, thresholds: list[str], line_number: int)
+  - class `RewriteSuggestion`(code: str, section: str, severity: str, issue: str, suggested_rewrite: str)
+  - class `StructuredMarkdownPRD`(title: str, sections: dict[str, str], hypotheses: list[HypothesisItem], non_ai_baselines: list[BaselineClaim], latency_budgets: list[BudgetConstraint], cost_budgets: list[BudgetConstraint], kill_criteria: list[KillCriterion], rewrite_suggestions: list[RewriteSuggestion], ... (+3 fields)) [to_dict]
+  - `parse_structured_markdown_prd(markdown_text: str) -> StructuredMarkdownPRD`
+  - `analyze_markdown_prd(markdown_text: str, pass_threshold: float = 70.0) -> dict[str, Any]`
+  - `run_benchmark(iterations: int = 100) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--bench-iterations` (default=100), `--extract`, `--pass-threshold` (default=70.0), `--strict`
+
+#### `rollout-gatekeeper` (`rollout_gatekeeper`)
+- **Path / Import**: `packages/rollout-gatekeeper/src` -> `import rollout_gatekeeper` (re-exports both `core` & `extensions`; CLI: `python3 -m rollout_gatekeeper.cli`)
+- **Core constants**: `STAGE_ORDER`, `DEFAULT_STAGE_POLICIES`
+- **Core classes**:
+  - `RolloutStage`
+  - `GateAction`
+  - `StagePolicy`(stage: RolloutStage, traffic_percent: float, min_samples: int, min_quality_score: float, max_override_rate: float, max_critical_error_rate: float, max_latency_p95_ms: float, max_quality_regression: float = 0.02, ... (+1 fields))
+  - `TelemetryWindow`(stage: RolloutStage, sample_count: int, quality_passes: int, override_count: int, critical_error_count: int, latency_p95_ms: float, baseline_quality: float, shadow_agreement_count: int | None = None, ... (+1 fields))
+  - `ThresholdCheck`(metric: str, observed: float, bound_value: float, threshold: float, status: str, detail: str) [to_dict]
+  - `RolloutDecision`(current_stage: RolloutStage, recommended_stage: RolloutStage, action: GateAction, current_traffic_percent: float, recommended_traffic_percent: float, confidence_z: float, reasons: tuple[str, ...], checks: tuple[ThresholdCheck, ...], ... (+1 fields)) [to_dict]
+  - `RolloutGatekeeper` — methods: `__init__(self, policies: Mapping[RolloutStage, StagePolicy] | None = None, confidence_z: float = 1.959963984540054, freeze_multiplier: float = 2.0) -> None; evaluate(self, window: TelemetryWindow) -> RolloutDecision; evaluate_sequence(self, windows: Sequence[TelemetryWindow]) -> dict[str, Any]`
+- **Core functions**:
+  - `wilson_interval(successes: int, total: int, z: float = 1.959963984540054) -> tuple[float, float]`
+- **Extensions (`extensions.py`)**:
+  - class `SPRTVerdict`
+  - class `SPRTConfig`(p0: float = 0.01, p1: float = 0.03, alpha: float = 0.01, beta: float = 0.05, min_samples: int = 50, min_fail_samples: int = 1, max_samples: int | None = 10000) — methods: `upper_bound(self) -> float; lower_bound(self) -> float; expected_samples_h0(self) -> float; expected_samples_h1(self) -> float`
+  - class `SPRTState`(samples: int, events: int, observed_rate: float, log_likelihood_ratio: float, lower_bound: float, upper_bound: float, verdict: SPRTVerdict) [to_dict]
+  - class `BernoulliSPRT` — methods: `__init__(self, config: SPRTConfig) -> None; reset(self) -> None; update(self, trials: int, events: int) -> SPRTState; state(self) -> SPRTState`
+  - class `GuardrailRule`(name: str, threshold: float, comparator: str = 'le', hard_rollback_threshold: float | None = None, consecutive_breaches_to_rollback: int = 1) — methods: `evaluate_value(self, value: float) -> tuple[bool, bool]`
+  - class `GuardrailCheckResult`(name: str, observed: float | None, threshold: float, comparator: str, status: str, consecutive_breaches: int) [to_dict]
+  - class `BlastRadiusStep`(name: str, traffic_percent: float, min_samples: int = 100, max_samples: int = 5000, soak_seconds: float = 0.0)
+  - class `BlastRadiusSchedule`(steps: tuple[BlastRadiusStep, ...])
+  - class `CanaryObservation`(trials: int, events: int, elapsed_seconds: float = 0.0, guardrails: Mapping[str, float] = field(default_factory=dict))
+  - class `CanaryDecision`(tick: int, action: GateAction, step_index: int, step_name: str, traffic_percent: float, next_step_name: str, next_traffic_percent: float, sprt: SPRTState, ... (+4 fields)) [to_dict]
+  - class `SPRTCanaryEngine` — methods: `__init__(self, sprt_config: SPRTConfig | None = None, schedule: BlastRadiusSchedule | None = None, guardrails: Sequence[GuardrailRule] = (), *, rollback_to_zero: bool = True, rollback_on_inconclusive: bool = False) -> None; reset(self) -> None; current_step(self) -> BlastRadiusStep; is_terminated(self) -> bool; is_completed(self) -> bool; ... (+3)`
+  - `run_sprt_benchmark(num_simulations: int = 80, batch_size: int = 40, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--input-json`, `--stage` (choices=[stage.value for stage in RolloutStage]), `--samples`, `--quality-passes`, `--overrides`, `--critical-errors` (default=0), `--latency-p95`, `--baseline-quality`, `--shadow-agreements`, `--window-minutes` (default=60)
+
+#### `tco-build-vs-buy` (`tco_build_vs_buy`)
+- **Path / Import**: `packages/tco-build-vs-buy/src` -> `import tco_build_vs_buy` (re-exports both `core` & `extensions`; CLI: `python3 -m tco_build_vs_buy.cli`)
+- **Core constants**: `HOURS_PER_MONTH`, `SECONDS_PER_MONTH`
+- **Core classes**:
+  - `WorkloadProfile`(monthly_requests: int, avg_input_tokens: int, avg_output_tokens: int, monthly_growth_rate: float = 0.06, peak_to_average_ratio: float = 2.5, horizon_months: int = 12) — methods: `requests_in_month(self, month_index: int) -> int`
+  - `HostedApiConfig`(input_cost_per_million: float = 2.5, output_cost_per_million: float = 10.0, cache_hit_rate: float = 0.25, cached_input_discount: float = 0.5, monthly_platform_fee: float = 1000.0, upfront_integration_cost: float = 8000.0, monthly_engineering_cost: float = 3500.0) — methods: `effective_input_rate(self) -> float`
+  - `FinetunedOpenConfig`(input_cost_per_million: float = 0.45, output_cost_per_million: float = 1.2, upfront_data_and_training_cost: float = 35000.0, retrain_cadence_months: int = 3, retrain_cost_per_cycle: float = 6500.0, monthly_eval_and_tooling_cost: float = 2000.0, monthly_engineering_cost: float = 12000.0)
+  - `SelfHostedGpuConfig`(gpu_hourly_rate: float = 3.2, gpu_tokens_per_second: float = 12000.0, target_utilization: float = 0.65, redundancy_factor: float = 1.25, min_gpus: int = 2, upfront_cluster_setup_cost: float = 45000.0, monthly_engineering_cost: float = 24000.0, monthly_infra_overhead_cost: float = 4500.0, ... (+3 fields)) — methods: `monthly_cost_per_gpu(self) -> float; required_gpus(self, total_monthly_tokens: float, peak_to_average_ratio: float) -> int`
+  - `MonthlyCostPoint`(month: int, requests: int, input_tokens: int, output_tokens: int, variable_cost: float, fixed_and_ops_cost: float, one_time_or_retrain_cost: float, total_cost: float, ... (+2 fields))
+  - `OptionTcoSummary`(option_id: str, label: str, total_cost: float, upfront_and_retrain_cost: float, variable_cost: float, fixed_and_ops_cost: float, total_requests: int, total_tokens: int, ... (+5 fields))
+  - `CrossoverAnalysis`(baseline_option: str, challenger_option: str, cumulative_crossover_month: int | None, steady_state_breakeven_monthly_requests: int | None, horizon_savings: float)
+  - `SensitivityPoint`(volume_multiplier: float, month1_requests: int, recommended_option: str, option_totals: dict[str, float])
+  - `ComparisonReport`(horizon_months: int, recommended_option: str, savings_vs_runner_up: float, savings_vs_most_expensive: float, workload: dict[str, Any], options: list[OptionTcoSummary], crossovers: list[CrossoverAnalysis], sensitivity: list[SensitivityPoint]) [to_dict]
+- **Core functions**:
+  - `run_sensitivity_sweep(workload: WorkloadProfile, hosted: HostedApiConfig, finetuned: FinetunedOpenConfig, self_hosted: SelfHostedGpuConfig, multipliers: tuple[float, ...] = (0.25, 0.5, 1.0, 2.0, 4.0)) -> list[SensitivityPoint]`
+  - `compare_tco(workload: WorkloadProfile, hosted: HostedApiConfig | None = None, finetuned: FinetunedOpenConfig | None = None, self_hosted: SelfHostedGpuConfig | None = None, sensitivity_multipliers: tuple[float, ...] = (0.25, 0.5, 1.0, 2.0, 4.0)) -> ComparisonReport`
+  - `default_workload() -> WorkloadProfile`
+  - `default_configs() -> tuple[HostedApiConfig, FinetunedOpenConfig, SelfHostedGpuConfig]`
+- **Extensions (`extensions.py`)**:
+  - class `StaffingRole`(title: str, fte: float, annual_fully_loaded_usd: float, annual_inflation_rate: float = 0.04, start_month: int = 1, extra_fte_per_n_gpus: int = 0, extra_fte_step: float = 0.0) — methods: `active_fte(self, month: int, active_gpus: int = 0) -> float; monthly_cost(self, month: int, active_gpus: int = 0) -> float`
+  - class `StaffingPlan`(roles: tuple[StaffingRole, ...] = ()) — methods: `monthly_cost_and_fte(self, month: int, active_gpus: int = 0) -> tuple[float, float]`
+  - class `GpuDepreciationSchedule`(unit_capex_usd: float = 32000.0, useful_life_months: int = 36, salvage_value_ratio: float = 0.15, method: DepreciationMethod = 'double_declining', monthly_power_and_colo_per_gpu: float = 380.0, annual_warranty_and_spares_rate: float = 0.08, cloud_fallback_hourly_rate: float = 0.0) — methods: `unit_salvage_value(self) -> float; unit_depreciation_curve(self) -> list[float]; monthly_operating_overhead_per_gpu(self) -> float`
+  - class `DataLabelingPlan`(initial_examples: int = 10000, cost_per_example_usd: float = 1.25, monthly_base_examples: int = 1500, sampled_request_rate: float = 0.0001, monthly_max_examples: int = 25000, qa_review_overhead_ratio: float = 0.2) — methods: `monthly_cost(self, month: int, monthly_requests: int) -> float`
+  - class `EvalMaintenancePlan`(monthly_eval_runs: int = 4, eval_examples_per_run: int = 2000, cost_per_1k_eval_examples_usd: float = 18.0, monthly_harness_infra_usd: float = 1200.0, drift_audit_cadence_months: int = 3, drift_audit_cost_usd: float = 3500.0, upgrade_cadence_months: int = 12, upgrade_migration_cost_usd: float = 8000.0) — methods: `monthly_cost(self, month: int) -> float`
+  - class `ExtendedOptionConfig`(staffing: StaffingPlan, data_labeling: DataLabelingPlan, eval_maintenance: EvalMaintenancePlan, gpu_depreciation: GpuDepreciationSchedule | None = None)
+  - class `Extended36mConfig`(hosted_api: HostedApiConfig = field(default_factory=HostedApiConfig), finetuned_open: FinetunedOpenConfig = field(default_factory=FinetunedOpenConfig), self_hosted_gpu: SelfHostedGpuConfig = field(default_factory=SelfHostedGpuConfig), hosted_ops: ExtendedOptionConfig = field(default_factory=lambda: default_hosted_ops()), finetuned_ops: ExtendedOptionConfig = field(default_factory=lambda: default_finetuned_ops()), self_hosted_ops: ExtendedOptionConfig = field(default_factory=lambda: default_self_hosted_ops()), annual_discount_rate: float = 0.08, include_salvage_credit: bool = True)
+  - class `DetailedMonthlyCostPoint`(month: int, requests: int, total_tokens: int, compute_or_token_cost: float, staffing_cost: float, gpu_depreciation_cost: float, data_labeling_cost: float, eval_maintenance_cost: float, ... (+7 fields))
+  - class `ExtendedOptionSummary`(option_id: OptionId, label: str, horizon_months: int, total_cost: float, salvage_value_credit: float, net_tco: float, npv_cost: float, total_compute_or_token_cost: float, ... (+12 fields))
+  - class `VolumeCrossoverPoint`(baseline_option: OptionId, challenger_option: OptionId, crossover_monthly_requests: int | None, baseline_cost_at_crossover: float | None, challenger_cost_at_crossover: float | None, always_cheaper: OptionId | None)
+  - class `VolumeBand`(min_monthly_requests: int, max_monthly_requests: int | None, recommended_option: OptionId)
+  - class `CrossoverVolumeReport`(horizon_months: int, avg_input_tokens: int, avg_output_tokens: int, monthly_growth_rate: float, crossovers: list[VolumeCrossoverPoint], winning_bands: list[VolumeBand]) [to_dict]
+  - class `Extended36mReport`(horizon_months: int, recommended_option: OptionId, savings_vs_runner_up: float, savings_vs_most_expensive: float, annual_discount_rate: float, workload: dict[str, Any], options: list[ExtendedOptionSummary], crossover_volumes: CrossoverVolumeReport) [to_dict]
+  - `default_hosted_ops() -> ExtendedOptionConfig`
+  - `default_finetuned_ops() -> ExtendedOptionConfig`
+  - `default_self_hosted_ops() -> ExtendedOptionConfig`
+  - `default_36m_workload() -> WorkloadProfile`
+  - `find_crossover_volumes(template_workload: WorkloadProfile, config: Extended36mConfig | None = None, min_monthly_requests: int = 10000, max_monthly_requests: int = 250000000, grid_points: int = 20) -> CrossoverVolumeReport`
+  - `compare_36m_tco(workload: WorkloadProfile | None = None, config: Extended36mConfig | None = None, min_crossover_requests: int = 10000, max_crossover_requests: int = 250000000) -> Extended36mReport`
+  - `run_benchmark(iterations: int = 1) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--mode-36m`, `--bench`, `--monthly-requests` (default=4000000), `--avg-input-tokens` (default=1200), `--avg-output-tokens` (default=350), `--monthly-growth-rate` (default=0.07), `--peak-to-average-ratio` (default=2.5), `--horizon-months` (default=12), `--api-input-rate` (default=2.5), `--api-output-rate` (default=10.0), `--gpu-hourly-rate` (default=3.2), `--compact`
+
+### 8. `products/edgeguard` — Sim-to-Real, Roofline & Thermal Safety Suite
+
+#### `sim2real-envelope` (`sim2real_envelope`)
+- **Path / Import**: `packages/sim2real-envelope/src` -> `import sim2real_envelope` (re-exports both `core` & `extensions`; CLI: `python3 -m sim2real_envelope.cli`)
+- **Core constants**: `AXES`
+- **Core classes**:
+  - `NominalParameters`(friction: float = 0.8, mass: float = 2.0, latency_ms: float = 10.0) — methods: `scale_for(self, axis: str) -> float`
+  - `EnvelopeThresholds`(min_success_rate: float = 0.85, max_tracking_error: float = 0.15, max_control_effort: float = 1.0, min_safe_transfer_rate: float = 0.8, max_allowed_success_gap: float = 0.15, max_allowed_shrinkage: float = 0.25)
+  - `OperatingPoint`(point_id: str, friction: float, mass: float, latency_ms: float, success_rate: float, tracking_error: float, control_effort: float) — methods: `passes(self, thresholds: EnvelopeThresholds) -> bool; axis_value(self, axis: str) -> float`
+  - `PointGap`(real_point_id: str, matched_sim_point_id: str, friction_shift: float, mass_shift: float, latency_shift_ms: float, normalized_param_distance: float, success_gap: float, tracking_error_gap: float, ... (+5 fields))
+  - `AxisSensitivity`(axis: str, sample_count: int, mean_abs_normalized_shift: float, max_abs_normalized_shift: float, ols_slope: float, pearson_r: float, max_success_gap: float, risk_score: float)
+  - `EnvelopeComparisonReport`(sim_point_count: int, real_point_count: int, sim_coverage: float, real_coverage: float, safe_transfer_rate: float, coverage_shrinkage: float, volume_retention_ratio: float, mean_success_gap: float, ... (+8 fields)) [to_dict]
+- **Core functions**:
+  - `compare_envelopes(sim_points: Sequence[OperatingPoint], real_points: Sequence[OperatingPoint], *, nominal: NominalParameters | None = None, thresholds: EnvelopeThresholds | None = None) -> EnvelopeComparisonReport`
+  - `load_envelope_from_dict(payload: dict[str, Any]) -> tuple[list[OperatingPoint], list[OperatingPoint], NominalParameters, EnvelopeThresholds]`
+  - `build_demo_envelope() -> tuple[list[OperatingPoint], list[OperatingPoint], NominalParameters, EnvelopeThresholds]`
+- **Extensions (`extensions.py`)**:
+  - class `DomainBounds`(friction_range: tuple[float, float] = (0.4, 1.2), mass_range: tuple[float, float] = (1.2, 3.0), latency_ms_range: tuple[float, float] = (5.0, 40.0)) — methods: `range_for(self, axis: str) -> tuple[float, float]; normalize(self, point: OperatingPoint) -> tuple[float, float, float]; contains(self, point: OperatingPoint) -> bool; from_points(cls, points: Sequence[OperatingPoint]) -> DomainBounds`
+  - class `CoverageAnalysisReport`(point_count: int, in_bounds_count: int, out_of_bounds_count: int, bins_per_axis: int, total_cells: int, occupied_cells: int, cell_coverage_ratio: float, reference_mode: str, ... (+6 fields)) [to_dict]
+  - class `MahalanobisScore`(point_id: str, mahalanobis_distance: float, squared_distance: float, chi2_p_value: float, is_out_of_envelope: bool, dominant_z_axis: str, axis_z_scores: tuple[float, float, float])
+  - class `MahalanobisDetectionReport`(reference_count: int, evaluated_count: int, distance_threshold: float, out_of_envelope_count: int, out_of_envelope_rate: float, mean_distance: float, max_distance: float, flagged_point_ids: tuple[str, ...], ... (+1 fields)) [to_dict]
+  - class `MahalanobisDetector`(mean: tuple[float, float, float], covariance: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]], precision: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]], nominal: NominalParameters, regularization: float, distance_threshold: float, reference_count: int) — methods: `score_point(self, point: OperatingPoint) -> MahalanobisScore; detect(self, points: Sequence[OperatingPoint]) -> MahalanobisDetectionReport`
+  - class `FailureBoundaryCell`(indices: tuple[int, int, int], friction_bin: tuple[float, float], mass_bin: tuple[float, float], latency_ms_bin: tuple[float, float], sample_count: int, pass_count: int, fail_count: int, pass_rate: float | None, ... (+3 fields))
+  - class `FailureBoundaryReport`(point_count: int, bins_per_axis: int, total_cells: int, pass_cells: int, fail_cells: int, boundary_cells: int, unexplored_cells: int, boundary_fraction: float, ... (+3 fields)) [to_dict]
+  - `generate_halton_unit_points(count: int, *, start_index: int = 1) -> list[tuple[float, float, float]]`
+  - `generate_grid_unit_points(bins_per_axis: int) -> list[tuple[float, float, float]]`
+  - `analyze_dr_coverage(points: Sequence[OperatingPoint], bounds: DomainBounds, *, bins_per_axis: int = 4, reference_samples: int = 125, reference_mode: str = 'halton') -> CoverageAnalysisReport`
+  - `fit_mahalanobis_detector(reference_points: Sequence[OperatingPoint], *, nominal: NominalParameters | None = None, regularization: float = 0.0001, distance_threshold: float = DEFAULT_MAHALANOBIS_THRESHOLD) -> MahalanobisDetector`
+  - `build_failure_boundary_grid(points: Sequence[OperatingPoint], *, thresholds: EnvelopeThresholds | None = None, bounds: DomainBounds | None = None, bins_per_axis: int = 4) -> FailureBoundaryReport`
+  - `run_scale_benchmark(point_count: int = 200, *, bins_per_axis: int = 4) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--compact`
+
+#### `sensor-fault-abort` (`sensor_fault_abort`)
+- **Path / Import**: `packages/sensor-fault-abort/src` -> `import sensor_fault_abort` (re-exports both `core` & `extensions`; CLI: `python3 -m sensor_fault_abort.cli`)
+- **Core classes**:
+  - `HealthState`
+  - `AbortAction`
+  - `FaultKind`
+  - `SensorSpec`(sensor_id: str, expected_period_s: float, max_stale_s: float, max_dropped_frames: int, max_drift_magnitude: float, max_drift_rate: float, critical: bool = True) [to_dict]
+  - `WatchdogConfig`(degraded_fault_limit: int = 3, recovery_clean_frames: int = 5, drift_ema_alpha: float = 0.25, abort_multiplier: float = 2.0)
+  - `SensorReading`(sensor_id: str, timestamp_s: float, sequence_id: int, value: float, reference_value: float | None = None) [to_dict]
+  - `FaultEvent`(sensor_id: str, kind: FaultKind, timestamp_s: float, severity: str, message: str, metric_value: float, threshold: float) [to_dict]
+  - `SensorStatus`(sensor_id: str, frames_received: int = 0, dropped_frames_total: int = 0, consecutive_dropped_frames: int = 0, clean_frames: int = 0, last_timestamp_s: float | None = None, last_sequence_id: int | None = None, last_value: float | None = None, ... (+3 fields)) [to_dict]
+  - `WatchdogDecision`(timestamp_s: float, state: HealthState, action: AbortAction, latched: bool, reason: str, new_faults: list[FaultEvent] = field(default_factory=list)) [to_dict]
+  - `SensorWatchdog` — methods: `__init__(self, specs: list[SensorSpec], config: WatchdogConfig | None = None, start_time_s: float = 0.0) -> None; state(self) -> HealthState; is_latched(self) -> bool; fault_history(self) -> list[FaultEvent]; ingest(self, reading: SensorReading) -> WatchdogDecision; ... (+3)`
+- **Core functions**:
+  - `run_simulation(specs: list[SensorSpec], readings: list[SensorReading], config: WatchdogConfig | None = None, check_times: list[float] | None = None, start_time_s: float = 0.0) -> dict[str, Any]`
+- **Extensions (`extensions.py`)**:
+  - class `OperatingMode`
+  - class `ChannelSample`(sensor_id: str, timestamp_s: float, value: float) [to_dict]
+  - class `VotingResult`(timestamp_s: float, quorum_met: bool, consensus_value: float | None, inliers: tuple[str, ...], outliers: tuple[str, ...], stale_channels: tuple[str, ...], residuals: dict[str, float], spread: float, ... (+1 fields)) [to_dict]
+  - class `MultiSensorVoter` — methods: `__init__(self, tolerance: float, min_quorum: int = 2, max_age_s: float | None = None, strategy: str = 'median') -> None; vote(self, samples: list[ChannelSample], now_s: float | None = None) -> VotingResult`
+  - class `InnovationStatus`(sensor_id: str, timestamp_s: float, innovation: float, nis: float, cusum_pos: float, cusum_neg: float, alarm: bool, reason: str) [to_dict]
+  - class `InnovationResidualMonitor` — methods: `__init__(self, innovation_variance: float = 0.25, nis_threshold: float = 9.0, cusum_drift: float = 0.25, cusum_threshold: float = 3.0, ema_alpha: float = 0.2) -> None; update(self, sensor_id: str, timestamp_s: float, measured: float, predicted: float, variance_override: float | None = None) -> InnovationStatus; reset_channel(self, sensor_id: str) -> None; reset_all(self) -> None`
+  - class `ModePolicy`(nominal_speed_scale: float = 1.0, slow_speed_scale: float = 0.4, safe_stop_speed_scale: float = 0.0, slow_entry_faults: int = 1, safe_stop_faults: int = 3, recovery_clean_ticks: int = 4)
+  - class `ModeTransition`(timestamp_s: float, from_mode: OperatingMode, to_mode: OperatingMode, speed_scale: float, reason: str) [to_dict]
+  - class `DegradedModeController` — methods: `__init__(self, policy: ModePolicy | None = None) -> None; mode(self) -> OperatingMode; is_latched(self) -> bool; speed_scale(self) -> float; transitions(self) -> list[ModeTransition]; ... (+2)`
+  - class `BlackBoxFrame`(seq: int, timestamp_s: float, mode: OperatingMode, speed_scale: float, consensus_value: float | None, inliers: tuple[str, ...], outliers: tuple[str, ...], max_nis: float, ... (+2 fields)) [to_dict]
+  - class `BlackBoxRingBuffer` — methods: `__init__(self, capacity: int = 256, post_trigger_frames: int = 0) -> None; capacity(self) -> int; is_frozen(self) -> bool; total_recorded(self) -> int; dropped_when_frozen(self) -> int; ... (+7)`
+  - class `SupervisorStep`(seq: int, timestamp_s: float, mode: OperatingMode, speed_scale: float, voting: VotingResult, innovations: dict[str, InnovationStatus], transition: ModeTransition | None, recorded_in_black_box: bool) [to_dict]
+  - class `RedundantSafetySupervisor` — methods: `__init__(self, voter: MultiSensorVoter, innovation_monitor: InnovationResidualMonitor | None = None, mode_controller: DegradedModeController | None = None, black_box: BlackBoxRingBuffer | None = None, freeze_on_safe_stop: bool = True) -> None; step(self, samples: list[ChannelSample], *, predicted_value: float | None = None, now_s: float | None = None, watchdog_decision: WatchdogDecision | None = None) -> SupervisorStep`
+  - `run_benchmark(ticks: int = 1000, channels: int = 5, ring_capacity: int = 256) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--scenario`, `--bench`
+
+#### `accel-roofline-calc` (`accel_roofline_calc`)
+- **Path / Import**: `packages/accel-roofline-calc/src` -> `import accel_roofline_calc` (re-exports both `core` & `extensions`; CLI: `python3 -m accel_roofline_calc.cli`)
+- **Core constants**: `HARDWARE_PRESETS`
+- **Core classes**:
+  - `HardwareSpec`(name: str, peak_tflops: float, memory_bandwidth_gbs: float, precision: str = 'bf16', sram_bandwidth_gbs: float | None = None) — methods: `peak_gflops(self) -> float; ridge_point(self) -> float; sram_ridge_point(self) -> float | None` [to_dict]
+  - `KernelSpec`(name: str, flops: float, bytes_moved: float, measured_time_ms: float | None = None, dtype_bytes: int = 2) — methods: `arithmetic_intensity(self) -> float` [to_dict]
+  - `RooflineResult`(hardware_name: str, kernel_name: str, arithmetic_intensity: float, ridge_point: float, bound: str, attainable_tflops: float, compute_ceiling_tflops: float, memory_ceiling_tflops: float, ... (+10 fields)) [to_dict]
+  - `WorkloadReport`(hardware: HardwareSpec, results: tuple[RooflineResult, ...], total_flops: float, total_bytes_moved: float, aggregate_intensity: float, total_ideal_time_ms: float, total_measured_time_ms: float | None, aggregate_roofline_utilization: float | None, ... (+3 fields)) [to_dict]
+- **Core functions**:
+  - `get_hardware_preset(preset_id: str) -> HardwareSpec`
+  - `gemm_kernel(m: int, n: int, k: int, *, dtype_bytes: int = 2, name: str | None = None, measured_time_ms: float | None = None) -> KernelSpec`
+  - `attention_kernel(batch: int, heads: int, seq_len: int, head_dim: int, *, dtype_bytes: int = 2, flash: bool = True, name: str | None = None, measured_time_ms: float | None = None) -> KernelSpec`
+  - `elementwise_kernel(num_elements: int, *, ops_per_element: float = 1.0, reads: int = 1, writes: int = 1, dtype_bytes: int = 2, name: str = 'elementwise', measured_time_ms: float | None = None) -> KernelSpec`
+  - `analyze_kernel(hardware: HardwareSpec, kernel: KernelSpec, *, balance_rel_tol: float = 1e-06) -> RooflineResult`
+  - `analyze_workload(hardware: HardwareSpec, kernels: Sequence[KernelSpec]) -> WorkloadReport`
+  - `sweep_roofline_curve(hardware: HardwareSpec, intensities: Sequence[float] | None = None) -> list[dict[str, float | str]]`
+- **Extensions (`extensions.py`)**:
+  - class `MemoryTierSpec`(name: str, bandwidth_gbs: float, capacity_mb: float) — methods: `capacity_bytes(self) -> float` [to_dict]
+  - class `MemoryHierarchySpec`(hardware: HardwareSpec, hbm: MemoryTierSpec, l2: MemoryTierSpec, sram: MemoryTierSpec) — methods: `hbm_ridge_point(self) -> float; l2_ridge_point(self) -> float; sram_ridge_point(self) -> float` [to_dict]
+  - class `HierarchyTraffic`(hbm_bytes: float, l2_bytes: float, sram_bytes: float) [to_dict]
+  - class `OperatorProfile`(op_type: str, kernel: KernelSpec, traffic: HierarchyTraffic, working_set_bytes: float, metadata: dict[str, Any]) [to_dict]
+  - class `TierAnalysis`(tier: str, bytes_moved: float, arithmetic_intensity: float, ridge_point: float, ceiling_tflops: float, time_ms: float, bandwidth_gbs: float, capacity_mb: float, ... (+1 fields)) [to_dict]
+  - class `HierarchyRooflineResult`(hardware_name: str, kernel_name: str, flops: float, compute_time_ms: float, tiers: tuple[TierAnalysis, ...], bottleneck: str, attainable_tflops: float, ideal_time_ms: float, ... (+3 fields)) [to_dict]
+  - `get_hierarchy_preset(preset_id: str) -> MemoryHierarchySpec`
+  - `flash_attention_operator(batch: int, heads: int, seq_len: int, head_dim: int, *, kv_heads: int | None = None, causal: bool = True, block_q: int = 128, block_kv: int = 64, dtype_bytes: int = 2, name: str | None = None, measured_time_ms: float | None = None) -> OperatorProfile`
+  - `gemm_operator(m: int, n: int, k: int, *, batch: int = 1, tile_m: int = 128, tile_n: int = 128, tile_k: int = 64, dtype_bytes: int = 2, split_k: int = 1, name: str | None = None, measured_time_ms: float | None = None) -> OperatorProfile`
+  - `moe_operator(tokens: int, hidden_dim: int, ffn_dim: int, num_experts: int, top_k: int, *, gated: bool = True, dtype_bytes: int = 2, capacity_factor: float = 1.0, ep_size: int = 1, name: str | None = None, measured_time_ms: float | None = None) -> OperatorProfile`
+  - `analyze_memory_hierarchy(hierarchy: MemoryHierarchySpec, kernel_or_profile: KernelSpec | OperatorProfile, *, traffic: HierarchyTraffic | None = None, working_set_bytes: float | None = None) -> HierarchyRooflineResult`
+  - `build_operator_suite() -> list[OperatorProfile]`
+  - `render_roofline_svg(hierarchy: MemoryHierarchySpec, results: Sequence[HierarchyRooflineResult | RooflineResult] | None = None, *, width: int = 860, height: int = 520, title: str | None = None) -> str`
+  - `run_benchmark(preset: str = 'h100_sxm_bf16', iterations: int = 40) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-iterations` (default=40), `--list-presets`, `--preset` (default='h100_sxm_bf16'), `--hardware-name`, `--peak-tflops`, `--bandwidth-gbs`, `--precision` (default='bf16'), `--name` (default='custom_kernel'), `--flops` (required), `--bytes` (required), `--time-ms`, `-m` (required), `-n` (required), `-k` (required), `--dtype-bytes` (default=2), `--time-ms`, `--intensities`, `--width` (default=860), `--height` (default=520), `--title`
+- **Quirks / Notes**: CLI subcommands: `analyze, gemm, curve, hierarchy, svg`
+
+#### `edge-thermal-budget` (`edge_thermal_budget`)
+- **Path / Import**: `packages/edge-thermal-budget/src` -> `import edge_thermal_budget` (re-exports both `core` & `extensions`; CLI: `python3 -m edge_thermal_budget.cli`)
+- **Core classes**:
+  - `ThermalProfile`(ambient_c: float, throttle_start_c: float, junction_max_c: float, thermal_resistance_c_per_w: float, thermal_capacitance_j_per_c: float, min_throttle_scale: float = 0.35) — methods: `validate(self) -> None; time_constant_s(self) -> float; sustained_power_ceiling_w(self) -> float`
+  - `AcceleratorSpec`(name: str, peak_tops: float, idle_power_w: float, peak_compute_power_w: float, memory_bandwidth_gbps: float, tdp_w: float, voltage_freq_exponent: float = 1.6) — methods: `validate(self) -> None`
+  - `WorkloadStage`(name: str, ops_gops: float, memory_mb: float, target_hz: float, latency_budget_ms: float, efficiency: float = 0.72) — methods: `validate(self) -> None`
+  - `StageMetrics`(name: str, compute_ms: float, memory_ms: float, latency_ms: float, bottleneck: str, latency_budget_ms: float, meets_budget: bool, duty_cycle: float, ... (+1 fields))
+  - `ThermalStep`(time_s: float, junction_temp_c: float, clock_scale: float, power_w: float, total_latency_ms: float, total_duty_cycle: float, throttled: bool, deadline_missed: bool)
+  - `BudgetPlanResult`(accelerator: str, duration_s: float, dt_s: float, steady_state_temp_c: float, peak_temp_c: float, time_to_throttle_s: float | None, throttled_fraction: float, deadline_miss_fraction: float, ... (+9 fields)) [to_dict]
+- **Core functions**:
+  - `compute_clock_scale(junction_temp_c: float, thermal: ThermalProfile) -> float`
+  - `evaluate_stage(stage: WorkloadStage, accelerator: AcceleratorSpec, clock_scale: float = 1.0) -> StageMetrics`
+  - `simulate_thermal_budget(accelerator: AcceleratorSpec, thermal: ThermalProfile, stages: list[WorkloadStage], duration_s: float = 300.0, dt_s: float = 1.0, initial_temp_c: float | None = None, sample_every: int = 1) -> BudgetPlanResult`
+  - `recommend_max_hz_scale(accelerator: AcceleratorSpec, thermal: ThermalProfile, stages: list[WorkloadStage], duration_s: float = 300.0, dt_s: float = 1.0, iterations: int = 16) -> dict[str, Any]`
+  - `build_demo_scenario() -> tuple[AcceleratorSpec, ThermalProfile, list[WorkloadStage]]`
+- **Extensions (`extensions.py`)**:
+  - class `RCThermalNetwork`(r_jc_c_per_w: float, c_j_j_per_c: float, r_ca_c_per_w: float, c_c_j_per_c: float, base_ambient_c: float, junction_max_c: float, case_max_c: float | None = None) — methods: `validate(self) -> None; total_thermal_resistance_c_per_w(self) -> float; junction_time_constant_s(self) -> float; case_time_constant_s(self) -> float`
+  - class `AmbientSpike`(start_s: float, duration_s: float, delta_c: float, profile: str = 'trapezoid') — methods: `validate(self) -> None; delta_at(self, time_s: float) -> float`
+  - class `DVFSStep`(name: str, clock_scale: float, trip_temp_c: float, hysteresis_c: float = 3.0, power_scale: float | None = None) — methods: `validate(self) -> None`
+  - class `RCNetworkStep`(time_s: float, ambient_c: float, junction_temp_c: float, case_temp_c: float, dvfs_state: str, clock_scale: float, power_w: float, total_latency_ms: float, ... (+3 fields))
+  - class `RCNetworkSimulationResult`(accelerator: str, duration_s: float, dt_s: float, peak_ambient_c: float, peak_junction_c: float, peak_case_c: float, final_junction_c: float, final_case_c: float, ... (+13 fields)) [to_dict]
+  - class `BurstEnvelopeWindow`(window_s: float, max_burst_fps: float, headroom_ratio: float, burst_power_w: float, peak_junction_c: float, peak_case_c: float, min_clock_scale: float)
+  - class `FPSEnvelopeReport`(accelerator: str, nominal_pipeline_fps: float, peak_unthrottled_fps: float, sustained_fps: float, sustained_power_w: float, sustained_steady_junction_c: float, sustained_steady_case_c: float, burst_envelopes: list[BurstEnvelopeWindow]) [to_dict]
+  - `evaluate_ambient_c(base_ambient_c: float, time_s: float, spikes: Sequence[AmbientSpike] = ()) -> float`
+  - `simulate_rc_network_transient(accelerator: AcceleratorSpec, network: RCThermalNetwork, stages: Sequence[WorkloadStage], dvfs_steps: Sequence[DVFSStep], ambient_spikes: Sequence[AmbientSpike] = (), duration_s: float = 300.0, dt_s: float = 0.5, initial_junction_c: float | None = None, initial_case_c: float | None = None, sample_every: int = 1) -> RCNetworkSimulationResult`
+  - `compute_fps_envelope(accelerator: AcceleratorSpec, network: RCThermalNetwork, stages: Sequence[WorkloadStage], dvfs_steps: Sequence[DVFSStep], burst_windows_s: Sequence[float] = (5.0, 15.0, 30.0, 60.0), sustained_horizon_s: float = 600.0, dt_s: float = 1.0, ambient_spikes: Sequence[AmbientSpike] = (), iterations: int = 12) -> FPSEnvelopeReport`
+  - `build_default_rc_scenario() -> tuple[AcceleratorSpec, RCThermalNetwork, list[WorkloadStage], list[DVFSStep], list[AmbientSpike]]`
+  - `run_benchmark(num_scenarios: int = 8, duration_s: float = 180.0, dt_s: float = 0.5) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--scenario`, `--duration-s` (default=300.0), `--dt-s` (default=1.0), `--sample-every` (default=30), `--ambient-c`, `--recommend`
+
+#### `fleet-telemetry-pack` (`fleet_telemetry_pack`)
+- **Path / Import**: `packages/fleet-telemetry-pack/src` -> `import fleet_telemetry_pack` (re-exports both `core` & `extensions`; CLI: `python3 -m fleet_telemetry_pack.cli`)
+- **Core constants**: `VALID_SEVERITIES`, `SCHEMA_VERSION`
+- **Core classes**:
+  - `BundleIntegrityError`
+  - `ShiftTelemetry`(robot_id: str, site_id: str, autonomy_hours: float, distance_km: float, tasks_completed: int, software_version: str = 'unknown')
+  - `IncidentEvent`(incident_id: str, robot_id: str, timestamp_utc: str, severity: str, cause: str, disengagement: bool = True, recovery_seconds: float = 0.0, sensor_digest: str = '', ... (+1 fields)) — methods: `parsed_timestamp(self) -> datetime`
+  - `RobotMetrics`(robot_id: str, sites: tuple[str, ...], autonomy_hours: float, distance_km: float, tasks_completed: int, incidents: int, disengagements: int, intervention_rate_per_hour: float | None, ... (+3 fields))
+  - `FleetMetrics`(robot_count: int, shift_count: int, total_autonomy_hours: float, total_distance_km: float, total_tasks_completed: int, total_incidents: int, total_disengagements: int, intervention_rate_per_hour: float | None, ... (+9 fields))
+  - `IncidentBundle`(schema_version: str, fleet_id: str, summary: FleetMetrics, by_robot: dict[str, RobotMetrics], by_cause: dict[str, int], by_severity: dict[str, int], hotspot_robots: tuple[str, ...], incidents: tuple[dict[str, Any], ...], ... (+1 fields)) [to_dict]
+- **Core functions**:
+  - `verify_bundle_dict(data: dict[str, Any]) -> bool`
+  - `pack_bundle(fleet_id: str, shifts: Iterable[ShiftTelemetry], incidents: Iterable[IncidentEvent], *, hotspot_rate_threshold: float = 0.5) -> IncidentBundle`
+  - `compress_bundle(bundle: IncidentBundle, *, level: int = 9) -> bytes`
+  - `unpack_bundle(payload: bytes) -> IncidentBundle`
+  - `build_demo_dataset() -> tuple[str, list[ShiftTelemetry], list[IncidentEvent]]`
+- **Extensions (`extensions.py`)**:
+  - class `BundleArchiveEntry`(content_sha256: str, gzip_sha256: str, fleet_id: str, raw_bytes: int, gzip_bytes: int, seen_count: int)
+  - class `DeduplicationResult`(content_sha256: str, gzip_sha256: str, is_duplicate: bool, raw_bytes: int, gzip_bytes: int, saved_raw_bytes: int, saved_gzip_bytes: int)
+  - class `DeduplicationStats`(total_ingested: int, unique_bundles: int, duplicate_bundles: int, total_raw_bytes: int, stored_raw_bytes: int, stored_gzip_bytes: int, dedup_ratio: float, compression_ratio: float, ... (+1 fields))
+  - class `IncidentBundleDeduplicator` — methods: `__init__(self, *, compresslevel: int = 9) -> None; ingest(self, bundle: IncidentBundle) -> DeduplicationResult; ingest_gzip(self, payload: bytes) -> DeduplicationResult; get_gzip(self, content_sha256: str) -> bytes; get_bundle(self, content_sha256: str) -> IncidentBundle; ... (+2)`
+  - class `WilsonHoursBound`(autonomy_hours: float, interventions: int, confidence: float, z_score: float, point_hours: float | None, lower_hours: float | None, upper_hours: float | None, rate_lower_per_hour: float | None, ... (+2 fields))
+  - class `ParetoCauseItem`(cause: str, incident_count: int, disengagement_count: int, total_recovery_seconds: float, share: float, cumulative_share: float, in_vital_few: bool)
+  - class `FirmwareParetoReport`(firmware_version: str, robot_count: int, autonomy_hours: float, total_incidents: int, total_disengagements: int, hours_per_intervention: WilsonHoursBound, causes: tuple[ParetoCauseItem, ...], vital_few_causes: tuple[str, ...])
+  - `compress_bundle_gzip(bundle: IncidentBundle, *, compresslevel: int = 9) -> bytes`
+  - `unpack_bundle_gzip(payload: bytes) -> IncidentBundle`
+  - `wilson_hours_per_intervention(autonomy_hours: float, interventions: int, *, confidence: float = 0.95) -> WilsonHoursBound`
+  - `fleet_wilson_hours_bounds(bundle: IncidentBundle, *, confidence: float = 0.95, disengagements_only: bool = False) -> dict[str, WilsonHoursBound]`
+  - `firmware_root_cause_pareto(shifts: Iterable[ShiftTelemetry], incidents: Iterable[IncidentEvent], *, pareto_threshold: float = 0.8, confidence: float = 0.95, robot_firmware: Mapping[str, str] | None = None) -> dict[str, FirmwareParetoReport]`
+  - `run_benchmark(*, robot_count: int = 40, shifts_per_robot: int = 5, incidents_per_robot: int = 8, duplicate_bundles: int = 4) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--input`, `--hotspot-threshold` (default=0.4), `--write-bundle`, `--verify-bundle`
+- **Quirks / Notes**: Exceptions: `BundleIntegrityError`
+
+### 9. `products/loopcraft` — Real-Time Voice, Science, Energy & Career Proof Suite
+
+#### `voice-turn-latency` (`voice_turn_latency`)
+- **Path / Import**: `packages/voice-turn-latency/src` -> `import voice_turn_latency` (re-exports both `core` & `extensions`; CLI: `python3 -m voice_turn_latency.cli`)
+- **Core classes**:
+  - `LatencyDistribution`(p50_ms: float, p95_ms: float) — methods: `sample(self, rng: random.Random) -> float; mean_ms(self) -> float`
+  - `BargeInConfig`(vad_onset_ms: LatencyDistribution = LatencyDistribution(60.0, 110.0), aec_stabilize_ms: LatencyDistribution = LatencyDistribution(15.0, 30.0), control_rtt_ms: LatencyDistribution = LatencyDistribution(35.0, 75.0), generation_cancel_ms: LatencyDistribution = LatencyDistribution(20.0, 45.0), audio_buffer_flush_ms: LatencyDistribution = LatencyDistribution(25.0, 50.0), target_cutoff_ms: float = 250.0)
+  - `PipelineConfig`(name: str, audio_frame_ms: float = 20.0, uplink_network_ms: LatencyDistribution = LatencyDistribution(30.0, 70.0), downlink_network_ms: LatencyDistribution = LatencyDistribution(30.0, 70.0), jitter_buffer_ms: float = 20.0, vad_endpoint_ms: LatencyDistribution = LatencyDistribution(220.0, 340.0), asr_streaming: bool = True, asr_finalization_ms: LatencyDistribution = LatencyDistribution(90.0, 180.0), ... (+12 fields))
+  - `StageBreakdown`(stage: str, p50_ms: float, p95_ms: float, mean_ms: float, share_of_mean_pct: float)
+  - `BargeInBudget`(p50_ms: float, p90_ms: float, p95_ms: float, p99_ms: float, mean_ms: float, target_cutoff_ms: float, sla_pass_rate_pct: float, meets_p95_target: bool, ... (+1 fields)) [to_dict]
+  - `PipelineReport`(name: str, samples: int, seed: int, target_turn_ms: float, p50_ms: float, p90_ms: float, p95_ms: float, p99_ms: float, ... (+8 fields)) [to_dict]
+  - `ComparisonReport`(winner_p95: str, winner_p50: str, reports: list[PipelineReport], delta_summary: list[dict[str, Any]]) [to_dict]
+- **Core functions**:
+  - `analyze_barge_in(config: BargeInConfig, *, samples: int = 2000, seed: int = 42) -> BargeInBudget`
+  - `analyze_pipeline(config: PipelineConfig, *, samples: int = 2000, seed: int = 42) -> PipelineReport`
+  - `compare_pipelines(configs: list[PipelineConfig], *, samples: int = 2000, seed: int = 42) -> ComparisonReport`
+  - `list_presets() -> list[str]`
+  - `get_preset(name: str) -> PipelineConfig`
+- **Extensions (`extensions.py`)**:
+  - class `StreamingOverlapConfig`(name: str, uplink_network_ms: LatencyDistribution = LatencyDistribution(25.0, 60.0), downlink_network_ms: LatencyDistribution = LatencyDistribution(25.0, 60.0), jitter_buffer_ms: float = 20.0, vad_endpoint_ms: LatencyDistribution = LatencyDistribution(180.0, 300.0), asr_partial_interval_ms: float = 60.0, asr_finalization_ms: LatencyDistribution = LatencyDistribution(80.0, 160.0), speculative_llm_enabled: bool = True, ... (+10 fields))
+  - class `ChunkTrace`(chunk_index: int, tokens: int, llm_ready_ms: float, tts_start_ms: float, tts_first_byte_ms: float, playback_start_ms: float, playback_end_ms: float, underrun_gap_ms: float)
+  - class `StreamingOverlapReport`(name: str, samples: int, seed: int, target_turn_ms: float, p50_ms: float, p90_ms: float, p95_ms: float, p99_ms: float, ... (+9 fields)) [to_dict]
+  - class `JitterAnalysisReport`(name: str, samples: int, seed: int, burst_probability: float, burst_multiplier: float, turn_p50_ms: float, turn_p95_ms: float, turn_p99_ms: float, ... (+15 fields)) [to_dict]
+  - `simulate_streaming_overlap(config: StreamingOverlapConfig, *, samples: int = 1000, seed: int = 42) -> StreamingOverlapReport`
+  - `analyze_turn_and_barge_in_jitter(config: PipelineConfig, *, samples: int = 1000, seed: int = 42, burst_probability: float = 0.05, burst_multiplier: float = 1.6) -> JitterAnalysisReport`
+  - `run_benchmark(*, iterations: int = 400, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--bench`, `--bench-iterations` (default=400), `--samples` (default=2000), `--seed` (default=42), `--preset` (choices=list_presets(), default='cascade_streaming'), `--target-ms`, `--vad`, `--llm-ttft`, `--tts-ttfb`, `--speculative-overlap`, `presets` (choices=list_presets(), default=list_presets()), `--vad-onset` (default=LatencyDistribution(60.0, 110.0)), `--buffer-flush` (default=LatencyDistribution(25.0, 50.0)), `--target-cutoff-ms` (default=250.0), `--no-speculative`, `--invalidation-rate` (default=0.12), `--lead-ms` (default=110.0), `--preset` (choices=list_presets(), default='cascade_streaming'), `--burst-prob` (default=0.05), `--burst-mult` (default=1.6)
+- **Quirks / Notes**: CLI subcommands: `analyze, compare, barge-in, stream-sim, jitter`
+
+#### `bio-assay-loop` (`bio_assay_loop`)
+- **Path / Import**: `packages/bio-assay-loop/src` -> `import bio_assay_loop` (re-exports both `core` & `extensions`; CLI: `python3 -m bio_assay_loop.cli`)
+- **Core classes**:
+  - `AssayProvenance`(assay_id: str, protocol_version: str, instrument_id: str, operator: str, batch_id: str, control_z_prime: float, timestamp_iso: str, replicate_count: int = 1) — methods: `quality_weight(self) -> float` [to_dict]
+  - `AssayMeasurement`(candidate_id: str, measured_activity: float, measurement_std: float, is_hit: bool, provenance: AssayProvenance)
+  - `CandidatePrior`(candidate_id: str, predicted_mean: float, predicted_std: float, cost_units: float = 1.0, metadata: dict[str, str] = field(default_factory=dict))
+  - `HitRateSummary`(total_tested: int, total_hits: int, observed_hit_rate: float, smoothed_hit_rate: float, wilson_ci_low: float, wilson_ci_high: float, target_hit_rate: float, beta_adjustment: float) [to_dict]
+  - `ProvenanceAudit`(total_measurements: int, unique_assays: int, unique_batches: int, low_z_prime_assays: tuple[str, ...], mean_z_prime: float | None) [to_dict]
+  - `RankedCandidate`(rank: int, candidate_id: str, posterior_mean: float, posterior_std: float, ci_low: float, ci_high: float, confidence_level: float, hit_probability: float, ... (+6 fields)) [to_dict]
+  - `LoopRoundReport`(round_index: int, strategy: str, hit_threshold: float, effective_beta: float, hit_rate_summary: HitRateSummary, provenance_audit: ProvenanceAudit, ranked_candidates: tuple[RankedCandidate, ...], recommended_batch: tuple[str, ...]) [to_dict]
+  - `AssayLoopRanker` — methods: `__init__(self, hit_threshold: float = 7.0, target_hit_rate: float = 0.3, base_beta: float = 1.5, min_beta: float = 0.5, max_beta: float = 3.5, confidence_level: float = 0.95, cost_aware: bool = True) -> None; register_candidates(self, candidates: list[CandidatePrior]) -> None; record_measurements(self, measurements: list[AssayMeasurement]) -> None; rank(self, strategy: str = 'ucb', batch_size: int = 3, advance_round: bool = True) -> LoopRoundReport`
+- **Core functions**:
+  - `wilson_interval(successes: int, trials: int, confidence_level: float = 0.95) -> tuple[float, float]`
+  - `compute_posterior(prior: CandidatePrior, measurements: list[AssayMeasurement]) -> tuple[float, float, float]`
+  - `expected_improvement(mean: float, std: float, threshold: float) -> float`
+  - `probability_of_hit(mean: float, std: float, threshold: float) -> float`
+  - `build_demo_loop() -> AssayLoopRanker`
+- **Extensions (`extensions.py`)**:
+  - class `NumericCandidate`(candidate_id: str, mean: float, std: float, features: tuple[float, ...] = (), cost: float = 1.0)
+  - class `AcquisitionPick`(rank: int, candidate_id: str, raw_score: float, penalized_score: float, mean: float, std: float, cost: float) [to_dict]
+  - class `BatchSelectionResult`(strategy: str, batch_size: int, beta: float, incumbent: float | None, diversity_weight: float, picks: tuple[AcquisitionPick, ...], total_cost: float) [to_dict]
+  - class `BatchAcquisitionSelector` — methods: `__init__(self, strategy: str = 'ucb', beta: float = 1.5, diversity_weight: float = 0.0, length_scale: float = 1.0, cost_aware: bool = False) -> None; score_candidate(self, candidate: NumericCandidate, incumbent: float | None = None) -> float; select_batch(self, candidates: Sequence[NumericCandidate], batch_size: int, incumbent: float | None = None, budget: float | None = None) -> BatchSelectionResult`
+  - class `BatchStats`(batch_id: str, count: int, mean: float, std: float, min_value: float, max_value: float, degenerate: bool) [to_dict]
+  - class `NormalizedMeasurement`(measurement: AssayMeasurement, batch_id: str, raw_activity: float, z_score: float, normalized_std: float, batch_mean: float, batch_std: float) [to_dict]
+  - class `BatchNormalizer` — methods: `__init__(self, ddof: int = 1, min_std: float = _MIN_STD, clip_z: float | None = None) -> None; fit(self, measurements: Sequence[AssayMeasurement]) -> dict[str, BatchStats]; transform(self, measurements: Sequence[AssayMeasurement], stats: dict[str, BatchStats] | None = None) -> tuple[NormalizedMeasurement, ...]; fit_transform(self, measurements: Sequence[AssayMeasurement]) -> tuple[tuple[NormalizedMeasurement, ...], dict[str, BatchStats]]; normalize_to_measurements(self, measurements: Sequence[AssayMeasurement]) -> tuple[AssayMeasurement, ...]; ... (+1)`
+  - class `RoundHitRecord`(round_id: str, batch_id: str, tested: int, hits: int, hit_rate: float, wilson_ci_low: float, wilson_ci_high: float, cumulative_tested: int, ... (+4 fields)) [to_dict]
+  - class `HitRateTrackerReport`(rounds_recorded: int, total_tested: int, total_hits: int, cumulative_hit_rate: float, cumulative_wilson_ci: tuple[float, float], rolling_hit_rate: float, best_round_id: str | None, best_round_hit_rate: float | None, ... (+3 fields)) [to_dict]
+  - class `ExperimentHitRateTracker` — methods: `__init__(self, target_hit_rate: float = 0.3, window_size: int = 3, confidence_level: float = 0.95, baseline_hit_rate: float | None = None, alert_tolerance: float = 0.05) -> None; record_round(self, round_id: str, tested: int, hits: int, batch_id: str = '') -> RoundHitRecord; record_measurements(self, round_id: str, measurements: Sequence[AssayMeasurement], batch_id: str = '') -> RoundHitRecord; report(self) -> HitRateTrackerReport`
+  - `run_benchmark(num_candidates: int = 400, num_batches: int = 8, batch_size: int = 16, seed: int = 42) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--strategy` (choices=AssayLoopRanker.VALID_STRATEGIES, default='ucb'), `--batch-size` (default=2), `--bench-candidates` (default=400)
+
+#### `grid-forecast-dispatch` (`grid_forecast_dispatch`)
+- **Path / Import**: `packages/grid-forecast-dispatch/src` -> `import grid_forecast_dispatch` (re-exports both `core` & `extensions`; CLI: `python3 -m grid_forecast_dispatch.cli`)
+- **Core constants**: `Z_90`
+- **Core classes**:
+  - `HistoricalInterval`(hour_of_day: int, load_mw: float, temperature_c: float, is_weekend: bool = False)
+  - `ForecastInput`(step: int, hour_of_day: int, temperature_c: float, price_per_mwh: float, is_weekend: bool = False)
+  - `ProbabilisticLoadPoint`(step: int, hour_of_day: int, p10_mw: float, p50_mw: float, p90_mw: float, sigma_mw: float, price_per_mwh: float) [to_dict]
+  - `BatterySpec`(capacity_mwh: float, max_charge_mw: float, max_discharge_mw: float, max_ramp_mw_per_step: float, round_trip_efficiency: float = 0.88, min_soc_fraction: float = 0.1, max_soc_fraction: float = 0.95, initial_soc_fraction: float = 0.5, ... (+2 fields)) — methods: `charge_efficiency(self) -> float; discharge_efficiency(self) -> float; min_soc_mwh(self) -> float; max_soc_mwh(self) -> float`
+  - `GridConstraints`(max_grid_import_mw: float, thermal_ramp_mw_per_step: float, initial_grid_import_mw: float = 0.0, spinning_reserve_fraction: float = 0.08, reserve_shortfall_penalty_per_mwh: float = 250.0, unserved_load_penalty_per_mwh: float = 1500.0, step_hours: float = 1.0)
+  - `DispatchStep`(step: int, hour_of_day: int, p50_load_mw: float, p90_load_mw: float, price_per_mwh: float, battery_power_mw: float, grid_import_mw: float, soc_mwh: float, ... (+6 fields)) [to_dict]
+  - `DispatchPlan`(steps: list[DispatchStep], total_cost_usd: float, baseline_no_battery_cost_usd: float, savings_usd: float, peak_grid_import_mw: float, baseline_peak_import_mw: float, total_reserve_shortfall_mwh: float, total_unserved_load_mwh: float, ... (+2 fields)) [to_dict]
+  - `ProbabilisticLoadForecaster` — methods: `__init__(self, ridge_lambda: float = 0.01) -> None; is_fitted(self) -> bool; fit(self, history: Sequence[HistoricalInterval]) -> 'ProbabilisticLoadForecaster'; predict(self, inputs: Sequence[ForecastInput]) -> list[ProbabilisticLoadPoint]`
+- **Core functions**:
+  - `optimize_dispatch(forecast: Sequence[ProbabilisticLoadPoint], battery: BatterySpec, grid: GridConstraints, soc_grid_points: int = 21, power_grid_points: int = 11) -> DispatchPlan`
+  - `build_synthetic_history(days: int = 7) -> list[HistoricalInterval]`
+  - `run_demo_scenario() -> dict[str, object]`
+- **Extensions (`extensions.py`)**:
+  - class `CycleDegradationModel`(base_cost_per_mwh: float = 4.0, dod_stress_weight: float = 1.5, dod_exponent: float = 2.0, reversal_penalty_usd: float = 2.5, max_equivalent_cycles_budget: float | None = None, excess_cycle_penalty_usd: float = 120.0) — methods: `step_cost(self, prev_power_mw: float, power_mw: float, soc_before_mwh: float, soc_after_mwh: float, capacity_mwh: float, step_hours: float) -> float; estimate_equivalent_cycles(self, total_throughput_mwh: float, capacity_mwh: float) -> float; budget_overage_penalty(self, equivalent_cycles: float) -> float`
+  - class `RecedingHorizonConfig`(lookahead_steps: int = 8, commit_steps: int = 1, soc_grid_points: int = 15, power_grid_points: int = 9, terminal_value_weight: float = 0.5, reserve_shortfall_escalation: float = 0.0, degradation_model: CycleDegradationModel = CycleDegradationModel())
+  - class `RecedingStepRecord`(step: int, hour_of_day: int, window_index: int, forecast_p50_mw: float, forecast_p90_mw: float, realized_load_mw: float, price_per_mwh: float, battery_power_mw: float, ... (+12 fields)) [to_dict]
+  - class `CounterfactualBaselineMetrics`(name: str, total_cost_usd: float, energy_cost_usd: float, degradation_cost_usd: float, reserve_penalty_usd: float, unserved_penalty_usd: float, peak_grid_import_mw: float, total_reserve_shortfall_mwh: float, ... (+2 fields)) [to_dict]
+  - class `CounterfactualSavingsReport`(no_battery: CounterfactualBaselineMetrics, myopic_greedy: CounterfactualBaselineMetrics, savings_vs_no_battery_usd: float, savings_vs_no_battery_pct: float, savings_vs_myopic_usd: float, savings_vs_myopic_pct: float, peak_reduction_vs_no_battery_mw: float, reserve_shortfall_reduction_vs_no_battery_mwh: float) [to_dict]
+  - class `RecedingHorizonPlan`(lookahead_steps: int, commit_steps: int, windows_solved: int, steps: list[RecedingStepRecord], total_cost_usd: float, energy_cost_usd: float, degradation_cost_usd: float, cycle_budget_penalty_usd: float, ... (+9 fields)) [to_dict]
+  - class `HorizonEvaluationRow`(lookahead_steps: int, total_cost_usd: float, degradation_cost_usd: float, reserve_penalty_usd: float, equivalent_full_cycles: float, savings_vs_no_battery_usd: float, savings_vs_myopic_usd: float, feasible: bool, ... (+1 fields)) [to_dict]
+  - class `RecedingHorizonScheduler` — methods: `__init__(self, config: RecedingHorizonConfig | None = None) -> None; schedule(self, forecast: Sequence[ProbabilisticLoadPoint], battery: BatterySpec, grid: GridConstraints, realized_loads_mw: Sequence[float] | None = None) -> RecedingHorizonPlan`
+  - `schedule_receding_horizon(forecast: Sequence[ProbabilisticLoadPoint], battery: BatterySpec, grid: GridConstraints, config: RecedingHorizonConfig | None = None, realized_loads_mw: Sequence[float] | None = None) -> RecedingHorizonPlan`
+  - `compare_horizons(forecast: Sequence[ProbabilisticLoadPoint], battery: BatterySpec, grid: GridConstraints, lookahead_horizons: Sequence[int], base_config: RecedingHorizonConfig | None = None, realized_loads_mw: Sequence[float] | None = None) -> list[HorizonEvaluationRow]`
+  - `run_benchmark(horizon_hours: int = 48) -> dict[str, object]`
+- **CLI (`cli.py`)**: `--demo`, `--input`, `--bench`, `--compact`
+
+#### `ats-skill-mapper` (`ats_skill_mapper`)
+- **Path / Import**: `packages/ats-skill-mapper/src` -> `import ats_skill_mapper` (re-exports both `core` & `extensions`; CLI: `python3 -m ats_skill_mapper.cli`)
+- **Core constants**: `PRIORITY_WEIGHTS`, `DEFAULT_TAXONOMY`
+- **Core classes**:
+  - `CapabilitySpec`(capability_id: str, name: str, category: str, canonical_terms: tuple[str, ...], required_proof_artifacts: tuple[str, ...], base_weight: float = 1.0) [to_dict]
+  - `PortfolioArtifact`(artifact_id: str, title: str, summary: str, evidence_types: tuple[str, ...] = (), metrics_documented: bool = False, reproducible: bool = False) — methods: `from_dict(cls, data: dict[str, Any]) -> PortfolioArtifact` [from_dict]
+  - `ExtractedRequirement`(capability_id: str, capability_name: str, category: str, priority: str, matched_terms: tuple[str, ...], mention_count: int, weight: float) [to_dict]
+  - `PortfolioMatch`(capability_id: str, matched_artifact_ids: tuple[str, ...], proof_strength: float, missing_proof_artifacts: tuple[str, ...], status: str) [to_dict]
+  - `GapRecommendation`(capability_id: str, capability_name: str, priority: str, gap_score: float, recommended_artifacts: tuple[str, ...], rationale: str) [to_dict]
+  - `MappingReport`(role_title: str, total_capabilities_detected: int, weighted_coverage_score: float, required_coverage_score: float, readiness_band: str, requirements: tuple[ExtractedRequirement, ...], portfolio_matches: tuple[PortfolioMatch, ...], missing_proof_areas: tuple[GapRecommendation, ...]) [to_dict]
+  - `SkillMapper` — methods: `__init__(self, taxonomy: Sequence[CapabilitySpec] = DEFAULT_TAXONOMY) -> None; taxonomy(self) -> tuple[CapabilitySpec, ...]; extract_requirements(self, job_posting: str) -> tuple[ExtractedRequirement, ...]; map_posting(self, job_posting: str, portfolio: Iterable[PortfolioArtifact] = (), role_title: str = 'Unspecified AI Role') -> MappingReport`
+- **Core functions**:
+  - `default_demo_inputs() -> tuple[str, str, tuple[PortfolioArtifact, ...]]`
+- **Extensions (`extensions.py`)**:
+  - class `OwnedPackage`(package_id: str, name: str, summary: str = '', capabilities: tuple[str, ...] = (), evidence_types: tuple[str, ...] = (), metrics_documented: bool = True, reproducible: bool = True) — methods: `from_dict(cls, data: dict[str, Any]) -> OwnedPackage` [from_dict, to_dict]
+  - class `SkillGapDiffEntry`(capability_id: str, capability_name: str, priority: str, weight: float, status: str, proof_strength: float, gap_score: float, covering_packages: tuple[str, ...], ... (+1 fields)) [to_dict]
+  - class `SkillGapDiffReport`(role_title: str, owned_package_ids: tuple[str, ...], total_capabilities_detected: int, covered_count: int, partial_count: int, missing_count: int, weighted_coverage_score: float, required_coverage_score: float, ... (+3 fields)) [to_dict]
+  - class `StudyTask`(task_id: str, capability_id: str, capability_name: str, priority: str, gap_score: float, action_type: str, study_focus: str, build_deliverable: str, ... (+3 fields)) [to_dict]
+  - class `WeeklyPlan`(week_number: int, theme: str, total_hours: float, tasks: tuple[StudyTask, ...]) [to_dict]
+  - class `FourWeekPlan`(role_title: str, readiness_band: str, current_coverage_score: float, projected_coverage_score: float, hours_per_week: float, total_planned_hours: float, weeks: tuple[WeeklyPlan, ...]) [to_dict]
+  - class `CompanyRoleSpec`(company: str, role_title: str, job_posting: str) — methods: `from_dict(cls, data: dict[str, Any]) -> CompanyRoleSpec` [from_dict]
+  - class `CompanyComparisonRow`(company: str, role_title: str, weighted_coverage_score: float, required_coverage_score: float, readiness_band: str, total_capabilities_detected: int, covered_capabilities: tuple[str, ...], missing_capabilities: tuple[str, ...], ... (+3 fields)) [to_dict]
+  - class `CompanyComparisonMatrix`(companies_ranked: tuple[CompanyComparisonRow, ...], capability_columns: tuple[str, ...], shared_required_capabilities: tuple[str, ...], highest_leverage_gaps: tuple[dict[str, Any], ...]) — methods: `to_markdown_table(self) -> str` [to_dict]
+  - `owned_packages_to_artifacts(owned_packages: Sequence[OwnedPackage | str], taxonomy: Sequence[CapabilitySpec] = DEFAULT_TAXONOMY) -> tuple[PortfolioArtifact, ...]`
+  - `diff_owned_packages_against_posting(job_posting: str, owned_packages: Sequence[OwnedPackage | str], role_title: str = 'Unspecified AI Role', mapper: SkillMapper | None = None) -> SkillGapDiffReport`
+  - `generate_four_week_plan(report: MappingReport | SkillGapDiffReport, hours_per_week: float = 12.0) -> FourWeekPlan`
+  - `build_company_comparison_matrix(company_roles: Sequence[CompanyRoleSpec], owned_packages: Sequence[OwnedPackage | str] = (), portfolio: Iterable[PortfolioArtifact] = (), mapper: SkillMapper | None = None) -> CompanyComparisonMatrix`
+  - `default_company_comparison_demo() -> tuple[tuple[CompanyRoleSpec, ...], tuple[str, ...]]`
+  - `run_benchmark(num_postings: int = 16, num_packages: int = 10, num_companies: int = 6) -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--taxonomy`, `--bench`, `--bench-postings` (default=16), `--bench-packages` (default=10), `--bench-companies` (default=6), `--posting`, `--posting-text`, `--portfolio`, `--owned-packages`, `--study-plan`, `--hours-per-week` (default=12.0), `--compare-companies`, `--role-title` (default='Unspecified AI Role'), `--compact`
+
+#### `portfolio-proof-cli` (`portfolio_proof_cli`)
+- **Path / Import**: `packages/portfolio-proof-cli/src` -> `import portfolio_proof_cli` (re-exports both `core` & `extensions`; CLI: `python3 -m portfolio_proof_cli.cli`)
+- **Core classes**:
+  - `TestReceipt`(suite_name: str, passed: int, failed: int, skipped: int = 0, duration_ms: float = 0.0, command: str = '', commit_sha: str = '', timestamp_utc: str = '', ... (+1 fields)) — methods: `total_tests(self) -> int; executed_tests(self) -> int; pass_rate(self) -> float; is_green(self) -> bool; canonical_digest(self) -> str` [to_dict]
+  - `BenchmarkMetric`(name: str, value: float, unit: str, direction: str, baseline: float | None = None, target: float | None = None, sample_size: int = 1, environment: str = '') — methods: `improvement_pct(self) -> float | None; meets_target(self) -> bool | None; canonical_digest(self) -> str` [to_dict]
+  - `ArchitectureSummary`(project_name: str, problem_statement: str, components: list[str], constraints: list[str] = field(default_factory=list), tradeoffs: list[str] = field(default_factory=list), repo_url: str = '', entry_command: str = '') — methods: `completeness_score(self) -> float; canonical_digest(self) -> str` [to_dict]
+  - `PortfolioClaim`(claim_id: str, statement: str, evidence_refs: list[str]) — methods: `canonical_digest(self) -> str` [to_dict]
+  - `PacketScorecard`(test_score: float, benchmark_score: float, architecture_score: float, traceability_score: float, total_score: float, readiness_tier: str, warnings: list[str]) [to_dict]
+  - `PortfolioPacket`(packet_version: str, candidate_name: str, role_target: str, generated_at_utc: str, architecture: ArchitectureSummary, test_receipts: list[TestReceipt], benchmarks: list[BenchmarkMetric], claims: list[PortfolioClaim], ... (+3 fields)) — methods: `to_markdown(self) -> str` [to_dict, to_json]
+  - `VerificationResult`(valid: bool, merkle_valid: bool, digest_valid: bool, scorecard_valid: bool, issues: list[str]) [to_dict]
+- **Core functions**:
+  - `compute_merkle_root(digests: list[str]) -> str`
+  - `build_portfolio_packet(*, candidate_name: str, role_target: str, architecture: ArchitectureSummary, test_receipts: list[TestReceipt], benchmarks: list[BenchmarkMetric], claims: list[PortfolioClaim] | None = None, generated_at_utc: str | None = None, packet_version: str = '1.0') -> PortfolioPacket`
+  - `packet_from_dict(data: dict[str, Any]) -> PortfolioPacket`
+  - `verify_portfolio_packet(packet_data: dict[str, Any]) -> VerificationResult`
+  - `build_demo_packet() -> PortfolioPacket`
+- **Extensions (`extensions.py`)**:
+  - class `BundleArtifact`(path: str, sha256: str, size_bytes: int, media_type: str = 'application/octet-stream') — methods: `canonical_digest(self) -> str` [to_dict]
+  - class `ProofBundleManifest`(manifest_version: str, bundle_id: str, packet_digest: str, packet_merkle_root: str, artifact_merkle_root: str, generated_at_utc: str, signer_id: str, signature_algorithm: str, ... (+3 fields)) [to_dict, to_json]
+  - class `ManifestVerificationResult`(valid: bool, payload_hash_valid: bool, signature_valid: bool, merkle_valid: bool, artifacts_valid: bool, checked_artifacts: int, issues: list[str]) [to_dict]
+  - `generate_proof_bundle_manifest(packet: PortfolioPacket, *, signing_key: str | bytes, artifacts: Mapping[str, bytes | str] | None = None, signer_id: str = 'portfolio-proof-cli', bundle_id: str | None = None, generated_at_utc: str | None = None, include_packet_artifact: bool = True, include_html_dossier: bool = False, manifest_version: str = '1.0') -> ProofBundleManifest`
+  - `verify_proof_bundle_manifest(manifest_data: dict[str, Any] | ProofBundleManifest, *, signing_key: str | bytes, artifacts: Mapping[str, bytes | str] | None = None, expected_packet_digest: str | None = None) -> ManifestVerificationResult`
+  - `export_recruiter_dossier_html(packet: PortfolioPacket, *, manifest: ProofBundleManifest | None = None, title: str | None = None) -> str`
+  - `run_proof_benchmark(*, num_packets: int = 25, receipts_per_packet: int = 6, benchmarks_per_packet: int = 6, claims_per_packet: int = 4, signing_key: str = 'bench-deterministic-key-v1') -> dict[str, Any]`
+- **CLI (`cli.py`)**: `--demo`, `--markdown`, `--bench`, `--format` (choices=('json', 'markdown', 'html'), default='json'), `--input` (required), `--output`, `--markdown-out`, `--html-out`, `--input` (required), `--input` (required), `--signing-key` (required), `--signer-id` (default='portfolio-proof-cli'), `--output`, `--html-out`, `--include-html`, `--input` (required), `--signing-key` (required), `--expected-packet-digest`, `--input` (required), `--output`, `--packets` (default=25)
+- **Quirks / Notes**: CLI subcommands: `demo, build, verify, bundle, verify-bundle, dossier, bench`

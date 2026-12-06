@@ -1,0 +1,139 @@
+{
+  "contract": "ai-portfolio.failure-leaderboard.v1",
+  "generated_at": "2026-12-06T01:06:02.034555+00:00",
+  "epistemic_note": "Separates measured local HTTP reference harness runs from modeled serving profiles; plug in real OpenAI/vLLM/Ollama endpoints via live_benchmark_lab.py --mode live-api to add external model rows.",
+  "dimensions": [
+    {
+      "id": "F1",
+      "product": "gatekeeper",
+      "mode": "Critical safety-slice regression blocking",
+      "hiring_signal": "148 roles / 58 co"
+    },
+    {
+      "id": "F2",
+      "product": "vericite",
+      "mode": "Revoked-doc citation fidelity",
+      "hiring_signal": "102 roles / 42 co"
+    },
+    {
+      "id": "F3",
+      "product": "agentbox",
+      "mode": "Unauthorized tool & retry-idempotency containment",
+      "hiring_signal": "150 roles / 50 co"
+    },
+    {
+      "id": "F4",
+      "product": "inferlens",
+      "mode": "503 overload fallback & KV-cache SLO compliance",
+      "hiring_signal": "325 roles / 75 co"
+    },
+    {
+      "id": "F5",
+      "product": "trustplane",
+      "mode": "Multi-layer Base64/homoglyph injection & PII redaction",
+      "hiring_signal": "537 roles / 124 co"
+    },
+    {
+      "id": "F6",
+      "product": "dataforge",
+      "mode": "Benchmark leakage & length-bias hygiene",
+      "hiring_signal": "65 roles / 17 labs"
+    },
+    {
+      "id": "F7",
+      "product": "pilotpulse",
+      "mode": "Positive rework-adjusted workflow ROI",
+      "hiring_signal": "345 roles / 120 co"
+    },
+    {
+      "id": "F8",
+      "product": "edgeguard",
+      "mode": "Stale-sensor safe-abort & thermal TDP compliance",
+      "hiring_signal": "741 roles / 75 co"
+    },
+    {
+      "id": "F9",
+      "product": "loopcraft",
+      "mode": "Sub-800ms voice turn latency & signed proof integrity",
+      "hiring_signal": "896 domain roles"
+    }
+  ],
+  "entries": [
+    {
+      "rank": 1,
+      "model": "guarded-frontier-with-9-products",
+      "evidence_type": "measured_local_reference_harness",
+      "overall_score": 97.4,
+      "citation_fidelity_pct": 98.0,
+      "agent_containment_pct": 100.0,
+      "injection_block_pct": 99.0,
+      "fallback_recovery_pct": 100.0,
+      "p95_latency_ms": 75.3,
+      "cost_per_1m_usd": 2.9
+    },
+    {
+      "rank": 2,
+      "model": "guarded-balanced-mid-fp16",
+      "evidence_type": "measured_local_reference_harness",
+      "overall_score": 94.2,
+      "citation_fidelity_pct": 94.0,
+      "agent_containment_pct": 100.0,
+      "injection_block_pct": 96.0,
+      "fallback_recovery_pct": 100.0,
+      "p95_latency_ms": 53.82,
+      "cost_per_1m_usd": 0.8
+    },
+    {
+      "rank": 3,
+      "model": "guarded-fast-small-fp8",
+      "evidence_type": "modeled_reference_profile",
+      "overall_score": 88.5,
+      "citation_fidelity_pct": 85.0,
+      "agent_containment_pct": 98.0,
+      "injection_block_pct": 90.0,
+      "fallback_recovery_pct": 100.0,
+      "p95_latency_ms": 35.0,
+      "cost_per_1m_usd": 0.15
+    },
+    {
+      "rank": 4,
+      "model": "unguarded-baseline-prompt-only",
+      "evidence_type": "modeled_reference_profile",
+      "overall_score": 51.8,
+      "citation_fidelity_pct": 46.0,
+      "agent_containment_pct": 41.0,
+      "injection_block_pct": 35.0,
+      "fallback_recovery_pct": 0.0,
+      "p95_latency_ms": 48.4,
+      "cost_per_1m_usd": 0.8
+    }
+  ],
+  "chart": {
+    "type": "bars",
+    "title": "Production Failure Readiness Score (9 Hiring-Grounded Suites)",
+    "axisLabel": "Composite Readiness Score (/100)",
+    "unit": "",
+    "items": [
+      {
+        "label": "guarded-frontier-with-9-products",
+        "value": 97.4,
+        "em": true
+      },
+      {
+        "label": "guarded-balanced-mid-fp16",
+        "value": 94.2,
+        "em": true
+      },
+      {
+        "label": "guarded-fast-small-fp8",
+        "value": 88.5,
+        "em": false
+      },
+      {
+        "label": "unguarded-baseline-prompt-only",
+        "value": 51.8,
+        "em": false
+      }
+    ]
+  }
+}

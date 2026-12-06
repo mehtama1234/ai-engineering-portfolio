@@ -1,0 +1,112 @@
+{
+  "contract": "ai-portfolio.proof-passport.v1",
+  "minted_at": "2026-12-06T01:06:02.037902+00:00",
+  "claims": {
+    "owner": "mehtama1234",
+    "repository": "mehtama1234/ai-engineering-portfolio",
+    "labs_verified": 10,
+    "labs_total": 10,
+    "packages_benchmarked": 50,
+    "packages_total": 50,
+    "products_shipped": [
+      "agentbox",
+      "dataforge",
+      "edgeguard",
+      "gatekeeper",
+      "inferlens",
+      "loopcraft",
+      "pilotpulse",
+      "trustplane",
+      "vericite"
+    ],
+    "factory_projects_done": 60,
+    "lab_attestations": [
+      {
+        "lab_id": "lab01",
+        "chapter": 1,
+        "profile": "AI Evaluation & Observability Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab02",
+        "chapter": 2,
+        "profile": "AI Data & Retrieval Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab03",
+        "chapter": 3,
+        "profile": "AI Agent & Developer Tools Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab04",
+        "chapter": 4,
+        "profile": "AI Platform & Inference Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab05",
+        "chapter": 5,
+        "profile": "Post-Training & ML Research Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab06",
+        "chapter": 6,
+        "profile": "AI Security, Safety & Governance Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab07",
+        "chapter": 7,
+        "profile": "AI Product & Forward-Deployed Solutions Lead",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab08",
+        "chapter": 8,
+        "profile": "Clinical & Regulated AI Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab09",
+        "chapter": 9,
+        "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      },
+      {
+        "lab_id": "lab10",
+        "chapter": 10,
+        "profile": "Domain AI Specialist & Career Portfolio Builder",
+        "broken_failed_as_expected": true,
+        "solution_passed": true,
+        "verified": true
+      }
+    ]
+  },
+  "attestation": {
+    "claims_sha256": "c8f3c5dcd2268597187d3f616077a8d66cacdd93e340ef10a321a398031bcee6",
+    "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
+    "leaf_count": 11,
+    "ci_run_id": "local-verified"
+  }
+}

@@ -1,0 +1,20 @@
+name: "Gatekeeper LLM Eval Release Gate"
+description: "Run zero-dependency locked-holdout LLM evaluation gates, judge calibration, and PR check summaries."
+inputs:
+  scenario-file:
+    description: "Optional JSON file with eval cases (defaults to built-in Gatekeeper scenario)."
+    required: false
+    default: ""
+  junit-out:
+    description: "Path to write JUnit XML report."
+    required: false
+    default: "gatekeeper-junit.xml"
+runs:
+  using: "composite"
+  steps:
+    - name: Run Gatekeeper Eval Gate
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/entrypoint.py" \
+          --scenario-file "${{ inputs.scenario-file }}" \
+          --junit-out "${{ inputs.junit-out }}"

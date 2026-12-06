@@ -17,6 +17,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.horizon_pages import (
+    build_leaderboard_html,
+    build_passport_html,
+    build_sandbox_html,
+)
 from scripts.product_pages import build_products_html
 from scripts.workbench_pages import (
     build_architecture_html,
@@ -32,7 +37,10 @@ FACTORY_DIR = REPO_ROOT / "factory"
 CONTENT_CHAPTERS = REPO_ROOT / "content/chapters"
 EXP_SUMMARY = REPO_ROOT / "experiments/results/summary.json"
 LIVE_SUMMARY = REPO_ROOT / "experiments/results/live_summary.json"
+LEADERBOARD_PATH = REPO_ROOT / "experiments/results/leaderboard.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
+BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
+PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
 MARKET_PULSE = REPO_ROOT / "reports/market-pulse.json"
 CANONICAL_INDEX = REPO_ROOT / "reports/canonical-expansion-index.json"
 
@@ -51,15 +59,15 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     nav_items = [
         ("index.html", "Start", "start"),
         ("products.html", "Products", "products"),
-        ("architecture.html", "Vision & Arch", "architecture"),
+        ("sandbox.html", "Sandbox", "sandbox"),
+        ("leaderboard.html", "Leaderboard", "leaderboard"),
+        ("passport.html", "Passport", "passport"),
         ("workbench.html", "Workbench", "workbench"),
         ("interview.html", "Interview", "interview"),
         ("chapter-01.html", "Chapters", "chapters"),
         ("packages.html", "Packages", "packages"),
         ("pulse.html", "Pulse", "pulse"),
-        ("showcase.html", "Showcase", "showcase"),
-        ("themes.html", "Themes", "themes"),
-        ("deep-reads.html", "Deep Reads", "deep"),
+        ("architecture.html", "Architecture", "architecture"),
         ("ledger.html", "Ledger", "ledger"),
     ]
     nav_html = "".join(
@@ -612,6 +620,9 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
     (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
     (SITE_DIR / "products.html").write_text(build_products_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")
+    (SITE_DIR / "leaderboard.html").write_text(build_leaderboard_html(page_shell, load_json(LEADERBOARD_PATH, {}), chart_figure), encoding="utf-8")
+    (SITE_DIR / "passport.html").write_text(build_passport_html(page_shell, load_json(PASSPORT_PATH, {})), encoding="utf-8")
     (SITE_DIR / "interview.html").write_text(build_interview_html(page_shell), encoding="utf-8")
     (SITE_DIR / "architecture.html").write_text(build_architecture_html(page_shell, canon_sum, bench_data), encoding="utf-8")
     (SITE_DIR / "pulse.html").write_text(build_pulse_html(page_shell, pulse_data, chart_figure), encoding="utf-8")

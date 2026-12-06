@@ -41,7 +41,10 @@ themes = json.loads(sys.argv[4])
 
 combos = []
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
+    browser = p.chromium.launch(
+        headless=True,
+        args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
+    )
     try:
         for vp_name, width, height in viewports:
             for theme in themes:
@@ -74,7 +77,12 @@ with sync_playwright() as p:
 
                 page.on("request", _on_request)
 
-                resp = page.goto(url, wait_until="networkidle", timeout=30000)
+                try:
+                    resp = page.goto(url, wait_until="load", timeout=30000)
+                except Exception:
+                    page = context.new_page()
+                    page.on("request", _on_request)
+                    resp = page.goto(url, wait_until="load", timeout=30000)
                 status = resp.status if resp is not None else None
                 page.evaluate(
                     "(t) => document.documentElement.setAttribute('data-theme', t)",

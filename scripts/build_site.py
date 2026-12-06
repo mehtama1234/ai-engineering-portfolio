@@ -21,8 +21,11 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
+from scripts.arena_page import build_arena_html
 from scripts.career_os_page import build_career_os_html
+from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
+from scripts.design_studio_page import build_design_studio_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
     build_passport_html,
@@ -49,6 +52,9 @@ LEADERBOARD_PATH = REPO_ROOT / "experiments/results/leaderboard.json"
 GAMEDAY_PATH = REPO_ROOT / "experiments/results/gameday_report.json"
 WAR_ROOM_PATH = REPO_ROOT / "experiments/results/war_room_receipt.json"
 EMPIRICAL_PATH = REPO_ROOT / "experiments/runs/local_control_plane_receipt.json"
+ARENA_REPORT = REPO_ROOT / "experiments/results/arena_report.json"
+DESIGN_STUDIO_RECEIPT = REPO_ROOT / "experiments/results/design_studio_receipt.json"
+COMPLIANCE_PACK = REPO_ROOT / "reports/COMPLIANCE_PACK.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -70,6 +76,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     nav_items = [
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
+        ("arena.html", "Arena", "arena"),
+        ("design-studio.html", "Design Studio", "design-studio"),
+        ("compliance.html", "Compliance", "compliance"),
         ("war-room.html", "War Room", "war-room"),
         ("career-os.html", "Career OS", "career-os"),
         ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -114,7 +123,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     .sd-hero__ans {{ font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }}
     .sd-btns {{ display:flex; flex-wrap:wrap; gap:10px; }}
     .sd-btn {{ display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }}
-    .sd-btn--rust {{ background:var(--rust); border-color:var(--rust); color:#fff; }}
+    .sd-btn--rust {{ background:var(--rust); border-color:var(--rust); color:var(--on-rust); }}
     .sd-stats {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }}
     .sd-stat {{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }}
     .sd-stat strong {{ display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }}
@@ -639,6 +648,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     )
     (SITE_DIR / "lab-studio.html").write_text(
         build_lab_studio_html(page_shell),
+        encoding="utf-8",
+    )
+    arena_data = load_json(ARENA_REPORT, None)
+    (SITE_DIR / "arena.html").write_text(
+        build_arena_html(page_shell, report=arena_data),
+        encoding="utf-8",
+    )
+    design_studio_data = load_json(DESIGN_STUDIO_RECEIPT, None)
+    (SITE_DIR / "design-studio.html").write_text(
+        build_design_studio_html(page_shell, receipt=design_studio_data),
+        encoding="utf-8",
+    )
+    compliance_data = load_json(COMPLIANCE_PACK, None)
+    (SITE_DIR / "compliance.html").write_text(
+        build_compliance_html(page_shell, pack=compliance_data),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

@@ -257,6 +257,10 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/career-os/analyze",
                         "/api/labs",
                         "/api/labs/run",
+                        "/api/arena/report",
+                        "/api/design-studio/challenges",
+                        "/api/design-studio/grade",
+                        "/api/compliance/pack",
                     ],
                 },
             )
@@ -297,6 +301,36 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
             from ai_jobs.lab_runner import list_labs
 
             self._send_json(200, {"labs": list_labs()})
+            return
+        if path == "/api/arena/report":
+            from ai_jobs.arena import load_or_run_arena
+
+            self._send_json(200, load_or_run_arena())
+            return
+        if path == "/api/design-studio/challenges":
+            from ai_jobs.design_studio import GPU_CATALOG, list_challenges
+
+            self._send_json(200, {"challenges": list_challenges(), "gpu_catalog": GPU_CATALOG})
+            return
+        if path == "/api/compliance/pack":
+            from ai_jobs.compliance_export import (
+                COMPLIANCE_PACK_PATH,
+                build_compliance_pack,
+                verify_compliance_pack,
+            )
+
+            pack: dict[str, Any] | None = None
+            if COMPLIANCE_PACK_PATH.exists():
+                try:
+                    loaded = json.loads(COMPLIANCE_PACK_PATH.read_text(encoding="utf-8"))
+                    ok, _ = verify_compliance_pack(loaded)
+                    if ok:
+                        pack = loaded
+                except Exception:
+                    pack = None
+            if pack is None:
+                pack = build_compliance_pack(write_path=None)
+            self._send_json(200, pack)
             return
         super().do_GET()
 
@@ -405,6 +439,18 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     str(body.get("code", "")),
                     timeout_sec=timeout_sec,
                 )
+                self._send_json(200, res)
+            elif path == "/api/design-studio/grade":
+                from ai_jobs.design_studio import grade_design
+
+                challenge_id = str(body.get("challenge_id", ""))
+                config = body.get("config")
+                preset = body.get("preset")
+                if config is not None and not isinstance(config, dict):
+                    raise ValueError("config must be a JSON object or null")
+                if preset is not None and not isinstance(preset, str):
+                    raise ValueError("preset must be a string or null")
+                res = grade_design(challenge_id, config, preset=preset)
                 self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})

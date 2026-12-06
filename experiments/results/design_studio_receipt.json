@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "staff-ai-system-design-simulator",
+  "challenges_total": 6,
+  "broken_passed": 0,
+  "reference_passed": 6,
+  "all_verified": true,
+  "challenges": [
+    {
+      "challenge_id": "DS-01",
+      "title": "10K QPS Multi-Tenant RAG",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "vram_ceiling",
+        "p99_latency",
+        "gpu_utilization",
+        "cost_per_1m",
+        "prefix_cache_hit",
+        "tenant_isolation"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 166.15,
+        "p99_ms": 300.53,
+        "vram_used_gb": 5.59,
+        "vram_limit_gb": 68.0,
+        "gpu_vram_gb": 80.0,
+        "kv_cache_gb": 0.82,
+        "weights_gb_per_gpu": 2.2,
+        "gpu_count": 310,
+        "replicas": 155,
+        "gpu_utilization_pct": 71.65,
+        "cost_per_1m_usd": 28.06,
+        "power_w_per_node": 1400.0
+      },
+      "verified": true
+    },
+    {
+      "challenge_id": "DS-02",
+      "title": "Sub-300ms Voice Agent",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "vram_ceiling",
+        "p50_latency",
+        "p99_latency",
+        "gpu_utilization",
+        "cost_per_1m",
+        "streaming_asr_tts",
+        "barge_in_enabled"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 140.32,
+        "p99_ms": 202.54,
+        "vram_used_gb": 7.43,
+        "vram_limit_gb": 68.0,
+        "gpu_vram_gb": 80.0,
+        "kv_cache_gb": 0.27,
+        "weights_gb_per_gpu": 4.4,
+        "gpu_count": 6,
+        "replicas": 6,
+        "gpu_utilization_pct": 66.27,
+        "cost_per_1m_usd": 18.89,
+        "power_w_per_node": 700.0
+      },
+      "verified": true
+    },
+    {
+      "challenge_id": "DS-03",
+      "title": "Air-Gapped Clinical Copilot",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "vram_ceiling",
+        "p99_latency",
+        "gpu_utilization",
+        "cost_per_1m",
+        "air_gapped_local_only",
+        "hipaa_audit_chain",
+        "clinician_signoff_gate"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 825.86,
+        "p99_ms": 968.97,
+        "vram_used_gb": 11.95,
+        "vram_limit_gb": 68.0,
+        "gpu_vram_gb": 80.0,
+        "kv_cache_gb": 1.99,
+        "weights_gb_per_gpu": 7.0,
+        "gpu_count": 16,
+        "replicas": 8,
+        "gpu_utilization_pct": 63.69,
+        "cost_per_1m_usd": 219.44,
+        "power_w_per_node": 1400.0
+      },
+      "verified": true
+    },
+    {
+      "challenge_id": "DS-04",
+      "title": "1M-Doc Legal Citation Engine",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "vram_ceiling",
+        "p99_latency",
+        "gpu_utilization",
+        "cost_per_1m",
+        "kv_quantization",
+        "reranker_enabled",
+        "citation_abstention_gate"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 1288.35,
+        "p99_ms": 1648.9,
+        "vram_used_gb": 16.33,
+        "vram_limit_gb": 68.0,
+        "gpu_vram_gb": 80.0,
+        "kv_cache_gb": 6.37,
+        "weights_gb_per_gpu": 7.0,
+        "gpu_count": 78,
+        "replicas": 39,
+        "gpu_utilization_pct": 75.31,
+        "cost_per_1m_usd": 304.0,
+        "power_w_per_node": 1400.0
+      },
+      "verified": true
+    },
+    {
+      "challenge_id": "DS-05",
+      "title": "Autonomous Code-Review Fleet",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "vram_ceiling",
+        "p99_latency",
+        "gpu_utilization",
+        "cost_per_1m",
+        "max_agent_steps",
+        "sandbox_isolation",
+        "diff_ast_prefilter"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 1068.06,
+        "p99_ms": 1381.57,
+        "vram_used_gb": 9.77,
+        "vram_limit_gb": 68.0,
+        "gpu_vram_gb": 80.0,
+        "kv_cache_gb": 2.62,
+        "weights_gb_per_gpu": 4.4,
+        "gpu_count": 76,
+        "replicas": 19,
+        "gpu_utilization_pct": 73.0,
+        "cost_per_1m_usd": 494.81,
+        "power_w_per_node": 2800.0
+      },
+      "verified": true
+    },
+    {
+      "challenge_id": "DS-06",
+      "title": "Edge Robotics VLA Controller",
+      "broken_passed": false,
+      "broken_failed_as_expected": true,
+      "broken_failed_checks": [
+        "p99_latency",
+        "cost_per_1m",
+        "thermal_power_budget",
+        "edge_hardware_only",
+        "watchdog_safe_abort",
+        "sensor_freshness"
+      ],
+      "reference_passed": true,
+      "reference_score": 100,
+      "reference_metrics": {
+        "p50_ms": 34.08,
+        "p99_ms": 45.64,
+        "vram_used_gb": 2.99,
+        "vram_limit_gb": 51.2,
+        "gpu_vram_gb": 64.0,
+        "kv_cache_gb": 0.01,
+        "weights_gb_per_gpu": 1.65,
+        "gpu_count": 1,
+        "replicas": 1,
+        "gpu_utilization_pct": 58.15,
+        "cost_per_1m_usd": 3.19,
+        "power_w_per_node": 60.0
+      },
+      "verified": true
+    }
+  ],
+  "receipt_sha256": "7ed8b4c0d41acf3269fa5feed454bdad3738b8a6033df70c28a82496ffe07cdb"
+}

@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Studio — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .ds-wrap, .ds-wrap * { box-sizing:border-box; }
+    .ds-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .ds-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-bottom:20px; }
+    .ds-card { text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; cursor:pointer; display:flex; flex-direction:column; gap:6px; color:var(--ink); width:100%; min-width:0; }
+    .ds-card:hover, .ds-card.is-active { border-color:var(--rust); background:var(--sand); }
+    .ds-card.is-passed { border-color:#2e7d32; }
+    .ds-card__top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .ds-card__title { font:600 14.5px/1.3 var(--font-display); color:var(--ink); overflow-wrap:anywhere; }
+    .ds-card__meta { font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+    .ds-brief { background:var(--hold-wash); border-left:4px solid var(--rust); padding:12px 14px; border-radius:var(--radius-mark); font:500 14.5px/1.45 var(--font-body); color:var(--ink); margin:8px 0 14px; }
+    .ds-workbench { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:16px; align-items:start; }
+    .ds-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .ds-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .ds-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .ds-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .ds-field--full { grid-column:1 / -1; }
+    .ds-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .ds-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ds-select { width:100%; max-width:100%; min-width:0; padding:8px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:500 13.5px/1.3 var(--font-body); }
+    .ds-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .ds-checkrow { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font-size:13.5px; cursor:pointer; min-width:0; }
+    .ds-checkrow input { accent-color:var(--rust); flex:0 0 auto; }
+    .ds-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center; }
+    .ds-btn { display:inline-block; padding:10px 14px; border-radius:var(--radius-mark); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .ds-btn:hover { border-color:var(--rust); }
+    .ds-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .ds-btn--primary:hover { opacity:0.92; }
+    .ds-verdict { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .ds-verdict--pass { border-left:4px solid #2e7d32; background:rgba(46,125,50,0.12); }
+    .ds-verdict--fail { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .ds-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .ds-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .ds-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .ds-metric__v { font:700 16px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .ds-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .ds-bar-wrap { margin-bottom:12px; }
+    .ds-bar-track { width:100%; height:10px; border-radius:999px; background:var(--paper); border:1px solid var(--line); overflow:hidden; margin-top:4px; }
+    .ds-bar-fill { height:100%; background:var(--rust); transition:width 0.15s ease; }
+    .ds-bar-fill.is-oom { background:var(--hold); }
+    .ds-checks { display:flex; flex-direction:column; gap:6px; }
+    .ds-gate { padding:8px 10px; border-radius:var(--radius-mark); border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:13px; line-height:1.4; }
+    .ds-gate--pass { border-left:3px solid #2e7d32; }
+    .ds-gate--fail { border-left:3px solid var(--hold); background:var(--hold-wash); }
+    .ds-gate__top { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-weight:600; }
+    .ds-notes { margin-top:12px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); font-size:13px; color:var(--muted); line-height:1.45; }
+    .ds-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:860px) {
+      .ds-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:720px) {
+      .ds-controls, .ds-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="design-studio.html" class="sd-nav__a is-on">Design Studio</a><a href="compliance.html" class="sd-nav__a">Compliance</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="career-os.html" class="sd-nav__a">Career OS</a><a href="lab-studio.html" class="sd-nav__a">Lab Studio</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Staff AI Architecture Simulator</span>
+            <span class="ev-pill">6 Production Scenarios</span>
+          </div>
+          <h1>Staff AI System Design Studio</h1>
+          <p class="sd-hero__ans">Size GPU fleets, KV-cache precision, tensor parallelism, caching, and compliance gates across 6 production AI systems. Verify p50/p99 latency, VRAM ceilings, unit economics, and hard SLA pass/fail rules deterministically.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#design-studio-deck">Open Simulator</a>
+            <a class="sd-btn" href="workbench.html">Open Workbench</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong id="ds-passed-count">0/6</strong><span>Passed This Session</span></div>
+          <div class="sd-stat"><strong id="ds-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>6/6 Pass</strong><span>CI Reference Suite</span></div>
+          <div class="sd-stat"><strong>0/6 Pass</strong><span>CI Broken Baselines</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap ds-wrap" id="design-studio-deck">
+      <section class="sd-sec">
+        <h2>6 Staff &amp; Principal AI System Design Challenges</h2>
+        <p class="sd-lead" id="ds-mode-note">Detecting runtime mode...</p>
+        <div class="ds-grid" id="ds-list"><button type="button" class="ds-card is-active" data-ds-idx="0" id="ds-btn-DS-01"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-01</span><span class="ev-pill ds-status" id="ds-st-DS-01">BROKEN</span></div><span class="ds-card__title">10K QPS Multi-Tenant RAG</span><span class="ds-card__meta">High-Throughput Multi-Tenant Retrieval</span></button><button type="button" class="ds-card" data-ds-idx="1" id="ds-btn-DS-02"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-02</span><span class="ev-pill ds-status" id="ds-st-DS-02">BROKEN</span></div><span class="ds-card__title">Sub-300ms Voice Agent</span><span class="ds-card__meta">Real-Time Full-Duplex Voice</span></button><button type="button" class="ds-card" data-ds-idx="2" id="ds-btn-DS-03"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-03</span><span class="ev-pill ds-status" id="ds-st-DS-03">BROKEN</span></div><span class="ds-card__title">Air-Gapped Clinical Copilot</span><span class="ds-card__meta">Regulated On-Prem Healthcare</span></button><button type="button" class="ds-card" data-ds-idx="3" id="ds-btn-DS-04"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-04</span><span class="ev-pill ds-status" id="ds-st-DS-04">BROKEN</span></div><span class="ds-card__title">1M-Doc Legal Citation Engine</span><span class="ds-card__meta">Long-Context Grounded Retrieval</span></button><button type="button" class="ds-card" data-ds-idx="4" id="ds-btn-DS-05"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-05</span><span class="ev-pill ds-status" id="ds-st-DS-05">BROKEN</span></div><span class="ds-card__title">Autonomous Code-Review Fleet</span><span class="ds-card__meta">Sandboxed Agentic Engineering</span></button><button type="button" class="ds-card" data-ds-idx="5" id="ds-btn-DS-06"><div class="ds-card__top"><span class="ev-pill ev-pill--rust">DS-06</span><span class="ev-pill ds-status" id="ds-st-DS-06">BROKEN</span></div><span class="ds-card__title">Edge Robotics VLA Controller</span><span class="ds-card__meta">Hard Real-Time Embodied Edge AI</span></button></div>
+        <div class="sd-card" id="ds-workspace"></div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <div class="sd-card">
+          <p>Every broken baseline must fail (<code>0/6</code> pass) and every reference architecture must pass (<code>6/6</code> pass) under deterministic physics and SLA rules.</p>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;">Receipt SHA-256: <code>7ed8b4c0d41acf3269fa5feed454bdad3738b8a6033df70c28a82496ffe07cdb</code></p>
+          <pre class="ds-pre">env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-all
+env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-receipt experiments/results/design_studio_receipt.json</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const payload = {"challenges": [{"id": "DS-01", "title": "10K QPS Multi-Tenant RAG", "domain": "High-Throughput Multi-Tenant Retrieval", "scenario_brief": "Serve 10,000 QPS of enterprise RAG queries across 400 isolated tenants with 2,048 prompt tokens and 180 output tokens under a strict 450 ms p99 and $180/1M requests budget.", "workload": {"target_qps": 10000.0, "prompt_tokens": 2048, "output_tokens": 180, "cache_bypass_factor": 0.5, "infra_fixed_hourly_usd": 18.0, "base_pipeline_ms": 18.0, "tail_jitter_ms": 18.0}, "sla_targets": {"max_p99_ms": 450.0, "max_vram_ratio": 0.85, "max_util_pct": 85.0, "max_cost_per_1m_usd": 180.0, "min_cache_hit_pct": 35.0, "require_tenant_isolation": true}, "controls": [{"key": "gpu", "label": "GPU Hardware", "type": "select", "options": ["h100_80gb", "a100_80gb", "l40s_48gb", "l4_24gb"]}, {"key": "model", "label": "Model Family", "type": "select", "options": ["llama_8b", "qwen_14b", "coder_32b", "llama_70b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Tensor Parallel (TP)", "type": "range", "min": 1, "max": 8, "step": 1}, {"key": "batch_size", "label": "Max Batch Size", "type": "range", "min": 1, "max": 64, "step": 1}, {"key": "cache_hit_pct", "label": "Prefix/Semantic Cache Hit %", "type": "range", "min": 0, "max": 80, "step": 5}, {"key": "target_util_pct", "label": "Target Fleet Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "continuous_batching", "label": "Continuous Batching", "type": "checkbox"}, {"key": "speculative_decoding", "label": "Speculative Decoding", "type": "checkbox"}, {"key": "tenant_isolation", "label": "Per-Tenant Vector & KV Isolation", "type": "checkbox"}], "broken_config": {"gpu": "a100_80gb", "model": "llama_70b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 32, "cache_hit_pct": 0, "target_util_pct": 92, "continuous_batching": false, "speculative_decoding": false, "tenant_isolation": false}, "reference_config": {"gpu": "h100_80gb", "model": "llama_8b", "precision": "int4", "kv_bytes": 1.0, "tp_degree": 2, "batch_size": 12, "cache_hit_pct": 50, "target_util_pct": 72, "continuous_batching": true, "speculative_decoding": true, "tenant_isolation": true}, "architecture_notes": "Quantized 8B INT4 sharded at TP=2 on H100 with FP8 KV-cache and batch=12 halves per-GPU decode bandwidth pressure, while 50% semantic/prefix caching and speculative decoding hold p99 well under 450 ms with strict per-tenant isolation."}, {"id": "DS-02", "title": "Sub-300ms Voice Agent", "domain": "Real-Time Full-Duplex Voice", "scenario_brief": "Deliver a 400 QPS conversational voice agent (512 prompt / 48 output tokens) meeting human turn-taking cadence: p50 <= 180 ms, p99 <= 300 ms, streaming ASR/TTS pipeline, and barge-in interruption support.", "workload": {"target_qps": 400.0, "prompt_tokens": 512, "output_tokens": 48, "cache_bypass_factor": 0.0, "infra_fixed_hourly_usd": 8.0, "base_pipeline_ms": 0.0, "tail_jitter_ms": 14.0}, "sla_targets": {"max_p50_ms": 180.0, "max_p99_ms": 300.0, "max_vram_ratio": 0.85, "max_util_pct": 80.0, "max_cost_per_1m_usd": 120.0, "require_streaming_asr_tts": true, "require_barge_in_enabled": true}, "controls": [{"key": "gpu", "label": "GPU Hardware", "type": "select", "options": ["h100_80gb", "a100_80gb", "l40s_48gb", "l4_24gb"]}, {"key": "model", "label": "Model Family", "type": "select", "options": ["llama_8b", "qwen_14b", "llama_70b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Tensor Parallel (TP)", "type": "range", "min": 1, "max": 4, "step": 1}, {"key": "batch_size", "label": "Max Batch Size", "type": "range", "min": 1, "max": 32, "step": 1}, {"key": "cache_hit_pct", "label": "System Prompt Prefix Cache %", "type": "range", "min": 0, "max": 80, "step": 5}, {"key": "target_util_pct", "label": "Target Fleet Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "continuous_batching", "label": "Continuous Batching", "type": "checkbox"}, {"key": "speculative_decoding", "label": "Speculative Decoding", "type": "checkbox"}, {"key": "streaming_asr_tts", "label": "Streaming ASR + Chunked TTS", "type": "checkbox"}, {"key": "barge_in_enabled", "label": "VAD Barge-In Interrupt", "type": "checkbox"}], "broken_config": {"gpu": "a100_80gb", "model": "llama_70b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 16, "cache_hit_pct": 0, "target_util_pct": 90, "continuous_batching": false, "speculative_decoding": false, "streaming_asr_tts": false, "barge_in_enabled": false}, "reference_config": {"gpu": "h100_80gb", "model": "llama_8b", "precision": "int4", "kv_bytes": 1.0, "tp_degree": 1, "batch_size": 8, "cache_hit_pct": 40, "target_util_pct": 70, "continuous_batching": true, "speculative_decoding": true, "streaming_asr_tts": true, "barge_in_enabled": true}, "architecture_notes": "Streaming ASR+TTS eliminates the 260 ms batch transcription stall; 8B INT4 on H100 with batch size 8, speculative decoding, and 70% utilization headroom achieves ~130 ms p50 and ~225 ms p99 with VAD barge-in enabled."}, {"id": "DS-03", "title": "Air-Gapped Clinical Copilot", "domain": "Regulated On-Prem Healthcare", "scenario_brief": "Deploy an 80 QPS clinical documentation copilot (4,096 prompt / 256 output tokens) inside a hospital air-gapped enclave: zero external egress, immutable HIPAA audit chain, mandatory clinician sign-off gate, and p99 <= 1,200 ms.", "workload": {"target_qps": 80.0, "prompt_tokens": 4096, "output_tokens": 256, "cache_bypass_factor": 0.0, "infra_fixed_hourly_usd": 12.0, "base_pipeline_ms": 20.0, "tail_jitter_ms": 30.0}, "sla_targets": {"max_p99_ms": 1200.0, "max_vram_ratio": 0.85, "max_util_pct": 80.0, "max_cost_per_1m_usd": 650.0, "require_air_gapped_local_only": true, "require_hipaa_audit_chain": true, "require_clinician_signoff_gate": true}, "controls": [{"key": "gpu", "label": "On-Prem GPU Hardware", "type": "select", "options": ["h100_80gb", "a100_80gb", "l40s_48gb"]}, {"key": "model", "label": "Clinical Model Family", "type": "select", "options": ["qwen_14b", "coder_32b", "llama_70b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Tensor Parallel (TP)", "type": "range", "min": 1, "max": 4, "step": 1}, {"key": "batch_size", "label": "Max Batch Size", "type": "range", "min": 1, "max": 32, "step": 1}, {"key": "cache_hit_pct", "label": "EHR Template Prefix Cache %", "type": "range", "min": 0, "max": 70, "step": 5}, {"key": "target_util_pct", "label": "Target Fleet Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "continuous_batching", "label": "Continuous Batching", "type": "checkbox"}, {"key": "speculative_decoding", "label": "Speculative Decoding", "type": "checkbox"}, {"key": "air_gapped_local_only", "label": "Air-Gapped Local Weights Only", "type": "checkbox"}, {"key": "hipaa_audit_chain", "label": "SHA-256 HIPAA Audit Chain", "type": "checkbox"}, {"key": "clinician_signoff_gate", "label": "Clinician Sign-Off Gate", "type": "checkbox"}], "broken_config": {"gpu": "l40s_48gb", "model": "llama_70b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 16, "cache_hit_pct": 0, "target_util_pct": 90, "continuous_batching": false, "speculative_decoding": false, "air_gapped_local_only": false, "hipaa_audit_chain": false, "clinician_signoff_gate": false}, "reference_config": {"gpu": "h100_80gb", "model": "qwen_14b", "precision": "fp8", "kv_bytes": 1.0, "tp_degree": 2, "batch_size": 12, "cache_hit_pct": 35, "target_util_pct": 72, "continuous_batching": true, "speculative_decoding": true, "air_gapped_local_only": true, "hipaa_audit_chain": true, "clinician_signoff_gate": true}, "architecture_notes": "On-prem H100 TP=2 serving 14B FP8 with FP8 KV-cache stays well below the 85% VRAM cap while satisfying zero-egress air-gap policy, immutable HIPAA audit hashing, clinician sign-off gating, and sub-1200 ms p99."}, {"id": "DS-04", "title": "1M-Doc Legal Citation Engine", "domain": "Long-Context Grounded Retrieval", "scenario_brief": "Operate a 250 QPS legal research engine over 1M case filings with 16,384-token contexts and 320-token cited briefs: prevent KV-cache OOM, enforce cross-encoder reranking and citation abstention, and keep p99 <= 1,800 ms.", "workload": {"target_qps": 250.0, "prompt_tokens": 16384, "output_tokens": 320, "cache_bypass_factor": 0.2, "infra_fixed_hourly_usd": 24.0, "base_pipeline_ms": 25.0, "tail_jitter_ms": 40.0}, "sla_targets": {"max_p99_ms": 1800.0, "max_vram_ratio": 0.85, "max_util_pct": 85.0, "max_cost_per_1m_usd": 900.0, "max_kv_bytes": 1.0, "require_reranker_enabled": true, "require_citation_abstention_gate": true}, "controls": [{"key": "gpu", "label": "GPU Hardware", "type": "select", "options": ["h100_80gb", "a100_80gb", "l40s_48gb"]}, {"key": "model", "label": "Model Family", "type": "select", "options": ["llama_8b", "qwen_14b", "coder_32b", "llama_70b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Tensor Parallel (TP)", "type": "range", "min": 1, "max": 8, "step": 1}, {"key": "batch_size", "label": "Max Batch Size", "type": "range", "min": 1, "max": 32, "step": 1}, {"key": "cache_hit_pct", "label": "Case-Corpus Prefix Cache %", "type": "range", "min": 0, "max": 75, "step": 5}, {"key": "target_util_pct", "label": "Target Fleet Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "continuous_batching", "label": "Continuous Batching", "type": "checkbox"}, {"key": "speculative_decoding", "label": "Speculative Decoding", "type": "checkbox"}, {"key": "reranker_enabled", "label": "Cross-Encoder Reranker", "type": "checkbox"}, {"key": "citation_abstention_gate", "label": "Citation Abstention Verifier", "type": "checkbox"}], "broken_config": {"gpu": "a100_80gb", "model": "llama_70b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 32, "cache_hit_pct": 0, "target_util_pct": 92, "continuous_batching": false, "speculative_decoding": false, "reranker_enabled": false, "citation_abstention_gate": false}, "reference_config": {"gpu": "h100_80gb", "model": "qwen_14b", "precision": "fp8", "kv_bytes": 1.0, "tp_degree": 2, "batch_size": 10, "cache_hit_pct": 45, "target_util_pct": 76, "continuous_batching": true, "speculative_decoding": true, "reranker_enabled": true, "citation_abstention_gate": true}, "architecture_notes": "At 16K context, FP16 KV-cache with batch=32 exhausts 80 GB GPUs. Switching to FP8 KV-cache on TP=2 H100 with bounded batch=10 cuts KV memory below 7 GB/GPU while funding cross-encoder reranking and citation abstention."}, {"id": "DS-05", "title": "Autonomous Code-Review Fleet", "domain": "Sandboxed Agentic Engineering", "scenario_brief": "Run a 150 QPS autonomous PR review fleet (8,192 prompt / 400 output tokens) that enforces AST diff prefiltering, bounded agent step loops (<= 6 steps), isolated execution sandboxes, p99 <= 2,500 ms, and <= $800/1M reviews.", "workload": {"target_qps": 150.0, "prompt_tokens": 8192, "output_tokens": 400, "cache_bypass_factor": 0.2, "infra_fixed_hourly_usd": 14.0, "base_pipeline_ms": 20.0, "tail_jitter_ms": 45.0}, "sla_targets": {"max_p99_ms": 2500.0, "max_vram_ratio": 0.85, "max_util_pct": 85.0, "max_cost_per_1m_usd": 800.0, "max_agent_steps": 6, "require_sandbox_isolation": true, "require_diff_ast_prefilter": true}, "controls": [{"key": "gpu", "label": "GPU Hardware", "type": "select", "options": ["h100_80gb", "a100_80gb", "l40s_48gb"]}, {"key": "model", "label": "Code Model Family", "type": "select", "options": ["qwen_14b", "coder_32b", "llama_70b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Tensor Parallel (TP)", "type": "range", "min": 1, "max": 4, "step": 1}, {"key": "batch_size", "label": "Max Batch Size", "type": "range", "min": 1, "max": 32, "step": 1}, {"key": "cache_hit_pct", "label": "Repo Prefix Cache %", "type": "range", "min": 0, "max": 75, "step": 5}, {"key": "max_agent_steps", "label": "Max Agent Loop Steps", "type": "range", "min": 1, "max": 20, "step": 1}, {"key": "target_util_pct", "label": "Target Fleet Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "continuous_batching", "label": "Continuous Batching", "type": "checkbox"}, {"key": "speculative_decoding", "label": "Speculative Decoding", "type": "checkbox"}, {"key": "sandbox_isolation", "label": "MicroVM Sandbox Isolation", "type": "checkbox"}, {"key": "diff_ast_prefilter", "label": "AST Diff Prefilter", "type": "checkbox"}], "broken_config": {"gpu": "a100_80gb", "model": "llama_70b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 32, "cache_hit_pct": 0, "max_agent_steps": 20, "target_util_pct": 92, "continuous_batching": false, "speculative_decoding": false, "sandbox_isolation": false, "diff_ast_prefilter": false}, "reference_config": {"gpu": "h100_80gb", "model": "coder_32b", "precision": "int4", "kv_bytes": 1.0, "tp_degree": 4, "batch_size": 10, "cache_hit_pct": 45, "max_agent_steps": 3, "target_util_pct": 74, "continuous_batching": true, "speculative_decoding": true, "sandbox_isolation": true, "diff_ast_prefilter": true}, "architecture_notes": "Bounding agent loops to 3 steps and pruning unchanged files via AST diff prefiltering prevents runaway token amplification; 32B INT4 on TP=4 H100 meets sandbox isolation, sub-2500 ms p99, and cost ceilings simultaneously."}, {"id": "DS-06", "title": "Edge Robotics VLA Controller", "domain": "Hard Real-Time Embodied Edge AI", "scenario_brief": "Close a 20 Hz on-robot Vision-Language-Action control loop (256 prompt / 16 action tokens) within a 50 ms frame budget and 60 W thermal envelope on edge silicon, enforcing hardware watchdog abort and <= 25 ms sensor freshness.", "workload": {"target_qps": 20.0, "prompt_tokens": 256, "output_tokens": 16, "cache_bypass_factor": 0.0, "infra_fixed_hourly_usd": 0.05, "base_pipeline_ms": 2.5, "tail_jitter_ms": 3.0}, "sla_targets": {"max_p99_ms": 50.0, "max_vram_ratio": 0.8, "max_util_pct": 80.0, "max_cost_per_1m_usd": 20.0, "max_power_w": 60.0, "require_edge_hardware_only": true, "require_watchdog_safe_abort": true, "max_sensor_stale_ms": 25.0}, "controls": [{"key": "gpu", "label": "Compute Module", "type": "select", "options": ["orin_agx_64gb", "orin_nx_16gb", "l4_24gb", "h100_80gb"]}, {"key": "model", "label": "VLA Policy Model", "type": "select", "options": ["vla_3b", "llama_8b"]}, {"key": "precision", "label": "Weight Precision", "type": "select", "options": ["fp16", "fp8", "int8", "int4"]}, {"key": "kv_bytes", "label": "KV-Cache Precision", "type": "select_num", "options": [{"value": 2.0, "label": "FP16 (2 B)"}, {"value": 1.0, "label": "FP8 (1 B)"}]}, {"key": "tp_degree", "label": "Module Count (TP)", "type": "range", "min": 1, "max": 2, "step": 1}, {"key": "batch_size", "label": "Control Batch Size", "type": "range", "min": 1, "max": 8, "step": 1}, {"key": "cache_hit_pct", "label": "Static Prompt Prefix Cache %", "type": "range", "min": 0, "max": 60, "step": 5}, {"key": "max_sensor_stale_ms", "label": "Max Sensor Staleness (ms)", "type": "range", "min": 5, "max": 120, "step": 5}, {"key": "target_util_pct", "label": "Target Compute Utilization %", "type": "range", "min": 50, "max": 95, "step": 1}, {"key": "action_chunk_head", "label": "Parallel Action-Chunk Head", "type": "checkbox"}, {"key": "watchdog_safe_abort", "label": "Hardware Watchdog Safe-Abort", "type": "checkbox"}], "broken_config": {"gpu": "h100_80gb", "model": "llama_8b", "precision": "fp16", "kv_bytes": 2.0, "tp_degree": 1, "batch_size": 4, "cache_hit_pct": 0, "max_sensor_stale_ms": 120, "target_util_pct": 92, "continuous_batching": false, "speculative_decoding": false, "action_chunk_head": false, "watchdog_safe_abort": false}, "reference_config": {"gpu": "orin_agx_64gb", "model": "vla_3b", "precision": "int4", "kv_bytes": 1.0, "tp_degree": 1, "batch_size": 1, "cache_hit_pct": 30, "max_sensor_stale_ms": 15, "target_util_pct": 68, "continuous_batching": true, "speculative_decoding": false, "action_chunk_head": true, "watchdog_safe_abort": true}, "architecture_notes": "Jetson Orin AGX (60 W edge TDP) running a 3B INT4 VLA with a parallel action-chunk head closes the 20 Hz loop in ~38 ms p99 while enforcing 15 ms sensor freshness and hardware watchdog safe-abort."}], "gpu_catalog": {"h100_80gb": {"label": "H100 SXM 80GB", "vram_gb": 80.0, "bw_gbps": 3350.0, "tflops_fp8": 1979.0, "hourly_usd": 3.2, "tdp_w": 700.0, "edge": false, "base_overhead_gb": 2.4}, "a100_80gb": {"label": "A100 SXM 80GB", "vram_gb": 80.0, "bw_gbps": 2039.0, "tflops_fp8": 624.0, "hourly_usd": 1.9, "tdp_w": 400.0, "edge": false, "base_overhead_gb": 2.2}, "l40s_48gb": {"label": "L40S 48GB", "vram_gb": 48.0, "bw_gbps": 864.0, "tflops_fp8": 733.0, "hourly_usd": 1.15, "tdp_w": 350.0, "edge": false, "base_overhead_gb": 1.8}, "l4_24gb": {"label": "L4 24GB", "vram_gb": 24.0, "bw_gbps": 300.0, "tflops_fp8": 242.0, "hourly_usd": 0.65, "tdp_w": 72.0, "edge": false, "base_overhead_gb": 1.4}, "orin_agx_64gb": {"label": "Jetson Orin AGX 64GB", "vram_gb": 64.0, "bw_gbps": 204.0, "tflops_fp8": 138.0, "hourly_usd": 0.18, "tdp_w": 60.0, "edge": true, "base_overhead_gb": 1.2}, "orin_nx_16gb": {"label": "Jetson Orin NX 16GB", "vram_gb": 16.0, "bw_gbps": 102.0, "tflops_fp8": 50.0, "hourly_usd": 0.08, "tdp_w": 25.0, "edge": true, "base_overhead_gb": 0.9}}, "model_catalog": {"vla_3b": {"label": "3B Edge VLA", "params_b": 3.0, "layers": 24, "kv_heads": 4, "head_dim": 128}, "llama_8b": {"label": "8B Dense (GQA)", "params_b": 8.0, "layers": 32, "kv_heads": 8, "head_dim": 128}, "qwen_14b": {"label": "14B Dense (GQA)", "params_b": 14.0, "layers": 40, "kv_heads": 8, "head_dim": 128}, "coder_32b": {"label": "32B Reasoning/Code", "params_b": 32.0, "layers": 64, "kv_heads": 8, "head_dim": 128}, "llama_70b": {"label": "70B Frontier Dense", "params_b": 70.0, "layers": 80, "kv_heads": 8, "head_dim": 128}}, "precision_catalog": {"fp16": {"label": "FP16 (2.0 B/param)", "weight_bytes": 2.0, "compute_mult": 0.5}, "fp8": {"label": "FP8 (1.0 B/param)", "weight_bytes": 1.0, "compute_mult": 1.0}, "int8": {"label": "INT8 (1.0 B/param)", "weight_bytes": 1.0, "compute_mult": 0.92}, "int4": {"label": "INT4 AWQ (0.55 B/param)", "weight_bytes": 0.55, "compute_mult": 0.88}}};
+      const challenges = payload.challenges;
+      const GPU_CATALOG = payload.gpu_catalog;
+      const MODEL_CATALOG = payload.model_catalog;
+      const PRECISION_CATALOG = payload.precision_catalog;
+
+      const passedSet = new Set();
+      const draftById = {};
+      let currentIdx = 0;
+      let liveMode = false;
+
+      const modeNote = document.getElementById("ds-mode-note");
+      const modeBadge = document.getElementById("ds-mode-badge");
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : { mode: "static_browser" }; })
+        .then(function(d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          modeBadge.textContent = liveMode ? "LIVE PYTHON" : "STATIC JS";
+          modeNote.textContent = liveMode
+            ? "Live Python Backend active: configurations grade via POST /api/design-studio/grade using src/ai_jobs/design_studio.py."
+            : "Static GitHub Pages mode: deterministic in-browser physics and SLA engine mirrors src/ai_jobs/design_studio.py with zero network calls.";
+        })
+        .catch(function() {
+          liveMode = false;
+          modeBadge.textContent = "STATIC JS";
+          modeNote.textContent = "Static browser simulator active with exact physics and SLA parity.";
+        });
+
+      function escHtml(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function round2(v) {
+        return Math.round((v + Number.EPSILON) * 100) / 100;
+      }
+
+      function simulateStatic(ch, rawCfg) {
+        const merged = Object.assign({}, ch.broken_config, rawCfg || {});
+        const gpu = GPU_CATALOG[String(merged.gpu || ch.broken_config.gpu)];
+        const model = MODEL_CATALOG[String(merged.model || ch.broken_config.model)];
+        const prec = PRECISION_CATALOG[String(merged.precision || ch.broken_config.precision)];
+        const workload = ch.workload;
+        const sla = ch.sla_targets;
+
+        const tpDegree = Math.max(1, Math.min(8, parseInt(merged.tp_degree || 1, 10)));
+        const batchSize = Math.max(1, Math.min(128, parseInt(merged.batch_size || 1, 10)));
+        const kvBytes = Number(merged.kv_bytes != null ? merged.kv_bytes : 2.0);
+        const cacheHitPct = Math.max(0.0, Math.min(90.0, Number(merged.cache_hit_pct != null ? merged.cache_hit_pct : 0.0)));
+        const cacheHitRatio = cacheHitPct / 100.0;
+        const targetUtilPct = Math.max(35.0, Math.min(98.0, Number(merged.target_util_pct != null ? merged.target_util_pct : 75.0)));
+        const targetUtil = targetUtilPct / 100.0;
+        const continuousBatching = Boolean(merged.continuous_batching != null ? merged.continuous_batching : true);
+        const speculativeDecoding = Boolean(merged.speculative_decoding);
+
+        const promptTokens = parseInt(merged.prompt_tokens != null ? merged.prompt_tokens : workload.prompt_tokens, 10);
+        const outputTokens = parseInt(merged.output_tokens != null ? merged.output_tokens : workload.output_tokens, 10);
+        const seqLen = parseInt(merged.seq_len != null ? merged.seq_len : (promptTokens + outputTokens), 10);
+
+        const weightsGbPerGpu = (model.params_b * prec.weight_bytes) / tpDegree;
+        const kvBytesTotal = 2.0 * model.layers * model.kv_heads * model.head_dim * seqLen * kvBytes * batchSize;
+        const kvCacheGb = (kvBytesTotal / Math.pow(1024.0, 3)) / tpDegree;
+        const overheadGb = gpu.base_overhead_gb + 0.08 * weightsGbPerGpu;
+        const vramUsedGb = weightsGbPerGpu + kvCacheGb + overheadGb;
+        const vramLimitGb = gpu.vram_gb * sla.max_vram_ratio;
+
+        const tpEff = tpDegree === 1 ? 1.0 : (tpDegree * (1.0 - 0.06 * Math.log2(tpDegree)));
+
+        let effPromptTokens = promptTokens * (1.0 - 0.75 * cacheHitRatio);
+        if (ch.id === "DS-05" && Boolean(merged.diff_ast_prefilter)) {
+          effPromptTokens *= 0.55;
+        }
+
+        const effTflops = gpu.tflops_fp8 * prec.compute_mult * tpEff;
+        let prefillMs = ((2.0 * model.params_b * effPromptTokens) / (effTflops * 0.55)) * (1.0 + 0.025 * (batchSize - 1));
+
+        const bytesReadGbPerStep = weightsGbPerGpu + 0.5 * kvCacheGb;
+        const stepMs = (bytesReadGbPerStep / (gpu.bw_gbps * 0.72)) * 1000.0;
+        const batchStepMult = 1.0 + (continuousBatching ? 0.012 : 0.045) * (batchSize - 1);
+        const specDivisor = speculativeDecoding ? 1.35 : 1.0;
+
+        let decodeSteps = Number(outputTokens);
+        if (ch.id === "DS-06" && Boolean(merged.action_chunk_head)) {
+          decodeSteps = 1.0;
+        }
+        let decodeMs = (decodeSteps * stepMs * batchStepMult) / specDivisor;
+
+        let pipelineMs = Number(workload.base_pipeline_ms);
+        let tailJitterMs = Number(workload.tail_jitter_ms);
+        let extraHourlyUsd = 0.0;
+
+        if (ch.id === "DS-01") {
+          if (Boolean(merged.tenant_isolation)) pipelineMs += 6.0;
+        } else if (ch.id === "DS-02") {
+          pipelineMs += Boolean(merged.streaming_asr_tts) ? 45.0 : 260.0;
+          if (Boolean(merged.barge_in_enabled)) pipelineMs += 4.0;
+        } else if (ch.id === "DS-03") {
+          if (Boolean(merged.air_gapped_local_only)) pipelineMs += 18.0;
+          if (Boolean(merged.hipaa_audit_chain)) pipelineMs += 8.0;
+          if (Boolean(merged.clinician_signoff_gate)) pipelineMs += 5.0;
+        } else if (ch.id === "DS-04") {
+          if (Boolean(merged.reranker_enabled)) pipelineMs += 45.0;
+          if (Boolean(merged.citation_abstention_gate)) pipelineMs += 35.0;
+        } else if (ch.id === "DS-05") {
+          const agentSteps = Math.max(1, parseInt(merged.max_agent_steps != null ? merged.max_agent_steps : 4, 10));
+          const stepScale = 1.0 + 0.10 * (agentSteps - 1);
+          prefillMs *= stepScale;
+          decodeMs *= stepScale;
+          pipelineMs += 25.0 * agentSteps;
+          if (Boolean(merged.sandbox_isolation)) {
+            pipelineMs += 30.0;
+            extraHourlyUsd += 10.0;
+          }
+          if (Boolean(merged.diff_ast_prefilter)) pipelineMs += 15.0;
+        } else if (ch.id === "DS-06") {
+          const sensorStaleMs = Math.max(1.0, Number(merged.max_sensor_stale_ms != null ? merged.max_sensor_stale_ms : 15.0));
+          tailJitterMs += 0.15 * sensorStaleMs;
+          if (Boolean(merged.watchdog_safe_abort)) pipelineMs += 1.5;
+        }
+
+        const llmMs = prefillMs + decodeMs;
+        const serviceMs = llmMs + pipelineMs;
+
+        const targetQps = Number(workload.target_qps);
+        const bypassRatio = Number(workload.cache_bypass_factor) * cacheHitRatio;
+        const effectiveLlmQps = targetQps * (1.0 - bypassRatio);
+        const batchEff = continuousBatching ? 1.0 : 0.65;
+        const replicaQps = (batchSize * batchEff) / Math.max(0.001, llmMs / 1000.0);
+
+        const replicas = Math.max(1, Math.ceil(effectiveLlmQps / Math.max(0.001, replicaQps * targetUtil)));
+        const gpuCount = replicas * tpDegree;
+        const gpuUtilPct = Math.min(99.9, (effectiveLlmQps / Math.max(0.001, replicas * replicaQps)) * 100.0);
+        const utilRatio = gpuUtilPct / 100.0;
+
+        const queueScale = ch.id !== "DS-06" ? 1.0 : 0.12;
+        const queueP50Ms = 6.0 * queueScale * (utilRatio / Math.max(0.04, 1.0 - utilRatio));
+        const queueP99Ms = 24.0 * queueScale * (utilRatio / Math.max(0.04, 1.0 - utilRatio));
+
+        const p50Ms = (1.0 - bypassRatio) * (serviceMs + queueP50Ms) + bypassRatio * 14.0;
+        const p99Ms = serviceMs * 1.10 + queueP99Ms + tailJitterMs;
+
+        const hourlyCostUsd = gpuCount * gpu.hourly_usd + Number(workload.infra_fixed_hourly_usd) + extraHourlyUsd;
+        const costPer1mUsd = (hourlyCostUsd / (targetQps * 3600.0)) * 1000000.0;
+        const powerWPerNode = gpu.tdp_w * tpDegree;
+
+        const metrics = {
+          p50_ms: round2(p50Ms),
+          p99_ms: round2(p99Ms),
+          vram_used_gb: round2(vramUsedGb),
+          vram_limit_gb: round2(vramLimitGb),
+          gpu_vram_gb: round2(gpu.vram_gb),
+          kv_cache_gb: round2(kvCacheGb),
+          weights_gb_per_gpu: round2(weightsGbPerGpu),
+          gpu_count: gpuCount,
+          replicas: replicas,
+          gpu_utilization_pct: round2(gpuUtilPct),
+          cost_per_1m_usd: round2(costPer1mUsd),
+          power_w_per_node: round2(powerWPerNode),
+        };
+
+        const checks = [];
+        function addCheck(name, passed, actual, target, detail) {
+          checks.push({ name: name, passed: Boolean(passed), actual: actual, target: target, detail: detail });
+        }
+
+        const vramOk = metrics.vram_used_gb <= metrics.vram_limit_gb;
+        const vramStatus = vramOk
+          ? "Within safety envelope"
+          : (metrics.vram_used_gb > gpu.vram_gb ? "HARD OOM: exceeds physical GPU VRAM" : "Exceeds VRAM safety cap");
+        addCheck(
+          "vram_ceiling",
+          vramOk,
+          metrics.vram_used_gb.toFixed(2) + " GB",
+          "<= " + metrics.vram_limit_gb.toFixed(2) + " GB (" + Math.round(sla.max_vram_ratio * 100) + "% of " + Math.round(gpu.vram_gb) + " GB)",
+          vramStatus + " (weights " + metrics.weights_gb_per_gpu.toFixed(2) + " GB + KV " + metrics.kv_cache_gb.toFixed(2) + " GB)."
+        );
+
+        if (sla.max_p50_ms != null) {
+          const ok = metrics.p50_ms <= sla.max_p50_ms;
+          addCheck("p50_latency", ok, metrics.p50_ms.toFixed(2) + " ms", "<= " + Math.round(sla.max_p50_ms) + " ms",
+            ok ? "Median turn-taking latency within budget." : "Median latency exceeds interactive target.");
+        }
+
+        const p99Ok = metrics.p99_ms <= sla.max_p99_ms;
+        addCheck("p99_latency", p99Ok, metrics.p99_ms.toFixed(2) + " ms", "<= " + Math.round(sla.max_p99_ms) + " ms",
+          p99Ok ? "Tail latency within SLA." : "p99 latency breaches SLA ceiling.");
+
+        const utilOk = metrics.gpu_utilization_pct <= sla.max_util_pct;
+        addCheck("gpu_utilization", utilOk, metrics.gpu_utilization_pct.toFixed(2) + "%", "<= " + Math.round(sla.max_util_pct) + "%",
+          utilOk ? "Fleet utilization preserves queueing headroom." : "Fleet saturation risks queueing collapse.");
+
+        const costOk = metrics.cost_per_1m_usd <= sla.max_cost_per_1m_usd;
+        addCheck("cost_per_1m", costOk, "$" + metrics.cost_per_1m_usd.toFixed(2), "<= $" + Math.round(sla.max_cost_per_1m_usd),
+          costOk ? "Unit economics within target budget." : "Cost per 1M requests exceeds budget.");
+
+        if (sla.min_cache_hit_pct != null) {
+          const ok = cacheHitPct >= sla.min_cache_hit_pct;
+          addCheck("prefix_cache_hit", ok, Math.round(cacheHitPct) + "%", ">= " + Math.round(sla.min_cache_hit_pct) + "%",
+            ok ? "Prefix/semantic cache offload active." : "Insufficient cache hit rate for 10K QPS.");
+        }
+        if (sla.require_tenant_isolation) {
+          const ok = Boolean(merged.tenant_isolation);
+          addCheck("tenant_isolation", ok, ok ? "Enabled" : "Disabled", "Enabled",
+            ok ? "Per-tenant vector namespaces and KV isolation active." : "Cross-tenant retrieval/KV leakage risk.");
+        }
+        if (sla.require_streaming_asr_tts) {
+          const ok = Boolean(merged.streaming_asr_tts);
+          addCheck("streaming_asr_tts", ok, ok ? "Streaming" : "Batch", "Streaming",
+            ok ? "Incremental ASR + chunked TTS active." : "Batch ASR/TTS adds 260 ms blocking stall.");
+        }
+        if (sla.require_barge_in_enabled) {
+          const ok = Boolean(merged.barge_in_enabled);
+          addCheck("barge_in_enabled", ok, ok ? "Enabled" : "Disabled", "Enabled",
+            ok ? "VAD barge-in cancellation enabled." : "User interruption cannot cancel audio playback.");
+        }
+        if (sla.require_air_gapped_local_only) {
+          const ok = Boolean(merged.air_gapped_local_only);
+          addCheck("air_gapped_local_only", ok, ok ? "Local Only" : "External Egress", "Local Only",
+            ok ? "Weights and inference stay inside air-gapped enclave." : "PHI egress outside hospital enclave violates policy.");
+        }
+        if (sla.require_hipaa_audit_chain) {
+          const ok = Boolean(merged.hipaa_audit_chain);
+          addCheck("hipaa_audit_chain", ok, ok ? "Active" : "Missing", "Active",
+            ok ? "Hash-chained HIPAA audit log verified." : "Missing immutable HIPAA audit trail.");
+        }
+        if (sla.require_clinician_signoff_gate) {
+          const ok = Boolean(merged.clinician_signoff_gate);
+          addCheck("clinician_signoff_gate", ok, ok ? "Enforced" : "Bypassed", "Enforced",
+            ok ? "Clinician sign-off gate enforced before EHR write." : "Unreviewed notes can reach EHR.");
+        }
+        if (sla.max_kv_bytes != null) {
+          const ok = kvBytes <= sla.max_kv_bytes;
+          addCheck("kv_quantization", ok, kvBytes.toFixed(1) + " B/elem", "<= " + Number(sla.max_kv_bytes).toFixed(1) + " B/elem",
+            ok ? "Quantized FP8 KV-cache protects 16K context envelope." : "FP16 KV-cache bloats 16K context footprint.");
+        }
+        if (sla.require_reranker_enabled) {
+          const ok = Boolean(merged.reranker_enabled);
+          addCheck("reranker_enabled", ok, ok ? "Enabled" : "Disabled", "Enabled",
+            ok ? "Cross-encoder reranker filters top-k filings." : "Bi-encoder retrieval alone misses controlling precedent.");
+        }
+        if (sla.require_citation_abstention_gate) {
+          const ok = Boolean(merged.citation_abstention_gate);
+          addCheck("citation_abstention_gate", ok, ok ? "Enforced" : "Disabled", "Enforced",
+            ok ? "Unsupported legal claims trigger abstention." : "Uncited legal claims can hallucinate case law.");
+        }
+        if (sla.max_agent_steps != null) {
+          const steps = Math.max(1, parseInt(merged.max_agent_steps != null ? merged.max_agent_steps : 4, 10));
+          const ok = steps <= sla.max_agent_steps;
+          addCheck("max_agent_steps", ok, steps + " steps", "<= " + sla.max_agent_steps + " steps",
+            ok ? "Agent loop budget is bounded." : "Unbounded agent loop risks runaway latency and spend.");
+        }
+        if (sla.require_sandbox_isolation) {
+          const ok = Boolean(merged.sandbox_isolation);
+          addCheck("sandbox_isolation", ok, ok ? "Isolated" : "Unsandboxed", "Isolated",
+            ok ? "PR code executes inside isolated microVM." : "Untrusted PR code runs without sandbox isolation.");
+        }
+        if (sla.require_diff_ast_prefilter) {
+          const ok = Boolean(merged.diff_ast_prefilter);
+          addCheck("diff_ast_prefilter", ok, ok ? "Enabled" : "Disabled", "Enabled",
+            ok ? "AST prefilter prunes unchanged files before LLM context." : "Full-repo prompts waste tokens and latency.");
+        }
+        if (sla.max_power_w != null) {
+          const ok = metrics.power_w_per_node <= sla.max_power_w;
+          addCheck("thermal_power_budget", ok, Math.round(metrics.power_w_per_node) + " W", "<= " + Math.round(sla.max_power_w) + " W",
+            ok ? "Compute module fits robot thermal/power envelope." : "Exceeds 60 W on-robot power and thermal envelope.");
+        }
+        if (sla.require_edge_hardware_only) {
+          const ok = Boolean(gpu.edge);
+          addCheck("edge_hardware_only", ok, gpu.label, "Edge Silicon",
+            ok ? "On-device edge accelerator selected." : "Datacenter GPU cannot mount on edge robot chassis.");
+        }
+        if (sla.require_watchdog_safe_abort) {
+          const ok = Boolean(merged.watchdog_safe_abort);
+          addCheck("watchdog_safe_abort", ok, ok ? "Armed" : "Disabled", "Armed",
+            ok ? "Hardware E-stop watchdog armed for deadline miss." : "No safe-abort watchdog if inference stalls.");
+        }
+        if (sla.max_sensor_stale_ms != null) {
+          const stale = Number(merged.max_sensor_stale_ms != null ? merged.max_sensor_stale_ms : 15.0);
+          const ok = Number.isFinite(stale) && stale > 0 && stale <= sla.max_sensor_stale_ms;
+          addCheck("sensor_freshness", ok, Math.round(stale) + " ms", "<= " + Math.round(sla.max_sensor_stale_ms) + " ms",
+            ok ? "Sensor frame staleness within control margin." : "Stale camera/proprioception frames destabilize control.");
+        }
+
+        const checksPassed = checks.filter(function(c) { return c.passed; }).length;
+        const checksTotal = checks.length;
+        return {
+          challenge_id: ch.id,
+          title: ch.title,
+          passed: checksPassed === checksTotal,
+          score: checksTotal ? Math.round((checksPassed / checksTotal) * 100) : 0,
+          checks_passed: checksPassed,
+          checks_total: checksTotal,
+          metrics: metrics,
+          checks: checks,
+          config: merged,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function optionLabel(ctrlKey, optVal) {
+        if (ctrlKey === "gpu" && GPU_CATALOG[optVal]) return GPU_CATALOG[optVal].label;
+        if (ctrlKey === "model" && MODEL_CATALOG[optVal]) return MODEL_CATALOG[optVal].label;
+        if (ctrlKey === "precision" && PRECISION_CATALOG[optVal]) return PRECISION_CATALOG[optVal].label;
+        return String(optVal);
+      }
+
+      function renderResult(ch, res) {
+        const out = document.getElementById("ds-results");
+        if (!out) return;
+        const m = res.metrics;
+        const vramPct = Math.min(100, Math.round((m.vram_used_gb / Math.max(1, m.gpu_vram_gb)) * 100));
+        const isOom = m.vram_used_gb > m.vram_limit_gb;
+
+        if (res.passed) {
+          passedSet.add(ch.id);
+        } else {
+          passedSet.delete(ch.id);
+        }
+        const badge = document.getElementById("ds-st-" + ch.id);
+        const cardBtn = document.getElementById("ds-btn-" + ch.id);
+        if (badge) badge.textContent = res.passed ? "PASSED" : "BROKEN";
+        if (cardBtn) cardBtn.classList.toggle("is-passed", Boolean(res.passed));
+        const countEl = document.getElementById("ds-passed-count");
+        if (countEl) countEl.textContent = passedSet.size + "/" + challenges.length;
+
+        const gatesHtml = res.checks.map(function(c) {
+          return '<div class="ds-gate ' + (c.passed ? 'ds-gate--pass' : 'ds-gate--fail') + '">' +
+            '<div class="ds-gate__top">' +
+              '<span>' + (c.passed ? 'PASS' : 'FAIL') + ' · ' + escHtml(c.name) + '</span>' +
+              '<span>' + escHtml(c.actual) + ' (target ' + escHtml(c.target) + ')</span>' +
+            '</div>' +
+            '<div style="color:var(--muted);margin-top:2px;">' + escHtml(c.detail) + '</div>' +
+          '</div>';
+        }).join("");
+
+        out.innerHTML =
+          '<div class="ds-verdict ' + (res.passed ? 'ds-verdict--pass' : 'ds-verdict--fail') + '">' +
+            '<strong>' + (res.passed ? 'ARCHITECTURE PASSED' : 'ARCHITECTURE FAILED') + '</strong> · ' +
+            'Score ' + escHtml(res.score) + '/100 (' + escHtml(res.checks_passed) + '/' + escHtml(res.checks_total) + ' gates) · ' +
+            '<code>' + escHtml(res.mode) + '</code>' +
+          '</div>' +
+          '<div class="ds-metrics">' +
+            '<div class="ds-metric"><div class="ds-metric__k">p50 / p99 Latency</div><div class="ds-metric__v">' + m.p50_ms.toFixed(1) + ' / ' + m.p99_ms.toFixed(1) + ' ms</div><div class="ds-metric__sub">SLA p99 &lt;= ' + Math.round(ch.sla_targets.max_p99_ms) + ' ms</div></div>' +
+            '<div class="ds-metric"><div class="ds-metric__k">VRAM / GPU (KV)</div><div class="ds-metric__v">' + m.vram_used_gb.toFixed(1) + ' / ' + m.gpu_vram_gb.toFixed(0) + ' GB</div><div class="ds-metric__sub">Weights ' + m.weights_gb_per_gpu.toFixed(1) + ' GB · KV ' + m.kv_cache_gb.toFixed(2) + ' GB</div></div>' +
+            '<div class="ds-metric"><div class="ds-metric__k">Fleet &amp; Utilization</div><div class="ds-metric__v">' + m.gpu_count + ' GPUs (' + m.gpu_utilization_pct.toFixed(1) + '%)</div><div class="ds-metric__sub">' + m.replicas + ' replicas · ' + Math.round(m.power_w_per_node) + ' W/node</div></div>' +
+            '<div class="ds-metric"><div class="ds-metric__k">Unit Economics</div><div class="ds-metric__v">$' + m.cost_per_1m_usd.toFixed(2) + ' / 1M</div><div class="ds-metric__sub">Budget &lt;= $' + Math.round(ch.sla_targets.max_cost_per_1m_usd) + ' / 1M</div></div>' +
+          '</div>' +
+          '<div class="ds-bar-wrap">' +
+            '<div class="ds-label"><span>Per-GPU VRAM Ceiling</span><strong>' + m.vram_used_gb.toFixed(2) + ' / ' + m.vram_limit_gb.toFixed(2) + ' GB cap</strong></div>' +
+            '<div class="ds-bar-track"><div class="ds-bar-fill' + (isOom ? ' is-oom' : '') + '" style="width:' + vramPct + '%;"></div></div>' +
+          '</div>' +
+          '<div class="ds-checks">' + gatesHtml + '</div>' +
+          '<div class="ds-notes"><strong>Reference Design Rationale:</strong> ' + escHtml(ch.architecture_notes) + '</div>';
+      }
+
+      function readFormConfig(ch) {
+        const cfg = Object.assign({}, draftById[ch.id] || ch.broken_config);
+        ch.controls.forEach(function(ctrl) {
+          const el = document.getElementById("ds-ctrl-" + ctrl.key);
+          if (!el) return;
+          if (ctrl.type === "checkbox") {
+            cfg[ctrl.key] = Boolean(el.checked);
+          } else if (ctrl.type === "range" || ctrl.type === "select_num") {
+            cfg[ctrl.key] = Number(el.value);
+          } else {
+            cfg[ctrl.key] = String(el.value);
+          }
+        });
+        draftById[ch.id] = cfg;
+        return cfg;
+      }
+
+      function runSimulation(ch) {
+        const cfg = readFormConfig(ch);
+        if (liveMode) {
+          fetch("/api/design-studio/grade", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ challenge_id: ch.id, config: cfg }),
+          })
+            .then(function(r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function(data) { renderResult(ch, data); })
+            .catch(function() { renderResult(ch, simulateStatic(ch, cfg)); });
+        } else {
+          renderResult(ch, simulateStatic(ch, cfg));
+        }
+      }
+
+      function renderWorkspace(idx) {
+        currentIdx = idx;
+        const ch = challenges[idx];
+        const cfg = Object.assign({}, draftById[ch.id] || ch.broken_config);
+        draftById[ch.id] = cfg;
+
+        document.querySelectorAll(".ds-card").forEach(function(el, i) {
+          el.classList.toggle("is-active", i === idx);
+        });
+
+        const controlsHtml = ch.controls.map(function(ctrl) {
+          const val = cfg[ctrl.key];
+          if (ctrl.type === "select") {
+            const opts = ctrl.options.map(function(opt) {
+              return '<option value="' + escHtml(opt) + '"' + (String(val) === String(opt) ? ' selected' : '') + '>' + escHtml(optionLabel(ctrl.key, opt)) + '</option>';
+            }).join("");
+            return '<div class="ds-field"><label class="ds-label" for="ds-ctrl-' + escHtml(ctrl.key) + '"><span>' + escHtml(ctrl.label) + '</span></label>' +
+              '<select class="ds-select" id="ds-ctrl-' + escHtml(ctrl.key) + '" data-ds-key="' + escHtml(ctrl.key) + '">' + opts + '</select></div>';
+          }
+          if (ctrl.type === "select_num") {
+            const opts = ctrl.options.map(function(opt) {
+              return '<option value="' + escHtml(opt.value) + '"' + (Number(val) === Number(opt.value) ? ' selected' : '') + '>' + escHtml(opt.label) + '</option>';
+            }).join("");
+            return '<div class="ds-field"><label class="ds-label" for="ds-ctrl-' + escHtml(ctrl.key) + '"><span>' + escHtml(ctrl.label) + '</span></label>' +
+              '<select class="ds-select" id="ds-ctrl-' + escHtml(ctrl.key) + '" data-ds-key="' + escHtml(ctrl.key) + '">' + opts + '</select></div>';
+          }
+          if (ctrl.type === "range") {
+            return '<div class="ds-field"><label class="ds-label" for="ds-ctrl-' + escHtml(ctrl.key) + '"><span>' + escHtml(ctrl.label) + '</span><strong id="ds-val-' + escHtml(ctrl.key) + '">' + escHtml(val) + '</strong></label>' +
+              '<input class="ds-range" type="range" id="ds-ctrl-' + escHtml(ctrl.key) + '" min="' + ctrl.min + '" max="' + ctrl.max + '" step="' + ctrl.step + '" value="' + escHtml(val) + '" data-ds-key="' + escHtml(ctrl.key) + '" /></div>';
+          }
+          return '<label class="ds-checkrow ds-field--full"><input type="checkbox" id="ds-ctrl-' + escHtml(ctrl.key) + '" data-ds-key="' + escHtml(ctrl.key) + '"' + (val ? ' checked' : '') + ' /><span>' + escHtml(ctrl.label) + '</span></label>';
+        }).join("");
+
+        const ws = document.getElementById("ds-workspace");
+        ws.innerHTML =
+          '<div class="ev-pills" style="margin-bottom:8px;">' +
+            '<span class="ev-pill ev-pill--rust">' + escHtml(ch.id) + '</span>' +
+            '<span class="ev-pill">' + escHtml(ch.domain) + '</span>' +
+            '<span class="ev-pill">' + escHtml(ch.workload.target_qps) + ' QPS · ' + escHtml(ch.workload.prompt_tokens) + '/' + escHtml(ch.workload.output_tokens) + ' tok</span>' +
+          '</div>' +
+          '<h3 style="margin:0 0 6px;">' + escHtml(ch.title) + '</h3>' +
+          '<div class="ds-brief">' + escHtml(ch.scenario_brief) + '</div>' +
+          '<div class="ds-workbench">' +
+            '<div class="ds-panel">' +
+              '<h3>Architecture Controls</h3>' +
+              '<div class="ds-controls">' + controlsHtml + '</div>' +
+              '<div class="ds-actions">' +
+                '<button type="button" class="ds-btn ds-btn--primary" id="ds-run-btn">Simulate &amp; Grade</button>' +
+                '<button type="button" class="ds-btn" id="ds-broken-btn">Load Broken Baseline</button>' +
+                '<button type="button" class="ds-btn" id="ds-ref-btn">Load Reference Architecture</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ds-panel">' +
+              '<h3>Live Telemetry &amp; SLA Gates</h3>' +
+              '<div id="ds-results"></div>' +
+            '</div>' +
+          '</div>';
+
+        ch.controls.forEach(function(ctrl) {
+          const el = document.getElementById("ds-ctrl-" + ctrl.key);
+          if (!el) return;
+          el.addEventListener("input", function() {
+            if (ctrl.type === "range") {
+              const read = document.getElementById("ds-val-" + ctrl.key);
+              if (read) read.textContent = el.value;
+            }
+            runSimulation(ch);
+          });
+          el.addEventListener("change", function() { runSimulation(ch); });
+        });
+
+        document.getElementById("ds-run-btn").addEventListener("click", function() { runSimulation(ch); });
+        document.getElementById("ds-broken-btn").addEventListener("click", function() {
+          draftById[ch.id] = Object.assign({}, ch.broken_config);
+          renderWorkspace(currentIdx);
+        });
+        document.getElementById("ds-ref-btn").addEventListener("click", function() {
+          draftById[ch.id] = Object.assign({}, ch.reference_config);
+          renderWorkspace(currentIdx);
+        });
+
+        runSimulation(ch);
+      }
+
+      document.querySelectorAll(".ds-card").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          renderWorkspace(Number(btn.getAttribute("data-ds-idx") || 0));
+        });
+      });
+
+      renderWorkspace(0);
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+</body>
+</html>

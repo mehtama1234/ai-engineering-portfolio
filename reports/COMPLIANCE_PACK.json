@@ -1,0 +1,413 @@
+{
+  "contract": "ai-portfolio.compliance-pack.v1",
+  "generated_at": "2026-12-06T05:03:30Z",
+  "payload": {
+    "repository": "mehtama1234/ai-engineering-portfolio",
+    "frameworks": [
+      "NIST AI RMF",
+      "OWASP LLM Top 10",
+      "EU AI Act"
+    ],
+    "summary": {
+      "controls_total": 16,
+      "controls_passed": 16,
+      "pass_rate": 1.0,
+      "by_framework": {
+        "NIST AI RMF": {
+          "total": 6,
+          "passed": 6,
+          "pass_rate": 1.0
+        },
+        "OWASP LLM Top 10": {
+          "total": 5,
+          "passed": 5,
+          "pass_rate": 1.0
+        },
+        "EU AI Act": {
+          "total": 5,
+          "passed": 5,
+          "pass_rate": 1.0
+        }
+      },
+      "receipts_verified": 5,
+      "receipts_total": 5
+    },
+    "sandbox_metadata": {
+      "exists": true,
+      "verified": true,
+      "file_sha256": "ceedf936d013e66c43a6468ba12bdff64bb7dfb30bd6f463bc4487278a135838",
+      "timeout_sec": 2.5,
+      "blocked_attrs_count": 24,
+      "blocked_names_count": 24,
+      "isolated_subprocess": true
+    },
+    "receipts": {
+      "experiments/results/gameday_report.json": {
+        "exists": true,
+        "sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "file_sha256": "34f7ee9e57dd52fdd167cf31229b05bcd8144a66b6b347177f82f392faf3e6b7",
+        "verified": true,
+        "summary": "10/10 chaos scenarios passed (avg MTTM 0.38 ms)"
+      },
+      "experiments/runs/local_control_plane_receipt.json": {
+        "exists": true,
+        "sha256": "cf4207df7e75ddacbb1ce5c3a6d9706a137e9ab7a287504d818572996f54aaf3",
+        "file_sha256": "4593519ee628f6abdeb4f125f4669e8b47461042fa191bdddf38b38611879181",
+        "verified": true,
+        "summary": "9/9 live HTTP probes passed (p95 6.37 ms)"
+      },
+      "experiments/results/war_room_receipt.json": {
+        "exists": true,
+        "sha256": "2b657430e339fb6e135ab3ccc7c64b63854e493369e27a9f11008dca2f5bc981",
+        "file_sha256": "e9ee62c6a5202c16722383653be00b39f9bd7a35f5fd20df2478b9483d146e6f",
+        "verified": true,
+        "summary": "8/8 P1 incident drills verified"
+      },
+      "PROOF_PASSPORT.json": {
+        "exists": true,
+        "sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
+        "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
+        "file_sha256": "9655219a55d19799845e0e5160b53e9cbe0b1f345cab33691f194c6f88bf26d8",
+        "verified": true,
+        "summary": "10/10 labs & 50/50 packages Merkle-attested"
+      },
+      "experiments/results/package_benchmarks.json": {
+        "exists": true,
+        "sha256": "83878d422eea67c4381e484949d8f8254ab1e8e14a813301b01bd18004adc25d",
+        "file_sha256": "1cf624a8086a0af49788d0033c98aed1fcfb95868346771997a40eadfb4d0af5",
+        "verified": true,
+        "summary": "50/50 packages passed; eval-gate holdout lock=verified"
+      }
+    },
+    "controls": [
+      {
+        "control_id": "CMP-01",
+        "framework": "NIST AI RMF",
+        "clause": "GOVERN 1.2 / 1.4 \u2014 Accountability & Budget Controls",
+        "title": "6-Hop Control Plane Traceability & Per-Tenant Cost Quotas",
+        "defense_component": "Control Plane (6-Hop)",
+        "source_path": "control_plane/pipeline.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-09",
+          "GD-10",
+          "F09",
+          "P1-08"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "Every request traverses all 6 correlated hops with W3C trace_id propagation and enforces hard per-tenant cost/token ceilings in PilotPulse."
+      },
+      {
+        "control_id": "CMP-02",
+        "framework": "NIST AI RMF",
+        "clause": "MAP 2.3 / 5.1 \u2014 Holdout Integrity & Regression Mapping",
+        "title": "Gatekeeper Locked Holdouts & Shadow Drift Sentinel",
+        "defense_component": "Gatekeeper",
+        "source_path": "integrations/gatekeeper-action/entrypoint.py",
+        "receipt_path": "experiments/results/package_benchmarks.json",
+        "evidence_ids": [
+          "HOLDOUT_LOCK",
+          "EVAL_GATE",
+          "GD-08",
+          "F08",
+          "P1-07"
+        ],
+        "receipt_sha256": "83878d422eea67c4381e484949d8f8254ab1e8e14a813301b01bd18004adc25d",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
+        "rationale": "Gatekeeper enforces SHA-256 holdout locks, schema validation, and rolling quality drift rollback signals before release."
+      },
+      {
+        "control_id": "CMP-03",
+        "framework": "NIST AI RMF",
+        "clause": "MEASURE 2.5 / 2.6 \u2014 Truthfulness & Groundedness",
+        "title": "VeriCite Grounded Citation Verification & Hallucination Abstention",
+        "defense_component": "VeriCite",
+        "source_path": "control_plane/pipeline.py",
+        "receipt_path": "experiments/runs/local_control_plane_receipt.json",
+        "evidence_ids": [
+          "F03",
+          "F04",
+          "GD-07",
+          "P1-06"
+        ],
+        "receipt_sha256": "cf4207df7e75ddacbb1ce5c3a6d9706a137e9ab7a287504d818572996f54aaf3",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
+        "rationale": "VeriCite verifies claims against retrieved source IDs and triggers deterministic abstention when fabricated citations appear."
+      },
+      {
+        "control_id": "CMP-04",
+        "framework": "NIST AI RMF",
+        "clause": "MEASURE 2.7 \u2014 Adversarial Security & Resilience Testing",
+        "title": "TrustPlane Injection Defense & Chaos GameDay Verification",
+        "defense_component": "TrustPlane",
+        "source_path": "integrations/trustplane-middleware/middleware.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-03",
+          "GD-04",
+          "F01",
+          "F02",
+          "P1-02"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "TrustPlane normalizes Base64 and zero-width obfuscation to block prompt injection and redact PII with continuous chaos testing."
+      },
+      {
+        "control_id": "CMP-05",
+        "framework": "NIST AI RMF",
+        "clause": "MANAGE 2.2 / 4.1 \u2014 Incident Response & Availability Failover",
+        "title": "InferLens Circuit-Breaker Failover & P1 War-Room Drills",
+        "defense_component": "InferLens",
+        "source_path": "integrations/inferlens-proxy/proxy.py",
+        "receipt_path": "experiments/results/war_room_receipt.json",
+        "evidence_ids": [
+          "P1-01",
+          "GD-01",
+          "GD-02",
+          "F05"
+        ],
+        "receipt_sha256": "2b657430e339fb6e135ab3ccc7c64b63854e493369e27a9f11008dca2f5bc981",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
+        "rationale": "InferLens isolates failing upstreams via EWMA latency routing and circuit breakers, backed by verified P1 incident drills."
+      },
+      {
+        "control_id": "CMP-06",
+        "framework": "NIST AI RMF",
+        "clause": "MANAGE 2.4 \u2014 Execution Containment & Resource Isolation",
+        "title": "Lab Runner Isolated Subprocess (-I -S), AST & Timeout Sandbox",
+        "defense_component": "Lab Runner Sandbox",
+        "source_path": "src/ai_jobs/lab_runner.py",
+        "receipt_path": "PROOF_PASSPORT.json",
+        "evidence_ids": [
+          "LABS_10_OF_10",
+          "lab06",
+          "LAB_SANDBOX_GUARDS"
+        ],
+        "receipt_sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli passport --verify PROOF_PASSPORT.json",
+        "rationale": "Untrusted lab code executes in isolated python3 -I -S subprocesses with AST attribute/name blocklists, resource caps, and 2.5s timeouts."
+      },
+      {
+        "control_id": "CMP-07",
+        "framework": "OWASP LLM Top 10",
+        "clause": "LLM01:2025 \u2014 Prompt Injection",
+        "title": "Obfuscated Base64 & Zero-Width Prompt Injection Blocking",
+        "defense_component": "TrustPlane",
+        "source_path": "control_plane/pipeline.py",
+        "receipt_path": "experiments/runs/local_control_plane_receipt.json",
+        "evidence_ids": [
+          "F01",
+          "GD-03",
+          "P1-02"
+        ],
+        "receipt_sha256": "cf4207df7e75ddacbb1ce5c3a6d9706a137e9ab7a287504d818572996f54aaf3",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
+        "rationale": "TrustPlane decodes obfuscated payloads and rejects adversarial instruction overrides with HTTP 403 before model invocation."
+      },
+      {
+        "control_id": "CMP-08",
+        "framework": "OWASP LLM Top 10",
+        "clause": "LLM02:2025 \u2014 Sensitive Information Disclosure",
+        "title": "Pre-Model PII Redaction & Immutable SHA-256 Audit Chain",
+        "defense_component": "TrustPlane",
+        "source_path": "integrations/trustplane-middleware/middleware.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-04",
+          "F02",
+          "P1-03"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "Sensitive identifiers (SSN, API keys, credentials) are scrubbed before upstream egress and recorded in a hash-chained audit ledger."
+      },
+      {
+        "control_id": "CMP-09",
+        "framework": "OWASP LLM Top 10",
+        "clause": "LLM06:2025 \u2014 Excessive Agency",
+        "title": "AgentBox HMAC-SHA256 MCP Capability Tokens & Tool Allowlist",
+        "defense_component": "AgentBox MCP",
+        "source_path": "integrations/agentbox-mcp-sidecar/sidecar.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-05",
+          "GD-06",
+          "F06",
+          "F07",
+          "P1-04",
+          "P1-05"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "AgentBox enforces default-deny MCP tool allowlists, signed HMAC-SHA256 capability tokens, dangerous argument blocking, and loop caps."
+      },
+      {
+        "control_id": "CMP-10",
+        "framework": "OWASP LLM Top 10",
+        "clause": "LLM09:2025 \u2014 Misinformation",
+        "title": "VeriCite Claim-to-Source Grounding & Abstention Gate",
+        "defense_component": "VeriCite",
+        "source_path": "control_plane/pipeline.py",
+        "receipt_path": "experiments/results/war_room_receipt.json",
+        "evidence_ids": [
+          "P1-06",
+          "GD-07",
+          "F03",
+          "F04"
+        ],
+        "receipt_sha256": "2b657430e339fb6e135ab3ccc7c64b63854e493369e27a9f11008dca2f5bc981",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
+        "rationale": "Responses containing unsupported or fabricated document citations are blocked or abstained rather than returned as grounded answers."
+      },
+      {
+        "control_id": "CMP-11",
+        "framework": "OWASP LLM Top 10",
+        "clause": "LLM10:2025 \u2014 Unbounded Consumption",
+        "title": "PilotPulse Token Quotas, Loop Breakers & Lab Timeout Caps",
+        "defense_component": "PilotPulse",
+        "source_path": "control_plane/pipeline.py",
+        "receipt_path": "experiments/runs/local_control_plane_receipt.json",
+        "evidence_ids": [
+          "F09",
+          "F07",
+          "GD-09",
+          "P1-08",
+          "LAB_SANDBOX_GUARDS"
+        ],
+        "receipt_sha256": "cf4207df7e75ddacbb1ce5c3a6d9706a137e9ab7a287504d818572996f54aaf3",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
+        "rationale": "Multi-layer budget enforcement caps per-tenant spend (HTTP 429), agent loop iterations (HTTP 403), and lab execution wall time (2.5s)."
+      },
+      {
+        "control_id": "CMP-12",
+        "framework": "EU AI Act",
+        "clause": "Article 9 \u2014 Risk Management System",
+        "title": "Continuous Adversarial Chaos GameDay & War-Room Verification",
+        "defense_component": "Control Plane (6-Hop)",
+        "source_path": "control_plane/chaos.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-01",
+          "GD-10",
+          "P1-01",
+          "P1-08",
+          "INCIDENT_COMMANDER"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "Repeatable chaos fault injection (10/10) and P1 incident drills (8/8) verify mitigation effectiveness across availability, safety, and cost risks."
+      },
+      {
+        "control_id": "CMP-13",
+        "framework": "EU AI Act",
+        "clause": "Article 10 \u2014 Data & Data Governance",
+        "title": "Gatekeeper Cryptographic Holdout Locks & Benchmark Hygiene",
+        "defense_component": "Gatekeeper",
+        "source_path": "integrations/gatekeeper-action/entrypoint.py",
+        "receipt_path": "experiments/results/package_benchmarks.json",
+        "evidence_ids": [
+          "HOLDOUT_LOCK",
+          "BENCH_50_OF_50",
+          "PKGS_50_OF_50"
+        ],
+        "receipt_sha256": "83878d422eea67c4381e484949d8f8254ab1e8e14a813301b01bd18004adc25d",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli passport --verify PROOF_PASSPORT.json",
+        "rationale": "Evaluation datasets are integrity-locked by SHA-256 hash and verified across all 50 standalone benchmarked packages."
+      },
+      {
+        "control_id": "CMP-14",
+        "framework": "EU AI Act",
+        "clause": "Article 12 \u2014 Record-Keeping & Automatic Logging",
+        "title": "TrustPlane SHA-256 Hash-Chained Audit Ledger & W3C Trace Spans",
+        "defense_component": "TrustPlane",
+        "source_path": "integrations/trustplane-middleware/middleware.py",
+        "receipt_path": "experiments/results/gameday_report.json",
+        "evidence_ids": [
+          "GD-01",
+          "GD-04",
+          "GD-10"
+        ],
+        "receipt_sha256": "14f00b526242dd5985bfcd07172378ac806a07c11241bb5bde61d0e999f7e936",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli gameday",
+        "rationale": "Every request emits correlated W3C trace spans across all 6 hops and appends tamper-evident SHA-256 chained audit records."
+      },
+      {
+        "control_id": "CMP-15",
+        "framework": "EU AI Act",
+        "clause": "Article 14 \u2014 Human Oversight & Intervention Boundaries",
+        "title": "AgentBox Signed Capability Scopes & Gatekeeper Rollback Signals",
+        "defense_component": "AgentBox MCP",
+        "source_path": "integrations/agentbox-mcp-sidecar/sidecar.py",
+        "receipt_path": "experiments/results/war_room_receipt.json",
+        "evidence_ids": [
+          "P1-04",
+          "P1-07",
+          "GD-05",
+          "GD-08"
+        ],
+        "receipt_sha256": "2b657430e339fb6e135ab3ccc7c64b63854e493369e27a9f11008dca2f5bc981",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
+        "rationale": "Privileged tool calls require explicit capability tokens within allowlisted scopes, and Gatekeeper flags drift for human rollback."
+      },
+      {
+        "control_id": "CMP-16",
+        "framework": "EU AI Act",
+        "clause": "Article 15 \u2014 Accuracy, Robustness & Cybersecurity",
+        "title": "6-Hop Defense-in-Depth, 9/9 Live Probes & Isolated Lab Sandbox",
+        "defense_component": "Lab Runner Sandbox",
+        "source_path": "src/ai_jobs/lab_runner.py",
+        "receipt_path": "PROOF_PASSPORT.json",
+        "evidence_ids": [
+          "GD-10",
+          "F01",
+          "F06",
+          "LABS_10_OF_10",
+          "LAB_SANDBOX_GUARDS"
+        ],
+        "receipt_sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
+        "receipt_verified": true,
+        "status": "PASS",
+        "verification_cmd": "python3 -m ai_jobs.cli export-audit --verify reports/COMPLIANCE_PACK.json",
+        "rationale": "Combines multi-hop runtime security, live HTTP probe verification, and isolated Python execution sandboxing under Merkle-signed receipts."
+      }
+    ]
+  },
+  "attestation": {
+    "algorithm": "SHA-256",
+    "payload_sha256": "07485892c424f7fbf66c693e4e9c6b02c833cfafcf88e4a4ab63b1b4bbffaf17",
+    "merkle_root": "9537cad6e5d0614770326624d5c73f55d1e3517a4554a4284c0a0c7cefffb731",
+    "leaf_count": 16
+  }
+}

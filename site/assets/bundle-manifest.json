@@ -1,6 +1,6 @@
 {
   "contract": "ai-portfolio.wasm-py-bundle.v1",
-  "generated_at": "2026-12-06T01:06:01.510937+00:00",
+  "generated_at": "2026-12-06T02:14:42.705799+00:00",
   "bundle_path": "assets/ai-portfolio-py-bundle.zip",
   "python_files": 245,
   "bytes": 970641,

@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.control_plane_page import build_control_plane_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
     build_passport_html,
@@ -38,6 +39,8 @@ CONTENT_CHAPTERS = REPO_ROOT / "content/chapters"
 EXP_SUMMARY = REPO_ROOT / "experiments/results/summary.json"
 LIVE_SUMMARY = REPO_ROOT / "experiments/results/live_summary.json"
 LEADERBOARD_PATH = REPO_ROOT / "experiments/results/leaderboard.json"
+GAMEDAY_PATH = REPO_ROOT / "experiments/results/gameday_report.json"
+EMPIRICAL_PATH = REPO_ROOT / "experiments/runs/local_control_plane_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -58,6 +61,7 @@ def load_json(path: Path, default: Any) -> Any:
 def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> str:
     nav_items = [
         ("index.html", "Start", "start"),
+        ("control-plane.html", "Control Plane", "control-plane"),
         ("products.html", "Products", "products"),
         ("sandbox.html", "Sandbox", "sandbox"),
         ("leaderboard.html", "Leaderboard", "leaderboard"),
@@ -620,6 +624,10 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     (SITE_DIR / "deep-live-http-lab.html").write_text(build_live_lab_html(page_shell, live_data, chart_figure), encoding="utf-8")
     (SITE_DIR / "workbench.html").write_text(build_workbench_html(page_shell, pkg_projects, ch_projects), encoding="utf-8")
     (SITE_DIR / "products.html").write_text(build_products_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "control-plane.html").write_text(
+        build_control_plane_html(page_shell, load_json(GAMEDAY_PATH, {}), load_json(EMPIRICAL_PATH, {})),
+        encoding="utf-8",
+    )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")
     (SITE_DIR / "leaderboard.html").write_text(build_leaderboard_html(page_shell, load_json(LEADERBOARD_PATH, {}), chart_figure), encoding="utf-8")
     (SITE_DIR / "passport.html").write_text(build_passport_html(page_shell, load_json(PASSPORT_PATH, {})), encoding="utf-8")

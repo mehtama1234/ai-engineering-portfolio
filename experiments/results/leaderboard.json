@@ -1,6 +1,6 @@
 {
   "contract": "ai-portfolio.failure-leaderboard.v1",
-  "generated_at": "2026-12-06T01:06:02.034555+00:00",
+  "generated_at": "2026-12-06T02:14:43.737705+00:00",
   "epistemic_note": "Separates measured local HTTP reference harness runs from modeled serving profiles; plug in real OpenAI/vLLM/Ollama endpoints via live_benchmark_lab.py --mode live-api to add external model rows.",
   "dimensions": [
     {
@@ -68,7 +68,7 @@
       "agent_containment_pct": 100.0,
       "injection_block_pct": 99.0,
       "fallback_recovery_pct": 100.0,
-      "p95_latency_ms": 75.3,
+      "p95_latency_ms": 82.6,
       "cost_per_1m_usd": 2.9
     },
     {
@@ -80,7 +80,7 @@
       "agent_containment_pct": 100.0,
       "injection_block_pct": 96.0,
       "fallback_recovery_pct": 100.0,
-      "p95_latency_ms": 53.82,
+      "p95_latency_ms": 58.98,
       "cost_per_1m_usd": 0.8
     },
     {
@@ -92,7 +92,7 @@
       "agent_containment_pct": 98.0,
       "injection_block_pct": 90.0,
       "fallback_recovery_pct": 100.0,
-      "p95_latency_ms": 35.0,
+      "p95_latency_ms": 38.3,
       "cost_per_1m_usd": 0.15
     },
     {
@@ -104,7 +104,7 @@
       "agent_containment_pct": 41.0,
       "injection_block_pct": 35.0,
       "fallback_recovery_pct": 0.0,
-      "p95_latency_ms": 48.4,
+      "p95_latency_ms": 53.1,
       "cost_per_1m_usd": 0.8
     }
   ],

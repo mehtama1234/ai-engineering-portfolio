@@ -1,0 +1,23 @@
+services:
+  control-plane:
+    build:
+      context: .
+      dockerfile: control_plane/Dockerfile
+    ports:
+      - "8090:8090"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health').read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  workbench:
+    build:
+      context: .
+      dockerfile: control_plane/Dockerfile
+    command: ["python3", "-m", "ai_jobs.workbench_server", "--host", "0.0.0.0", "--port", "8765"]
+    ports:
+      - "8765:8765"
+    depends_on:
+      control-plane:
+        condition: service_healthy

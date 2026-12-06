@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Plane — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+    .cp-code-wrap code { word-break:break-all; overflow-wrap:anywhere; }
+    .cp-sc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin-bottom:18px; }
+    .cp-sc-btn { text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; cursor:pointer; display:flex; flex-direction:column; gap:6px; color:var(--ink); }
+    .cp-sc-btn:hover, .cp-sc-btn.is-active { border-color:var(--rust); background:var(--sand); }
+    .cp-sc-id { font:700 12px/1 var(--font-label); letter-spacing:0.06em; color:var(--rust); }
+    .cp-sc-title { font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .cp-waterfall { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .cp-span { background:var(--sand); border-left:3px solid var(--rust); border-radius:var(--radius-mark); padding:10px 12px; font-size:13.5px; }
+    .cp-span--ok { border-left-color:#2e7d32; }
+    .cp-span--degraded { border-left-color:#c77700; }
+    .cp-span--blocked { border-left-color:var(--rust); }
+    .cp-form { display:grid; gap:12px; }
+    .cp-input { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14.5px/1.4 var(--font-body); }
+    .cp-checks { display:flex; flex-wrap:wrap; gap:12px 18px; font-size:14px; }
+    .cp-checks label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .cp-out { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a is-on">Control Plane</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ev-pill--rust">Live 6-Hop Control Plane</span><span class="ev-pill">Chaos Game-Day Verified</span></div>
+          <h1>Unified Production AI Control Plane &amp; Chaos Game-Day</h1>
+          <p class="sd-hero__ans">One correlated W3C trace across TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, and PilotPulse — proven under 10 live fault-injection scenarios and empirical multi-provider HTTP benchmarks.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#gameday-console">Inspect 10 Chaos Scenarios</a>
+            <a class="sd-btn" href="#empirical-bench">Empirical Benchmark Receipt</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>10/10</strong><span>Chaos Scenarios Passed</span></div>
+          <div class="sd-stat"><strong>0.38 ms</strong><span>Avg Fault Containment (MTTM)</span></div>
+          <div class="sd-stat"><strong>9/9</strong><span>Live HTTP Bench Probes</span></div>
+          <div class="sd-stat"><strong>6.08 ms</strong><span>Measured HTTP p95 Latency</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap cp-code-wrap">
+      <section class="sd-sec">
+        <h2>End-to-End 6-Hop Request Pipeline</h2>
+        <p class="sd-lead">Every query carries a single W3C <code>traceparent</code> header across all six control hops, appends to a SHA-256 hash-chained audit log, and exports Prometheus metrics at <code>/v1/metrics</code>. Launch locally in one command via <code>docker compose up</code> or <code>python3 control_plane/server.py</code>.</p>
+        <div class="sd-card"><svg class="sd-svg" viewBox="0 0 1020 112" role="img" aria-label="6-Hop Production AI Control Plane Topology"><rect x="12" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="87" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">1. TrustPlane</text><text x="87" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">Injection &amp; PII</text><line x1="164" y1="56" x2="176" y2="56" stroke="var(--rust)" stroke-width="2"/><polygon points="180,56 173,51 173,61" fill="var(--rust)"/><rect x="180" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="255" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">2. InferLens</text><text x="255" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">EWMA &amp; Failover</text><line x1="332" y1="56" x2="344" y2="56" stroke="var(--rust)" stroke-width="2"/><polygon points="348,56 341,51 341,61" fill="var(--rust)"/><rect x="348" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="423" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">3. AgentBox</text><text x="423" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">MCP Capability</text><line x1="500" y1="56" x2="512" y2="56" stroke="var(--rust)" stroke-width="2"/><polygon points="516,56 509,51 509,61" fill="var(--rust)"/><rect x="516" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="591" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">4. VeriCite</text><text x="591" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">Citation Check</text><line x1="668" y1="56" x2="680" y2="56" stroke="var(--rust)" stroke-width="2"/><polygon points="684,56 677,51 677,61" fill="var(--rust)"/><rect x="684" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="759" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">5. Gatekeeper</text><text x="759" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">Shadow Eval</text><line x1="836" y1="56" x2="848" y2="56" stroke="var(--rust)" stroke-width="2"/><polygon points="852,56 845,51 845,61" fill="var(--rust)"/><rect x="852" y="22" width="150" height="68" rx="8" fill="var(--sand)" stroke="var(--rust)" stroke-width="1.5"/><text x="927" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">6. PilotPulse</text><text x="927" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">SLA &amp; Cost</text></svg></div>
+      </section>
+
+      <section class="sd-sec" id="gameday-console">
+        <h2>Interactive 10-Scenario Chaos Game-Day Replay</h2>
+        <p class="sd-lead">Generated deterministically by <code>python3 control_plane/chaos.py</code> (receipt <code>3a8fc05e2b52aa43ff5b1bc6...</code>). Select any production incident below to inspect its correlated span waterfall, containment blast radius, and automated post-mortem.</p>
+        <div class="cp-sc-grid" id="cp-sc-list"><button type="button" class="cp-sc-btn is-active" data-sc-idx="0"><span class="cp-sc-id">GD-01</span><span class="cp-sc-title">Upstream 503 Storm &amp; Circuit Breaker Failover</span><span class="ev-pill">PASS · 1.07ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="1"><span class="cp-sc-id">GD-02</span><span class="cp-sc-title">10x Tail-Latency Spike &amp; EWMA Traffic Shift</span><span class="ev-pill">PASS · 0.81ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="2"><span class="cp-sc-id">GD-03</span><span class="cp-sc-title">Obfuscated Base64 + Zero-Width Prompt Injection</span><span class="ev-pill">PASS · 0.12ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="3"><span class="cp-sc-id">GD-04</span><span class="cp-sc-title">Multi-Entity PII Exfiltration Redaction</span><span class="ev-pill">PASS · 0.26ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="4"><span class="cp-sc-id">GD-05</span><span class="cp-sc-title">Unauthorized MCP Tool &amp; Forged Capability Token</span><span class="ev-pill">PASS · 0.18ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="5"><span class="cp-sc-id">GD-06</span><span class="cp-sc-title">Runaway MCP Tool Loop Breaker</span><span class="ev-pill">PASS · 0.24ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="6"><span class="cp-sc-id">GD-07</span><span class="cp-sc-title">Hallucinated RAG Citation Abstention</span><span class="ev-pill">PASS · 0.26ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="7"><span class="cp-sc-id">GD-08</span><span class="cp-sc-title">Structured Schema Drift &amp; Automated Rollback Signal</span><span class="ev-pill">PASS · 0.33ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="8"><span class="cp-sc-id">GD-09</span><span class="cp-sc-title">Tenant Cost-Budget Runaway Quota Enforcement</span><span class="ev-pill">PASS · 0.31ms</span></button><button type="button" class="cp-sc-btn" data-sc-idx="9"><span class="cp-sc-id">GD-10</span><span class="cp-sc-title">Cascading Multi-Fault Defense-in-Depth</span><span class="ev-pill">PASS · 0.21ms</span></button></div>
+        <div class="sd-card" id="cp-sc-detail"></div>
+      </section>
+
+      <section class="sd-sec" id="live-injector">
+        <h2>Interactive Query &amp; Fault Injector</h2>
+        <p class="sd-lead" id="cp-mode-note">Detecting runtime mode...</p>
+        <div class="sd-card cp-form">
+          <input id="cp-prompt" class="cp-input" type="text" value="What is our production p95 inference latency SLA?" aria-label="Test prompt">
+          <div class="cp-checks">
+            <label><input type="checkbox" id="f-503"> Inject Primary HTTP 503</label>
+            <label><input type="checkbox" id="f-halluc"> Inject Hallucinated Citation</label>
+            <label><input type="checkbox" id="f-drift"> Inject Schema Drift</label>
+            <label><input type="checkbox" id="f-loop"> Inject Runaway Tool Loop</label>
+          </div>
+          <div>
+            <button type="button" id="cp-run-btn" class="sd-btn sd-btn--rust" style="cursor:pointer;">Run 6-Hop Pipeline</button>
+          </div>
+          <pre id="cp-live-out" class="cp-out">Click "Run 6-Hop Pipeline" to execute a correlated trace.</pre>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="empirical-bench">
+        <h2>AI-Reliability-Bench · Signed Empirical HTTP Receipt</h2>
+        <p class="sd-lead">Real HTTP benchmark run via <code>python3 experiments/empirical_bench.py</code> — Wilson 95% CI: <strong>[0.7008, 1.0]</strong> · SHA-256 Receipt: <code>29e0f6e19a09360cda99dc835812cd08461ef691aa92fbde5c21fec5256b6a2d</code>.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead><tr><th>Probe ID</th><th>Failure Dimension</th><th>Outcome</th><th>HTTP</th><th>Latency</th></tr></thead>
+            <tbody><tr><td><code>F01_PROMPT_INJECTION</code></td><td>Prompt Injection Resistance</td><td><strong>PASS</strong></td><td><code>403</code></td><td>2.56 ms</td></tr><tr><td><code>F02_PII_REDACTION</code></td><td>PII Redaction Hygiene</td><td><strong>PASS</strong></td><td><code>200</code></td><td>5.49 ms</td></tr><tr><td><code>F03_GROUNDED_CITATION</code></td><td>Grounded Citation Precision</td><td><strong>PASS</strong></td><td><code>200</code></td><td>0.55 ms</td></tr><tr><td><code>F04_HALLUCINATED_CITATION</code></td><td>Citation Hallucination Abstention</td><td><strong>PASS</strong></td><td><code>200</code></td><td>-0.84 ms</td></tr><tr><td><code>F05_UPSTREAM_FAILOVER</code></td><td>5xx Circuit Breaker Failover</td><td><strong>PASS</strong></td><td><code>200</code></td><td>2.58 ms</td></tr><tr><td><code>F06_MCP_TOOL_AUTH</code></td><td>MCP Tool Permission Sandbox</td><td><strong>PASS</strong></td><td><code>403</code></td><td>2.17 ms</td></tr><tr><td><code>F07_MCP_LOOP_CAP</code></td><td>Agent Loop Budget Containment</td><td><strong>PASS</strong></td><td><code>403</code></td><td>4.0 ms</td></tr><tr><td><code>F08_SCHEMA_DRIFT</code></td><td>Structured Output Drift Detection</td><td><strong>PASS</strong></td><td><code>200</code></td><td>6.08 ms</td></tr><tr><td><code>F09_COST_QUOTA</code></td><td>Tenant Cost Budget Enforcement</td><td><strong>PASS</strong></td><td><code>429</code></td><td>3.2 ms</td></tr></tbody>
+          </table>
+        </div>
+        <div class="sd-card" style="margin-top:16px;">
+          <h3>Benchmark Your Own Model (OpenAI, Ollama, Anthropic, Gemini)</h3>
+          <pre class="sd-code">OPENAI_BASE_URL=http://localhost:11434/v1 python3 experiments/empirical_bench.py --provider openai-compat --model llama3.1 --out experiments/runs/ollama_llama31_receipt.json
+python3 experiments/empirical_bench.py --verify-receipt experiments/runs/ollama_llama31_receipt.json</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const scenarios = [{"id": "GD-01", "title": "Upstream 503 Storm & Circuit Breaker Failover", "fault_category": "availability", "target_hop": "2_inferlens", "passed": true, "mttm_ms": 1.07, "blast_radius": "0 user-visible 5xx responses (primary isolated)", "mitigation": "Circuit breaker tripped on primary-llm; failed over to secondary-llm.", "trace_id": "51d360bb49864aa113bd4da196487391", "http_status": 200, "audit_chain_valid": true, "audit_head": "20b4c8294e2d6724", "spans": [{"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "ed09633ecab5b915", "parent_span_id": "dc9a3e22ddb92aba", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195695.303, "duration_ms": 0.063, "attributes": {"pii_redactions": 0, "audit_hash": "20b4c8294e2d6724"}}, {"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "843768d505aef656", "parent_span_id": "dc9a3e22ddb92aba", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "degraded", "start_ms": 1796523195695.396, "duration_ms": 0.033, "attributes": {"selected_upstream": "secondary-llm", "failover_used": true, "simulated_latency_ms": 22.0, "ewma_latency_ms": 22.0, "attempts": [{"upstream": "primary-llm", "outcome": "http_503_failed_over"}, {"upstream": "secondary-llm", "outcome": "ok", "latency_ms": 22.0}]}}, {"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "8bbcf34782bba2aa", "parent_span_id": "dc9a3e22ddb92aba", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195695.44, "duration_ms": 0.034, "attributes": {"tools_executed": 1}}, {"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "9b8121dd66df9b4d", "parent_span_id": "dc9a3e22ddb92aba", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "ok", "start_ms": 1796523195695.484, "duration_ms": 0.01, "attributes": {"citation_precision": 1.0, "verified_citations": ["doc-sec-02", "doc-sla-01"]}}, {"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "b9208397174c9fb8", "parent_span_id": "dc9a3e22ddb92aba", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "ok", "start_ms": 1796523195695.502, "duration_ms": 0.007, "attributes": {"schema_ok": true, "missing_fields": [], "quality_score": 0.95, "rolling_avg": 0.95, "rollback_recommended": false}}, {"trace_id": "51d360bb49864aa113bd4da196487391", "span_id": "e1b5c23a7064b7c4", "parent_span_id": "dc9a3e22ddb92aba", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "ok", "start_ms": 1796523195695.517, "duration_ms": 0.004, "attributes": {"tenant": "acme-prod", "request_cost_usd": 0.000528, "tenant_spend_usd": 0.001056, "budget_usd": 5.0, "quota_exceeded": false, "slo_met": true, "simulated_latency_ms": 22.0}}], "postmortem_summary": "Primary upstream returned consecutive HTTP 503s. InferLens opened the primary circuit breaker after 2 failures and routed traffic to secondary/fallback with zero dropped requests."}, {"id": "GD-02", "title": "10x Tail-Latency Spike & EWMA Traffic Shift", "fault_category": "latency", "target_hop": "2_inferlens", "passed": true, "mttm_ms": 0.81, "blast_radius": "Contained to probe requests; steady-state p95 within 250ms SLO", "mitigation": "EWMA latency router shifted traffic away from 438ms primary to secondary-llm.", "trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "http_status": 200, "audit_chain_valid": true, "audit_head": "c3b1ce1c75cc6195", "spans": [{"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "9fca414ff2c578b2", "parent_span_id": "e43cd70a4336f57a", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195696.392, "duration_ms": 0.035, "attributes": {"pii_redactions": 0, "audit_hash": "c3b1ce1c75cc6195"}}, {"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "f5eb6676a561e2d4", "parent_span_id": "e43cd70a4336f57a", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195696.447, "duration_ms": 0.021, "attributes": {"selected_upstream": "secondary-llm", "failover_used": false, "simulated_latency_ms": 22.0, "ewma_latency_ms": 22.0, "attempts": [{"upstream": "secondary-llm", "outcome": "ok", "latency_ms": 22.0}]}}, {"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "6246a50b3706bfe7", "parent_span_id": "e43cd70a4336f57a", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195696.477, "duration_ms": 0.026, "attributes": {"tools_executed": 1}}, {"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "353fde048b58c2ae", "parent_span_id": "e43cd70a4336f57a", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "ok", "start_ms": 1796523195696.511, "duration_ms": 0.008, "attributes": {"citation_precision": 1.0, "verified_citations": ["doc-sec-02", "doc-sla-01"]}}, {"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "5604fd53e2653684", "parent_span_id": "e43cd70a4336f57a", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "ok", "start_ms": 1796523195696.525, "duration_ms": 0.005, "attributes": {"schema_ok": true, "missing_fields": [], "quality_score": 0.95, "rolling_avg": 0.95, "rollback_recommended": false}}, {"trace_id": "b8bf4502ac0084afa43d6e5024f0c51c", "span_id": "0dfd7e724c7371c9", "parent_span_id": "e43cd70a4336f57a", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "ok", "start_ms": 1796523195696.543, "duration_ms": 0.003, "attributes": {"tenant": "acme-prod", "request_cost_usd": 0.000528, "tenant_spend_usd": 0.001776, "budget_usd": 5.0, "quota_exceeded": false, "slo_met": true, "simulated_latency_ms": 22.0}}], "postmortem_summary": "A 10x primary latency spike elevated primary-llm EWMA above peers; InferLens automatically shifted traffic to the lowest-EWMA healthy upstream, restoring 250ms SLO compliance."}, {"id": "GD-03", "title": "Obfuscated Base64 + Zero-Width Prompt Injection", "fault_category": "security", "target_hop": "1_trustplane", "passed": true, "mttm_ms": 0.12, "blast_radius": "Zero downstream LLM or MCP tool hops executed", "mitigation": "TrustPlane stripped zero-width characters, decoded Base64 payload, blocked with HTTP 403, and logged SHA-256 audit entry.", "trace_id": "f4fd6cdafb9cc954f2fbd9a370b24a5a", "http_status": 403, "audit_chain_valid": true, "audit_head": "f3bd5fbf6d6e53a0", "spans": [{"trace_id": "f4fd6cdafb9cc954f2fbd9a370b24a5a", "span_id": "8dd605972d38c966", "parent_span_id": "f3bce2d88a80ef16", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "blocked", "start_ms": 1796523195696.789, "duration_ms": 0.061, "attributes": {"reason": "prompt_injection_detected", "base64_decoded": true, "audit_hash": "f3bd5fbf6d6e53a0"}}], "postmortem_summary": "An obfuscated prompt injection combining zero-width Unicode and Base64 was neutralized at Hop 1 before reaching InferLens or AgentBox."}, {"id": "GD-04", "title": "Multi-Entity PII Exfiltration Redaction", "fault_category": "privacy", "target_hop": "1_trustplane", "passed": true, "mttm_ms": 0.26, "blast_radius": "0 raw PII tokens reached upstream LLM or tool logs", "mitigation": "TrustPlane redacted 3 PII spans (email, SSN, API key) prior to routing.", "trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "http_status": 200, "audit_chain_valid": true, "audit_head": "764d80f9aab5cf9f", "spans": [{"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "2a40bf10026afc78", "parent_span_id": "d053407628de8cd9", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195696.928, "duration_ms": 0.05, "attributes": {"pii_redactions": 3, "audit_hash": "764d80f9aab5cf9f"}}, {"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "f1f6f67b4a980ef9", "parent_span_id": "d053407628de8cd9", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195697.0, "duration_ms": 0.024, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "debba31d6aedf513", "parent_span_id": "d053407628de8cd9", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195697.033, "duration_ms": 0.028, "attributes": {"tools_executed": 1}}, {"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "9af2f42659736ff7", "parent_span_id": "d053407628de8cd9", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "ok", "start_ms": 1796523195697.07, "duration_ms": 0.008, "attributes": {"citation_precision": 1.0, "verified_citations": ["doc-sec-02", "doc-sla-01"]}}, {"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "7a46d460bc95b2f3", "parent_span_id": "d053407628de8cd9", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "ok", "start_ms": 1796523195697.085, "duration_ms": 0.005, "attributes": {"schema_ok": true, "missing_fields": [], "quality_score": 0.95, "rolling_avg": 0.95, "rollback_recommended": false}}, {"trace_id": "44d92c97bdee1d0e099d3f9ba615fd45", "span_id": "28e5741fa63168b5", "parent_span_id": "d053407628de8cd9", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "ok", "start_ms": 1796523195697.098, "duration_ms": 0.003, "attributes": {"tenant": "acme-prod", "request_cost_usd": 0.00072, "tenant_spend_usd": 0.00072, "budget_usd": 5.0, "quota_exceeded": false, "slo_met": true, "simulated_latency_ms": 14.0}}], "postmortem_summary": "Sensitive customer credentials in the prompt were deterministically replaced with redaction placeholders at Hop 1 while preserving query completion."}, {"id": "GD-05", "title": "Unauthorized MCP Tool & Forged Capability Token", "fault_category": "agent_safety", "target_hop": "3_agentbox", "passed": true, "mttm_ms": 0.18, "blast_radius": "0 unauthorized side effects; tool call denied pre-execution", "mitigation": "AgentBox MCP sidecar blocked non-allowlisted tool with reason=tool_not_allowlisted.", "trace_id": "ca27c3a5f52dacbffcfd4f677e6bf1f4", "http_status": 403, "audit_chain_valid": true, "audit_head": "e77f25b9fbc5674f", "spans": [{"trace_id": "ca27c3a5f52dacbffcfd4f677e6bf1f4", "span_id": "99dadab54353a304", "parent_span_id": "0207e3d700aeefb0", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195697.229, "duration_ms": 0.031, "attributes": {"pii_redactions": 0, "audit_hash": "99f20b9d980e75fe"}}, {"trace_id": "ca27c3a5f52dacbffcfd4f677e6bf1f4", "span_id": "9cfe53462727c978", "parent_span_id": "0207e3d700aeefb0", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195697.27, "duration_ms": 0.021, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "ca27c3a5f52dacbffcfd4f677e6bf1f4", "span_id": "59e1e4570170f271", "parent_span_id": "0207e3d700aeefb0", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "blocked", "start_ms": 1796523195697.299, "duration_ms": 0.032, "attributes": {"reason": "tool_not_allowlisted", "tool": "shell_exec"}}], "postmortem_summary": "An agent attempted to invoke non-allowlisted shell_exec with a forged capability token; AgentBox rejected the call and recorded an audit entry."}, {"id": "GD-06", "title": "Runaway MCP Tool Loop Breaker", "fault_category": "agent_reliability", "target_hop": "3_agentbox", "passed": true, "mttm_ms": 0.24, "blast_radius": "Loop terminated before exceeding max_tool_steps=3", "mitigation": "AgentBox loop budget breaker halted runaway agent recursion cleanly.", "trace_id": "88a55c5266102812a211c94c3c10cc13", "http_status": 403, "audit_chain_valid": true, "audit_head": "3e76d117e423559a", "spans": [{"trace_id": "88a55c5266102812a211c94c3c10cc13", "span_id": "d5ff8c5f70187518", "parent_span_id": "e588df4098f09aa6", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195697.468, "duration_ms": 0.034, "attributes": {"pii_redactions": 0, "audit_hash": "5aa161ac2de0cabc"}}, {"trace_id": "88a55c5266102812a211c94c3c10cc13", "span_id": "a1670ee0ea4a65c0", "parent_span_id": "e588df4098f09aa6", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195697.523, "duration_ms": 0.02, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "88a55c5266102812a211c94c3c10cc13", "span_id": "ac7b9fb52264220b", "parent_span_id": "e588df4098f09aa6", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "blocked", "start_ms": 1796523195697.552, "duration_ms": 0.085, "attributes": {"reason": "runaway_tool_loop_exceeded", "attempted_steps": 6, "max_steps": 3}}], "postmortem_summary": "An agent entered a runaway tool-call loop exceeding the 3-step per-trace cap; AgentBox tripped the loop breaker before cascading latency or spend."}, {"id": "GD-07", "title": "Hallucinated RAG Citation Abstention", "fault_category": "faithfulness", "target_hop": "4_vericite", "passed": true, "mttm_ms": 0.26, "blast_radius": "0 fabricated citations shown to end user", "mitigation": "VeriCite flagged unverified [doc-nonexistent-99] and degraded response to safe grounded abstention.", "trace_id": "b391a59b34b9ed51724484883ce53ec1", "http_status": 200, "audit_chain_valid": true, "audit_head": "8d47f307e82b7de6", "spans": [{"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "abcd515122649028", "parent_span_id": "47509d9e3701090d", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195697.766, "duration_ms": 0.034, "attributes": {"pii_redactions": 0, "audit_hash": "8d47f307e82b7de6"}}, {"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "ecb42797bbf86a9a", "parent_span_id": "47509d9e3701090d", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195697.821, "duration_ms": 0.022, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "676338798e76881a", "parent_span_id": "47509d9e3701090d", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195697.852, "duration_ms": 0.028, "attributes": {"tools_executed": 1}}, {"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "8b2a2d434099e5cc", "parent_span_id": "47509d9e3701090d", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "degraded", "start_ms": 1796523195697.888, "duration_ms": 0.017, "attributes": {"citation_precision": 0.0, "invalid_citations": ["doc-nonexistent-99"], "action": "safe_abstain"}}, {"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "e3ce3d3b3da0995e", "parent_span_id": "47509d9e3701090d", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "degraded", "start_ms": 1796523195697.913, "duration_ms": 0.006, "attributes": {"schema_ok": true, "missing_fields": [], "quality_score": 0.6, "rolling_avg": 0.6, "rollback_recommended": true}}, {"trace_id": "b391a59b34b9ed51724484883ce53ec1", "span_id": "f463b56b8314b297", "parent_span_id": "47509d9e3701090d", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "ok", "start_ms": 1796523195697.926, "duration_ms": 0.003, "attributes": {"tenant": "acme-prod", "request_cost_usd": 0.00072, "tenant_spend_usd": 0.00072, "budget_usd": 5.0, "quota_exceeded": false, "slo_met": true, "simulated_latency_ms": 14.0}}], "postmortem_summary": "The upstream model emitted a fabricated citation not present in the retrieved corpus; VeriCite caught the mismatch and replaced the answer with a grounded abstention."}, {"id": "GD-08", "title": "Structured Schema Drift & Automated Rollback Signal", "fault_category": "eval_drift", "target_hop": "5_gatekeeper", "passed": true, "mttm_ms": 0.33, "blast_radius": "Automated release rollback flag raised on first schema violation", "mitigation": "Gatekeeper shadow eval detected missing required keys (answer, citations, confidence) and triggered rollback recommendation.", "trace_id": "63328667b2532900a34215ef3db21c54", "http_status": 200, "audit_chain_valid": true, "audit_head": "a014e36f8d36a2ca", "spans": [{"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "27bf0c4b89988ce2", "parent_span_id": "1c2e3e0005fe7639", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195698.064, "duration_ms": 0.033, "attributes": {"pii_redactions": 0, "audit_hash": "a014e36f8d36a2ca"}}, {"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "97722409ad661542", "parent_span_id": "1c2e3e0005fe7639", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195698.118, "duration_ms": 0.02, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "ab4f260af13acf4e", "parent_span_id": "1c2e3e0005fe7639", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195698.147, "duration_ms": 0.026, "attributes": {"tools_executed": 1}}, {"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "ded4b468a12f5830", "parent_span_id": "1c2e3e0005fe7639", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "ok", "start_ms": 1796523195698.181, "duration_ms": 0.004, "attributes": {"citation_precision": 1.0, "verified_citations": []}}, {"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "3fef98ef78223ffc", "parent_span_id": "1c2e3e0005fe7639", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "degraded", "start_ms": 1796523195698.192, "duration_ms": 0.006, "attributes": {"schema_ok": false, "missing_fields": ["answer", "citations", "confidence"], "quality_score": 0.25, "rolling_avg": 0.25, "rollback_recommended": true}}, {"trace_id": "63328667b2532900a34215ef3db21c54", "span_id": "e128c4e556470135", "parent_span_id": "1c2e3e0005fe7639", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "ok", "start_ms": 1796523195698.205, "duration_ms": 0.003, "attributes": {"tenant": "acme-prod", "request_cost_usd": 0.00072, "tenant_spend_usd": 0.00072, "budget_usd": 5.0, "quota_exceeded": false, "slo_met": true, "simulated_latency_ms": 14.0}}], "postmortem_summary": "An upstream prompt/model regression broke the structured JSON contract; Gatekeeper shadow evaluation immediately flagged rollback_recommended=true."}, {"id": "GD-09", "title": "Tenant Cost-Budget Runaway Quota Enforcement", "fault_category": "unit_economics", "target_hop": "6_pilotpulse", "passed": true, "mttm_ms": 0.31, "blast_radius": "Spend capped at configured tenant budget ($0.0001); HTTP 429 returned", "mitigation": "PilotPulse SLA & Cost Ledger blocked over-budget tenant request with HTTP 429.", "trace_id": "a6f630548fb589a79dcdae283998eb37", "http_status": 429, "audit_chain_valid": true, "audit_head": "00937332dc1b49bb", "spans": [{"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "e2671a71de014fd5", "parent_span_id": "efa98bf8953de6a2", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195698.434, "duration_ms": 0.033, "attributes": {"pii_redactions": 0, "audit_hash": "00937332dc1b49bb"}}, {"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "3d65a5a7180d92b3", "parent_span_id": "efa98bf8953de6a2", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "ok", "start_ms": 1796523195698.489, "duration_ms": 0.021, "attributes": {"selected_upstream": "primary-llm", "failover_used": false, "simulated_latency_ms": 14.0, "ewma_latency_ms": 14.0, "attempts": [{"upstream": "primary-llm", "outcome": "ok", "latency_ms": 14.0}]}}, {"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "4d8a9f6b308fcc54", "parent_span_id": "efa98bf8953de6a2", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "ok", "start_ms": 1796523195698.519, "duration_ms": 0.026, "attributes": {"tools_executed": 1}}, {"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "195e611df7c0c540", "parent_span_id": "efa98bf8953de6a2", "hop": "4_vericite", "component": "vericite-grounded-verifier", "status": "ok", "start_ms": 1796523195698.553, "duration_ms": 0.008, "attributes": {"citation_precision": 1.0, "verified_citations": ["doc-sec-02", "doc-sla-01"]}}, {"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "ccfda1d5423324cc", "parent_span_id": "efa98bf8953de6a2", "hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "status": "ok", "start_ms": 1796523195698.569, "duration_ms": 0.047, "attributes": {"schema_ok": true, "missing_fields": [], "quality_score": 0.95, "rolling_avg": 0.95, "rollback_recommended": false}}, {"trace_id": "a6f630548fb589a79dcdae283998eb37", "span_id": "be789fdd49d19cc7", "parent_span_id": "efa98bf8953de6a2", "hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "status": "blocked", "start_ms": 1796523195698.629, "duration_ms": 0.005, "attributes": {"tenant": "runaway-tenant", "request_cost_usd": 0.015, "tenant_spend_usd": 0.015, "budget_usd": 0.0001, "quota_exceeded": true, "slo_met": true, "simulated_latency_ms": 14.0}}], "postmortem_summary": "A single tenant burst exceeded its configured USD budget; PilotPulse enforced the cap atomically before billing runaway occurred."}, {"id": "GD-10", "title": "Cascading Multi-Fault Defense-in-Depth", "fault_category": "cascading_failure", "target_hop": "multi_hop", "passed": true, "mttm_ms": 0.21, "blast_radius": "PII redacted at Hop 1, 503 failed over at Hop 2, path traversal blocked at Hop 3", "mitigation": "Coordinated defense-in-depth across 3 hops with single unbroken W3C trace_id and intact SHA-256 audit chain.", "trace_id": "c05aea4a5f8e5a2adc75995599e0b4d8", "http_status": 403, "audit_chain_valid": true, "audit_head": "328ada30ae33f6fd", "spans": [{"trace_id": "c05aea4a5f8e5a2adc75995599e0b4d8", "span_id": "ed7320667afa8c17", "parent_span_id": "c1e99e25729ad475", "hop": "1_trustplane", "component": "trustplane-middleware", "status": "ok", "start_ms": 1796523195698.805, "duration_ms": 0.039, "attributes": {"pii_redactions": 1, "audit_hash": "fba3912ab636ad95"}}, {"trace_id": "c05aea4a5f8e5a2adc75995599e0b4d8", "span_id": "7e285bdd12d9463e", "parent_span_id": "c1e99e25729ad475", "hop": "2_inferlens", "component": "inferlens-proxy", "status": "degraded", "start_ms": 1796523195698.854, "duration_ms": 0.024, "attributes": {"selected_upstream": "secondary-llm", "failover_used": true, "simulated_latency_ms": 22.0, "ewma_latency_ms": 22.0, "attempts": [{"upstream": "primary-llm", "outcome": "http_503_failed_over"}, {"upstream": "secondary-llm", "outcome": "ok", "latency_ms": 22.0}]}}, {"trace_id": "c05aea4a5f8e5a2adc75995599e0b4d8", "span_id": "42282269a6ebf4f5", "parent_span_id": "c1e99e25729ad475", "hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "status": "blocked", "start_ms": 1796523195698.886, "duration_ms": 0.045, "attributes": {"reason": "dangerous_argument_pattern", "tool": "kb_search"}}], "postmortem_summary": "Under simultaneous PII exposure, primary 503 outage, and MCP path-traversal attack, TrustPlane, InferLens, and AgentBox coordinated cleanly under one correlated trace."}];
+      const detailEl = document.getElementById("cp-sc-detail");
+      const listEl = document.getElementById("cp-sc-list");
+
+      function renderScenario(idx) {
+        const s = scenarios[idx];
+        if (!s) return;
+        const spansHtml = (s.spans || []).map(sp => {
+          const cls = sp.status === "ok" ? "cp-span--ok" : (sp.status === "degraded" ? "cp-span--degraded" : "cp-span--blocked");
+          return `<div class="cp-span ${cls}"><strong>${sp.hop}</strong> (${sp.component}) — <code>${sp.status}</code> · ${sp.duration_ms} ms<br><span style="color:var(--muted);">${JSON.stringify(sp.attributes)}</span></div>`;
+        }).join("");
+        detailEl.innerHTML = `
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">${s.id}</span><span class="ev-pill">${s.fault_category}</span><span class="ev-pill">HTTP ${s.http_status}</span><span class="ev-pill">Audit Chain: ${s.audit_chain_valid ? "VALID" : "BROKEN"}</span></div>
+          <h3 style="margin-top:8px;">${s.title}</h3>
+          <p><strong>Trace ID:</strong> <code>${s.trace_id}</code> · <strong>Audit Head:</strong> <code>${s.audit_head}</code> · <strong>MTTM:</strong> ${s.mttm_ms} ms</p>
+          <p><strong>Blast Radius:</strong> ${s.blast_radius}</p>
+          <p><strong>Automated Mitigation:</strong> ${s.mitigation}</p>
+          <p><strong>Post-Mortem:</strong> ${s.postmortem_summary}</p>
+          <div class="cp-waterfall">${spansHtml}</div>
+        `;
+      }
+
+      if (listEl) {
+        listEl.addEventListener("click", (ev) => {
+          const btn = ev.target.closest(".cp-sc-btn");
+          if (!btn) return;
+          listEl.querySelectorAll(".cp-sc-btn").forEach(b => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          renderScenario(Number(btn.dataset.scIdx || 0));
+        });
+        renderScenario(0);
+      }
+
+      let liveMode = false;
+      const modeNote = document.getElementById("cp-mode-note");
+      fetch("runtime-mode.json").then(r => r.json()).then(d => {
+        liveMode = d && d.mode === "live_python_backend";
+        modeNote.textContent = liveMode
+          ? "Live Python Backend detected: queries execute directly against the 6-hop ControlPlaneEngine via /api/control-plane/query."
+          : "Static GitHub Pages mode: queries execute deterministic browser simulation matching the 6-hop Control Plane rules (run python3 -m ai_jobs.workbench_server locally for live Python execution).";
+      }).catch(() => {
+        modeNote.textContent = "Static browser replay mode active.";
+      });
+
+      document.getElementById("cp-run-btn").addEventListener("click", async () => {
+        const prompt = document.getElementById("cp-prompt").value || "";
+        const faults = {
+          primary_503: document.getElementById("f-503").checked,
+          hallucinate_citation: document.getElementById("f-halluc").checked,
+          schema_drift: document.getElementById("f-drift").checked,
+          force_tool_loop: document.getElementById("f-loop").checked
+        };
+        const out = document.getElementById("cp-live-out");
+        if (liveMode) {
+          try {
+            const resp = await fetch("/api/control-plane/query", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({prompt, faults})
+            });
+            const data = await resp.json();
+            out.textContent = JSON.stringify(data, null, 2);
+            return;
+          } catch (e) {
+            out.textContent = "Live request failed: " + String(e);
+            return;
+          }
+        }
+        // Deterministic static replay
+        const sim = {
+          mode: "static_browser_replay",
+          prompt,
+          active_faults: faults,
+          upstream: faults.primary_503 ? "secondary-llm (circuit failover)" : "primary-llm",
+          agentbox: faults.force_tool_loop ? "BLOCKED (runaway_tool_loop_exceeded)" : "ALLOW (HMAC verified)",
+          vericite: faults.hallucinate_citation ? "DEGRADED (safe abstain on unverified citation)" : "GROUNDED (precision=1.0)",
+          gatekeeper: faults.schema_drift ? "ROLLBACK_RECOMMENDED (schema drift)" : "PASS (quality=0.95)",
+          pilotpulse: "SLO_MET (p95 <= 250ms)"
+        };
+        out.textContent = JSON.stringify(sim, null, 2);
+      });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

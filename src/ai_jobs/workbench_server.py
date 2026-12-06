@@ -338,6 +338,18 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         preset=body.get("preset"),
                     ),
                 )
+            elif path == "/api/control-plane/query":
+                if str(REPO_ROOT) not in sys.path:
+                    sys.path.insert(0, str(REPO_ROOT))
+                from control_plane.pipeline import ControlPlaneEngine
+
+                cp_eng = ControlPlaneEngine()
+                faults = body.get("faults") or {}
+                if isinstance(faults, dict) and faults:
+                    cp_eng.configure_faults(**faults)
+                prompt = str(body.get("prompt", "")).strip() or "What is our production p95 inference latency SLA?"
+                res = cp_eng.handle_query(prompt, tenant=str(body.get("tenant", "workbench-live")))
+                self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})
         except (ValueError, TypeError, KeyError) as exc:

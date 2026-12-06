@@ -1,6 +1,6 @@
 {
   "contract": "ai-portfolio.compliance-pack.v1",
-  "generated_at": "2026-12-06T06:53:39Z",
+  "generated_at": "2026-12-06T10:40:16Z",
   "payload": {
     "repository": "mehtama1234/ai-engineering-portfolio",
     "frameworks": [
@@ -44,22 +44,22 @@
     "receipts": {
       "experiments/results/gameday_report.json": {
         "exists": true,
-        "sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
-        "file_sha256": "946c2154e651d8687e7f9798829aff4bc77d334ca73f940d9807e5ff6e463b47",
+        "sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
+        "file_sha256": "e01ec9e07d7b5c6cfed2bcee5628a4c9601d7a010252817efab411b82c12cfdd",
         "verified": true,
-        "summary": "10/10 chaos scenarios passed (avg MTTM 0.48 ms)"
+        "summary": "10/10 chaos scenarios passed (avg MTTM 0.4 ms)"
       },
       "experiments/runs/local_control_plane_receipt.json": {
         "exists": true,
-        "sha256": "75981cbd11f9eeed8c7a3726d9a3af08d10446866c52124668132b11fc660666",
-        "file_sha256": "3e5ba6815545a10a8edbc529024b188ed2a9a79f01da70dcf0d54619530eda43",
+        "sha256": "9760bfd973ba929ff882e708e983517ae291bd40767f89fdb3aada314d377c37",
+        "file_sha256": "c3e50f62c9d28d6a1de10f48a9508538817eb5592377b3b761e581ccbd627c21",
         "verified": true,
-        "summary": "9/9 live HTTP probes passed (p95 7.15 ms)"
+        "summary": "9/9 live HTTP probes passed (p95 7.18 ms)"
       },
       "experiments/results/war_room_receipt.json": {
         "exists": true,
-        "sha256": "9e778875e432e1c24b86de8f88d318dae3e4725a2b6365158fa343bf3999757f",
-        "file_sha256": "9f65140ffda7f3866b867f7ecd5425967397f9241dbbebcae6a6531e2cdd7521",
+        "sha256": "a95f3623cbb1222cc5bc5b82c9289f309cb6893e4aa40d131afcab1668daadf4",
+        "file_sha256": "ceffa696f70b858415ab2e750f25c90b82bb0af1dde223917f88a633d1e53889",
         "verified": true,
         "summary": "8/8 P1 incident drills verified"
       },
@@ -67,14 +67,14 @@
         "exists": true,
         "sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
         "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
-        "file_sha256": "92bb62c9a48d3521f44c364cc047583d4b0f2f871df1994897278e60c0394844",
+        "file_sha256": "4c70e205d8a16d9d8684c886d52f099197546180e3694c1b436940e101b8c60b",
         "verified": true,
         "summary": "10/10 labs & 50/50 packages Merkle-attested"
       },
       "experiments/results/package_benchmarks.json": {
         "exists": true,
         "sha256": "83878d422eea67c4381e484949d8f8254ab1e8e14a813301b01bd18004adc25d",
-        "file_sha256": "37f08e028866113a86c857379f81aed40f9dff9f9e1b3cd91294f9557431207b",
+        "file_sha256": "0e08435a0455f326754ab5c567a201424da1916a2c001471aeb0901fa7de25a2",
         "verified": true,
         "summary": "50/50 packages passed; eval-gate holdout lock=verified"
       }
@@ -94,7 +94,7 @@
           "F09",
           "P1-08"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -135,7 +135,7 @@
           "GD-07",
           "P1-06"
         ],
-        "receipt_sha256": "75981cbd11f9eeed8c7a3726d9a3af08d10446866c52124668132b11fc660666",
+        "receipt_sha256": "9760bfd973ba929ff882e708e983517ae291bd40767f89fdb3aada314d377c37",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -156,7 +156,7 @@
           "F02",
           "P1-02"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -176,7 +176,7 @@
           "GD-02",
           "F05"
         ],
-        "receipt_sha256": "9e778875e432e1c24b86de8f88d318dae3e4725a2b6365158fa343bf3999757f",
+        "receipt_sha256": "a95f3623cbb1222cc5bc5b82c9289f309cb6893e4aa40d131afcab1668daadf4",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -214,7 +214,7 @@
           "GD-03",
           "P1-02"
         ],
-        "receipt_sha256": "75981cbd11f9eeed8c7a3726d9a3af08d10446866c52124668132b11fc660666",
+        "receipt_sha256": "9760bfd973ba929ff882e708e983517ae291bd40767f89fdb3aada314d377c37",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -233,7 +233,7 @@
           "F02",
           "P1-03"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -255,7 +255,7 @@
           "P1-04",
           "P1-05"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -275,7 +275,7 @@
           "F03",
           "F04"
         ],
-        "receipt_sha256": "9e778875e432e1c24b86de8f88d318dae3e4725a2b6365158fa343bf3999757f",
+        "receipt_sha256": "a95f3623cbb1222cc5bc5b82c9289f309cb6893e4aa40d131afcab1668daadf4",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -296,7 +296,7 @@
           "P1-08",
           "LAB_SANDBOX_GUARDS"
         ],
-        "receipt_sha256": "75981cbd11f9eeed8c7a3726d9a3af08d10446866c52124668132b11fc660666",
+        "receipt_sha256": "9760bfd973ba929ff882e708e983517ae291bd40767f89fdb3aada314d377c37",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -317,7 +317,7 @@
           "P1-08",
           "INCIDENT_COMMANDER"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -355,7 +355,7 @@
           "GD-04",
           "GD-10"
         ],
-        "receipt_sha256": "5ac77068a20eed66fdb0cf5848fa58ad8d81cccaf5ec66d797cbd66c3d58c965",
+        "receipt_sha256": "5de868d15b56c49758bff5be28a85bd0dfce4980988f25bf9ca023537a00ef1a",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -375,7 +375,7 @@
           "GD-05",
           "GD-08"
         ],
-        "receipt_sha256": "9e778875e432e1c24b86de8f88d318dae3e4725a2b6365158fa343bf3999757f",
+        "receipt_sha256": "a95f3623cbb1222cc5bc5b82c9289f309cb6893e4aa40d131afcab1668daadf4",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -406,8 +406,8 @@
   },
   "attestation": {
     "algorithm": "SHA-256",
-    "payload_sha256": "c7438c7691a7c3a75dbbd4cfba0cfb0a7f8b87cf3e2de7b9ebf4db0a39b79812",
-    "merkle_root": "6f306cee52ef1f04319b8e3b5b01386fcad0aa9500dcea3d176ccc8669ad9955",
+    "payload_sha256": "62abd8be3812ecead4cf93e918cd4a87668e51888dbb607f41677282e69c6ff2",
+    "merkle_root": "94b53bd219c51008c86d62a9aa5151e06a4707a03681e0fd82af0a07b6d8c988",
     "leaf_count": 16
   }
 }

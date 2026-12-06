@@ -19,6 +19,9 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from ai_jobs.rollout_lab import load_or_run_ledger
+from ai_jobs.roofline_sim import load_or_run_receipt as load_or_run_roofline_receipt
+from ai_jobs.search_index import write_search_index
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
 from scripts.arena_page import build_arena_html
@@ -34,7 +37,10 @@ from scripts.horizon_pages import (
 )
 from scripts.lab_studio_page import build_lab_studio_html
 from scripts.product_pages import build_products_html
+from scripts.quickstart_page import build_quickstart_html
 from scripts.redteam_page import build_redteam_html
+from scripts.rollout_page import build_rollout_html
+from scripts.roofline_page import build_roofline_html
 from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
     build_architecture_html,
@@ -60,6 +66,8 @@ COMPLIANCE_PACK = REPO_ROOT / "reports/COMPLIANCE_PACK.json"
 REDTEAM_REPORT = REPO_ROOT / "experiments/results/redteam_report.json"
 AGENT_DEBUGGER_RECEIPT = REPO_ROOT / "experiments/results/agent_debugger_receipt.json"
 HIRING_PROOF_PACK = REPO_ROOT / "reports/hiring_proof_pack.json"
+ROOFLINE_RECEIPT = REPO_ROOT / "experiments/results/roofline_receipt.json"
+ROLLOUT_LEDGER = REPO_ROOT / "experiments/results/rollout_ledger.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -81,15 +89,18 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     primary_nav_items = [
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
+        ("roofline.html", "Roofline", "roofline"),
+        ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
         ("redteam.html", "Red-Team", "redteam"),
         ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
-        ("briefings.html", "Briefings", "briefings"),
         ("arena.html", "Arena", "arena"),
+        ("quickstart.html", "Quickstart", "quickstart"),
+    ]
+    more_nav_items = [
+        ("briefings.html", "Briefings", "briefings"),
         ("design-studio.html", "Design Studio", "design-studio"),
         ("compliance.html", "Compliance", "compliance"),
         ("war-room.html", "War Room", "war-room"),
-    ]
-    more_nav_items = [
         ("career-os.html", "Career OS", "career-os"),
         ("lab-studio.html", "Lab Studio", "lab-studio"),
         ("products.html", "Products", "products"),
@@ -146,6 +157,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     .sd-more__a {{ display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }}
     .sd-more__a:hover, .sd-more__a.is-on {{ background:var(--sand); color:var(--ink); }}
     .sd-more__a.is-on {{ border-left:3px solid var(--rust); padding-left:7px; }}
+    .sd-search-btn {{ display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }}
+    .sd-search-btn:hover, .sd-search-btn:focus-visible {{ background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }}
+    .sd-search-btn kbd {{ font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }}
     .sd-bar .ck-theme {{ color:var(--ink); border-color:var(--line-strong); background:transparent; }}
     .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible {{ background:var(--sand); border-color:var(--rust); color:var(--ink); }}
     .sd-wrap {{ max-width:1160px; margin:0 auto; padding:28px 20px 56px; }}
@@ -195,6 +209,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
       <nav class="sd-nav" aria-label="Primary">{nav_html}
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
     </div>
@@ -216,6 +231,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
   <script src="kit/charts.js"></script>
   <script src="kit/course.js"></script>
   <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
 </body>
 </html>
 """
@@ -716,6 +732,24 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
         build_briefings_html(page_shell, pack=briefings_data),
         encoding="utf-8",
     )
+    roofline_data = load_json(ROOFLINE_RECEIPT, None) or load_or_run_roofline_receipt()
+    (SITE_DIR / "roofline.html").write_text(
+        build_roofline_html(page_shell, receipt=roofline_data),
+        encoding="utf-8",
+    )
+    rollout_data = load_json(ROLLOUT_LEDGER, None) or load_or_run_ledger()
+    (SITE_DIR / "rollout-lab.html").write_text(
+        build_rollout_html(page_shell, ledger=rollout_data),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "quickstart.html").write_text(
+        build_quickstart_html(
+            page_shell,
+            passport=load_json(PASSPORT_PATH, None),
+            bench_receipt=load_json(EMPIRICAL_PATH, None),
+        ),
+        encoding="utf-8",
+    )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")
     (SITE_DIR / "leaderboard.html").write_text(build_leaderboard_html(page_shell, load_json(LEADERBOARD_PATH, {}), chart_figure), encoding="utf-8")
     (SITE_DIR / "passport.html").write_text(build_passport_html(page_shell, load_json(PASSPORT_PATH, {})), encoding="utf-8")
@@ -761,6 +795,9 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     </main>
     """
     (SITE_DIR / "ledger.html").write_text(page_shell("Audit Ledger", "ledger", ledger_body), encoding="utf-8")
+
+    # 7b. Refresh site/assets/search-index.json before Step 8 manifest hashing
+    write_search_index()
 
     # 8. Emit site/manifest.json with SHA-256 hashes
     files_meta: dict[str, dict[str, Any]] = {}

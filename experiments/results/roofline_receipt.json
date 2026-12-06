@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "gpu-roofline-diurnal-simulator",
+  "accelerators_total": 6,
+  "models_total": 4,
+  "quantizations_total": 3,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "accelerator": "h100_sxm",
+      "model": "llama_70b",
+      "quantization": "fp8",
+      "tp_degree": 2,
+      "batch_size": 16,
+      "prompt_tokens": 2048,
+      "output_tokens": 512,
+      "prefix_cache_hit_rate": 0.35,
+      "peak_qps": 40.0,
+      "target_util": 0.75,
+      "continuous_batching": true,
+      "speculative_decoding": false,
+      "disaggregated_prefill_decode": true
+    },
+    "hardware": {
+      "id": "h100_sxm",
+      "name": "H100 SXM 80GB",
+      "vendor": "NVIDIA Hopper",
+      "vram_gb": 80.0,
+      "hbm_bw_gbps": 3350.0,
+      "peak_tflops": 1979.0,
+      "hourly_usd": 3.2,
+      "tdp_w": 700.0
+    },
+    "roofline": {
+      "ridge_point_flops_per_byte": 590.75,
+      "prefill_ai_flops_per_byte": 45169.43,
+      "prefill_regime": "compute_bound",
+      "attainable_prefill_tflops": 1979.0,
+      "decode_ai_flops_per_byte": 30.63,
+      "decode_regime": "memory_bandwidth_bound",
+      "attainable_decode_tflops": 102.62
+    },
+    "memory": {
+      "weights_gb_per_gpu": 35.0,
+      "kv_cache_gb_per_gpu": 3.12,
+      "overhead_gb_per_gpu": 5.2,
+      "vram_used_gb": 43.33,
+      "vram_gb": 80.0,
+      "vram_headroom_gb": 36.67,
+      "vram_utilization_pct": 54.16,
+      "oom": false
+    },
+    "latency": {
+      "ttft_ms": 1301.06,
+      "itl_ms": 18.03,
+      "e2e_ms": 10531.06,
+      "tokens_per_sec_per_replica": 887.54,
+      "prefill_req_per_sec_per_replica": 12.3
+    },
+    "economics": {
+      "daily_autoscale_usd": 3724.8,
+      "daily_static_usd": 5529.6,
+      "daily_savings_usd": 1804.8,
+      "daily_savings_pct": 32.64,
+      "cost_per_1m_output_tokens_usd": 3.17,
+      "static_cost_per_1m_output_tokens_usd": 4.71,
+      "peak_gpus": 72,
+      "min_gpus": 22,
+      "avg_autoscale_gpus": 48.5,
+      "daily_energy_kwh": 814.8
+    },
+    "diurnal_24h": [
+      {
+        "hour": 0,
+        "load_multiplier": 0.42,
+        "qps": 16.8,
+        "prefill_replicas": 2,
+        "decode_replicas": 13,
+        "autoscale_replicas": 15,
+        "autoscale_gpus": 30,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 96.0,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 134.4
+      },
+      {
+        "hour": 1,
+        "load_multiplier": 0.36,
+        "qps": 14.4,
+        "prefill_replicas": 2,
+        "decode_replicas": 12,
+        "autoscale_replicas": 14,
+        "autoscale_gpus": 28,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 89.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 140.8
+      },
+      {
+        "hour": 2,
+        "load_multiplier": 0.31,
+        "qps": 12.4,
+        "prefill_replicas": 2,
+        "decode_replicas": 10,
+        "autoscale_replicas": 12,
+        "autoscale_gpus": 24,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 76.8,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 153.6
+      },
+      {
+        "hour": 3,
+        "load_multiplier": 0.28,
+        "qps": 11.2,
+        "prefill_replicas": 2,
+        "decode_replicas": 9,
+        "autoscale_replicas": 11,
+        "autoscale_gpus": 22,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 70.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 160.0
+      },
+      {
+        "hour": 4,
+        "load_multiplier": 0.28,
+        "qps": 11.2,
+        "prefill_replicas": 2,
+        "decode_replicas": 9,
+        "autoscale_replicas": 11,
+        "autoscale_gpus": 22,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 70.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 160.0
+      },
+      {
+        "hour": 5,
+        "load_multiplier": 0.3,
+        "qps": 12.0,
+        "prefill_replicas": 2,
+        "decode_replicas": 10,
+        "autoscale_replicas": 12,
+        "autoscale_gpus": 24,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 76.8,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 153.6
+      },
+      {
+        "hour": 6,
+        "load_multiplier": 0.38,
+        "qps": 15.2,
+        "prefill_replicas": 2,
+        "decode_replicas": 12,
+        "autoscale_replicas": 14,
+        "autoscale_gpus": 28,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 89.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 140.8
+      },
+      {
+        "hour": 7,
+        "load_multiplier": 0.52,
+        "qps": 20.8,
+        "prefill_replicas": 3,
+        "decode_replicas": 16,
+        "autoscale_replicas": 19,
+        "autoscale_gpus": 38,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 121.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 108.8
+      },
+      {
+        "hour": 8,
+        "load_multiplier": 0.68,
+        "qps": 27.2,
+        "prefill_replicas": 3,
+        "decode_replicas": 21,
+        "autoscale_replicas": 24,
+        "autoscale_gpus": 48,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 153.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 76.8
+      },
+      {
+        "hour": 9,
+        "load_multiplier": 0.82,
+        "qps": 32.8,
+        "prefill_replicas": 4,
+        "decode_replicas": 26,
+        "autoscale_replicas": 30,
+        "autoscale_gpus": 60,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 192.0,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 38.4
+      },
+      {
+        "hour": 10,
+        "load_multiplier": 0.9,
+        "qps": 36.0,
+        "prefill_replicas": 4,
+        "decode_replicas": 28,
+        "autoscale_replicas": 32,
+        "autoscale_gpus": 64,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 204.8,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 25.6
+      },
+      {
+        "hour": 11,
+        "load_multiplier": 0.94,
+        "qps": 37.6,
+        "prefill_replicas": 5,
+        "decode_replicas": 29,
+        "autoscale_replicas": 34,
+        "autoscale_gpus": 68,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 217.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 12.8
+      },
+      {
+        "hour": 12,
+        "load_multiplier": 0.96,
+        "qps": 38.4,
+        "prefill_replicas": 5,
+        "decode_replicas": 30,
+        "autoscale_replicas": 35,
+        "autoscale_gpus": 70,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 224.0,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 6.4
+      },
+      {
+        "hour": 13,
+        "load_multiplier": 0.98,
+        "qps": 39.2,
+        "prefill_replicas": 5,
+        "decode_replicas": 31,
+        "autoscale_replicas": 36,
+        "autoscale_gpus": 72,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 230.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 0.0
+      },
+      {
+        "hour": 14,
+        "load_multiplier": 1.0,
+        "qps": 40.0,
+        "prefill_replicas": 5,
+        "decode_replicas": 31,
+        "autoscale_replicas": 36,
+        "autoscale_gpus": 72,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 230.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 0.0
+      },
+      {
+        "hour": 15,
+        "load_multiplier": 1.0,
+        "qps": 40.0,
+        "prefill_replicas": 5,
+        "decode_replicas": 31,
+        "autoscale_replicas": 36,
+        "autoscale_gpus": 72,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 230.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 0.0
+      },
+      {
+        "hour": 16,
+        "load_multiplier": 0.99,
+        "qps": 39.6,
+        "prefill_replicas": 5,
+        "decode_replicas": 31,
+        "autoscale_replicas": 36,
+        "autoscale_gpus": 72,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 230.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 0.0
+      },
+      {
+        "hour": 17,
+        "load_multiplier": 0.95,
+        "qps": 38.0,
+        "prefill_replicas": 5,
+        "decode_replicas": 30,
+        "autoscale_replicas": 35,
+        "autoscale_gpus": 70,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 224.0,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 6.4
+      },
+      {
+        "hour": 18,
+        "load_multiplier": 0.88,
+        "qps": 35.2,
+        "prefill_replicas": 4,
+        "decode_replicas": 28,
+        "autoscale_replicas": 32,
+        "autoscale_gpus": 64,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 204.8,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 25.6
+      },
+      {
+        "hour": 19,
+        "load_multiplier": 0.78,
+        "qps": 31.2,
+        "prefill_replicas": 4,
+        "decode_replicas": 24,
+        "autoscale_replicas": 28,
+        "autoscale_gpus": 56,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 179.2,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 51.2
+      },
+      {
+        "hour": 20,
+        "load_multiplier": 0.68,
+        "qps": 27.2,
+        "prefill_replicas": 3,
+        "decode_replicas": 21,
+        "autoscale_replicas": 24,
+        "autoscale_gpus": 48,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 153.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 76.8
+      },
+      {
+        "hour": 21,
+        "load_multiplier": 0.58,
+        "qps": 23.2,
+        "prefill_replicas": 3,
+        "decode_replicas": 18,
+        "autoscale_replicas": 21,
+        "autoscale_gpus": 42,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 134.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 96.0
+      },
+      {
+        "hour": 22,
+        "load_multiplier": 0.5,
+        "qps": 20.0,
+        "prefill_replicas": 3,
+        "decode_replicas": 16,
+        "autoscale_replicas": 19,
+        "autoscale_gpus": 38,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 121.6,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 108.8
+      },
+      {
+        "hour": 23,
+        "load_multiplier": 0.45,
+        "qps": 18.0,
+        "prefill_replicas": 2,
+        "decode_replicas": 14,
+        "autoscale_replicas": 16,
+        "autoscale_gpus": 32,
+        "static_gpus": 72,
+        "autoscale_hourly_usd": 102.4,
+        "static_hourly_usd": 230.4,
+        "hourly_savings_usd": 128.0
+      }
+    ],
+    "roofline_curve_points": [
+      {
+        "ai_flops_per_byte": 0.5,
+        "attainable_tflops": 1.68
+      },
+      {
+        "ai_flops_per_byte": 1.0,
+        "attainable_tflops": 3.35
+      },
+      {
+        "ai_flops_per_byte": 2.0,
+        "attainable_tflops": 6.7
+      },
+      {
+        "ai_flops_per_byte": 4.0,
+        "attainable_tflops": 13.4
+      },
+      {
+        "ai_flops_per_byte": 8.0,
+        "attainable_tflops": 26.8
+      },
+      {
+        "ai_flops_per_byte": 16.0,
+        "attainable_tflops": 53.6
+      },
+      {
+        "ai_flops_per_byte": 32.0,
+        "attainable_tflops": 107.2
+      },
+      {
+        "ai_flops_per_byte": 64.0,
+        "attainable_tflops": 214.4
+      },
+      {
+        "ai_flops_per_byte": 128.0,
+        "attainable_tflops": 428.8
+      },
+      {
+        "ai_flops_per_byte": 256.0,
+        "attainable_tflops": 857.6
+      },
+      {
+        "ai_flops_per_byte": 512.0,
+        "attainable_tflops": 1715.2
+      },
+      {
+        "ai_flops_per_byte": 590.75,
+        "attainable_tflops": 1979.0
+      },
+      {
+        "ai_flops_per_byte": 1024.0,
+        "attainable_tflops": 1979.0
+      },
+      {
+        "ai_flops_per_byte": 2048.0,
+        "attainable_tflops": 1979.0
+      },
+      {
+        "ai_flops_per_byte": 4096.0,
+        "attainable_tflops": 1979.0
+      }
+    ],
+    "mode": "live_python_simulator"
+  },
+  "accelerator_benchmarks": [
+    {
+      "accelerator": "h100_sxm",
+      "name": "H100 SXM 80GB",
+      "model": "llama_70b",
+      "quantization": "fp8",
+      "tp_degree": 2,
+      "ridge_point_flops_per_byte": 590.75,
+      "prefill_ai_flops_per_byte": 45169.43,
+      "decode_ai_flops_per_byte": 30.63,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 1301.06,
+      "itl_ms": 18.03,
+      "vram_used_gb": 43.33,
+      "vram_gb": 80.0,
+      "oom": false,
+      "daily_autoscale_usd": 3724.8,
+      "daily_static_usd": 5529.6,
+      "daily_savings_pct": 32.64,
+      "cost_per_1m_output_tokens_usd": 3.17,
+      "peak_gpus": 72
+    },
+    {
+      "accelerator": "h200_sxm",
+      "name": "H200 SXM 141GB",
+      "model": "llama_70b",
+      "quantization": "fp8",
+      "tp_degree": 1,
+      "ridge_point_flops_per_byte": 412.29,
+      "prefill_ai_flops_per_byte": 45169.43,
+      "decode_ai_flops_per_byte": 30.63,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 2446.0,
+      "itl_ms": 23.65,
+      "vram_used_gb": 84.65,
+      "vram_gb": 141.0,
+      "oom": false,
+      "daily_autoscale_usd": 3275.9,
+      "daily_static_usd": 4920.0,
+      "daily_savings_pct": 33.42,
+      "cost_per_1m_output_tokens_usd": 2.79,
+      "peak_gpus": 50
+    },
+    {
+      "accelerator": "b200_sxm",
+      "name": "B200 SXM 192GB",
+      "model": "llama_70b",
+      "quantization": "fp8",
+      "tp_degree": 1,
+      "ridge_point_flops_per_byte": 562.5,
+      "prefill_ai_flops_per_byte": 45169.43,
+      "decode_ai_flops_per_byte": 30.63,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 1075.69,
+      "itl_ms": 14.19,
+      "vram_used_gb": 85.35,
+      "vram_gb": 192.0,
+      "oom": false,
+      "daily_autoscale_usd": 3048.5,
+      "daily_static_usd": 4524.0,
+      "daily_savings_pct": 32.61,
+      "cost_per_1m_output_tokens_usd": 2.59,
+      "peak_gpus": 29
+    },
+    {
+      "accelerator": "a100_80gb",
+      "name": "A100 SXM 80GB",
+      "model": "llama_70b",
+      "quantization": "int4",
+      "tp_degree": 2,
+      "ridge_point_flops_per_byte": 306.03,
+      "prefill_ai_flops_per_byte": 79351.7,
+      "decode_ai_flops_per_byte": 53.81,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 4786.49,
+      "itl_ms": 17.8,
+      "vram_used_gb": 26.12,
+      "vram_gb": 80.0,
+      "oom": false,
+      "daily_autoscale_usd": 2888.0,
+      "daily_static_usd": 4286.4,
+      "daily_savings_pct": 32.62,
+      "cost_per_1m_output_tokens_usd": 2.46,
+      "peak_gpus": 94
+    },
+    {
+      "accelerator": "l40s_48gb",
+      "name": "L40S 48GB",
+      "model": "coder_32b",
+      "quantization": "fp8",
+      "tp_degree": 2,
+      "ridge_point_flops_per_byte": 848.38,
+      "prefill_ai_flops_per_byte": 43766.65,
+      "decode_ai_flops_per_byte": 29.68,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 1605.8,
+      "itl_ms": 32.98,
+      "vram_used_gb": 21.58,
+      "vram_gb": 48.0,
+      "oom": false,
+      "daily_autoscale_usd": 2320.7,
+      "daily_static_usd": 3477.6,
+      "daily_savings_pct": 33.27,
+      "cost_per_1m_output_tokens_usd": 1.97,
+      "peak_gpus": 126
+    },
+    {
+      "accelerator": "m3_ultra",
+      "name": "Apple M3 Ultra 192GB",
+      "model": "coder_32b",
+      "quantization": "int4",
+      "tp_degree": 1,
+      "ridge_point_flops_per_byte": 135.0,
+      "prefill_ai_flops_per_byte": 75121.86,
+      "decode_ai_flops_per_byte": 50.95,
+      "decode_regime": "memory_bandwidth_bound",
+      "ttft_ms": 23767.72,
+      "itl_ms": 41.18,
+      "vram_used_gb": 28.01,
+      "vram_gb": 192.0,
+      "oom": false,
+      "daily_autoscale_usd": 117.45,
+      "daily_static_usd": 172.8,
+      "daily_savings_pct": 32.03,
+      "cost_per_1m_output_tokens_usd": 1.0,
+      "peak_gpus": 16
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "six_accelerators_valid_no_oom",
+      "passed": true,
+      "detail": "6/6 profiles verified without OOM"
+    },
+    {
+      "id": "INV-02",
+      "name": "batching_increases_decode_ai_and_kv",
+      "passed": true,
+      "detail": "decode AI 1.99 -> 58.75 FLOPs/B"
+    },
+    {
+      "id": "INV-03",
+      "name": "quantization_reduces_vram",
+      "passed": true,
+      "detail": "INT4 14.36GB < FP8 22.86GB < FP16 43.33GB"
+    },
+    {
+      "id": "INV-04",
+      "name": "speculative_decoding_lowers_itl",
+      "passed": true,
+      "detail": "ITL 18.03ms -> 12.43ms"
+    },
+    {
+      "id": "INV-05",
+      "name": "prefix_cache_lowers_ttft",
+      "passed": true,
+      "detail": "TTFT 1807.03ms -> 722.81ms"
+    },
+    {
+      "id": "INV-06",
+      "name": "disaggregated_pools_reduce_itl_and_split_replicas",
+      "passed": true,
+      "detail": "ITL 21.27ms -> 18.03ms"
+    },
+    {
+      "id": "INV-07",
+      "name": "oom_detected_when_vram_exceeded",
+      "passed": true,
+      "detail": "L40S 70B FP16 TP1 uses 165.5GB / 48.0GB"
+    },
+    {
+      "id": "INV-08",
+      "name": "diurnal_autoscaling_saves_vs_static_peak",
+      "passed": true,
+      "detail": "All 6 profiles achieve positive 24h diurnal autoscaling cost savings"
+    }
+  ],
+  "receipt_sha256": "9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2"
+}

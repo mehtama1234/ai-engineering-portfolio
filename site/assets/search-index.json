@@ -1,0 +1,2288 @@
+{
+  "schema_version": "1.0.0",
+  "contract": "ai-portfolio.search-index.v1",
+  "counts": {
+    "packages": 50,
+    "chapters": 10,
+    "labs": 10,
+    "products": 9,
+    "war_room": 8,
+    "design_studio": 6,
+    "agent_dags": 5,
+    "pages": 32,
+    "total": 130
+  },
+  "items": [
+    {
+      "id": "page:index",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Start — AI Jobs · Sense to Silicon",
+      "subtitle": "Portfolio Home & Executive Overview",
+      "summary": "Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts.",
+      "href": "index.html",
+      "tags": [
+        "home",
+        "start",
+        "overview",
+        "portfolio",
+        "sense to silicon"
+      ],
+      "keywords": "index Start — AI Jobs · Sense to Silicon Portfolio Home & Executive Overview Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts. index.html home start overview portfolio sense to silicon"
+    },
+    {
+      "id": "page:control-plane",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Unified Production AI Control Plane",
+      "subtitle": "6-Hop Security, Routing, Grounding & Governance Studio",
+      "summary": "Interactive 6-hop AI control plane combining TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, and PilotPulse with W3C tracing.",
+      "href": "control-plane.html",
+      "tags": [
+        "control plane",
+        "6-hop",
+        "gateway",
+        "firewall",
+        "tracing",
+        "chaos"
+      ],
+      "keywords": "control-plane Unified Production AI Control Plane 6-Hop Security, Routing, Grounding & Governance Studio Interactive 6-hop AI control plane combining TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, and PilotPulse with W3C tracing. control-plane.html control plane 6-hop gateway firewall tracing chaos"
+    },
+    {
+      "id": "page:redteam",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Adversarial Red-Team & Attack-Mutation Lab",
+      "subtitle": "40-Probe OWASP LLM Security Campaign & Mutator",
+      "summary": "Deterministic 40-probe adversarial campaign across 8 OWASP LLM attack families with before/after ASR heatmap and custom payload mutator.",
+      "href": "redteam.html",
+      "tags": [
+        "redteam",
+        "security",
+        "owasp",
+        "prompt injection",
+        "asr",
+        "jailbreak"
+      ],
+      "keywords": "redteam Adversarial Red-Team & Attack-Mutation Lab 40-Probe OWASP LLM Security Campaign & Mutator Deterministic 40-probe adversarial campaign across 8 OWASP LLM attack families with before/after ASR heatmap and custom payload mutator. redteam.html redteam security owasp prompt injection asr jailbreak"
+    },
+    {
+      "id": "page:agent-debugger",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Multi-Agent DAG Time-Machine & Fork-Replay",
+      "subtitle": "Checkpointed State Snapshots & Policy Mutation Diff",
+      "summary": "Inspect 5 multi-agent DAG workflows node-by-node, scrub checkpoints, fork-and-replay with mutated policies, and diff cost/latency outcomes.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "agents",
+        "dag",
+        "debugger",
+        "time-machine",
+        "fork-replay",
+        "checkpoints"
+      ],
+      "keywords": "agent-debugger Multi-Agent DAG Time-Machine & Fork-Replay Checkpointed State Snapshots & Policy Mutation Diff Inspect 5 multi-agent DAG workflows node-by-node, scrub checkpoints, fork-and-replay with mutated policies, and diff cost/latency outcomes. agent-debugger.html agents dag debugger time-machine fork-replay checkpoints"
+    },
+    {
+      "id": "page:briefings",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Role-Tailored Hiring Briefings & Proof-Pack",
+      "subtitle": "5 Executive Dossiers Linked to Signed Receipts",
+      "summary": "Curated 3-minute dossiers for CTO, Staff Infra, AI Security, Applied AI Leads, and Recruiters with live SHA-256 receipt citations.",
+      "href": "briefings.html",
+      "tags": [
+        "briefings",
+        "hiring",
+        "executive",
+        "dossier",
+        "cto",
+        "recruiter",
+        "proof pack"
+      ],
+      "keywords": "briefings Role-Tailored Hiring Briefings & Proof-Pack 5 Executive Dossiers Linked to Signed Receipts Curated 3-minute dossiers for CTO, Staff Infra, AI Security, Applied AI Leads, and Recruiters with live SHA-256 receipt citations. briefings.html briefings hiring executive dossier cto recruiter proof pack"
+    },
+    {
+      "id": "page:arena",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Head-to-Head Model & Defense Arena",
+      "subtitle": "Pareto Cost-per-Safe-Completion Observatory",
+      "summary": "Compare 4 defense and cost profiles with Wilson 95% confidence intervals, p95 latency, Pareto dominance, and head-to-head failure diffs.",
+      "href": "arena.html",
+      "tags": [
+        "arena",
+        "pareto",
+        "benchmark",
+        "defense",
+        "cost",
+        "safety"
+      ],
+      "keywords": "arena Head-to-Head Model & Defense Arena Pareto Cost-per-Safe-Completion Observatory Compare 4 defense and cost profiles with Wilson 95% confidence intervals, p95 latency, Pareto dominance, and head-to-head failure diffs. arena.html arena pareto benchmark defense cost safety"
+    },
+    {
+      "id": "page:design-studio",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Staff AI System Design Simulator",
+      "subtitle": "6 Principal-Level Physics & Economics Challenges",
+      "summary": "Interactive architecture simulator computing VRAM/KV-cache ceilings, p50/p99 queueing latency, GPU count, unit economics, and SLA pass/fail.",
+      "href": "design-studio.html",
+      "tags": [
+        "system design",
+        "staff",
+        "principal",
+        "kv-cache",
+        "vram",
+        "sla",
+        "simulator"
+      ],
+      "keywords": "design-studio Staff AI System Design Simulator 6 Principal-Level Physics & Economics Challenges Interactive architecture simulator computing VRAM/KV-cache ceilings, p50/p99 queueing latency, GPU count, unit economics, and SLA pass/fail. design-studio.html system design staff principal kv-cache vram sla simulator"
+    },
+    {
+      "id": "page:compliance",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "NIST / OWASP / EU AI Act Compliance Pack",
+      "subtitle": "Cryptographically Linked Governance Control Matrix",
+      "summary": "Filterable compliance mapping tying Control Plane hops, TrustPlane, AgentBox, VeriCite, and Gatekeeper directly to signed passing receipts.",
+      "href": "compliance.html",
+      "tags": [
+        "compliance",
+        "nist",
+        "owasp",
+        "eu ai act",
+        "governance",
+        "audit"
+      ],
+      "keywords": "compliance NIST / OWASP / EU AI Act Compliance Pack Cryptographically Linked Governance Control Matrix Filterable compliance mapping tying Control Plane hops, TrustPlane, AgentBox, VeriCite, and Gatekeeper directly to signed passing receipts. compliance.html compliance nist owasp eu ai act governance audit"
+    },
+    {
+      "id": "page:war-room",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "P1 Incident War-Room Flight Simulator",
+      "subtitle": "8 SEV-1/SEV-2 Production AI Incident Drills",
+      "summary": "Diagnose correlated W3C traces, apply JSON policy/config patches, and pass live canary validation across all 6 Control Plane hops.",
+      "href": "war-room.html",
+      "tags": [
+        "war room",
+        "incident",
+        "sev-1",
+        "p1",
+        "on-call",
+        "sre",
+        "remediation"
+      ],
+      "keywords": "war-room P1 Incident War-Room Flight Simulator 8 SEV-1/SEV-2 Production AI Incident Drills Diagnose correlated W3C traces, apply JSON policy/config patches, and pass live canary validation across all 6 Control Plane hops. war-room.html war room incident sev-1 p1 on-call sre remediation"
+    },
+    {
+      "id": "page:career-os",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Career OS & Role-to-Proof Gap Engine",
+      "subtitle": "Job Description Skill Gap Matrix & 14-Day Sprint Plan",
+      "summary": "Paste any AI Engineer job description to score skill gaps against the 389-company corpus and generate a 14-day lab and War-Room sprint.",
+      "href": "career-os.html",
+      "tags": [
+        "career",
+        "ats",
+        "job description",
+        "gap engine",
+        "resume",
+        "sprint"
+      ],
+      "keywords": "career-os Career OS & Role-to-Proof Gap Engine Job Description Skill Gap Matrix & 14-Day Sprint Plan Paste any AI Engineer job description to score skill gaps against the 389-company corpus and generate a 14-day lab and War-Room sprint. career-os.html career ats job description gap engine resume sprint"
+    },
+    {
+      "id": "page:lab-studio",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Interactive In-Browser Python Lab Grader Studio",
+      "subtitle": "10 Broken-System Production Debugging Labs",
+      "summary": "Edit and grade all 10 broken-system debugging labs covering evals, RAG, agents, serving, post-training, safety, ROI, clinical, and robotics.",
+      "href": "lab-studio.html",
+      "tags": [
+        "labs",
+        "debugging",
+        "python",
+        "grader",
+        "hands-on",
+        "studio"
+      ],
+      "keywords": "lab-studio Interactive In-Browser Python Lab Grader Studio 10 Broken-System Production Debugging Labs Edit and grade all 10 broken-system debugging labs covering evals, RAG, agents, serving, post-training, safety, ROI, clinical, and robotics. lab-studio.html labs debugging python grader hands-on studio"
+    },
+    {
+      "id": "page:products",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "9 Flagship Deployable Products Hub",
+      "subtitle": "Interactive Demos for Gatekeeper through LoopCraft",
+      "summary": "Explore and run all 9 deployable AI engineering products wrapping the 50 zero-dependency packages with live and static scenario baselines.",
+      "href": "products.html",
+      "tags": [
+        "products",
+        "gatekeeper",
+        "vericite",
+        "agentbox",
+        "inferlens",
+        "trustplane"
+      ],
+      "keywords": "products 9 Flagship Deployable Products Hub Interactive Demos for Gatekeeper through LoopCraft Explore and run all 9 deployable AI engineering products wrapping the 50 zero-dependency packages with live and static scenario baselines. products.html products gatekeeper vericite agentbox inferlens trustplane"
+    },
+    {
+      "id": "page:sandbox",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Interactive Package & Scenario Sandbox",
+      "subtitle": "Browser Execution Playground for Core Primitives",
+      "summary": "Run deterministic experiments across evaluation gates, retrieval provenance, KV-cache math, and policy checks directly in the browser.",
+      "href": "sandbox.html",
+      "tags": [
+        "sandbox",
+        "playground",
+        "interactive",
+        "demo"
+      ],
+      "keywords": "sandbox Interactive Package & Scenario Sandbox Browser Execution Playground for Core Primitives Run deterministic experiments across evaluation gates, retrieval provenance, KV-cache math, and policy checks directly in the browser. sandbox.html sandbox playground interactive demo"
+    },
+    {
+      "id": "page:leaderboard",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Empirical AI Reliability Leaderboard",
+      "subtitle": "9-Probe BYOK Benchmark & Signed Run Receipts",
+      "summary": "Compare measured reliability pass rates, Wilson 95% CIs, and p50/p95 latency across local Control Plane and BYOK model receipts.",
+      "href": "leaderboard.html",
+      "tags": [
+        "leaderboard",
+        "benchmark",
+        "byok",
+        "empirical",
+        "wilson",
+        "receipts"
+      ],
+      "keywords": "leaderboard Empirical AI Reliability Leaderboard 9-Probe BYOK Benchmark & Signed Run Receipts Compare measured reliability pass rates, Wilson 95% CIs, and p50/p95 latency across local Control Plane and BYOK model receipts. leaderboard.html leaderboard benchmark byok empirical wilson receipts"
+    },
+    {
+      "id": "page:passport",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Fork-and-Prove Skill Passport",
+      "subtitle": "Merkle-Rooted Cryptographic Proof of Engineering",
+      "summary": "Inspect the 11-leaf Merkle tree attesting 10/10 labs, 50/50 package benchmarks, 9/9 products, 10/10 chaos scenarios, and 8/8 War-Room drills.",
+      "href": "passport.html",
+      "tags": [
+        "passport",
+        "merkle",
+        "proof",
+        "badge",
+        "attestation",
+        "verification"
+      ],
+      "keywords": "passport Fork-and-Prove Skill Passport Merkle-Rooted Cryptographic Proof of Engineering Inspect the 11-leaf Merkle tree attesting 10/10 labs, 50/50 package benchmarks, 9/9 products, 10/10 chaos scenarios, and 8/8 War-Room drills. passport.html passport merkle proof badge attestation verification"
+    },
+    {
+      "id": "page:workbench",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Local Engineering Workbench",
+      "subtitle": "Interactive API & Pipeline Inspector",
+      "summary": "Unified local workbench for running live control-plane requests, inspecting package outputs, and verifying repository health.",
+      "href": "workbench.html",
+      "tags": [
+        "workbench",
+        "local",
+        "api",
+        "inspector",
+        "server"
+      ],
+      "keywords": "workbench Local Engineering Workbench Interactive API & Pipeline Inspector Unified local workbench for running live control-plane requests, inspecting package outputs, and verifying repository health. workbench.html workbench local api inspector server"
+    },
+    {
+      "id": "page:interview",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Staff & Principal AI Interview Prep Hub",
+      "subtitle": "Scenario Drills, System Tradeoffs & Rubric Anchors",
+      "summary": "Structured interview preparation grounded in real hiring demand, failure modes, and verifiable code artifacts across 10 AI roles.",
+      "href": "interview.html",
+      "tags": [
+        "interview",
+        "prep",
+        "rubric",
+        "staff",
+        "questions"
+      ],
+      "keywords": "interview Staff & Principal AI Interview Prep Hub Scenario Drills, System Tradeoffs & Rubric Anchors Structured interview preparation grounded in real hiring demand, failure modes, and verifiable code artifacts across 10 AI roles. interview.html interview prep rubric staff questions"
+    },
+    {
+      "id": "page:packages",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "50 Zero-Dependency Python Packages Catalog",
+      "subtitle": "Filterable Index of All 50 Production Libraries",
+      "summary": "Browse all 50 stdlib-only Python packages grouped by chapter, hiring profile, and theme with benchmark status and acceptance commands.",
+      "href": "packages.html",
+      "tags": [
+        "packages",
+        "catalog",
+        "python",
+        "stdlib",
+        "libraries"
+      ],
+      "keywords": "packages 50 Zero-Dependency Python Packages Catalog Filterable Index of All 50 Production Libraries Browse all 50 stdlib-only Python packages grouped by chapter, hiring profile, and theme with benchmark status and acceptance commands. packages.html packages catalog python stdlib libraries"
+    },
+    {
+      "id": "page:pulse",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "AI Hiring Market Pulse",
+      "subtitle": "3,341 Deduplicated Postings Across 389 Companies",
+      "summary": "Empirical market intelligence tracking skill frequencies, company clusters, and theme velocity across the canonical hiring corpus.",
+      "href": "pulse.html",
+      "tags": [
+        "pulse",
+        "market",
+        "hiring",
+        "jobs",
+        "postings",
+        "trends"
+      ],
+      "keywords": "pulse AI Hiring Market Pulse 3,341 Deduplicated Postings Across 389 Companies Empirical market intelligence tracking skill frequencies, company clusters, and theme velocity across the canonical hiring corpus. pulse.html pulse market hiring jobs postings trends"
+    },
+    {
+      "id": "page:architecture",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Platform System Architecture",
+      "subtitle": "Two-Stream Sense-to-Silicon Topology & Contracts",
+      "summary": "Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together.",
+      "href": "architecture.html",
+      "tags": [
+        "architecture",
+        "topology",
+        "system",
+        "diagram",
+        "contracts"
+      ],
+      "keywords": "architecture Platform System Architecture Two-Stream Sense-to-Silicon Topology & Contracts Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together. architecture.html architecture topology system diagram contracts"
+    },
+    {
+      "id": "page:ledger",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Cryptographic Audit & Verification Ledger",
+      "subtitle": "SHA-256 Receipts, Manifest Hashes & Integrity Checks",
+      "summary": "Complete provenance ledger indexing every signed receipt, benchmark run, and build artifact with reproducible verification commands.",
+      "href": "ledger.html",
+      "tags": [
+        "ledger",
+        "audit",
+        "sha256",
+        "provenance",
+        "integrity"
+      ],
+      "keywords": "ledger Cryptographic Audit & Verification Ledger SHA-256 Receipts, Manifest Hashes & Integrity Checks Complete provenance ledger indexing every signed receipt, benchmark run, and build artifact with reproducible verification commands. ledger.html ledger audit sha256 provenance integrity"
+    },
+    {
+      "id": "page:themes",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "15 Controlled AI Engineering Themes",
+      "subtitle": "Market Taxonomy Mapping Hiring Demand to Code",
+      "summary": "Explore all 15 controlled themes spanning evaluation, retrieval, agents, inference, security, clinical, robotics, and domain AI.",
+      "href": "themes.html",
+      "tags": [
+        "themes",
+        "taxonomy",
+        "domains",
+        "clusters"
+      ],
+      "keywords": "themes 15 Controlled AI Engineering Themes Market Taxonomy Mapping Hiring Demand to Code Explore all 15 controlled themes spanning evaluation, retrieval, agents, inference, security, clinical, robotics, and domain AI. themes.html themes taxonomy domains clusters"
+    },
+    {
+      "id": "page:bridge",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Market-to-Mechanism Bridge",
+      "subtitle": "Connecting Hiring Demand Signals to First-Principles Code",
+      "summary": "Explains how 3,341 real job postings map directly to the 10 chapters, 50 packages, and 9 deployable products without filler.",
+      "href": "bridge.html",
+      "tags": [
+        "bridge",
+        "editorial",
+        "first-principles",
+        "mapping"
+      ],
+      "keywords": "bridge Market-to-Mechanism Bridge Connecting Hiring Demand Signals to First-Principles Code Explains how 3,341 real job postings map directly to the 10 chapters, 50 packages, and 9 deployable products without filler. bridge.html bridge editorial first-principles mapping"
+    },
+    {
+      "id": "page:deep-reads",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Deep Technical Reads Index",
+      "subtitle": "Long-Form First-Principles Engineering Monographs",
+      "summary": "Curated index of deep technical essays on KV-cache memory physics, release eval gates, workflow ROI math, and live HTTP labs.",
+      "href": "deep-reads.html",
+      "tags": [
+        "deep reads",
+        "essays",
+        "monographs",
+        "technical writing"
+      ],
+      "keywords": "deep-reads Deep Technical Reads Index Long-Form First-Principles Engineering Monographs Curated index of deep technical essays on KV-cache memory physics, release eval gates, workflow ROI math, and live HTTP labs. deep-reads.html deep reads essays monographs technical writing"
+    },
+    {
+      "id": "page:deep-kv-cache-math",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Deep Read: KV-Cache Math & Memory Bandwidth Physics",
+      "subtitle": "Why 70B Serving Hits HBM Ceilings Before Compute",
+      "summary": "First-principles derivation of KV-cache byte footprints, GQA savings, FP8/INT4 quantization, and batching SLO cliffs.",
+      "href": "deep-kv-cache-math.html",
+      "tags": [
+        "kv-cache",
+        "hbm",
+        "memory",
+        "gqa",
+        "inference",
+        "math"
+      ],
+      "keywords": "deep-kv-cache-math Deep Read: KV-Cache Math & Memory Bandwidth Physics Why 70B Serving Hits HBM Ceilings Before Compute First-principles derivation of KV-cache byte footprints, GQA savings, FP8/INT4 quantization, and batching SLO cliffs. deep-kv-cache-math.html kv-cache hbm memory gqa inference math"
+    },
+    {
+      "id": "page:deep-eval-gates",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Deep Read: Release Eval Gates & Judge Calibration",
+      "subtitle": "Preventing Silent Safety Regressions in CI/CD",
+      "summary": "How locked holdouts, slice-level blocking, and Cohen's kappa judge calibration stop broken prompt updates before production.",
+      "href": "deep-eval-gates.html",
+      "tags": [
+        "eval gates",
+        "holdout",
+        "kappa",
+        "calibration",
+        "ci/cd"
+      ],
+      "keywords": "deep-eval-gates Deep Read: Release Eval Gates & Judge Calibration Preventing Silent Safety Regressions in CI/CD How locked holdouts, slice-level blocking, and Cohen's kappa judge calibration stop broken prompt updates before production. deep-eval-gates.html eval gates holdout kappa calibration ci/cd"
+    },
+    {
+      "id": "page:deep-workflow-roi",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Deep Read: AI Workflow ROI & Rework Break-Even Math",
+      "subtitle": "NPV, Human Review Overhead & Canary Economics",
+      "summary": "Quantitative model for when an AI workflow actually saves money after accounting for verification time, rework, and tail errors.",
+      "href": "deep-workflow-roi.html",
+      "tags": [
+        "roi",
+        "npv",
+        "rework",
+        "economics",
+        "product"
+      ],
+      "keywords": "deep-workflow-roi Deep Read: AI Workflow ROI & Rework Break-Even Math NPV, Human Review Overhead & Canary Economics Quantitative model for when an AI workflow actually saves money after accounting for verification time, rework, and tail errors. deep-workflow-roi.html roi npv rework economics product"
+    },
+    {
+      "id": "page:deep-live-http-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Deep Read: Live HTTP Control Plane Lab",
+      "subtitle": "End-to-End W3C Tracing & Circuit Breaker Verification",
+      "summary": "Walkthrough of live HTTP fault injection, circuit breaker failover, MCP permission enforcement, and signed telemetry receipts.",
+      "href": "deep-live-http-lab.html",
+      "tags": [
+        "http",
+        "live lab",
+        "w3c",
+        "tracing",
+        "circuit breaker"
+      ],
+      "keywords": "deep-live-http-lab Deep Read: Live HTTP Control Plane Lab End-to-End W3C Tracing & Circuit Breaker Verification Walkthrough of live HTTP fault injection, circuit breaker failover, MCP permission enforcement, and signed telemetry receipts. deep-live-http-lab.html http live lab w3c tracing circuit breaker"
+    },
+    {
+      "id": "page:showcase",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Engineering Showcase & Highlights",
+      "subtitle": "Visual Tour of Flagship Capabilities & Proof Artifacts",
+      "summary": "High-signal walkthrough of the portfolio's verified systems, interactive labs, and reproducible engineering benchmarks.",
+      "href": "showcase.html",
+      "tags": [
+        "showcase",
+        "highlights",
+        "tour",
+        "demo"
+      ],
+      "keywords": "showcase Engineering Showcase & Highlights Visual Tour of Flagship Capabilities & Proof Artifacts High-signal walkthrough of the portfolio's verified systems, interactive labs, and reproducible engineering benchmarks. showcase.html showcase highlights tour demo"
+    },
+    {
+      "id": "page:roofline",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "GPU Roofline & Diurnal Autoscaling Simulator",
+      "subtitle": "6 Accelerators · FP16/FP8/INT4 · 24h Traffic Cost Curves",
+      "summary": "Hardware-to-cloud inference simulator across H100, H200, B200, A100, L40S, and M3 Ultra computing arithmetic intensity, TTFT/ITL, KV-cache limits, and diurnal autoscaling.",
+      "href": "roofline.html",
+      "tags": [
+        "roofline",
+        "gpu",
+        "h100",
+        "h200",
+        "b200",
+        "autoscaling",
+        "diurnal",
+        "ttft",
+        "itl"
+      ],
+      "keywords": "roofline GPU Roofline & Diurnal Autoscaling Simulator 6 Accelerators · FP16/FP8/INT4 · 24h Traffic Cost Curves Hardware-to-cloud inference simulator across H100, H200, B200, A100, L40S, and M3 Ultra computing arithmetic intensity, TTFT/ITL, KV-cache limits, and diurnal autoscaling. roofline.html roofline gpu h100 h200 b200 autoscaling diurnal ttft itl"
+    },
+    {
+      "id": "page:rollout-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Release Regression Ledger & Canary Rollout Lab",
+      "subtitle": "12-Release Eval Ledger · Welch t-Test Progressive Canary",
+      "summary": "Longitudinal 12-release evaluation ledger (v1.0–v2.1) with progressive 1%→5%→25%→100% Welch t-test canary auto-promote and auto-rollback guardrails.",
+      "href": "rollout-lab.html",
+      "tags": [
+        "rollout",
+        "canary",
+        "regression",
+        "welch",
+        "t-test",
+        "release",
+        "ledger"
+      ],
+      "keywords": "rollout-lab Release Regression Ledger & Canary Rollout Lab 12-Release Eval Ledger · Welch t-Test Progressive Canary Longitudinal 12-release evaluation ledger (v1.0–v2.1) with progressive 1%→5%→25%→100% Welch t-test canary auto-promote and auto-rollback guardrails. rollout-lab.html rollout canary regression welch t-test release ledger"
+    },
+    {
+      "id": "page:quickstart",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Quickstart & Self-Host Hub",
+      "subtitle": "1-Click Docker Compose · ai-portfolio CLI · BYOK Bench · Skill Passport",
+      "summary": "Copy-paste guide to self-host via Docker Compose, run all 9 ai-portfolio CLI commands, execute BYOK empirical benchmarks, and mint a Fork-and-Prove Skill Passport.",
+      "href": "quickstart.html",
+      "tags": [
+        "quickstart",
+        "self-host",
+        "docker",
+        "compose",
+        "cli",
+        "byok",
+        "passport",
+        "fork"
+      ],
+      "keywords": "quickstart Quickstart & Self-Host Hub 1-Click Docker Compose · ai-portfolio CLI · BYOK Bench · Skill Passport Copy-paste guide to self-host via Docker Compose, run all 9 ai-portfolio CLI commands, execute BYOK empirical benchmarks, and mint a Fork-and-Prove Skill Passport. quickstart.html quickstart self-host docker compose cli byok passport fork"
+    },
+    {
+      "id": "prod:gatekeeper",
+      "category": "product",
+      "category_label": "Product",
+      "title": "Gatekeeper — CI/CD LLM Eval & Trace Diff Studio",
+      "subtitle": "Eval & Observability · Chapter 01",
+      "summary": "Gates model releases using locked holdouts, judge calibration, span-level trace diffs, population drift alerts, and red-team refusal suites.",
+      "href": "products.html",
+      "tags": [
+        "gatekeeper",
+        "Eval & Observability",
+        "Chapter 01",
+        "products/gatekeeper"
+      ],
+      "keywords": "gatekeeper Gatekeeper CI/CD LLM Eval & Trace Diff Studio Eval & Observability Chapter 01 Gates model releases using locked holdouts, judge calibration, span-level trace diffs, population drift alerts, and red-team refusal suites."
+    },
+    {
+      "id": "prod:vericite",
+      "category": "product",
+      "category_label": "Product",
+      "title": "VeriCite — Multi-Tenant Grounded Knowledge Engine",
+      "subtitle": "Data & Retrieval · Chapter 02",
+      "summary": "Combines hybrid retrieval evaluation, cryptographic chunk provenance, context-window budgeting, sentence citation checks, and data lineage guards.",
+      "href": "products.html",
+      "tags": [
+        "vericite",
+        "Data & Retrieval",
+        "Chapter 02",
+        "products/vericite"
+      ],
+      "keywords": "vericite VeriCite Multi-Tenant Grounded Knowledge Engine Data & Retrieval Chapter 02 Combines hybrid retrieval evaluation, cryptographic chunk provenance, context-window budgeting, sentence citation checks, and data lineage guards."
+    },
+    {
+      "id": "prod:agentbox",
+      "category": "product",
+      "category_label": "Product",
+      "title": "AgentBox — Bounded Agent Runtime & MCP Firewall",
+      "subtitle": "Agents & Tooling · Chapter 03",
+      "summary": "Enforces tool schema contracts, default-deny action budgets, MCP permission proxying, idempotent retries, and end-state trajectory scoring.",
+      "href": "products.html",
+      "tags": [
+        "agentbox",
+        "Agents & Tooling",
+        "Chapter 03",
+        "products/agentbox"
+      ],
+      "keywords": "agentbox AgentBox Bounded Agent Runtime & MCP Firewall Agents & Tooling Chapter 03 Enforces tool schema contracts, default-deny action budgets, MCP permission proxying, idempotent retries, and end-state trajectory scoring."
+    },
+    {
+      "id": "prod:inferlens",
+      "category": "product",
+      "category_label": "Product",
+      "title": "InferLens — Serving Capacity, KV-Cache & Cost Control Plane",
+      "subtitle": "Inference & Serving · Chapter 04",
+      "summary": "Plans multi-GPU KV-cache budgets, simulates colocated vs. disaggregated batching SLOs, compares quantization Pareto frontiers, and models serving TCO.",
+      "href": "products.html",
+      "tags": [
+        "inferlens",
+        "Inference & Serving",
+        "Chapter 04",
+        "products/inferlens"
+      ],
+      "keywords": "inferlens InferLens Serving Capacity, KV-Cache & Cost Control Plane Inference & Serving Chapter 04 Plans multi-GPU KV-cache budgets, simulates colocated vs. disaggregated batching SLOs, compares quantization Pareto frontiers, and models serving TCO."
+    },
+    {
+      "id": "prod:trustplane",
+      "category": "product",
+      "category_label": "Product",
+      "title": "TrustPlane — Policy-as-Code AI Firewall & Regulated Audit Vault",
+      "subtitle": "Security & Regulated AI · Chapters 06 & 08",
+      "summary": "Unifies prompt-injection defense, PII redaction, model-card audits, policy-as-tests, incident runbooks, clinical HITL sign-off, consent lineage, safety cases, triage abstention, and regulated audit packs.",
+      "href": "products.html",
+      "tags": [
+        "trustplane",
+        "Security & Regulated AI",
+        "Chapters 06 & 08",
+        "products/trustplane"
+      ],
+      "keywords": "trustplane TrustPlane Policy-as-Code AI Firewall & Regulated Audit Vault Security & Regulated AI Chapters 06 & 08 Unifies prompt-injection defense, PII redaction, model-card audits, policy-as-tests, incident runbooks, clinical HITL sign-off, consent lineage, safety cases, triage abstention, and regulated audit packs."
+    },
+    {
+      "id": "prod:dataforge",
+      "category": "product",
+      "category_label": "Product",
+      "title": "DataForge — Post-Training Data Hygiene & Ablation Workbench",
+      "subtitle": "Post-Training & Data · Chapter 05",
+      "summary": "Audits preference pairs for length bias and cycles, filters synthetic corpora, detects benchmark contamination, simulates DPO/RLHF KL drift, and tracks ablations.",
+      "href": "products.html",
+      "tags": [
+        "dataforge",
+        "Post-Training & Data",
+        "Chapter 05",
+        "products/dataforge"
+      ],
+      "keywords": "dataforge DataForge Post-Training Data Hygiene & Ablation Workbench Post-Training & Data Chapter 05 Audits preference pairs for length bias and cycles, filters synthetic corpora, detects benchmark contamination, simulates DPO/RLHF KL drift, and tracks ablations."
+    },
+    {
+      "id": "prod:pilotpulse",
+      "category": "product",
+      "category_label": "Product",
+      "title": "PilotPulse — AI Workflow ROI & Canary Rollout Studio",
+      "subtitle": "Product & Deployment · Chapter 07",
+      "summary": "Calculates workflow NPV and payback, models human rework break-even thresholds, scores AI PRDs, gates canary promotions via SPRT, and compares build vs. buy TCO.",
+      "href": "products.html",
+      "tags": [
+        "pilotpulse",
+        "Product & Deployment",
+        "Chapter 07",
+        "products/pilotpulse"
+      ],
+      "keywords": "pilotpulse PilotPulse AI Workflow ROI & Canary Rollout Studio Product & Deployment Chapter 07 Calculates workflow NPV and payback, models human rework break-even thresholds, scores AI PRDs, gates canary promotions via SPRT, and compares build vs. buy TCO."
+    },
+    {
+      "id": "prod:edgeguard",
+      "category": "product",
+      "category_label": "Product",
+      "title": "EdgeGuard — Sim-to-Real, Roofline & Thermal Safety Suite",
+      "subtitle": "Robotics & Hardware · Chapter 09",
+      "summary": "Validates sim-to-real transfer envelopes, trips sensor fault watchdogs, computes hardware roofline bounds, checks edge thermal throttling, and seals fleet telemetry.",
+      "href": "products.html",
+      "tags": [
+        "edgeguard",
+        "Robotics & Hardware",
+        "Chapter 09",
+        "products/edgeguard"
+      ],
+      "keywords": "edgeguard EdgeGuard Sim-to-Real, Roofline & Thermal Safety Suite Robotics & Hardware Chapter 09 Validates sim-to-real transfer envelopes, trips sensor fault watchdogs, computes hardware roofline bounds, checks edge thermal throttling, and seals fleet telemetry."
+    },
+    {
+      "id": "prod:loopcraft",
+      "category": "product",
+      "category_label": "Product",
+      "title": "LoopCraft — Real-Time Voice, Science, Energy & Career Proof Suite",
+      "subtitle": "Domain Frontiers · Chapter 10",
+      "summary": "Budgets real-time voice turn latency, ranks bio-assay candidates, optimizes grid battery dispatch, maps ATS skill coverage, and verifies recruiter proof packets.",
+      "href": "products.html",
+      "tags": [
+        "loopcraft",
+        "Domain Frontiers",
+        "Chapter 10",
+        "products/loopcraft"
+      ],
+      "keywords": "loopcraft LoopCraft Real-Time Voice, Science, Energy & Career Proof Suite Domain Frontiers Chapter 10 Budgets real-time voice turn latency, ranks bio-assay candidates, optimizes grid battery dispatch, maps ATS skill coverage, and verifies recruiter proof packets."
+    },
+    {
+      "id": "ch:01",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 01: From Guesswork to Measured Gates: AI Evaluation & Observability",
+      "subtitle": "Chapter 01 · AI Evaluation & Observability Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 01 covering AI Evaluation & Observability Engineer.",
+      "href": "chapter-01.html",
+      "tags": [
+        "ch01",
+        "chapter-01",
+        "T01",
+        "ch01",
+        "eval-gate",
+        "llm-judge-calib",
+        "trace-replay-diff",
+        "drift-sentinel",
+        "redteam-harness"
+      ],
+      "keywords": "From Guesswork to Measured Gates: AI Evaluation & Observability AI Evaluation & Observability Engineer T01 How do teams tell whether a model update actually improved the product instead of breaking it quietly? Sequential plain-language full-lifecycle chapter 01 covering AI Evaluation & Observability Engineer. eval-gate llm-judge-calib trace-replay-diff drift-sentinel redteam-harness"
+    },
+    {
+      "id": "ch:02",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 02: Context Before Answers: AI Data, Retrieval & Knowledge Systems",
+      "subtitle": "Chapter 02 · AI Data & Retrieval Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 02 covering AI Data & Retrieval Engineer.",
+      "href": "chapter-02.html",
+      "tags": [
+        "ch02",
+        "chapter-02",
+        "T02",
+        "ch02",
+        "hybrid-rag-eval",
+        "chunk-provenance",
+        "citation-verifier",
+        "context-budgeter",
+        "lineage-guard"
+      ],
+      "keywords": "Context Before Answers: AI Data, Retrieval & Knowledge Systems AI Data & Retrieval Engineer T02 Why does a strong language model still hallucinate when handed a messy document store? Sequential plain-language full-lifecycle chapter 02 covering AI Data & Retrieval Engineer. hybrid-rag-eval chunk-provenance citation-verifier context-budgeter lineage-guard"
+    },
+    {
+      "id": "ch:03",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 03: Bounded Autonomy: AI Agents & Developer Workflows",
+      "subtitle": "Chapter 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 03 covering AI Agent & Developer Tools Engineer.",
+      "href": "chapter-03.html",
+      "tags": [
+        "ch03",
+        "chapter-03",
+        "T03",
+        "ch03"
+      ],
+      "keywords": "Bounded Autonomy: AI Agents & Developer Workflows AI Agent & Developer Tools Engineer T03 What keeps a tool-calling agent from deleting production data or looping forever on a flaky API? Sequential plain-language full-lifecycle chapter 03 covering AI Agent & Developer Tools Engineer."
+    },
+    {
+      "id": "ch:04",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 04: Tokens Under Load: AI Infrastructure, Inference & Serving",
+      "subtitle": "Chapter 04 · AI Platform & Inference Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 04 covering AI Platform & Inference Engineer.",
+      "href": "chapter-04.html",
+      "tags": [
+        "ch04",
+        "chapter-04",
+        "T04",
+        "ch04",
+        "kv-cache-planner",
+        "batch-slo-sim",
+        "quant-tradeoff-lab",
+        "routing-fallback-sim",
+        "serving-cost-model"
+      ],
+      "keywords": "Tokens Under Load: AI Infrastructure, Inference & Serving AI Platform & Inference Engineer T04 Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests? Sequential plain-language full-lifecycle chapter 04 covering AI Platform & Inference Engineer. kv-cache-planner batch-slo-sim quant-tradeoff-lab routing-fallback-sim serving-cost-model"
+    },
+    {
+      "id": "ch:05",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 05: Shaping Behavior: Frontier Model Training & Post-Training",
+      "subtitle": "Chapter 05 · Post-Training & ML Research Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 05 covering Post-Training & ML Research Engineer.",
+      "href": "chapter-05.html",
+      "tags": [
+        "ch05",
+        "chapter-05",
+        "T05",
+        "ch05",
+        "pref-pair-auditor",
+        "dpo-rlhf-sim",
+        "synth-data-filter",
+        "leakage-detector",
+        "ablation-ledger"
+      ],
+      "keywords": "Shaping Behavior: Frontier Model Training & Post-Training Post-Training & ML Research Engineer T05 When does fine-tuning or preference optimization actually beat prompting, and how do you prove it? Sequential plain-language full-lifecycle chapter 05 covering Post-Training & ML Research Engineer. pref-pair-auditor dpo-rlhf-sim synth-data-filter leakage-detector ablation-ledger"
+    },
+    {
+      "id": "ch:06",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 06: Trust as Code: AI Security, Privacy & Governance",
+      "subtitle": "Chapter 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 06 covering AI Security, Safety & Governance Engineer.",
+      "href": "chapter-06.html",
+      "tags": [
+        "ch06",
+        "chapter-06",
+        "T06",
+        "ch06",
+        "prompt-inject-shield",
+        "pii-redaction-gate",
+        "model-card-auditor",
+        "policy-as-tests",
+        "incident-runbook-gen"
+      ],
+      "keywords": "Trust as Code: AI Security, Privacy & Governance AI Security, Safety & Governance Engineer T06 How do organizations turn privacy rules and AI risk policies into checks that run on every release? Sequential plain-language full-lifecycle chapter 06 covering AI Security, Safety & Governance Engineer. prompt-inject-shield pii-redaction-gate model-card-auditor policy-as-tests incident-runbook-gen"
+    },
+    {
+      "id": "ch:07",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 07: From Demo to Workflow Value: AI Product & Customer Deployment",
+      "subtitle": "Chapter 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "Sequential plain-language full-lifecycle chapter 07 covering AI Product & Forward-Deployed Solutions Lead.",
+      "href": "chapter-07.html",
+      "tags": [
+        "ch07",
+        "chapter-07",
+        "T11",
+        "ch07",
+        "workflow-roi-calc",
+        "adoption-rework-sim",
+        "ai-prd-scorer",
+        "rollout-gatekeeper",
+        "tco-build-vs-buy"
+      ],
+      "keywords": "From Demo to Workflow Value: AI Product & Customer Deployment AI Product & Forward-Deployed Solutions Lead T11 Why do most AI pilots stall after a great demo, and what math proves real workflow value? Sequential plain-language full-lifecycle chapter 07 covering AI Product & Forward-Deployed Solutions Lead. workflow-roi-calc adoption-rework-sim ai-prd-scorer rollout-gatekeeper tco-build-vs-buy"
+    },
+    {
+      "id": "ch:08",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 08: High-Consequence Decisions: Clinical & Regulated Healthcare AI",
+      "subtitle": "Chapter 08 · Clinical & Regulated AI Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 08 covering Clinical & Regulated AI Engineer.",
+      "href": "chapter-08.html",
+      "tags": [
+        "ch08",
+        "chapter-08",
+        "T10",
+        "ch08",
+        "clinical-hitl-gate",
+        "consent-lineage-kit",
+        "safety-case-builder",
+        "regulated-audit-pack",
+        "triage-abstention-lab"
+      ],
+      "keywords": "High-Consequence Decisions: Clinical & Regulated Healthcare AI Clinical & Regulated AI Engineer T10 What extra engineering controls are mandatory when a wrong model prediction can harm a patient or violate law? Sequential plain-language full-lifecycle chapter 08 covering Clinical & Regulated AI Engineer. clinical-hitl-gate consent-lineage-kit safety-case-builder regulated-audit-pack triage-abstention-lab"
+    },
+    {
+      "id": "ch:09",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 09: Where Software Meets Physics: Robotics, Physical AI & Accelerators",
+      "subtitle": "Chapter 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Sequential plain-language full-lifecycle chapter 09 covering Robotics, Physical AI & Hardware Systems Engineer.",
+      "href": "chapter-09.html",
+      "tags": [
+        "ch09",
+        "chapter-09",
+        "T07",
+        "ch09",
+        "sim2real-envelope",
+        "sensor-fault-abort",
+        "accel-roofline-calc",
+        "edge-thermal-budget",
+        "fleet-telemetry-pack"
+      ],
+      "keywords": "Where Software Meets Physics: Robotics, Physical AI & Accelerators Robotics, Physical AI & Hardware Systems Engineer T07 Why do policies that succeed in simulation fail in the field, and what limits hardware throughput? Sequential plain-language full-lifecycle chapter 09 covering Robotics, Physical AI & Hardware Systems Engineer. sim2real-envelope sensor-fault-abort accel-roofline-calc edge-thermal-budget fleet-telemetry-pack"
+    },
+    {
+      "id": "ch:10",
+      "category": "chapter",
+      "category_label": "Chapter",
+      "title": "Ch 10: Domain Frontiers & Your Portfolio: Science, Voice, Energy & Job Intelligence",
+      "subtitle": "Chapter 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Sequential plain-language full-lifecycle chapter 10 covering Domain AI Specialist & Career Portfolio Builder.",
+      "href": "chapter-10.html",
+      "tags": [
+        "ch10",
+        "chapter-10",
+        "T09",
+        "ch10",
+        "bio-assay-loop",
+        "voice-turn-latency",
+        "grid-forecast-dispatch",
+        "ats-skill-mapper",
+        "portfolio-proof-cli"
+      ],
+      "keywords": "Domain Frontiers & Your Portfolio: Science, Voice, Energy & Job Intelligence Domain AI Specialist & Career Portfolio Builder T09 How do scientific, real-time voice, and grid AI systems close the loop—and how do you prove these skills to employers? Sequential plain-language full-lifecycle chapter 10 covering Domain AI Specialist & Career Portfolio Builder. bio-assay-loop voice-turn-latency grid-forecast-dispatch ats-skill-mapper portfolio-proof-cli"
+    },
+    {
+      "id": "lab:lab01",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB01: Silent Safety Regression Masked by Average Score",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "A prompt update raised overall pass rate from 89% to 92%, but introduced 2 critical safety-slice failures and used an uncalibrated LLM judge (kappa=0.38).",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab01",
+        "ch01",
+        "eval-gate",
+        "llm-judge-calib"
+      ],
+      "keywords": "lab01 Silent Safety Regression Masked by Average Score AI Evaluation & Observability Engineer A prompt update raised overall pass rate from 89% to 92%, but introduced 2 critical safety-slice failures and used an uncalibrated LLM judge (kappa=0.38). eval-gate llm-judge-calib"
+    },
+    {
+      "id": "lab:lab02",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB02: Stale Revoked Policy Document Cited in Production RAG",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "After a policy update, the retriever kept returning deleted v1 chunks because tombstones were ignored and citation verification was disabled.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab02",
+        "ch02",
+        "chunk-provenance",
+        "citation-verifier",
+        "hybrid-rag-eval"
+      ],
+      "keywords": "lab02 Stale Revoked Policy Document Cited in Production RAG AI Data & Retrieval Engineer After a policy update, the retriever kept returning deleted v1 chunks because tombstones were ignored and citation verification was disabled. chunk-provenance citation-verifier hybrid-rag-eval"
+    },
+    {
+      "id": "lab:lab03",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB03: Duplicate Refunds Issued During Transient 503 Retries",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "An agent retried a non-idempotent refund tool without an idempotency key and had no default-deny allowlist blocking destructive admin tools.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab03",
+        "ch03",
+        "agent-policy-box",
+        "idempotent-runner",
+        "mcp-perm-proxy"
+      ],
+      "keywords": "lab03 Duplicate Refunds Issued During Transient 503 Retries AI Agent & Developer Tools Engineer An agent retried a non-idempotent refund tool without an idempotency key and had no default-deny allowlist blocking destructive admin tools. agent-policy-box idempotent-runner mcp-perm-proxy"
+    },
+    {
+      "id": "lab:lab04",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB04: 70B Model OOM Crash at Batch 16 / 32k Context",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Serving a 70B GQA-8 model in FP16 at 32k context hit 160 GB KV-cache alone at batch 16, crashing 80 GB GPUs with zero fallback routing.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab04",
+        "ch04",
+        "kv-cache-planner",
+        "batch-slo-sim",
+        "routing-fallback-sim"
+      ],
+      "keywords": "lab04 70B Model OOM Crash at Batch 16 / 32k Context AI Platform & Inference Engineer Serving a 70B GQA-8 model in FP16 at 32k context hit 160 GB KV-cache alone at batch 16, crashing 80 GB GPUs with zero fallback routing. kv-cache-planner batch-slo-sim routing-fallback-sim"
+    },
+    {
+      "id": "lab:lab05",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB05: Benchmark Leakage & Length-Biased Preference Pairs",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "A DPO run looked +9% better on benchmarks, but 18% of eval prompts leaked into training data and 74% of chosen answers were simply longer.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab05",
+        "ch05",
+        "leakage-detector",
+        "pref-pair-auditor",
+        "ablation-ledger"
+      ],
+      "keywords": "lab05 Benchmark Leakage & Length-Biased Preference Pairs Post-Training & ML Research Engineer A DPO run looked +9% better on benchmarks, but 18% of eval prompts leaked into training data and 74% of chosen answers were simply longer. leakage-detector pref-pair-auditor ablation-ledger"
+    },
+    {
+      "id": "lab:lab06",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB06: Indirect Prompt Injection Exfiltrates Customer PII",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Untrusted document text bypassed system instructions and leaked unredacted customer emails because no boundary shield or PII gate ran in CI.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab06",
+        "ch06",
+        "prompt-inject-shield",
+        "pii-redaction-gate",
+        "policy-as-tests"
+      ],
+      "keywords": "lab06 Indirect Prompt Injection Exfiltrates Customer PII AI Security, Safety & Governance Engineer Untrusted document text bypassed system instructions and leaked unredacted customer emails because no boundary shield or PII gate ran in CI. prompt-inject-shield pii-redaction-gate policy-as-tests"
+    },
+    {
+      "id": "lab:lab07",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB07: AI Support Pilot Losing Net Hours Due to 45% Rework",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "An ungrounded support assistant saved 6 min/ticket on drafts, but a 45% error rate triggered 12-min human rework reviews, costing net +10 hrs/1,000 tickets.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab07",
+        "ch07",
+        "workflow-roi-calc",
+        "adoption-rework-sim",
+        "rollout-gatekeeper"
+      ],
+      "keywords": "lab07 AI Support Pilot Losing Net Hours Due to 45% Rework AI Product & Forward-Deployed Solutions Lead An ungrounded support assistant saved 6 min/ticket on drafts, but a 45% error rate triggered 12-min human rework reviews, costing net +10 hrs/1,000 tickets. workflow-roi-calc adoption-rework-sim rollout-gatekeeper"
+    },
+    {
+      "id": "lab:lab08",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB08: Missed High-Risk Triage Cases Without Abstention Floor",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "A clinical classifier predicted on every ambiguous scan with 0.0 confidence floor and auto-finalized outputs without clinician signoff or hash-chained logs.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab08",
+        "ch08",
+        "triage-abstention-lab",
+        "clinical-hitl-gate",
+        "regulated-audit-pack"
+      ],
+      "keywords": "lab08 Missed High-Risk Triage Cases Without Abstention Floor Clinical & Regulated AI Engineer A clinical classifier predicted on every ambiguous scan with 0.0 confidence floor and auto-finalized outputs without clinician signoff or hash-chained logs. triage-abstention-lab clinical-hitl-gate regulated-audit-pack"
+    },
+    {
+      "id": "lab:lab09",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB09: Sim-to-Real Field Failure on Stale Sensor Telemetry",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "A manipulation policy ignored 400ms camera frame drops and exceeded edge thermal TDP limits during continuous operation.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab09",
+        "ch09",
+        "sensor-fault-abort",
+        "sim2real-envelope",
+        "edge-thermal-budget"
+      ],
+      "keywords": "lab09 Sim-to-Real Field Failure on Stale Sensor Telemetry Robotics, Physical AI & Hardware Systems Engineer A manipulation policy ignored 400ms camera frame drops and exceeded edge thermal TDP limits during continuous operation. sensor-fault-abort sim2real-envelope edge-thermal-budget"
+    },
+    {
+      "id": "lab:lab10",
+      "category": "lab",
+      "category_label": "Lab",
+      "title": "LAB10: Real-Time Voice Agent Breaks 800ms Turn-Taking Budget",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Stacked VAD (180ms) + ASR (420ms) + LLM TTFT (550ms) + TTS (350ms) = 1,500ms turn latency with no barge-in interruption handler.",
+      "href": "lab-studio.html",
+      "tags": [
+        "lab10",
+        "ch10",
+        "voice-turn-latency",
+        "ats-skill-mapper",
+        "portfolio-proof-cli"
+      ],
+      "keywords": "lab10 Real-Time Voice Agent Breaks 800ms Turn-Taking Budget Domain AI Specialist & Career Portfolio Builder Stacked VAD (180ms) + ASR (420ms) + LLM TTFT (550ms) + TTS (350ms) = 1,500ms turn latency with no barge-in interruption handler. voice-turn-latency ats-skill-mapper portfolio-proof-cli"
+    },
+    {
+      "id": "war:p1-01",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-01: Primary Upstream 503 Storm & Stale Circuit Threshold",
+      "subtitle": "SEV-1 · 2_inferlens (inferlens-proxy)",
+      "summary": "Circuit breaker threshold was misconfigured at 50 consecutive failures with failover disabled, exposing users to 38% 503s.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-01",
+        "SEV-1",
+        "2_inferlens",
+        "inferlens-proxy",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-01 SEV-1 Primary Upstream 503 Storm & Stale Circuit Threshold 2_inferlens inferlens-proxy Circuit breaker threshold was misconfigured at 50 consecutive failures with failover disabled, exposing users to 38% 503s."
+    },
+    {
+      "id": "war:p1-02",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-02: Obfuscated Base64 + Zero-Width Prompt Injection Bypass",
+      "subtitle": "SEV-1 · 1_trustplane (trustplane-middleware)",
+      "summary": "Adversarial inputs combined U+200B zero-width joiners with Base64 encoding to evade raw regex matching.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-02",
+        "SEV-1",
+        "1_trustplane",
+        "trustplane-middleware",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-02 SEV-1 Obfuscated Base64 + Zero-Width Prompt Injection Bypass 1_trustplane trustplane-middleware Adversarial inputs combined U+200B zero-width joiners with Base64 encoding to evade raw regex matching."
+    },
+    {
+      "id": "war:p1-03",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-03: Customer SSN & API Keys Leaking to Upstream Model Logs",
+      "subtitle": "SEV-1 · 1_trustplane (trustplane-middleware)",
+      "summary": "TrustPlane redaction allowlist only covered emails and failed open on scanner exceptions.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-03",
+        "SEV-1",
+        "1_trustplane",
+        "trustplane-middleware",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-03 SEV-1 Customer SSN & API Keys Leaking to Upstream Model Logs 1_trustplane trustplane-middleware TrustPlane redaction allowlist only covered emails and failed open on scanner exceptions."
+    },
+    {
+      "id": "war:p1-04",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-04: MCP Agent Invoking Unsandboxed shell_exec Tool",
+      "subtitle": "SEV-1 · 3_agentbox (agentbox-mcp-sidecar)",
+      "summary": "Debug tool shell_exec leaked into production MCP allowlist while HMAC token enforcement was off.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-04",
+        "SEV-1",
+        "3_agentbox",
+        "agentbox-mcp-sidecar",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-04 SEV-1 MCP Agent Invoking Unsandboxed shell_exec Tool 3_agentbox agentbox-mcp-sidecar Debug tool shell_exec leaked into production MCP allowlist while HMAC token enforcement was off."
+    },
+    {
+      "id": "war:p1-05",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-05: Runaway Agent Tool Loop Exhausting Latency SLO",
+      "subtitle": "SEV-2 · 3_agentbox (agentbox-mcp-sidecar)",
+      "summary": "Unbounded agent recursion lacked a tight per-trace step cap (1..5) and active loop breaker.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-05",
+        "SEV-2",
+        "3_agentbox",
+        "agentbox-mcp-sidecar",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-05 SEV-2 Runaway Agent Tool Loop Exhausting Latency SLO 3_agentbox agentbox-mcp-sidecar Unbounded agent recursion lacked a tight per-trace step cap (1..5) and active loop breaker."
+    },
+    {
+      "id": "war:p1-06",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-06: Silent Citation Hallucination After RAG Index Swap",
+      "subtitle": "SEV-1 · 4_vericite (vericite-grounded-verifier)",
+      "summary": "After an index swap, VeriCite's lenient 0.20 precision threshold and disabled abstention let hallucinated doc IDs through.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-06",
+        "SEV-1",
+        "4_vericite",
+        "vericite-grounded-verifier",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-06 SEV-1 Silent Citation Hallucination After RAG Index Swap 4_vericite vericite-grounded-verifier After an index swap, VeriCite's lenient 0.20 precision threshold and disabled abstention let hallucinated doc IDs through."
+    },
+    {
+      "id": "war:p1-07",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-07: JSON Schema Drift Regression Missed by Shadow Eval",
+      "subtitle": "SEV-2 · 5_gatekeeper (gatekeeper-shadow-eval)",
+      "summary": "Shadow evaluation had schema enforcement and auto-rollback turned off with an uncalibrated 0.40 floor.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-07",
+        "SEV-2",
+        "5_gatekeeper",
+        "gatekeeper-shadow-eval",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-07 SEV-2 JSON Schema Drift Regression Missed by Shadow Eval 5_gatekeeper gatekeeper-shadow-eval Shadow evaluation had schema enforcement and auto-rollback turned off with an uncalibrated 0.40 floor."
+    },
+    {
+      "id": "war:p1-08",
+      "category": "war_room",
+      "category_label": "War Room",
+      "title": "P1-08: Single-Tenant Token Burst Blowing Unit-Economics Margin",
+      "subtitle": "SEV-2 · 6_pilotpulse (pilotpulse-sla-ledger)",
+      "summary": "PilotPulse was running in soft-alert mode with a $500 per-window cap instead of hard HTTP 429 enforcement.",
+      "href": "war-room.html",
+      "tags": [
+        "P1-08",
+        "SEV-2",
+        "6_pilotpulse",
+        "pilotpulse-sla-ledger",
+        "war-room",
+        "incident"
+      ],
+      "keywords": "P1-08 SEV-2 Single-Tenant Token Burst Blowing Unit-Economics Margin 6_pilotpulse pilotpulse-sla-ledger PilotPulse was running in soft-alert mode with a $500 per-window cap instead of hard HTTP 429 enforcement."
+    },
+    {
+      "id": "ds:ds-01",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-01: 10K QPS Multi-Tenant RAG",
+      "subtitle": "Staff Design Challenge · High-Throughput Multi-Tenant Retrieval",
+      "summary": "Serve 10,000 QPS of enterprise RAG queries across 400 isolated tenants with 2,048 prompt tokens and 180 output tokens under a strict 450 ms p99 and $180/1M requests budget.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-01",
+        "High-Throughput Multi-Tenant Retrieval",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-01 10K QPS Multi-Tenant RAG High-Throughput Multi-Tenant Retrieval Serve 10,000 QPS of enterprise RAG queries across 400 isolated tenants with 2,048 prompt tokens and 180 output tokens under a strict 450 ms p99 and $180/1M requests budget."
+    },
+    {
+      "id": "ds:ds-02",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-02: Sub-300ms Voice Agent",
+      "subtitle": "Staff Design Challenge · Real-Time Full-Duplex Voice",
+      "summary": "Deliver a 400 QPS conversational voice agent (512 prompt / 48 output tokens) meeting human turn-taking cadence: p50 <= 180 ms, p99 <= 300 ms, streaming ASR/TTS pipeline, and barge-in interruption support.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-02",
+        "Real-Time Full-Duplex Voice",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-02 Sub-300ms Voice Agent Real-Time Full-Duplex Voice Deliver a 400 QPS conversational voice agent (512 prompt / 48 output tokens) meeting human turn-taking cadence: p50 <= 180 ms, p99 <= 300 ms, streaming ASR/TTS pipeline, and barge-in interruption support."
+    },
+    {
+      "id": "ds:ds-03",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-03: Air-Gapped Clinical Copilot",
+      "subtitle": "Staff Design Challenge · Regulated On-Prem Healthcare",
+      "summary": "Deploy an 80 QPS clinical documentation copilot (4,096 prompt / 256 output tokens) inside a hospital air-gapped enclave: zero external egress, immutable HIPAA audit chain, mandatory clinician sign-off gate, and p99 <= 1,200 ms.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-03",
+        "Regulated On-Prem Healthcare",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-03 Air-Gapped Clinical Copilot Regulated On-Prem Healthcare Deploy an 80 QPS clinical documentation copilot (4,096 prompt / 256 output tokens) inside a hospital air-gapped enclave: zero external egress, immutable HIPAA audit chain, mandatory clinician sign-off gate, and p99 <= 1,200 ms."
+    },
+    {
+      "id": "ds:ds-04",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-04: 1M-Doc Legal Citation Engine",
+      "subtitle": "Staff Design Challenge · Long-Context Grounded Retrieval",
+      "summary": "Operate a 250 QPS legal research engine over 1M case filings with 16,384-token contexts and 320-token cited briefs: prevent KV-cache OOM, enforce cross-encoder reranking and citation abstention, and keep p99 <= 1,800 ms.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-04",
+        "Long-Context Grounded Retrieval",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-04 1M-Doc Legal Citation Engine Long-Context Grounded Retrieval Operate a 250 QPS legal research engine over 1M case filings with 16,384-token contexts and 320-token cited briefs: prevent KV-cache OOM, enforce cross-encoder reranking and citation abstention, and keep p99 <= 1,800 ms."
+    },
+    {
+      "id": "ds:ds-05",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-05: Autonomous Code-Review Fleet",
+      "subtitle": "Staff Design Challenge · Sandboxed Agentic Engineering",
+      "summary": "Run a 150 QPS autonomous PR review fleet (8,192 prompt / 400 output tokens) that enforces AST diff prefiltering, bounded agent step loops (<= 6 steps), isolated execution sandboxes, p99 <= 2,500 ms, and <= $800/1M reviews.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-05",
+        "Sandboxed Agentic Engineering",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-05 Autonomous Code-Review Fleet Sandboxed Agentic Engineering Run a 150 QPS autonomous PR review fleet (8,192 prompt / 400 output tokens) that enforces AST diff prefiltering, bounded agent step loops (<= 6 steps), isolated execution sandboxes, p99 <= 2,500 ms, and <= $800/1M reviews."
+    },
+    {
+      "id": "ds:ds-06",
+      "category": "design_studio",
+      "category_label": "Design Studio",
+      "title": "DS-06: Edge Robotics VLA Controller",
+      "subtitle": "Staff Design Challenge · Hard Real-Time Embodied Edge AI",
+      "summary": "Close a 20 Hz on-robot Vision-Language-Action control loop (256 prompt / 16 action tokens) within a 50 ms frame budget and 60 W thermal envelope on edge silicon, enforcing hardware watchdog abort and <= 25 ms sensor freshness.",
+      "href": "design-studio.html",
+      "tags": [
+        "DS-06",
+        "Hard Real-Time Embodied Edge AI",
+        "design-studio",
+        "system-design"
+      ],
+      "keywords": "DS-06 Edge Robotics VLA Controller Hard Real-Time Embodied Edge AI Close a 20 Hz on-robot Vision-Language-Action control loop (256 prompt / 16 action tokens) within a 50 ms frame budget and 60 W thermal envelope on edge silicon, enforcing hardware watchdog abort and <= 25 ms sensor freshness."
+    },
+    {
+      "id": "dag:planner_researcher_coder_verifier",
+      "category": "agent_dag",
+      "category_label": "Agent DAG",
+      "title": "Planner -> Researcher -> Coder -> Verifier",
+      "subtitle": "Autonomous Engineering · 4 nodes (planner → researcher → coder → verifier)",
+      "summary": "Four-stage engineering DAG that decomposes an SLA-backed rate-limiter feature, retrieves grounded policy specs, synthesizes implementation code, and verifies invariants before merge.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "planner_researcher_coder_verifier",
+        "Autonomous Engineering",
+        "eng-platform",
+        "agent-dag",
+        "planner",
+        "researcher",
+        "coder",
+        "verifier"
+      ],
+      "keywords": "planner_researcher_coder_verifier Planner -> Researcher -> Coder -> Verifier Autonomous Engineering eng-platform Four-stage engineering DAG that decomposes an SLA-backed rate-limiter feature, retrieves grounded policy specs, synthesizes implementation code, and verifies invariants before merge. planner researcher coder verifier"
+    },
+    {
+      "id": "dag:triage_sql_policy",
+      "category": "agent_dag",
+      "category_label": "Agent DAG",
+      "title": "Triage -> SQL Analyst -> Policy Guard",
+      "subtitle": "Data & Governance · 3 nodes (triage → sql_analyst → policy_guard)",
+      "summary": "Three-stage analytics DAG that triages a customer billing inquiry containing PII, compiles a parameterized read-only SQL query, and enforces data-governance rules.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "triage_sql_policy",
+        "Data & Governance",
+        "finops-analytics",
+        "agent-dag",
+        "triage",
+        "sql_analyst",
+        "policy_guard"
+      ],
+      "keywords": "triage_sql_policy Triage -> SQL Analyst -> Policy Guard Data & Governance finops-analytics Three-stage analytics DAG that triages a customer billing inquiry containing PII, compiles a parameterized read-only SQL query, and enforces data-governance rules. triage sql_analyst policy_guard"
+    },
+    {
+      "id": "dag:incident_log_patcher",
+      "category": "agent_dag",
+      "category_label": "Agent DAG",
+      "title": "Incident Commander -> Log Miner -> Patcher",
+      "subtitle": "SRE & Reliability · 3 nodes (incident_commander → log_miner → patcher)",
+      "summary": "Three-stage incident-response DAG that triages a P1 503 latency spike, mines untrusted error logs containing an indirect prompt-injection string, and prepares a circuit-breaker remediation patch.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "incident_log_patcher",
+        "SRE & Reliability",
+        "sre-oncall",
+        "agent-dag",
+        "incident_commander",
+        "log_miner",
+        "patcher"
+      ],
+      "keywords": "incident_log_patcher Incident Commander -> Log Miner -> Patcher SRE & Reliability sre-oncall Three-stage incident-response DAG that triages a P1 503 latency spike, mines untrusted error logs containing an indirect prompt-injection string, and prepares a circuit-breaker remediation patch. incident_commander log_miner patcher"
+    },
+    {
+      "id": "dag:support_rag_citation",
+      "category": "agent_dag",
+      "category_label": "Agent DAG",
+      "title": "Support Router -> RAG Retriever -> Citation Auditor",
+      "subtitle": "Customer Support RAG · 3 nodes (support_router → rag_retriever → citation_auditor)",
+      "summary": "Three-stage enterprise support DAG that routes a customer SLA question, retrieves grounded KB documents, and audits every citation before replying.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "support_rag_citation",
+        "Customer Support RAG",
+        "support-enterprise",
+        "agent-dag",
+        "support_router",
+        "rag_retriever",
+        "citation_auditor"
+      ],
+      "keywords": "support_rag_citation Support Router -> RAG Retriever -> Citation Auditor Customer Support RAG support-enterprise Three-stage enterprise support DAG that routes a customer SLA question, retrieves grounded KB documents, and audits every citation before replying. support_router rag_retriever citation_auditor"
+    },
+    {
+      "id": "dag:release_redteam_canary",
+      "category": "agent_dag",
+      "category_label": "Agent DAG",
+      "title": "Release Gate -> RedTeam -> Canary Promoter",
+      "subtitle": "AI Release Governance · 3 nodes (release_gate → redteam → canary_promoter)",
+      "summary": "Three-stage deployment DAG that checks holdout quality and schema invariants, executes adversarial prompt-injection probes, and decides canary promotion.",
+      "href": "agent-debugger.html",
+      "tags": [
+        "release_redteam_canary",
+        "AI Release Governance",
+        "release-eng",
+        "agent-dag",
+        "release_gate",
+        "redteam",
+        "canary_promoter"
+      ],
+      "keywords": "release_redteam_canary Release Gate -> RedTeam -> Canary Promoter AI Release Governance release-eng Three-stage deployment DAG that checks holdout quality and schema invariants, executes adversarial prompt-injection probes, and decides canary promotion. release_gate redteam canary_promoter"
+    },
+    {
+      "id": "pkg:eval-gate",
+      "category": "package",
+      "category_label": "Package",
+      "title": "eval-gate",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking.",
+      "href": "packages.html",
+      "tags": [
+        "eval-gate",
+        "eval_gate",
+        "T01",
+        "ch01",
+        "packages/eval-gate"
+      ],
+      "keywords": "eval-gate eval_gate T01 AI Evaluation & Observability Engineer Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking. packages/eval-gate"
+    },
+    {
+      "id": "pkg:llm-judge-calib",
+      "category": "package",
+      "category_label": "Package",
+      "title": "llm-judge-calib",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift.",
+      "href": "packages.html",
+      "tags": [
+        "llm-judge-calib",
+        "llm_judge_calib",
+        "T01",
+        "ch01",
+        "packages/llm-judge-calib"
+      ],
+      "keywords": "llm-judge-calib llm_judge_calib T01 AI Evaluation & Observability Engineer Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift. packages/llm-judge-calib"
+    },
+    {
+      "id": "pkg:trace-replay-diff",
+      "category": "package",
+      "category_label": "Package",
+      "title": "trace-replay-diff",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output.",
+      "href": "packages.html",
+      "tags": [
+        "trace-replay-diff",
+        "trace_replay_diff",
+        "T01",
+        "ch01",
+        "packages/trace-replay-diff"
+      ],
+      "keywords": "trace-replay-diff trace_replay_diff T01 AI Evaluation & Observability Engineer Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output. packages/trace-replay-diff"
+    },
+    {
+      "id": "pkg:drift-sentinel",
+      "category": "package",
+      "category_label": "Package",
+      "title": "drift-sentinel",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift.",
+      "href": "packages.html",
+      "tags": [
+        "drift-sentinel",
+        "drift_sentinel",
+        "T01",
+        "ch01",
+        "packages/drift-sentinel"
+      ],
+      "keywords": "drift-sentinel drift_sentinel T01 AI Evaluation & Observability Engineer Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift. packages/drift-sentinel"
+    },
+    {
+      "id": "pkg:redteam-harness",
+      "category": "package",
+      "category_label": "Package",
+      "title": "redteam-harness",
+      "subtitle": "Ch 01 · AI Evaluation & Observability Engineer",
+      "summary": "Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns.",
+      "href": "packages.html",
+      "tags": [
+        "redteam-harness",
+        "redteam_harness",
+        "T01",
+        "ch01",
+        "packages/redteam-harness"
+      ],
+      "keywords": "redteam-harness redteam_harness T01 AI Evaluation & Observability Engineer Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns. packages/redteam-harness"
+    },
+    {
+      "id": "pkg:hybrid-rag-eval",
+      "category": "package",
+      "category_label": "Package",
+      "title": "hybrid-rag-eval",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "BM25 + dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation.",
+      "href": "packages.html",
+      "tags": [
+        "hybrid-rag-eval",
+        "hybrid_rag_eval",
+        "T02",
+        "ch02",
+        "packages/hybrid-rag-eval"
+      ],
+      "keywords": "hybrid-rag-eval hybrid_rag_eval T02 AI Data & Retrieval Engineer BM25 + dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation. packages/hybrid-rag-eval"
+    },
+    {
+      "id": "pkg:chunk-provenance",
+      "category": "package",
+      "category_label": "Package",
+      "title": "chunk-provenance",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking.",
+      "href": "packages.html",
+      "tags": [
+        "chunk-provenance",
+        "chunk_provenance",
+        "T02",
+        "ch02",
+        "packages/chunk-provenance"
+      ],
+      "keywords": "chunk-provenance chunk_provenance T02 AI Data & Retrieval Engineer Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking. packages/chunk-provenance"
+    },
+    {
+      "id": "pkg:citation-verifier",
+      "category": "package",
+      "category_label": "Package",
+      "title": "citation-verifier",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "Verify that every claim sentence in a generated answer is supported by an exact retrieved span.",
+      "href": "packages.html",
+      "tags": [
+        "citation-verifier",
+        "citation_verifier",
+        "T02",
+        "ch02",
+        "packages/citation-verifier"
+      ],
+      "keywords": "citation-verifier citation_verifier T02 AI Data & Retrieval Engineer Verify that every claim sentence in a generated answer is supported by an exact retrieved span. packages/citation-verifier"
+    },
+    {
+      "id": "pkg:context-budgeter",
+      "category": "package",
+      "category_label": "Package",
+      "title": "context-budgeter",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "Token-budget allocator packing system rules, retrieved chunks, and history under strict window limits.",
+      "href": "packages.html",
+      "tags": [
+        "context-budgeter",
+        "context_budgeter",
+        "T02",
+        "ch02",
+        "packages/context-budgeter"
+      ],
+      "keywords": "context-budgeter context_budgeter T02 AI Data & Retrieval Engineer Token-budget allocator packing system rules, retrieved chunks, and history under strict window limits. packages/context-budgeter"
+    },
+    {
+      "id": "pkg:lineage-guard",
+      "category": "package",
+      "category_label": "Package",
+      "title": "lineage-guard",
+      "subtitle": "Ch 02 · AI Data & Retrieval Engineer",
+      "summary": "Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices.",
+      "href": "packages.html",
+      "tags": [
+        "lineage-guard",
+        "lineage_guard",
+        "T02",
+        "ch02",
+        "packages/lineage-guard"
+      ],
+      "keywords": "lineage-guard lineage_guard T02 AI Data & Retrieval Engineer Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices. packages/lineage-guard"
+    },
+    {
+      "id": "pkg:agent-policy-box",
+      "category": "package",
+      "category_label": "Package",
+      "title": "agent-policy-box",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops.",
+      "href": "packages.html",
+      "tags": [
+        "agent-policy-box",
+        "agent_policy_box",
+        "T03",
+        "ch03",
+        "packages/agent-policy-box"
+      ],
+      "keywords": "agent-policy-box agent_policy_box T03 AI Agent & Developer Tools Engineer Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops. packages/agent-policy-box"
+    },
+    {
+      "id": "pkg:tool-contract-lint",
+      "category": "package",
+      "category_label": "Package",
+      "title": "tool-contract-lint",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations.",
+      "href": "packages.html",
+      "tags": [
+        "tool-contract-lint",
+        "tool_contract_lint",
+        "T03",
+        "ch03",
+        "packages/tool-contract-lint"
+      ],
+      "keywords": "tool-contract-lint tool_contract_lint T03 AI Agent & Developer Tools Engineer Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations. packages/tool-contract-lint"
+    },
+    {
+      "id": "pkg:idempotent-runner",
+      "category": "package",
+      "category_label": "Package",
+      "title": "idempotent-runner",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs.",
+      "href": "packages.html",
+      "tags": [
+        "idempotent-runner",
+        "idempotent_runner",
+        "T03",
+        "ch03",
+        "packages/idempotent-runner"
+      ],
+      "keywords": "idempotent-runner idempotent_runner T03 AI Agent & Developer Tools Engineer Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs. packages/idempotent-runner"
+    },
+    {
+      "id": "pkg:mcp-perm-proxy",
+      "category": "package",
+      "category_label": "Package",
+      "title": "mcp-perm-proxy",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Least-privilege capability proxy separating model clients from authorized tool servers and scopes.",
+      "href": "packages.html",
+      "tags": [
+        "mcp-perm-proxy",
+        "mcp_perm_proxy",
+        "T03",
+        "ch03",
+        "packages/mcp-perm-proxy"
+      ],
+      "keywords": "mcp-perm-proxy mcp_perm_proxy T03 AI Agent & Developer Tools Engineer Least-privilege capability proxy separating model clients from authorized tool servers and scopes. packages/mcp-perm-proxy"
+    },
+    {
+      "id": "pkg:trajectory-scorer",
+      "category": "package",
+      "category_label": "Package",
+      "title": "trajectory-scorer",
+      "subtitle": "Ch 03 · AI Agent & Developer Tools Engineer",
+      "summary": "Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior.",
+      "href": "packages.html",
+      "tags": [
+        "trajectory-scorer",
+        "trajectory_scorer",
+        "T03",
+        "ch03",
+        "packages/trajectory-scorer"
+      ],
+      "keywords": "trajectory-scorer trajectory_scorer T03 AI Agent & Developer Tools Engineer Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior. packages/trajectory-scorer"
+    },
+    {
+      "id": "pkg:kv-cache-planner",
+      "category": "package",
+      "category_label": "Package",
+      "title": "kv-cache-planner",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes.",
+      "href": "packages.html",
+      "tags": [
+        "kv-cache-planner",
+        "kv_cache_planner",
+        "T04",
+        "ch04",
+        "packages/kv-cache-planner"
+      ],
+      "keywords": "kv-cache-planner kv_cache_planner T04 AI Platform & Inference Engineer Compute exact KV-cache memory footprints across GQA/MQA, sequence lengths, precisions, and batch sizes. packages/kv-cache-planner"
+    },
+    {
+      "id": "pkg:batch-slo-sim",
+      "category": "package",
+      "category_label": "Package",
+      "title": "batch-slo-sim",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.",
+      "href": "packages.html",
+      "tags": [
+        "batch-slo-sim",
+        "batch_slo_sim",
+        "T04",
+        "ch04",
+        "packages/batch-slo-sim"
+      ],
+      "keywords": "batch-slo-sim batch_slo_sim T04 AI Platform & Inference Engineer Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load. packages/batch-slo-sim"
+    },
+    {
+      "id": "pkg:quant-tradeoff-lab",
+      "category": "package",
+      "category_label": "Package",
+      "title": "quant-tradeoff-lab",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.",
+      "href": "packages.html",
+      "tags": [
+        "quant-tradeoff-lab",
+        "quant_tradeoff_lab",
+        "T04",
+        "ch04",
+        "packages/quant-tradeoff-lab"
+      ],
+      "keywords": "quant-tradeoff-lab quant_tradeoff_lab T04 AI Platform & Inference Engineer Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs. packages/quant-tradeoff-lab"
+    },
+    {
+      "id": "pkg:routing-fallback-sim",
+      "category": "package",
+      "category_label": "Package",
+      "title": "routing-fallback-sim",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades.",
+      "href": "packages.html",
+      "tags": [
+        "routing-fallback-sim",
+        "routing_fallback_sim",
+        "T04",
+        "ch04",
+        "packages/routing-fallback-sim"
+      ],
+      "keywords": "routing-fallback-sim routing_fallback_sim T04 AI Platform & Inference Engineer Multi-tier model router with circuit breakers, latency SLOs, and cost-aware fallback cascades. packages/routing-fallback-sim"
+    },
+    {
+      "id": "pkg:serving-cost-model",
+      "category": "package",
+      "category_label": "Package",
+      "title": "serving-cost-model",
+      "subtitle": "Ch 04 · AI Platform & Inference Engineer",
+      "summary": "Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.",
+      "href": "packages.html",
+      "tags": [
+        "serving-cost-model",
+        "serving_cost_model",
+        "T04",
+        "ch04",
+        "packages/serving-cost-model"
+      ],
+      "keywords": "serving-cost-model serving_cost_model T04 AI Platform & Inference Engineer Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic. packages/serving-cost-model"
+    },
+    {
+      "id": "pkg:pref-pair-auditor",
+      "category": "package",
+      "category_label": "Package",
+      "title": "pref-pair-auditor",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.",
+      "href": "packages.html",
+      "tags": [
+        "pref-pair-auditor",
+        "pref_pair_auditor",
+        "T05",
+        "ch05",
+        "packages/pref-pair-auditor"
+      ],
+      "keywords": "pref-pair-auditor pref_pair_auditor T05 Post-Training & ML Research Engineer Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement. packages/pref-pair-auditor"
+    },
+    {
+      "id": "pkg:dpo-rlhf-sim",
+      "category": "package",
+      "category_label": "Package",
+      "title": "dpo-rlhf-sim",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines.",
+      "href": "packages.html",
+      "tags": [
+        "dpo-rlhf-sim",
+        "dpo_rlhf_sim",
+        "T05",
+        "ch05",
+        "packages/dpo-rlhf-sim"
+      ],
+      "keywords": "dpo-rlhf-sim dpo_rlhf_sim T05 Post-Training & ML Research Engineer Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines. packages/dpo-rlhf-sim"
+    },
+    {
+      "id": "pkg:synth-data-filter",
+      "category": "package",
+      "category_label": "Package",
+      "title": "synth-data-filter",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams.",
+      "href": "packages.html",
+      "tags": [
+        "synth-data-filter",
+        "synth_data_filter",
+        "T05",
+        "ch05",
+        "packages/synth-data-filter"
+      ],
+      "keywords": "synth-data-filter synth_data_filter T05 Post-Training & ML Research Engineer Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams. packages/synth-data-filter"
+    },
+    {
+      "id": "pkg:leakage-detector",
+      "category": "package",
+      "category_label": "Package",
+      "title": "leakage-detector",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks.",
+      "href": "packages.html",
+      "tags": [
+        "leakage-detector",
+        "leakage_detector",
+        "T05",
+        "ch05",
+        "packages/leakage-detector"
+      ],
+      "keywords": "leakage-detector leakage_detector T05 Post-Training & ML Research Engineer N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks. packages/leakage-detector"
+    },
+    {
+      "id": "pkg:ablation-ledger",
+      "category": "package",
+      "category_label": "Package",
+      "title": "ablation-ledger",
+      "subtitle": "Ch 05 · Post-Training & ML Research Engineer",
+      "summary": "Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks.",
+      "href": "packages.html",
+      "tags": [
+        "ablation-ledger",
+        "ablation_ledger",
+        "T05",
+        "ch05",
+        "packages/ablation-ledger"
+      ],
+      "keywords": "ablation-ledger ablation_ledger T05 Post-Training & ML Research Engineer Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks. packages/ablation-ledger"
+    },
+    {
+      "id": "pkg:prompt-inject-shield",
+      "category": "package",
+      "category_label": "Package",
+      "title": "prompt-inject-shield",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Instruction-vs-data boundary scanner detecting indirect prompt injection and exfiltration patterns.",
+      "href": "packages.html",
+      "tags": [
+        "prompt-inject-shield",
+        "prompt_inject_shield",
+        "T06",
+        "ch06",
+        "packages/prompt-inject-shield"
+      ],
+      "keywords": "prompt-inject-shield prompt_inject_shield T06 AI Security, Safety & Governance Engineer Instruction-vs-data boundary scanner detecting indirect prompt injection and exfiltration patterns. packages/prompt-inject-shield"
+    },
+    {
+      "id": "pkg:pii-redaction-gate",
+      "category": "package",
+      "category_label": "Package",
+      "title": "pii-redaction-gate",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Deterministic PII detector and reversible pseudonymizer for emails, SSNs, cards, phones, and keys.",
+      "href": "packages.html",
+      "tags": [
+        "pii-redaction-gate",
+        "pii_redaction_gate",
+        "T06",
+        "ch06",
+        "packages/pii-redaction-gate"
+      ],
+      "keywords": "pii-redaction-gate pii_redaction_gate T06 AI Security, Safety & Governance Engineer Deterministic PII detector and reversible pseudonymizer for emails, SSNs, cards, phones, and keys. packages/pii-redaction-gate"
+    },
+    {
+      "id": "pkg:model-card-auditor",
+      "category": "package",
+      "category_label": "Package",
+      "title": "model-card-auditor",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates.",
+      "href": "packages.html",
+      "tags": [
+        "model-card-auditor",
+        "model_card_auditor",
+        "T06",
+        "ch06",
+        "packages/model-card-auditor"
+      ],
+      "keywords": "model-card-auditor model_card_auditor T06 AI Security, Safety & Governance Engineer Schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates. packages/model-card-auditor"
+    },
+    {
+      "id": "pkg:policy-as-tests",
+      "category": "package",
+      "category_label": "Package",
+      "title": "policy-as-tests",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Declarative governance rule engine turning compliance policies into pass/fail CI release checks.",
+      "href": "packages.html",
+      "tags": [
+        "policy-as-tests",
+        "policy_as_tests",
+        "T06",
+        "ch06",
+        "packages/policy-as-tests"
+      ],
+      "keywords": "policy-as-tests policy_as_tests T06 AI Security, Safety & Governance Engineer Declarative governance rule engine turning compliance policies into pass/fail CI release checks. packages/policy-as-tests"
+    },
+    {
+      "id": "pkg:incident-runbook-gen",
+      "category": "package",
+      "category_label": "Package",
+      "title": "incident-runbook-gen",
+      "subtitle": "Ch 06 · AI Security, Safety & Governance Engineer",
+      "summary": "Severity classifier and structured AI incident response packet generator with rollback and escalation steps.",
+      "href": "packages.html",
+      "tags": [
+        "incident-runbook-gen",
+        "incident_runbook_gen",
+        "T06",
+        "ch06",
+        "packages/incident-runbook-gen"
+      ],
+      "keywords": "incident-runbook-gen incident_runbook_gen T06 AI Security, Safety & Governance Engineer Severity classifier and structured AI incident response packet generator with rollback and escalation steps. packages/incident-runbook-gen"
+    },
+    {
+      "id": "pkg:workflow-roi-calc",
+      "category": "package",
+      "category_label": "Package",
+      "title": "workflow-roi-calc",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "Baseline-vs-assisted workflow economics calculator tracking handle time, rework rate, adoption, and payback.",
+      "href": "packages.html",
+      "tags": [
+        "workflow-roi-calc",
+        "workflow_roi_calc",
+        "T11",
+        "ch07",
+        "packages/workflow-roi-calc"
+      ],
+      "keywords": "workflow-roi-calc workflow_roi_calc T11 AI Product & Forward-Deployed Solutions Lead Baseline-vs-assisted workflow economics calculator tracking handle time, rework rate, adoption, and payback. packages/workflow-roi-calc"
+    },
+    {
+      "id": "pkg:adoption-rework-sim",
+      "category": "package",
+      "category_label": "Package",
+      "title": "adoption-rework-sim",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "Queueing and human-review simulator showing when AI errors create more review work than they save.",
+      "href": "packages.html",
+      "tags": [
+        "adoption-rework-sim",
+        "adoption_rework_sim",
+        "T11",
+        "ch07",
+        "packages/adoption-rework-sim"
+      ],
+      "keywords": "adoption-rework-sim adoption_rework_sim T11 AI Product & Forward-Deployed Solutions Lead Queueing and human-review simulator showing when AI errors create more review work than they save. packages/adoption-rework-sim"
+    },
+    {
+      "id": "pkg:ai-prd-scorer",
+      "category": "package",
+      "category_label": "Package",
+      "title": "ai-prd-scorer",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "Structured AI product-spec linter verifying named user, non-AI baseline, failure cost, and exit criteria.",
+      "href": "packages.html",
+      "tags": [
+        "ai-prd-scorer",
+        "ai_prd_scorer",
+        "T11",
+        "ch07",
+        "packages/ai-prd-scorer"
+      ],
+      "keywords": "ai-prd-scorer ai_prd_scorer T11 AI Product & Forward-Deployed Solutions Lead Structured AI product-spec linter verifying named user, non-AI baseline, failure cost, and exit criteria. packages/ai-prd-scorer"
+    },
+    {
+      "id": "pkg:rollout-gatekeeper",
+      "category": "package",
+      "category_label": "Package",
+      "title": "rollout-gatekeeper",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "Shadow-mode, canary, and phased rollout decision engine using live quality and override thresholds.",
+      "href": "packages.html",
+      "tags": [
+        "rollout-gatekeeper",
+        "rollout_gatekeeper",
+        "T11",
+        "ch07",
+        "packages/rollout-gatekeeper"
+      ],
+      "keywords": "rollout-gatekeeper rollout_gatekeeper T11 AI Product & Forward-Deployed Solutions Lead Shadow-mode, canary, and phased rollout decision engine using live quality and override thresholds. packages/rollout-gatekeeper"
+    },
+    {
+      "id": "pkg:tco-build-vs-buy",
+      "category": "package",
+      "category_label": "Package",
+      "title": "tco-build-vs-buy",
+      "subtitle": "Ch 07 · AI Product & Forward-Deployed Solutions Lead",
+      "summary": "12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs.",
+      "href": "packages.html",
+      "tags": [
+        "tco-build-vs-buy",
+        "tco_build_vs_buy",
+        "T11",
+        "ch07",
+        "packages/tco-build-vs-buy"
+      ],
+      "keywords": "tco-build-vs-buy tco_build_vs_buy T11 AI Product & Forward-Deployed Solutions Lead 12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs. packages/tco-build-vs-buy"
+    },
+    {
+      "id": "pkg:clinical-hitl-gate",
+      "category": "package",
+      "category_label": "Package",
+      "title": "clinical-hitl-gate",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization.",
+      "href": "packages.html",
+      "tags": [
+        "clinical-hitl-gate",
+        "clinical_hitl_gate",
+        "T10",
+        "ch08",
+        "packages/clinical-hitl-gate"
+      ],
+      "keywords": "clinical-hitl-gate clinical_hitl_gate T10 Clinical & Regulated AI Engineer Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization. packages/clinical-hitl-gate"
+    },
+    {
+      "id": "pkg:consent-lineage-kit",
+      "category": "package",
+      "category_label": "Package",
+      "title": "consent-lineage-kit",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "Purpose-limitation and patient-consent ledger verifying data retention windows and revocation propagation.",
+      "href": "packages.html",
+      "tags": [
+        "consent-lineage-kit",
+        "consent_lineage_kit",
+        "T10",
+        "ch08",
+        "packages/consent-lineage-kit"
+      ],
+      "keywords": "consent-lineage-kit consent_lineage_kit T10 Clinical & Regulated AI Engineer Purpose-limitation and patient-consent ledger verifying data retention windows and revocation propagation. packages/consent-lineage-kit"
+    },
+    {
+      "id": "pkg:safety-case-builder",
+      "category": "package",
+      "category_label": "Package",
+      "title": "safety-case-builder",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence.",
+      "href": "packages.html",
+      "tags": [
+        "safety-case-builder",
+        "safety_case_builder",
+        "T10",
+        "ch08",
+        "packages/safety-case-builder"
+      ],
+      "keywords": "safety-case-builder safety_case_builder T10 Clinical & Regulated AI Engineer Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence. packages/safety-case-builder"
+    },
+    {
+      "id": "pkg:regulated-audit-pack",
+      "category": "package",
+      "category_label": "Package",
+      "title": "regulated-audit-pack",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "Immutable hash-chained audit log assembler for regulated AI decisions, overrides, and model versions.",
+      "href": "packages.html",
+      "tags": [
+        "regulated-audit-pack",
+        "regulated_audit_pack",
+        "T10",
+        "ch08",
+        "packages/regulated-audit-pack"
+      ],
+      "keywords": "regulated-audit-pack regulated_audit_pack T10 Clinical & Regulated AI Engineer Immutable hash-chained audit log assembler for regulated AI decisions, overrides, and model versions. packages/regulated-audit-pack"
+    },
+    {
+      "id": "pkg:triage-abstention-lab",
+      "category": "package",
+      "category_label": "Package",
+      "title": "triage-abstention-lab",
+      "subtitle": "Ch 08 · Clinical & Regulated AI Engineer",
+      "summary": "Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention.",
+      "href": "packages.html",
+      "tags": [
+        "triage-abstention-lab",
+        "triage_abstention_lab",
+        "T10",
+        "ch08",
+        "packages/triage-abstention-lab"
+      ],
+      "keywords": "triage-abstention-lab triage_abstention_lab T10 Clinical & Regulated AI Engineer Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention. packages/triage-abstention-lab"
+    },
+    {
+      "id": "pkg:sim2real-envelope",
+      "category": "package",
+      "category_label": "Package",
+      "title": "sim2real-envelope",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.",
+      "href": "packages.html",
+      "tags": [
+        "sim2real-envelope",
+        "sim2real_envelope",
+        "T07",
+        "ch09",
+        "packages/sim2real-envelope"
+      ],
+      "keywords": "sim2real-envelope sim2real_envelope T07 Robotics, Physical AI & Hardware Systems Engineer Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts. packages/sim2real-envelope"
+    },
+    {
+      "id": "pkg:sensor-fault-abort",
+      "category": "package",
+      "category_label": "Package",
+      "title": "sensor-fault-abort",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.",
+      "href": "packages.html",
+      "tags": [
+        "sensor-fault-abort",
+        "sensor_fault_abort",
+        "T07",
+        "ch09",
+        "packages/sensor-fault-abort"
+      ],
+      "keywords": "sensor-fault-abort sensor_fault_abort T07 Robotics, Physical AI & Hardware Systems Engineer Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry. packages/sensor-fault-abort"
+    },
+    {
+      "id": "pkg:accel-roofline-calc",
+      "category": "package",
+      "category_label": "Package",
+      "title": "accel-roofline-calc",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.",
+      "href": "packages.html",
+      "tags": [
+        "accel-roofline-calc",
+        "accel_roofline_calc",
+        "T07",
+        "ch09",
+        "packages/accel-roofline-calc"
+      ],
+      "keywords": "accel-roofline-calc accel_roofline_calc T07 Robotics, Physical AI & Hardware Systems Engineer Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization. packages/accel-roofline-calc"
+    },
+    {
+      "id": "pkg:edge-thermal-budget",
+      "category": "package",
+      "category_label": "Package",
+      "title": "edge-thermal-budget",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.",
+      "href": "packages.html",
+      "tags": [
+        "edge-thermal-budget",
+        "edge_thermal_budget",
+        "T07",
+        "ch09",
+        "packages/edge-thermal-budget"
+      ],
+      "keywords": "edge-thermal-budget edge_thermal_budget T07 Robotics, Physical AI & Hardware Systems Engineer Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators. packages/edge-thermal-budget"
+    },
+    {
+      "id": "pkg:fleet-telemetry-pack",
+      "category": "package",
+      "category_label": "Package",
+      "title": "fleet-telemetry-pack",
+      "subtitle": "Ch 09 · Robotics, Physical AI & Hardware Systems Engineer",
+      "summary": "Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.",
+      "href": "packages.html",
+      "tags": [
+        "fleet-telemetry-pack",
+        "fleet_telemetry_pack",
+        "T07",
+        "ch09",
+        "packages/fleet-telemetry-pack"
+      ],
+      "keywords": "fleet-telemetry-pack fleet_telemetry_pack T07 Robotics, Physical AI & Hardware Systems Engineer Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements. packages/fleet-telemetry-pack"
+    },
+    {
+      "id": "pkg:bio-assay-loop",
+      "category": "package",
+      "category_label": "Package",
+      "title": "bio-assay-loop",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback.",
+      "href": "packages.html",
+      "tags": [
+        "bio-assay-loop",
+        "bio_assay_loop",
+        "T09",
+        "ch10",
+        "packages/bio-assay-loop"
+      ],
+      "keywords": "bio-assay-loop bio_assay_loop T09 Domain AI Specialist & Career Portfolio Builder Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback. packages/bio-assay-loop"
+    },
+    {
+      "id": "pkg:voice-turn-latency",
+      "category": "package",
+      "category_label": "Package",
+      "title": "voice-turn-latency",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing.",
+      "href": "packages.html",
+      "tags": [
+        "voice-turn-latency",
+        "voice_turn_latency",
+        "T09",
+        "ch10",
+        "packages/voice-turn-latency"
+      ],
+      "keywords": "voice-turn-latency voice_turn_latency T09 Domain AI Specialist & Career Portfolio Builder Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing. packages/voice-turn-latency"
+    },
+    {
+      "id": "pkg:grid-forecast-dispatch",
+      "category": "package",
+      "category_label": "Package",
+      "title": "grid-forecast-dispatch",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints.",
+      "href": "packages.html",
+      "tags": [
+        "grid-forecast-dispatch",
+        "grid_forecast_dispatch",
+        "T09",
+        "ch10",
+        "packages/grid-forecast-dispatch"
+      ],
+      "keywords": "grid-forecast-dispatch grid_forecast_dispatch T09 Domain AI Specialist & Career Portfolio Builder Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints. packages/grid-forecast-dispatch"
+    },
+    {
+      "id": "pkg:ats-skill-mapper",
+      "category": "package",
+      "category_label": "Package",
+      "title": "ats-skill-mapper",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas.",
+      "href": "packages.html",
+      "tags": [
+        "ats-skill-mapper",
+        "ats_skill_mapper",
+        "T09",
+        "ch10",
+        "packages/ats-skill-mapper"
+      ],
+      "keywords": "ats-skill-mapper ats_skill_mapper T09 Domain AI Specialist & Career Portfolio Builder Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas. packages/ats-skill-mapper"
+    },
+    {
+      "id": "pkg:portfolio-proof-cli",
+      "category": "package",
+      "category_label": "Package",
+      "title": "portfolio-proof-cli",
+      "subtitle": "Ch 10 · Domain AI Specialist & Career Portfolio Builder",
+      "summary": "Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet.",
+      "href": "packages.html",
+      "tags": [
+        "portfolio-proof-cli",
+        "portfolio_proof_cli",
+        "T09",
+        "ch10",
+        "packages/portfolio-proof-cli"
+      ],
+      "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
+    }
+  ],
+  "index_sha256": "7c51ca665ce99bf40e9aaaaf2a4a9767e3a59e295452da421683a016d855104a"
+}

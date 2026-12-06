@@ -1,0 +1,755 @@
+"""Deterministic Site-Wide Search Index Generator & Verifier.
+
+Indexes all 8 authoritative portfolio catalogs into ``site/assets/search-index.json``:
+  1. 50 production Python packages (``factory/manifest.json``)
+  2. 10 full-lifecycle plain-language chapters (``factory/manifest.json`` + optional ``content/chapters/chXX/chapter.json``)
+  3. 10 broken-system production debugging labs (``labs/grade.py``)
+  4. 9 flagship deployable products (``scripts/product_pages.py``)
+  5. 8 P1 Incident War-Room drills (``src/ai_jobs/war_room.py``)
+  6. 6 Staff AI System Design Studio challenges (``src/ai_jobs/design_studio.py``)
+  7. 5 Multi-Agent DAG workflows (``src/ai_jobs/agent_debugger.py``)
+  8. 32 interactive & editorial hub pages (including ``roofline.html``, ``rollout-lab.html``, ``quickstart.html``)
+
+Zero external dependencies (Python 3.10+ stdlib only). Timestamp-free deterministic
+output with canonical SHA-256 integrity hash (``index_sha256``).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+SRC_DIR = REPO_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+SEARCH_INDEX_PATH = REPO_ROOT / "site/assets/search-index.json"
+SCHEMA_VERSION = "1.0.0"
+CONTRACT = "ai-portfolio.search-index.v1"
+
+EXPECTED_COUNTS: dict[str, int] = {
+    "packages": 50,
+    "chapters": 10,
+    "labs": 10,
+    "products": 9,
+    "war_room": 8,
+    "design_studio": 6,
+    "agent_dags": 5,
+    "pages": 32,
+}
+
+CATEGORY_TO_COUNT_KEY: dict[str, str] = {
+    "package": "packages",
+    "chapter": "chapters",
+    "lab": "labs",
+    "product": "products",
+    "war_room": "war_room",
+    "design_studio": "design_studio",
+    "agent_dag": "agent_dags",
+    "page": "pages",
+}
+
+HUB_PAGES: tuple[dict[str, Any], ...] = (
+    # Primary & Interactive Studios (22)
+    {
+        "id": "index",
+        "title": "Start — AI Jobs · Sense to Silicon",
+        "subtitle": "Portfolio Home & Executive Overview",
+        "summary": "Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts.",
+        "href": "index.html",
+        "tags": ["home", "start", "overview", "portfolio", "sense to silicon"],
+    },
+    {
+        "id": "control-plane",
+        "title": "Unified Production AI Control Plane",
+        "subtitle": "6-Hop Security, Routing, Grounding & Governance Studio",
+        "summary": "Interactive 6-hop AI control plane combining TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, and PilotPulse with W3C tracing.",
+        "href": "control-plane.html",
+        "tags": ["control plane", "6-hop", "gateway", "firewall", "tracing", "chaos"],
+    },
+    {
+        "id": "redteam",
+        "title": "Adversarial Red-Team & Attack-Mutation Lab",
+        "subtitle": "40-Probe OWASP LLM Security Campaign & Mutator",
+        "summary": "Deterministic 40-probe adversarial campaign across 8 OWASP LLM attack families with before/after ASR heatmap and custom payload mutator.",
+        "href": "redteam.html",
+        "tags": ["redteam", "security", "owasp", "prompt injection", "asr", "jailbreak"],
+    },
+    {
+        "id": "agent-debugger",
+        "title": "Multi-Agent DAG Time-Machine & Fork-Replay",
+        "subtitle": "Checkpointed State Snapshots & Policy Mutation Diff",
+        "summary": "Inspect 5 multi-agent DAG workflows node-by-node, scrub checkpoints, fork-and-replay with mutated policies, and diff cost/latency outcomes.",
+        "href": "agent-debugger.html",
+        "tags": ["agents", "dag", "debugger", "time-machine", "fork-replay", "checkpoints"],
+    },
+    {
+        "id": "briefings",
+        "title": "Role-Tailored Hiring Briefings & Proof-Pack",
+        "subtitle": "5 Executive Dossiers Linked to Signed Receipts",
+        "summary": "Curated 3-minute dossiers for CTO, Staff Infra, AI Security, Applied AI Leads, and Recruiters with live SHA-256 receipt citations.",
+        "href": "briefings.html",
+        "tags": ["briefings", "hiring", "executive", "dossier", "cto", "recruiter", "proof pack"],
+    },
+    {
+        "id": "arena",
+        "title": "Head-to-Head Model & Defense Arena",
+        "subtitle": "Pareto Cost-per-Safe-Completion Observatory",
+        "summary": "Compare 4 defense and cost profiles with Wilson 95% confidence intervals, p95 latency, Pareto dominance, and head-to-head failure diffs.",
+        "href": "arena.html",
+        "tags": ["arena", "pareto", "benchmark", "defense", "cost", "safety"],
+    },
+    {
+        "id": "design-studio",
+        "title": "Staff AI System Design Simulator",
+        "subtitle": "6 Principal-Level Physics & Economics Challenges",
+        "summary": "Interactive architecture simulator computing VRAM/KV-cache ceilings, p50/p99 queueing latency, GPU count, unit economics, and SLA pass/fail.",
+        "href": "design-studio.html",
+        "tags": ["system design", "staff", "principal", "kv-cache", "vram", "sla", "simulator"],
+    },
+    {
+        "id": "compliance",
+        "title": "NIST / OWASP / EU AI Act Compliance Pack",
+        "subtitle": "Cryptographically Linked Governance Control Matrix",
+        "summary": "Filterable compliance mapping tying Control Plane hops, TrustPlane, AgentBox, VeriCite, and Gatekeeper directly to signed passing receipts.",
+        "href": "compliance.html",
+        "tags": ["compliance", "nist", "owasp", "eu ai act", "governance", "audit"],
+    },
+    {
+        "id": "war-room",
+        "title": "P1 Incident War-Room Flight Simulator",
+        "subtitle": "8 SEV-1/SEV-2 Production AI Incident Drills",
+        "summary": "Diagnose correlated W3C traces, apply JSON policy/config patches, and pass live canary validation across all 6 Control Plane hops.",
+        "href": "war-room.html",
+        "tags": ["war room", "incident", "sev-1", "p1", "on-call", "sre", "remediation"],
+    },
+    {
+        "id": "career-os",
+        "title": "Career OS & Role-to-Proof Gap Engine",
+        "subtitle": "Job Description Skill Gap Matrix & 14-Day Sprint Plan",
+        "summary": "Paste any AI Engineer job description to score skill gaps against the 389-company corpus and generate a 14-day lab and War-Room sprint.",
+        "href": "career-os.html",
+        "tags": ["career", "ats", "job description", "gap engine", "resume", "sprint"],
+    },
+    {
+        "id": "lab-studio",
+        "title": "Interactive In-Browser Python Lab Grader Studio",
+        "subtitle": "10 Broken-System Production Debugging Labs",
+        "summary": "Edit and grade all 10 broken-system debugging labs covering evals, RAG, agents, serving, post-training, safety, ROI, clinical, and robotics.",
+        "href": "lab-studio.html",
+        "tags": ["labs", "debugging", "python", "grader", "hands-on", "studio"],
+    },
+    {
+        "id": "products",
+        "title": "9 Flagship Deployable Products Hub",
+        "subtitle": "Interactive Demos for Gatekeeper through LoopCraft",
+        "summary": "Explore and run all 9 deployable AI engineering products wrapping the 50 zero-dependency packages with live and static scenario baselines.",
+        "href": "products.html",
+        "tags": ["products", "gatekeeper", "vericite", "agentbox", "inferlens", "trustplane"],
+    },
+    {
+        "id": "sandbox",
+        "title": "Interactive Package & Scenario Sandbox",
+        "subtitle": "Browser Execution Playground for Core Primitives",
+        "summary": "Run deterministic experiments across evaluation gates, retrieval provenance, KV-cache math, and policy checks directly in the browser.",
+        "href": "sandbox.html",
+        "tags": ["sandbox", "playground", "interactive", "demo"],
+    },
+    {
+        "id": "leaderboard",
+        "title": "Empirical AI Reliability Leaderboard",
+        "subtitle": "9-Probe BYOK Benchmark & Signed Run Receipts",
+        "summary": "Compare measured reliability pass rates, Wilson 95% CIs, and p50/p95 latency across local Control Plane and BYOK model receipts.",
+        "href": "leaderboard.html",
+        "tags": ["leaderboard", "benchmark", "byok", "empirical", "wilson", "receipts"],
+    },
+    {
+        "id": "passport",
+        "title": "Fork-and-Prove Skill Passport",
+        "subtitle": "Merkle-Rooted Cryptographic Proof of Engineering",
+        "summary": "Inspect the 11-leaf Merkle tree attesting 10/10 labs, 50/50 package benchmarks, 9/9 products, 10/10 chaos scenarios, and 8/8 War-Room drills.",
+        "href": "passport.html",
+        "tags": ["passport", "merkle", "proof", "badge", "attestation", "verification"],
+    },
+    {
+        "id": "workbench",
+        "title": "Local Engineering Workbench",
+        "subtitle": "Interactive API & Pipeline Inspector",
+        "summary": "Unified local workbench for running live control-plane requests, inspecting package outputs, and verifying repository health.",
+        "href": "workbench.html",
+        "tags": ["workbench", "local", "api", "inspector", "server"],
+    },
+    {
+        "id": "interview",
+        "title": "Staff & Principal AI Interview Prep Hub",
+        "subtitle": "Scenario Drills, System Tradeoffs & Rubric Anchors",
+        "summary": "Structured interview preparation grounded in real hiring demand, failure modes, and verifiable code artifacts across 10 AI roles.",
+        "href": "interview.html",
+        "tags": ["interview", "prep", "rubric", "staff", "questions"],
+    },
+    {
+        "id": "packages",
+        "title": "50 Zero-Dependency Python Packages Catalog",
+        "subtitle": "Filterable Index of All 50 Production Libraries",
+        "summary": "Browse all 50 stdlib-only Python packages grouped by chapter, hiring profile, and theme with benchmark status and acceptance commands.",
+        "href": "packages.html",
+        "tags": ["packages", "catalog", "python", "stdlib", "libraries"],
+    },
+    {
+        "id": "pulse",
+        "title": "AI Hiring Market Pulse",
+        "subtitle": "3,341 Deduplicated Postings Across 389 Companies",
+        "summary": "Empirical market intelligence tracking skill frequencies, company clusters, and theme velocity across the canonical hiring corpus.",
+        "href": "pulse.html",
+        "tags": ["pulse", "market", "hiring", "jobs", "postings", "trends"],
+    },
+    {
+        "id": "architecture",
+        "title": "Platform System Architecture",
+        "subtitle": "Two-Stream Sense-to-Silicon Topology & Contracts",
+        "summary": "Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together.",
+        "href": "architecture.html",
+        "tags": ["architecture", "topology", "system", "diagram", "contracts"],
+    },
+    {
+        "id": "ledger",
+        "title": "Cryptographic Audit & Verification Ledger",
+        "subtitle": "SHA-256 Receipts, Manifest Hashes & Integrity Checks",
+        "summary": "Complete provenance ledger indexing every signed receipt, benchmark run, and build artifact with reproducible verification commands.",
+        "href": "ledger.html",
+        "tags": ["ledger", "audit", "sha256", "provenance", "integrity"],
+    },
+    {
+        "id": "themes",
+        "title": "15 Controlled AI Engineering Themes",
+        "subtitle": "Market Taxonomy Mapping Hiring Demand to Code",
+        "summary": "Explore all 15 controlled themes spanning evaluation, retrieval, agents, inference, security, clinical, robotics, and domain AI.",
+        "href": "themes.html",
+        "tags": ["themes", "taxonomy", "domains", "clusters"],
+    },
+    # Editorial & Deep Reads (7)
+    {
+        "id": "bridge",
+        "title": "Market-to-Mechanism Bridge",
+        "subtitle": "Connecting Hiring Demand Signals to First-Principles Code",
+        "summary": "Explains how 3,341 real job postings map directly to the 10 chapters, 50 packages, and 9 deployable products without filler.",
+        "href": "bridge.html",
+        "tags": ["bridge", "editorial", "first-principles", "mapping"],
+    },
+    {
+        "id": "deep-reads",
+        "title": "Deep Technical Reads Index",
+        "subtitle": "Long-Form First-Principles Engineering Monographs",
+        "summary": "Curated index of deep technical essays on KV-cache memory physics, release eval gates, workflow ROI math, and live HTTP labs.",
+        "href": "deep-reads.html",
+        "tags": ["deep reads", "essays", "monographs", "technical writing"],
+    },
+    {
+        "id": "deep-kv-cache-math",
+        "title": "Deep Read: KV-Cache Math & Memory Bandwidth Physics",
+        "subtitle": "Why 70B Serving Hits HBM Ceilings Before Compute",
+        "summary": "First-principles derivation of KV-cache byte footprints, GQA savings, FP8/INT4 quantization, and batching SLO cliffs.",
+        "href": "deep-kv-cache-math.html",
+        "tags": ["kv-cache", "hbm", "memory", "gqa", "inference", "math"],
+    },
+    {
+        "id": "deep-eval-gates",
+        "title": "Deep Read: Release Eval Gates & Judge Calibration",
+        "subtitle": "Preventing Silent Safety Regressions in CI/CD",
+        "summary": "How locked holdouts, slice-level blocking, and Cohen's kappa judge calibration stop broken prompt updates before production.",
+        "href": "deep-eval-gates.html",
+        "tags": ["eval gates", "holdout", "kappa", "calibration", "ci/cd"],
+    },
+    {
+        "id": "deep-workflow-roi",
+        "title": "Deep Read: AI Workflow ROI & Rework Break-Even Math",
+        "subtitle": "NPV, Human Review Overhead & Canary Economics",
+        "summary": "Quantitative model for when an AI workflow actually saves money after accounting for verification time, rework, and tail errors.",
+        "href": "deep-workflow-roi.html",
+        "tags": ["roi", "npv", "rework", "economics", "product"],
+    },
+    {
+        "id": "deep-live-http-lab",
+        "title": "Deep Read: Live HTTP Control Plane Lab",
+        "subtitle": "End-to-End W3C Tracing & Circuit Breaker Verification",
+        "summary": "Walkthrough of live HTTP fault injection, circuit breaker failover, MCP permission enforcement, and signed telemetry receipts.",
+        "href": "deep-live-http-lab.html",
+        "tags": ["http", "live lab", "w3c", "tracing", "circuit breaker"],
+    },
+    {
+        "id": "showcase",
+        "title": "Engineering Showcase & Highlights",
+        "subtitle": "Visual Tour of Flagship Capabilities & Proof Artifacts",
+        "summary": "High-signal walkthrough of the portfolio's verified systems, interactive labs, and reproducible engineering benchmarks.",
+        "href": "showcase.html",
+        "tags": ["showcase", "highlights", "tour", "demo"],
+    },
+    # New v4 Interactive Hub Pages (3)
+    {
+        "id": "roofline",
+        "title": "GPU Roofline & Diurnal Autoscaling Simulator",
+        "subtitle": "6 Accelerators · FP16/FP8/INT4 · 24h Traffic Cost Curves",
+        "summary": "Hardware-to-cloud inference simulator across H100, H200, B200, A100, L40S, and M3 Ultra computing arithmetic intensity, TTFT/ITL, KV-cache limits, and diurnal autoscaling.",
+        "href": "roofline.html",
+        "tags": ["roofline", "gpu", "h100", "h200", "b200", "autoscaling", "diurnal", "ttft", "itl"],
+    },
+    {
+        "id": "rollout-lab",
+        "title": "Release Regression Ledger & Canary Rollout Lab",
+        "subtitle": "12-Release Eval Ledger · Welch t-Test Progressive Canary",
+        "summary": "Longitudinal 12-release evaluation ledger (v1.0–v2.1) with progressive 1%→5%→25%→100% Welch t-test canary auto-promote and auto-rollback guardrails.",
+        "href": "rollout-lab.html",
+        "tags": ["rollout", "canary", "regression", "welch", "t-test", "release", "ledger"],
+    },
+    {
+        "id": "quickstart",
+        "title": "Quickstart & Self-Host Hub",
+        "subtitle": "1-Click Docker Compose · ai-portfolio CLI · BYOK Bench · Skill Passport",
+        "summary": "Copy-paste guide to self-host via Docker Compose, run all 9 ai-portfolio CLI commands, execute BYOK empirical benchmarks, and mint a Fork-and-Prove Skill Passport.",
+        "href": "quickstart.html",
+        "tags": ["quickstart", "self-host", "docker", "compose", "cli", "byok", "passport", "fork"],
+    },
+)
+
+
+def _normalize_keywords(parts: list[str]) -> str:
+    cleaned = [p.strip() for p in parts if p and p.strip()]
+    return " ".join(cleaned)
+
+
+def _load_manifest_projects(repo_root: Path) -> list[dict[str, Any]]:
+    manifest_path = repo_root / "factory/manifest.json"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return list(data.get("projects") or [])
+
+
+def _index_packages(projects: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    pkgs = [p for p in projects if p.get("track") == "package"]
+    pkgs.sort(key=lambda p: (int(p.get("chapter", 0)), str(p.get("id", ""))))
+    for p in pkgs:
+        slug = str(p["slug"])
+        module = str(p.get("module", slug.replace("-", "_")))
+        chapter = int(p.get("chapter", 0))
+        theme_id = str(p.get("theme_id", ""))
+        profile = str(p.get("profile", ""))
+        summary = str(p.get("summary", ""))
+        owned_path = str(p.get("owned_path", f"packages/{slug}"))
+        tags = [slug, module, theme_id, f"ch{chapter:02d}", owned_path]
+        subtitle = f"Ch {chapter:02d} · {profile}"
+        items.append(
+            {
+                "id": f"pkg:{slug}",
+                "category": "package",
+                "category_label": "Package",
+                "title": slug,
+                "subtitle": subtitle,
+                "summary": summary,
+                "href": "packages.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([slug, module, theme_id, profile, summary, owned_path]),
+            }
+        )
+    return items
+
+
+def _index_chapters(projects: list[dict[str, Any]], repo_root: Path) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    chapters = [p for p in projects if p.get("track") == "chapter"]
+    chapters.sort(key=lambda c: int(c.get("chapter", 0)))
+    for c in chapters:
+        ch_num = int(c["chapter"])
+        slug = str(c.get("slug", f"ch{ch_num:02d}"))
+        title = str(c.get("title", slug))
+        profile = str(c.get("profile", ""))
+        theme_id = str(c.get("theme_id", ""))
+        question = str(c.get("question", ""))
+        summary = str(c.get("summary", ""))
+        linked_pkgs: list[str] = []
+        ch_json_path = repo_root / f"content/chapters/ch{ch_num:02d}/chapter.json"
+        if ch_json_path.exists():
+            try:
+                ch_data = json.loads(ch_json_path.read_text(encoding="utf-8"))
+                linked_pkgs = [str(x) for x in (ch_data.get("linked_packages") or [])]
+                if not question and ch_data.get("question"):
+                    question = str(ch_data["question"])
+            except (OSError, json.JSONDecodeError):
+                pass
+        tags = [f"ch{ch_num:02d}", f"chapter-{ch_num:02d}", theme_id, slug, *linked_pkgs]
+        subtitle = f"Chapter {ch_num:02d} · {profile}"
+        items.append(
+            {
+                "id": f"ch:{ch_num:02d}",
+                "category": "chapter",
+                "category_label": "Chapter",
+                "title": f"Ch {ch_num:02d}: {title}",
+                "subtitle": subtitle,
+                "summary": summary or question,
+                "href": f"chapter-{ch_num:02d}.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([title, profile, theme_id, question, summary, *linked_pkgs]),
+            }
+        )
+    return items
+
+
+def _index_labs() -> list[dict[str, Any]]:
+    from labs.grade import LABS
+
+    items: list[dict[str, Any]] = []
+    for lab in LABS:
+        tags = [lab.lab_id, f"ch{lab.chapter:02d}", *lab.packages]
+        items.append(
+            {
+                "id": f"lab:{lab.lab_id}",
+                "category": "lab",
+                "category_label": "Lab",
+                "title": f"{lab.lab_id.upper()}: {lab.title}",
+                "subtitle": f"Ch {lab.chapter:02d} · {lab.profile}",
+                "summary": lab.incident,
+                "href": "lab-studio.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([lab.lab_id, lab.title, lab.profile, lab.incident, *lab.packages]),
+            }
+        )
+    return items
+
+
+def _index_products() -> list[dict[str, Any]]:
+    from scripts.product_pages import PRODUCT_SPECS
+
+    items: list[dict[str, Any]] = []
+    for spec in PRODUCT_SPECS:
+        name = str(spec["name"])
+        title = str(spec["title"])
+        subtitle_raw = str(spec["subtitle"])
+        domain = str(spec["domain"])
+        chapter = str(spec["chapter"])
+        summary = str(spec["summary"])
+        tags = [name, domain, chapter, f"products/{name}"]
+        items.append(
+            {
+                "id": f"prod:{name}",
+                "category": "product",
+                "category_label": "Product",
+                "title": f"{title} — {subtitle_raw}",
+                "subtitle": f"{domain} · {chapter}",
+                "summary": summary,
+                "href": "products.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([name, title, subtitle_raw, domain, chapter, summary]),
+            }
+        )
+    return items
+
+
+def _index_war_room() -> list[dict[str, Any]]:
+    from ai_jobs.war_room import INCIDENTS
+
+    items: list[dict[str, Any]] = []
+    for inc in INCIDENTS:
+        inc_id = str(inc["id"])
+        severity = str(inc.get("severity", "SEV-1"))
+        title = str(inc["title"])
+        hop = str(inc.get("affected_hop", ""))
+        component = str(inc.get("component", ""))
+        summary = str(inc.get("root_cause_note") or inc.get("alert_banner") or "")
+        tags = [inc_id, severity, hop, component, "war-room", "incident"]
+        items.append(
+            {
+                "id": f"war:{inc_id.lower()}",
+                "category": "war_room",
+                "category_label": "War Room",
+                "title": f"{inc_id}: {title}",
+                "subtitle": f"{severity} · {hop} ({component})",
+                "summary": summary,
+                "href": "war-room.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([inc_id, severity, title, hop, component, summary]),
+            }
+        )
+    return items
+
+
+def _index_design_studio() -> list[dict[str, Any]]:
+    from ai_jobs.design_studio import CHALLENGES
+
+    items: list[dict[str, Any]] = []
+    for ch in CHALLENGES:
+        ch_id = str(ch["id"])
+        title = str(ch["title"])
+        domain = str(ch.get("domain", ""))
+        summary = str(ch.get("scenario_brief", ""))
+        tags = [ch_id, domain, "design-studio", "system-design"]
+        items.append(
+            {
+                "id": f"ds:{ch_id.lower()}",
+                "category": "design_studio",
+                "category_label": "Design Studio",
+                "title": f"{ch_id}: {title}",
+                "subtitle": f"Staff Design Challenge · {domain}",
+                "summary": summary,
+                "href": "design-studio.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([ch_id, title, domain, summary]),
+            }
+        )
+    return items
+
+
+def _index_agent_dags() -> list[dict[str, Any]]:
+    from ai_jobs.agent_debugger import WORKFLOW_SPECS
+
+    items: list[dict[str, Any]] = []
+    for wf in WORKFLOW_SPECS:
+        wf_id = str(wf["workflow_id"])
+        title = str(wf["title"])
+        domain = str(wf.get("domain", ""))
+        tenant = str(wf.get("tenant", ""))
+        summary = str(wf.get("description", ""))
+        node_ids = [str(n.get("node_id", "")) for n in (wf.get("nodes") or []) if n.get("node_id")]
+        tags = [wf_id, domain, tenant, "agent-dag", *node_ids]
+        items.append(
+            {
+                "id": f"dag:{wf_id}",
+                "category": "agent_dag",
+                "category_label": "Agent DAG",
+                "title": title,
+                "subtitle": f"{domain} · {len(node_ids)} nodes ({' → '.join(node_ids)})",
+                "summary": summary,
+                "href": "agent-debugger.html",
+                "tags": tags,
+                "keywords": _normalize_keywords([wf_id, title, domain, tenant, summary, *node_ids]),
+            }
+        )
+    return items
+
+
+def _index_pages() -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for page in HUB_PAGES:
+        pid = str(page["id"])
+        title = str(page["title"])
+        subtitle = str(page["subtitle"])
+        summary = str(page["summary"])
+        href = str(page["href"])
+        tags = [str(t) for t in (page.get("tags") or [])]
+        items.append(
+            {
+                "id": f"page:{pid}",
+                "category": "page",
+                "category_label": "Hub Page",
+                "title": title,
+                "subtitle": subtitle,
+                "summary": summary,
+                "href": href,
+                "tags": tags,
+                "keywords": _normalize_keywords([pid, title, subtitle, summary, href, *tags]),
+            }
+        )
+    return items
+
+
+def compute_index_sha256(payload: dict[str, Any]) -> str:
+    """Compute canonical SHA-256 over the payload excluding ``index_sha256``."""
+    body = {k: v for k, v in payload.items() if k != "index_sha256"}
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def build_search_index(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Deterministically build the complete 8-category portfolio search index."""
+    projects = _load_manifest_projects(repo_root)
+    pages = _index_pages()
+    products = _index_products()
+    chapters = _index_chapters(projects, repo_root)
+    labs = _index_labs()
+    war_room = _index_war_room()
+    design_studio = _index_design_studio()
+    agent_dags = _index_agent_dags()
+    packages = _index_packages(projects)
+
+    items = [
+        *pages,
+        *products,
+        *chapters,
+        *labs,
+        *war_room,
+        *design_studio,
+        *agent_dags,
+        *packages,
+    ]
+    counts = {
+        "packages": len(packages),
+        "chapters": len(chapters),
+        "labs": len(labs),
+        "products": len(products),
+        "war_room": len(war_room),
+        "design_studio": len(design_studio),
+        "agent_dags": len(agent_dags),
+        "pages": len(pages),
+        "total": len(items),
+    }
+    payload: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "contract": CONTRACT,
+        "counts": counts,
+        "items": items,
+    }
+    payload["index_sha256"] = compute_index_sha256(payload)
+    return payload
+
+
+def write_search_index(
+    out_path: Path = SEARCH_INDEX_PATH,
+    repo_root: Path = REPO_ROOT,
+) -> dict[str, Any]:
+    """Build and write ``search-index.json`` deterministically to ``out_path``."""
+    payload = build_search_index(repo_root=repo_root)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    out_path.write_text(rendered, encoding="utf-8")
+    return payload
+
+
+def verify_search_index(data: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Validate structure, category counts, href hygiene, uniqueness, and SHA-256."""
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        return False, ["search index payload must be a JSON object"]
+
+    if data.get("schema_version") != SCHEMA_VERSION:
+        errors.append(f"unexpected schema_version: {data.get('schema_version')!r}")
+    if data.get("contract") != CONTRACT:
+        errors.append(f"unexpected contract: {data.get('contract')!r}")
+
+    recorded_sha = data.get("index_sha256")
+    expected_sha = compute_index_sha256(data)
+    if not isinstance(recorded_sha, str) or len(recorded_sha) != 64 or recorded_sha != expected_sha:
+        errors.append(f"index_sha256 mismatch: recorded={recorded_sha!r} expected={expected_sha!r}")
+
+    items = data.get("items")
+    if not isinstance(items, list) or not items:
+        errors.append("items must be a non-empty list")
+        return False, errors
+
+    seen_ids: set[str] = set()
+    observed_counts: dict[str, int] = {k: 0 for k in EXPECTED_COUNTS}
+
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            errors.append(f"item[{idx}] is not an object")
+            continue
+        item_id = str(item.get("id") or "").strip()
+        title = str(item.get("title") or "").strip()
+        href = str(item.get("href") or "").strip()
+        category = str(item.get("category") or "").strip()
+
+        if not item_id:
+            errors.append(f"item[{idx}] missing non-empty id")
+        elif item_id in seen_ids:
+            errors.append(f"duplicate item id: {item_id}")
+        else:
+            seen_ids.add(item_id)
+
+        if not title:
+            errors.append(f"item[{idx}] ({item_id}) missing non-empty title")
+
+        if not href:
+            errors.append(f"item[{idx}] ({item_id}) missing non-empty href")
+        else:
+            if href.startswith(("/", "http://", "https://")):
+                errors.append(f"item[{idx}] ({item_id}) non-relative href: {href!r}")
+            if "?" in href:
+                errors.append(f"item[{idx}] ({item_id}) href must not contain query string: {href!r}")
+            if not href.endswith(".html"):
+                errors.append(f"item[{idx}] ({item_id}) href must end with .html: {href!r}")
+            if ".." in href or not re.fullmatch(r"[A-Za-z0-9._-]+\.html", href):
+                errors.append(f"item[{idx}] ({item_id}) invalid relative html href: {href!r}")
+
+        count_key = CATEGORY_TO_COUNT_KEY.get(category)
+        if count_key is None:
+            errors.append(f"item[{idx}] ({item_id}) unknown category: {category!r}")
+        else:
+            observed_counts[count_key] += 1
+
+    counts = data.get("counts")
+    if not isinstance(counts, dict):
+        errors.append("counts must be an object")
+    else:
+        for key, expected_min in EXPECTED_COUNTS.items():
+            obs = observed_counts[key]
+            rec = counts.get(key)
+            if rec != obs:
+                errors.append(f"counts[{key!r}]={rec!r} does not match observed={obs}")
+            if obs != expected_min:
+                errors.append(f"category {key!r} count={obs}, expected={expected_min}")
+        expected_total = sum(EXPECTED_COUNTS.values())
+        if counts.get("total") != len(items) or len(items) != expected_total:
+            errors.append(
+                f"total count mismatch: counts.total={counts.get('total')!r}, len(items)={len(items)}, expected={expected_total}"
+            )
+
+    return len(errors) == 0, errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Build or verify the deterministic site-wide Cmd+K search index."
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=SEARCH_INDEX_PATH,
+        help="Output path for generated search-index.json (default: site/assets/search-index.json)",
+    )
+    parser.add_argument(
+        "--verify",
+        type=Path,
+        default=None,
+        help="Verify an existing search-index.json file instead of writing a new one.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.verify is not None:
+        if not args.verify.exists():
+            print(f"FAIL: search index file not found: {args.verify}", file=sys.stderr)
+            return 1
+        try:
+            data = json.loads(args.verify.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"FAIL: unable to parse {args.verify}: {exc}", file=sys.stderr)
+            return 1
+        ok, errs = verify_search_index(data)
+        if not ok:
+            print(f"FAIL: {args.verify} failed verification ({len(errs)} error(s)):", file=sys.stderr)
+            for err in errs:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        c = data["counts"]
+        print(
+            f"OK: {args.verify} verified ({c['total']} items: "
+            f"{c['packages']} packages, {c['chapters']} chapters, {c['labs']} labs, "
+            f"{c['products']} products, {c['war_room']} war-room, "
+            f"{c['design_studio']} design-studio, {c['agent_dags']} agent-dags, "
+            f"{c['pages']} pages; sha256={data['index_sha256'][:16]}...)"
+        )
+        return 0
+
+    payload = write_search_index(out_path=args.out)
+    c = payload["counts"]
+    print(
+        f"Wrote {args.out} ({c['total']} items; sha256={payload['index_sha256'][:16]}...)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

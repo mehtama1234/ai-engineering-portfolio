@@ -266,6 +266,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/agent-debugger/workflows",
                         "/api/agent-debugger/replay",
                         "/api/briefings/pack",
+                        "/api/roofline/simulate",
+                        "/api/rollout/ledger",
+                        "/api/rollout/evaluate",
                     ],
                 },
             )
@@ -357,6 +360,11 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
             from ai_jobs.briefings import load_or_build_hiring_proof_pack
 
             self._send_json(200, load_or_build_hiring_proof_pack())
+            return
+        if path == "/api/rollout/ledger":
+            from ai_jobs.rollout_lab import load_or_run_ledger
+
+            self._send_json(200, load_or_run_ledger())
             return
         super().do_GET()
 
@@ -525,6 +533,23 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     model_tier=model_tier,
                     prompt_guard=prompt_guard,
                 )
+                self._send_json(200, res)
+            elif path == "/api/roofline/simulate":
+                from ai_jobs.roofline_sim import simulate_roofline
+
+                res = simulate_roofline(body)
+                self._send_json(200, res)
+            elif path == "/api/rollout/evaluate":
+                from ai_jobs.rollout_lab import evaluate_candidate_rollout
+
+                baseline_version = body.get("baseline_version")
+                if baseline_version is not None and not isinstance(baseline_version, str):
+                    raise ValueError("baseline_version must be a string or null")
+                raw_candidate = body.get("candidate")
+                if "candidate" in body and raw_candidate is not None and not isinstance(raw_candidate, dict):
+                    raise ValueError("candidate must be a JSON object")
+                cand = raw_candidate if isinstance(raw_candidate, dict) else body
+                res = evaluate_candidate_rollout(cand, baseline_version=baseline_version)
                 self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})

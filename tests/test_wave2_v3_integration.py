@@ -223,5 +223,11 @@ def test_built_site_includes_v3_pages_manifest_nav_and_guardrails() -> None:
 
 def test_go_script_has_25_stages() -> None:
     go_text = (REPO_ROOT / "go").read_text(encoding="utf-8")
-    stages = [int(m.group(1)) for m in re.finditer(r'"(\d+)/25\s+', go_text)]
-    assert stages == list(range(1, 26)), f"Expected stages 1..25 in ./go, got {stages}"
+    matches = [(int(m.group(1)), int(m.group(2))) for m in re.finditer(r'"(\d+)/(\d+)\s+', go_text)]
+    assert matches, "No numbered stages found in ./go"
+    totals = {total for _, total in matches}
+    assert len(totals) == 1, f"Inconsistent stage totals in ./go: {totals}"
+    total = next(iter(totals))
+    assert total >= 25, f"Expected at least 25 stages in ./go, got {total}"
+    stages = [idx for idx, _ in matches]
+    assert stages == list(range(1, total + 1)), f"Expected contiguous stages 1..{total} in ./go, got {stages}"

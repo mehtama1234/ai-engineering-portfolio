@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU Roofline Simulator — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more__menu { position:absolute; right:0; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a.is-on { background:var(--sand); color:var(--ink); }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .rf-wrap, .rf-wrap * { box-sizing:border-box; }
+    .rf-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .rf-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .rf-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .rf-btn:hover { border-color:var(--rust); }
+    .rf-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .rf-btn--primary:hover { opacity:0.92; }
+    .rf-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .rf-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .rf-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .rf-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .rf-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .rf-field--full { grid-column:1 / -1; }
+    .rf-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .rf-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .rf-select { width:100%; max-width:100%; min-width:0; padding:8px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:500 13.5px/1.3 var(--font-body); }
+    .rf-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .rf-checkrow { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font-size:13.5px; cursor:pointer; min-width:0; }
+    .rf-checkrow input { accent-color:var(--rust); flex:0 0 auto; }
+    .rf-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .rf-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .rf-banner--oom { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .rf-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .rf-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .rf-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .rf-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .rf-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .rf-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+    .rf-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .rf-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .rf-vram-track { width:100%; height:10px; border-radius:999px; background:var(--paper); border:1px solid var(--line); overflow:hidden; margin:6px 0 12px; }
+    .rf-vram-fill { height:100%; background:var(--rust); transition:width 0.15s ease; }
+    .rf-vram-fill.is-oom { background:var(--hold); }
+    .rf-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:920px) {
+      .rf-workbench, .rf-charts { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .rf-controls, .rf-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="roofline.html" class="sd-nav__a is-on">Roofline</a><a href="rollout-lab.html" class="sd-nav__a">Rollout Lab</a><a href="redteam.html" class="sd-nav__a">Red-Team</a><a href="agent-debugger.html" class="sd-nav__a">Agent Debugger</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="quickstart.html" class="sd-nav__a">Quickstart</a><details class="sd-more"><summary class="sd-more__sum">More &#9662;</summary><div class="sd-more__menu"><a href="briefings.html" class="sd-more__a">Briefings</a><a href="design-studio.html" class="sd-more__a">Design Studio</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="products.html" class="sd-more__a">Products</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="passport.html" class="sd-more__a">Passport</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="interview.html" class="sd-more__a">Interview</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="packages.html" class="sd-more__a">Packages</a><a href="pulse.html" class="sd-more__a">Pulse</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Hardware-to-Cloud Physics</span>
+            <span class="ev-pill">6 Accelerator Profiles</span>
+          </div>
+          <h1>GPU Roofline &amp; Diurnal Autoscaling Simulator</h1>
+          <p class="sd-hero__ans">Model arithmetic intensity, HBM bandwidth versus compute ceilings, KV-cache VRAM limits, TTFT/ITL latency, and 24-hour diurnal autoscaling savings across H100, H200, B200, A100, L40S, and Apple M3 Ultra.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#roofline-lab">Launch Simulator</a>
+            <a class="sd-btn" href="design-studio.html">Design Studio</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>6 Profiles</strong><span>H100 to M3 Ultra</span></div>
+          <div class="sd-stat"><strong id="rf-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Physics Invariants</span></div>
+          <div class="sd-stat"><strong><code>9db18d1406</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap rf-wrap" id="roofline-lab">
+      <section class="sd-sec">
+        <h2>Interactive Roofline &amp; Fleet Autoscaling Controls</h2>
+        <p class="sd-lead" id="rf-mode-note">Detecting runtime mode...</p>
+
+        <div class="rf-presets">
+          <button type="button" class="rf-btn rf-btn--primary" data-preset="h100_default">H100 70B FP8 Disagg</button>
+          <button type="button" class="rf-btn" data-preset="b200_scale">B200 70B High-QPS</button>
+          <button type="button" class="rf-btn" data-preset="m3_local">M3 Ultra 32B INT4</button>
+          <button type="button" class="rf-btn" data-preset="l40s_oom">L40S 70B FP16 (OOM)</button>
+        </div>
+
+        <div class="rf-workbench">
+          <div class="rf-panel">
+            <h3>Hardware &amp; Serving Configuration</h3>
+            <div class="rf-controls">
+              <label class="rf-field">
+                <span class="rf-label">Accelerator</span>
+                <select id="rf-accel" class="rf-select"><option value="h100_sxm" selected>H100 SXM 80GB (3350 GB/s)</option><option value="h200_sxm">H200 SXM 141GB (4800 GB/s)</option><option value="b200_sxm">B200 SXM 192GB (8000 GB/s)</option><option value="a100_80gb">A100 SXM 80GB (2039 GB/s)</option><option value="l40s_48gb">L40S 48GB (864 GB/s)</option><option value="m3_ultra">Apple M3 Ultra 192GB (800 GB/s)</option></select>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Model</span>
+                <select id="rf-model" class="rf-select"><option value="llama_8b">Llama-3 8B</option><option value="qwen_14b">Qwen-2.5 14B</option><option value="coder_32b">Qwen-2.5 Coder 32B</option><option value="llama_70b" selected>Llama-3 70B</option></select>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Quantization</span>
+                <select id="rf-quant" class="rf-select"><option value="fp16">FP16 / BF16</option><option value="fp8" selected>FP8 (E4M3)</option><option value="int4">INT4 (AWQ/GPTQ)</option></select>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">TP Degree <strong id="rf-tp-val">2</strong></span>
+                <input id="rf-tp" class="rf-range" type="range" min="1" max="8" step="1" value="2"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Batch Size <strong id="rf-batch-val">16</strong></span>
+                <input id="rf-batch" class="rf-range" type="range" min="1" max="64" step="1" value="16"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Prompt Tokens <strong id="rf-prompt-val">2048</strong></span>
+                <input id="rf-prompt" class="rf-range" type="range" min="256" max="16384" step="256" value="2048"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Output Tokens <strong id="rf-output-val">512</strong></span>
+                <input id="rf-output" class="rf-range" type="range" min="64" max="4096" step="64" value="512"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Prefix Cache Hit <strong id="rf-cache-val">35%</strong></span>
+                <input id="rf-cache" class="rf-range" type="range" min="0" max="80" step="5" value="35"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Peak QPS <strong id="rf-qps-val">40</strong></span>
+                <input id="rf-qps" class="rf-range" type="range" min="2" max="200" step="2" value="40"/>
+              </label>
+              <label class="rf-field">
+                <span class="rf-label">Target Util <strong id="rf-util-val">75%</strong></span>
+                <input id="rf-util" class="rf-range" type="range" min="40" max="95" step="5" value="75"/>
+              </label>
+              <label class="rf-checkrow rf-field--full">
+                <input id="rf-cont-batch" type="checkbox" checked/>
+                <span>Continuous Batching (iteration-level scheduling)</span>
+              </label>
+              <label class="rf-checkrow rf-field--full">
+                <input id="rf-spec-dec" type="checkbox"/>
+                <span>Speculative Decoding (1.45x decode token speedup)</span>
+              </label>
+              <label class="rf-checkrow rf-field--full">
+                <input id="rf-disagg" type="checkbox" checked/>
+                <span>Disaggregated Prefill &amp; Decode Pools (eliminates prefill-stall ITL jitter)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rf-panel">
+            <h3>Live Telemetry &amp; Unit Economics</h3>
+            <div id="rf-status-banner" class="rf-banner rf-banner--ok">
+              Ready: inspecting deterministic roofline and 24-hour diurnal autoscaling curves.
+            </div>
+            <div class="rf-label" style="margin-bottom:2px;">
+              <span>VRAM Footprint per GPU</span>
+              <strong id="rf-vram-label">43.3 / 80 GB</strong>
+            </div>
+            <div class="rf-vram-track">
+              <div id="rf-vram-fill" class="rf-vram-fill" style="width:54.2%;"></div>
+            </div>
+            <div class="rf-metrics" id="rf-metrics-grid">
+              <div class="rf-metric">
+                <div class="rf-metric__k">Ridge Point</div>
+                <div class="rf-metric__v" id="rf-m-ridge">590.8 F/B</div>
+                <div class="rf-metric__sub" id="rf-m-regime">memory_bandwidth_bound</div>
+              </div>
+              <div class="rf-metric">
+                <div class="rf-metric__k">TTFT / ITL</div>
+                <div class="rf-metric__v" id="rf-m-lat">1301.1 / 18.03 ms</div>
+                <div class="rf-metric__sub" id="rf-m-tps">888 tok/s per replica</div>
+              </div>
+              <div class="rf-metric">
+                <div class="rf-metric__k">KV Cache / GPU</div>
+                <div class="rf-metric__v" id="rf-m-kv">3.12 GB</div>
+                <div class="rf-metric__sub" id="rf-m-wt">Weights: 35.0 GB</div>
+              </div>
+              <div class="rf-metric">
+                <div class="rf-metric__k">24h Autoscale Cost</div>
+                <div class="rf-metric__v" id="rf-m-auto">$3,725</div>
+                <div class="rf-metric__sub" id="rf-m-static">Static peak: $5,530</div>
+              </div>
+              <div class="rf-metric">
+                <div class="rf-metric__k">Daily Savings</div>
+                <div class="rf-metric__v" id="rf-m-save">-32.6%</div>
+                <div class="rf-metric__sub" id="rf-m-save-usd">$1,805/day saved</div>
+              </div>
+              <div class="rf-metric">
+                <div class="rf-metric__k">Cost / 1M Out Tok</div>
+                <div class="rf-metric__v" id="rf-m-cpm">$3.17</div>
+                <div class="rf-metric__sub" id="rf-m-gpus">22-72 GPUs active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rf-charts">
+          <div class="rf-chart-card">
+            <h3>Roofline: Arithmetic Intensity vs. Attainable TFLOPs/s</h3>
+            <div id="rf-chart-roofline"><svg class="sd-svg" id="rf-svg-roofline" viewBox="0 0 680 340" role="img" aria-label="Log-log GPU Roofline chart showing ridge point, prefill, and decode operating points"><rect x="0" y="0" width="680" height="340" rx="6" fill="var(--sand)" stroke="var(--line)"/><line x1="109.2" y1="34" x2="109.2" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="109.2" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">1</text><line x1="199.7" y1="34" x2="199.7" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="199.7" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">4</text><line x1="290.2" y1="34" x2="290.2" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="290.2" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">16</text><line x1="380.6" y1="34" x2="380.6" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="380.6" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">64</text><line x1="471.1" y1="34" x2="471.1" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="471.1" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">256</text><line x1="561.5" y1="34" x2="561.5" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="561.5" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">1024</text><line x1="652.0" y1="34" x2="652.0" y2="292" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="652.0" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">4096</text><line x1="64" y1="292.0" x2="652" y2="292.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="296.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">1</text><line x1="64" y1="227.5" x2="652" y2="227.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="231.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">10</text><line x1="64" y1="163.0" x2="652" y2="163.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="167.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">100</text><line x1="64" y1="98.5" x2="652" y2="98.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="102.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">1000</text><line x1="64" y1="34.0" x2="652" y2="34.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="38.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">10000</text><line x1="64" y1="292" x2="652" y2="292" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="64" y1="34" x2="64" y2="292" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="525.6" y1="79.4" x2="525.6" y2="292" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/><polyline fill="none" stroke="var(--rust)" stroke-width="3" points="64.0,277.5 109.2,258.1 154.5,238.7 199.7,219.3 244.9,199.9 290.2,180.5 335.4,161.1 380.6,141.6 425.8,122.2 471.1,102.8 516.3,83.4 525.6,79.4 561.5,79.4 606.8,79.4 652.0,79.4"/><circle cx="525.6" cy="79.4" r="5" fill="var(--paper)" stroke="var(--rust)" stroke-width="2.5"/><text x="533.6" y="71.4" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Ridge 590.8 F/B</text><circle cx="332.5" cy="162.3" r="6.5" fill="var(--hold)" stroke="var(--paper)" stroke-width="2"/><text x="342.5" y="166.3" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Decode (30.6 F/B)</text><circle cx="652.0" cy="79.4" r="6.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="2"/><text x="527.0" y="97.4" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Prefill (45169.4 F/B)</text><text x="358.0" y="330" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Arithmetic Intensity (FLOPs / Byte, log scale)</text><text x="18" y="163.0" text-anchor="middle" transform="rotate(-90 18 163.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Attainable TFLOPs/s (log)</text><text x="64" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">H100 SXM 80GB &middot; Peak 1979 TFLOPs &middot; 3350 GB/s HBM</text></svg></div>
+          </div>
+          <div class="rf-chart-card">
+            <h3>24-Hour Diurnal Autoscaling vs. Static Peak Provisioning</h3>
+            <div id="rf-chart-diurnal"><svg class="sd-svg" id="rf-svg-diurnal" viewBox="0 0 680 320" role="img" aria-label="24-hour diurnal autoscaling GPU count and cost savings curve versus static peak provisioning"><rect x="0" y="0" width="680" height="320" rx="6" fill="var(--sand)" stroke="var(--line)"/><line x1="58.0" y1="36" x2="58.0" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="58.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">00:00</text><line x1="161.7" y1="36" x2="161.7" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="161.7" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">04:00</text><line x1="265.3" y1="36" x2="265.3" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="265.3" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">08:00</text><line x1="369.0" y1="36" x2="369.0" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="369.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">12:00</text><line x1="472.6" y1="36" x2="472.6" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="472.6" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">16:00</text><line x1="576.3" y1="36" x2="576.3" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="576.3" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">20:00</text><line x1="654.0" y1="36" x2="654.0" y2="274" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="654.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">23:00</text><line x1="58" y1="274.0" x2="654" y2="274.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="278.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">0</text><line x1="58" y1="214.5" x2="654" y2="214.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="218.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">21</text><line x1="58" y1="155.0" x2="654" y2="155.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="159.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">42</text><line x1="58" y1="95.5" x2="654" y2="95.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="99.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">62</text><line x1="58" y1="36.0" x2="654" y2="36.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="40.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">83</text><polygon points="58.0,67.5 654.0,67.5 654.0,182.2 628.1,165.0 602.2,153.6 576.3,136.4 550.3,113.4 524.4,90.5 498.5,73.3 472.6,67.5 446.7,67.5 420.8,67.5 394.9,67.5 369.0,73.3 343.0,79.0 317.1,90.5 291.2,102.0 265.3,136.4 239.4,165.0 213.5,193.7 187.6,205.2 161.7,210.9 135.7,210.9 109.8,205.2 83.9,193.7 58.0,188.0" fill="var(--peach-soft)" opacity="0.72"/><polygon points="58.0,274.0 58.0,188.0 83.9,193.7 109.8,205.2 135.7,210.9 161.7,210.9 187.6,205.2 213.5,193.7 239.4,165.0 265.3,136.4 291.2,102.0 317.1,90.5 343.0,79.0 369.0,73.3 394.9,67.5 420.8,67.5 446.7,67.5 472.6,67.5 498.5,73.3 524.4,90.5 550.3,113.4 576.3,136.4 602.2,153.6 628.1,165.0 654.0,182.2 654.0,274.0" fill="var(--rust)" opacity="0.22"/><line x1="58" y1="67.5" x2="654" y2="67.5" stroke="var(--hold)" stroke-width="2.2" stroke-dasharray="6 4"/><polyline fill="none" stroke="var(--rust)" stroke-width="3" points="58.0,188.0 83.9,193.7 109.8,205.2 135.7,210.9 161.7,210.9 187.6,205.2 213.5,193.7 239.4,165.0 265.3,136.4 291.2,102.0 317.1,90.5 343.0,79.0 369.0,73.3 394.9,67.5 420.8,67.5 446.7,67.5 472.6,67.5 498.5,73.3 524.4,90.5 550.3,113.4 576.3,136.4 602.2,153.6 628.1,165.0 654.0,182.2"/><line x1="58" y1="274" x2="654" y2="274" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="58" y1="36" x2="58" y2="274" stroke="var(--line-strong)" stroke-width="1.5"/><text x="648" y="61.5" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="11" font-weight="600">Static Peak: 72 GPUs ($5,530/day)</text><text x="58" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">Autoscale $3,725/day &middot; Saves $1,805/day (32.6%)</text><text x="356.0" y="310" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">UTC Hour of Day (Diurnal Traffic Profile)</text><text x="18" y="155.0" text-anchor="middle" transform="rotate(-90 18 155.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Active GPUs</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>6-Accelerator Verified Baseline Matrix</h2>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Accelerator</th>
+                <th>Reference Workload</th>
+                <th>Ridge (F/B)</th>
+                <th>TTFT</th>
+                <th>ITL</th>
+                <th>VRAM / GPU</th>
+                <th>24h Autoscale</th>
+                <th>Diurnal Savings</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>H100 SXM 80GB</strong></td><td><code>llama_70b</code> / <code>fp8</code> (TP2)</td><td>590.8</td><td>1301.1 ms</td><td>18.03 ms</td><td>43.3 / 80 GB</td><td>$3,725</td><td>-32.6%</td></tr><tr><td><strong>H200 SXM 141GB</strong></td><td><code>llama_70b</code> / <code>fp8</code> (TP1)</td><td>412.3</td><td>2446.0 ms</td><td>23.65 ms</td><td>84.7 / 141 GB</td><td>$3,276</td><td>-33.4%</td></tr><tr><td><strong>B200 SXM 192GB</strong></td><td><code>llama_70b</code> / <code>fp8</code> (TP1)</td><td>562.5</td><td>1075.7 ms</td><td>14.19 ms</td><td>85.3 / 192 GB</td><td>$3,048</td><td>-32.6%</td></tr><tr><td><strong>A100 SXM 80GB</strong></td><td><code>llama_70b</code> / <code>int4</code> (TP2)</td><td>306.0</td><td>4786.5 ms</td><td>17.80 ms</td><td>26.1 / 80 GB</td><td>$2,888</td><td>-32.6%</td></tr><tr><td><strong>L40S 48GB</strong></td><td><code>coder_32b</code> / <code>fp8</code> (TP2)</td><td>848.4</td><td>1605.8 ms</td><td>32.98 ms</td><td>21.6 / 48 GB</td><td>$2,321</td><td>-33.3%</td></tr><tr><td><strong>Apple M3 Ultra 192GB</strong></td><td><code>coder_32b</code> / <code>int4</code> (TP1)</td><td>135.0</td><td>23767.7 ms</td><td>41.18 ms</td><td>28.0 / 192 GB</td><td>$117</td><td>-32.0%</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <div class="sd-card">
+          <p>All <code>6</code> accelerator profiles and <code>8/8</code> physics/economics invariants are deterministically verified and sealed with SHA-256.</p>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;">Receipt SHA-256: <code>9db18d14061920032b98e601c6c7417a415628ee8bd66fabfa7078d72e82acf2</code></p>
+          <pre class="rf-pre">env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-all
+env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-receipt experiments/results/roofline_receipt.json</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const payload = {"accelerators": {"h100_sxm": {"id": "h100_sxm", "name": "H100 SXM 80GB", "vendor": "NVIDIA Hopper", "vram_gb": 80.0, "hbm_bw_gbps": 3350.0, "fp16_tflops": 989.0, "fp8_tflops": 1979.0, "int4_tops": 1979.0, "hourly_usd": 3.2, "tdp_w": 700.0, "base_overhead_gb": 2.4}, "h200_sxm": {"id": "h200_sxm", "name": "H200 SXM 141GB", "vendor": "NVIDIA Hopper HBM3e", "vram_gb": 141.0, "hbm_bw_gbps": 4800.0, "fp16_tflops": 989.0, "fp8_tflops": 1979.0, "int4_tops": 1979.0, "hourly_usd": 4.1, "tdp_w": 700.0, "base_overhead_gb": 2.8}, "b200_sxm": {"id": "b200_sxm", "name": "B200 SXM 192GB", "vendor": "NVIDIA Blackwell", "vram_gb": 192.0, "hbm_bw_gbps": 8000.0, "fp16_tflops": 2250.0, "fp8_tflops": 4500.0, "int4_tops": 9000.0, "hourly_usd": 6.5, "tdp_w": 1000.0, "base_overhead_gb": 3.5}, "a100_80gb": {"id": "a100_80gb", "name": "A100 SXM 80GB", "vendor": "NVIDIA Ampere", "vram_gb": 80.0, "hbm_bw_gbps": 2039.0, "fp16_tflops": 312.0, "fp8_tflops": 312.0, "int4_tops": 624.0, "hourly_usd": 1.9, "tdp_w": 400.0, "base_overhead_gb": 2.2}, "l40s_48gb": {"id": "l40s_48gb", "name": "L40S 48GB", "vendor": "NVIDIA Ada Lovelace", "vram_gb": 48.0, "hbm_bw_gbps": 864.0, "fp16_tflops": 362.0, "fp8_tflops": 733.0, "int4_tops": 733.0, "hourly_usd": 1.15, "tdp_w": 350.0, "base_overhead_gb": 1.8}, "m3_ultra": {"id": "m3_ultra", "name": "Apple M3 Ultra 192GB", "vendor": "Apple Silicon Unified", "vram_gb": 192.0, "hbm_bw_gbps": 800.0, "fp16_tflops": 54.0, "fp8_tflops": 54.0, "int4_tops": 108.0, "hourly_usd": 0.45, "tdp_w": 140.0, "base_overhead_gb": 4.0}}, "models": {"llama_8b": {"id": "llama_8b", "name": "Llama-3 8B", "params_b": 8.0, "layers": 32, "kv_heads": 8, "head_dim": 128}, "qwen_14b": {"id": "qwen_14b", "name": "Qwen-2.5 14B", "params_b": 14.0, "layers": 40, "kv_heads": 8, "head_dim": 128}, "coder_32b": {"id": "coder_32b", "name": "Qwen-2.5 Coder 32B", "params_b": 32.0, "layers": 64, "kv_heads": 8, "head_dim": 128}, "llama_70b": {"id": "llama_70b", "name": "Llama-3 70B", "params_b": 70.0, "layers": 80, "kv_heads": 8, "head_dim": 128}}, "quantizations": {"fp16": {"id": "fp16", "label": "FP16 / BF16", "weight_bytes": 2.0, "kv_bytes": 2.0, "tflops_key": "fp16_tflops", "compute_eff": 0.62, "bw_eff": 0.78}, "fp8": {"id": "fp8", "label": "FP8 (E4M3)", "weight_bytes": 1.0, "kv_bytes": 1.0, "tflops_key": "fp8_tflops", "compute_eff": 0.58, "bw_eff": 0.76}, "int4": {"id": "int4", "label": "INT4 (AWQ/GPTQ)", "weight_bytes": 0.55, "kv_bytes": 1.0, "tflops_key": "int4_tops", "compute_eff": 0.5, "bw_eff": 0.72}}, "diurnal_curve_24h": [0.42, 0.36, 0.31, 0.28, 0.28, 0.3, 0.38, 0.52, 0.68, 0.82, 0.9, 0.94, 0.96, 0.98, 1.0, 1.0, 0.99, 0.95, 0.88, 0.78, 0.68, 0.58, 0.5, 0.45], "default_config": {"accelerator": "h100_sxm", "model": "llama_70b", "quantization": "fp8", "tp_degree": 2, "batch_size": 16, "prompt_tokens": 2048, "output_tokens": 512, "prefix_cache_hit_rate": 0.35, "peak_qps": 40.0, "target_util": 0.75, "continuous_batching": true, "speculative_decoding": false, "disaggregated_prefill_decode": true}};
+      const ACCELERATOR_CATALOG = payload.accelerators;
+      const MODEL_CATALOG = payload.models;
+      const QUANT_CATALOG = payload.quantizations;
+      const DIURNAL_CURVE_24H = payload.diurnal_curve_24h;
+      const DEFAULT_CONFIG = payload.default_config;
+      const ROOFLINE_SAMPLE_AIS = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0];
+
+      let liveMode = false;
+      const modeBadge = document.getElementById("rf-mode-badge");
+      const modeNote = document.getElementById("rf-mode-note");
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : { mode: "static_browser" }; })
+        .then(function(d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          modeBadge.textContent = liveMode ? "LIVE PYTHON" : "STATIC JS";
+          modeNote.textContent = liveMode
+            ? "Live Python Backend active: parameters simulate via POST /api/roofline/simulate using src/ai_jobs/roofline_sim.py."
+            : "Static GitHub Pages mode: deterministic in-browser physics mirrors src/ai_jobs/roofline_sim.py with zero API calls.";
+        })
+        .catch(function() {
+          liveMode = false;
+          modeBadge.textContent = "STATIC JS";
+          modeNote.textContent = "Static browser simulator active with exact Python physics parity.";
+        });
+
+      function escHtml(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function round2(v) {
+        return Math.round((v + Number.EPSILON) * 100) / 100;
+      }
+
+      function simulateRooflineStatic(rawCfg) {
+        const merged = Object.assign({}, DEFAULT_CONFIG, rawCfg || {});
+        const accel = ACCELERATOR_CATALOG[String(merged.accelerator)];
+        const model = MODEL_CATALOG[String(merged.model)];
+        const quant = QUANT_CATALOG[String(merged.quantization)];
+        const tpDegree = Math.max(1, Math.min(8, parseInt(merged.tp_degree, 10)));
+        const batchSize = Math.max(1, Math.min(256, parseInt(merged.batch_size, 10)));
+        const promptTokens = Math.max(1, parseInt(merged.prompt_tokens, 10));
+        const outputTokens = Math.max(1, parseInt(merged.output_tokens, 10));
+        const prefixCacheHitRate = Math.max(0.0, Math.min(0.95, Number(merged.prefix_cache_hit_rate)));
+        const peakQps = Math.max(0.01, Number(merged.peak_qps));
+        const targetUtil = Math.max(0.10, Math.min(0.99, Number(merged.target_util)));
+        const continuousBatching = Boolean(merged.continuous_batching);
+        const speculativeDecoding = Boolean(merged.speculative_decoding);
+        const disaggregated = Boolean(merged.disaggregated_prefill_decode);
+
+        const peakTflops = Number(accel[quant.tflops_key]);
+        const hbmBwGbps = Number(accel.hbm_bw_gbps);
+        const ridgePoint = (peakTflops * 1000.0) / hbmBwGbps;
+
+        const weightsGbPerGpu = (model.params_b * quant.weight_bytes) / tpDegree;
+        const seqLen = promptTokens + outputTokens;
+        const kvBytesPerToken = 2.0 * model.layers * model.kv_heads * model.head_dim * quant.kv_bytes;
+        const kvCacheGbPerGpu = (kvBytesPerToken * seqLen * batchSize / Math.pow(1024.0, 3)) / tpDegree;
+        const overheadGbPerGpu = accel.base_overhead_gb + 0.08 * weightsGbPerGpu;
+        const vramUsedGb = weightsGbPerGpu + kvCacheGbPerGpu + overheadGbPerGpu;
+        const vramGb = Number(accel.vram_gb);
+        const vramHeadroomGb = vramGb - vramUsedGb;
+        const vramUtilizationPct = (vramUsedGb / vramGb) * 100.0;
+        const oom = vramUsedGb > vramGb;
+
+        const effPromptTokens = promptTokens * (1.0 - 0.80 * prefixCacheHitRate);
+        const prefillFlops = 2.0 * model.params_b * 1e9 * effPromptTokens * batchSize;
+        const prefillBytes = (weightsGbPerGpu * tpDegree + kvCacheGbPerGpu * tpDegree * 0.5) * 1e9;
+        const prefillAi = prefillFlops / Math.max(1.0, prefillBytes);
+        const prefillRegime = prefillAi >= ridgePoint ? "compute_bound" : "memory_bandwidth_bound";
+        const attainablePrefillTflops = Math.min(peakTflops, (prefillAi * hbmBwGbps) / 1000.0);
+
+        const decodeFlopsPerStep = 2.0 * model.params_b * 1e9 * batchSize;
+        const decodeBytesPerStep = (weightsGbPerGpu * tpDegree + 0.5 * kvCacheGbPerGpu * tpDegree) * 1e9;
+        const decodeAi = decodeFlopsPerStep / Math.max(1.0, decodeBytesPerStep);
+        const decodeRegime = decodeAi >= ridgePoint ? "compute_bound" : "memory_bandwidth_bound";
+        const attainableDecodeTflops = Math.min(peakTflops, (decodeAi * hbmBwGbps) / 1000.0);
+
+        const tpEff = tpDegree === 1 ? 1.0 : tpDegree * (1.0 - 0.06 * Math.log2(tpDegree));
+
+        const prefillComputeS = prefillFlops / (peakTflops * 1e12 * quant.compute_eff * tpEff);
+        const prefillBwS = prefillBytes / (hbmBwGbps * 1e9 * quant.bw_eff * tpEff);
+        const ttftMs = Math.max(prefillComputeS, prefillBwS) * 1000.0 * (disaggregated ? 0.85 : 1.0);
+
+        const decodeComputeS = decodeFlopsPerStep / (peakTflops * 1e12 * quant.compute_eff * tpEff);
+        const decodeBwS = decodeBytesPerStep / (hbmBwGbps * 1e9 * quant.bw_eff * tpEff);
+        const itlBaseMs = Math.max(decodeComputeS, decodeBwS) * 1000.0;
+        const batchFactor = 1.0 + (continuousBatching ? 0.012 : 0.045) * (batchSize - 1);
+        const specSpeedup = speculativeDecoding ? 1.45 : 1.0;
+        const disaggItlFactor = disaggregated ? 1.0 : 1.18;
+        const itlMs = (itlBaseMs * batchFactor * disaggItlFactor) / specSpeedup;
+
+        const e2eMs = ttftMs + itlMs * outputTokens;
+        const tokensPerSecPerReplica = (batchSize * (continuousBatching ? 1.0 : 0.65)) / Math.max(0.0001, itlMs / 1000.0);
+        const prefillReqPerSecPerReplica = (batchSize * (continuousBatching ? 1.0 : 0.70)) / Math.max(0.001, ttftMs / 1000.0);
+
+        const rawHours = [];
+        let staticPeakGpus = 0;
+        for (let hour = 0; hour < 24; hour++) {
+          const mult = DIURNAL_CURVE_24H[hour];
+          const qpsH = peakQps * mult;
+          const reqTokPerS = qpsH * outputTokens;
+          let prefillReplicasH = 0;
+          let decodeReplicasH = 1;
+          let autoscaleReplicasH = 1;
+          if (disaggregated) {
+            prefillReplicasH = Math.max(1, Math.ceil(qpsH / Math.max(0.1, prefillReqPerSecPerReplica * targetUtil)));
+            decodeReplicasH = Math.max(1, Math.ceil(reqTokPerS / Math.max(1.0, tokensPerSecPerReplica * targetUtil)));
+            autoscaleReplicasH = prefillReplicasH + decodeReplicasH;
+          } else {
+            decodeReplicasH = Math.max(1, Math.ceil(reqTokPerS / Math.max(1.0, tokensPerSecPerReplica * targetUtil)));
+            autoscaleReplicasH = decodeReplicasH;
+          }
+          const autoscaleGpusH = autoscaleReplicasH * tpDegree;
+          if (autoscaleGpusH > staticPeakGpus) {
+            staticPeakGpus = autoscaleGpusH;
+          }
+          rawHours.push({
+            hour: hour,
+            load_multiplier: mult,
+            qps: qpsH,
+            prefill_replicas: prefillReplicasH,
+            decode_replicas: decodeReplicasH,
+            autoscale_replicas: autoscaleReplicasH,
+            autoscale_gpus: autoscaleGpusH,
+          });
+        }
+
+        const hourlyUsdRate = Number(accel.hourly_usd);
+        const staticHourlyUsd = staticPeakGpus * hourlyUsdRate;
+        const diurnal24h = [];
+        let dailyAutoscaleUsd = 0.0;
+        let dailyStaticUsd = 0.0;
+        let dailyOutputTokens = 0.0;
+        let totalAutoscaleGpuHours = 0;
+        let minGpus = staticPeakGpus;
+
+        for (let i = 0; i < rawHours.length; i++) {
+          const row = rawHours[i];
+          const autoUsd = row.autoscale_gpus * hourlyUsdRate;
+          const savingsUsd = staticHourlyUsd - autoUsd;
+          dailyAutoscaleUsd += autoUsd;
+          dailyStaticUsd += staticHourlyUsd;
+          dailyOutputTokens += row.qps * outputTokens * 3600.0;
+          totalAutoscaleGpuHours += row.autoscale_gpus;
+          if (row.autoscale_gpus < minGpus) {
+            minGpus = row.autoscale_gpus;
+          }
+          diurnal24h.push({
+            hour: row.hour,
+            load_multiplier: round2(row.load_multiplier),
+            qps: round2(row.qps),
+            prefill_replicas: row.prefill_replicas,
+            decode_replicas: row.decode_replicas,
+            autoscale_replicas: row.autoscale_replicas,
+            autoscale_gpus: row.autoscale_gpus,
+            static_gpus: staticPeakGpus,
+            autoscale_hourly_usd: round2(autoUsd),
+            static_hourly_usd: round2(staticHourlyUsd),
+            hourly_savings_usd: round2(savingsUsd),
+          });
+        }
+
+        const dailySavingsUsd = dailyStaticUsd - dailyAutoscaleUsd;
+        const dailySavingsPct = dailyStaticUsd > 0.0 ? (dailySavingsUsd / dailyStaticUsd) * 100.0 : 0.0;
+        const costPer1mOut = dailyOutputTokens > 0.0 ? dailyAutoscaleUsd / (dailyOutputTokens / 1e6) : 0.0;
+        const staticCostPer1mOut = dailyOutputTokens > 0.0 ? dailyStaticUsd / (dailyOutputTokens / 1e6) : 0.0;
+        const avgAutoscaleGpus = totalAutoscaleGpuHours / 24.0;
+        const dailyEnergyKwh = (totalAutoscaleGpuHours * Number(accel.tdp_w)) / 1000.0;
+
+        const aiSet = Array.from(new Set(ROOFLINE_SAMPLE_AIS.concat([ridgePoint]))).sort(function(a, b) { return a - b; });
+        const rooflineCurvePoints = aiSet.map(function(ai) {
+          return {
+            ai_flops_per_byte: round2(ai),
+            attainable_tflops: round2(Math.min(peakTflops, (ai * hbmBwGbps) / 1000.0)),
+          };
+        });
+
+        return {
+          config: {
+            accelerator: accel.id,
+            model: model.id,
+            quantization: quant.id,
+            tp_degree: tpDegree,
+            batch_size: batchSize,
+            prompt_tokens: promptTokens,
+            output_tokens: outputTokens,
+            prefix_cache_hit_rate: round2(prefixCacheHitRate),
+            peak_qps: round2(peakQps),
+            target_util: round2(targetUtil),
+            continuous_batching: continuousBatching,
+            speculative_decoding: speculativeDecoding,
+            disaggregated_prefill_decode: disaggregated,
+          },
+          hardware: {
+            id: accel.id,
+            name: accel.name,
+            vendor: accel.vendor,
+            vram_gb: round2(vramGb),
+            hbm_bw_gbps: round2(hbmBwGbps),
+            peak_tflops: round2(peakTflops),
+            hourly_usd: round2(hourlyUsdRate),
+            tdp_w: round2(accel.tdp_w),
+          },
+          roofline: {
+            ridge_point_flops_per_byte: round2(ridgePoint),
+            prefill_ai_flops_per_byte: round2(prefillAi),
+            prefill_regime: prefillRegime,
+            attainable_prefill_tflops: round2(attainablePrefillTflops),
+            decode_ai_flops_per_byte: round2(decodeAi),
+            decode_regime: decodeRegime,
+            attainable_decode_tflops: round2(attainableDecodeTflops),
+          },
+          memory: {
+            weights_gb_per_gpu: round2(weightsGbPerGpu),
+            kv_cache_gb_per_gpu: round2(kvCacheGbPerGpu),
+            overhead_gb_per_gpu: round2(overheadGbPerGpu),
+            vram_used_gb: round2(vramUsedGb),
+            vram_gb: round2(vramGb),
+            vram_headroom_gb: round2(vramHeadroomGb),
+            vram_utilization_pct: round2(vramUtilizationPct),
+            oom: oom,
+          },
+          latency: {
+            ttft_ms: round2(ttftMs),
+            itl_ms: round2(itlMs),
+            e2e_ms: round2(e2eMs),
+            tokens_per_sec_per_replica: round2(tokensPerSecPerReplica),
+            prefill_req_per_sec_per_replica: round2(prefillReqPerSecPerReplica),
+          },
+          economics: {
+            daily_autoscale_usd: round2(dailyAutoscaleUsd),
+            daily_static_usd: round2(dailyStaticUsd),
+            daily_savings_usd: round2(dailySavingsUsd),
+            daily_savings_pct: round2(dailySavingsPct),
+            cost_per_1m_output_tokens_usd: round2(costPer1mOut),
+            static_cost_per_1m_output_tokens_usd: round2(staticCostPer1mOut),
+            peak_gpus: staticPeakGpus,
+            min_gpus: minGpus,
+            avg_autoscale_gpus: round2(avgAutoscaleGpus),
+            daily_energy_kwh: round2(dailyEnergyKwh),
+          },
+          diurnal_24h: diurnal24h,
+          roofline_curve_points: rooflineCurvePoints,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function renderRooflineSvg(sim) {
+        const w = 680, h = 340, pl = 64, pr = 28, pt = 34, pb = 48;
+        const pw = w - pl - pr, ph = h - pt - pb;
+        const minX = Math.log10(0.5), maxX = Math.log10(4096.0);
+        const minY = Math.log10(1.0), maxY = Math.log10(10000.0);
+        function sx(ai) {
+          const c = Math.max(0.5, Math.min(4096.0, ai));
+          return pl + ((Math.log10(c) - minX) / (maxX - minX)) * pw;
+        }
+        function sy(tf) {
+          const c = Math.max(1.0, Math.min(10000.0, tf));
+          return pt + ph - ((Math.log10(c) - minY) / (maxY - minY)) * ph;
+        }
+        const hw = sim.hardware, rf = sim.roofline, curve = sim.roofline_curve_points;
+        const pts = curve.map(function(p) { return sx(p.ai_flops_per_byte).toFixed(1) + "," + sy(p.attainable_tflops).toFixed(1); }).join(" ");
+        const ridgeX = sx(rf.ridge_point_flops_per_byte), ridgeY = sy(hw.peak_tflops);
+        const decX = sx(rf.decode_ai_flops_per_byte), decY = sy(rf.attainable_decode_tflops);
+        const preX = sx(rf.prefill_ai_flops_per_byte), preY = sy(rf.attainable_prefill_tflops);
+        const xTicks = [1, 4, 16, 64, 256, 1024, 4096];
+        const yTicks = [1, 10, 100, 1000, 10000];
+        let grid = "";
+        xTicks.forEach(function(t) {
+          const x = sx(t).toFixed(1);
+          grid += '<line x1="' + x + '" y1="' + pt + '" x2="' + x + '" y2="' + (pt + ph) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>';
+          grid += '<text x="' + x + '" y="' + (pt + ph + 18) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">' + t + '</text>';
+        });
+        yTicks.forEach(function(t) {
+          const y = sy(t).toFixed(1);
+          grid += '<line x1="' + pl + '" y1="' + y + '" x2="' + (pl + pw) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>';
+          grid += '<text x="' + (pl - 8) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">' + t + '</text>';
+        });
+        const decFill = rf.decode_regime === "memory_bandwidth_bound" ? "var(--hold)" : "var(--rust)";
+        return (
+          '<svg class="sd-svg" id="rf-svg-roofline" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Log-log GPU Roofline chart">' +
+          '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="var(--sand)" stroke="var(--line)"/>' +
+          grid +
+          '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (pl + pw) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<line x1="' + ridgeX.toFixed(1) + '" y1="' + ridgeY.toFixed(1) + '" x2="' + ridgeX.toFixed(1) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+          '<polyline fill="none" stroke="var(--rust)" stroke-width="3" points="' + pts + '"/>' +
+          '<circle cx="' + ridgeX.toFixed(1) + '" cy="' + ridgeY.toFixed(1) + '" r="5" fill="var(--paper)" stroke="var(--rust)" stroke-width="2.5"/>' +
+          '<text x="' + Math.min(pl + pw - 90, ridgeX + 8).toFixed(1) + '" y="' + Math.max(pt + 14, ridgeY - 8).toFixed(1) + '" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Ridge ' + rf.ridge_point_flops_per_byte.toFixed(1) + ' F/B</text>' +
+          '<circle cx="' + decX.toFixed(1) + '" cy="' + decY.toFixed(1) + '" r="6.5" fill="' + decFill + '" stroke="var(--paper)" stroke-width="2"/>' +
+          '<text x="' + Math.min(pl + pw - 110, decX + 10).toFixed(1) + '" y="' + Math.min(pt + ph - 8, decY + 4).toFixed(1) + '" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Decode (' + rf.decode_ai_flops_per_byte.toFixed(1) + ' F/B)</text>' +
+          '<circle cx="' + preX.toFixed(1) + '" cy="' + preY.toFixed(1) + '" r="6.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="2"/>' +
+          '<text x="' + Math.max(pl + 8, Math.min(pl + pw - 125, preX - 45)).toFixed(1) + '" y="' + Math.max(pt + 16, preY + 18).toFixed(1) + '" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Prefill (' + rf.prefill_ai_flops_per_byte.toFixed(1) + ' F/B)</text>' +
+          '<text x="' + (pl + pw / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Arithmetic Intensity (FLOPs / Byte, log scale)</text>' +
+          '<text x="18" y="' + (pt + ph / 2).toFixed(1) + '" text-anchor="middle" transform="rotate(-90 18 ' + (pt + ph / 2).toFixed(1) + ')" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Attainable TFLOPs/s (log)</text>' +
+          '<text x="' + pl + '" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">' + escHtml(hw.name) + ' &middot; Peak ' + hw.peak_tflops.toFixed(0) + ' TFLOPs &middot; ' + hw.hbm_bw_gbps.toFixed(0) + ' GB/s HBM</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderDiurnalSvg(sim) {
+        const w = 680, h = 320, pl = 58, pr = 26, pt = 36, pb = 46;
+        const pw = w - pl - pr, ph = h - pt - pb;
+        const rows = sim.diurnal_24h, econ = sim.economics;
+        const maxGpus = Math.max(2, econ.peak_gpus);
+        const yMax = Math.ceil(maxGpus * 1.15);
+        function sx(hr) { return pl + (hr / 23.0) * pw; }
+        function sy(g) { return pt + ph - (g / Math.max(1.0, yMax)) * ph; }
+        const autoPts = rows.map(function(r) { return sx(r.hour).toFixed(1) + "," + sy(r.autoscale_gpus).toFixed(1); }).join(" ");
+        const areaPts = sx(0).toFixed(1) + "," + (pt + ph).toFixed(1) + " " + autoPts + " " + sx(23).toFixed(1) + "," + (pt + ph).toFixed(1);
+        const staticY = sy(econ.peak_gpus);
+        const revPts = rows.slice().reverse().map(function(r) { return sx(r.hour).toFixed(1) + "," + sy(r.autoscale_gpus).toFixed(1); }).join(" ");
+        const savingsPoly = sx(0).toFixed(1) + "," + staticY.toFixed(1) + " " + sx(23).toFixed(1) + "," + staticY.toFixed(1) + " " + revPts;
+        let grid = "";
+        [0, 4, 8, 12, 16, 20, 23].forEach(function(hr) {
+          const x = sx(hr).toFixed(1);
+          grid += '<line x1="' + x + '" y1="' + pt + '" x2="' + x + '" y2="' + (pt + ph) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>';
+          grid += '<text x="' + x + '" y="' + (pt + ph + 18) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11">' + String(hr).padStart(2, "0") + ':00</text>';
+        });
+        for (let i = 0; i <= 4; i++) {
+          const val = yMax * i / 4;
+          const y = sy(val).toFixed(1);
+          grid += '<line x1="' + pl + '" y1="' + y + '" x2="' + (pl + pw) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>';
+          grid += '<text x="' + (pl - 8) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="11">' + Math.round(val) + '</text>';
+        }
+        return (
+          '<svg class="sd-svg" id="rf-svg-diurnal" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="24-hour diurnal autoscaling curve">' +
+          '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="var(--sand)" stroke="var(--line)"/>' +
+          grid +
+          '<polygon points="' + savingsPoly + '" fill="var(--peach-soft)" opacity="0.72"/>' +
+          '<polygon points="' + areaPts + '" fill="var(--rust)" opacity="0.22"/>' +
+          '<line x1="' + pl + '" y1="' + staticY.toFixed(1) + '" x2="' + (pl + pw) + '" y2="' + staticY.toFixed(1) + '" stroke="var(--hold)" stroke-width="2.2" stroke-dasharray="6 4"/>' +
+          '<polyline fill="none" stroke="var(--rust)" stroke-width="3" points="' + autoPts + '"/>' +
+          '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (pl + pw) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<text x="' + (pl + pw - 6) + '" y="' + Math.max(pt + 14, staticY - 6).toFixed(1) + '" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="11" font-weight="600">Static Peak: ' + econ.peak_gpus + ' GPUs ($' + Math.round(econ.daily_static_usd).toLocaleString() + '/day)</text>' +
+          '<text x="' + pl + '" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">Autoscale $' + Math.round(econ.daily_autoscale_usd).toLocaleString() + '/day &middot; Saves $' + Math.round(econ.daily_savings_usd).toLocaleString() + '/day (' + econ.daily_savings_pct.toFixed(1) + '%)</text>' +
+          '<text x="' + (pl + pw / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">UTC Hour of Day (Diurnal Traffic Profile)</text>' +
+          '<text x="18" y="' + (pt + ph / 2).toFixed(1) + '" text-anchor="middle" transform="rotate(-90 18 ' + (pt + ph / 2).toFixed(1) + ')" fill="var(--muted)" font-family="var(--font-label)" font-size="11.5" font-weight="600">Active GPUs</text>' +
+          '</svg>'
+        );
+      }
+
+      function readConfig() {
+        return {
+          accelerator: document.getElementById("rf-accel").value,
+          model: document.getElementById("rf-model").value,
+          quantization: document.getElementById("rf-quant").value,
+          tp_degree: parseInt(document.getElementById("rf-tp").value, 10),
+          batch_size: parseInt(document.getElementById("rf-batch").value, 10),
+          prompt_tokens: parseInt(document.getElementById("rf-prompt").value, 10),
+          output_tokens: parseInt(document.getElementById("rf-output").value, 10),
+          prefix_cache_hit_rate: parseInt(document.getElementById("rf-cache").value, 10) / 100.0,
+          peak_qps: parseFloat(document.getElementById("rf-qps").value),
+          target_util: parseInt(document.getElementById("rf-util").value, 10) / 100.0,
+          continuous_batching: document.getElementById("rf-cont-batch").checked,
+          speculative_decoding: document.getElementById("rf-spec-dec").checked,
+          disaggregated_prefill_decode: document.getElementById("rf-disagg").checked,
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("rf-tp-val").textContent = String(cfg.tp_degree);
+        document.getElementById("rf-batch-val").textContent = String(cfg.batch_size);
+        document.getElementById("rf-prompt-val").textContent = String(cfg.prompt_tokens);
+        document.getElementById("rf-output-val").textContent = String(cfg.output_tokens);
+        document.getElementById("rf-cache-val").textContent = Math.round(cfg.prefix_cache_hit_rate * 100) + "%";
+        document.getElementById("rf-qps-val").textContent = String(Math.round(cfg.peak_qps));
+        document.getElementById("rf-util-val").textContent = Math.round(cfg.target_util * 100) + "%";
+      }
+
+      function applyResult(res) {
+        const mem = res.memory, rf = res.roofline, lat = res.latency, econ = res.economics;
+        const banner = document.getElementById("rf-status-banner");
+        if (mem.oom) {
+          banner.className = "rf-banner rf-banner--oom";
+          banner.textContent = "OOM DETECTED: " + mem.vram_used_gb.toFixed(1) + " GB required exceeds " + mem.vram_gb.toFixed(0) + " GB VRAM per GPU. Increase TP degree, lower batch size, or quantize weights.";
+        } else {
+          banner.className = "rf-banner rf-banner--ok";
+          banner.textContent = "HEALTHY (" + rf.decode_regime.replace(/_/g, " ") + "): " + mem.vram_headroom_gb.toFixed(1) + " GB VRAM headroom per GPU; diurnal autoscaling saves $" + Math.round(econ.daily_savings_usd).toLocaleString() + "/day (" + econ.daily_savings_pct.toFixed(1) + "%).";
+        }
+        document.getElementById("rf-vram-label").textContent = mem.vram_used_gb.toFixed(1) + " / " + mem.vram_gb.toFixed(0) + " GB (" + mem.vram_utilization_pct.toFixed(1) + "%)";
+        const fill = document.getElementById("rf-vram-fill");
+        fill.style.width = Math.min(100, mem.vram_utilization_pct).toFixed(1) + "%";
+        fill.className = mem.oom ? "rf-vram-fill is-oom" : "rf-vram-fill";
+
+        document.getElementById("rf-m-ridge").textContent = rf.ridge_point_flops_per_byte.toFixed(1) + " F/B";
+        document.getElementById("rf-m-regime").textContent = rf.decode_regime;
+        document.getElementById("rf-m-lat").textContent = lat.ttft_ms.toFixed(1) + " / " + lat.itl_ms.toFixed(2) + " ms";
+        document.getElementById("rf-m-tps").textContent = Math.round(lat.tokens_per_sec_per_replica) + " tok/s per replica";
+        document.getElementById("rf-m-kv").textContent = mem.kv_cache_gb_per_gpu.toFixed(2) + " GB";
+        document.getElementById("rf-m-wt").textContent = "Weights: " + mem.weights_gb_per_gpu.toFixed(1) + " GB";
+        document.getElementById("rf-m-auto").textContent = "$" + Math.round(econ.daily_autoscale_usd).toLocaleString();
+        document.getElementById("rf-m-static").textContent = "Static peak: $" + Math.round(econ.daily_static_usd).toLocaleString();
+        document.getElementById("rf-m-save").textContent = "-" + econ.daily_savings_pct.toFixed(1) + "%";
+        document.getElementById("rf-m-save-usd").textContent = "$" + Math.round(econ.daily_savings_usd).toLocaleString() + "/day saved";
+        document.getElementById("rf-m-cpm").textContent = "$" + econ.cost_per_1m_output_tokens_usd.toFixed(2);
+        document.getElementById("rf-m-gpus").textContent = econ.min_gpus + "-" + econ.peak_gpus + " GPUs active";
+
+        document.getElementById("rf-chart-roofline").innerHTML = renderRooflineSvg(res);
+        document.getElementById("rf-chart-diurnal").innerHTML = renderDiurnalSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/roofline/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+            .then(function(res) { applyResult(res); })
+            .catch(function() { applyResult(simulateRooflineStatic(cfg)); });
+        } else {
+          applyResult(simulateRooflineStatic(cfg));
+        }
+      }
+
+      const PRESETS = {
+        h100_default: { accelerator: "h100_sxm", model: "llama_70b", quantization: "fp8", tp_degree: 2, batch_size: 16, prompt_tokens: 2048, output_tokens: 512, prefix_cache_hit_rate: 0.35, peak_qps: 40, target_util: 0.75, continuous_batching: true, speculative_decoding: false, disaggregated_prefill_decode: true },
+        b200_scale: { accelerator: "b200_sxm", model: "llama_70b", quantization: "fp8", tp_degree: 1, batch_size: 32, prompt_tokens: 4096, output_tokens: 512, prefix_cache_hit_rate: 0.50, peak_qps: 120, target_util: 0.80, continuous_batching: true, speculative_decoding: true, disaggregated_prefill_decode: true },
+        m3_local: { accelerator: "m3_ultra", model: "coder_32b", quantization: "int4", tp_degree: 1, batch_size: 4, prompt_tokens: 2048, output_tokens: 512, prefix_cache_hit_rate: 0.40, peak_qps: 4, target_util: 0.75, continuous_batching: true, speculative_decoding: true, disaggregated_prefill_decode: false },
+        l40s_oom: { accelerator: "l40s_48gb", model: "llama_70b", quantization: "fp16", tp_degree: 1, batch_size: 16, prompt_tokens: 2048, output_tokens: 512, prefix_cache_hit_rate: 0.0, peak_qps: 20, target_util: 0.75, continuous_batching: true, speculative_decoding: false, disaggregated_prefill_decode: false },
+      };
+
+      function applyPreset(name) {
+        const p = PRESETS[name];
+        if (!p) return;
+        document.getElementById("rf-accel").value = p.accelerator;
+        document.getElementById("rf-model").value = p.model;
+        document.getElementById("rf-quant").value = p.quantization;
+        document.getElementById("rf-tp").value = String(p.tp_degree);
+        document.getElementById("rf-batch").value = String(p.batch_size);
+        document.getElementById("rf-prompt").value = String(p.prompt_tokens);
+        document.getElementById("rf-output").value = String(p.output_tokens);
+        document.getElementById("rf-cache").value = String(Math.round(p.prefix_cache_hit_rate * 100));
+        document.getElementById("rf-qps").value = String(p.peak_qps);
+        document.getElementById("rf-util").value = String(Math.round(p.target_util * 100));
+        document.getElementById("rf-cont-batch").checked = Boolean(p.continuous_batching);
+        document.getElementById("rf-spec-dec").checked = Boolean(p.speculative_decoding);
+        document.getElementById("rf-disagg").checked = Boolean(p.disaggregated_prefill_decode);
+        runSimulation();
+      }
+
+      ["rf-accel", "rf-model", "rf-quant", "rf-tp", "rf-batch", "rf-prompt", "rf-output", "rf-cache", "rf-qps", "rf-util", "rf-cont-batch", "rf-spec-dec", "rf-disagg"].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll("[data-preset]").forEach(function(b) { b.classList.remove("rf-btn--primary"); });
+          btn.classList.add("rf-btn--primary");
+          applyPreset(btn.getAttribute("data-preset"));
+        });
+      });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

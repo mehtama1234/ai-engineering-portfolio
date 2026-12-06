@@ -24,6 +24,9 @@
     .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
     .sd-more__a:hover, .sd-more__a.is-on { background:var(--sand); color:var(--ink); }
     .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
     .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
     .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
     .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
@@ -108,7 +111,8 @@
   <header class="sd-bar">
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="redteam.html" class="sd-nav__a">Red-Team</a><a href="agent-debugger.html" class="sd-nav__a">Agent Debugger</a><a href="briefings.html" class="sd-nav__a">Briefings</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="design-studio.html" class="sd-nav__a">Design Studio</a><a href="compliance.html" class="sd-nav__a">Compliance</a><a href="war-room.html" class="sd-nav__a">War Room</a><details class="sd-more"><summary class="sd-more__sum is-on">More &#9662;</summary><div class="sd-more__menu"><a href="career-os.html" class="sd-more__a">Career OS</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="products.html" class="sd-more__a is-on">Products</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="passport.html" class="sd-more__a">Passport</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="interview.html" class="sd-more__a">Interview</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="packages.html" class="sd-more__a">Packages</a><a href="pulse.html" class="sd-more__a">Pulse</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="roofline.html" class="sd-nav__a">Roofline</a><a href="rollout-lab.html" class="sd-nav__a">Rollout Lab</a><a href="redteam.html" class="sd-nav__a">Red-Team</a><a href="agent-debugger.html" class="sd-nav__a">Agent Debugger</a><a href="arena.html" class="sd-nav__a">Arena</a><a href="quickstart.html" class="sd-nav__a">Quickstart</a><details class="sd-more"><summary class="sd-more__sum is-on">More &#9662;</summary><div class="sd-more__menu"><a href="briefings.html" class="sd-more__a">Briefings</a><a href="design-studio.html" class="sd-more__a">Design Studio</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="products.html" class="sd-more__a is-on">Products</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="passport.html" class="sd-more__a">Passport</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="interview.html" class="sd-more__a">Interview</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="packages.html" class="sd-more__a">Packages</a><a href="pulse.html" class="sd-more__a">Pulse</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
     </div>
@@ -475,5 +479,6 @@ PYTHONPATH=products/loopcraft/src python3 -m loopcraft.cli --serve --port 8080</
   <script src="kit/charts.js"></script>
   <script src="kit/course.js"></script>
   <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
 </body>
 </html>

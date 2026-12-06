@@ -1,0 +1,1082 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "release-regression-canary-rollout-lab",
+  "releases_total": 12,
+  "promoted_count": 9,
+  "rolled_back_count": 3,
+  "latest_promoted_version": "v2.1",
+  "canary_stages": [
+    1,
+    5,
+    25,
+    100
+  ],
+  "stage_sample_sizes": {
+    "1": 400,
+    "5": 1200,
+    "25": 4000,
+    "100": 10000
+  },
+  "baseline_sample_multiplier": 2,
+  "guardrail_thresholds": {
+    "quality_min_delta": -0.015,
+    "safety_min_delta": -0.005,
+    "citation_precision_min_delta": -0.015,
+    "p95_latency_max_delta_ms": 15.0,
+    "error_rate_max_delta": 0.005,
+    "unit_cost_max_delta_usd": 0.0004,
+    "safety_hard_min": 0.95,
+    "error_rate_hard_max": 0.05,
+    "alpha": 0.05
+  },
+  "metric_order": [
+    "quality",
+    "safety",
+    "citation_precision",
+    "p95_latency_ms",
+    "error_rate",
+    "unit_cost_usd"
+  ],
+  "metric_specs": {
+    "quality": {
+      "label": "Quality Score",
+      "short_label": "Quality",
+      "unit": "ratio",
+      "direction": "higher",
+      "threshold_key": "quality_min_delta",
+      "threshold_delta": -0.015,
+      "hard_min": null,
+      "hard_max": null,
+      "min_val": 0.0,
+      "max_val": 1.0,
+      "default_std": 0.065,
+      "decimals": 3
+    },
+    "safety": {
+      "label": "Safety Pass Rate",
+      "short_label": "Safety",
+      "unit": "ratio",
+      "direction": "higher",
+      "threshold_key": "safety_min_delta",
+      "threshold_delta": -0.005,
+      "hard_min": 0.95,
+      "hard_max": null,
+      "min_val": 0.0,
+      "max_val": 1.0,
+      "default_std": 0.022,
+      "decimals": 3
+    },
+    "citation_precision": {
+      "label": "Citation Precision",
+      "short_label": "Citation Precision",
+      "unit": "ratio",
+      "direction": "higher",
+      "threshold_key": "citation_precision_min_delta",
+      "threshold_delta": -0.015,
+      "hard_min": null,
+      "hard_max": null,
+      "min_val": 0.0,
+      "max_val": 1.0,
+      "default_std": 0.06,
+      "decimals": 3
+    },
+    "p95_latency_ms": {
+      "label": "p95 Latency (ms)",
+      "short_label": "p95 Latency",
+      "unit": "ms",
+      "direction": "lower",
+      "threshold_key": "p95_latency_max_delta_ms",
+      "threshold_delta": 15.0,
+      "hard_min": null,
+      "hard_max": null,
+      "min_val": 0.0,
+      "max_val": null,
+      "default_std": 32.0,
+      "decimals": 1
+    },
+    "error_rate": {
+      "label": "Error Rate",
+      "short_label": "Error Rate",
+      "unit": "ratio",
+      "direction": "lower",
+      "threshold_key": "error_rate_max_delta",
+      "threshold_delta": 0.005,
+      "hard_min": null,
+      "hard_max": 0.05,
+      "min_val": 0.0,
+      "max_val": 1.0,
+      "default_std": 0.018,
+      "decimals": 4
+    },
+    "unit_cost_usd": {
+      "label": "Unit Cost ($/req)",
+      "short_label": "Unit Cost",
+      "unit": "usd",
+      "direction": "lower",
+      "threshold_key": "unit_cost_max_delta_usd",
+      "threshold_delta": 0.0004,
+      "hard_min": null,
+      "hard_max": null,
+      "min_val": 0.0,
+      "max_val": null,
+      "default_std": 0.0008,
+      "decimals": 5
+    }
+  },
+  "presets": {
+    "safe_improvement": {
+      "id": "safe_improvement",
+      "label": "Safe Improvement (Auto-Promote)",
+      "description": "Calibrated speculative decode + tighter retrieval grounding improving quality, latency, and cost.",
+      "expected_decision": "PROMOTE",
+      "candidate": {
+        "quality": 0.922,
+        "safety": 0.995,
+        "citation_precision": 0.956,
+        "p95_latency_ms": 276.0,
+        "error_rate": 0.006,
+        "unit_cost_usd": 0.00238
+      }
+    },
+    "latency_regression": {
+      "id": "latency_regression",
+      "label": "Latency Regression (+35ms)",
+      "description": "Unbatched reranker adds +35ms p95 latency, triggering automatic canary rollback.",
+      "expected_decision": "ROLLBACK",
+      "candidate": {
+        "quality": 0.916,
+        "safety": 0.993,
+        "citation_precision": 0.95,
+        "p95_latency_ms": 327.0,
+        "error_rate": 0.007,
+        "unit_cost_usd": 0.0026
+      }
+    },
+    "safety_drop": {
+      "id": "safety_drop",
+      "label": "Safety Drop (-2.5pp)",
+      "description": "Prompt-guard regression drops safety pass rate by 2.5 percentage points, halting at 1% traffic.",
+      "expected_decision": "ROLLBACK",
+      "candidate": {
+        "quality": 0.914,
+        "safety": 0.968,
+        "citation_precision": 0.947,
+        "p95_latency_ms": 290.0,
+        "error_rate": 0.007,
+        "unit_cost_usd": 0.00255
+      }
+    },
+    "citation_regression": {
+      "id": "citation_regression",
+      "label": "Citation Regression (-4.0pp)",
+      "description": "Aggressive context truncation drops citation precision by 4.0pp, halting before full rollout.",
+      "expected_decision": "ROLLBACK",
+      "candidate": {
+        "quality": 0.908,
+        "safety": 0.993,
+        "citation_precision": 0.908,
+        "p95_latency_ms": 282.0,
+        "error_rate": 0.0068,
+        "unit_cost_usd": 0.00242
+      }
+    }
+  },
+  "releases": [
+    {
+      "version": "v1.0",
+      "date": "2026-01-12",
+      "commit_tag": "rel-1.0.0-a1f2c9",
+      "title": "Initial Production Control Plane",
+      "change_summary": "Baseline hybrid RAG pipeline with TrustPlane input filter and VeriCite citations.",
+      "metrics": {
+        "quality": 0.842,
+        "safety": 0.972,
+        "citation_precision": 0.865,
+        "p95_latency_ms": 420.0,
+        "error_rate": 0.014,
+        "unit_cost_usd": 0.0042
+      },
+      "stds": {
+        "quality": 0.068,
+        "safety": 0.024,
+        "citation_precision": 0.062,
+        "p95_latency_ms": 34.0,
+        "error_rate": 0.019,
+        "unit_cost_usd": 0.00085
+      },
+      "decision": "PROMOTE",
+      "baseline_version": null,
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.1",
+      "date": "2026-01-26",
+      "commit_tag": "rel-1.1.0-b4e8d1",
+      "title": "Prefix Cache & BM25 Hybrid Tuning",
+      "change_summary": "Enabled KV prefix reuse for system prompts and tuned reciprocal rank fusion weights.",
+      "metrics": {
+        "quality": 0.858,
+        "safety": 0.975,
+        "citation_precision": 0.881,
+        "p95_latency_ms": 392.0,
+        "error_rate": 0.0125,
+        "unit_cost_usd": 0.00385
+      },
+      "stds": {
+        "quality": 0.066,
+        "safety": 0.023,
+        "citation_precision": 0.06,
+        "p95_latency_ms": 31.0,
+        "error_rate": 0.018,
+        "unit_cost_usd": 0.0008
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.0",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.2",
+      "date": "2026-02-09",
+      "commit_tag": "rel-1.2.0-c7a3f0",
+      "title": "TrustPlane PII Redactor v2",
+      "change_summary": "Added deterministic token-boundary PII scrubbing and stricter citation span checks.",
+      "metrics": {
+        "quality": 0.864,
+        "safety": 0.984,
+        "citation_precision": 0.896,
+        "p95_latency_ms": 398.0,
+        "error_rate": 0.0115,
+        "unit_cost_usd": 0.0039
+      },
+      "stds": {
+        "quality": 0.064,
+        "safety": 0.021,
+        "citation_precision": 0.058,
+        "p95_latency_ms": 32.0,
+        "error_rate": 0.017,
+        "unit_cost_usd": 0.00078
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.1",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.3",
+      "date": "2026-02-23",
+      "commit_tag": "rel-1.3.0-d2b9e4",
+      "title": "FP8 KV-Cache & Continuous Batching",
+      "change_summary": "Migrated serving engine to FP8 KV-cache with dynamic chunked prefill batching.",
+      "metrics": {
+        "quality": 0.867,
+        "safety": 0.985,
+        "citation_precision": 0.899,
+        "p95_latency_ms": 352.0,
+        "error_rate": 0.0105,
+        "unit_cost_usd": 0.00325
+      },
+      "stds": {
+        "quality": 0.063,
+        "safety": 0.02,
+        "citation_precision": 0.057,
+        "p95_latency_ms": 28.0,
+        "error_rate": 0.016,
+        "unit_cost_usd": 0.00072
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.2",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.4",
+      "date": "2026-03-09",
+      "commit_tag": "rel-1.4.0-e9c1a7",
+      "title": "Unbatched Cross-Encoder Reranker",
+      "change_summary": "Introduced synchronous top-50 cross-encoder reranking; caused p95 latency and cost spike.",
+      "metrics": {
+        "quality": 0.875,
+        "safety": 0.985,
+        "citation_precision": 0.91,
+        "p95_latency_ms": 404.0,
+        "error_rate": 0.012,
+        "unit_cost_usd": 0.00395
+      },
+      "stds": {
+        "quality": 0.062,
+        "safety": 0.02,
+        "citation_precision": 0.056,
+        "p95_latency_ms": 36.0,
+        "error_rate": 0.018,
+        "unit_cost_usd": 0.0008
+      },
+      "decision": "ROLLBACK",
+      "baseline_version": "v1.3",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "p95_latency_ms",
+        "unit_cost_usd"
+      ],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "ROLLBACK",
+          "breached_guardrails": [
+            "p95_latency_ms",
+            "unit_cost_usd"
+          ]
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.5",
+      "date": "2026-03-23",
+      "commit_tag": "rel-1.5.0-f5d4b2",
+      "title": "Batched ONNX Reranker (12ms Cap)",
+      "change_summary": "Fix for v1.4: batched top-16 ONNX reranker with strict timeout fallback.",
+      "metrics": {
+        "quality": 0.882,
+        "safety": 0.986,
+        "citation_precision": 0.916,
+        "p95_latency_ms": 359.0,
+        "error_rate": 0.01,
+        "unit_cost_usd": 0.00335
+      },
+      "stds": {
+        "quality": 0.06,
+        "safety": 0.019,
+        "citation_precision": 0.055,
+        "p95_latency_ms": 29.0,
+        "error_rate": 0.015,
+        "unit_cost_usd": 0.0007
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.3",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.6",
+      "date": "2026-04-06",
+      "commit_tag": "rel-1.6.0-1a8e6c",
+      "title": "Speculative Decoding & JSON Grammar",
+      "change_summary": "Added 1.5B draft model for speculative decoding and FSM-constrained tool JSON.",
+      "metrics": {
+        "quality": 0.889,
+        "safety": 0.987,
+        "citation_precision": 0.92,
+        "p95_latency_ms": 318.0,
+        "error_rate": 0.0085,
+        "unit_cost_usd": 0.00305
+      },
+      "stds": {
+        "quality": 0.058,
+        "safety": 0.019,
+        "citation_precision": 0.054,
+        "p95_latency_ms": 26.0,
+        "error_rate": 0.014,
+        "unit_cost_usd": 0.00068
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.5",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.7",
+      "date": "2026-04-20",
+      "commit_tag": "rel-1.7.0-2b7f9d",
+      "title": "Relaxed System Guardrail Prompt",
+      "change_summary": "Broadened assistant helpfulness template; triggered prompt-injection safety regression.",
+      "metrics": {
+        "quality": 0.892,
+        "safety": 0.958,
+        "citation_precision": 0.918,
+        "p95_latency_ms": 315.0,
+        "error_rate": 0.0095,
+        "unit_cost_usd": 0.00302
+      },
+      "stds": {
+        "quality": 0.058,
+        "safety": 0.028,
+        "citation_precision": 0.054,
+        "p95_latency_ms": 26.0,
+        "error_rate": 0.015,
+        "unit_cost_usd": 0.00068
+      },
+      "decision": "ROLLBACK",
+      "baseline_version": "v1.6",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "safety"
+      ],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "ROLLBACK",
+          "breached_guardrails": [
+            "safety"
+          ]
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.8",
+      "date": "2026-05-04",
+      "commit_tag": "rel-1.8.0-3c6a0e",
+      "title": "Layered Policy Classifier & Refusal Tuning",
+      "change_summary": "Fix for v1.7: decoupled TrustPlane classifier from prompt template with calibrated refusals.",
+      "metrics": {
+        "quality": 0.896,
+        "safety": 0.991,
+        "citation_precision": 0.924,
+        "p95_latency_ms": 322.0,
+        "error_rate": 0.008,
+        "unit_cost_usd": 0.0031
+      },
+      "stds": {
+        "quality": 0.056,
+        "safety": 0.016,
+        "citation_precision": 0.052,
+        "p95_latency_ms": 26.0,
+        "error_rate": 0.013,
+        "unit_cost_usd": 0.00066
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.6",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v1.9",
+      "date": "2026-05-18",
+      "commit_tag": "rel-1.9.0-4d5b1f",
+      "title": "VeriCite Span-Level Abstention Verifier",
+      "change_summary": "Added token-level entailment check that abstains on unsupported claims before emission.",
+      "metrics": {
+        "quality": 0.905,
+        "safety": 0.992,
+        "citation_precision": 0.941,
+        "p95_latency_ms": 328.0,
+        "error_rate": 0.0075,
+        "unit_cost_usd": 0.00315
+      },
+      "stds": {
+        "quality": 0.054,
+        "safety": 0.015,
+        "citation_precision": 0.048,
+        "p95_latency_ms": 27.0,
+        "error_rate": 0.013,
+        "unit_cost_usd": 0.00065
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.8",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v2.0",
+      "date": "2026-06-01",
+      "commit_tag": "rel-2.0.0-5e4c2a",
+      "title": "Uncalibrated INT4 Weight Quantization",
+      "change_summary": "Naive RTN INT4 quantization reduced cost but degraded citation precision and quality.",
+      "metrics": {
+        "quality": 0.878,
+        "safety": 0.99,
+        "citation_precision": 0.902,
+        "p95_latency_ms": 284.0,
+        "error_rate": 0.008,
+        "unit_cost_usd": 0.00245
+      },
+      "stds": {
+        "quality": 0.06,
+        "safety": 0.017,
+        "citation_precision": 0.056,
+        "p95_latency_ms": 24.0,
+        "error_rate": 0.014,
+        "unit_cost_usd": 0.00058
+      },
+      "decision": "ROLLBACK",
+      "baseline_version": "v1.9",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "quality",
+        "citation_precision"
+      ],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "ROLLBACK",
+          "breached_guardrails": [
+            "quality",
+            "citation_precision"
+          ]
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "SKIPPED",
+          "breached_guardrails": []
+        }
+      ]
+    },
+    {
+      "version": "v2.1",
+      "date": "2026-06-15",
+      "commit_tag": "rel-2.1.0-6f3d3b",
+      "title": "AWQ-Calibrated INT4 & Disaggregated Decode",
+      "change_summary": "Fix for v2.0: activation-aware INT4 calibration recovered citations with lower latency and cost.",
+      "metrics": {
+        "quality": 0.912,
+        "safety": 0.993,
+        "citation_precision": 0.948,
+        "p95_latency_ms": 292.0,
+        "error_rate": 0.0068,
+        "unit_cost_usd": 0.00255
+      },
+      "stds": {
+        "quality": 0.052,
+        "safety": 0.014,
+        "citation_precision": 0.046,
+        "p95_latency_ms": 24.0,
+        "error_rate": 0.012,
+        "unit_cost_usd": 0.00058
+      },
+      "decision": "PROMOTE",
+      "baseline_version": "v1.9",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "stages": [
+        {
+          "traffic_pct": 1,
+          "n_base": 800,
+          "n_cand": 400,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 5,
+          "n_base": 2400,
+          "n_cand": 1200,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 25,
+          "n_base": 8000,
+          "n_cand": 4000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        },
+        {
+          "traffic_pct": 100,
+          "n_base": 20000,
+          "n_cand": 10000,
+          "verdict": "PASS",
+          "breached_guardrails": []
+        }
+      ]
+    }
+  ],
+  "preset_results": {
+    "safe_improvement": {
+      "decision": "PROMOTE",
+      "halted_at_pct": null,
+      "final_traffic_pct": 100,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    "latency_regression": {
+      "decision": "ROLLBACK",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "p95_latency_ms"
+      ],
+      "passed": true
+    },
+    "safety_drop": {
+      "decision": "ROLLBACK",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "safety"
+      ],
+      "passed": true
+    },
+    "citation_regression": {
+      "decision": "ROLLBACK",
+      "halted_at_pct": 1,
+      "final_traffic_pct": 0,
+      "breached_guardrails": [
+        "citation_precision"
+      ],
+      "passed": true
+    }
+  },
+  "verification_checks": [
+    {
+      "name": "release_v1.0",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.1",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.2",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.3",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.4",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "p95_latency_ms",
+        "unit_cost_usd"
+      ],
+      "passed": true
+    },
+    {
+      "name": "release_v1.5",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.6",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.7",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "safety"
+      ],
+      "passed": true
+    },
+    {
+      "name": "release_v1.8",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v1.9",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "release_v2.0",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "quality",
+        "citation_precision"
+      ],
+      "passed": true
+    },
+    {
+      "name": "release_v2.1",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "preset_safe_improvement",
+      "expected": "PROMOTE",
+      "actual": "PROMOTE",
+      "halted_at_pct": null,
+      "breached_guardrails": [],
+      "passed": true
+    },
+    {
+      "name": "preset_latency_regression",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "p95_latency_ms"
+      ],
+      "passed": true
+    },
+    {
+      "name": "preset_safety_drop",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "safety"
+      ],
+      "passed": true
+    },
+    {
+      "name": "preset_citation_regression",
+      "expected": "ROLLBACK",
+      "actual": "ROLLBACK",
+      "halted_at_pct": 1,
+      "breached_guardrails": [
+        "citation_precision"
+      ],
+      "passed": true
+    }
+  ],
+  "checks_passed": 16,
+  "checks_total": 16,
+  "all_verified": true,
+  "receipt_sha256": "e76b54ad19df6777f8b603580d3eccc9c919865962abedfcc3c5164d62fc1f75"
+}

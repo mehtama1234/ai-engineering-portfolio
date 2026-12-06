@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentbox-mcp-sidecar"
+version = "0.1.0"
+description = "Drop-in stdio JSON-RPC 2.0 MCP security sidecar with default-deny allowlists, HMAC capability tokens, and argument redaction."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+agentbox-mcp-sidecar = "sidecar:main"
+
+[tool.setuptools]
+py-modules = ["sidecar"]

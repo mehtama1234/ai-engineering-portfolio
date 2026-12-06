@@ -58,7 +58,7 @@
   <header class="sd-bar">
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a is-on">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="career-os.html" class="sd-nav__a">Career OS</a><a href="lab-studio.html" class="sd-nav__a">Lab Studio</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a is-on">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
     </div>
@@ -99,7 +99,7 @@
           <p style="font-size:14px;color:var(--muted);">Paste any candidate&apos;s <code>PROOF_PASSPORT.json</code> below to recompute and verify its <code>claims_sha256</code> locally using Web Crypto.</p>
           <textarea id="pp-input" rows="6" style="width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:var(--radius-mark);background:var(--paper);color:var(--ink);font:400 12.5px/1.45 ui-monospace,Menlo,monospace;">{
   &quot;contract&quot;: &quot;ai-portfolio.proof-passport.v1&quot;,
-  &quot;minted_at&quot;: &quot;2026-12-06T02:26:46.347420+00:00&quot;,
+  &quot;minted_at&quot;: &quot;2026-12-06T03:32:42.689339+00:00&quot;,
   &quot;claims&quot;: {
     &quot;owner&quot;: &quot;mehtama1234&quot;,
     &quot;repository&quot;: &quot;mehtama1234/ai-engineering-portfolio&quot;,
@@ -281,15 +281,5 @@ python3 scripts/mint_passport.py --verify PROOF_PASSPORT.json</pre>
   <script src="kit/charts.js"></script>
   <script src="kit/course.js"></script>
   <script src="kit/site.js"></script>
-  <script>
-    (function(){
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
 </body>
 </html>

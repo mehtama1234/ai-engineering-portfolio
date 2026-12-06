@@ -1,0 +1,50 @@
+name: Build & Publish Integration Wheels
+
+on:
+  push:
+    tags:
+      - "integrations-v*"
+  pull_request:
+    paths:
+      - "integrations/**"
+      - ".github/workflows/release-integrations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-integration-wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packaging tools
+        run: python3 -m pip install --upgrade pip build twine
+
+      - name: Build and verify all 4 integration distributions
+        run: |
+          mkdir -p dist-integrations
+          for pkg in agentbox-mcp-sidecar gatekeeper-action inferlens-proxy trustplane-middleware; do
+            python3 -m build --outdir dist-integrations "integrations/$pkg"
+          done
+          twine check dist-integrations/*
+
+      - name: Upload integration wheel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-wheels
+          path: dist-integrations/*
+
+      - name: Create GitHub Release for integration tags
+        if: startsWith(github.ref, 'refs/tags/integrations-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist-integrations/* \
+            --title "Integrations ${GITHUB_REF_NAME}" \
+            --generate-notes

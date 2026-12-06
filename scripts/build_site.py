@@ -21,12 +21,14 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
+from scripts.career_os_page import build_career_os_html
 from scripts.control_plane_page import build_control_plane_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
     build_passport_html,
     build_sandbox_html,
 )
+from scripts.lab_studio_page import build_lab_studio_html
 from scripts.product_pages import build_products_html
 from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
@@ -69,6 +71,8 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
         ("war-room.html", "War Room", "war-room"),
+        ("career-os.html", "Career OS", "career-os"),
+        ("lab-studio.html", "Lab Studio", "lab-studio"),
         ("products.html", "Products", "products"),
         ("sandbox.html", "Sandbox", "sandbox"),
         ("leaderboard.html", "Leaderboard", "leaderboard"),
@@ -167,16 +171,6 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
   <script src="kit/charts.js"></script>
   <script src="kit/course.js"></script>
   <script src="kit/site.js"></script>
-  <script>
-    (function(){{
-      var btn = document.getElementById('sd-theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function(){{
-        var cur = document.documentElement.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      }});
-    }})();
-  </script>
 </body>
 </html>
 """
@@ -637,6 +631,14 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     )
     (SITE_DIR / "war-room.html").write_text(
         build_war_room_html(page_shell, WAR_ROOM_INCIDENTS, load_json(WAR_ROOM_PATH, {})),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "career-os.html").write_text(
+        build_career_os_html(page_shell, pulse=pulse_data if pulse_data else None),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "lab-studio.html").write_text(
+        build_lab_studio_html(page_shell),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

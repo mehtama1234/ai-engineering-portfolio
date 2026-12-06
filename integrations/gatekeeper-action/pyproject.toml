@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gatekeeper-action"
+version = "0.1.0"
+description = "GitHub Action entrypoint for Gatekeeper locked-holdout evaluation suites with JUnit XML and step summary output."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+gatekeeper-action = "entrypoint:main"
+
+[tool.setuptools]
+py-modules = ["entrypoint"]

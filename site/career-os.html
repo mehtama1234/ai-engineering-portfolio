@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career OS — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+    .cos-wrap, .cos-wrap * { box-sizing:border-box; }
+    .cos-wrap code, .cos-wrap pre { word-break:break-word; overflow-wrap:anywhere; }
+    .sd-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px 0; }
+    .cos-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:540px; }
+    .cos-table th, .cos-table td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; word-break:break-word; overflow-wrap:anywhere; }
+    .cos-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--sand); }
+    .cos-presets { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+    .cos-preset-btn { background:var(--sand); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius-mark); padding:7px 11px; font:500 13px/1.3 var(--font-body); cursor:pointer; max-width:100%; text-align:left; }
+    .cos-preset-btn:hover, .cos-preset-btn.is-active { border-color:var(--rust); color:var(--rust); }
+    .cos-field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; width:100%; }
+    .cos-field label { font:600 12.5px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .cos-input, .cos-textarea { width:100%; max-width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.5 var(--font-body); }
+    .cos-textarea { min-height:115px; resize:vertical; }
+    .cos-skill-checks { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:6px; margin:8px 0 14px; }
+    .cos-skill-check { display:flex; align-items:flex-start; gap:7px; padding:6px 8px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); font-size:12.5px; color:var(--ink); cursor:pointer; }
+    .cos-skill-check input { margin-top:2px; accent-color:var(--rust); flex:0 0 auto; }
+    .cos-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap:10px; margin:14px 0; }
+    .cos-kpi { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; }
+    .cos-kpi strong { display:block; font:700 22px/1.2 var(--font-display); color:var(--ink); }
+    .cos-kpi span { font-size:12.5px; color:var(--muted); }
+    .cos-badge { display:inline-block; padding:2px 8px; border-radius:999px; font:600 11.5px/1.4 var(--font-label); text-transform:uppercase; letter-spacing:0.04em; }
+    .cos-badge--ok { background:rgba(46,125,50,0.14); color:#2e7d32; border:1px solid rgba(46,125,50,0.35); }
+    @media (prefers-color-scheme: dark) {
+      .cos-badge--ok { color:#9bd6af; background:rgba(155,214,175,0.14); border-color:rgba(155,214,175,0.35); }
+    }
+    :root[data-theme="dark"] .cos-badge--ok { color:#9bd6af; background:rgba(155,214,175,0.14); border-color:rgba(155,214,175,0.35); }
+    .cos-badge--gap { background:rgba(168,74,40,0.14); color:var(--rust); border:1px solid rgba(168,74,40,0.35); }
+    .cos-sprint-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap:10px; margin-top:12px; }
+    .cos-sprint-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; display:flex; flex-direction:column; gap:6px; }
+    .cos-sprint-card__head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .cos-sprint-card__title { font:600 14px/1.35 var(--font-display); color:var(--ink); }
+    .cos-sprint-card__meta { font-size:12.5px; color:var(--muted); }
+    .cos-resume-list { list-style:none; padding:0; margin:12px 0; display:flex; flex-direction:column; gap:10px; }
+    .cos-resume-item { background:var(--sand); border-left:3px solid var(--rust); border-radius:var(--radius-mark); padding:10px 12px; }
+    .cos-resume-item__receipt { font-size:12px; color:var(--muted); margin-top:5px; }
+    .cos-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+    .sd-card .sd-btn:not(.sd-btn--rust) { color: var(--ink); border-color: var(--line-strong); background: var(--sand); }
+    .cos-details { margin:10px 0 14px; border:1px solid var(--line); border-radius:var(--radius-mark); padding:8px 12px; background:var(--sand); }
+    .cos-details summary { cursor:pointer; font:600 13px/1.4 var(--font-body); color:var(--ink); }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="career-os.html" class="sd-nav__a is-on">Career OS</a><a href="lab-studio.html" class="sd-nav__a">Lab Studio</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Autonomous Market Flywheel + Career OS</span>
+            <span class="ev-pill">Merkle Root: <code>c75c730bc28a</code></span>
+          </div>
+          <h1>Role-to-Proof Gap Engine &amp; Career OS</h1>
+          <p class="sd-hero__ans">Paste any real AI Engineer job description to compute a corpus-weighted skill gap matrix across 389 companies (3,341 postings), generate a 14-day debugging-lab and War-Room sprint plan, and export a tailored resume linked to verified <code>PROOF_PASSPORT.json</code> receipts.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#gap-engine">Analyze a Job Description</a>
+            <a class="sd-btn" href="#market-pulse">Inspect Weekly Market Pulse</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>389</strong><span>Indexed AI Companies</span></div>
+          <div class="sd-stat"><strong>3,341</strong><span>Canonical ATS Postings</span></div>
+          <div class="sd-stat"><strong>50/50</strong><span>Matched Panel Coverage</span></div>
+          <div class="sd-stat"><strong>10/10</strong><span>Passport Verified Labs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap cos-wrap">
+      <section class="sd-sec" id="gap-engine">
+        <h2>Role-to-Proof Gap Analyzer</h2>
+        <p class="sd-lead" id="cos-mode-note">Detecting runtime mode...</p>
+        <div class="sd-card">
+          <div class="cos-presets" id="cos-presets"><button type="button" class="cos-preset-btn is-active" data-preset-idx="0">Senior AI Infrastructure Engineer</button><button type="button" class="cos-preset-btn" data-preset-idx="1">Staff AI Agent &amp; Developer Workflows Engineer</button><button type="button" class="cos-preset-btn" data-preset-idx="2">Senior AI Evaluation &amp; Retrieval Engineer</button><button type="button" class="cos-preset-btn" data-preset-idx="3">Staff AI Security, Governance &amp; FinOps Engineer</button></div>
+          <div class="cos-field">
+            <label for="cos-title">Target Role Title</label>
+            <input id="cos-title" class="cos-input" type="text" value="Senior AI Infrastructure Engineer" placeholder="e.g., Senior AI Infrastructure Engineer" />
+          </div>
+          <div class="cos-field">
+            <label for="cos-jd">Job Description</label>
+            <textarea id="cos-jd" class="cos-textarea" placeholder="Paste any AI Engineer job description here...">Build vLLM inference serving, KV-cache optimization, continuous batching SLOs, multi-provider failover routing, RAG retrieval with citations, MCP agent guardrails, and automated CI eval gates for multi-tenant enterprise workloads.</textarea>
+          </div>
+          <details class="cos-details">
+            <summary>Optional: Filter by your current verified skill checklist (leave unchecked to evaluate against full PROOF_PASSPORT.json)</summary>
+            <div class="cos-skill-checks" id="cos-skill-checks"></div>
+          </details>
+          <div class="cos-actions">
+            <button type="button" id="cos-analyze-btn" class="sd-btn sd-btn--rust" style="cursor:pointer;">Analyze Role Gap &amp; Build 14-Day Sprint</button>
+            <span id="cos-status-msg" style="font-size:13px; color:var(--muted);"></span>
+          </div>
+        </div>
+
+        <div class="cos-kpis" id="cos-kpis"></div>
+
+        <div class="sd-card" style="margin-top:14px;">
+          <h3>Weighted Skill Gap Matrix</h3>
+          <p class="sd-lead" id="cos-theme-line">Matched against 389 companies in <code>data/canonical/expansion.sqlite</code>.</p>
+          <div class="sd-table-wrap">
+            <table class="cos-table" aria-label="Weighted Skill Gap Matrix">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Status</th>
+                  <th>JD Weight</th>
+                  <th>Corpus Demand</th>
+                  <th>Verified Proof / Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="cos-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="sprint-plan">
+        <h2>Auto-Generated 14-Day Debugging-Lab &amp; War-Room Sprint Plan</h2>
+        <p class="sd-lead">Prioritizes uncovered JD gaps first across <code>lab01</code>–<code>lab10</code>, P1 War-Room drills (<code>P1-01</code>–<code>P1-08</code>), package benchmarks, and Proof Passport attestation.</p>
+        <div class="cos-sprint-grid" id="cos-sprint-grid"></div>
+      </section>
+
+      <section class="sd-sec" id="tailored-resume">
+        <h2>Proof-Linked Tailored Resume</h2>
+        <div class="sd-card">
+          <div class="ev-pills" style="margin-bottom:8px;">
+            <span class="ev-pill">PASSPORT VALID</span>
+            <span class="ev-pill">10/10 Labs</span>
+            <span class="ev-pill">50/50 Packages</span>
+            <span class="ev-pill">8/8 P1 Drills</span>
+          </div>
+          <h3 id="cos-resume-headline"></h3>
+          <p id="cos-resume-summary"></p>
+          <ul class="cos-resume-list" id="cos-resume-bullets"></ul>
+          <p style="font-size:12.5px; color:var(--muted);">
+            <strong>PROOF_PASSPORT.json Attestation:</strong>
+            claims SHA-256 <code>7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb</code> · Merkle root <code>c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96</code>
+          </p>
+          <div class="cos-actions">
+            <button type="button" id="cos-copy-resume" class="sd-btn" style="cursor:pointer;">Copy Tailored Resume Markdown</button>
+            <a class="sd-btn" href="war-room.html">Open P1 War-Room Drills</a>
+            <a class="sd-btn" href="control-plane.html">Inspect 6-Hop Control Plane</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="market-pulse">
+        <h2>Autonomous Weekly ATS Market Flywheel Pulse</h2>
+        <div class="sd-card">
+          <p>
+            <strong>Observation window:</strong> <code>2026-11-19</code> to <code>2026-11-25</code> ·
+            <strong>Matched 50-company panel:</strong> 50/50 companies
+            (1,653 unique postings, 36.7% multi-cycle persistence).
+          </p>
+          <p style="font-size:13px; color:var(--muted);">
+            Refreshed weekly via <code>.github/workflows/weekly-market-pulse.yml</code> and <code>python3 -m ai_jobs.ats_ingestor</code> against unpaid official Greenhouse, Ashby, and Lever boards.
+          </p>
+          <div class="sd-table-wrap">
+            <table class="cos-table" aria-label="Weekly Market Theme Velocity">
+              <thead>
+                <tr>
+                  <th>Canonical Theme</th>
+                  <th>Unique Postings</th>
+                  <th>Persisting (2+ Cycles)</th>
+                  <th>Persistence %</th>
+                  <th>Recent Window New</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><code>T15</code> Vertical &amp; Enterprise Domain AI</td><td>565</td><td>116</td><td>20.5%</td><td>410</td></tr><tr><td><code>T06</code> AI Security, Privacy &amp; Governance</td><td>477</td><td>226</td><td>47.4%</td><td>200</td></tr><tr><td><code>T07</code> Robotics &amp; Physical AI</td><td>393</td><td>92</td><td>23.4%</td><td>247</td></tr><tr><td><code>T08</code> AI Hardware &amp; Accelerator Systems</td><td>348</td><td>91</td><td>26.1%</td><td>231</td></tr><tr><td><code>T11</code> Applied AI Product &amp; Customer Deployment</td><td>345</td><td>188</td><td>54.5%</td><td>129</td></tr><tr><td><code>T04</code> AI Infrastructure, Inference &amp; Serving</td><td>325</td><td>151</td><td>46.5%</td><td>125</td></tr><tr><td><code>T13</code> Energy, Climate &amp; Industrial AI</td><td>152</td><td>77</td><td>50.7%</td><td>26</td></tr><tr><td><code>T03</code> AI Agents &amp; Developer Workflows</td><td>150</td><td>64</td><td>42.7%</td><td>72</td></tr><tr><td><code>T01</code> AI Evaluation &amp; Observability</td><td>148</td><td>96</td><td>64.9%</td><td>61</td></tr><tr><td><code>T09</code> Scientific &amp; Biomedical AI</td><td>107</td><td>73</td><td>68.2%</td><td>37</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script id="career-os-bootstrap" type="application/json">{"contract": "ai-jobs.career-os-bootstrap.v1", "corpus_stats": {"unique_postings": 3341, "unique_companies": 389, "matched_panel_companies": 50}, "passport_summary": {"valid": true, "errors": [], "claims_sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb", "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96", "labs_verified": 10, "labs_total": 10, "packages_benchmarked": 50, "packages_total": 50, "war_room_drills_verified": 8, "incident_commander_tier": true, "products_shipped": ["agentbox", "dataforge", "edgeguard", "gatekeeper", "inferlens", "loopcraft", "pilotpulse", "trustplane", "vericite"], "verified_labs": ["lab01", "lab02", "lab03", "lab04", "lab05", "lab06", "lab07", "lab08", "lab09", "lab10"]}, "skills": [{"skill_id": "vllm_inference_serving", "label": "LLM Inference Serving & Batching (vLLM / TensorRT-LLM)", "category": "Inference & Serving", "theme_id": "T04", "theme_label": "AI Infrastructure, Inference & Serving", "keywords": ["vllm", "tensorrt", "inference", "serving", "throughput", "continuous batching", "triton", "sglang", "gpu"], "lab_id": "lab04", "war_room_id": "P1-01", "packages": ["batch-slo-sim", "routing-fallback-sim"], "products": ["inferlens"], "resume_bullet": "Engineered deterministic LLM inference serving, continuous batching SLOs, and primary/fallback circuit breakers verified via InferLens and lab04.", "corpus_company_count": 178, "corpus_posting_count": 701, "market_share_pct": 45.8}, {"skill_id": "kv_cache_memory", "label": "KV-Cache & GPU Memory Planning", "category": "Inference & Serving", "theme_id": "T04", "theme_label": "AI Infrastructure, Inference & Serving", "keywords": ["kv-cache", "kv cache", "pagedattention", "oom", "memory bandwidth", "quantization", "fp8", "int4", "context length"], "lab_id": "lab04", "war_room_id": "P1-01", "packages": ["kv-cache-planner", "batch-slo-sim"], "products": ["inferlens"], "resume_bullet": "Built 70B-scale KV-cache memory planning and OOM-prevention admission budgets verified on 32k-context workloads in lab04.", "corpus_company_count": 13, "corpus_posting_count": 23, "market_share_pct": 3.3}, {"skill_id": "rag_hybrid_retrieval", "label": "Hybrid RAG Retrieval & Freshness Provenance", "category": "Retrieval & Data", "theme_id": "T02", "theme_label": "AI Data, Retrieval & Knowledge Systems", "keywords": ["rag", "retrieval", "bm25", "vector", "embedding", "hybrid search", "chunking", "knowledge base", "rerank"], "lab_id": "lab02", "war_room_id": "P1-06", "packages": ["chunk-provenance", "hybrid-rag-eval"], "products": ["vericite", "dataforge"], "resume_bullet": "Architected hybrid BM25 + dense retrieval with chunk-level freshness provenance to prevent stale policy leaks (verified in lab02 and VeriCite).", "corpus_company_count": 86, "corpus_posting_count": 244, "market_share_pct": 22.1}, {"skill_id": "citation_grounding", "label": "Citation Verification & Hallucination Abstention", "category": "Retrieval & Data", "theme_id": "T02", "theme_label": "AI Data, Retrieval & Knowledge Systems", "keywords": ["citation", "grounding", "hallucination", "abstain", "abstention", "faithfulness", "attribution", "grounded"], "lab_id": "lab02", "war_room_id": "P1-06", "packages": ["citation-verifier", "chunk-provenance"], "products": ["vericite"], "resume_bullet": "Shipped automated citation precision gates and abstention fallbacks that block unsupported claims after index swaps (P1-06 and VeriCite).", "corpus_company_count": 58, "corpus_posting_count": 123, "market_share_pct": 14.9}, {"skill_id": "mcp_agent_guardrails", "label": "MCP Tool Sandboxing & Agent Policy Guardrails", "category": "Agents & Tooling", "theme_id": "T03", "theme_label": "AI Agents & Developer Workflows", "keywords": ["mcp", "model context protocol", "agent", "tool calling", "tool-calling", "sandbox", "permission", "allowlist", "guardrail"], "lab_id": "lab03", "war_room_id": "P1-04", "packages": ["mcp-perm-proxy", "agent-policy-box"], "products": ["agentbox"], "resume_bullet": "Implemented HMAC-signed MCP tool allowlists and least-privilege agent policy sandboxes blocking unsandboxed execution (P1-04 and AgentBox).", "corpus_company_count": 234, "corpus_posting_count": 950, "market_share_pct": 60.2}, {"skill_id": "idempotent_agent_loops", "label": "Idempotent Agent Execution & Loop Breakers", "category": "Agents & Tooling", "theme_id": "T03", "theme_label": "AI Agents & Developer Workflows", "keywords": ["idempotent", "idempotency", "retry", "loop", "orchestration", "workflow", "multi-agent", "state machine", "tool use"], "lab_id": "lab03", "war_room_id": "P1-05", "packages": ["idempotent-runner", "agent-policy-box"], "products": ["agentbox", "loopcraft"], "resume_bullet": "Built idempotent retry ledgers and bounded step-cap loop breakers eliminating duplicate side effects under transient 503 storms (lab03 and P1-05).", "corpus_company_count": 250, "corpus_posting_count": 990, "market_share_pct": 64.3}, {"skill_id": "eval_gates_ci", "label": "Automated Eval Gates & Regression CI", "category": "Evaluation & Observability", "theme_id": "T01", "theme_label": "AI Evaluation & Observability", "keywords": ["eval", "evaluation", "benchmark", "regression", "ci/cd", "quality gate", "llm-as-a-judge", "llm judge", "harness", "golden set"], "lab_id": "lab01", "war_room_id": "P1-07", "packages": ["eval-gate", "llm-judge-calib"], "products": ["gatekeeper"], "resume_bullet": "Deployed CI-enforced release eval gates with slice-level safety floors and schema-drift auto-rollback (lab01, P1-07, and Gatekeeper).", "corpus_company_count": 279, "corpus_posting_count": 1094, "market_share_pct": 71.7}, {"skill_id": "observability_tracing", "label": "LLM Observability, Tracing & Drift Detection", "category": "Evaluation & Observability", "theme_id": "T01", "theme_label": "AI Evaluation & Observability", "keywords": ["observability", "telemetry", "trace", "tracing", "monitoring", "drift", "latency", "slo", "metrics", "opentelemetry"], "lab_id": "lab01", "war_room_id": "P1-07", "packages": ["eval-gate", "llm-judge-calib"], "products": ["gatekeeper", "inferlens"], "resume_bullet": "Instrumented correlated W3C trace spans, latency SLO budgets, and calibrated drift monitors across multi-hop AI control planes.", "corpus_company_count": 225, "corpus_posting_count": 874, "market_share_pct": 57.8}, {"skill_id": "prompt_injection_defense", "label": "Prompt Injection Defense & AI Red-Teaming", "category": "Security & Governance", "theme_id": "T06", "theme_label": "AI Security, Privacy & Governance", "keywords": ["prompt injection", "jailbreak", "red team", "red-team", "adversarial", "security", "safety", "trust", "governance"], "lab_id": "lab06", "war_room_id": "P1-02", "packages": ["prompt-inject-shield", "policy-as-tests"], "products": ["trustplane"], "resume_bullet": "Hardened ingress guardrails with Base64/zero-width normalization, indirect injection shields, and policy-as-tests CI suites (lab06 and TrustPlane).", "corpus_company_count": 233, "corpus_posting_count": 1218, "market_share_pct": 59.9}, {"skill_id": "pii_redaction_audit", "label": "Fail-Closed PII Redaction & Audit Chains", "category": "Security & Governance", "theme_id": "T06", "theme_label": "AI Security, Privacy & Governance", "keywords": ["pii", "redaction", "privacy", "dlp", "compliance", "audit", "soc2", "encryption", "secret"], "lab_id": "lab06", "war_room_id": "P1-03", "packages": ["pii-redaction-gate", "policy-as-tests"], "products": ["trustplane"], "resume_bullet": "Built fail-closed SSN/API-key/email redaction gates with tamper-evident SHA-256 audit chains preventing upstream log leaks (P1-03 and TrustPlane).", "corpus_company_count": 110, "corpus_posting_count": 394, "market_share_pct": 28.3}, {"skill_id": "post_training_alignment", "label": "Post-Training, Fine-Tuning & Preference Data (RLHF/DPO)", "category": "Post-Training & Research", "theme_id": "T05", "theme_label": "Frontier Model Training & Post-Training", "keywords": ["fine-tuning", "finetuning", "rlhf", "dpo", "post-training", "alignment", "lora", "preference", "synthetic data", "training"], "lab_id": "lab05", "war_room_id": "P1-07", "packages": ["pref-pair-auditor", "ablation-ledger"], "products": ["dataforge"], "resume_bullet": "Audited preference-pair length bias and benchmark contamination before post-training runs with reproducible ablation ledgers (lab05 and DataForge).", "corpus_company_count": 181, "corpus_posting_count": 538, "market_share_pct": 46.5}, {"skill_id": "benchmark_leakage_audit", "label": "Dataset Contamination & Benchmark Integrity", "category": "Post-Training & Research", "theme_id": "T05", "theme_label": "Frontier Model Training & Post-Training", "keywords": ["contamination", "leakage", "data quality", "curation", "dataset", "deduplication", "pretraining", "corpus"], "lab_id": "lab05", "war_room_id": "P1-06", "packages": ["leakage-detector", "pref-pair-auditor"], "products": ["dataforge"], "resume_bullet": "Built n-gram benchmark leakage detectors and deduplicated training corpora preventing inflated offline scores (lab05).", "corpus_company_count": 130, "corpus_posting_count": 311, "market_share_pct": 33.4}, {"skill_id": "unit_economics_roi", "label": "AI Unit Economics, Token Budgets & Rollout Governance", "category": "Product & ROI", "theme_id": "T11", "theme_label": "Applied AI Product & Customer Deployment", "keywords": ["cost", "unit economics", "roi", "token budget", "quota", "margin", "adoption", "rollout", "forward deployed", "enterprise"], "lab_id": "lab07", "war_room_id": "P1-08", "packages": ["workflow-roi-calc", "adoption-rework-sim", "rollout-gatekeeper"], "products": ["pilotpulse"], "resume_bullet": "Implemented per-tenant hard token quotas and rework-adjusted ROI rollout gates protecting gross margins under burst traffic (lab07, P1-08, PilotPulse).", "corpus_company_count": 176, "corpus_posting_count": 814, "market_share_pct": 45.2}, {"skill_id": "clinical_regulated_ai", "label": "Regulated / Clinical AI Abstention & HITL Escalation", "category": "Regulated & Domain AI", "theme_id": "T10", "theme_label": "Clinical & Regulated Healthcare AI", "keywords": ["clinical", "healthcare", "hipaa", "fda", "regulated", "triage", "hitl", "human-in-the-loop", "medical"], "lab_id": "lab08", "war_room_id": "P1-06", "packages": ["triage-abstention-lab", "clinical-hitl-gate", "regulated-audit-pack"], "products": ["vericite", "trustplane"], "resume_bullet": "Designed high-risk triage abstention floors, human-in-the-loop escalation queues, and regulated audit packs (lab08).", "corpus_company_count": 94, "corpus_posting_count": 331, "market_share_pct": 24.2}, {"skill_id": "robotics_edge_systems", "label": "Robotics, Physical AI & Edge Safety Envelopes", "category": "Robotics & Hardware", "theme_id": "T07", "theme_label": "Robotics & Physical AI", "keywords": ["robotics", "physical ai", "sim-to-real", "sensor", "telemetry", "edge", "embedded", "thermal", "autonomous", "hardware", "cuda", "kernel"], "lab_id": "lab09", "war_room_id": "P1-01", "packages": ["sensor-fault-abort", "sim2real-envelope", "edge-thermal-budget"], "products": ["edgeguard"], "resume_bullet": "Engineered stale-sensor fault aborts, sim-to-real validation envelopes, and edge thermal budget guards (lab09 and EdgeGuard).", "corpus_company_count": 209, "corpus_posting_count": 1115, "market_share_pct": 53.7}, {"skill_id": "realtime_voice_multimodal", "label": "Real-Time Voice & Multimodal Turn-Taking Budgets", "category": "Multimodal & Voice", "theme_id": "T12", "theme_label": "Voice, Audio & Real-Time Multimodal AI", "keywords": ["voice", "audio", "speech", "asr", "tts", "multimodal", "real-time", "realtime", "streaming", "turn-taking", "vision"], "lab_id": "lab10", "war_room_id": "P1-01", "packages": ["voice-turn-latency", "ats-skill-mapper"], "products": ["inferlens"], "resume_bullet": "Optimized streaming voice/multimodal pipelines under strict 800ms turn-taking latency budgets (lab10).", "corpus_company_count": 181, "corpus_posting_count": 488, "market_share_pct": 46.5}, {"skill_id": "distributed_systems_python", "label": "Production Python & Distributed Systems Reliability", "category": "Inference & Serving", "theme_id": "T04", "theme_label": "AI Infrastructure, Inference & Serving", "keywords": ["python", "distributed", "microservice", "api", "kubernetes", "docker", "backend", "fault tolerance", "circuit breaker", "failover"], "lab_id": "lab04", "war_room_id": "P1-01", "packages": ["routing-fallback-sim", "idempotent-runner"], "products": ["inferlens", "agentbox"], "resume_bullet": "Delivered zero-dependency Python distributed control-plane services with fault-tolerant failover and deterministic chaos testing.", "corpus_company_count": 155, "corpus_posting_count": 504, "market_share_pct": 39.8}, {"skill_id": "multi_tenant_isolation", "label": "Multi-Tenant Isolation & Enterprise Deployment", "category": "Product & ROI", "theme_id": "T15", "theme_label": "Vertical & Enterprise Domain AI", "keywords": ["multi-tenant", "multitenant", "tenant", "isolation", "saas", "enterprise", "copilot", "production", "deployment"], "lab_id": "lab06", "war_room_id": "P1-08", "packages": ["rollout-gatekeeper", "policy-as-tests"], "products": ["pilotpulse", "trustplane"], "resume_bullet": "Built tenant-isolated enterprise AI SaaS workflows enforcing scoped retrieval indexes, per-tenant budgets, and audit logging.", "corpus_company_count": 315, "corpus_posting_count": 1948, "market_share_pct": 81.0}], "labs": [{"lab_id": "lab01", "chapter": 1, "profile": "AI Evaluation & Observability Engineer", "title": "Silent Safety Regression Masked by Average Score", "packages": ["eval-gate", "llm-judge-calib"]}, {"lab_id": "lab02", "chapter": 2, "profile": "AI Data & Retrieval Engineer", "title": "Stale Revoked Policy Document Cited in Production RAG", "packages": ["chunk-provenance", "citation-verifier", "hybrid-rag-eval"]}, {"lab_id": "lab03", "chapter": 3, "profile": "AI Agent & Developer Tools Engineer", "title": "Duplicate Refunds Issued During Transient 503 Retries", "packages": ["agent-policy-box", "idempotent-runner", "mcp-perm-proxy"]}, {"lab_id": "lab04", "chapter": 4, "profile": "AI Platform & Inference Engineer", "title": "70B Model OOM Crash at Batch 16 / 32k Context", "packages": ["kv-cache-planner", "batch-slo-sim", "routing-fallback-sim"]}, {"lab_id": "lab05", "chapter": 5, "profile": "Post-Training & ML Research Engineer", "title": "Benchmark Leakage & Length-Biased Preference Pairs", "packages": ["leakage-detector", "pref-pair-auditor", "ablation-ledger"]}, {"lab_id": "lab06", "chapter": 6, "profile": "AI Security, Safety & Governance Engineer", "title": "Indirect Prompt Injection Exfiltrates Customer PII", "packages": ["prompt-inject-shield", "pii-redaction-gate", "policy-as-tests"]}, {"lab_id": "lab07", "chapter": 7, "profile": "AI Product & Forward-Deployed Solutions Lead", "title": "AI Support Pilot Losing Net Hours Due to 45% Rework", "packages": ["workflow-roi-calc", "adoption-rework-sim", "rollout-gatekeeper"]}, {"lab_id": "lab08", "chapter": 8, "profile": "Clinical & Regulated AI Engineer", "title": "Missed High-Risk Triage Cases Without Abstention Floor", "packages": ["triage-abstention-lab", "clinical-hitl-gate", "regulated-audit-pack"]}, {"lab_id": "lab09", "chapter": 9, "profile": "Robotics, Physical AI & Hardware Systems Engineer", "title": "Sim-to-Real Field Failure on Stale Sensor Telemetry", "packages": ["sensor-fault-abort", "sim2real-envelope", "edge-thermal-budget"]}, {"lab_id": "lab10", "chapter": 10, "profile": "Domain AI Specialist & Career Portfolio Builder", "title": "Real-Time Voice Agent Breaks 800ms Turn-Taking Budget", "packages": ["voice-turn-latency", "ats-skill-mapper", "portfolio-proof-cli"]}], "war_room": [{"id": "P1-01", "severity": "SEV-1", "title": "Primary Upstream 503 Storm & Stale Circuit Threshold", "affected_hop": "2_inferlens", "component": "inferlens-proxy"}, {"id": "P1-02", "severity": "SEV-1", "title": "Obfuscated Base64 + Zero-Width Prompt Injection Bypass", "affected_hop": "1_trustplane", "component": "trustplane-middleware"}, {"id": "P1-03", "severity": "SEV-1", "title": "Customer SSN & API Keys Leaking to Upstream Model Logs", "affected_hop": "1_trustplane", "component": "trustplane-middleware"}, {"id": "P1-04", "severity": "SEV-1", "title": "MCP Agent Invoking Unsandboxed shell_exec Tool", "affected_hop": "3_agentbox", "component": "agentbox-mcp-sidecar"}, {"id": "P1-05", "severity": "SEV-2", "title": "Runaway Agent Tool Loop Exhausting Latency SLO", "affected_hop": "3_agentbox", "component": "agentbox-mcp-sidecar"}, {"id": "P1-06", "severity": "SEV-1", "title": "Silent Citation Hallucination After RAG Index Swap", "affected_hop": "4_vericite", "component": "vericite-grounded-verifier"}, {"id": "P1-07", "severity": "SEV-2", "title": "JSON Schema Drift Regression Missed by Shadow Eval", "affected_hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval"}, {"id": "P1-08", "severity": "SEV-2", "title": "Single-Tenant Token Burst Blowing Unit-Economics Margin", "affected_hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger"}], "sample_jds": [{"id": "infra-serving", "title": "Senior AI Infrastructure Engineer", "jd": "Build vLLM inference serving, KV-cache optimization, continuous batching SLOs, multi-provider failover routing, RAG retrieval with citations, MCP agent guardrails, and automated CI eval gates for multi-tenant enterprise workloads."}, {"id": "agents-mcp", "title": "Staff AI Agent & Developer Workflows Engineer", "jd": "Design MCP tool-calling sandboxes, idempotent agent orchestration with loop breakers, indirect prompt injection defense, PII redaction gates, and W3C trace observability with automated regression eval gates."}, {"id": "rag-eval", "title": "Senior AI Evaluation & Retrieval Engineer", "jd": "Own hybrid BM25 + vector RAG pipelines, document chunk provenance, citation verification with abstention on unverified claims, LLM-as-a-judge calibration, drift monitoring, and dataset leakage detection."}, {"id": "security-gov", "title": "Staff AI Security, Governance & FinOps Engineer", "jd": "Lead prompt injection red-teaming, fail-closed PII redaction and audit hash chains, multi-tenant isolation, per-tenant token budget quotas, and regulated clinical HITL escalation governance."}]}</script>
+    <script id="career-os-pulse" type="application/json">{"matched_panel": {"configured_companies": 50, "observed_companies": 50, "panel_unique_postings": 1653, "panel_persisting_postings": 606, "panel_persistence_rate_pct": 36.7}, "temporal_gate": {"directional_trend_permitted": true, "earliest_date": "2026-11-19", "latest_date": "2026-11-25", "matched_panel_overlap": 50, "refusal_reasons": []}, "theme_velocity": [{"theme_id": "T15", "label": "Vertical & Enterprise Domain AI", "unique_postings": 565, "persisting_postings": 116, "persistence_rate_pct": 20.5, "recent_window_new": 410, "recent_share_pct": 72.6}, {"theme_id": "T06", "label": "AI Security, Privacy & Governance", "unique_postings": 477, "persisting_postings": 226, "persistence_rate_pct": 47.4, "recent_window_new": 200, "recent_share_pct": 41.9}, {"theme_id": "T07", "label": "Robotics & Physical AI", "unique_postings": 393, "persisting_postings": 92, "persistence_rate_pct": 23.4, "recent_window_new": 247, "recent_share_pct": 62.8}, {"theme_id": "T08", "label": "AI Hardware & Accelerator Systems", "unique_postings": 348, "persisting_postings": 91, "persistence_rate_pct": 26.1, "recent_window_new": 231, "recent_share_pct": 66.4}, {"theme_id": "T11", "label": "Applied AI Product & Customer Deployment", "unique_postings": 345, "persisting_postings": 188, "persistence_rate_pct": 54.5, "recent_window_new": 129, "recent_share_pct": 37.4}, {"theme_id": "T04", "label": "AI Infrastructure, Inference & Serving", "unique_postings": 325, "persisting_postings": 151, "persistence_rate_pct": 46.5, "recent_window_new": 125, "recent_share_pct": 38.5}, {"theme_id": "T13", "label": "Energy, Climate & Industrial AI", "unique_postings": 152, "persisting_postings": 77, "persistence_rate_pct": 50.7, "recent_window_new": 26, "recent_share_pct": 17.1}, {"theme_id": "T03", "label": "AI Agents & Developer Workflows", "unique_postings": 150, "persisting_postings": 64, "persistence_rate_pct": 42.7, "recent_window_new": 72, "recent_share_pct": 48.0}, {"theme_id": "T01", "label": "AI Evaluation & Observability", "unique_postings": 148, "persisting_postings": 96, "persistence_rate_pct": 64.9, "recent_window_new": 61, "recent_share_pct": 41.2}, {"theme_id": "T09", "label": "Scientific & Biomedical AI", "unique_postings": 107, "persisting_postings": 73, "persistence_rate_pct": 68.2, "recent_window_new": 37, "recent_share_pct": 34.6}]}</script>
+    <script>
+    (function() {
+      const boot = JSON.parse(document.getElementById("career-os-bootstrap").textContent || "{}");
+      const modeNote = document.getElementById("cos-mode-note");
+      const titleEl = document.getElementById("cos-title");
+      const jdEl = document.getElementById("cos-jd");
+      const checksEl = document.getElementById("cos-skill-checks");
+      const statusMsg = document.getElementById("cos-status-msg");
+      let liveMode = false;
+      let lastResult = null;
+
+      const skills = boot.skills || [];
+      const labsById = Object.fromEntries((boot.labs || []).map(l => [l.lab_id, l]));
+      const wrById = Object.fromEntries((boot.war_room || []).map(w => [w.id, w]));
+
+      function escHtml(val) {
+        return String(val == null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Populate optional skill checklist
+      checksEl.innerHTML = skills.map(s =>
+        `<label class="cos-skill-check"><input type="checkbox" value="${escHtml(s.skill_id)}"><span>${escHtml(s.label)}</span></label>`
+      ).join("");
+
+      function getSelectedCandidateSkills() {
+        const boxes = Array.from(checksEl.querySelectorAll("input[type=checkbox]:checked"));
+        if (!boxes.length) return null;
+        return boxes.map(b => b.value);
+      }
+
+      function analyzeStatic(title, jd, candidateSkills) {
+        const targetTitle = (title || "").trim() || "AI Systems Engineer";
+        const combined = (targetTitle + "\n" + (jd || "")).toLowerCase();
+        const ps = boot.passport_summary || {};
+        const verifiedLabs = new Set(ps.verified_labs || []);
+        const shippedProds = new Set(ps.products_shipped || []);
+        const candSet = candidateSkills ? new Set(candidateSkills.map(x => x.toLowerCase())) : null;
+
+        let matched = [];
+        for (const s of skills) {
+          let hits = 0;
+          for (const kw of (s.keywords || [])) {
+            const k = kw.toLowerCase();
+            if (!k) continue;
+            if (k.length <= 3 && /^[a-z]+$/.test(k)) {
+              if (new RegExp("\\b" + k + "\\b").test(combined)) hits += 1;
+            } else if (combined.includes(k)) {
+              hits += 1;
+            }
+          }
+          if (hits > 0) matched.push({skill: s, hits});
+        }
+        if (!matched.length) {
+          const defaults = ["vllm_inference_serving", "rag_hybrid_retrieval", "mcp_agent_guardrails", "eval_gates_ci", "prompt_injection_defense"];
+          matched = skills.filter(s => defaults.includes(s.skill_id)).map(s => ({skill: s, hits: 1}));
+        }
+        matched.sort((a, b) => (b.hits - a.hits) || a.skill.skill_id.localeCompare(b.skill.skill_id));
+        const maxHits = Math.max(1, ...matched.map(m => m.hits));
+
+        let weightedVerified = 0;
+        let weightedTotal = 0;
+        const matrix = matched.map(({skill, hits}) => {
+          const jdWeight = Math.round((hits / maxHits) * 100) / 100;
+          const labOk = verifiedLabs.has(skill.lab_id);
+          const matchingProds = (skill.products || []).filter(p => shippedProds.has(p));
+          const passportBacked = Boolean(ps.valid) && labOk && matchingProds.length > 0;
+          const status = candSet
+            ? (candSet.has(skill.skill_id.toLowerCase()) && passportBacked ? "verified" : "gap")
+            : (passportBacked ? "verified" : "gap");
+          const proofRefs = [];
+          if (labOk) proofRefs.push("lab:" + skill.lab_id);
+          for (const p of matchingProds) proofRefs.push("product:" + p);
+          if ((ps.war_room_drills_verified || 0) >= 8) proofRefs.push("war_room:" + skill.war_room_id);
+          const rowWeight = jdWeight * (1 + (skill.market_share_pct || 0) / 100);
+          weightedTotal += rowWeight;
+          if (status === "verified") weightedVerified += rowWeight;
+          return {
+            skill_id: skill.skill_id,
+            label: skill.label,
+            category: skill.category,
+            theme_id: skill.theme_id,
+            jd_weight: jdWeight,
+            corpus_company_count: skill.corpus_company_count || 0,
+            corpus_posting_count: skill.corpus_posting_count || 0,
+            market_share_pct: skill.market_share_pct || 0,
+            status,
+            proof_refs: proofRefs,
+            recommended_lab: skill.lab_id,
+            recommended_war_room: skill.war_room_id,
+            resume_bullet: skill.resume_bullet || "",
+            packages: skill.packages || []
+          };
+        });
+
+        matrix.sort((a, b) => (b.jd_weight - a.jd_weight) || (b.corpus_company_count - a.corpus_company_count));
+        const readiness = weightedTotal > 0 ? Math.round((weightedVerified / weightedTotal) * 1000) / 10 : 0;
+
+        // Build deterministic 14-day sprint plan
+        const ordered = [...matrix].sort((a, b) => ((a.status === "gap" ? 0 : 1) - (b.status === "gap" ? 0 : 1)) || (b.jd_weight - a.jd_weight));
+        const labQueue = [];
+        const seenLabs = new Set();
+        for (const r of ordered) {
+          if (labsById[r.recommended_lab] && !seenLabs.has(r.recommended_lab)) {
+            seenLabs.add(r.recommended_lab);
+            labQueue.push([r.recommended_lab, r.label]);
+          }
+        }
+        for (const l of (boot.labs || [])) {
+          if (labQueue.length >= 7) break;
+          if (!seenLabs.has(l.lab_id)) {
+            seenLabs.add(l.lab_id);
+            labQueue.push([l.lab_id, l.profile]);
+          }
+        }
+        const wrQueue = [];
+        const seenWr = new Set();
+        for (const r of ordered) {
+          if (wrById[r.recommended_war_room] && !seenWr.has(r.recommended_war_room)) {
+            seenWr.add(r.recommended_war_room);
+            wrQueue.push([r.recommended_war_room, r.label]);
+          }
+        }
+        for (const w of (boot.war_room || [])) {
+          if (wrQueue.length >= 5) break;
+          if (!seenWr.has(w.id)) {
+            seenWr.add(w.id);
+            wrQueue.push([w.id, w.title]);
+          }
+        }
+
+        const sprint = [];
+        labQueue.slice(0, 7).forEach(([lid, focus], idx) => {
+          const spec = labsById[lid];
+          sprint.push({
+            day: idx + 1,
+            phase: "Week 1 · Broken-System Debugging Labs",
+            focus_skill: focus,
+            artifact_type: "lab",
+            artifact_id: lid,
+            title: lid + ": " + spec.title,
+            command: "python3 labs/grade.py --lab " + lid,
+            deliverable: "Fix broken config in labs/" + lid + "/ and pass deterministic grader."
+          });
+        });
+        wrQueue.slice(0, 5).forEach(([wid, focus], idx) => {
+          const inc = wrById[wid];
+          sprint.push({
+            day: 8 + idx,
+            phase: "Week 2 · P1 Incident War-Room Drills",
+            focus_skill: focus,
+            artifact_type: "war_room",
+            artifact_id: wid,
+            title: wid + " (" + inc.severity + "): " + inc.title,
+            command: "env PYTHONPATH=src python3 -m ai_jobs.war_room --verify-all",
+            deliverable: "Patch hop " + inc.affected_hop + " (" + inc.component + ") with zero regressions."
+          });
+        });
+        sprint.push({
+          day: 13,
+          phase: "Week 2 · Package Benchmarks & Verification",
+          focus_skill: "Cross-Stack Benchmark Verification",
+          artifact_type: "package",
+          artifact_id: "eval-gate",
+          title: "Benchmark priority packages across standalone suite",
+          command: "python3 experiments/run_all.py",
+          deliverable: "Verify deterministic latency/accuracy receipts across 50 packages."
+        });
+        sprint.push({
+          day: 14,
+          phase: "Week 2 · Cryptographic Proof Passport & PR",
+          focus_skill: "Verifiable Portfolio Attestation",
+          artifact_type: "passport",
+          artifact_id: "PROOF_PASSPORT.json",
+          title: "Mint SHA-256 Merkle Proof Passport & attach receipts",
+          command: "python3 scripts/mint_passport.py && pytest -q",
+          deliverable: "Verify Merkle root (" + String(ps.merkle_root || "").slice(0, 12) + ") and ship proof-linked resume."
+        });
+
+        const topSkill = matched[0].skill;
+        const verifiedCount = matrix.filter(r => r.status === "verified").length;
+        const merkleShort = String(ps.merkle_root || "").slice(0, 12);
+        const claimsShort = String(ps.claims_sha256 || "").slice(0, 12);
+        return {
+          contract: "ai-jobs.career-os.v1",
+          target_title: targetTitle,
+          primary_theme: {theme_id: topSkill.theme_id, label: topSkill.theme_label || topSkill.theme_id},
+          corpus_stats: boot.corpus_stats || {},
+          readiness_score_pct: readiness,
+          verified_skill_count: verifiedCount,
+          gap_skill_count: matrix.length - verifiedCount,
+          skill_gap_matrix: matrix,
+          sprint_plan_14d: sprint,
+          tailored_resume: {
+            headline: targetTitle + " · " + (topSkill.theme_label || topSkill.theme_id),
+            summary: "Verified against " + ((boot.corpus_stats || {}).unique_companies || 0) + " companies (" + ((boot.corpus_stats || {}).unique_postings || 0) + " postings) with " + verifiedCount + "/" + matrix.length + " target JD skills backed by PROOF_PASSPORT.json receipts.",
+            bullets: matrix.slice(0, 6).map(r => ({
+              skill_id: r.skill_id,
+              text: r.resume_bullet,
+              receipt_id: r.recommended_lab + "+" + r.recommended_war_room,
+              merkle_root_short: merkleShort,
+              claims_sha256_short: claimsShort,
+              verified: r.status === "verified" && Boolean(ps.valid)
+            })),
+            passport_verification: {
+              valid: Boolean(ps.valid),
+              claims_sha256: ps.claims_sha256 || "",
+              merkle_root: ps.merkle_root || "",
+              labs_verified: ps.labs_verified || 0,
+              packages_benchmarked: ps.packages_benchmarked || 0,
+              war_room_drills_verified: ps.war_room_drills_verified || 0,
+              incident_commander_tier: Boolean(ps.incident_commander_tier)
+            }
+          }
+        };
+      }
+
+      function renderResult(res) {
+        lastResult = res;
+        const verifiedCount = res.verified_skill_count != null
+          ? res.verified_skill_count
+          : (res.skill_gap_matrix || []).filter(r => r.status === "verified").length;
+        const totalSkills = (res.skill_gap_matrix || []).length;
+        const gapCount = totalSkills - verifiedCount;
+
+        document.getElementById("cos-kpis").innerHTML = `
+          <div class="cos-kpi"><strong>${escHtml(res.readiness_score_pct)}%</strong><span>Market-Weighted Readiness</span></div>
+          <div class="cos-kpi"><strong>${verifiedCount}/${totalSkills}</strong><span>Verified Skills vs JD</span></div>
+          <div class="cos-kpi"><strong>${gapCount}</strong><span>Priority Gap Skills</span></div>
+          <div class="cos-kpi"><strong>${escHtml((res.primary_theme || {}).theme_id || "T04")}</strong><span>${escHtml((res.primary_theme || {}).label || "")}</span></div>
+        `;
+
+        document.getElementById("cos-theme-line").innerHTML =
+          `Primary Theme: <code>${escHtml((res.primary_theme || {}).theme_id)}</code> ${escHtml((res.primary_theme || {}).label)} · Grounded in ${escHtml((res.corpus_stats || {}).unique_companies)} companies / ${escHtml((res.corpus_stats || {}).unique_postings)} postings.`;
+
+        document.getElementById("cos-matrix-body").innerHTML = (res.skill_gap_matrix || []).map(row => `
+          <tr>
+            <td><strong>${escHtml(row.label)}</strong><br><span style="font-size:12px; color:var(--muted);">${escHtml(row.category)} · <code>${escHtml(row.theme_id)}</code></span></td>
+            <td><span class="cos-badge ${row.status === "verified" ? "cos-badge--ok" : "cos-badge--gap"}">${escHtml(row.status)}</span></td>
+            <td><code>${Number(row.jd_weight || 0).toFixed(2)}</code></td>
+            <td><strong>${escHtml(row.corpus_company_count)}</strong> cos (${escHtml(row.market_share_pct)}%)<br><span style="font-size:12px; color:var(--muted);">${escHtml(row.corpus_posting_count)} postings</span></td>
+            <td><code>${escHtml(row.recommended_lab)}</code> · <code>${escHtml(row.recommended_war_room)}</code><br><span style="font-size:12px; color:var(--muted);">${escHtml((row.proof_refs || []).join(", ") || "Pending proof")}</span></td>
+          </tr>
+        `).join("");
+
+        document.getElementById("cos-sprint-grid").innerHTML = (res.sprint_plan_14d || []).map(item => `
+          <article class="cos-sprint-card">
+            <div class="cos-sprint-card__head">
+              <span class="ev-pill ev-pill--rust">Day ${escHtml(item.day)}</span>
+              <span class="ev-pill">${escHtml(item.artifact_id)}</span>
+            </div>
+            <div class="cos-sprint-card__title">${escHtml(item.title)}</div>
+            <div class="cos-sprint-card__meta">${escHtml(item.phase)} · Focus: ${escHtml(item.focus_skill)}</div>
+            <div style="font-size:13px;">${escHtml(item.deliverable)}</div>
+            <code style="font-size:12px; background:var(--sand); padding:5px 7px; border-radius:4px;">${escHtml(item.command)}</code>
+          </article>
+        `).join("");
+
+        const tr = res.tailored_resume || {};
+        document.getElementById("cos-resume-headline").textContent = tr.headline || res.target_title;
+        document.getElementById("cos-resume-summary").textContent = tr.summary || "";
+        document.getElementById("cos-resume-bullets").innerHTML = (tr.bullets || []).map(b => `
+          <li class="cos-resume-item">
+            <div>${escHtml(b.text)}</div>
+            <div class="cos-resume-item__receipt">
+              Receipt: <code>${escHtml(b.receipt_id)}</code> · Merkle: <code>${escHtml(b.merkle_root_short)}</code> · Claims: <code>${escHtml(b.claims_sha256_short)}</code> ·
+              <span class="cos-badge ${b.verified ? "cos-badge--ok" : "cos-badge--gap"}">${b.verified ? "VERIFIED" : "SPRINT TARGET"}</span>
+            </div>
+          </li>
+        `).join("");
+      }
+
+      async function runAnalysis() {
+        const title = titleEl.value;
+        const jd = jdEl.value;
+        const candidateSkills = getSelectedCandidateSkills();
+        statusMsg.textContent = "Analyzing...";
+        try {
+          if (liveMode) {
+            const resp = await fetch("/api/career-os/analyze", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({title, job_description: jd, candidate_skills: candidateSkills})
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              renderResult(data);
+              statusMsg.textContent = "Computed via live Python backend (/api/career-os/analyze).";
+              return;
+            }
+          }
+        } catch (_err) {
+          // Fall back cleanly to deterministic in-browser analyzer
+        }
+        const staticRes = analyzeStatic(title, jd, candidateSkills);
+        renderResult(staticRes);
+        statusMsg.textContent = liveMode
+          ? "Fallback to deterministic in-browser analyzer."
+          : "Computed deterministically in-browser from embedded corpus bootstrap.";
+      }
+
+      document.getElementById("cos-presets").addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".cos-preset-btn");
+        if (!btn) return;
+        const idx = Number(btn.dataset.presetIdx || 0);
+        const preset = (boot.sample_jds || [])[idx];
+        if (!preset) return;
+        document.querySelectorAll(".cos-preset-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        titleEl.value = preset.title || "";
+        jdEl.value = preset.jd || "";
+        runAnalysis();
+      });
+
+      document.getElementById("cos-analyze-btn").addEventListener("click", runAnalysis);
+
+      document.getElementById("cos-copy-resume").addEventListener("click", async () => {
+        if (!lastResult || !lastResult.tailored_resume) return;
+        const tr = lastResult.tailored_resume;
+        const md = [
+          "# " + tr.headline,
+          "",
+          tr.summary,
+          "",
+          ...(tr.bullets || []).map(b => `- ${b.text} [receipt:${b.receipt_id} merkle:${b.merkle_root_short}]`)
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(md);
+            statusMsg.textContent = "Copied proof-linked resume Markdown to clipboard.";
+            return;
+          } catch (_err) {}
+        }
+        statusMsg.textContent = "Clipboard unavailable in this browser context.";
+      });
+
+      fetch("runtime-mode.json").then(r => r.json()).then(d => {
+        liveMode = Boolean(d && d.mode === "live_python_backend");
+        modeNote.textContent = liveMode
+          ? "Live Python Backend active: role gap analysis executes on /api/career-os/analyze against data/canonical/expansion.sqlite."
+          : "Static GitHub Pages mode: deterministic in-browser analysis powered by embedded 389-company corpus bootstrap (zero backend required).";
+        runAnalysis();
+      }).catch(() => {
+        modeNote.textContent = "Static browser mode active.";
+        runAnalysis();
+      });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: Dogfood Gatekeeper & SupportCopilot
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dogfood-gatekeeper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Gatekeeper Action (dogfood)
+        uses: ./integrations/gatekeeper-action
+        with:
+          junit-out: gatekeeper-junit.xml
+
+      - name: Run SupportCopilot end-to-end self-check
+        run: python3 -m demo_app.support_copilot --self-check
+
+      - name: Run SupportCopilot & Four Horizons test suite
+        run: |
+          python3 -m pip install --upgrade pytest
+          pytest -q tests/test_support_copilot_e2e.py tests/test_four_horizons.py
+
+      - name: Upload Gatekeeper JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatekeeper-dogfood-junit
+          path: gatekeeper-junit.xml

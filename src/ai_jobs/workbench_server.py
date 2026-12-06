@@ -253,6 +253,10 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/tailor-resume",
                         "/api/run-bench",
                         "/api/grade-lab",
+                        "/api/career-os/pulse",
+                        "/api/career-os/analyze",
+                        "/api/labs",
+                        "/api/labs/run",
                     ],
                 },
             )
@@ -276,6 +280,23 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
             from ai_jobs.war_room import INCIDENTS
 
             self._send_json(200, {"count": len(INCIDENTS), "incidents": INCIDENTS})
+            return
+        if path == "/api/career-os/pulse":
+            from ai_jobs.career_os import export_career_os_bootstrap
+            from ai_jobs.market_pulse import compute_market_pulse
+
+            self._send_json(
+                200,
+                {
+                    "pulse": compute_market_pulse(),
+                    "bootstrap": export_career_os_bootstrap(),
+                },
+            )
+            return
+        if path == "/api/labs":
+            from ai_jobs.lab_runner import list_labs
+
+            self._send_json(200, {"labs": list_labs()})
             return
         super().do_GET()
 
@@ -362,6 +383,29 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 patch = body.get("patch")
                 elapsed = float(body.get("elapsed_sec", 30.0))
                 self._send_json(200, grade_incident_patch(inc_id, patch, elapsed_sec=elapsed))
+            elif path == "/api/career-os/analyze":
+                from ai_jobs.career_os import analyze_role_gap
+
+                candidate_skills = body.get("candidate_skills")
+                if candidate_skills is not None and not isinstance(candidate_skills, list):
+                    raise ValueError("candidate_skills must be a list or null")
+                res = analyze_role_gap(
+                    str(body.get("job_description", "")),
+                    title=str(body.get("title", "")),
+                    candidate_skills=candidate_skills,
+                )
+                self._send_json(200, res)
+            elif path == "/api/labs/run":
+                from ai_jobs.lab_runner import DEFAULT_TIMEOUT_SEC, run_lab_code
+
+                raw_timeout = body.get("timeout_sec")
+                timeout_sec = DEFAULT_TIMEOUT_SEC if raw_timeout is None else float(raw_timeout)
+                res = run_lab_code(
+                    str(body.get("lab_id", "")),
+                    str(body.get("code", "")),
+                    timeout_sec=timeout_sec,
+                )
+                self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})
         except (ValueError, TypeError, KeyError) as exc:

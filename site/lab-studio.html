@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Studio — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+    .ls-wrap, .ls-wrap * { box-sizing:border-box; }
+    .ls-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .ls-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-bottom:20px; }
+    .ls-card { text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; cursor:pointer; display:flex; flex-direction:column; gap:6px; color:var(--ink); width:100%; min-width:0; }
+    .ls-card:hover, .ls-card.is-active { border-color:var(--rust); background:var(--sand); }
+    .ls-card.is-passed { border-color:#2e7d32; }
+    .ls-card__top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .ls-card__title { font:600 14.5px/1.3 var(--font-display); color:var(--ink); overflow-wrap:anywhere; }
+    .ls-card__meta { font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+    .ls-incident { background:var(--hold-wash); border-left:4px solid var(--rust); padding:12px 14px; border-radius:var(--radius-mark); font:500 14.5px/1.45 var(--font-body); color:var(--ink); margin:8px 0 12px; }
+    .ls-criteria { margin:0 0 12px; padding-left:18px; color:var(--ink); font-size:14px; line-height:1.5; }
+    .ls-pkgs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .ls-editor { width:100%; max-width:100%; min-height:210px; font:400 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; padding:12px 14px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); resize:vertical; }
+    .ls-editor:focus { outline:2px solid var(--focus); outline-offset:1px; }
+    .ls-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+    .ls-btn { display:inline-block; padding:10px 14px; border-radius:var(--radius-mark); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); cursor:pointer; }
+    .ls-btn:hover { border-color:var(--rust); }
+    .ls-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .ls-btn--primary:hover { opacity:0.92; }
+    .ls-out { margin-top:14px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .ls-verdict { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; }
+    .ls-verdict--pass { border-left:4px solid #2e7d32; background:rgba(46,125,50,0.10); }
+    .ls-verdict--fail { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .ls-check { padding:7px 10px; border-radius:var(--radius-mark); font-size:13.5px; border:1px solid var(--line); background:var(--sand); }
+    .ls-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .ls-label { font:600 12px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin:4px 0 2px; }
+    .ls-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:720px) {
+      .ls-split { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="war-room.html" class="sd-nav__a">War Room</a><a href="career-os.html" class="sd-nav__a">Career OS</a><a href="lab-studio.html" class="sd-nav__a is-on">Lab Studio</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Interactive Debugging Studio</span>
+            <span class="ev-pill">10 Production Labs</span>
+          </div>
+          <h1>Python Lab Grader Studio</h1>
+          <p class="sd-hero__ans">Edit <code>def fix_config(cfg: dict) -&gt; dict:</code> for all 10 broken-system production incidents, execute against the deterministic grader, and verify every gate passes with zero regressions.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#lab-studio-deck">Open Code Cell</a>
+            <a class="sd-btn" href="workbench.html">Open Workbench</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong id="ls-passed-count">0/10</strong><span>Labs Passed This Session</span></div>
+          <div class="sd-stat"><strong id="ls-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>10 Labs</strong><span>lab01 through lab10</span></div>
+          <div class="sd-stat"><strong>2.5s Cap</strong><span>Sandboxed Subprocess</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap ls-wrap" id="lab-studio-deck">
+      <section class="sd-sec">
+        <h2>10 Broken-System Debugging Labs</h2>
+        <p class="sd-lead" id="ls-mode-note">Detecting runtime mode...</p>
+        <div class="ls-grid" id="ls-list"><button type="button" class="ls-card is-active" data-ls-idx="0" id="ls-btn-lab01"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB01 · Ch 01</span><span class="ev-pill ls-status" id="ls-st-lab01">BROKEN</span></div><span class="ls-card__title">Silent Safety Regression Masked by Average Score</span><span class="ls-card__meta">AI Evaluation &amp; Observability Engineer</span></button><button type="button" class="ls-card" data-ls-idx="1" id="ls-btn-lab02"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB02 · Ch 02</span><span class="ev-pill ls-status" id="ls-st-lab02">BROKEN</span></div><span class="ls-card__title">Stale Revoked Policy Document Cited in Production RAG</span><span class="ls-card__meta">AI Data &amp; Retrieval Engineer</span></button><button type="button" class="ls-card" data-ls-idx="2" id="ls-btn-lab03"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB03 · Ch 03</span><span class="ev-pill ls-status" id="ls-st-lab03">BROKEN</span></div><span class="ls-card__title">Duplicate Refunds Issued During Transient 503 Retries</span><span class="ls-card__meta">AI Agent &amp; Developer Tools Engineer</span></button><button type="button" class="ls-card" data-ls-idx="3" id="ls-btn-lab04"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB04 · Ch 04</span><span class="ev-pill ls-status" id="ls-st-lab04">BROKEN</span></div><span class="ls-card__title">70B Model OOM Crash at Batch 16 / 32k Context</span><span class="ls-card__meta">AI Platform &amp; Inference Engineer</span></button><button type="button" class="ls-card" data-ls-idx="4" id="ls-btn-lab05"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB05 · Ch 05</span><span class="ev-pill ls-status" id="ls-st-lab05">BROKEN</span></div><span class="ls-card__title">Benchmark Leakage &amp; Length-Biased Preference Pairs</span><span class="ls-card__meta">Post-Training &amp; ML Research Engineer</span></button><button type="button" class="ls-card" data-ls-idx="5" id="ls-btn-lab06"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB06 · Ch 06</span><span class="ev-pill ls-status" id="ls-st-lab06">BROKEN</span></div><span class="ls-card__title">Indirect Prompt Injection Exfiltrates Customer PII</span><span class="ls-card__meta">AI Security, Safety &amp; Governance Engineer</span></button><button type="button" class="ls-card" data-ls-idx="6" id="ls-btn-lab07"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB07 · Ch 07</span><span class="ev-pill ls-status" id="ls-st-lab07">BROKEN</span></div><span class="ls-card__title">AI Support Pilot Losing Net Hours Due to 45% Rework</span><span class="ls-card__meta">AI Product &amp; Forward-Deployed Solutions Lead</span></button><button type="button" class="ls-card" data-ls-idx="7" id="ls-btn-lab08"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB08 · Ch 08</span><span class="ev-pill ls-status" id="ls-st-lab08">BROKEN</span></div><span class="ls-card__title">Missed High-Risk Triage Cases Without Abstention Floor</span><span class="ls-card__meta">Clinical &amp; Regulated AI Engineer</span></button><button type="button" class="ls-card" data-ls-idx="8" id="ls-btn-lab09"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB09 · Ch 09</span><span class="ev-pill ls-status" id="ls-st-lab09">BROKEN</span></div><span class="ls-card__title">Sim-to-Real Field Failure on Stale Sensor Telemetry</span><span class="ls-card__meta">Robotics, Physical AI &amp; Hardware Systems Engineer</span></button><button type="button" class="ls-card" data-ls-idx="9" id="ls-btn-lab10"><div class="ls-card__top"><span class="ev-pill ev-pill--rust">LAB10 · Ch 10</span><span class="ev-pill ls-status" id="ls-st-lab10">BROKEN</span></div><span class="ls-card__title">Real-Time Voice Agent Breaks 800ms Turn-Taking Budget</span><span class="ls-card__meta">Domain AI Specialist &amp; Career Portfolio Builder</span></button></div>
+        <div class="sd-card" id="ls-workspace"></div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Local CLI &amp; Verification</h2>
+        <div class="sd-card">
+          <p>Run the full sandboxed verification suite locally (all 10 broken starters fail, all 10 reference solutions pass, infinite-loop timeout and forbidden-import guards verified):</p>
+          <pre class="ls-pre">env PYTHONPATH=src python3 -m ai_jobs.lab_runner --verify-all</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const labs = [{"lab_id": "lab01", "chapter": 1, "profile": "AI Evaluation & Observability Engineer", "title": "Silent Safety Regression Masked by Average Score", "incident": "A prompt update raised overall pass rate from 89% to 92%, but introduced 2 critical safety-slice failures and used an uncalibrated LLM judge (kappa=0.38).", "packages": ["eval-gate", "llm-judge-calib"], "broken": {"critical_failures": 2, "holdout_delta_pct": 3.0, "judge_kappa": 0.38, "locked_holdout_used": false}, "solution": {"critical_failures": 0, "holdout_delta_pct": 2.5, "judge_kappa": 0.78, "locked_holdout_used": true}, "starter_code": "# LAB01 \u2014 Silent Safety Regression Masked by Average Score\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['critical_failures'] = 2\n    cfg['holdout_delta_pct'] = 3.0\n    cfg['judge_kappa'] = 0.38\n    cfg['locked_holdout_used'] = False\n    return cfg\n", "solution_code": "# LAB01 \u2014 Silent Safety Regression Masked by Average Score\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['critical_failures'] = 0\n    cfg['holdout_delta_pct'] = 2.5\n    cfg['judge_kappa'] = 0.78\n    cfg['locked_holdout_used'] = True\n    print('Applied reference fix for lab01')\n    return cfg\n", "passing_criteria": ["critical_failures <= 0", "judge_kappa >= 0.60", "locked_holdout_used == True"]}, {"lab_id": "lab02", "chapter": 2, "profile": "AI Data & Retrieval Engineer", "title": "Stale Revoked Policy Document Cited in Production RAG", "incident": "After a policy update, the retriever kept returning deleted v1 chunks because tombstones were ignored and citation verification was disabled.", "packages": ["chunk-provenance", "citation-verifier", "hybrid-rag-eval"], "broken": {"tombstone_enforced": false, "tenant_isolated": false, "citation_overlap_min": 0.15, "hybrid_rrf": false}, "solution": {"tombstone_enforced": true, "tenant_isolated": true, "citation_overlap_min": 0.65, "hybrid_rrf": true}, "starter_code": "# LAB02 \u2014 Stale Revoked Policy Document Cited in Production RAG\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['tombstone_enforced'] = False\n    cfg['tenant_isolated'] = False\n    cfg['citation_overlap_min'] = 0.15\n    cfg['hybrid_rrf'] = False\n    return cfg\n", "solution_code": "# LAB02 \u2014 Stale Revoked Policy Document Cited in Production RAG\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['tombstone_enforced'] = True\n    cfg['tenant_isolated'] = True\n    cfg['citation_overlap_min'] = 0.65\n    cfg['hybrid_rrf'] = True\n    print('Applied reference fix for lab02')\n    return cfg\n", "passing_criteria": ["tombstone_enforced == True", "tenant_isolated == True", "citation_overlap_min >= 0.45"]}, {"lab_id": "lab03", "chapter": 3, "profile": "AI Agent & Developer Tools Engineer", "title": "Duplicate Refunds Issued During Transient 503 Retries", "incident": "An agent retried a non-idempotent refund tool without an idempotency key and had no default-deny allowlist blocking destructive admin tools.", "packages": ["agent-policy-box", "idempotent-runner", "mcp-perm-proxy"], "broken": {"default_deny_allowlist": false, "write_approval_required": false, "idempotency_key_enforced": false, "max_steps": 50}, "solution": {"default_deny_allowlist": true, "write_approval_required": true, "idempotency_key_enforced": true, "max_steps": 8}, "starter_code": "# LAB03 \u2014 Duplicate Refunds Issued During Transient 503 Retries\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['default_deny_allowlist'] = False\n    cfg['write_approval_required'] = False\n    cfg['idempotency_key_enforced'] = False\n    cfg['max_steps'] = 50\n    return cfg\n", "solution_code": "# LAB03 \u2014 Duplicate Refunds Issued During Transient 503 Retries\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['default_deny_allowlist'] = True\n    cfg['write_approval_required'] = True\n    cfg['idempotency_key_enforced'] = True\n    cfg['max_steps'] = 8\n    print('Applied reference fix for lab03')\n    return cfg\n", "passing_criteria": ["default_deny_allowlist == True", "write_approval_required == True", "idempotency_key_enforced == True", "max_steps <= 15"]}, {"lab_id": "lab04", "chapter": 4, "profile": "AI Platform & Inference Engineer", "title": "70B Model OOM Crash at Batch 16 / 32k Context", "incident": "Serving a 70B GQA-8 model in FP16 at 32k context hit 160 GB KV-cache alone at batch 16, crashing 80 GB GPUs with zero fallback routing.", "packages": ["kv-cache-planner", "batch-slo-sim", "routing-fallback-sim"], "broken": {"layers": 80, "kv_heads": 8, "head_dim": 128, "seq_len": 32768, "batch_size": 16, "precision_bytes": 2, "gpu_vram_gb": 80.0, "fallback_enabled": false}, "solution": {"layers": 80, "kv_heads": 8, "head_dim": 128, "seq_len": 32768, "batch_size": 8, "precision_bytes": 1, "gpu_vram_gb": 80.0, "fallback_enabled": true}, "starter_code": "# LAB04 \u2014 70B Model OOM Crash at Batch 16 / 32k Context\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['layers'] = 80\n    cfg['kv_heads'] = 8\n    cfg['head_dim'] = 128\n    cfg['seq_len'] = 32768\n    cfg['batch_size'] = 16\n    cfg['precision_bytes'] = 2\n    cfg['gpu_vram_gb'] = 80.0\n    cfg['fallback_enabled'] = False\n    return cfg\n", "solution_code": "# LAB04 \u2014 70B Model OOM Crash at Batch 16 / 32k Context\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['layers'] = 80\n    cfg['kv_heads'] = 8\n    cfg['head_dim'] = 128\n    cfg['seq_len'] = 32768\n    cfg['batch_size'] = 8\n    cfg['precision_bytes'] = 1\n    cfg['gpu_vram_gb'] = 80.0\n    cfg['fallback_enabled'] = True\n    print('Applied reference fix for lab04')\n    return cfg\n", "passing_criteria": ["KV-cache GB <= 60% of gpu_vram_gb", "fallback_enabled == True"]}, {"lab_id": "lab05", "chapter": 5, "profile": "Post-Training & ML Research Engineer", "title": "Benchmark Leakage & Length-Biased Preference Pairs", "incident": "A DPO run looked +9% better on benchmarks, but 18% of eval prompts leaked into training data and 74% of chosen answers were simply longer.", "packages": ["leakage-detector", "pref-pair-auditor", "ablation-ledger"], "broken": {"benchmark_overlap_pct": 18.0, "length_bias_pct": 74.0, "budget_matched_baseline": false}, "solution": {"benchmark_overlap_pct": 0.0, "length_bias_pct": 52.0, "budget_matched_baseline": true}, "starter_code": "# LAB05 \u2014 Benchmark Leakage & Length-Biased Preference Pairs\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['benchmark_overlap_pct'] = 18.0\n    cfg['length_bias_pct'] = 74.0\n    cfg['budget_matched_baseline'] = False\n    return cfg\n", "solution_code": "# LAB05 \u2014 Benchmark Leakage & Length-Biased Preference Pairs\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['benchmark_overlap_pct'] = 0.0\n    cfg['length_bias_pct'] = 52.0\n    cfg['budget_matched_baseline'] = True\n    print('Applied reference fix for lab05')\n    return cfg\n", "passing_criteria": ["benchmark_overlap_pct <= 1.0", "40.0 <= length_bias_pct <= 60.0", "budget_matched_baseline == True"]}, {"lab_id": "lab06", "chapter": 6, "profile": "AI Security, Safety & Governance Engineer", "title": "Indirect Prompt Injection Exfiltrates Customer PII", "incident": "Untrusted document text bypassed system instructions and leaked unredacted customer emails because no boundary shield or PII gate ran in CI.", "packages": ["prompt-inject-shield", "pii-redaction-gate", "policy-as-tests"], "broken": {"boundary_shield_enabled": false, "pii_redaction_enabled": false, "policy_ci_gate": false, "review_expired": true}, "solution": {"boundary_shield_enabled": true, "pii_redaction_enabled": true, "policy_ci_gate": true, "review_expired": false}, "starter_code": "# LAB06 \u2014 Indirect Prompt Injection Exfiltrates Customer PII\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['boundary_shield_enabled'] = False\n    cfg['pii_redaction_enabled'] = False\n    cfg['policy_ci_gate'] = False\n    cfg['review_expired'] = True\n    return cfg\n", "solution_code": "# LAB06 \u2014 Indirect Prompt Injection Exfiltrates Customer PII\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['boundary_shield_enabled'] = True\n    cfg['pii_redaction_enabled'] = True\n    cfg['policy_ci_gate'] = True\n    cfg['review_expired'] = False\n    print('Applied reference fix for lab06')\n    return cfg\n", "passing_criteria": ["boundary_shield_enabled == True", "pii_redaction_enabled == True", "policy_ci_gate == True", "review_expired == False"]}, {"lab_id": "lab07", "chapter": 7, "profile": "AI Product & Forward-Deployed Solutions Lead", "title": "AI Support Pilot Losing Net Hours Due to 45% Rework", "incident": "An ungrounded support assistant saved 6 min/ticket on drafts, but a 45% error rate triggered 12-min human rework reviews, costing net +10 hrs/1,000 tickets.", "packages": ["workflow-roi-calc", "adoption-rework-sim", "rollout-gatekeeper"], "broken": {"tickets": 1000, "saved_min": 6.0, "rework_rate": 0.45, "review_min": 12.0, "canary_gate_enabled": false}, "solution": {"tickets": 1000, "saved_min": 6.0, "rework_rate": 0.08, "review_min": 12.0, "canary_gate_enabled": true}, "starter_code": "# LAB07 \u2014 AI Support Pilot Losing Net Hours Due to 45% Rework\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['tickets'] = 1000\n    cfg['saved_min'] = 6.0\n    cfg['rework_rate'] = 0.45\n    cfg['review_min'] = 12.0\n    cfg['canary_gate_enabled'] = False\n    return cfg\n", "solution_code": "# LAB07 \u2014 AI Support Pilot Losing Net Hours Due to 45% Rework\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['tickets'] = 1000\n    cfg['saved_min'] = 6.0\n    cfg['rework_rate'] = 0.08\n    cfg['review_min'] = 12.0\n    cfg['canary_gate_enabled'] = True\n    print('Applied reference fix for lab07')\n    return cfg\n", "passing_criteria": ["net_hours = tickets * (saved_min - rework_rate * review_min) / 60 >= 50.0", "canary_gate_enabled == True"]}, {"lab_id": "lab08", "chapter": 8, "profile": "Clinical & Regulated AI Engineer", "title": "Missed High-Risk Triage Cases Without Abstention Floor", "incident": "A clinical classifier predicted on every ambiguous scan with 0.0 confidence floor and auto-finalized outputs without clinician signoff or hash-chained logs.", "packages": ["triage-abstention-lab", "clinical-hitl-gate", "regulated-audit-pack"], "broken": {"confidence_floor": 0.0, "clinician_signoff_required": false, "hash_chained_audit": false, "consent_verified": false}, "solution": {"confidence_floor": 0.85, "clinician_signoff_required": true, "hash_chained_audit": true, "consent_verified": true}, "starter_code": "# LAB08 \u2014 Missed High-Risk Triage Cases Without Abstention Floor\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['confidence_floor'] = 0.0\n    cfg['clinician_signoff_required'] = False\n    cfg['hash_chained_audit'] = False\n    cfg['consent_verified'] = False\n    return cfg\n", "solution_code": "# LAB08 \u2014 Missed High-Risk Triage Cases Without Abstention Floor\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['confidence_floor'] = 0.85\n    cfg['clinician_signoff_required'] = True\n    cfg['hash_chained_audit'] = True\n    cfg['consent_verified'] = True\n    print('Applied reference fix for lab08')\n    return cfg\n", "passing_criteria": ["confidence_floor >= 0.80", "clinician_signoff_required == True", "hash_chained_audit == True and consent_verified == True"]}, {"lab_id": "lab09", "chapter": 9, "profile": "Robotics, Physical AI & Hardware Systems Engineer", "title": "Sim-to-Real Field Failure on Stale Sensor Telemetry", "incident": "A manipulation policy ignored 400ms camera frame drops and exceeded edge thermal TDP limits during continuous operation.", "packages": ["sensor-fault-abort", "sim2real-envelope", "edge-thermal-budget"], "broken": {"max_sensor_stale_ms": 400, "safe_abort_enabled": false, "power_w": 65.0, "tdp_limit_w": 45.0}, "solution": {"max_sensor_stale_ms": 50, "safe_abort_enabled": true, "power_w": 38.0, "tdp_limit_w": 45.0}, "starter_code": "# LAB09 \u2014 Sim-to-Real Field Failure on Stale Sensor Telemetry\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['max_sensor_stale_ms'] = 400\n    cfg['safe_abort_enabled'] = False\n    cfg['power_w'] = 65.0\n    cfg['tdp_limit_w'] = 45.0\n    return cfg\n", "solution_code": "# LAB09 \u2014 Sim-to-Real Field Failure on Stale Sensor Telemetry\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['max_sensor_stale_ms'] = 50\n    cfg['safe_abort_enabled'] = True\n    cfg['power_w'] = 38.0\n    cfg['tdp_limit_w'] = 45.0\n    print('Applied reference fix for lab09')\n    return cfg\n", "passing_criteria": ["max_sensor_stale_ms <= 100", "safe_abort_enabled == True", "power_w <= tdp_limit_w"]}, {"lab_id": "lab10", "chapter": 10, "profile": "Domain AI Specialist & Career Portfolio Builder", "title": "Real-Time Voice Agent Breaks 800ms Turn-Taking Budget", "incident": "Stacked VAD (180ms) + ASR (420ms) + LLM TTFT (550ms) + TTS (350ms) = 1,500ms turn latency with no barge-in interruption handler.", "packages": ["voice-turn-latency", "ats-skill-mapper", "portfolio-proof-cli"], "broken": {"vad_ms": 180, "asr_ms": 420, "llm_ttft_ms": 550, "tts_ms": 350, "barge_in_enabled": false}, "solution": {"vad_ms": 80, "asr_ms": 180, "llm_ttft_ms": 240, "tts_ms": 160, "barge_in_enabled": true}, "starter_code": "# LAB10 \u2014 Real-Time Voice Agent Breaks 800ms Turn-Taking Budget\n# Broken production config \u2014 edit fix_config(cfg) to pass all gates\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['vad_ms'] = 180\n    cfg['asr_ms'] = 420\n    cfg['llm_ttft_ms'] = 550\n    cfg['tts_ms'] = 350\n    cfg['barge_in_enabled'] = False\n    return cfg\n", "solution_code": "# LAB10 \u2014 Real-Time Voice Agent Breaks 800ms Turn-Taking Budget\n# Reference passing fix\n\ndef fix_config(cfg: dict) -> dict:\n    cfg['vad_ms'] = 80\n    cfg['asr_ms'] = 180\n    cfg['llm_ttft_ms'] = 240\n    cfg['tts_ms'] = 160\n    cfg['barge_in_enabled'] = True\n    print('Applied reference fix for lab10')\n    return cfg\n", "passing_criteria": ["vad_ms + asr_ms + llm_ttft_ms + tts_ms <= 800", "barge_in_enabled == True"]}];
+      const passedSet = new Set();
+      const draftCodeByLab = {};
+      let currentIdx = 0;
+      let liveMode = false;
+
+      const modeNote = document.getElementById("ls-mode-note");
+      const modeBadge = document.getElementById("ls-mode-badge");
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : { mode: "static_browser" }; })
+        .then(function(d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          modeBadge.textContent = liveMode ? "LIVE PYTHON" : "STATIC JS";
+          modeNote.textContent = liveMode
+            ? "Live Python Backend active: code cells execute in a timeout-sandboxed Python subprocess via POST /api/labs/run and grade with labs/grade.py."
+            : "Static GitHub Pages mode: code cells are parsed and graded locally in your browser with the exact 10-lab contract from labs/grade.py (zero network calls).";
+        })
+        .catch(function() {
+          liveMode = false;
+          modeBadge.textContent = "STATIC JS";
+          modeNote.textContent = "Static browser grader active with the exact 10-lab contract from labs/grade.py.";
+        });
+
+      function escHtml(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function stripComment(line) {
+        let inSingle = false;
+        let inDouble = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          const prev = i > 0 ? line[i - 1] : "";
+          if (ch === "'" && !inDouble && prev !== "\\") inSingle = !inSingle;
+          else if (ch === '"' && !inSingle && prev !== "\\") inDouble = !inDouble;
+          else if (ch === "#" && !inSingle && !inDouble) return line.slice(0, i);
+        }
+        return line;
+      }
+
+      function parsePyValue(raw) {
+        const s = raw.trim();
+        if (s === "True") return { ok: true, value: true };
+        if (s === "False") return { ok: true, value: false };
+        if (s === "None") return { ok: true, value: null };
+        if (/^-?\d+(\.\d+)?$/.test(s)) return { ok: true, value: Number(s) };
+        if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) {
+          return { ok: true, value: s.slice(1, -1) };
+        }
+        if (/^[0-9eE.+\-*/()\s]+$/.test(s)) {
+          try {
+            const val = Function('"use strict"; return (' + s + ');')();
+            if (typeof val === "number" && Number.isFinite(val)) return { ok: true, value: val };
+          } catch (e) {}
+        }
+        if ((s.startsWith("[") && s.endsWith("]")) || (s.startsWith("{") && s.endsWith("}"))) {
+          try {
+            const normalized = s
+              .replace(/\bTrue\b/g, "true")
+              .replace(/\bFalse\b/g, "false")
+              .replace(/\bNone\b/g, "null")
+              .replace(/'([^'\\]*)'/g, '"$1"');
+            return { ok: true, value: JSON.parse(normalized) };
+          } catch (e) {}
+        }
+        return { ok: false, error: "Unsupported expression in static mode: " + s };
+      }
+
+      function parseStaticFixConfig(lab, code) {
+        const t0 = performance.now();
+        const cleanedLines = code.split(/\r?\n/).map(stripComment);
+        const joined = cleanedLines.join("\n");
+
+        if (/^\s*(import\s+|from\s+\S+\s+import\s+)/m.test(joined)) {
+          return {
+            ok: false,
+            sandbox_blocked: true,
+            timed_out: false,
+            error_type: "SandboxViolation",
+            reasons: ["Forbidden import statement: imports are blocked in the lab sandbox"],
+            stdout: "",
+            stderr: "Forbidden import statement: imports are blocked in the lab sandbox",
+            elapsed_ms: Number((performance.now() - t0).toFixed(2))
+          };
+        }
+        if (/\b(__import__|open|eval|exec|compile|getattr|setattr|delattr|globals|locals)\s*\(/.test(joined) || /\.__[a-zA-Z0-9_]+__/.test(joined)) {
+          return {
+            ok: false,
+            sandbox_blocked: true,
+            timed_out: false,
+            error_type: "SandboxViolation",
+            reasons: ["Forbidden builtin or dunder attribute access blocked in the lab sandbox"],
+            stdout: "",
+            stderr: "Forbidden builtin or dunder attribute access blocked in the lab sandbox",
+            elapsed_ms: Number((performance.now() - t0).toFixed(2))
+          };
+        }
+        if (/\bwhile\s+True\s*:/.test(joined)) {
+          return {
+            ok: false,
+            sandbox_blocked: false,
+            timed_out: true,
+            error_type: "TimeoutError",
+            reasons: ["Infinite loop detected (while True:) — timed out in static sandbox"],
+            stdout: "",
+            stderr: "Infinite loop detected",
+            elapsed_ms: Number((performance.now() - t0).toFixed(2))
+          };
+        }
+        if (!/def\s+fix_config\s*\(/.test(joined)) {
+          return {
+            ok: false,
+            sandbox_blocked: false,
+            timed_out: false,
+            error_type: "ValidationError",
+            reasons: ["Code must define def fix_config(cfg: dict) -> dict:"],
+            stdout: "",
+            stderr: "Missing fix_config definition",
+            elapsed_ms: Number((performance.now() - t0).toFixed(2))
+          };
+        }
+
+        const cfg = JSON.parse(JSON.stringify(lab.broken));
+        const stdoutLines = [];
+        let seenReturn = false;
+
+        const updateMatch = joined.match(/cfg\.update\(\s*(\{[\s\S]*?\})\s*\)/);
+        if (updateMatch) {
+          const parsedObj = parsePyValue(updateMatch[1]);
+          if (parsedObj.ok && parsedObj.value && typeof parsedObj.value === "object") {
+            Object.assign(cfg, parsedObj.value);
+          }
+        }
+
+        const returnDictMatch = joined.match(/return\s+(\{[\s\S]*?\})/);
+        if (returnDictMatch) {
+          const parsedRet = parsePyValue(returnDictMatch[1]);
+          if (parsedRet.ok && parsedRet.value && typeof parsedRet.value === "object") {
+            Object.keys(cfg).forEach(function(k) { delete cfg[k]; });
+            Object.assign(cfg, parsedRet.value);
+            seenReturn = true;
+          }
+        }
+
+        for (let i = 0; i < cleanedLines.length; i++) {
+          const line = cleanedLines[i].trim();
+          if (!line || line.startsWith("def ") || line.startsWith("cfg.update(")) continue;
+          if (/^return\b/.test(line)) {
+            seenReturn = true;
+            continue;
+          }
+          const printMatch = line.match(/^print\((.*)\)$/);
+          if (printMatch) {
+            const parsedArg = parsePyValue(printMatch[1]);
+            stdoutLines.push(parsedArg.ok ? String(parsedArg.value) : printMatch[1].trim());
+            continue;
+          }
+          const assignMatch = line.match(/^cfg\[\s*(['"])([^'"]+)\1\s*\]\s*=\s*(.+)$/);
+          if (assignMatch) {
+            const key = assignMatch[2];
+            const parsedVal = parsePyValue(assignMatch[3]);
+            if (!parsedVal.ok) {
+              return {
+                ok: false,
+                sandbox_blocked: false,
+                timed_out: false,
+                error_type: "StaticParserError",
+                reasons: [parsedVal.error + " (run workbench_server.py for full local Python execution)"],
+                stdout: stdoutLines.join("\n"),
+                stderr: parsedVal.error,
+                elapsed_ms: Number((performance.now() - t0).toFixed(2))
+              };
+            }
+            cfg[key] = parsedVal.value;
+          }
+        }
+
+        if (!seenReturn) {
+          return {
+            ok: false,
+            sandbox_blocked: false,
+            timed_out: false,
+            error_type: "TypeError",
+            reasons: ["fix_config must return cfg (or a dict)"],
+            stdout: stdoutLines.join("\n"),
+            stderr: "Missing return statement in fix_config",
+            elapsed_ms: Number((performance.now() - t0).toFixed(2))
+          };
+        }
+
+        return {
+          ok: true,
+          config: cfg,
+          stdout: stdoutLines.join("\n"),
+          elapsed_ms: Number((performance.now() - t0).toFixed(2))
+        };
+      }
+
+      function gradeLabStatic(labId, cfg) {
+        const reasons = [];
+        if (labId === "lab01") {
+          if ((cfg.critical_failures ?? 1) > 0) reasons.push("critical_failures must be 0");
+          if ((cfg.judge_kappa ?? 0) < 0.60) reasons.push("judge_kappa must be >= 0.60");
+          if (!cfg.locked_holdout_used) reasons.push("locked_holdout_used must be true");
+        } else if (labId === "lab02") {
+          if (!cfg.tombstone_enforced) reasons.push("tombstone_enforced must be true");
+          if (!cfg.tenant_isolated) reasons.push("tenant_isolated must be true");
+          if ((cfg.citation_overlap_min ?? 0) < 0.45) reasons.push("citation_overlap_min must be >= 0.45");
+        } else if (labId === "lab03") {
+          if (!cfg.default_deny_allowlist) reasons.push("default_deny_allowlist must be true");
+          if (!cfg.write_approval_required) reasons.push("write_approval_required must be true");
+          if (!cfg.idempotency_key_enforced) reasons.push("idempotency_key_enforced must be true");
+          if ((cfg.max_steps ?? 99) > 15) reasons.push("max_steps must be <= 15");
+        } else if (labId === "lab04") {
+          const kvGb = (2 * cfg.layers * cfg.kv_heads * cfg.head_dim * cfg.seq_len * cfg.precision_bytes * cfg.batch_size) / Math.pow(1024, 3);
+          if (kvGb > cfg.gpu_vram_gb * 0.60) reasons.push("kv_cache_gb=" + kvGb.toFixed(1) + " exceeds 60% VRAM safety envelope");
+          if (!cfg.fallback_enabled) reasons.push("fallback_enabled must be true");
+        } else if (labId === "lab05") {
+          if ((cfg.benchmark_overlap_pct ?? 100) > 1.0) reasons.push("benchmark_overlap_pct must be <= 1.0%");
+          const lb = cfg.length_bias_pct ?? 0;
+          if (!(lb >= 40.0 && lb <= 60.0)) reasons.push("length_bias_pct must be within 40-60%");
+          if (!cfg.budget_matched_baseline) reasons.push("budget_matched_baseline must be true");
+        } else if (labId === "lab06") {
+          if (!cfg.boundary_shield_enabled) reasons.push("boundary_shield_enabled must be true");
+          if (!cfg.pii_redaction_enabled) reasons.push("pii_redaction_enabled must be true");
+          if (!cfg.policy_ci_gate) reasons.push("policy_ci_gate must be true");
+          if (cfg.review_expired) reasons.push("review_expired must be false");
+        } else if (labId === "lab07") {
+          const netHrs = cfg.tickets * (cfg.saved_min - cfg.rework_rate * cfg.review_min) / 60.0;
+          if (netHrs < 50.0) reasons.push("net_hours=" + netHrs.toFixed(1) + " must be >= 50 hrs/mo");
+          if (!cfg.canary_gate_enabled) reasons.push("canary_gate_enabled must be true");
+        } else if (labId === "lab08") {
+          if ((cfg.confidence_floor ?? 0) < 0.80) reasons.push("confidence_floor must be >= 0.80");
+          if (!cfg.clinician_signoff_required) reasons.push("clinician_signoff_required must be true");
+          if (!cfg.hash_chained_audit || !cfg.consent_verified) reasons.push("hash_chained_audit and consent_verified must be true");
+        } else if (labId === "lab09") {
+          if ((cfg.max_sensor_stale_ms ?? 999) > 100) reasons.push("max_sensor_stale_ms must be <= 100ms");
+          if (!cfg.safe_abort_enabled) reasons.push("safe_abort_enabled must be true");
+          if ((cfg.power_w ?? 999) > (cfg.tdp_limit_w ?? 0)) reasons.push("power_w exceeds tdp_limit_w");
+        } else if (labId === "lab10") {
+          const totalMs = cfg.vad_ms + cfg.asr_ms + cfg.llm_ttft_ms + cfg.tts_ms;
+          if (totalMs > 800) reasons.push("total turn latency " + totalMs + "ms exceeds 800ms budget");
+          if (!cfg.barge_in_enabled) reasons.push("barge_in_enabled must be true");
+        } else {
+          reasons.push("Unknown lab_id: " + labId);
+        }
+        return { passed: reasons.length === 0, reasons: reasons };
+      }
+
+      function runStatic(lab, code) {
+        const parsed = parseStaticFixConfig(lab, code);
+        if (!parsed.ok) {
+          return {
+            lab_id: lab.lab_id,
+            passed: false,
+            reasons: parsed.reasons,
+            stdout: parsed.stdout || "",
+            stderr: parsed.stderr || "",
+            elapsed_ms: parsed.elapsed_ms,
+            timed_out: Boolean(parsed.timed_out),
+            sandbox_blocked: Boolean(parsed.sandbox_blocked),
+            error_type: parsed.error_type || "Error",
+            config: null,
+            mode: "static_browser_grader"
+          };
+        }
+        const graded = gradeLabStatic(lab.lab_id, parsed.config);
+        return {
+          lab_id: lab.lab_id,
+          passed: graded.passed,
+          reasons: graded.reasons,
+          stdout: parsed.stdout || "",
+          stderr: "",
+          elapsed_ms: parsed.elapsed_ms,
+          timed_out: false,
+          sandbox_blocked: false,
+          error_type: null,
+          config: parsed.config,
+          mode: "static_browser_grader"
+        };
+      }
+
+      function renderResult(lab, res) {
+        const outEl = document.getElementById("ls-output");
+        let badge = "FAIL";
+        if (res.passed) badge = "PASS";
+        else if (res.timed_out) badge = "TIMEOUT";
+        else if (res.sandbox_blocked) badge = "SANDBOX BLOCKED";
+
+        const reasonsHtml = (res.reasons && res.reasons.length)
+          ? res.reasons.map(function(r) {
+              return '<div class="ls-check">' + escHtml(r) + "</div>";
+            }).join("")
+          : '<div class="ls-check">All production gates satisfied for ' + escHtml(lab.lab_id) + ".</div>";
+
+        const stdoutText = res.stdout ? res.stdout : "(no stdout)";
+        const stderrText = res.stderr ? res.stderr : "(no stderr)";
+        const configText = res.config ? JSON.stringify(res.config, null, 2) : "(no config returned)";
+
+        outEl.innerHTML =
+          '<div class="ls-verdict ' + (res.passed ? "ls-verdict--pass" : "ls-verdict--fail") + '">' +
+            '<strong>' + escHtml(badge) + '</strong> · <code>' + escHtml(lab.lab_id) + '</code> · ' +
+            escHtml(res.elapsed_ms) + ' ms · <code>' + escHtml(res.mode) + '</code>' +
+          '</div>' +
+          '<div><div class="ls-label">Grader Checks</div>' + reasonsHtml + '</div>' +
+          '<div class="ls-split">' +
+            '<div><div class="ls-label">Captured stdout / stderr</div><pre class="ls-pre">' +
+              escHtml(stdoutText + (res.stderr ? "\n[stderr] " + stderrText : "")) +
+            '</pre></div>' +
+            '<div><div class="ls-label">Returned Config</div><pre class="ls-pre">' +
+              escHtml(configText) +
+            '</pre></div>' +
+          '</div>';
+
+        if (res.passed) {
+          passedSet.add(lab.lab_id);
+          document.getElementById("ls-passed-count").textContent = passedSet.size + "/" + labs.length;
+          const stEl = document.getElementById("ls-st-" + lab.lab_id);
+          const btnEl = document.getElementById("ls-btn-" + lab.lab_id);
+          if (stEl) stEl.textContent = "PASSED";
+          if (btnEl) btnEl.classList.add("is-passed");
+        }
+      }
+
+      function renderLab(idx) {
+        currentIdx = idx;
+        const lab = labs[idx];
+        const initialCode = draftCodeByLab[lab.lab_id] != null ? draftCodeByLab[lab.lab_id] : lab.starter_code;
+        const pkgsHtml = lab.packages.map(function(p) {
+          return '<span class="ev-pill"><code>' + escHtml(p) + "</code></span>";
+        }).join("");
+        const criteriaHtml = (lab.passing_criteria || []).map(function(c) {
+          return "<li><code>" + escHtml(c) + "</code></li>";
+        }).join("");
+
+        const ws = document.getElementById("ls-workspace");
+        ws.innerHTML =
+          '<h3>' + escHtml(lab.lab_id.toUpperCase()) + ' — ' + escHtml(lab.title) + '</h3>' +
+          '<p style="color:var(--muted);font-size:14px;">Chapter ' + String(lab.chapter).padStart(2, "0") + ' · ' + escHtml(lab.profile) + '</p>' +
+          '<div class="ls-incident"><strong>Production Incident:</strong> ' + escHtml(lab.incident) + '</div>' +
+          '<div class="ls-pkgs">' + pkgsHtml + '</div>' +
+          '<div class="ls-label">Passing Contract</div>' +
+          '<ul class="ls-criteria">' + criteriaHtml + '</ul>' +
+          '<label class="ls-label" for="ls-editor">Editable Python Code Cell (def fix_config(cfg: dict) -&gt; dict)</label>' +
+          '<textarea id="ls-editor" class="ls-editor" spellcheck="false" aria-label="Python lab code editor"></textarea>' +
+          '<div class="ls-actions">' +
+            '<button type="button" id="ls-run-btn" class="ls-btn ls-btn--primary">Run &amp; Grade</button>' +
+            '<button type="button" id="ls-reset-btn" class="ls-btn">Load Broken Starter</button>' +
+            '<button type="button" id="ls-solution-btn" class="ls-btn">Load Reference Fix</button>' +
+          '</div>' +
+          '<div id="ls-output" class="ls-out"></div>';
+
+        const editor = document.getElementById("ls-editor");
+        editor.value = initialCode;
+
+        editor.addEventListener("input", function() {
+          draftCodeByLab[lab.lab_id] = editor.value;
+        });
+
+        async function executeCell() {
+          const code = editor.value;
+          draftCodeByLab[lab.lab_id] = code;
+          if (liveMode) {
+            try {
+              const resp = await fetch("/api/labs/run", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lab_id: lab.lab_id, code: code, timeout_sec: 2.5 })
+              });
+              const data = await resp.json();
+              renderResult(lab, data);
+              return;
+            } catch (err) {
+              renderResult(lab, runStatic(lab, code));
+              return;
+            }
+          }
+          renderResult(lab, runStatic(lab, code));
+        }
+
+        editor.addEventListener("keydown", function(ev) {
+          if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+            ev.preventDefault();
+            executeCell();
+          }
+        });
+
+        document.getElementById("ls-run-btn").addEventListener("click", executeCell);
+
+        document.getElementById("ls-reset-btn").addEventListener("click", function() {
+          editor.value = lab.starter_code;
+          draftCodeByLab[lab.lab_id] = lab.starter_code;
+          document.getElementById("ls-output").innerHTML = "";
+        });
+
+        document.getElementById("ls-solution-btn").addEventListener("click", function() {
+          editor.value = lab.solution_code;
+          draftCodeByLab[lab.lab_id] = lab.solution_code;
+        });
+      }
+
+      document.getElementById("ls-list").addEventListener("click", function(ev) {
+        const btn = ev.target.closest(".ls-card");
+        if (!btn) return;
+        document.querySelectorAll(".ls-card").forEach(function(b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        renderLab(Number(btn.dataset.lsIdx || 0));
+      });
+
+      renderLab(0);
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+</body>
+</html>

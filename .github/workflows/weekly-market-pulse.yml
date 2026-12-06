@@ -1,0 +1,75 @@
+name: Weekly Autonomous Market Pulse Flywheel
+
+on:
+  schedule:
+    - cron: "0 9 * * 4" # Thursdays 09:00 UTC (staggered from weekly-pulse.yml on Mondays)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "ATS ingestion mode (live public ATS APIs or deterministic offline fixture)"
+        required: false
+        default: "live"
+        type: choice
+        options:
+          - live
+          - fixture
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-market-pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Autonomous 50-Company ATS Market Flywheel
+        env:
+          INGEST_MODE: ${{ inputs.mode || 'live' }}
+        run: |
+          CYCLE_ID="weekly-flywheel-$(date -u +%Y-%m-%d)"
+          PYTHONPATH=src python3 -m ai_jobs.ats_ingestor \
+            --mode "$INGEST_MODE" \
+            --panel config/matched-panel.json \
+            --db data/canonical/expansion.sqlite \
+            --cycle-id "$CYCLE_ID" \
+            --report-out reports/ats-flywheel-latest.json
+
+      - name: Recompute Longitudinal Market Pulse
+        run: |
+          PYTHONPATH=src python3 -m ai_jobs.market_pulse
+
+      - name: Verify Career OS & Market Flywheel test suite
+        run: |
+          python3 -m pip install -q pytest
+          pytest -q tests/test_career_os_flywheel.py
+
+      - name: Rebuild static editorial site
+        run: |
+          python3 scripts/build_site.py
+
+      - name: Open automated Market Pulse PR if artifacts changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain data/canonical/ reports/ site/)" ]; then
+            echo "No market pulse changes to publish."
+            exit 0
+          fi
+          BRANCH="auto/weekly-market-pulse-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/canonical/expansion.sqlite reports/ site/
+          git commit -m "chore(flywheel): weekly 50-company ATS market pulse ($(date -u +%Y-%m-%d))"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Weekly Autonomous Market Pulse ($(date -u +%Y-%m-%d))" \
+            --body "Automated 50-company matched-panel ATS ingestion via \`ai_jobs.ats_ingestor\`, \`ai_jobs.market_pulse\`, and static site rebuild."

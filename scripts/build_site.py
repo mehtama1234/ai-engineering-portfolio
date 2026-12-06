@@ -19,9 +19,12 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from ai_jobs.posttrain_lab import load_or_run_receipt as load_or_run_posttrain_receipt
+from ai_jobs.rag_lab import load_or_run_receipt as load_or_run_rag_lab_receipt
 from ai_jobs.rollout_lab import load_or_run_ledger
 from ai_jobs.roofline_sim import load_or_run_receipt as load_or_run_roofline_receipt
 from ai_jobs.search_index import write_search_index
+from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
 from scripts.arena_page import build_arena_html
@@ -36,11 +39,14 @@ from scripts.horizon_pages import (
     build_sandbox_html,
 )
 from scripts.lab_studio_page import build_lab_studio_html
+from scripts.posttrain_page import build_posttrain_html
 from scripts.product_pages import build_products_html
 from scripts.quickstart_page import build_quickstart_html
+from scripts.rag_lab_page import build_rag_lab_html
 from scripts.redteam_page import build_redteam_html
 from scripts.rollout_page import build_rollout_html
 from scripts.roofline_page import build_roofline_html
+from scripts.voice_lab_page import build_voice_lab_html
 from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
     build_architecture_html,
@@ -68,6 +74,9 @@ AGENT_DEBUGGER_RECEIPT = REPO_ROOT / "experiments/results/agent_debugger_receipt
 HIRING_PROOF_PACK = REPO_ROOT / "reports/hiring_proof_pack.json"
 ROOFLINE_RECEIPT = REPO_ROOT / "experiments/results/roofline_receipt.json"
 ROLLOUT_LEDGER = REPO_ROOT / "experiments/results/rollout_ledger.json"
+POSTTRAIN_RECEIPT = REPO_ROOT / "experiments/results/posttrain_receipt.json"
+RAG_LAB_RECEIPT = REPO_ROOT / "experiments/results/rag_lab_receipt.json"
+VOICE_LAB_RECEIPT = REPO_ROOT / "experiments/results/voice_lab_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
 PASSPORT_PATH = REPO_ROOT / "PROOF_PASSPORT.json"
@@ -89,14 +98,17 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     primary_nav_items = [
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
+        ("posttrain-lab.html", "Post-Train", "posttrain-lab"),
+        ("rag-lab.html", "RAG Lab", "rag-lab"),
+        ("voice-lab.html", "Voice Lab", "voice-lab"),
         ("roofline.html", "Roofline", "roofline"),
         ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
-        ("redteam.html", "Red-Team", "redteam"),
-        ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
-        ("arena.html", "Arena", "arena"),
         ("quickstart.html", "Quickstart", "quickstart"),
     ]
     more_nav_items = [
+        ("redteam.html", "Red-Team", "redteam"),
+        ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
+        ("arena.html", "Arena", "arena"),
         ("briefings.html", "Briefings", "briefings"),
         ("design-studio.html", "Design Studio", "design-studio"),
         ("compliance.html", "Compliance", "compliance"),
@@ -748,6 +760,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
             passport=load_json(PASSPORT_PATH, None),
             bench_receipt=load_json(EMPIRICAL_PATH, None),
         ),
+        encoding="utf-8",
+    )
+    posttrain_data = load_json(POSTTRAIN_RECEIPT, None) or load_or_run_posttrain_receipt()
+    (SITE_DIR / "posttrain-lab.html").write_text(
+        build_posttrain_html(page_shell, receipt=posttrain_data),
+        encoding="utf-8",
+    )
+    rag_lab_data = load_json(RAG_LAB_RECEIPT, None) or load_or_run_rag_lab_receipt()
+    (SITE_DIR / "rag-lab.html").write_text(
+        build_rag_lab_html(page_shell, receipt=rag_lab_data),
+        encoding="utf-8",
+    )
+    voice_lab_data = load_json(VOICE_LAB_RECEIPT, None) or load_or_run_voice_lab_receipt()
+    (SITE_DIR / "voice-lab.html").write_text(
+        build_voice_lab_html(page_shell, receipt=voice_lab_data),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

@@ -1,0 +1,282 @@
+{
+  "all_verified": true,
+  "default_benchmark": {
+    "config": {
+      "chunk_overlap": 15,
+      "chunk_size": 70,
+      "pipeline": "hybrid_rerank",
+      "rrf_k": 60,
+      "top_k": 5
+    },
+    "corpus_docs": 12,
+    "mode": "live_python_retriever",
+    "per_category": {
+      "lexical": {
+        "bm25_only": {
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9601,
+          "recall_at_k": 1.0
+        },
+        "dense_only": {
+          "mrr": 0.6875,
+          "ndcg_at_5": 0.6385,
+          "recall_at_k": 0.875
+        },
+        "hybrid_rerank": {
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9691,
+          "recall_at_k": 1.0
+        },
+        "hybrid_rrf": {
+          "mrr": 0.875,
+          "ndcg_at_5": 0.8652,
+          "recall_at_k": 1.0
+        }
+      },
+      "multi_facet": {
+        "bm25_only": {
+          "mrr": 1.0,
+          "ndcg_at_5": 0.907,
+          "recall_at_k": 1.0
+        },
+        "dense_only": {
+          "mrr": 0.8125,
+          "ndcg_at_5": 0.921,
+          "recall_at_k": 1.0
+        },
+        "hybrid_rerank": {
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9468,
+          "recall_at_k": 1.0
+        },
+        "hybrid_rrf": {
+          "mrr": 0.875,
+          "ndcg_at_5": 0.9034,
+          "recall_at_k": 1.0
+        }
+      },
+      "semantic": {
+        "bm25_only": {
+          "mrr": 0.7917,
+          "ndcg_at_5": 0.6415,
+          "recall_at_k": 0.875
+        },
+        "dense_only": {
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9181,
+          "recall_at_k": 1.0
+        },
+        "hybrid_rerank": {
+          "mrr": 0.9375,
+          "ndcg_at_5": 0.8997,
+          "recall_at_k": 1.0
+        },
+        "hybrid_rrf": {
+          "mrr": 0.9375,
+          "ndcg_at_5": 0.9078,
+          "recall_at_k": 1.0
+        }
+      }
+    },
+    "pipelines": {
+      "bm25_only": {
+        "avg_context_tokens": 404.5,
+        "label": "BM25 Only",
+        "mrr": 0.9306,
+        "ndcg_at_5": 0.8362,
+        "p95_latency_ms": 10.2,
+        "recall_at_k": 0.9583,
+        "token_efficiency": 2.0672
+      },
+      "dense_only": {
+        "avg_context_tokens": 406.54,
+        "label": "Dense Only",
+        "mrr": 0.8333,
+        "ndcg_at_5": 0.8259,
+        "p95_latency_ms": 21.5,
+        "recall_at_k": 0.9583,
+        "token_efficiency": 2.0314
+      },
+      "hybrid_rerank": {
+        "avg_context_tokens": 409.08,
+        "label": "Hybrid + Rerank",
+        "mrr": 0.9792,
+        "ndcg_at_5": 0.9385,
+        "p95_latency_ms": 76.25,
+        "recall_at_k": 1.0,
+        "token_efficiency": 2.2942
+      },
+      "hybrid_rrf": {
+        "avg_context_tokens": 409.75,
+        "label": "Hybrid RRF",
+        "mrr": 0.8958,
+        "ndcg_at_5": 0.8921,
+        "p95_latency_ms": 23.9,
+        "recall_at_k": 1.0,
+        "token_efficiency": 2.1773
+      }
+    },
+    "queries_total": 24,
+    "total_chunks": 30
+  },
+  "default_config": {
+    "chunk_overlap": 15,
+    "chunk_size": 70,
+    "pipeline": "hybrid_rerank",
+    "rrf_k": 60,
+    "top_k": 5
+  },
+  "invariants": [
+    {
+      "detail": "docs=12, queries=24, counts={'lexical': 8, 'semantic': 8, 'multi_facet': 8}",
+      "id": "INV-01",
+      "name": "corpus_and_queries_locked",
+      "passed": true
+    },
+    {
+      "detail": "rerank=(1.0, 0.9792, 0.9385) vs bm25=(0.9583, 0.9306, 0.8362)",
+      "id": "INV-02",
+      "name": "hybrid_rerank_beats_bm25_on_all_quality_metrics",
+      "passed": true
+    },
+    {
+      "detail": "rerank=(1.0, 0.9792, 0.9385) vs dense=(0.9583, 0.8333, 0.8259)",
+      "id": "INV-03",
+      "name": "hybrid_rerank_beats_dense_on_all_quality_metrics",
+      "passed": true
+    },
+    {
+      "detail": "rerank=(mrr=0.9792, ndcg=0.9385) vs rrf=(mrr=0.8958, ndcg=0.8921)",
+      "id": "INV-04",
+      "name": "reranker_improves_ndcg_and_mrr_over_rrf",
+      "passed": true
+    },
+    {
+      "detail": "lexical(bm25=1.0 > dense=0.6875); semantic(dense=1.0 > bm25=0.7917)",
+      "id": "INV-05",
+      "name": "bm25_beats_dense_on_lexical_and_dense_beats_bm25_on_semantic",
+      "passed": true
+    },
+    {
+      "detail": "p95_ms: bm25=10.2 < dense=21.5 < rrf=23.9 < rerank=76.25",
+      "id": "INV-06",
+      "name": "latency_ordering_monotonic",
+      "passed": true
+    },
+    {
+      "detail": "chunks: 47 > 22; ctx_tokens: 262.83 < 559.71",
+      "id": "INV-07",
+      "name": "smaller_chunks_increase_chunk_count_and_lower_context_tokens",
+      "passed": true
+    },
+    {
+      "detail": "top1=DOC-01#c00 rerank=0.8058",
+      "id": "INV-08",
+      "name": "live_query_returns_ranked_chunk_breakdown",
+      "passed": true
+    }
+  ],
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "receipt_sha256": "2d79df10cc7a622c19f218d2f0662325adc81b294d6e8cae488f3357c4a876d9",
+  "sample_query": {
+    "config": {
+      "chunk_overlap": 15,
+      "chunk_size": 70,
+      "pipeline": "hybrid_rerank",
+      "rrf_k": 60,
+      "top_k": 5
+    },
+    "mode": "live_python_retriever",
+    "num_chunks": 30,
+    "pipeline": "hybrid_rerank",
+    "pipeline_summary": {
+      "context_tokens_used": 357,
+      "p95_latency_ms": 74.5
+    },
+    "query": "ERR_KV_OOM_413 block_size=16 ninety-two",
+    "results": [
+      {
+        "bm25_score": 10.341,
+        "chunk_id": "DOC-01#c00",
+        "dense_score": 0.1055,
+        "doc_id": "DOC-01",
+        "matched_concepts": [],
+        "matched_terms": [
+          "16",
+          "block_size",
+          "err_kv_oom_413",
+          "ninety-two"
+        ],
+        "rank": 1,
+        "rerank_score": 0.8058,
+        "rrf_score": 0.0325,
+        "snippet": "Section 1 Allocation Limits: High concurrency inference clusters hit GPU memory exhaustion when KV-cache blocks fragment across variable sequence lengths. The serving engine raises ERR_KV_OOM_413 whenever physical VRA...",
+        "title": "GPU KV-Cache & PagedAttention Memory Runbook",
+        "token_count": 93
+      },
+      {
+        "bm25_score": 3.0514,
+        "chunk_id": "DOC-01#c02",
+        "dense_score": 0.1407,
+        "doc_id": "DOC-01",
+        "matched_concepts": [],
+        "matched_terms": [
+          "err_kv_oom_413"
+        ],
+        "rank": 2,
+        "rerank_score": 0.4864,
+        "rrf_score": 0.0325,
+        "snippet": "When serving multiple fine-tuned LoRA adapters alongside active KV-cache pools, reserve twelve percent VRAM headroom for adapter weight residency and cap concurrent active ranks so adapter swaps never trigger ERR_KV_O...",
+        "title": "GPU KV-Cache & PagedAttention Memory Runbook",
+        "token_count": 47
+      },
+      {
+        "bm25_score": 2.3471,
+        "chunk_id": "DOC-07#c00",
+        "dense_score": 0.0,
+        "doc_id": "DOC-07",
+        "matched_concepts": [],
+        "matched_terms": [
+          "16"
+        ],
+        "rank": 3,
+        "rerank_score": 0.2321,
+        "rrf_score": 0.0159,
+        "snippet": "Section 1 Shared Backbone Serving: Hosting dozens of customer-specific fine-tuned models as full-weight replicas wastes GPU compute and drives idle infrastructure spend. Using LoRAX multi-tenant adapter serving, a sin...",
+        "title": "LoRA Adapter Hot-Swapping & Serving Architecture",
+        "token_count": 93
+      },
+      {
+        "bm25_score": 0.0,
+        "chunk_id": "DOC-01#c01",
+        "dense_score": 0.0987,
+        "doc_id": "DOC-01",
+        "matched_concepts": [],
+        "matched_terms": [],
+        "rank": 4,
+        "rerank_score": 0.2021,
+        "rrf_score": 0.0159,
+        "snippet": "generation accuracy. Section 2 Prefix Sharing: Shared system prompts and enterprise policy headers are hashed into immutable prefix cache blocks so concurrent sessions reuse identical KV-cache pages instead of duplica...",
+        "title": "GPU KV-Cache & PagedAttention Memory Runbook",
+        "token_count": 93
+      },
+      {
+        "bm25_score": 0.0,
+        "chunk_id": "DOC-04#c02",
+        "dense_score": 0.0757,
+        "doc_id": "DOC-04",
+        "matched_concepts": [],
+        "matched_terms": [],
+        "rank": 5,
+        "rerank_score": 0.0726,
+        "rrf_score": 0.0,
+        "snippet": "breaker load shedding is a real-time runtime defense that absorbs infrastructure overload and automatically closes once half-open health probes pass thirty consecutive checks.",
+        "title": "P1 Circuit-Breaker & Fallback Routing",
+        "token_count": 31
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "suite": "hybrid-rag-retrieval-diagnostics-lab"
+}

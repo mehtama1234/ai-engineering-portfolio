@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Voice Latency Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more__menu { position:absolute; right:0; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a.is-on { background:var(--sand); color:var(--ink); }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .vl-wrap, .vl-wrap * { box-sizing:border-box; }
+    .vl-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .vl-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .vl-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .vl-btn:hover { border-color:var(--rust); }
+    .vl-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .vl-btn--primary:hover { opacity:0.92; }
+    .vl-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .vl-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .vl-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .vl-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .vl-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .vl-field--full { grid-column:1 / -1; }
+    .vl-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .vl-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .vl-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .vl-checkrow { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font-size:13.5px; cursor:pointer; min-width:0; }
+    .vl-checkrow input { accent-color:var(--rust); flex:0 0 auto; }
+    .vl-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .vl-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .vl-banner--breach { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .vl-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .vl-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .vl-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .vl-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .vl-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .vl-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; margin-top:14px; }
+    .vl-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .vl-stages-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; }
+    .vl-stage-pill { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:7px 9px; font-size:12px; display:flex; justify-content:space-between; gap:6px; min-width:0; }
+    .vl-stage-pill strong { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); }
+    .vl-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:860px) {
+      .vl-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .vl-controls, .vl-metrics, .vl-stages-grid { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="posttrain-lab.html" class="sd-nav__a">Post-Train</a><a href="rag-lab.html" class="sd-nav__a">RAG Lab</a><a href="voice-lab.html" class="sd-nav__a is-on">Voice Lab</a><a href="roofline.html" class="sd-nav__a">Roofline</a><a href="rollout-lab.html" class="sd-nav__a">Rollout Lab</a><a href="quickstart.html" class="sd-nav__a">Quickstart</a><details class="sd-more"><summary class="sd-more__sum">More &#9662;</summary><div class="sd-more__menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="arena.html" class="sd-more__a">Arena</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="design-studio.html" class="sd-more__a">Design Studio</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="products.html" class="sd-more__a">Products</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="passport.html" class="sd-more__a">Passport</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="interview.html" class="sd-more__a">Interview</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="packages.html" class="sd-more__a">Packages</a><a href="pulse.html" class="sd-more__a">Pulse</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Full-Duplex Voice Physics</span>
+            <span class="ev-pill">5 Network &amp; Architecture Profiles</span>
+          </div>
+          <h1>Real-Time Voice &amp; Multimodal Turn-Taking Latency Lab</h1>
+          <p class="sd-hero__ans">Simulate end-to-end Mouth-to-Ear voice latency across VAD endpointing, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter buffers, and barge-in cancellation against the 500ms human conversational threshold.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#voice-lab">Launch Simulator</a>
+            <a class="sd-btn" href="design-studio.html">Design Studio</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>500 ms</strong><span>Human M2E Budget</span></div>
+          <div class="sd-stat"><strong id="vl-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Latency Invariants</span></div>
+          <div class="sd-stat"><strong><code>65ad20e981</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap vl-wrap" id="voice-lab">
+      <section class="sd-sec">
+        <h2>Interactive Voice Pipeline &amp; Barge-In Controls</h2>
+        <p class="sd-lead" id="vl-mode-note">Detecting runtime mode...</p>
+
+        <div class="vl-presets" role="group" aria-label="Voice network and architecture presets">
+          <button type="button" class="vl-btn vl-btn--primary" data-preset="fiber_cascaded">Fiber Cascaded</button><button type="button" class="vl-btn" data-preset="fiveg_cascaded">5G Cellular Cascaded</button><button type="button" class="vl-btn" data-preset="congested_wifi">Congested Wi-Fi Cascaded</button><button type="button" class="vl-btn" data-preset="edge_local">Edge Local (On-Device)</button><button type="button" class="vl-btn" data-preset="native_audio">Native Audio-to-Audio</button>
+        </div>
+
+        <div class="vl-workbench">
+          <div class="vl-panel">
+            <h3>Pipeline Stage &amp; Network Parameters</h3>
+            <div class="vl-controls">
+              <label class="vl-field">
+                <span class="vl-label">VAD Endpointing <strong id="vl-vad-val">160 ms</strong></span>
+                <input id="vl-vad" class="vl-range" type="range" min="60" max="500" step="10" value="160"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">ASR Finalization <strong id="vl-asr-val">75 ms</strong></span>
+                <input id="vl-asr" class="vl-range" type="range" min="0" max="400" step="5" value="75"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">LLM TTFT <strong id="vl-llm-val">115 ms</strong></span>
+                <input id="vl-llm" class="vl-range" type="range" min="40" max="800" step="5" value="115"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">TTS First Byte <strong id="vl-tts-val">60 ms</strong></span>
+                <input id="vl-tts" class="vl-range" type="range" min="10" max="400" step="5" value="60"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">WebRTC Jitter Buf <strong id="vl-jitter-val">25 ms</strong></span>
+                <input id="vl-jitter" class="vl-range" type="range" min="5" max="200" step="5" value="25"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">Network RTT <strong id="vl-rtt-val">18 ms</strong></span>
+                <input id="vl-rtt" class="vl-range" type="range" min="1" max="300" step="1" value="18"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">Packet Loss <strong id="vl-loss-val">0.1%</strong></span>
+                <input id="vl-loss" class="vl-range" type="range" min="0" max="15" step="0.1" value="0.1"/>
+              </label>
+              <label class="vl-field">
+                <span class="vl-label">Turns / Hour <strong id="vl-turns-val">60</strong></span>
+                <input id="vl-turns" class="vl-range" type="range" min="10" max="240" step="10" value="60"/>
+              </label>
+              <label class="vl-checkrow vl-field--full">
+                <input id="vl-stream-asr" type="checkbox" checked/>
+                <span>Streaming ASR (disable to inspect +240ms batch-transcription penalty)</span>
+              </label>
+              <label class="vl-checkrow vl-field--full">
+                <input id="vl-chunk-tts" type="checkbox" checked/>
+                <span>Sentence-Chunked Streaming TTS (disable to inspect +320ms full-utterance penalty)</span>
+              </label>
+              <label class="vl-checkrow vl-field--full">
+                <input id="vl-barge-in" type="checkbox" checked/>
+                <span>Full-Duplex Barge-In Cancellation (200ms audio-stop budget)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="vl-panel">
+            <h3>Turn-Taking Telemetry &amp; Unit Economics</h3>
+            <div id="vl-status-banner" class="vl-banner vl-banner--ok">
+              Active profile: Fiber Cascaded &mdash; p50 M2E 474.8 ms, p95 535.8 ms, barge-in stop 114.8 ms.
+            </div>
+            <div class="vl-metrics">
+              <div class="vl-metric">
+                <div class="vl-metric__k">p50 Mouth-to-Ear</div>
+                <div class="vl-metric__v" id="vl-m-p50">474.8 ms</div>
+                <div class="vl-metric__sub" id="vl-m-p50-sub">PASS vs 500ms (+25.2ms)</div>
+              </div>
+              <div class="vl-metric">
+                <div class="vl-metric__k">p95 Tail M2E</div>
+                <div class="vl-metric__v" id="vl-m-p95">535.8 ms</div>
+                <div class="vl-metric__sub" id="vl-m-p95-sub">BREACH vs 500ms (-35.8ms)</div>
+              </div>
+              <div class="vl-metric">
+                <div class="vl-metric__k">Barge-In Stop</div>
+                <div class="vl-metric__v" id="vl-m-barge">114.8 ms</div>
+                <div class="vl-metric__sub" id="vl-m-barge-sub">PASS vs 200ms budget</div>
+              </div>
+              <div class="vl-metric">
+                <div class="vl-metric__k">Bottleneck Stage</div>
+                <div class="vl-metric__v" id="vl-m-bottle">VAD Endpointing</div>
+                <div class="vl-metric__sub" id="vl-m-arch">Mode: cascaded</div>
+              </div>
+              <div class="vl-metric">
+                <div class="vl-metric__k">Voice Cost / Hour</div>
+                <div class="vl-metric__v" id="vl-m-hr">$0.95/hr</div>
+                <div class="vl-metric__sub" id="vl-m-turn">$0.0159 per turn</div>
+              </div>
+              <div class="vl-metric">
+                <div class="vl-metric__k">Cost / 1K Minutes</div>
+                <div class="vl-metric__v" id="vl-m-1k">$15.87</div>
+                <div class="vl-metric__sub" id="vl-m-econ-split">ASR $0.26 &middot; LLM $0.36 &middot; TTS $0.28</div>
+              </div>
+            </div>
+
+            <div class="vl-stages-grid" id="vl-stages-grid">
+              <div class="vl-stage-pill"><span>Uplink</span><strong id="vl-s-uplink">29.0 ms</strong></div>
+              <div class="vl-stage-pill"><span>VAD</span><strong id="vl-s-vad">160.0 ms</strong></div>
+              <div class="vl-stage-pill"><span>ASR</span><strong id="vl-s-asr">75.0 ms</strong></div>
+              <div class="vl-stage-pill"><span>LLM TTFT</span><strong id="vl-s-llm">115.0 ms</strong></div>
+              <div class="vl-stage-pill"><span>TTS</span><strong id="vl-s-tts">60.0 ms</strong></div>
+              <div class="vl-stage-pill"><span>Downlink/Jitter</span><strong id="vl-s-down">35.8 ms</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-chart-card">
+          <h3>Stacked Mouth-to-Ear Latency Waterfall (Active Config vs. 5 Reference Profiles)</h3>
+          <div id="vl-chart-waterfall"><svg class="sd-svg" id="vl-svg-waterfall" viewBox="0 0 720 320" role="img" aria-label="Stacked Mouth-to-Ear voice latency waterfall comparing active configuration and 5 reference profiles against the 500ms human conversational threshold"><rect x="0" y="0" width="720" height="320" rx="6" fill="var(--sand)" stroke="var(--line)"/><rect x="156" y="12" width="10" height="10" rx="2" fill="var(--mark-3)"/><text x="170" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Uplink</text><rect x="220" y="12" width="10" height="10" rx="2" fill="var(--mark-2)"/><text x="234" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">VAD</text><rect x="266" y="12" width="10" height="10" rx="2" fill="var(--mark-1)"/><text x="280" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">ASR</text><rect x="312" y="12" width="10" height="10" rx="2" fill="var(--rust)"/><text x="326" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">LLM TTFT</text><rect x="388" y="12" width="10" height="10" rx="2" fill="var(--peach)"/><text x="402" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">TTS</text><rect x="434" y="12" width="10" height="10" rx="2" fill="var(--hold)"/><text x="448" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Downlink/Jitter</text><line x1="156.0" y1="46" x2="156.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="156.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0ms</text><line x1="237.0" y1="46" x2="237.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="237.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">200ms</text><line x1="318.0" y1="46" x2="318.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="318.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">400ms</text><line x1="399.0" y1="46" x2="399.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="399.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">600ms</text><line x1="480.0" y1="46" x2="480.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="480.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">800ms</text><line x1="561.0" y1="46" x2="561.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="561.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">1000ms</text><line x1="642.0" y1="46" x2="642.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="642.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">1200ms</text><text x="148" y="69.2" text-anchor="end" fill="var(--rust)" font-family="var(--font-label)" font-size="11" font-weight="700">Active Config</text><rect x="156" y="51.4" width="486" height="27.5" rx="3" fill="var(--peach-soft)" opacity="0.45"/><rect x="156.0" y="54.4" width="11.7" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="167.7" y="54.4" width="64.8" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="232.5" y="54.4" width="30.4" height="21.5" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><rect x="262.9" y="54.4" width="46.6" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="309.5" y="54.4" width="24.3" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="333.8" y="54.4" width="14.5" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="348.3" y1="65.2" x2="373.0" y2="65.2" stroke="var(--ink)" stroke-width="1.6"/><line x1="373.0" y1="60.2" x2="373.0" y2="70.2" stroke="var(--ink)" stroke-width="1.8"/><text x="379.0" y="68.7" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">475/536</text><text x="148" y="107.5" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">Fiber Cascaded</text><rect x="156.0" y="92.8" width="11.7" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="167.7" y="92.8" width="64.8" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="232.5" y="92.8" width="30.4" height="21.5" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><rect x="262.9" y="92.8" width="46.6" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="309.5" y="92.8" width="24.3" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="333.8" y="92.8" width="14.5" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="348.3" y1="103.5" x2="373.0" y2="103.5" stroke="var(--ink)" stroke-width="1.6"/><line x1="373.0" y1="98.5" x2="373.0" y2="108.5" stroke="var(--ink)" stroke-width="1.8"/><text x="379.0" y="107.0" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">475/536</text><text x="148" y="145.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">5G Cellular Cascaded</text><rect x="156.0" y="131.1" width="17.8" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="173.8" y="131.1" width="72.9" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="246.7" y="131.1" width="34.4" height="21.5" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><rect x="281.1" y="131.1" width="54.7" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="335.8" y="131.1" width="28.4" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="364.2" y="131.1" width="33.8" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="397.9" y1="141.8" x2="439.9" y2="141.8" stroke="var(--ink)" stroke-width="1.6"/><line x1="439.9" y1="136.8" x2="439.9" y2="146.8" stroke="var(--ink)" stroke-width="1.8"/><text x="445.9" y="145.3" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">597/701</text><text x="148" y="184.2" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">Congested Wi-Fi Cascaded</text><rect x="156.0" y="169.4" width="27.3" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="183.3" y="169.4" width="81.0" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="264.3" y="169.4" width="42.5" height="21.5" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><rect x="306.9" y="169.4" width="58.7" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="365.6" y="169.4" width="32.4" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="398.0" y="169.4" width="83.2" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="481.2" y1="180.2" x2="590.4" y2="180.2" stroke="var(--ink)" stroke-width="1.6"/><line x1="590.4" y1="175.2" x2="590.4" y2="185.2" stroke="var(--ink)" stroke-width="1.8"/><text x="596.4" y="183.7" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">803/1073</text><text x="148" y="222.5" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">Edge Local (On-Device)</text><rect x="156.0" y="207.8" width="8.5" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="164.5" y="207.8" width="64.8" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="229.3" y="207.8" width="38.5" height="21.5" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><rect x="267.8" y="207.8" width="44.6" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="312.3" y="207.8" width="18.2" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="330.6" y="207.8" width="4.5" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="335.0" y1="218.5" x2="358.4" y2="218.5" stroke="var(--ink)" stroke-width="1.6"/><line x1="358.4" y1="213.5" x2="358.4" y2="223.5" stroke="var(--ink)" stroke-width="1.8"/><text x="364.4" y="222.0" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">442/500</text><text x="148" y="260.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">Native Audio-to-Audio</text><rect x="156.0" y="246.1" width="12.6" height="21.5" fill="var(--mark-3)" stroke="var(--sand)" stroke-width="0.6"/><rect x="168.6" y="246.1" width="56.7" height="21.5" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><rect x="225.3" y="246.1" width="54.7" height="21.5" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><rect x="279.9" y="246.1" width="6.1" height="21.5" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><rect x="286.0" y="246.1" width="15.3" height="21.5" fill="var(--hold)" stroke="var(--sand)" stroke-width="0.6"/><line x1="301.3" y1="256.8" x2="326.3" y2="256.8" stroke="var(--ink)" stroke-width="1.6"/><line x1="326.3" y1="251.8" x2="326.3" y2="261.8" stroke="var(--ink)" stroke-width="1.8"/><text x="332.3" y="260.3" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">359/421</text><line x1="358.5" y1="42" x2="358.5" y2="276" stroke="var(--hold)" stroke-width="2" stroke-dasharray="5 4"/><text x="358.5" y="38" text-anchor="middle" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">500ms SLA</text><line x1="156" y1="276" x2="642" y2="276" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="156" y1="46" x2="156" y2="276" stroke="var(--line-strong)" stroke-width="1.5"/><text x="399.0" y="312" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Mouth-to-Ear Turn-Taking Latency (ms) &middot; Stacked p50 Bars + p95 Whisker</text></svg></div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>5-Profile Verified Turn-Taking Matrix</h2>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Architecture</th>
+                <th>p50 M2E</th>
+                <th>p95 M2E</th>
+                <th>500ms SLA (p50/p95)</th>
+                <th>Barge-In Stop</th>
+                <th>$/Hour</th>
+                <th>$/1K Min</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Fiber Cascaded</strong></td><td><code>cascaded</code></td><td>474.8 ms</td><td>535.8 ms</td><td>PASS / BREACH</td><td>114.8 ms</td><td>$0.95/hr</td><td>$15.87</td></tr><tr><td><strong>5G Cellular Cascaded</strong></td><td><code>cascaded</code></td><td>597.4 ms</td><td>701.1 ms</td><td>BREACH / BREACH</td><td>140.4 ms</td><td>$0.97/hr</td><td>$16.10</td></tr><tr><td><strong>Congested Wi-Fi Cascaded</strong></td><td><code>cascaded</code></td><td>803.0 ms</td><td>1072.7 ms</td><td>BREACH / BREACH</td><td>185.5 ms</td><td>$1.02/hr</td><td>$17.01</td></tr><tr><td><strong>Edge Local (On-Device)</strong></td><td><code>edge_local</code></td><td>442.0 ms</td><td>499.7 ms</td><td>PASS / PASS</td><td>96.0 ms</td><td>$0.18/hr</td><td>$3.00</td></tr><tr><td><strong>Native Audio-to-Audio</strong></td><td><code>native_audio</code></td><td>358.8 ms</td><td>420.5 ms</td><td>PASS / PASS</td><td>106.8 ms</td><td>$3.65/hr</td><td>$60.86</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <div class="sd-card">
+          <p>All <code>5</code> voice profiles and <code>8/8</code> turn-taking, barge-in, and economics invariants are deterministically verified and sealed with SHA-256.</p>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;">Receipt SHA-256: <code>65ad20e9819ac7d53fd7ddfc9a50ccde0ee1291c6edec836c6394a25a955d870</code></p>
+          <pre class="vl-pre">env PYTHONPATH=src python3 -m ai_jobs.voice_lab --verify-all
+env PYTHONPATH=src python3 -m ai_jobs.voice_lab --verify-receipt experiments/results/voice_lab_receipt.json</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const payload = {"profiles": {"fiber_cascaded": {"id": "fiber_cascaded", "name": "Fiber Cascaded", "architecture": "cascaded", "description": "Low-jitter enterprise fiber running streaming ASR -> LLM -> sentence-chunked TTS.", "network_rtt_ms": 18.0, "jitter_std_ms": 4.0, "packet_loss_pct": 0.1, "vad_endpoint_ms": 160.0, "asr_finalization_ms": 75.0, "llm_ttft_ms": 115.0, "tts_first_byte_ms": 60.0, "webrtc_jitter_buffer_ms": 25.0, "barge_in_vad_ms": 45.0, "cancel_rpc_ms": 25.0}, "fiveg_cascaded": {"id": "fiveg_cascaded", "name": "5G Cellular Cascaded", "architecture": "cascaded", "description": "Mobile 5G link with moderate cellular RTT, jitter buffer padding, and cloud cascaded stack.", "network_rtt_ms": 48.0, "jitter_std_ms": 14.0, "packet_loss_pct": 0.8, "vad_endpoint_ms": 180.0, "asr_finalization_ms": 85.0, "llm_ttft_ms": 135.0, "tts_first_byte_ms": 70.0, "webrtc_jitter_buffer_ms": 45.0, "barge_in_vad_ms": 50.0, "cancel_rpc_ms": 25.0}, "congested_wifi": {"id": "congested_wifi", "name": "Congested Wi-Fi Cascaded", "architecture": "cascaded", "description": "Contended shared Wi-Fi with elevated packet loss, PLC recovery overhead, and deep jitter buffer.", "network_rtt_ms": 95.0, "jitter_std_ms": 32.0, "packet_loss_pct": 3.5, "vad_endpoint_ms": 200.0, "asr_finalization_ms": 105.0, "llm_ttft_ms": 145.0, "tts_first_byte_ms": 80.0, "webrtc_jitter_buffer_ms": 95.0, "barge_in_vad_ms": 50.0, "cancel_rpc_ms": 25.0}, "edge_local": {"id": "edge_local", "name": "Edge Local (On-Device)", "architecture": "edge_local", "description": "Local NPU/GPU voice pipeline eliminating WAN RTT, cloud transport fees, and packet loss.", "network_rtt_ms": 2.0, "jitter_std_ms": 1.0, "packet_loss_pct": 0.0, "vad_endpoint_ms": 160.0, "asr_finalization_ms": 95.0, "llm_ttft_ms": 110.0, "tts_first_byte_ms": 45.0, "webrtc_jitter_buffer_ms": 10.0, "barge_in_vad_ms": 45.0, "cancel_rpc_ms": 15.0}, "native_audio": {"id": "native_audio", "name": "Native Audio-to-Audio", "architecture": "native_audio", "description": "Unified speech-to-speech multimodal model bypassing separate ASR/TTS serialization at higher token cost.", "network_rtt_ms": 22.0, "jitter_std_ms": 5.0, "packet_loss_pct": 0.1, "vad_endpoint_ms": 140.0, "asr_finalization_ms": 0.0, "llm_ttft_ms": 135.0, "tts_first_byte_ms": 15.0, "webrtc_jitter_buffer_ms": 25.0, "barge_in_vad_ms": 40.0, "cancel_rpc_ms": 20.0}}, "default_config": {"profile": "fiber_cascaded", "vad_endpoint_ms": 160.0, "asr_finalization_ms": 75.0, "llm_ttft_ms": 115.0, "tts_first_byte_ms": 60.0, "webrtc_jitter_buffer_ms": 25.0, "network_rtt_ms": 18.0, "packet_loss_pct": 0.1, "streaming_asr": true, "sentence_chunked_tts": true, "barge_in_enabled": true, "turns_per_hour": 60}, "benchmarks": [{"profile": "fiber_cascaded", "name": "Fiber Cascaded", "architecture": "cascaded", "stages_ms": {"uplink_ms": 29.0, "vad_ms": 160.0, "asr_ms": 75.0, "llm_ttft_ms": 115.0, "tts_ms": 60.0, "downlink_jitter_ms": 35.8}, "p50_m2e_ms": 474.8, "p95_m2e_ms": 535.79, "p50_within_500ms": true, "p95_within_500ms": false, "bottleneck_stage": "vad_ms", "barge_in_stop_ms": 114.8, "barge_in_within_budget": true, "total_usd_per_hr": 0.952, "cost_per_1k_minutes_usd": 15.87}, {"profile": "fiveg_cascaded", "name": "5G Cellular Cascaded", "architecture": "cascaded", "stages_ms": {"uplink_ms": 44.0, "vad_ms": 180.0, "asr_ms": 85.0, "llm_ttft_ms": 135.0, "tts_ms": 70.0, "downlink_jitter_ms": 83.4}, "p50_m2e_ms": 597.4, "p95_m2e_ms": 701.09, "p50_within_500ms": false, "p95_within_500ms": false, "bottleneck_stage": "vad_ms", "barge_in_stop_ms": 140.4, "barge_in_within_budget": true, "total_usd_per_hr": 0.9662, "cost_per_1k_minutes_usd": 16.1}, {"profile": "congested_wifi", "name": "Congested Wi-Fi Cascaded", "architecture": "cascaded", "stages_ms": {"uplink_ms": 67.5, "vad_ms": 200.0, "asr_ms": 105.0, "llm_ttft_ms": 145.0, "tts_ms": 80.0, "downlink_jitter_ms": 205.5}, "p50_m2e_ms": 803.0, "p95_m2e_ms": 1072.68, "p50_within_500ms": false, "p95_within_500ms": false, "bottleneck_stage": "downlink_jitter_ms", "barge_in_stop_ms": 185.5, "barge_in_within_budget": true, "total_usd_per_hr": 1.0207, "cost_per_1k_minutes_usd": 17.01}, {"profile": "edge_local", "name": "Edge Local (On-Device)", "architecture": "edge_local", "stages_ms": {"uplink_ms": 21.0, "vad_ms": 160.0, "asr_ms": 95.0, "llm_ttft_ms": 110.0, "tts_ms": 45.0, "downlink_jitter_ms": 11.0}, "p50_m2e_ms": 442.0, "p95_m2e_ms": 499.73, "p50_within_500ms": true, "p95_within_500ms": true, "bottleneck_stage": "vad_ms", "barge_in_stop_ms": 96.0, "barge_in_within_budget": true, "total_usd_per_hr": 0.18, "cost_per_1k_minutes_usd": 3.0}, {"profile": "native_audio", "name": "Native Audio-to-Audio", "architecture": "native_audio", "stages_ms": {"uplink_ms": 31.0, "vad_ms": 140.0, "asr_ms": 0.0, "llm_ttft_ms": 135.0, "tts_ms": 15.0, "downlink_jitter_ms": 37.8}, "p50_m2e_ms": 358.8, "p95_m2e_ms": 420.51, "p50_within_500ms": true, "p95_within_500ms": true, "bottleneck_stage": "vad_ms", "barge_in_stop_ms": 106.8, "barge_in_within_budget": true, "total_usd_per_hr": 3.6515, "cost_per_1k_minutes_usd": 60.86}], "thresholds": {"conversational_m2e_ms": 500.0, "barge_in_stop_ms": 200.0}};
+      const PROFILE_CATALOG = payload.profiles;
+      const DEFAULT_CONFIG = payload.default_config;
+      const BENCHMARKS = payload.benchmarks;
+      const CONVERSATIONAL_THRESHOLD_MS = payload.thresholds.conversational_m2e_ms;
+      const BARGE_IN_THRESHOLD_MS = payload.thresholds.barge_in_stop_ms;
+      const STAGE_LABELS = {
+        uplink_ms: "Uplink + Opus",
+        vad_ms: "VAD Endpointing",
+        asr_ms: "Streaming ASR",
+        llm_ttft_ms: "LLM TTFT",
+        tts_ms: "TTS First Byte",
+        downlink_jitter_ms: "Downlink + Jitter",
+      };
+      const STAGE_SPEC = [
+        ["uplink_ms", "Uplink", "var(--mark-3)"],
+        ["vad_ms", "VAD", "var(--mark-2)"],
+        ["asr_ms", "ASR", "var(--mark-1)"],
+        ["llm_ttft_ms", "LLM TTFT", "var(--rust)"],
+        ["tts_ms", "TTS", "var(--peach)"],
+        ["downlink_jitter_ms", "Downlink/Jitter", "var(--hold)"],
+      ];
+
+      let activeProfileId = DEFAULT_CONFIG.profile;
+      let liveMode = false;
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          const badge = document.getElementById("vl-mode-badge");
+          const note = document.getElementById("vl-mode-note");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+          if (note) {
+            note.textContent = liveMode
+              ? "Connected to local Python backend (/api/voice-lab/simulate) with deterministic fallback."
+              : "Running in static browser simulator mode with verified Python physics parity (zero backend requests).";
+          }
+        })
+        .catch(function() {
+          const badge = document.getElementById("vl-mode-badge");
+          const note = document.getElementById("vl-mode-note");
+          if (badge) badge.textContent = "STATIC JS";
+          if (note) note.textContent = "Running in static browser simulator mode with verified Python physics parity.";
+        });
+
+      function round2(v) {
+        return Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round((Number(v) + Number.EPSILON) * 10000) / 10000;
+      }
+
+      function simulateVoiceStatic(rawCfg) {
+        const input = rawCfg || {};
+        const profileId = input.profile || DEFAULT_CONFIG.profile;
+        const profile = PROFILE_CATALOG[profileId];
+        const cfg = Object.assign({}, DEFAULT_CONFIG, {
+          profile: profileId,
+          vad_endpoint_ms: profile.vad_endpoint_ms,
+          asr_finalization_ms: profile.asr_finalization_ms,
+          llm_ttft_ms: profile.llm_ttft_ms,
+          tts_first_byte_ms: profile.tts_first_byte_ms,
+          webrtc_jitter_buffer_ms: profile.webrtc_jitter_buffer_ms,
+          network_rtt_ms: profile.network_rtt_ms,
+          packet_loss_pct: profile.packet_loss_pct,
+        }, input);
+
+        const arch = profile.architecture;
+        const opusFrameMs = 20.0;
+        const uplinkMs = opusFrameMs + (cfg.network_rtt_ms / 2.0);
+        const vadMs = Number(cfg.vad_endpoint_ms);
+        const asrMs = arch === "native_audio"
+          ? 0.0
+          : Number(cfg.asr_finalization_ms) + (cfg.streaming_asr ? 0.0 : 240.0);
+        const llmTtftMs = Number(cfg.llm_ttft_ms);
+        const ttsMs = arch === "native_audio"
+          ? 15.0
+          : Number(cfg.tts_first_byte_ms) + (cfg.sentence_chunked_tts ? 0.0 : 320.0);
+        const plcLossMs = Number(cfg.packet_loss_pct) * 18.0;
+        const downlinkJitterMs = (cfg.network_rtt_ms / 2.0) + Number(cfg.webrtc_jitter_buffer_ms) + plcLossMs;
+
+        const p50M2eMs = uplinkMs + vadMs + asrMs + llmTtftMs + ttsMs + downlinkJitterMs;
+
+        const stagesRaw = {
+          uplink_ms: uplinkMs,
+          vad_ms: vadMs,
+          asr_ms: asrMs,
+          llm_ttft_ms: llmTtftMs,
+          tts_ms: ttsMs,
+          downlink_jitter_ms: downlinkJitterMs,
+        };
+        const stageKeys = ["uplink_ms", "vad_ms", "asr_ms", "llm_ttft_ms", "tts_ms", "downlink_jitter_ms"];
+        let bottleneckStage = stageKeys[0];
+        for (let i = 1; i < stageKeys.length; i++) {
+          if (stagesRaw[stageKeys[i]] > stagesRaw[bottleneckStage]) {
+            bottleneckStage = stageKeys[i];
+          }
+        }
+
+        const sigVad = 0.10 * vadMs;
+        const sigAsr = 0.16 * asrMs;
+        const sigLlm = 0.24 * llmTtftMs;
+        const sigTts = 0.15 * ttsMs;
+        const sigNet = (profile.jitter_std_ms * 1.4) + (Number(cfg.packet_loss_pct) * 22.0);
+        const rssSigma = Math.sqrt(
+          sigVad * sigVad +
+          sigAsr * sigAsr +
+          sigLlm * sigLlm +
+          sigTts * sigTts +
+          sigNet * sigNet
+        );
+        const p95M2eMs = p50M2eMs + 1.645 * rssSigma + (Number(cfg.packet_loss_pct) * 16.0);
+
+        const p50Within500 = p50M2eMs <= CONVERSATIONAL_THRESHOLD_MS;
+        const p95Within500 = p95M2eMs <= CONVERSATIONAL_THRESHOLD_MS;
+        const headroomP50 = CONVERSATIONAL_THRESHOLD_MS - p50M2eMs;
+        const headroomP95 = CONVERSATIONAL_THRESHOLD_MS - p95M2eMs;
+
+        let bargeInStopMs;
+        if (cfg.barge_in_enabled) {
+          bargeInStopMs =
+            opusFrameMs +
+            (cfg.network_rtt_ms / 2.0) +
+            profile.barge_in_vad_ms +
+            profile.cancel_rpc_ms +
+            15.0 +
+            (Number(cfg.packet_loss_pct) * 8.0);
+        } else {
+          bargeInStopMs = 1400.0 + (cfg.network_rtt_ms / 2.0);
+        }
+        const bargeInWithinBudget = bargeInStopMs <= BARGE_IN_THRESHOLD_MS;
+
+        const turnScale = Number(cfg.turns_per_hour) / 60.0;
+        let asrUsd, llmUsd, ttsUsd, transportUsd;
+        if (arch === "native_audio") {
+          asrUsd = 0.0;
+          llmUsd = 3.60 * turnScale;
+          ttsUsd = 0.0;
+          transportUsd = 0.05 + 0.015 * Number(cfg.packet_loss_pct);
+        } else if (arch === "edge_local") {
+          asrUsd = 0.04;
+          llmUsd = 0.10 * turnScale;
+          ttsUsd = 0.04 * turnScale;
+          transportUsd = 0.0;
+        } else {
+          asrUsd = 0.26 * (1.0 + 0.02 * Number(cfg.packet_loss_pct));
+          llmUsd = 0.36 * turnScale;
+          ttsUsd = 0.28 * turnScale;
+          transportUsd = 0.05 + 0.015 * Number(cfg.packet_loss_pct);
+        }
+        const totalUsd = asrUsd + llmUsd + ttsUsd + transportUsd;
+        const costPer1kMin = totalUsd * (1000.0 / 60.0);
+        const costPerTurn = totalUsd / Number(cfg.turns_per_hour);
+
+        return {
+          config: cfg,
+          profile: profile,
+          stages_ms: {
+            uplink_ms: round2(uplinkMs),
+            vad_ms: round2(vadMs),
+            asr_ms: round2(asrMs),
+            llm_ttft_ms: round2(llmTtftMs),
+            tts_ms: round2(ttsMs),
+            downlink_jitter_ms: round2(downlinkJitterMs),
+          },
+          latency: {
+            p50_m2e_ms: round2(p50M2eMs),
+            p95_m2e_ms: round2(p95M2eMs),
+            threshold_ms: CONVERSATIONAL_THRESHOLD_MS,
+            p50_within_500ms: p50Within500,
+            p95_within_500ms: p95Within500,
+            headroom_p50_ms: round2(headroomP50),
+            headroom_p95_ms: round2(headroomP95),
+            bottleneck_stage: bottleneckStage,
+            bottleneck_label: STAGE_LABELS[bottleneckStage],
+          },
+          barge_in: {
+            enabled: Boolean(cfg.barge_in_enabled),
+            stop_ms: round2(bargeInStopMs),
+            threshold_ms: BARGE_IN_THRESHOLD_MS,
+            within_budget: bargeInWithinBudget,
+          },
+          economics: {
+            asr_usd_per_hr: round4(asrUsd),
+            llm_usd_per_hr: round4(llmUsd),
+            tts_usd_per_hr: round4(ttsUsd),
+            transport_usd_per_hr: round4(transportUsd),
+            total_usd_per_hr: round4(totalUsd),
+            cost_per_1k_minutes_usd: round2(costPer1kMin),
+            cost_per_turn_usd: round4(costPerTurn),
+          },
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escSvg(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderWaterfallSvg(activeSim) {
+        const w = 720, h = 320;
+        const pl = 156, pr = 78, pt = 46, pb = 44;
+        const pw = w - pl - pr, ph = h - pt - pb;
+
+        const rows = [{
+          label: "Active Config",
+          stages_ms: activeSim.stages_ms,
+          p50_m2e_ms: activeSim.latency.p50_m2e_ms,
+          p95_m2e_ms: activeSim.latency.p95_m2e_ms,
+          is_active: true,
+        }];
+        BENCHMARKS.forEach(function(b) {
+          rows.push({
+            label: b.name,
+            stages_ms: b.stages_ms,
+            p50_m2e_ms: b.p50_m2e_ms,
+            p95_m2e_ms: b.p95_m2e_ms,
+            is_active: false,
+          });
+        });
+
+        let maxP95 = 1000.0;
+        rows.forEach(function(r) {
+          if (r.p95_m2e_ms > maxP95) maxP95 = r.p95_m2e_ms;
+        });
+        const xMax = Math.ceil(maxP95 / 200.0) * 200.0;
+        const sx = function(ms) {
+          const c = Math.max(0.0, Math.min(xMax, ms));
+          return pl + (c / xMax) * pw;
+        };
+
+        const tickStep = xMax <= 1200.0 ? 200.0 : 400.0;
+        let gridX = "";
+        for (let tv = 0; tv <= xMax + 0.1; tv += tickStep) {
+          const x = sx(tv).toFixed(1);
+          gridX += '<line x1="' + x + '" y1="' + pt + '" x2="' + x + '" y2="' + (pt + ph) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>';
+          gridX += '<text x="' + x + '" y="' + (pt + ph + 16) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">' + Math.round(tv) + 'ms</text>';
+        }
+
+        let legend = "";
+        let lx = pl;
+        STAGE_SPEC.forEach(function(item) {
+          legend += '<rect x="' + lx + '" y="12" width="10" height="10" rx="2" fill="' + item[2] + '"/>';
+          legend += '<text x="' + (lx + 14) + '" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">' + escSvg(item[1]) + '</text>';
+          lx += 18 + item[1].length * 6 + 10;
+        });
+
+        const rowSlot = ph / Math.max(1, rows.length);
+        const barH = Math.min(22.0, rowSlot * 0.56);
+        let bars = "";
+        rows.forEach(function(row, idx) {
+          const cy = pt + idx * rowSlot + rowSlot / 2.0;
+          const by = cy - barH / 2.0;
+          const weight = row.is_active ? "700" : "500";
+          const fill = row.is_active ? "var(--rust)" : "var(--ink)";
+          bars += '<text x="' + (pl - 8) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" fill="' + fill + '" font-family="var(--font-label)" font-size="11" font-weight="' + weight + '">' + escSvg(row.label) + '</text>';
+          if (row.is_active) {
+            bars += '<rect x="' + pl + '" y="' + (by - 3).toFixed(1) + '" width="' + pw + '" height="' + (barH + 6).toFixed(1) + '" rx="3" fill="var(--peach-soft)" opacity="0.45"/>';
+          }
+          let cursor = 0.0;
+          STAGE_SPEC.forEach(function(item) {
+            const val = Number(row.stages_ms[item[0]] || 0.0);
+            if (val <= 0.0) return;
+            const x0 = sx(cursor);
+            const x1 = sx(cursor + val);
+            const segW = Math.max(0.8, x1 - x0);
+            bars += '<rect x="' + x0.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + segW.toFixed(1) + '" height="' + barH.toFixed(1) + '" fill="' + item[2] + '" stroke="var(--sand)" stroke-width="0.6"/>';
+            cursor += val;
+          });
+          const p50X = sx(row.p50_m2e_ms);
+          const p95X = sx(row.p95_m2e_ms);
+          bars += '<line x1="' + p50X.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + p95X.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="var(--ink)" stroke-width="1.6"/>';
+          bars += '<line x1="' + p95X.toFixed(1) + '" y1="' + (cy - 5).toFixed(1) + '" x2="' + p95X.toFixed(1) + '" y2="' + (cy + 5).toFixed(1) + '" stroke="var(--ink)" stroke-width="1.8"/>';
+          bars += '<text x="' + Math.min(w - 4, p95X + 6).toFixed(1) + '" y="' + (cy + 3.5).toFixed(1) + '" text-anchor="start" fill="var(--muted)" font-family="var(--font-label)" font-size="10">' + Math.round(row.p50_m2e_ms) + '/' + Math.round(row.p95_m2e_ms) + '</text>';
+        });
+
+        const threshX = sx(CONVERSATIONAL_THRESHOLD_MS).toFixed(1);
+        return (
+          '<svg class="sd-svg" id="vl-svg-waterfall" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Stacked Mouth-to-Ear voice latency waterfall">' +
+          '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="var(--sand)" stroke="var(--line)"/>' +
+          legend + gridX + bars +
+          '<line x1="' + threshX + '" y1="' + (pt - 4) + '" x2="' + threshX + '" y2="' + (pt + ph) + '" stroke="var(--hold)" stroke-width="2" stroke-dasharray="5 4"/>' +
+          '<text x="' + threshX + '" y="' + (pt - 8) + '" text-anchor="middle" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">500ms SLA</text>' +
+          '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (pl + pw) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+          '<text x="' + (pl + pw / 2).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Mouth-to-Ear Turn-Taking Latency (ms) &middot; Stacked p50 Bars + p95 Whisker</text>' +
+          '</svg>'
+        );
+      }
+
+      function readConfig() {
+        return {
+          profile: activeProfileId,
+          vad_endpoint_ms: parseFloat(document.getElementById("vl-vad").value),
+          asr_finalization_ms: parseFloat(document.getElementById("vl-asr").value),
+          llm_ttft_ms: parseFloat(document.getElementById("vl-llm").value),
+          tts_first_byte_ms: parseFloat(document.getElementById("vl-tts").value),
+          webrtc_jitter_buffer_ms: parseFloat(document.getElementById("vl-jitter").value),
+          network_rtt_ms: parseFloat(document.getElementById("vl-rtt").value),
+          packet_loss_pct: parseFloat(document.getElementById("vl-loss").value),
+          turns_per_hour: parseInt(document.getElementById("vl-turns").value, 10),
+          streaming_asr: document.getElementById("vl-stream-asr").checked,
+          sentence_chunked_tts: document.getElementById("vl-chunk-tts").checked,
+          barge_in_enabled: document.getElementById("vl-barge-in").checked,
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("vl-vad-val").textContent = Math.round(cfg.vad_endpoint_ms) + " ms";
+        document.getElementById("vl-asr-val").textContent = Math.round(cfg.asr_finalization_ms) + " ms";
+        document.getElementById("vl-llm-val").textContent = Math.round(cfg.llm_ttft_ms) + " ms";
+        document.getElementById("vl-tts-val").textContent = Math.round(cfg.tts_first_byte_ms) + " ms";
+        document.getElementById("vl-jitter-val").textContent = Math.round(cfg.webrtc_jitter_buffer_ms) + " ms";
+        document.getElementById("vl-rtt-val").textContent = Math.round(cfg.network_rtt_ms) + " ms";
+        document.getElementById("vl-loss-val").textContent = Number(cfg.packet_loss_pct).toFixed(1) + "%";
+        document.getElementById("vl-turns-val").textContent = String(cfg.turns_per_hour);
+      }
+
+      function fmtSigned(val) {
+        return (val >= 0 ? "+" : "") + val.toFixed(1) + "ms";
+      }
+
+      function applyResult(res) {
+        const lat = res.latency, bi = res.barge_in, econ = res.economics, st = res.stages_ms;
+        const banner = document.getElementById("vl-status-banner");
+        if (lat.p50_within_500ms && bi.within_budget) {
+          banner.className = "vl-banner vl-banner--ok";
+          banner.textContent = res.profile.name + ": p50 M2E " + lat.p50_m2e_ms.toFixed(1) + " ms (PASS <= 500ms), p95 " + lat.p95_m2e_ms.toFixed(1) + " ms, barge-in stop " + bi.stop_ms.toFixed(1) + " ms. Bottleneck: " + lat.bottleneck_label + ".";
+        } else {
+          banner.className = "vl-banner vl-banner--breach";
+          banner.textContent = "SLA BREACH on " + res.profile.name + ": p50 M2E " + lat.p50_m2e_ms.toFixed(1) + " ms, p95 " + lat.p95_m2e_ms.toFixed(1) + " ms, barge-in stop " + bi.stop_ms.toFixed(1) + " ms. Dominant stage: " + lat.bottleneck_label + ".";
+        }
+
+        document.getElementById("vl-m-p50").textContent = lat.p50_m2e_ms.toFixed(1) + " ms";
+        document.getElementById("vl-m-p50-sub").textContent = (lat.p50_within_500ms ? "PASS" : "BREACH") + " vs 500ms (" + fmtSigned(lat.headroom_p50_ms) + ")";
+        document.getElementById("vl-m-p95").textContent = lat.p95_m2e_ms.toFixed(1) + " ms";
+        document.getElementById("vl-m-p95-sub").textContent = (lat.p95_within_500ms ? "PASS" : "BREACH") + " vs 500ms (" + fmtSigned(lat.headroom_p95_ms) + ")";
+        document.getElementById("vl-m-barge").textContent = bi.stop_ms.toFixed(1) + " ms";
+        document.getElementById("vl-m-barge-sub").textContent = (bi.within_budget ? "PASS" : "BREACH") + " vs 200ms budget";
+        document.getElementById("vl-m-bottle").textContent = lat.bottleneck_label;
+        document.getElementById("vl-m-arch").textContent = "Mode: " + res.profile.architecture;
+        document.getElementById("vl-m-hr").textContent = "$" + econ.total_usd_per_hr.toFixed(2) + "/hr";
+        document.getElementById("vl-m-turn").textContent = "$" + econ.cost_per_turn_usd.toFixed(4) + " per turn";
+        document.getElementById("vl-m-1k").textContent = "$" + econ.cost_per_1k_minutes_usd.toFixed(2);
+        document.getElementById("vl-m-econ-split").textContent = "ASR $" + econ.asr_usd_per_hr.toFixed(2) + " · LLM $" + econ.llm_usd_per_hr.toFixed(2) + " · TTS $" + econ.tts_usd_per_hr.toFixed(2);
+
+        document.getElementById("vl-s-uplink").textContent = st.uplink_ms.toFixed(1) + " ms";
+        document.getElementById("vl-s-vad").textContent = st.vad_ms.toFixed(1) + " ms";
+        document.getElementById("vl-s-asr").textContent = st.asr_ms.toFixed(1) + " ms";
+        document.getElementById("vl-s-llm").textContent = st.llm_ttft_ms.toFixed(1) + " ms";
+        document.getElementById("vl-s-tts").textContent = st.tts_ms.toFixed(1) + " ms";
+        document.getElementById("vl-s-down").textContent = st.downlink_jitter_ms.toFixed(1) + " ms";
+
+        document.getElementById("vl-chart-waterfall").innerHTML = renderWaterfallSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/voice-lab/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+            .then(function(res) { applyResult(res); })
+            .catch(function() { applyResult(simulateVoiceStatic(cfg)); });
+        } else {
+          applyResult(simulateVoiceStatic(cfg));
+        }
+      }
+
+      function applyPreset(profileId) {
+        const p = PROFILE_CATALOG[profileId];
+        if (!p) return;
+        activeProfileId = profileId;
+        document.getElementById("vl-vad").value = String(p.vad_endpoint_ms);
+        document.getElementById("vl-asr").value = String(p.asr_finalization_ms);
+        document.getElementById("vl-llm").value = String(p.llm_ttft_ms);
+        document.getElementById("vl-tts").value = String(p.tts_first_byte_ms);
+        document.getElementById("vl-jitter").value = String(p.webrtc_jitter_buffer_ms);
+        document.getElementById("vl-rtt").value = String(p.network_rtt_ms);
+        document.getElementById("vl-loss").value = String(p.packet_loss_pct);
+        document.getElementById("vl-turns").value = String(DEFAULT_CONFIG.turns_per_hour);
+        document.getElementById("vl-stream-asr").checked = true;
+        document.getElementById("vl-chunk-tts").checked = true;
+        document.getElementById("vl-barge-in").checked = true;
+        runSimulation();
+      }
+
+      [
+        "vl-vad", "vl-asr", "vl-llm", "vl-tts", "vl-jitter",
+        "vl-rtt", "vl-loss", "vl-turns", "vl-stream-asr",
+        "vl-chunk-tts", "vl-barge-in"
+      ].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll("[data-preset]").forEach(function(b) { b.classList.remove("vl-btn--primary"); });
+          btn.classList.add("vl-btn--primary");
+          applyPreset(btn.getAttribute("data-preset"));
+        });
+      });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

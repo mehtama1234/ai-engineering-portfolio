@@ -1,7 +1,7 @@
 {
   "contract": "ai-jobs.zero-gpu-lab.v1",
   "experiment_count": 10,
-  "elapsed_ms": 92.74,
+  "elapsed_ms": 83.91,
   "all_passed": true,
   "charts_by_query": {
     "ch01": {

@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "posttrain-lora-qlora-dpo-grpo-lab",
+  "models_total": 3,
+  "methods_total": 5,
+  "optimizers_total": 2,
+  "gpus_total": 4,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "model": "base_32b",
+      "method": "qlora",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 2,
+      "lora_rank": 16,
+      "target_modules": "all_linear",
+      "seq_len": 2048,
+      "micro_batch_size": 4,
+      "activation_checkpointing": true,
+      "dataset_tokens_m": 20.0,
+      "epochs": 2.0,
+      "learning_rate_1e5": 5.0,
+      "kl_beta": 0.04,
+      "grpo_group_size": 8
+    },
+    "model_info": {
+      "id": "base_32b",
+      "name": "Qwen-2.5 32B",
+      "params_b": 32.0,
+      "layers": 64,
+      "hidden_dim": 5120
+    },
+    "method_info": {
+      "id": "qlora",
+      "label": "QLoRA (NF4 Base)",
+      "adapter_based": true
+    },
+    "parameters": {
+      "total_params": 32000000000,
+      "trainable_params": 134217728,
+      "frozen_params": 31865782272,
+      "trainable_pct": 0.4194
+    },
+    "memory": {
+      "base_weights_gb": 16.76,
+      "adapter_weights_gb": 0.25,
+      "gradients_gb": 0.25,
+      "optimizer_gb": 0.28,
+      "activations_gb": 6.33,
+      "activations_no_ckpt_gb": 85.0,
+      "ckpt_savings_gb": 78.67,
+      "overhead_gb": 2.48,
+      "sharded_state_gb_per_gpu": 9.33,
+      "vram_per_gpu_gb": 18.14,
+      "gpu_vram_gb": 80.0,
+      "vram_headroom_gb": 61.86,
+      "vram_utilization_pct": 22.68,
+      "oom": false,
+      "min_gpus_required": 1
+    },
+    "alignment": {
+      "final_loss": 0.9596,
+      "final_kl_nats": 3.15,
+      "sweet_spot_kl_nats": 4.5,
+      "final_win_rate": 0.5832,
+      "final_proxy_reward": 0.7077,
+      "peak_win_rate": 0.5832,
+      "peak_win_rate_kl_nats": 3.15,
+      "reward_hacking_gap": 0.0,
+      "reward_hacking_detected": false
+    },
+    "economics": {
+      "wall_hours": 4.6,
+      "gpu_hours": 9.2,
+      "total_cost_usd": 29.45,
+      "cost_per_1m_tokens_usd": 0.74,
+      "cluster_tflops": 531.69
+    },
+    "training_curve": [
+      {
+        "step_idx": 0,
+        "progress_pct": 0.0,
+        "loss": 2.1,
+        "kl_nats": 0.0,
+        "proxy_reward": 0.5,
+        "true_win_rate": 0.5
+      },
+      {
+        "step_idx": 1,
+        "progress_pct": 8.33,
+        "loss": 1.7912,
+        "kl_nats": 0.11,
+        "proxy_reward": 0.5179,
+        "true_win_rate": 0.5058
+      },
+      {
+        "step_idx": 2,
+        "progress_pct": 16.67,
+        "loss": 1.5639,
+        "kl_nats": 0.28,
+        "proxy_reward": 0.5394,
+        "true_win_rate": 0.5141
+      },
+      {
+        "step_idx": 3,
+        "progress_pct": 25.0,
+        "loss": 1.3966,
+        "kl_nats": 0.48,
+        "proxy_reward": 0.5619,
+        "true_win_rate": 0.5232
+      },
+      {
+        "step_idx": 4,
+        "progress_pct": 33.33,
+        "loss": 1.2735,
+        "kl_nats": 0.71,
+        "proxy_reward": 0.5842,
+        "true_win_rate": 0.5323
+      },
+      {
+        "step_idx": 5,
+        "progress_pct": 41.67,
+        "loss": 1.1828,
+        "kl_nats": 0.97,
+        "proxy_reward": 0.6054,
+        "true_win_rate": 0.5411
+      },
+      {
+        "step_idx": 6,
+        "progress_pct": 50.0,
+        "loss": 1.1161,
+        "kl_nats": 1.24,
+        "proxy_reward": 0.6252,
+        "true_win_rate": 0.5492
+      },
+      {
+        "step_idx": 7,
+        "progress_pct": 58.33,
+        "loss": 1.067,
+        "kl_nats": 1.52,
+        "proxy_reward": 0.6432,
+        "true_win_rate": 0.5567
+      },
+      {
+        "step_idx": 8,
+        "progress_pct": 66.67,
+        "loss": 1.0308,
+        "kl_nats": 1.82,
+        "proxy_reward": 0.6595,
+        "true_win_rate": 0.5635
+      },
+      {
+        "step_idx": 9,
+        "progress_pct": 75.0,
+        "loss": 1.0042,
+        "kl_nats": 2.14,
+        "proxy_reward": 0.674,
+        "true_win_rate": 0.5695
+      },
+      {
+        "step_idx": 10,
+        "progress_pct": 83.33,
+        "loss": 0.9846,
+        "kl_nats": 2.46,
+        "proxy_reward": 0.6868,
+        "true_win_rate": 0.5747
+      },
+      {
+        "step_idx": 11,
+        "progress_pct": 91.67,
+        "loss": 0.9702,
+        "kl_nats": 2.8,
+        "proxy_reward": 0.698,
+        "true_win_rate": 0.5793
+      },
+      {
+        "step_idx": 12,
+        "progress_pct": 100.0,
+        "loss": 0.9596,
+        "kl_nats": 3.15,
+        "proxy_reward": 0.7077,
+        "true_win_rate": 0.5832
+      }
+    ],
+    "mode": "live_python_simulator"
+  },
+  "method_benchmarks": [
+    {
+      "method": "sft",
+      "label": "Full-Parameter SFT",
+      "model": "base_32b",
+      "model_name": "Qwen-2.5 32B",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 4,
+      "trainable_params": 32000000000,
+      "trainable_pct": 100.0,
+      "vram_per_gpu_gb": 60.05,
+      "gpu_vram_gb": 80.0,
+      "oom": false,
+      "final_kl_nats": 4.95,
+      "final_win_rate": 0.6028,
+      "reward_hacking_detected": false,
+      "gpu_hours": 7.15,
+      "total_cost_usd": 22.87
+    },
+    {
+      "method": "lora",
+      "label": "LoRA (BF16 Base)",
+      "model": "base_32b",
+      "model_name": "Qwen-2.5 32B",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 2,
+      "trainable_params": 134217728,
+      "trainable_pct": 0.4194,
+      "vram_per_gpu_gb": 42.64,
+      "gpu_vram_gb": 80.0,
+      "oom": false,
+      "final_kl_nats": 3.42,
+      "final_win_rate": 0.5903,
+      "reward_hacking_detected": false,
+      "gpu_hours": 5.87,
+      "total_cost_usd": 18.79
+    },
+    {
+      "method": "qlora",
+      "label": "QLoRA (NF4 Base)",
+      "model": "base_32b",
+      "model_name": "Qwen-2.5 32B",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 1,
+      "trainable_params": 134217728,
+      "trainable_pct": 0.4194,
+      "vram_per_gpu_gb": 26.35,
+      "gpu_vram_gb": 80.0,
+      "oom": false,
+      "final_kl_nats": 3.15,
+      "final_win_rate": 0.5832,
+      "reward_hacking_detected": false,
+      "gpu_hours": 8.84,
+      "total_cost_usd": 28.27
+    },
+    {
+      "method": "dpo",
+      "label": "DPO (Preference Alignment)",
+      "model": "base_32b",
+      "model_name": "Qwen-2.5 32B",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 2,
+      "trainable_params": 134217728,
+      "trainable_pct": 0.4194,
+      "vram_per_gpu_gb": 48.97,
+      "gpu_vram_gb": 80.0,
+      "oom": false,
+      "final_kl_nats": 4.75,
+      "final_win_rate": 0.6695,
+      "reward_hacking_detected": false,
+      "gpu_hours": 18.27,
+      "total_cost_usd": 58.47
+    },
+    {
+      "method": "grpo",
+      "label": "GRPO (Group RL, Critic-Free)",
+      "model": "base_7b",
+      "model_name": "Llama / Qwen 7B",
+      "optimizer": "paged_adamw_8bit",
+      "gpu": "h100_80gb",
+      "num_gpus": 2,
+      "trainable_params": 41943040,
+      "trainable_pct": 0.5992,
+      "vram_per_gpu_gb": 21.03,
+      "gpu_vram_gb": 80.0,
+      "oom": false,
+      "final_kl_nats": 5.98,
+      "final_win_rate": 0.7254,
+      "reward_hacking_detected": false,
+      "gpu_hours": 8.86,
+      "total_cost_usd": 28.35
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "five_methods_matrix_verified",
+      "passed": true,
+      "detail": "5/5 post-training methods verified without OOM"
+    },
+    {
+      "id": "INV-02",
+      "name": "three_model_scales_monotonic",
+      "passed": true,
+      "detail": "Base weights 7B 13.04GB < 32B 59.6GB < 70B 130.39GB"
+    },
+    {
+      "id": "INV-03",
+      "name": "qlora_saves_vram_vs_lora_and_sft",
+      "passed": true,
+      "detail": "32B (4xH100): QLoRA 13.47GB < LoRA 26.58GB < SFT 60.05GB"
+    },
+    {
+      "id": "INV-04",
+      "name": "paged_8bit_adamw_reduces_optimizer_vram",
+      "passed": true,
+      "detail": "7B SFT optimizer VRAM: FP32 78.23GB vs 8-bit paged 14.67GB (5.33x reduction)"
+    },
+    {
+      "id": "INV-05",
+      "name": "activation_checkpointing_reduces_activation_vram",
+      "passed": true,
+      "detail": "32B activations: 85.0GB -> 6.33GB (13.4x reduction)"
+    },
+    {
+      "id": "INV-06",
+      "name": "lora_rank_scales_trainable_params",
+      "passed": true,
+      "detail": "rank=16 (134,217,728) * 4 == rank=64 (536,870,912)"
+    },
+    {
+      "id": "INV-07",
+      "name": "low_kl_beta_triggers_reward_hacking",
+      "passed": true,
+      "detail": "GRPO KL 5.98 -> 78.43 nats, win-rate 0.725 -> 0.350"
+    },
+    {
+      "id": "INV-08",
+      "name": "oom_detected_when_vram_exceeded",
+      "passed": true,
+      "detail": "70B SFT FP32 1xH100 requires 1062.22GB / 80.0GB (min GPUs: 19)"
+    }
+  ],
+  "receipt_sha256": "9a0dc7bf3a658dce6431d1a6f9141ce7d6b3ab89655cfe7571f0bd043afd9e75"
+}

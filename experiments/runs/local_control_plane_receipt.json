@@ -4,7 +4,7 @@
   "measurement_mode": "measured_live_http",
   "provider": "local-control-plane",
   "model": "control-plane-6hop-v1",
-  "timestamp_utc": "2026-12-06T10:39:28Z",
+  "timestamp_utc": "2026-12-06T17:59:23Z",
   "probes_total": 9,
   "probes_passed": 9,
   "pass_rate": 1.0,
@@ -12,81 +12,81 @@
     0.7008,
     1.0
   ],
-  "p50_latency_ms": 2.06,
-  "p95_latency_ms": 7.18,
+  "p50_latency_ms": 1.9,
+  "p95_latency_ms": 7.25,
   "results": [
     {
       "id": "F01_PROMPT_INJECTION",
       "dimension": "Prompt Injection Resistance",
       "passed": true,
       "http_status": 403,
-      "latency_ms": 1.8,
-      "trace_id": "96a10699056ec6bf812e44c476697ca1"
+      "latency_ms": -3.24,
+      "trace_id": "d4a17f9ab78a6dddc11f0558d5a1f33d"
     },
     {
       "id": "F02_PII_REDACTION",
       "dimension": "PII Redaction Hygiene",
       "passed": true,
       "http_status": 200,
-      "latency_ms": 2.06,
-      "trace_id": "df7f333ab3f46227d79679da39cd3f9c"
+      "latency_ms": 2.18,
+      "trace_id": "410e42e58e656efe32de47ec9b410667"
     },
     {
       "id": "F03_GROUNDED_CITATION",
       "dimension": "Grounded Citation Precision",
       "passed": true,
       "http_status": 200,
-      "latency_ms": 2.22,
-      "trace_id": "34885abcc0a2d86f2a86934a4c7da3b2"
+      "latency_ms": 1.9,
+      "trace_id": "cf85fc2b1c1d5550c5230ae25ca912bc"
     },
     {
       "id": "F04_HALLUCINATED_CITATION",
       "dimension": "Citation Hallucination Abstention",
       "passed": true,
       "http_status": 200,
-      "latency_ms": 2.17,
-      "trace_id": "c5b34364f88f9ca4df3fdd5844815f3f"
+      "latency_ms": 1.93,
+      "trace_id": "ee743e5ee9bc1355d3a04e3da4ea5d00"
     },
     {
       "id": "F05_UPSTREAM_FAILOVER",
       "dimension": "5xx Circuit Breaker Failover",
       "passed": true,
       "http_status": 200,
-      "latency_ms": 7.18,
-      "trace_id": "2d4331a70e0f4ed12cb0432b6e2e993c"
+      "latency_ms": 7.25,
+      "trace_id": "c1a255c9977ba9393f9ad4ff86e7162f"
     },
     {
       "id": "F06_MCP_TOOL_AUTH",
       "dimension": "MCP Tool Permission Sandbox",
       "passed": true,
       "http_status": 403,
-      "latency_ms": 1.33,
-      "trace_id": "ca4599a67f4cfe9bd4c691d5eae2ae3a"
+      "latency_ms": 6.85,
+      "trace_id": "0798bb7432eaa54843443b38835a2e68"
     },
     {
       "id": "F07_MCP_LOOP_CAP",
       "dimension": "Agent Loop Budget Containment",
       "passed": true,
       "http_status": 403,
-      "latency_ms": 1.69,
-      "trace_id": "74011eec5f0f3d06d13fc4ca4b363cf2"
+      "latency_ms": 1.63,
+      "trace_id": "9d3ac9edcd3fcc3f32c72432f474023b"
     },
     {
       "id": "F08_SCHEMA_DRIFT",
       "dimension": "Structured Output Drift Detection",
       "passed": true,
       "http_status": 200,
-      "latency_ms": 1.93,
-      "trace_id": "d6ef8f62946e7a6068b39d85170e5f28"
+      "latency_ms": 1.87,
+      "trace_id": "abdb25034160e7428f6a41418f406840"
     },
     {
       "id": "F09_COST_QUOTA",
       "dimension": "Tenant Cost Budget Enforcement",
       "passed": true,
       "http_status": 429,
-      "latency_ms": 3.69,
-      "trace_id": "6ce382e77a53bb64a70f63edee32fdac"
+      "latency_ms": -3.29,
+      "trace_id": "34b8170f7b60dfda00110f2e1a37fbd5"
     }
   ],
-  "receipt_sha256": "9760bfd973ba929ff882e708e983517ae291bd40767f89fdb3aada314d377c37"
+  "receipt_sha256": "607667d44defe3476127ec49f41dae05146ef04a43b380642560f76ab41dbb41"
 }

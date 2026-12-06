@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 32,
+    "pages": 35,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -315,6 +315,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Copy-paste guide to self-host via Docker Compose, run all 9 ai-portfolio CLI commands, execute BYOK empirical benchmarks, and mint a Fork-and-Prove Skill Passport.",
         "href": "quickstart.html",
         "tags": ["quickstart", "self-host", "docker", "compose", "cli", "byok", "passport", "fork"],
+    },
+    # New v5 Interactive Hub Pages (3)
+    {
+        "id": "posttrain-lab",
+        "title": "Post-Training, LoRA/QLoRA & DPO/GRPO Alignment Lab",
+        "subtitle": "7B/32B/70B · SFT/LoRA/QLoRA/DPO/GRPO · VRAM & KL Drift",
+        "summary": "Deterministic fine-tuning and RL alignment simulator modeling trainable parameters, FP32 vs 8-bit paged AdamW VRAM, activation checkpointing, KL reward-hacking drift, and GPU-hour cost.",
+        "href": "posttrain-lab.html",
+        "tags": ["posttrain", "lora", "qlora", "sft", "dpo", "grpo", "alignment", "vram", "kl"],
+    },
+    {
+        "id": "rag-lab",
+        "title": "Hybrid RAG Retrieval, Chunking & Reranker Diagnostics Lab",
+        "subtitle": "24-Query Benchmark · BM25 · Dense · Hybrid RRF · Cross-Encoder",
+        "summary": "Deterministic hybrid RAG retrieval benchmark and live query chunk-score inspector comparing BM25, Dense, Hybrid RRF, and Cross-Encoder Reranker across chunk size, overlap, and top-k.",
+        "href": "rag-lab.html",
+        "tags": ["rag", "retrieval", "bm25", "dense", "rrf", "reranker", "chunking", "ndcg", "mrr"],
+    },
+    {
+        "id": "voice-lab",
+        "title": "Real-Time Voice & Multimodal Turn-Taking Latency Lab",
+        "subtitle": "5 Network Profiles · Mouth-to-Ear < 500ms · Barge-In & $/hr",
+        "summary": "Deterministic voice-to-voice turn-taking latency simulator modeling VAD, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter, barge-in cancellation, and $/hour voice economics.",
+        "href": "voice-lab.html",
+        "tags": ["voice", "multimodal", "vad", "asr", "tts", "webrtc", "barge-in", "latency", "turn-taking"],
     },
 )
 

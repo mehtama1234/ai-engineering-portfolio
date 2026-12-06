@@ -269,6 +269,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/roofline/simulate",
                         "/api/rollout/ledger",
                         "/api/rollout/evaluate",
+                        "/api/posttrain/simulate",
+                        "/api/rag-lab/query",
+                        "/api/voice-lab/simulate",
                     ],
                 },
             )
@@ -550,6 +553,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     raise ValueError("candidate must be a JSON object")
                 cand = raw_candidate if isinstance(raw_candidate, dict) else body
                 res = evaluate_candidate_rollout(cand, baseline_version=baseline_version)
+                self._send_json(200, res)
+            elif path == "/api/posttrain/simulate":
+                from ai_jobs.posttrain_lab import simulate_posttrain
+
+                res = simulate_posttrain(body)
+                self._send_json(200, res)
+            elif path == "/api/rag-lab/query":
+                from ai_jobs.rag_lab import handle_query_request
+
+                res = handle_query_request(body)
+                self._send_json(200, res)
+            elif path == "/api/voice-lab/simulate":
+                from ai_jobs.voice_lab import simulate_voice
+
+                res = simulate_voice(body)
                 self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})

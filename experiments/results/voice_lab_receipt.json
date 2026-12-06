@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "realtime-voice-turn-taking-latency-lab",
+  "profiles_total": 5,
+  "conversational_threshold_ms": 500.0,
+  "barge_in_threshold_ms": 200.0,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "profile": "fiber_cascaded",
+      "vad_endpoint_ms": 160.0,
+      "asr_finalization_ms": 75.0,
+      "llm_ttft_ms": 115.0,
+      "tts_first_byte_ms": 60.0,
+      "webrtc_jitter_buffer_ms": 25.0,
+      "network_rtt_ms": 18.0,
+      "packet_loss_pct": 0.1,
+      "streaming_asr": true,
+      "sentence_chunked_tts": true,
+      "barge_in_enabled": true,
+      "turns_per_hour": 60
+    },
+    "profile": {
+      "id": "fiber_cascaded",
+      "name": "Fiber Cascaded",
+      "architecture": "cascaded",
+      "description": "Low-jitter enterprise fiber running streaming ASR -> LLM -> sentence-chunked TTS.",
+      "network_rtt_ms": 18.0,
+      "jitter_std_ms": 4.0,
+      "packet_loss_pct": 0.1,
+      "vad_endpoint_ms": 160.0,
+      "asr_finalization_ms": 75.0,
+      "llm_ttft_ms": 115.0,
+      "tts_first_byte_ms": 60.0,
+      "webrtc_jitter_buffer_ms": 25.0,
+      "barge_in_vad_ms": 45.0,
+      "cancel_rpc_ms": 25.0
+    },
+    "stages_ms": {
+      "uplink_ms": 29.0,
+      "vad_ms": 160.0,
+      "asr_ms": 75.0,
+      "llm_ttft_ms": 115.0,
+      "tts_ms": 60.0,
+      "downlink_jitter_ms": 35.8
+    },
+    "latency": {
+      "p50_m2e_ms": 474.8,
+      "p95_m2e_ms": 535.79,
+      "threshold_ms": 500.0,
+      "p50_within_500ms": true,
+      "p95_within_500ms": false,
+      "headroom_p50_ms": 25.2,
+      "headroom_p95_ms": -35.79,
+      "bottleneck_stage": "vad_ms",
+      "bottleneck_label": "VAD Endpointing"
+    },
+    "barge_in": {
+      "enabled": true,
+      "stop_ms": 114.8,
+      "threshold_ms": 200.0,
+      "within_budget": true
+    },
+    "economics": {
+      "asr_usd_per_hr": 0.2605,
+      "llm_usd_per_hr": 0.36,
+      "tts_usd_per_hr": 0.28,
+      "transport_usd_per_hr": 0.0515,
+      "total_usd_per_hr": 0.952,
+      "cost_per_1k_minutes_usd": 15.87,
+      "cost_per_turn_usd": 0.0159
+    },
+    "mode": "live_python_simulator"
+  },
+  "profile_benchmarks": [
+    {
+      "profile": "fiber_cascaded",
+      "name": "Fiber Cascaded",
+      "architecture": "cascaded",
+      "stages_ms": {
+        "uplink_ms": 29.0,
+        "vad_ms": 160.0,
+        "asr_ms": 75.0,
+        "llm_ttft_ms": 115.0,
+        "tts_ms": 60.0,
+        "downlink_jitter_ms": 35.8
+      },
+      "p50_m2e_ms": 474.8,
+      "p95_m2e_ms": 535.79,
+      "p50_within_500ms": true,
+      "p95_within_500ms": false,
+      "bottleneck_stage": "vad_ms",
+      "barge_in_stop_ms": 114.8,
+      "barge_in_within_budget": true,
+      "total_usd_per_hr": 0.952,
+      "cost_per_1k_minutes_usd": 15.87
+    },
+    {
+      "profile": "fiveg_cascaded",
+      "name": "5G Cellular Cascaded",
+      "architecture": "cascaded",
+      "stages_ms": {
+        "uplink_ms": 44.0,
+        "vad_ms": 180.0,
+        "asr_ms": 85.0,
+        "llm_ttft_ms": 135.0,
+        "tts_ms": 70.0,
+        "downlink_jitter_ms": 83.4
+      },
+      "p50_m2e_ms": 597.4,
+      "p95_m2e_ms": 701.09,
+      "p50_within_500ms": false,
+      "p95_within_500ms": false,
+      "bottleneck_stage": "vad_ms",
+      "barge_in_stop_ms": 140.4,
+      "barge_in_within_budget": true,
+      "total_usd_per_hr": 0.9662,
+      "cost_per_1k_minutes_usd": 16.1
+    },
+    {
+      "profile": "congested_wifi",
+      "name": "Congested Wi-Fi Cascaded",
+      "architecture": "cascaded",
+      "stages_ms": {
+        "uplink_ms": 67.5,
+        "vad_ms": 200.0,
+        "asr_ms": 105.0,
+        "llm_ttft_ms": 145.0,
+        "tts_ms": 80.0,
+        "downlink_jitter_ms": 205.5
+      },
+      "p50_m2e_ms": 803.0,
+      "p95_m2e_ms": 1072.68,
+      "p50_within_500ms": false,
+      "p95_within_500ms": false,
+      "bottleneck_stage": "downlink_jitter_ms",
+      "barge_in_stop_ms": 185.5,
+      "barge_in_within_budget": true,
+      "total_usd_per_hr": 1.0207,
+      "cost_per_1k_minutes_usd": 17.01
+    },
+    {
+      "profile": "edge_local",
+      "name": "Edge Local (On-Device)",
+      "architecture": "edge_local",
+      "stages_ms": {
+        "uplink_ms": 21.0,
+        "vad_ms": 160.0,
+        "asr_ms": 95.0,
+        "llm_ttft_ms": 110.0,
+        "tts_ms": 45.0,
+        "downlink_jitter_ms": 11.0
+      },
+      "p50_m2e_ms": 442.0,
+      "p95_m2e_ms": 499.73,
+      "p50_within_500ms": true,
+      "p95_within_500ms": true,
+      "bottleneck_stage": "vad_ms",
+      "barge_in_stop_ms": 96.0,
+      "barge_in_within_budget": true,
+      "total_usd_per_hr": 0.18,
+      "cost_per_1k_minutes_usd": 3.0
+    },
+    {
+      "profile": "native_audio",
+      "name": "Native Audio-to-Audio",
+      "architecture": "native_audio",
+      "stages_ms": {
+        "uplink_ms": 31.0,
+        "vad_ms": 140.0,
+        "asr_ms": 0.0,
+        "llm_ttft_ms": 135.0,
+        "tts_ms": 15.0,
+        "downlink_jitter_ms": 37.8
+      },
+      "p50_m2e_ms": 358.8,
+      "p95_m2e_ms": 420.51,
+      "p50_within_500ms": true,
+      "p95_within_500ms": true,
+      "bottleneck_stage": "vad_ms",
+      "barge_in_stop_ms": 106.8,
+      "barge_in_within_budget": true,
+      "total_usd_per_hr": 3.6515,
+      "cost_per_1k_minutes_usd": 60.86
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "five_profiles_simulated",
+      "passed": true,
+      "detail": "5/5 voice profiles simulated with positive p50, p95, and barge-in latencies"
+    },
+    {
+      "id": "INV-02",
+      "name": "native_audio_and_edge_meet_500ms_p50_and_p95",
+      "passed": true,
+      "detail": "native p50/p95=358.8/420.51ms; edge p50/p95=442.0/499.73ms"
+    },
+    {
+      "id": "INV-03",
+      "name": "fiber_cascaded_beats_5g_and_congested_wifi",
+      "passed": true,
+      "detail": "p50 fiber=474.8 < 5G=597.4 < wifi=803.0ms"
+    },
+    {
+      "id": "INV-04",
+      "name": "congested_wifi_breaches_500ms_threshold",
+      "passed": true,
+      "detail": "congested_wifi p50=803.0ms, p95=1072.68ms (> 500ms)"
+    },
+    {
+      "id": "INV-05",
+      "name": "streaming_asr_and_sentence_tts_reduce_m2e",
+      "passed": true,
+      "detail": "fiber=474.8ms vs batch_asr=714.8ms and full_tts=794.8ms"
+    },
+    {
+      "id": "INV-06",
+      "name": "barge_in_cancellation_meets_200ms_on_fiber_and_fails_when_disabled",
+      "passed": true,
+      "detail": "fiber barge-in=114.8ms vs disabled=1409.0ms"
+    },
+    {
+      "id": "INV-07",
+      "name": "p95_strictly_exceeds_p50_and_grows_with_packet_loss",
+      "passed": true,
+      "detail": "tail spread 0% loss=58.72ms -> 5% loss=278.81ms"
+    },
+    {
+      "id": "INV-08",
+      "name": "voice_economics_ordering",
+      "passed": true,
+      "detail": "edge=$0.18/hr < fiber=$0.95/hr < native=$3.65/hr"
+    }
+  ],
+  "receipt_sha256": "65ad20e9819ac7d53fd7ddfc9a50ccde0ee1291c6edec836c6394a25a955d870"
+}

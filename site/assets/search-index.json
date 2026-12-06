@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 32,
-    "total": 130
+    "pages": 35,
+    "total": 133
   },
   "items": [
     {
@@ -578,6 +578,69 @@
         "fork"
       ],
       "keywords": "quickstart Quickstart & Self-Host Hub 1-Click Docker Compose · ai-portfolio CLI · BYOK Bench · Skill Passport Copy-paste guide to self-host via Docker Compose, run all 9 ai-portfolio CLI commands, execute BYOK empirical benchmarks, and mint a Fork-and-Prove Skill Passport. quickstart.html quickstart self-host docker compose cli byok passport fork"
+    },
+    {
+      "id": "page:posttrain-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Post-Training, LoRA/QLoRA & DPO/GRPO Alignment Lab",
+      "subtitle": "7B/32B/70B · SFT/LoRA/QLoRA/DPO/GRPO · VRAM & KL Drift",
+      "summary": "Deterministic fine-tuning and RL alignment simulator modeling trainable parameters, FP32 vs 8-bit paged AdamW VRAM, activation checkpointing, KL reward-hacking drift, and GPU-hour cost.",
+      "href": "posttrain-lab.html",
+      "tags": [
+        "posttrain",
+        "lora",
+        "qlora",
+        "sft",
+        "dpo",
+        "grpo",
+        "alignment",
+        "vram",
+        "kl"
+      ],
+      "keywords": "posttrain-lab Post-Training, LoRA/QLoRA & DPO/GRPO Alignment Lab 7B/32B/70B · SFT/LoRA/QLoRA/DPO/GRPO · VRAM & KL Drift Deterministic fine-tuning and RL alignment simulator modeling trainable parameters, FP32 vs 8-bit paged AdamW VRAM, activation checkpointing, KL reward-hacking drift, and GPU-hour cost. posttrain-lab.html posttrain lora qlora sft dpo grpo alignment vram kl"
+    },
+    {
+      "id": "page:rag-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Hybrid RAG Retrieval, Chunking & Reranker Diagnostics Lab",
+      "subtitle": "24-Query Benchmark · BM25 · Dense · Hybrid RRF · Cross-Encoder",
+      "summary": "Deterministic hybrid RAG retrieval benchmark and live query chunk-score inspector comparing BM25, Dense, Hybrid RRF, and Cross-Encoder Reranker across chunk size, overlap, and top-k.",
+      "href": "rag-lab.html",
+      "tags": [
+        "rag",
+        "retrieval",
+        "bm25",
+        "dense",
+        "rrf",
+        "reranker",
+        "chunking",
+        "ndcg",
+        "mrr"
+      ],
+      "keywords": "rag-lab Hybrid RAG Retrieval, Chunking & Reranker Diagnostics Lab 24-Query Benchmark · BM25 · Dense · Hybrid RRF · Cross-Encoder Deterministic hybrid RAG retrieval benchmark and live query chunk-score inspector comparing BM25, Dense, Hybrid RRF, and Cross-Encoder Reranker across chunk size, overlap, and top-k. rag-lab.html rag retrieval bm25 dense rrf reranker chunking ndcg mrr"
+    },
+    {
+      "id": "page:voice-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Real-Time Voice & Multimodal Turn-Taking Latency Lab",
+      "subtitle": "5 Network Profiles · Mouth-to-Ear < 500ms · Barge-In & $/hr",
+      "summary": "Deterministic voice-to-voice turn-taking latency simulator modeling VAD, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter, barge-in cancellation, and $/hour voice economics.",
+      "href": "voice-lab.html",
+      "tags": [
+        "voice",
+        "multimodal",
+        "vad",
+        "asr",
+        "tts",
+        "webrtc",
+        "barge-in",
+        "latency",
+        "turn-taking"
+      ],
+      "keywords": "voice-lab Real-Time Voice & Multimodal Turn-Taking Latency Lab 5 Network Profiles · Mouth-to-Ear < 500ms · Barge-In & $/hr Deterministic voice-to-voice turn-taking latency simulator modeling VAD, streaming ASR, LLM TTFT, sentence-chunked TTS, WebRTC jitter, barge-in cancellation, and $/hour voice economics. voice-lab.html voice multimodal vad asr tts webrtc barge-in latency turn-taking"
     },
     {
       "id": "prod:gatekeeper",
@@ -2284,5 +2347,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "7c51ca665ce99bf40e9aaaaf2a4a9767e3a59e295452da421683a016d855104a"
+  "index_sha256": "e5bd4a2d7f1e78db7b6aa065755f8e923f18c3c8a86d84a5c738f78643a84660"
 }

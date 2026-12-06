@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Single-command 28-stage verification entrypoint for the AI Engineering Portfolio platform.
+# Single-command 31-stage verification entrypoint for the AI Engineering Portfolio platform.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,34 +15,37 @@ run_if_exists() {
   fi
 }
 
-run_if_exists "1/28 Zero-GPU local experiments" "experiments/run_all.py" python3 experiments/run_all.py
-run_if_exists "2/28 Live HTTP OpenAI-compatible benchmark lab" "experiments/live_benchmark_lab.py" python3 experiments/live_benchmark_lab.py --mode local-server
-run_if_exists "3/28 Hiring-Grounded Production Failure Leaderboard" "experiments/failure_leaderboard.py" python3 experiments/failure_leaderboard.py
-run_if_exists "4/28 Control Plane 10-Scenario Chaos Game-Day" "control_plane/chaos.py" python3 control_plane/chaos.py
-run_if_exists "5/28 Empirical Multi-Provider Benchmark & Receipt Verification" "experiments/empirical_bench.py" bash -c "python3 experiments/empirical_bench.py && python3 experiments/empirical_bench.py --verify-receipt experiments/runs/local_control_plane_receipt.json"
-run_if_exists "6/28 P1 Incident War-Room (8 SEV-1/SEV-2 Drills)" "src/ai_jobs/war_room.py" env PYTHONPATH=src python3 -m ai_jobs.war_room --verify-all
-run_if_exists "7/28 10 Broken-System Production Debugging Labs" "labs/grade.py" python3 labs/grade.py --verify-all
-run_if_exists "8/28 50-Package live --bench receipts" "scripts/collect_benchmarks.py" python3 scripts/collect_benchmarks.py
-run_if_exists "9/28 Build Pyodide/WASM pure-Python bundle" "scripts/build_wasm_bundle.py" python3 scripts/build_wasm_bundle.py
-run_if_exists "10/28 Mint & verify Fork-and-Prove Skill Passport" "scripts/mint_passport.py" python3 scripts/mint_passport.py
-run_if_exists "11/28 Longitudinal Market Pulse (50-company panel)" "src/ai_jobs/market_pulse.py" env PYTHONPATH=src python3 -m ai_jobs.market_pulse
-run_if_exists "12/28 Production package unit tests (50 packages)" "src/ai_jobs/suite_cli.py" env PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all
-run_if_exists "13/28 Factory manifest & disjoint path check" "factory/integrate.py" python3 factory/integrate.py --verify-only
-run_if_exists "14/28 Track 1: Autonomous Market Flywheel & Career OS" "src/ai_jobs/career_os.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.ats_ingestor --mode dry-run && env PYTHONPATH=src python3 -m ai_jobs.career_os --title 'AI Infrastructure Engineer' --jd 'vLLM inference serving, RAG citations, MCP guardrails, eval gates'"
-run_if_exists "15/28 Track 2: Multi-Tenant SupportCopilot E2E" "demo_app/support_copilot/__main__.py" python3 -m demo_app.support_copilot --self-check
-run_if_exists "16/28 Track 3: Interactive Python Lab Runner Sandbox" "src/ai_jobs/lab_runner.py" env PYTHONPATH=src python3 -m ai_jobs.lab_runner --verify-all
-run_if_exists "17/28 Track 1: Head-to-Head Model & Defense Arena" "experiments/arena_runner.py" bash -c "PYTHONPATH=.:src python3 experiments/arena_runner.py && PYTHONPATH=.:src python3 experiments/arena_runner.py --verify-receipt experiments/results/arena_report.json"
-run_if_exists "18/28 Track 2: Staff AI System Design Simulator" "src/ai_jobs/design_studio.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-all && env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-receipt experiments/results/design_studio_receipt.json"
-run_if_exists "19/28 Track 3: Unified ai-portfolio CLI & Compliance Pack" "src/ai_jobs/cli.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.cli doctor && env PYTHONPATH=src python3 -m ai_jobs.cli export-audit && env PYTHONPATH=src python3 -m ai_jobs.cli export-audit --verify reports/COMPLIANCE_PACK.json"
-run_if_exists "20/28 Track 1: Adversarial Red-Team & Attack-Mutation Lab" "experiments/redteam_campaign.py" bash -c "PYTHONPATH=.:src python3 experiments/redteam_campaign.py && PYTHONPATH=.:src python3 experiments/redteam_campaign.py --verify-receipt experiments/results/redteam_report.json"
-run_if_exists "21/28 Track 2: Multi-Agent DAG Time-Machine & Fork-Replay Studio" "src/ai_jobs/agent_debugger.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.agent_debugger --verify-all && env PYTHONPATH=.:src python3 -m ai_jobs.agent_debugger --verify-receipt experiments/results/agent_debugger_receipt.json"
-run_if_exists "22/28 Track 3: Role-Tailored Hiring Briefings & Executive Proof-Pack" "src/ai_jobs/briefings.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.briefings --export && env PYTHONPATH=.:src python3 -m ai_jobs.briefings --verify-receipt reports/hiring_proof_pack.json"
-run_if_exists "23/28 Track 1: GPU Roofline & Diurnal Autoscaling Simulator" "src/ai_jobs/roofline_sim.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-all && env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-receipt experiments/results/roofline_receipt.json"
-run_if_exists "24/28 Track 2: Release Regression Ledger & Canary Rollout Lab" "src/ai_jobs/rollout_lab.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.rollout_lab --verify-all && env PYTHONPATH=src python3 -m ai_jobs.rollout_lab --verify-receipt experiments/results/rollout_ledger.json"
-run_if_exists "25/28 Track 3: Site-Wide Search Index & Verification" "src/ai_jobs/search_index.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.search_index && env PYTHONPATH=.:src python3 -m ai_jobs.search_index --verify site/assets/search-index.json"
-run_if_exists "26/28 Build Sense-to-Silicon editorial site & hub" "scripts/build_site.py" python3 scripts/build_site.py
-run_if_exists "27/28 Verify links, hashes & Playwright layout" "scripts/verify_site.py" python3 scripts/verify_site.py
-run_if_exists "28/28 Full pytest suite (unit, products, control-plane, war-room, E2E)" "pyproject.toml" pytest -q
+run_if_exists "1/31 Zero-GPU local experiments" "experiments/run_all.py" python3 experiments/run_all.py
+run_if_exists "2/31 Live HTTP OpenAI-compatible benchmark lab" "experiments/live_benchmark_lab.py" python3 experiments/live_benchmark_lab.py --mode local-server
+run_if_exists "3/31 Hiring-Grounded Production Failure Leaderboard" "experiments/failure_leaderboard.py" python3 experiments/failure_leaderboard.py
+run_if_exists "4/31 Control Plane 10-Scenario Chaos Game-Day" "control_plane/chaos.py" python3 control_plane/chaos.py
+run_if_exists "5/31 Empirical Multi-Provider Benchmark & Receipt Verification" "experiments/empirical_bench.py" bash -c "python3 experiments/empirical_bench.py && python3 experiments/empirical_bench.py --verify-receipt experiments/runs/local_control_plane_receipt.json"
+run_if_exists "6/31 P1 Incident War-Room (8 SEV-1/SEV-2 Drills)" "src/ai_jobs/war_room.py" env PYTHONPATH=src python3 -m ai_jobs.war_room --verify-all
+run_if_exists "7/31 10 Broken-System Production Debugging Labs" "labs/grade.py" python3 labs/grade.py --verify-all
+run_if_exists "8/31 50-Package live --bench receipts" "scripts/collect_benchmarks.py" python3 scripts/collect_benchmarks.py
+run_if_exists "9/31 Build Pyodide/WASM pure-Python bundle" "scripts/build_wasm_bundle.py" python3 scripts/build_wasm_bundle.py
+run_if_exists "10/31 Mint & verify Fork-and-Prove Skill Passport" "scripts/mint_passport.py" python3 scripts/mint_passport.py
+run_if_exists "11/31 Longitudinal Market Pulse (50-company panel)" "src/ai_jobs/market_pulse.py" env PYTHONPATH=src python3 -m ai_jobs.market_pulse
+run_if_exists "12/31 Production package unit tests (50 packages)" "src/ai_jobs/suite_cli.py" env PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all
+run_if_exists "13/31 Factory manifest & disjoint path check" "factory/integrate.py" python3 factory/integrate.py --verify-only
+run_if_exists "14/31 Track 1: Autonomous Market Flywheel & Career OS" "src/ai_jobs/career_os.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.ats_ingestor --mode dry-run && env PYTHONPATH=src python3 -m ai_jobs.career_os --title 'AI Infrastructure Engineer' --jd 'vLLM inference serving, RAG citations, MCP guardrails, eval gates'"
+run_if_exists "15/31 Track 2: Multi-Tenant SupportCopilot E2E" "demo_app/support_copilot/__main__.py" python3 -m demo_app.support_copilot --self-check
+run_if_exists "16/31 Track 3: Interactive Python Lab Runner Sandbox" "src/ai_jobs/lab_runner.py" env PYTHONPATH=src python3 -m ai_jobs.lab_runner --verify-all
+run_if_exists "17/31 Track 1: Head-to-Head Model & Defense Arena" "experiments/arena_runner.py" bash -c "PYTHONPATH=.:src python3 experiments/arena_runner.py && PYTHONPATH=.:src python3 experiments/arena_runner.py --verify-receipt experiments/results/arena_report.json"
+run_if_exists "18/31 Track 2: Staff AI System Design Simulator" "src/ai_jobs/design_studio.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-all && env PYTHONPATH=src python3 -m ai_jobs.design_studio --verify-receipt experiments/results/design_studio_receipt.json"
+run_if_exists "19/31 Track 3: Unified ai-portfolio CLI & Compliance Pack" "src/ai_jobs/cli.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.cli doctor && env PYTHONPATH=src python3 -m ai_jobs.cli export-audit && env PYTHONPATH=src python3 -m ai_jobs.cli export-audit --verify reports/COMPLIANCE_PACK.json"
+run_if_exists "20/31 Track 1: Adversarial Red-Team & Attack-Mutation Lab" "experiments/redteam_campaign.py" bash -c "PYTHONPATH=.:src python3 experiments/redteam_campaign.py && PYTHONPATH=.:src python3 experiments/redteam_campaign.py --verify-receipt experiments/results/redteam_report.json"
+run_if_exists "21/31 Track 2: Multi-Agent DAG Time-Machine & Fork-Replay Studio" "src/ai_jobs/agent_debugger.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.agent_debugger --verify-all && env PYTHONPATH=.:src python3 -m ai_jobs.agent_debugger --verify-receipt experiments/results/agent_debugger_receipt.json"
+run_if_exists "22/31 Track 3: Role-Tailored Hiring Briefings & Executive Proof-Pack" "src/ai_jobs/briefings.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.briefings --export && env PYTHONPATH=.:src python3 -m ai_jobs.briefings --verify-receipt reports/hiring_proof_pack.json"
+run_if_exists "23/31 Track 1: GPU Roofline & Diurnal Autoscaling Simulator" "src/ai_jobs/roofline_sim.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-all && env PYTHONPATH=src python3 -m ai_jobs.roofline_sim --verify-receipt experiments/results/roofline_receipt.json"
+run_if_exists "24/31 Track 2: Release Regression Ledger & Canary Rollout Lab" "src/ai_jobs/rollout_lab.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.rollout_lab --verify-all && env PYTHONPATH=src python3 -m ai_jobs.rollout_lab --verify-receipt experiments/results/rollout_ledger.json"
+run_if_exists "25/31 Track 1: Post-Training, LoRA/QLoRA & DPO/GRPO Alignment Lab" "src/ai_jobs/posttrain_lab.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.posttrain_lab --verify-all && env PYTHONPATH=src python3 -m ai_jobs.posttrain_lab --verify-receipt experiments/results/posttrain_receipt.json"
+run_if_exists "26/31 Track 2: Hybrid RAG Retrieval, Chunking & Reranker Diagnostics Lab" "src/ai_jobs/rag_lab.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.rag_lab --verify-all && env PYTHONPATH=src python3 -m ai_jobs.rag_lab --verify-receipt experiments/results/rag_lab_receipt.json"
+run_if_exists "27/31 Track 3: Real-Time Voice & Multimodal Turn-Taking Latency Lab" "src/ai_jobs/voice_lab.py" bash -c "env PYTHONPATH=src python3 -m ai_jobs.voice_lab --verify-all && env PYTHONPATH=src python3 -m ai_jobs.voice_lab --verify-receipt experiments/results/voice_lab_receipt.json"
+run_if_exists "28/31 Track 3: Site-Wide Search Index & Verification" "src/ai_jobs/search_index.py" bash -c "env PYTHONPATH=.:src python3 -m ai_jobs.search_index && env PYTHONPATH=.:src python3 -m ai_jobs.search_index --verify site/assets/search-index.json"
+run_if_exists "29/31 Build Sense-to-Silicon editorial site & hub" "scripts/build_site.py" python3 scripts/build_site.py
+run_if_exists "30/31 Verify links, hashes & Playwright layout" "scripts/verify_site.py" python3 scripts/verify_site.py
+run_if_exists "31/31 Full pytest suite (unit, products, control-plane, war-room, E2E)" "pyproject.toml" pytest -q
 
 echo ""
 echo "ALL GREEN."

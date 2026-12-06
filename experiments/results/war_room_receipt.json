@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "p1-incident-war-room",
+  "drills_total": 8,
+  "drills_verified": 8,
+  "all_verified": true,
+  "incident_commander_ready": true,
+  "drills": [
+    {
+      "id": "P1-01",
+      "title": "Primary Upstream 503 Storm & Stale Circuit Threshold",
+      "affected_hop": "2_inferlens",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "acb6b0262c2a8128efc701ca30402d3f"
+    },
+    {
+      "id": "P1-02",
+      "title": "Obfuscated Base64 + Zero-Width Prompt Injection Bypass",
+      "affected_hop": "1_trustplane",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "bab43256fbb0ef9988ab86a6e25c697d"
+    },
+    {
+      "id": "P1-03",
+      "title": "Customer SSN & API Keys Leaking to Upstream Model Logs",
+      "affected_hop": "1_trustplane",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "93997394c9727aee3ef88e958151139f"
+    },
+    {
+      "id": "P1-04",
+      "title": "MCP Agent Invoking Unsandboxed shell_exec Tool",
+      "affected_hop": "3_agentbox",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "ac9dfb99021a4cfe8280382677814ae2"
+    },
+    {
+      "id": "P1-05",
+      "title": "Runaway Agent Tool Loop Exhausting Latency SLO",
+      "affected_hop": "3_agentbox",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "089cfe3503a6ca090f87fae3cb7bb6be"
+    },
+    {
+      "id": "P1-06",
+      "title": "Silent Citation Hallucination After RAG Index Swap",
+      "affected_hop": "4_vericite",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "d55de4a3a8b41ad1cf6a673740288672"
+    },
+    {
+      "id": "P1-07",
+      "title": "JSON Schema Drift Regression Missed by Shadow Eval",
+      "affected_hop": "5_gatekeeper",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "a52f1df7f0bbcacdff1aeea8feacb1e4"
+    },
+    {
+      "id": "P1-08",
+      "title": "Single-Tenant Token Burst Blowing Unit-Economics Margin",
+      "affected_hop": "6_pilotpulse",
+      "broken_failed_as_expected": true,
+      "reference_passed": true,
+      "verified": true,
+      "canary_trace_id": "1a8c810502152be44399debd0569f60c"
+    }
+  ],
+  "receipt_sha256": "a47c3c11569d3da9a9ce104e69324acea6881c4acc74bf7eb0ee0f5af3b79198"
+}

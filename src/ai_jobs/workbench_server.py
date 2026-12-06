@@ -272,6 +272,11 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
         if path == "/api/products":
             self._send_json(200, list_products_live())
             return
+        if path == "/api/war-room/incidents":
+            from ai_jobs.war_room import INCIDENTS
+
+            self._send_json(200, {"count": len(INCIDENTS), "incidents": INCIDENTS})
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -350,6 +355,13 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 prompt = str(body.get("prompt", "")).strip() or "What is our production p95 inference latency SLA?"
                 res = cp_eng.handle_query(prompt, tenant=str(body.get("tenant", "workbench-live")))
                 self._send_json(200, res)
+            elif path == "/api/war-room/grade":
+                from ai_jobs.war_room import grade_incident_patch
+
+                inc_id = str(body.get("incident_id", ""))
+                patch = body.get("patch")
+                elapsed = float(body.get("elapsed_sec", 30.0))
+                self._send_json(200, grade_incident_patch(inc_id, patch, elapsed_sec=elapsed))
             else:
                 self._send_json(404, {"error": "not_found"})
         except (ValueError, TypeError, KeyError) as exc:

@@ -17,6 +17,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.control_plane_page import build_control_plane_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
@@ -24,6 +28,7 @@ from scripts.horizon_pages import (
     build_sandbox_html,
 )
 from scripts.product_pages import build_products_html
+from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
     build_architecture_html,
     build_interview_html,
@@ -40,6 +45,7 @@ EXP_SUMMARY = REPO_ROOT / "experiments/results/summary.json"
 LIVE_SUMMARY = REPO_ROOT / "experiments/results/live_summary.json"
 LEADERBOARD_PATH = REPO_ROOT / "experiments/results/leaderboard.json"
 GAMEDAY_PATH = REPO_ROOT / "experiments/results/gameday_report.json"
+WAR_ROOM_PATH = REPO_ROOT / "experiments/results/war_room_receipt.json"
 EMPIRICAL_PATH = REPO_ROOT / "experiments/runs/local_control_plane_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
 BUNDLE_MANIFEST = REPO_ROOT / "site/assets/bundle-manifest.json"
@@ -62,6 +68,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
     nav_items = [
         ("index.html", "Start", "start"),
         ("control-plane.html", "Control Plane", "control-plane"),
+        ("war-room.html", "War Room", "war-room"),
         ("products.html", "Products", "products"),
         ("sandbox.html", "Sandbox", "sandbox"),
         ("leaderboard.html", "Leaderboard", "leaderboard"),
@@ -626,6 +633,10 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     (SITE_DIR / "products.html").write_text(build_products_html(page_shell), encoding="utf-8")
     (SITE_DIR / "control-plane.html").write_text(
         build_control_plane_html(page_shell, load_json(GAMEDAY_PATH, {}), load_json(EMPIRICAL_PATH, {})),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "war-room.html").write_text(
+        build_war_room_html(page_shell, WAR_ROOM_INCIDENTS, load_json(WAR_ROOM_PATH, {})),
         encoding="utf-8",
     )
     (SITE_DIR / "sandbox.html").write_text(build_sandbox_html(page_shell, load_json(BUNDLE_MANIFEST, {})), encoding="utf-8")

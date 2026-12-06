@@ -63,7 +63,15 @@ def mint_passport(owner: str | None = None, repo: str | None = None) -> dict[str
 
     bench = json.loads(BENCH_PATH.read_text(encoding="utf-8")) if BENCH_PATH.exists() else {"passed_packages": 0, "total_packages": 50}
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"by_id": {}}
+    gameday_path = REPO_ROOT / "experiments/results/gameday_report.json"
+    war_room_path = REPO_ROOT / "experiments/results/war_room_receipt.json"
+    gameday = json.loads(gameday_path.read_text(encoding="utf-8")) if gameday_path.exists() else {"scenarios_passed": 0, "scenarios_total": 10}
+    war_room = json.loads(war_room_path.read_text(encoding="utf-8")) if war_room_path.exists() else {"drills_verified": 0, "drills_total": 8}
     products = sorted(p.name for p in (REPO_ROOT / "products").iterdir() if p.is_dir() and (p / "pyproject.toml").exists()) if (REPO_ROOT / "products").exists() else []
+
+    gd_passed = int(gameday.get("scenarios_passed", 0))
+    wr_verified = int(war_room.get("drills_verified", 0))
+    incident_commander_tier = gd_passed >= 10 and wr_verified >= 8
 
     claims = {
         "owner": owner_name,
@@ -74,6 +82,9 @@ def mint_passport(owner: str | None = None, repo: str | None = None) -> dict[str
         "packages_total": int(bench.get("total_packages", 50)),
         "products_shipped": products,
         "factory_projects_done": sum(1 for v in state.get("by_id", {}).values() if v.get("status") == "done"),
+        "chaos_gameday_passed": gd_passed,
+        "war_room_drills_verified": wr_verified,
+        "incident_commander_tier": incident_commander_tier,
         "lab_attestations": lab_attestations,
     }
     leaves = [_sha256_obj(x) for x in lab_attestations] + [_sha256_obj({"packages": claims["packages_benchmarked"], "products": products})]

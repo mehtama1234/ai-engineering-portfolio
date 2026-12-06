@@ -129,44 +129,54 @@ def run_browser_checks() -> tuple[list[str], dict]:
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(viewport={"width": 1280, "height": 800})
-            page = context.new_page()
+            browser = p.chromium.launch(
+                headless=True,
+                args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
+            )
             console_errs: list[str] = []
             ext_reqs: list[str] = []
-            page.on("pageerror", lambda exc: console_errs.append(str(exc)))
-            page.on("console", lambda msg: console_errs.append(msg.text) if msg.type == "error" else None)
-            page.on(
-                "request",
-                lambda req: ext_reqs.append(req.url)
-                if not req.url.startswith(f"http://127.0.0.1:{port}/") and not req.url.startswith("data:")
-                else None,
-            )
+
+            def _attach(pg) -> None:
+                pg.on("pageerror", lambda exc: console_errs.append(str(exc)))
+                pg.on("console", lambda msg: console_errs.append(msg.text) if msg.type == "error" else None)
+                pg.on(
+                    "request",
+                    lambda req: ext_reqs.append(req.url)
+                    if not req.url.startswith(f"http://127.0.0.1:{port}/") and not req.url.startswith("data:")
+                    else None,
+                )
 
             for vp_name, w, h in [("desktop", 1280, 800), ("mobile", 390, 844)]:
-                page.set_viewport_size({"width": w, "height": h})
                 for theme in ("light", "dark"):
+                    context = browser.new_context(viewport={"width": w, "height": h})
+                    page = context.new_page()
+                    _attach(page)
                     for fname in pages:
                         url = f"http://127.0.0.1:{port}/{fname}"
-                        try:
-                            page.goto(url, wait_until="load")
-                        except Exception:
-                            page = context.new_page()
-                            page.set_viewport_size({"width": w, "height": h})
-                            page.goto(url, wait_until="load")
+                        for attempt in range(3):
+                            try:
+                                page.goto(url, wait_until="load")
+                                break
+                            except Exception:
+                                if attempt == 2:
+                                    raise
+                                context.close()
+                                context = browser.new_context(viewport={"width": w, "height": h})
+                                page = context.new_page()
+                                _attach(page)
                         page.evaluate(f"document.documentElement.setAttribute('data-theme', '{theme}')")
-                        page.wait_for_timeout(100)
+                        page.wait_for_timeout(80)
                         ov = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
                         stats["checks"] += 1
                         if ov["sw"] > ov["iw"] + 1:
                             stats["overflows"] += 1
                             errors.append(f"Overflow on {fname} ({vp_name}/{theme}): {ov['sw']} > {ov['iw']}")
+                    context.close()
 
             stats["console_errors"] = len(console_errs)
             stats["external_reqs"] = len(ext_reqs)
             errors.extend(f"Console error: {e}" for e in console_errs)
             errors.extend(f"External request: {u}" for u in ext_reqs)
-            context.close()
             browser.close()
     finally:
         httpd.shutdown()

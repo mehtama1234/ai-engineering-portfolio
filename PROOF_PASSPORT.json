@@ -1,6 +1,6 @@
 {
   "contract": "ai-portfolio.proof-passport.v1",
-  "minted_at": "2026-12-06T02:14:43.740902+00:00",
+  "minted_at": "2026-12-06T02:28:03.503493+00:00",
   "claims": {
     "owner": "mehtama1234",
     "repository": "mehtama1234/ai-engineering-portfolio",
@@ -20,6 +20,9 @@
       "vericite"
     ],
     "factory_projects_done": 60,
+    "chaos_gameday_passed": 10,
+    "war_room_drills_verified": 8,
+    "incident_commander_tier": true,
     "lab_attestations": [
       {
         "lab_id": "lab01",
@@ -104,7 +107,7 @@
     ]
   },
   "attestation": {
-    "claims_sha256": "c8f3c5dcd2268597187d3f616077a8d66cacdd93e340ef10a321a398031bcee6",
+    "claims_sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
     "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
     "leaf_count": 11,
     "ci_run_id": "local-verified"

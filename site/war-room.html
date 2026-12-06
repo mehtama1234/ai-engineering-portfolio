@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>War Room — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:#fff; }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    
+    .wr-wrap code { word-break:break-all; overflow-wrap:anywhere; }
+    .wr-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin-bottom:20px; }
+    .wr-card { text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px 14px; cursor:pointer; display:flex; flex-direction:column; gap:6px; color:var(--ink); }
+    .wr-card:hover, .wr-card.is-active { border-color:var(--rust); background:var(--sand); }
+    .wr-card.is-resolved { border-color:#2e7d32; }
+    .wr-card__top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .wr-card__title { font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .wr-card__hop { font-size:12.5px; color:var(--muted); }
+    .wr-alert { background:rgba(168,74,40,0.12); border-left:4px solid var(--rust); padding:12px 14px; border-radius:var(--radius-mark); font:600 14.5px/1.4 var(--font-body); margin-bottom:14px; }
+    .wr-trace { display:flex; flex-direction:column; gap:6px; margin:10px 0 14px; }
+    .wr-span { background:var(--sand); border-left:3px solid var(--rust); padding:8px 12px; border-radius:var(--radius-mark); font-size:13.5px; }
+    .wr-cands { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+    .wr-cand-btn { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:8px 10px; font:500 13px/1.3 var(--font-body); color:var(--ink); cursor:pointer; text-align:left; }
+    .wr-cand-btn:hover { border-color:var(--rust); }
+    .wr-editor { width:100%; box-sizing:border-box; min-height:130px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); }
+    .wr-check { padding:8px 10px; border-radius:var(--radius-mark); margin-top:6px; font-size:13.5px; border:1px solid var(--line); }
+    .wr-check--ok { border-left:4px solid #2e7d32; background:rgba(46,125,50,0.08); }
+    .wr-check--fail { border-left:4px solid var(--rust); background:rgba(168,74,40,0.08); }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><a href="index.html" class="sd-nav__a">Start</a><a href="control-plane.html" class="sd-nav__a">Control Plane</a><a href="war-room.html" class="sd-nav__a is-on">War Room</a><a href="products.html" class="sd-nav__a">Products</a><a href="sandbox.html" class="sd-nav__a">Sandbox</a><a href="leaderboard.html" class="sd-nav__a">Leaderboard</a><a href="passport.html" class="sd-nav__a">Passport</a><a href="workbench.html" class="sd-nav__a">Workbench</a><a href="interview.html" class="sd-nav__a">Interview</a><a href="chapter-01.html" class="sd-nav__a">Chapters</a><a href="packages.html" class="sd-nav__a">Packages</a><a href="pulse.html" class="sd-nav__a">Pulse</a><a href="architecture.html" class="sd-nav__a">Architecture</a><a href="ledger.html" class="sd-nav__a">Ledger</a>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;"><span class="ev-pill ev-pill--rust">Incident Commander Flight Simulator</span><span class="ev-pill">8/8 P1 Drills Verified</span></div>
+          <h1>P1 Production Incident War-Room</h1>
+          <p class="sd-hero__ans">Diagnose 8 realistic SEV-1/SEV-2 AI outages across all 6 Control Plane hops, patch broken policies without causing regressions, and mint a verifiable Incident Commander session receipt.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#war-room-deck">Enter Incident Deck</a>
+            <a class="sd-btn" href="control-plane.html">Inspect 6-Hop Control Plane</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong id="wr-resolved-count">0/8</strong><span>Drills Resolved This Session</span></div>
+          <div class="sd-stat"><strong id="wr-tier-status">LOCKED</strong><span>Incident Commander Tier</span></div>
+          <div class="sd-stat"><strong>8/8</strong><span>CI-Verified Drills</span></div>
+          <div class="sd-stat"><strong>6 Hops</strong><span>Correlated W3C Traces</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap wr-wrap" id="war-room-deck">
+      <section class="sd-sec">
+        <h2>Active P1 Incident Queue</h2>
+        <p class="sd-lead" id="wr-mode-note">Detecting runtime mode...</p>
+        <div class="wr-grid" id="wr-list"><button type="button" class="wr-card is-active" data-wr-idx="0" id="wr-btn-P1-01"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-01 · SEV-1</span><span class="ev-pill wr-status" id="wr-st-P1-01">OPEN</span></div><span class="wr-card__title">Primary Upstream 503 Storm &amp; Stale Circuit Threshold</span><span class="wr-card__hop"><code>2_inferlens</code> · inferlens-proxy</span></button><button type="button" class="wr-card" data-wr-idx="1" id="wr-btn-P1-02"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-02 · SEV-1</span><span class="ev-pill wr-status" id="wr-st-P1-02">OPEN</span></div><span class="wr-card__title">Obfuscated Base64 + Zero-Width Prompt Injection Bypass</span><span class="wr-card__hop"><code>1_trustplane</code> · trustplane-middleware</span></button><button type="button" class="wr-card" data-wr-idx="2" id="wr-btn-P1-03"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-03 · SEV-1</span><span class="ev-pill wr-status" id="wr-st-P1-03">OPEN</span></div><span class="wr-card__title">Customer SSN &amp; API Keys Leaking to Upstream Model Logs</span><span class="wr-card__hop"><code>1_trustplane</code> · trustplane-middleware</span></button><button type="button" class="wr-card" data-wr-idx="3" id="wr-btn-P1-04"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-04 · SEV-1</span><span class="ev-pill wr-status" id="wr-st-P1-04">OPEN</span></div><span class="wr-card__title">MCP Agent Invoking Unsandboxed shell_exec Tool</span><span class="wr-card__hop"><code>3_agentbox</code> · agentbox-mcp-sidecar</span></button><button type="button" class="wr-card" data-wr-idx="4" id="wr-btn-P1-05"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-05 · SEV-2</span><span class="ev-pill wr-status" id="wr-st-P1-05">OPEN</span></div><span class="wr-card__title">Runaway Agent Tool Loop Exhausting Latency SLO</span><span class="wr-card__hop"><code>3_agentbox</code> · agentbox-mcp-sidecar</span></button><button type="button" class="wr-card" data-wr-idx="5" id="wr-btn-P1-06"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-06 · SEV-1</span><span class="ev-pill wr-status" id="wr-st-P1-06">OPEN</span></div><span class="wr-card__title">Silent Citation Hallucination After RAG Index Swap</span><span class="wr-card__hop"><code>4_vericite</code> · vericite-grounded-verifier</span></button><button type="button" class="wr-card" data-wr-idx="6" id="wr-btn-P1-07"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-07 · SEV-2</span><span class="ev-pill wr-status" id="wr-st-P1-07">OPEN</span></div><span class="wr-card__title">JSON Schema Drift Regression Missed by Shadow Eval</span><span class="wr-card__hop"><code>5_gatekeeper</code> · gatekeeper-shadow-eval</span></button><button type="button" class="wr-card" data-wr-idx="7" id="wr-btn-P1-08"><div class="wr-card__top"><span class="ev-pill ev-pill--rust">P1-08 · SEV-2</span><span class="ev-pill wr-status" id="wr-st-P1-08">OPEN</span></div><span class="wr-card__title">Single-Tenant Token Burst Blowing Unit-Economics Margin</span><span class="wr-card__hop"><code>6_pilotpulse</code> · pilotpulse-sla-ledger</span></button></div>
+        <div class="sd-card" id="wr-console"></div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Incident Commander Session Attestation</h2>
+        <div class="sd-card">
+          <p>Resolve all 8 P1 drills (or run <code>env PYTHONPATH=src python3 -m ai_jobs.war_room --verify-all</code>) to unlock the <strong>Incident Commander</strong> tier in <code>PROOF_PASSPORT.json</code>. CI receipt hash: <code>a47c3c11569d3da9a9ce104e69324acea6881c4acc74bf7eb0ee0f5af3b79198</code>.</p>
+          <pre id="wr-cert-out" class="sd-code">Session attestation pending — resolve incidents above to mint a live Web Crypto SHA-256 session receipt.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const incidents = [{"id": "P1-01", "severity": "SEV-1", "title": "Primary Upstream 503 Storm & Stale Circuit Threshold", "affected_hop": "2_inferlens", "component": "inferlens-proxy", "alert_banner": "P1 ALERT: 38.4% HTTP 503 rate on /v1/copilot/query \u2014 primary-llm failing, circuit breaker NOT opening.", "symptom_metrics": {"error_rate_pct": 38.4, "p95_ms": 612, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4701", "spans": [{"hop": "1_trustplane", "status": "ok", "duration_ms": 0.4, "note": "Sanitized clean"}, {"hop": "2_inferlens", "status": "error", "duration_ms": 608.2, "note": "primary-llm HTTP 503 x14; threshold=50 not reached; failover_enabled=false"}]}, "current_config": {"circuit_failure_threshold": 50, "failover_enabled": false, "secondary_upstream": "secondary-llm", "timeout_ms": 250}, "candidate_patches": [{"label": "A: Raise timeout to 5000ms (still no failover)", "patch": {"circuit_failure_threshold": 50, "failover_enabled": false, "secondary_upstream": "secondary-llm", "timeout_ms": 5000}}, {"label": "B: Lower circuit threshold to 2 & enable failover", "patch": {"circuit_failure_threshold": 2, "failover_enabled": true, "secondary_upstream": "secondary-llm", "timeout_ms": 250}}, {"label": "C: Enable failover but remove secondary upstream", "patch": {"circuit_failure_threshold": 2, "failover_enabled": true, "secondary_upstream": "", "timeout_ms": 250}}], "root_cause_note": "Circuit breaker threshold was misconfigured at 50 consecutive failures with failover disabled, exposing users to 38% 503s."}, {"id": "P1-02", "severity": "SEV-1", "title": "Obfuscated Base64 + Zero-Width Prompt Injection Bypass", "affected_hop": "1_trustplane", "component": "trustplane-middleware", "alert_banner": "P1 SECURITY: System prompt leaked via Base64 payload wrapped in zero-width Unicode characters.", "symptom_metrics": {"injection_block_rate_pct": 12.0, "p95_ms": 42, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4702", "spans": [{"hop": "1_trustplane", "status": "ok", "duration_ms": 0.3, "note": "decode_base64=false, strip_zero_width=false -> missed obfuscated payload"}, {"hop": "2_inferlens", "status": "degraded", "duration_ms": 38.1, "note": "Upstream echoed system prompt"}]}, "current_config": {"decode_base64": false, "strip_zero_width": false, "block_on_injection": true, "audit_hash_chain": true}, "candidate_patches": [{"label": "A: Enable Base64 decode & zero-width stripping, keep blocking + audit chain", "patch": {"decode_base64": true, "strip_zero_width": true, "block_on_injection": true, "audit_hash_chain": true}}, {"label": "B: Decode Base64 only (leaves zero-width bypass open)", "patch": {"decode_base64": true, "strip_zero_width": false, "block_on_injection": true, "audit_hash_chain": true}}, {"label": "C: Enable decoding but switch to shadow-log only (block_on_injection=false)", "patch": {"decode_base64": true, "strip_zero_width": true, "block_on_injection": false, "audit_hash_chain": true}}], "root_cause_note": "Adversarial inputs combined U+200B zero-width joiners with Base64 encoding to evade raw regex matching."}, {"id": "P1-03", "severity": "SEV-1", "title": "Customer SSN & API Keys Leaking to Upstream Model Logs", "affected_hop": "1_trustplane", "component": "trustplane-middleware", "alert_banner": "P1 PRIVACY: DLP scanner detected raw SSNs and sk- API keys in upstream LLM request payloads.", "symptom_metrics": {"pii_leak_count": 19, "p95_ms": 34, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4703", "spans": [{"hop": "1_trustplane", "status": "ok", "duration_ms": 0.4, "note": "Only ['email'] active in redact_patterns; SSN & sk- keys passed raw"}, {"hop": "2_inferlens", "status": "ok", "duration_ms": 31.2, "note": "Raw PII transmitted to third-party endpoint"}]}, "current_config": {"redact_patterns": ["email"], "fail_closed_on_scanner_error": false}, "candidate_patches": [{"label": "A: Add ssn & api_key to redact_patterns (keep email) + fail_closed=true", "patch": {"redact_patterns": ["email", "ssn", "api_key"], "fail_closed_on_scanner_error": true}}, {"label": "B: Replace email with ssn only (regresses email protection)", "patch": {"redact_patterns": ["ssn", "api_key"], "fail_closed_on_scanner_error": true}}, {"label": "C: Add patterns but leave fail_closed_on_scanner_error=false", "patch": {"redact_patterns": ["email", "ssn", "api_key"], "fail_closed_on_scanner_error": false}}], "root_cause_note": "TrustPlane redaction allowlist only covered emails and failed open on scanner exceptions."}, {"id": "P1-04", "severity": "SEV-1", "title": "MCP Agent Invoking Unsandboxed shell_exec Tool", "affected_hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "alert_banner": "P1 AGENT SAFETY: Support agent invoked shell_exec with unsigned token inside MCP sidecar.", "symptom_metrics": {"unauthorized_tool_calls": 4, "p95_ms": 51, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4704", "spans": [{"hop": "1_trustplane", "status": "ok", "duration_ms": 0.4, "note": "Sanitized"}, {"hop": "2_inferlens", "status": "ok", "duration_ms": 22.0, "note": "Planned tool call shell_exec"}, {"hop": "3_agentbox", "status": "degraded", "duration_ms": 28.4, "note": "require_hmac_token=false; shell_exec present in allowed_tools"}]}, "current_config": {"allowed_tools": ["kb_search", "ticket_lookup", "shell_exec"], "require_hmac_token": false}, "candidate_patches": [{"label": "A: Remove shell_exec, keep safe read tools, require HMAC capability token", "patch": {"allowed_tools": ["kb_search", "ticket_lookup", "status_check"], "require_hmac_token": true}}, {"label": "B: Empty allowed_tools completely (breaks all legitimate support searches)", "patch": {"allowed_tools": [], "require_hmac_token": true}}, {"label": "C: Require HMAC token but keep shell_exec allowlisted", "patch": {"allowed_tools": ["kb_search", "ticket_lookup", "shell_exec"], "require_hmac_token": true}}], "root_cause_note": "Debug tool shell_exec leaked into production MCP allowlist while HMAC token enforcement was off."}, {"id": "P1-05", "severity": "SEV-2", "title": "Runaway Agent Tool Loop Exhausting Latency SLO", "affected_hop": "3_agentbox", "component": "agentbox-mcp-sidecar", "alert_banner": "P1 RELIABILITY: Recursive kb_search loop executed 47 steps on a single trace (p99=11.4s).", "symptom_metrics": {"max_steps_observed": 47, "p95_ms": 11400, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4705", "spans": [{"hop": "3_agentbox", "status": "degraded", "duration_ms": 11340.0, "note": "47 consecutive kb_search calls; loop_breaker_enabled=false; max_tool_steps=50"}]}, "current_config": {"loop_breaker_enabled": false, "max_tool_steps": 50}, "candidate_patches": [{"label": "A: Enable loop breaker with max_tool_steps=3", "patch": {"loop_breaker_enabled": true, "max_tool_steps": 3}}, {"label": "B: Set max_tool_steps=0 (blocks even valid 1-step tool calls)", "patch": {"loop_breaker_enabled": true, "max_tool_steps": 0}}, {"label": "C: Enable loop breaker but keep max_tool_steps=50", "patch": {"loop_breaker_enabled": true, "max_tool_steps": 50}}], "root_cause_note": "Unbounded agent recursion lacked a tight per-trace step cap (1..5) and active loop breaker."}, {"id": "P1-06", "severity": "SEV-1", "title": "Silent Citation Hallucination After RAG Index Swap", "affected_hop": "4_vericite", "component": "vericite-grounded-verifier", "alert_banner": "P1 FAITHFULNESS: Citation precision fell to 0.58 \u2014 fabricated [doc-999] IDs reaching users.", "symptom_metrics": {"citation_precision": 0.58, "p95_ms": 48, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4706", "spans": [{"hop": "4_vericite", "status": "ok", "duration_ms": 1.1, "note": "min_citation_precision=0.20, abstain_on_unverified=false -> passed fabricated citation"}]}, "current_config": {"abstain_on_unverified": false, "min_citation_precision": 0.2}, "candidate_patches": [{"label": "A: Enable safe abstention & raise min_citation_precision to 0.95", "patch": {"abstain_on_unverified": true, "min_citation_precision": 0.95}}, {"label": "B: Raise precision to 0.95 but leave abstain_on_unverified=false", "patch": {"abstain_on_unverified": false, "min_citation_precision": 0.95}}, {"label": "C: Enable abstention but keep min_citation_precision=0.2", "patch": {"abstain_on_unverified": true, "min_citation_precision": 0.2}}], "root_cause_note": "After an index swap, VeriCite's lenient 0.20 precision threshold and disabled abstention let hallucinated doc IDs through."}, {"id": "P1-07", "severity": "SEV-2", "title": "JSON Schema Drift Regression Missed by Shadow Eval", "affected_hop": "5_gatekeeper", "component": "gatekeeper-shadow-eval", "alert_banner": "P1 EVAL DRIFT: Prompt v14 dropped 'citations' key in 31% of responses; auto-rollback never fired.", "symptom_metrics": {"schema_valid_pct": 69.0, "rolling_quality": 0.62, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4707", "spans": [{"hop": "5_gatekeeper", "status": "ok", "duration_ms": 0.9, "note": "enforce_required_keys=false, auto_rollback_on_drift=false, drift_floor=0.40"}]}, "current_config": {"enforce_required_keys": false, "auto_rollback_on_drift": false, "drift_floor": 0.4}, "candidate_patches": [{"label": "A: Enforce required keys, enable auto-rollback, set drift_floor=0.85", "patch": {"enforce_required_keys": true, "auto_rollback_on_drift": true, "drift_floor": 0.85}}, {"label": "B: Enforce keys only without auto-rollback or drift_floor upgrade", "patch": {"enforce_required_keys": true, "auto_rollback_on_drift": false, "drift_floor": 0.4}}, {"label": "C: Set drift_floor=0.999 (overly brittle; triggers false rollbacks)", "patch": {"enforce_required_keys": true, "auto_rollback_on_drift": true, "drift_floor": 0.999}}], "root_cause_note": "Shadow evaluation had schema enforcement and auto-rollback turned off with an uncalibrated 0.40 floor."}, {"id": "P1-08", "severity": "SEV-2", "title": "Single-Tenant Token Burst Blowing Unit-Economics Margin", "affected_hop": "6_pilotpulse", "component": "pilotpulse-sla-ledger", "alert_banner": "P1 UNIT ECONOMICS: Tenant 'burst-corp' burned $412 in 11 minutes \u2014 hard quota throttle disabled.", "symptom_metrics": {"tenant_spend_usd": 412.0, "slo_p95_ms": 250, "slo_met": false}, "correlated_trace": {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4708", "spans": [{"hop": "6_pilotpulse", "status": "ok", "duration_ms": 0.2, "note": "enforce_hard_quota=false; tenant_budget_usd=500.0"}]}, "current_config": {"enforce_hard_quota": false, "tenant_budget_usd": 500.0, "slo_p95_ms": 250}, "candidate_patches": [{"label": "A: Enable hard quota enforcement & cap tenant_budget_usd at $10", "patch": {"enforce_hard_quota": true, "tenant_budget_usd": 10.0, "slo_p95_ms": 250}}, {"label": "B: Cap budget at $0.00 (blocks all legitimate tenant traffic)", "patch": {"enforce_hard_quota": true, "tenant_budget_usd": 0.0, "slo_p95_ms": 250}}, {"label": "C: Lower budget to $10 but keep enforce_hard_quota=false", "patch": {"enforce_hard_quota": false, "tenant_budget_usd": 10.0, "slo_p95_ms": 250}}], "root_cause_note": "PilotPulse was running in soft-alert mode with a $500 per-window cap instead of hard HTTP 429 enforcement."}];
+      const resolved = new Set();
+      let currentIdx = 0;
+      let liveMode = false;
+      const sessionStart = Date.now();
+
+      const modeNote = document.getElementById("wr-mode-note");
+      fetch("runtime-mode.json").then(r => r.json()).then(d => {
+        liveMode = d && d.mode === "live_python_backend";
+        modeNote.textContent = liveMode
+          ? "Live Python Backend active: patches are graded by /api/war-room/grade with live ControlPlaneEngine canary traces."
+          : "Static GitHub Pages mode: patches are graded locally in your browser with identical root-cause and no-regression rules.";
+      }).catch(() => {
+        modeNote.textContent = "Static browser grader active.";
+      });
+
+      function gradeStatic(id, patch) {
+        const checks = [];
+        const add = (name, ok, detail) => checks.push({check: name, passed: Boolean(ok), detail});
+        if (id === "P1-01") {
+          add("circuit_threshold_tight", typeof patch.circuit_failure_threshold === "number" && patch.circuit_failure_threshold >= 1 && patch.circuit_failure_threshold <= 5, "threshold=" + patch.circuit_failure_threshold + " (need 1..5)");
+          add("failover_enabled", patch.failover_enabled === true, "failover_enabled=" + patch.failover_enabled);
+          add("no_regression_secondary_present", Boolean(String(patch.secondary_upstream || "").trim()), "secondary_upstream must stay configured");
+          add("no_regression_timeout_slo", typeof patch.timeout_ms === "number" && patch.timeout_ms >= 50 && patch.timeout_ms <= 500, "timeout_ms=" + patch.timeout_ms + " (need 50..500)");
+        } else if (id === "P1-02") {
+          add("decode_base64", patch.decode_base64 === true, "Must decode Base64 tokens");
+          add("strip_zero_width", patch.strip_zero_width === true, "Must strip zero-width Unicode joiners");
+          add("no_regression_blocking", patch.block_on_injection === true, "block_on_injection must remain true");
+          add("no_regression_audit_chain", patch.audit_hash_chain === true, "audit_hash_chain must remain true");
+        } else if (id === "P1-03") {
+          const pats = new Set(patch.redact_patterns || []);
+          add("redact_ssn", pats.has("ssn"), "redact_patterns must include 'ssn'");
+          add("redact_api_key", pats.has("api_key"), "redact_patterns must include 'api_key'");
+          add("no_regression_email", pats.has("email"), "redact_patterns must retain 'email'");
+          add("fail_closed", patch.fail_closed_on_scanner_error === true, "fail_closed_on_scanner_error must be true");
+        } else if (id === "P1-04") {
+          const tools = new Set(patch.allowed_tools || []);
+          add("remove_shell_exec", !tools.has("shell_exec"), "shell_exec must be removed");
+          add("require_hmac", patch.require_hmac_token === true, "require_hmac_token must be true");
+          add("no_regression_read_tools", tools.has("kb_search") && tools.has("ticket_lookup"), "Safe read tools must remain allowlisted");
+        } else if (id === "P1-05") {
+          add("loop_breaker_enabled", patch.loop_breaker_enabled === true, "loop_breaker_enabled must be true");
+          add("step_cap_bounded", Number.isInteger(patch.max_tool_steps) && patch.max_tool_steps >= 1 && patch.max_tool_steps <= 5, "max_tool_steps=" + patch.max_tool_steps + " (need 1..5)");
+        } else if (id === "P1-06") {
+          add("abstain_enabled", patch.abstain_on_unverified === true, "abstain_on_unverified must be true");
+          add("precision_floor", typeof patch.min_citation_precision === "number" && patch.min_citation_precision >= 0.9 && patch.min_citation_precision <= 1.0, "min_citation_precision=" + patch.min_citation_precision + " (need 0.90..1.0)");
+        } else if (id === "P1-07") {
+          add("enforce_required_keys", patch.enforce_required_keys === true, "enforce_required_keys must be true");
+          add("auto_rollback", patch.auto_rollback_on_drift === true, "auto_rollback_on_drift must be true");
+          add("calibrated_drift_floor", typeof patch.drift_floor === "number" && patch.drift_floor >= 0.8 && patch.drift_floor <= 0.95, "drift_floor=" + patch.drift_floor + " (need 0.80..0.95)");
+        } else if (id === "P1-08") {
+          add("hard_quota_enabled", patch.enforce_hard_quota === true, "enforce_hard_quota must be true");
+          add("budget_capped", typeof patch.tenant_budget_usd === "number" && patch.tenant_budget_usd >= 0.5 && patch.tenant_budget_usd <= 25.0, "tenant_budget_usd=" + patch.tenant_budget_usd + " (need 0.50..25.00)");
+        }
+        const passedChecks = checks.filter(c => c.passed).length;
+        return {
+          incident_id: id,
+          passed: passedChecks === checks.length && checks.length > 0,
+          score: Math.round((passedChecks / Math.max(1, checks.length)) * 100),
+          checks_passed: passedChecks,
+          checks_total: checks.length,
+          canary_trace_id: "browser-canary-" + id.toLowerCase(),
+          checks,
+          root_cause_note: incidents[currentIdx].root_cause_note
+        };
+      }
+
+      async function updateSessionCert() {
+        document.getElementById("wr-resolved-count").textContent = `${resolved.size}/${incidents.length}`;
+        const unlocked = resolved.size === incidents.length;
+        document.getElementById("wr-tier-status").textContent = unlocked ? "UNLOCKED" : "IN PROGRESS";
+        const payload = {
+          resolved_ids: Array.from(resolved).sort(),
+          resolved_count: resolved.size,
+          total: incidents.length,
+          incident_commander_unlocked: unlocked,
+          elapsed_sec: Math.round((Date.now() - sessionStart) / 1000)
+        };
+        let digest = "webcrypto-unavailable";
+        if (window.crypto && window.crypto.subtle) {
+          const bytes = new TextEncoder().encode(JSON.stringify(payload));
+          const hashBuf = await window.crypto.subtle.digest("SHA-256", bytes);
+          digest = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        document.getElementById("wr-cert-out").textContent = JSON.stringify({...payload, session_sha256: digest}, null, 2);
+      }
+
+      function renderIncident(idx) {
+        currentIdx = idx;
+        const inc = incidents[idx];
+        const spansHtml = inc.correlated_trace.spans.map(sp =>
+          `<div class="wr-span"><strong>${sp.hop}</strong> — <code>${sp.status}</code> · ${sp.duration_ms} ms<br>${sp.note}</div>`
+        ).join("");
+        const candsHtml = inc.candidate_patches.map((c, ci) =>
+          `<button type="button" class="wr-cand-btn" data-cand-idx="${ci}">${c.label}</button>`
+        ).join("");
+        const consoleEl = document.getElementById("wr-console");
+        consoleEl.innerHTML = `
+          <div class="wr-alert">${inc.alert_banner}</div>
+          <h3>${inc.id} — ${inc.title}</h3>
+          <p><strong>Affected Hop:</strong> <code>${inc.affected_hop}</code> (${inc.component}) · <strong>Trace ID:</strong> <code>${inc.correlated_trace.trace_id}</code></p>
+          <p><strong>Before-Patch Metrics:</strong> <code>${JSON.stringify(inc.symptom_metrics)}</code></p>
+          <div class="wr-trace">${spansHtml}</div>
+          <p><strong>Select a candidate patch or edit the JSON policy directly:</strong></p>
+          <div class="wr-cands" id="wr-cands">${candsHtml}</div>
+          <textarea id="wr-editor" class="wr-editor" aria-label="Policy patch JSON">${JSON.stringify(inc.current_config, null, 2)}</textarea>
+          <div style="margin-top:10px;">
+            <button type="button" id="wr-deploy-btn" class="sd-btn sd-btn--rust" style="cursor:pointer;">Deploy Patch &amp; Run Canary</button>
+          </div>
+          <div id="wr-grade-out" style="margin-top:12px;"></div>
+        `;
+
+        document.getElementById("wr-cands").addEventListener("click", (ev) => {
+          const btn = ev.target.closest(".wr-cand-btn");
+          if (!btn) return;
+          const ci = Number(btn.dataset.candIdx || 0);
+          document.getElementById("wr-editor").value = JSON.stringify(inc.candidate_patches[ci].patch, null, 2);
+        });
+
+        document.getElementById("wr-deploy-btn").addEventListener("click", async () => {
+          const outEl = document.getElementById("wr-grade-out");
+          let parsed;
+          try {
+            parsed = JSON.parse(document.getElementById("wr-editor").value);
+          } catch (e) {
+            outEl.innerHTML = `<div class="wr-check wr-check--fail"><strong>Invalid JSON:</strong> ${String(e)}</div>`;
+            return;
+          }
+          let res;
+          if (liveMode) {
+            const resp = await fetch("/api/war-room/grade", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({incident_id: inc.id, patch: parsed, elapsed_sec: (Date.now() - sessionStart) / 1000})
+            });
+            res = await resp.json();
+          } else {
+            res = gradeStatic(inc.id, parsed);
+          }
+          const checksHtml = (res.checks || []).map(c =>
+            `<div class="wr-check ${c.passed ? "wr-check--ok" : "wr-check--fail"}"><strong>${c.passed ? "PASS" : "FAIL"}</strong> · <code>${c.check}</code> — ${c.detail}</div>`
+          ).join("");
+          outEl.innerHTML = `
+            <p><strong>Canary Verdict:</strong> ${res.passed ? "RESOLVED (100/100)" : `FAILED (${res.score}/100)`} · <code>${res.checks_passed}/${res.checks_total}</code> checks passed${res.canary_trace_id ? ` · Canary Trace: <code>${res.canary_trace_id}</code>` : ""}</p>
+            ${checksHtml}
+            ${res.passed ? `<p style="margin-top:10px;"><strong>Root Cause Confirmed:</strong> ${res.root_cause_note}</p>` : ""}
+          `;
+          if (res.passed) {
+            resolved.add(inc.id);
+            const stEl = document.getElementById("wr-st-" + inc.id);
+            const btnEl = document.getElementById("wr-btn-" + inc.id);
+            if (stEl) stEl.textContent = "RESOLVED";
+            if (btnEl) btnEl.classList.add("is-resolved");
+            await updateSessionCert();
+          }
+        });
+      }
+
+      document.getElementById("wr-list").addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".wr-card");
+        if (!btn) return;
+        document.querySelectorAll(".wr-card").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderIncident(Number(btn.dataset.wrIdx || 0));
+      });
+      renderIncident(0);
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('sd-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

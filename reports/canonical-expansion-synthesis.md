@@ -5,40 +5,40 @@ All counts reflect **unique job posting URLs** mapped onto the controlled 15-the
 
 ## Deduplication & Normalization Audit
 
-- **Raw promoted captures ingested:** 11,741
-- **Unique canonical postings (by URL):** 3,341
-- **Duplicate captures collapsed:** 8,400 (71.54%)
+- **Raw promoted captures ingested:** 12,222
+- **Unique canonical postings (by URL):** 3,470
+- **Duplicate captures collapsed:** 8,752 (71.61%)
 - **Unique companies:** 389
-- **Controlled taxonomy themes:** 15 (collapsed from 2779 free-text theme variants)
-- **Single-capture postings:** 1,958 | **Recurring postings (2+ cycles):** 1,383
+- **Controlled taxonomy themes:** 15 (collapsed from N/A free-text theme variants)
+- **Single-capture postings:** 1,788 | **Recurring postings (2+ cycles):** 1,682
 
 ## Controlled Theme Distribution (Unique Postings)
 
 | ID | Canonical Theme | Unique Postings | Unique Companies | Raw Captures | Research Chapter |
 |---|---|---:|---:|---:|---|
-| `T15` | Vertical & Enterprise Domain AI | 565 | 71 | 1134 | `docs/job-topic-research/cross-topic-synthesis.md` |
-| `T06` | AI Security, Privacy & Governance | 477 | 106 | 1839 | `docs/job-topic-research/t06-ai-security-privacy-governance.md` |
+| `T15` | Vertical & Enterprise Domain AI | 570 | 72 | 1315 | `docs/job-topic-research/cross-topic-synthesis.md` |
+| `T06` | AI Security, Privacy & Governance | 497 | 106 | 1869 | `docs/job-topic-research/t06-ai-security-privacy-governance.md` |
+| `T11` | Applied AI Product & Customer Deployment | 404 | 121 | 1267 | `docs/job-topic-research/t11-applied-ai-product-customer-deployment.md` |
 | `T07` | Robotics & Physical AI | 393 | 40 | 1037 | `docs/job-topic-research/t07-robotics-physical-ai.md` |
-| `T08` | AI Hardware & Accelerator Systems | 348 | 35 | 841 | `docs/job-topic-research/t08-ai-hardware-accelerator-systems.md` |
-| `T11` | Applied AI Product & Customer Deployment | 345 | 120 | 1191 | `docs/job-topic-research/t11-applied-ai-product-customer-deployment.md` |
-| `T04` | AI Infrastructure, Inference & Serving | 325 | 75 | 1413 | `docs/job-topic-research/t04-ai-infrastructure-inference-serving.md` |
-| `T13` | Energy, Climate & Industrial AI | 152 | 47 | 381 | `docs/job-topic-research/t13-energy-climate-infrastructure-ai.md` |
-| `T03` | AI Agents & Developer Workflows | 150 | 50 | 596 | `docs/job-topic-research/t03-ai-agents-developer-workflows.md` |
-| `T01` | AI Evaluation & Observability | 148 | 58 | 962 | `docs/job-topic-research/t01-ai-evaluation-observability.md` |
+| `T08` | AI Hardware & Accelerator Systems | 373 | 35 | 992 | `docs/job-topic-research/t08-ai-hardware-accelerator-systems.md` |
+| `T04` | AI Infrastructure, Inference & Serving | 338 | 76 | 1432 | `docs/job-topic-research/t04-ai-infrastructure-inference-serving.md` |
+| `T03` | AI Agents & Developer Workflows | 154 | 50 | 604 | `docs/job-topic-research/t03-ai-agents-developer-workflows.md` |
+| `T13` | Energy, Climate & Industrial AI | 154 | 49 | 383 | `docs/job-topic-research/t13-energy-climate-infrastructure-ai.md` |
+| `T01` | AI Evaluation & Observability | 148 | 58 | 965 | `docs/job-topic-research/t01-ai-evaluation-observability.md` |
 | `T09` | Scientific & Biomedical AI | 107 | 21 | 688 | `docs/job-topic-research/t09-scientific-biomedical-ai.md` |
-| `T02` | AI Data, Retrieval & Knowledge Systems | 102 | 42 | 483 | `docs/job-topic-research/t02-ai-data-retrieval-knowledge.md` |
-| `T12` | Voice, Audio & Real-Time Multimodal AI | 72 | 33 | 273 | `docs/job-topic-research/t12-voice-audio-realtime-multimodal.md` |
-| `T05` | Frontier Model Training & Post-Training | 65 | 17 | 377 | `docs/job-topic-research/t05-frontier-model-training-posttraining.md` |
-| `T10` | Clinical & Regulated Healthcare AI | 60 | 18 | 467 | `docs/job-topic-research/t10-clinical-regulated-ai.md` |
+| `T02` | AI Data, Retrieval & Knowledge Systems | 102 | 42 | 485 | `docs/job-topic-research/t02-ai-data-retrieval-knowledge.md` |
+| `T12` | Voice, Audio & Real-Time Multimodal AI | 72 | 33 | 275 | `docs/job-topic-research/t12-voice-audio-realtime-multimodal.md` |
+| `T05` | Frontier Model Training & Post-Training | 65 | 17 | 383 | `docs/job-topic-research/t05-frontier-model-training-posttraining.md` |
+| `T10` | Clinical & Regulated Healthcare AI | 61 | 19 | 468 | `docs/job-topic-research/t10-clinical-regulated-ai.md` |
 | `T14` | Aerospace, Defense & Autonomy Assurance | 32 | 10 | 59 | `docs/job-topic-research/t14-civilian-aerospace-autonomy-assurance.md` |
 
 ## Top 20 Companies by Unique Postings
 
 | Company | Unique Postings | Primary Theme | Distinct Themes |
 |---|---:|---|---:|
-| Motive | 189 | `T15` Vertical & Enterprise Domain AI | 4 |
-| Tenstorrent | 145 | `T08` AI Hardware & Accelerator Systems | 3 |
-| OpenAI | 136 | `T06` AI Security, Privacy & Governance | 10 |
+| OpenAI | 224 | `T11` Applied AI Product & Customer Deployment | 12 |
+| Motive | 210 | `T15` Vertical & Enterprise Domain AI | 5 |
+| Tenstorrent | 165 | `T08` AI Hardware & Accelerator Systems | 6 |
 | Figure AI | 107 | `T07` Robotics & Physical AI | 3 |
 | Apptronik | 90 | `T07` Robotics & Physical AI | 3 |
 | CoreWeave | 87 | `T04` AI Infrastructure, Inference & Serving | 8 |

@@ -1,41 +1,41 @@
 {
   "contract": "ai-jobs.market-pulse.v1",
-  "generated_at": "2026-12-07T09:44:49.955647+00:00",
+  "generated_at": "2026-12-07T22:13:52.024200+00:00",
   "temporal_gate": {
     "directional_trend_permitted": true,
     "earliest_date": "2026-11-19",
-    "latest_date": "2026-11-25",
+    "latest_date": "2026-12-07",
     "matched_panel_overlap": 50,
     "refusal_reasons": []
   },
   "matched_panel": {
     "configured_companies": 50,
     "observed_companies": 50,
-    "panel_unique_postings": 1653,
-    "panel_persisting_postings": 606,
-    "panel_persistence_rate_pct": 36.7
+    "panel_unique_postings": 1782,
+    "panel_persisting_postings": 905,
+    "panel_persistence_rate_pct": 50.8
   },
-  "recent_window_start": "2026-11-24",
+  "recent_window_start": "2026-11-25",
   "daily_arrivals": [
     {
       "date": "2026-11-19",
       "new_unique_postings": 407,
-      "active_last_seen": 182
+      "active_last_seen": 177
     },
     {
       "date": "2026-11-20",
       "new_unique_postings": 563,
-      "active_last_seen": 239
+      "active_last_seen": 237
     },
     {
       "date": "2026-11-21",
       "new_unique_postings": 294,
-      "active_last_seen": 251
+      "active_last_seen": 246
     },
     {
       "date": "2026-11-22",
       "new_unique_postings": 406,
-      "active_last_seen": 443
+      "active_last_seen": 436
     },
     {
       "date": "2026-11-23",
@@ -45,32 +45,46 @@
     {
       "date": "2026-11-24",
       "new_unique_postings": 1462,
-      "active_last_seen": 1642
+      "active_last_seen": 1364
     },
     {
       "date": "2026-11-25",
       "new_unique_postings": 161,
-      "active_last_seen": 558
+      "active_last_seen": 484
+    },
+    {
+      "date": "2026-12-07",
+      "new_unique_postings": 129,
+      "active_last_seen": 500
     }
   ],
   "theme_velocity": [
     {
       "theme_id": "T15",
       "label": "Vertical & Enterprise Domain AI",
-      "unique_postings": 565,
-      "persisting_postings": 116,
-      "persistence_rate_pct": 20.5,
-      "recent_window_new": 410,
-      "recent_share_pct": 72.6
+      "unique_postings": 570,
+      "persisting_postings": 287,
+      "persistence_rate_pct": 50.4,
+      "recent_window_new": 26,
+      "recent_share_pct": 4.6
     },
     {
       "theme_id": "T06",
       "label": "AI Security, Privacy & Governance",
-      "unique_postings": 477,
-      "persisting_postings": 226,
-      "persistence_rate_pct": 47.4,
-      "recent_window_new": 200,
-      "recent_share_pct": 41.9
+      "unique_postings": 497,
+      "persisting_postings": 229,
+      "persistence_rate_pct": 46.1,
+      "recent_window_new": 44,
+      "recent_share_pct": 8.9
+    },
+    {
+      "theme_id": "T11",
+      "label": "Applied AI Product & Customer Deployment",
+      "unique_postings": 404,
+      "persisting_postings": 192,
+      "persistence_rate_pct": 47.5,
+      "recent_window_new": 87,
+      "recent_share_pct": 21.5
     },
     {
       "theme_id": "T07",
@@ -78,62 +92,53 @@
       "unique_postings": 393,
       "persisting_postings": 92,
       "persistence_rate_pct": 23.4,
-      "recent_window_new": 247,
-      "recent_share_pct": 62.8
+      "recent_window_new": 2,
+      "recent_share_pct": 0.5
     },
     {
       "theme_id": "T08",
       "label": "AI Hardware & Accelerator Systems",
-      "unique_postings": 348,
-      "persisting_postings": 91,
-      "persistence_rate_pct": 26.1,
-      "recent_window_new": 231,
-      "recent_share_pct": 66.4
-    },
-    {
-      "theme_id": "T11",
-      "label": "Applied AI Product & Customer Deployment",
-      "unique_postings": 345,
-      "persisting_postings": 188,
-      "persistence_rate_pct": 54.5,
-      "recent_window_new": 129,
-      "recent_share_pct": 37.4
+      "unique_postings": 373,
+      "persisting_postings": 205,
+      "persistence_rate_pct": 55.0,
+      "recent_window_new": 38,
+      "recent_share_pct": 10.2
     },
     {
       "theme_id": "T04",
       "label": "AI Infrastructure, Inference & Serving",
-      "unique_postings": 325,
-      "persisting_postings": 151,
-      "persistence_rate_pct": 46.5,
-      "recent_window_new": 125,
-      "recent_share_pct": 38.5
-    },
-    {
-      "theme_id": "T13",
-      "label": "Energy, Climate & Industrial AI",
-      "unique_postings": 152,
-      "persisting_postings": 77,
-      "persistence_rate_pct": 50.7,
-      "recent_window_new": 26,
-      "recent_share_pct": 17.1
+      "unique_postings": 338,
+      "persisting_postings": 155,
+      "persistence_rate_pct": 45.9,
+      "recent_window_new": 35,
+      "recent_share_pct": 10.4
     },
     {
       "theme_id": "T03",
       "label": "AI Agents & Developer Workflows",
-      "unique_postings": 150,
-      "persisting_postings": 64,
-      "persistence_rate_pct": 42.7,
-      "recent_window_new": 72,
-      "recent_share_pct": 48.0
+      "unique_postings": 154,
+      "persisting_postings": 65,
+      "persistence_rate_pct": 42.2,
+      "recent_window_new": 13,
+      "recent_share_pct": 8.4
+    },
+    {
+      "theme_id": "T13",
+      "label": "Energy, Climate & Industrial AI",
+      "unique_postings": 154,
+      "persisting_postings": 77,
+      "persistence_rate_pct": 50.0,
+      "recent_window_new": 5,
+      "recent_share_pct": 3.2
     },
     {
       "theme_id": "T01",
       "label": "AI Evaluation & Observability",
       "unique_postings": 148,
-      "persisting_postings": 96,
-      "persistence_rate_pct": 64.9,
-      "recent_window_new": 61,
-      "recent_share_pct": 41.2
+      "persisting_postings": 97,
+      "persistence_rate_pct": 65.5,
+      "recent_window_new": 7,
+      "recent_share_pct": 4.7
     },
     {
       "theme_id": "T09",
@@ -141,8 +146,8 @@
       "unique_postings": 107,
       "persisting_postings": 73,
       "persistence_rate_pct": 68.2,
-      "recent_window_new": 37,
-      "recent_share_pct": 34.6
+      "recent_window_new": 6,
+      "recent_share_pct": 5.6
     },
     {
       "theme_id": "T02",
@@ -150,8 +155,8 @@
       "unique_postings": 102,
       "persisting_postings": 54,
       "persistence_rate_pct": 52.9,
-      "recent_window_new": 30,
-      "recent_share_pct": 29.4
+      "recent_window_new": 10,
+      "recent_share_pct": 9.8
     },
     {
       "theme_id": "T12",
@@ -159,26 +164,26 @@
       "unique_postings": 72,
       "persisting_postings": 47,
       "persistence_rate_pct": 65.3,
-      "recent_window_new": 14,
-      "recent_share_pct": 19.4
+      "recent_window_new": 5,
+      "recent_share_pct": 6.9
     },
     {
       "theme_id": "T05",
       "label": "Frontier Model Training & Post-Training",
       "unique_postings": 65,
-      "persisting_postings": 48,
-      "persistence_rate_pct": 73.8,
-      "recent_window_new": 20,
-      "recent_share_pct": 30.8
+      "persisting_postings": 49,
+      "persistence_rate_pct": 75.4,
+      "recent_window_new": 6,
+      "recent_share_pct": 9.2
     },
     {
       "theme_id": "T10",
       "label": "Clinical & Regulated Healthcare AI",
-      "unique_postings": 60,
+      "unique_postings": 61,
       "persisting_postings": 45,
-      "persistence_rate_pct": 75.0,
-      "recent_window_new": 17,
-      "recent_share_pct": 28.3
+      "persistence_rate_pct": 73.8,
+      "recent_window_new": 4,
+      "recent_share_pct": 6.6
     },
     {
       "theme_id": "T14",
@@ -186,8 +191,8 @@
       "unique_postings": 32,
       "persisting_postings": 15,
       "persistence_rate_pct": 46.9,
-      "recent_window_new": 4,
-      "recent_share_pct": 12.5
+      "recent_window_new": 2,
+      "recent_share_pct": 6.2
     }
   ],
   "charts": {
@@ -225,11 +230,16 @@
         {
           "label": "2026-11-24",
           "value": 1462,
-          "em": true
+          "em": false
         },
         {
           "label": "2026-11-25",
           "value": 161,
+          "em": true
+        },
+        {
+          "label": "2026-12-07",
+          "value": 129,
           "em": true
         }
       ]
@@ -241,12 +251,12 @@
       "unit": "%",
       "items": [
         {
-          "label": "T10 Clinical & Regulated Healthcare AI",
-          "value": 75.0,
+          "label": "T05 Frontier Model Training & Post-Training",
+          "value": 75.4,
           "em": true
         },
         {
-          "label": "T05 Frontier Model Training & Post-Training",
+          "label": "T10 Clinical & Regulated Healthcare AI",
           "value": 73.8,
           "em": true
         },
@@ -256,18 +266,18 @@
           "em": true
         },
         {
+          "label": "T01 AI Evaluation & Observability",
+          "value": 65.5,
+          "em": false
+        },
+        {
           "label": "T12 Voice, Audio & Real-Time Multimodal AI",
           "value": 65.3,
           "em": false
         },
         {
-          "label": "T01 AI Evaluation & Observability",
-          "value": 64.9,
-          "em": false
-        },
-        {
-          "label": "T11 Applied AI Product & Customer Deployment",
-          "value": 54.5,
+          "label": "T08 AI Hardware & Accelerator Systems",
+          "value": 55.0,
           "em": false
         },
         {
@@ -276,18 +286,18 @@
           "em": false
         },
         {
+          "label": "T15 Vertical & Enterprise Domain AI",
+          "value": 50.4,
+          "em": false
+        },
+        {
           "label": "T13 Energy, Climate & Industrial AI",
-          "value": 50.7,
+          "value": 50.0,
           "em": false
         },
         {
-          "label": "T06 AI Security, Privacy & Governance",
-          "value": 47.4,
-          "em": false
-        },
-        {
-          "label": "T14 Aerospace, Defense & Autonomy Assurance",
-          "value": 46.9,
+          "label": "T11 Applied AI Product & Customer Deployment",
+          "value": 47.5,
           "em": false
         }
       ]

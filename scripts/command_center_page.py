@@ -48,12 +48,14 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
     band_h = 92
     band_gap = 18
     top_pad = 16
+    svg_w = 1120
     svg_h = top_pad * 2 + len(layers) * band_h + max(0, len(layers) - 1) * band_gap
+    total_receipts = len(receipts_by_id)
 
     parts: list[str] = [
         (
-            f'<svg id="cc-system-map" class="sd-svg cc-map-svg" viewBox="0 0 960 {svg_h}" '
-            f'role="img" aria-label="Sense-to-Silicon System Map displaying 5 architecture layers and 15 verified receipts">'
+            f'<svg id="cc-system-map" class="sd-svg cc-map-svg" viewBox="0 0 {svg_w} {svg_h}" '
+            f'role="img" aria-label="Sense-to-Silicon System Map displaying {len(layers)} architecture layers and {total_receipts} verified receipts">'
         ),
         "<defs>",
         '  <marker id="cc-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">',
@@ -74,7 +76,7 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
         if idx < len(layers) - 1:
             y_start = y + band_h
             y_end = y + band_h + band_gap - 3
-            for cx in (320, 560, 800):
+            for cx in (350, 650, 950):
                 parts.append(
                     f'<line x1="{cx}" y1="{y_start}" x2="{cx}" y2="{y_end}" '
                     f'stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#cc-arrow)"/>'
@@ -83,7 +85,7 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
         # Layer band background
         parts.append(
             f'<g class="cc-layer-band" data-layer-id="{_esc(layer_id)}">'
-            f'<rect x="12" y="{y}" width="936" height="{band_h}" rx="8" '
+            f'<rect x="12" y="{y}" width="{svg_w - 24}" height="{band_h}" rx="8" '
             f'fill="var(--sand)" stroke="var(--line)" stroke-width="1.2"/>'
             f'<rect x="12" y="{y}" width="5" height="{band_h}" rx="2" '
             f'fill="{"var(--rust)" if layer_ok else "var(--hold)"}"/>'
@@ -100,13 +102,17 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
             f'{"HEALTHY" if layer_ok else "DEGRADED"}</text>'
         )
 
-        # Three subsystem nodes per layer
+        # Dynamic subsystem nodes per layer (3 or 4 nodes fit cleanly inside 1120px viewBox)
         receipt_ids = layer.get("receipt_ids") or []
         node_x0 = 204
-        node_w = 236
         node_gap = 12
+        avail_w = (svg_w - 24) - (node_x0 - 12) - 12
+        n_nodes = max(1, len(receipt_ids))
+        node_w = (avail_w - (n_nodes - 1) * node_gap) / n_nodes
         node_y = y + 10
         node_h = band_h - 20
+        title_max_chars = 20 if n_nodes >= 4 else 25
+        metric_max_chars = 26 if n_nodes >= 4 else 30
 
         for n_idx, rid in enumerate(receipt_ids):
             rec = receipts_by_id.get(str(rid))
@@ -115,8 +121,8 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
             nx = node_x0 + n_idx * (node_w + node_gap)
             is_ok = bool(rec.get("verified"))
             status = str(rec.get("status") or "DEGRADED")
-            title = _truncate(str(rec.get("title") or rid), 25)
-            metric = _truncate(str(rec.get("headline_metric") or ""), 30)
+            title = _truncate(str(rec.get("title") or rid), title_max_chars)
+            metric = _truncate(str(rec.get("headline_metric") or ""), metric_max_chars)
             sha_prefix = str(rec.get("digest_sha256") or rec.get("file_sha256") or "")[:8] or "--------"
             is_first = idx == 0 and n_idx == 0
 
@@ -128,21 +134,21 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
             parts.append(
                 f'<g class="cc-node{selected_cls}" data-receipt-id="{_esc(rid)}" '
                 f'tabindex="0" role="button" aria-label="{_esc(rec.get("title"))} ({_esc(status)})">'
-                f'<rect class="cc-node__bg" x="{nx}" y="{node_y}" width="{node_w}" height="{node_h}" rx="6" '
+                f'<rect class="cc-node__bg" x="{nx:.1f}" y="{node_y}" width="{node_w:.1f}" height="{node_h}" rx="6" '
                 f'fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>'
-                f'<text x="{nx + 10}" y="{node_y + 20}" fill="var(--ink)" '
-                f'font-family="var(--font-body)" font-size="12.5" font-weight="600">{_esc(title)}</text>'
-                f'<rect class="cc-node__pill" x="{nx + node_w - 68}" y="{node_y + 8}" width="58" height="17" rx="8.5" '
+                f'<text x="{nx + 10:.1f}" y="{node_y + 20}" fill="var(--ink)" '
+                f'font-family="var(--font-body)" font-size="12" font-weight="600">{_esc(title)}</text>'
+                f'<rect class="cc-node__pill" x="{nx + node_w - 64:.1f}" y="{node_y + 8}" width="56" height="17" rx="8.5" '
                 f'fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>'
-                f'<text class="cc-node__pill-txt" x="{nx + node_w - 39}" y="{node_y + 20}" text-anchor="middle" '
-                f'fill="{pill_text}" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="0.05em">'
+                f'<text class="cc-node__pill-txt" x="{nx + node_w - 36:.1f}" y="{node_y + 20}" text-anchor="middle" '
+                f'fill="{pill_text}" font-family="var(--font-label)" font-size="9" font-weight="600" letter-spacing="0.04em">'
                 f'{_esc(status)}</text>'
-                f'<text class="cc-node__metric" x="{nx + 10}" y="{node_y + 40}" fill="var(--muted)" '
-                f'font-family="var(--font-label)" font-size="11">{_esc(metric)}</text>'
-                f'<text class="cc-node__hash" x="{nx + 10}" y="{node_y + 59}" fill="var(--rust)" '
-                f'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">sha256:{_esc(sha_prefix)}</text>'
-                f'<text x="{nx + node_w - 10}" y="{node_y + 59}" text-anchor="end" fill="var(--muted)" '
-                f'font-family="var(--font-label)" font-size="10.5">Inspect ▸</text>'
+                f'<text class="cc-node__metric" x="{nx + 10:.1f}" y="{node_y + 40}" fill="var(--muted)" '
+                f'font-family="var(--font-label)" font-size="10.5">{_esc(metric)}</text>'
+                f'<text class="cc-node__hash" x="{nx + 10:.1f}" y="{node_y + 59}" fill="var(--rust)" '
+                f'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">sha256:{_esc(sha_prefix)}</text>'
+                f'<text x="{nx + node_w - 10:.1f}" y="{node_y + 59}" text-anchor="end" fill="var(--muted)" '
+                f'font-family="var(--font-label)" font-size="10">Inspect ▸</text>'
                 f"</g>"
             )
 
@@ -306,7 +312,7 @@ def build_command_center_html(
           </div>
           <div class="sd-stat">
             <strong id="cc-kpi-merkle">{_esc(merkle_root[:12])}</strong>
-            <span>15-Leaf Merkle Root</span>
+            <span>{receipts_total}-Leaf Merkle Root</span>
           </div>
           <div class="sd-stat">
             <strong id="cc-kpi-sha">{_esc(receipt_sha[:12])}</strong>
@@ -357,7 +363,7 @@ def build_command_center_html(
       </section>
 
       <section class="sd-sec" id="receipt-ledger">
-        <h2>15-Receipt Cryptographic Ledger</h2>
+        <h2>{receipts_total}-Receipt Cryptographic Ledger</h2>
         <div class="cc-panel">
           <div class="cc-controls">
             <div class="cc-pills" id="cc-layer-pills">
@@ -399,7 +405,7 @@ def build_command_center_html(
         <div class="cc-panel">
           <div class="cc-merkle-grid">
             <div class="cc-kv-item">
-              <div class="cc-kv-lbl">Aggregate 15-Leaf Merkle Root</div>
+              <div class="cc-kv-lbl">Aggregate {receipts_total}-Leaf Merkle Root</div>
               <code class="cc-hash" id="cc-merkle-full">{_esc(merkle_root)}</code>
             </div>
             <div class="cc-kv-item">

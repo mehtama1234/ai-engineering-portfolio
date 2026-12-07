@@ -279,6 +279,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/cert/exam",
                         "/api/cert/grade",
                         "/api/openapi.json",
+                        "/api/cluster-lab/simulate",
+                        "/api/memory-lab/simulate",
+                        "/api/finops/forecast",
                     ],
                 },
             )
@@ -590,6 +593,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 from ai_jobs.voice_lab import simulate_voice
 
                 res = simulate_voice(body)
+                self._send_json(200, res)
+            elif path == "/api/cluster-lab/simulate":
+                from ai_jobs.cluster_lab import simulate_cluster
+
+                res = simulate_cluster(body)
+                self._send_json(200, res)
+            elif path == "/api/memory-lab/simulate":
+                from ai_jobs.memory_lab import simulate_memory
+
+                res = simulate_memory(body)
+                self._send_json(200, res)
+            elif path == "/api/finops/forecast":
+                from ai_jobs.finops_lab import forecast_finops
+
+                res = forecast_finops(body)
                 self._send_json(200, res)
             elif path == "/api/cert/grade":
                 from ai_jobs.certification_exam import grade_exam

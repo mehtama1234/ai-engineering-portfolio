@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 38,
+    "pages": 41,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -345,8 +345,8 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "command-center",
         "title": "Live Telemetry Command Center",
-        "subtitle": "15 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-        "summary": "Aggregates and cryptographically verifies all 15 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+        "subtitle": "18 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+        "summary": "Aggregates and cryptographically verifies all 18 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
         "href": "command-center.html",
         "tags": ["command-center", "telemetry", "merkle", "receipts", "verification", "system-map", "health"],
     },
@@ -361,10 +361,35 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "api-docs",
         "title": "API Explorer & Embeddable Profile Cards",
-        "subtitle": "OpenAPI 3.1.0 · 44 Live Routes · Try-It Console · Light/Dark SVG Cards",
-        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 44 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+        "subtitle": "OpenAPI 3.1.0 · 47 Live Routes · Try-It Console · Light/Dark SVG Cards",
+        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 47 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
         "href": "api-docs.html",
         "tags": ["api", "openapi", "swagger", "explorer", "endpoints", "profile-card", "svg", "embed"],
+    },
+    # New v7 Distributed Training, Agent Memory & FinOps Labs (3)
+    {
+        "id": "cluster-lab",
+        "title": "3D Distributed Training & Cluster Goodput Simulator",
+        "subtitle": "DP/TP/PP/EP · FSDP/ZeRO-3 · 64..4,096 GPUs · MFU & Goodput",
+        "summary": "Deterministic 3D parallelism and GPU cluster failure-recovery simulator modeling 70B/405B dense and MoE training across H100 SXM and B200 fleets with NVLink/InfiniBand bandwidth, checkpoint cadence, MTBF, MFU, effective goodput, and run cost.",
+        "href": "cluster-lab.html",
+        "tags": ["cluster", "distributed", "training", "fsdp", "zero3", "mfu", "goodput", "h100", "b200", "nvlink", "mtbf"],
+    },
+    {
+        "id": "memory-lab",
+        "title": "Long-Horizon Agent Memory & Context-Compaction Lab",
+        "subtitle": "50-Turn Benchmark · 4 Architectures · Needle Recall & Prefix Cache",
+        "summary": "Deterministic 50-turn multi-session agent memory benchmark comparing Raw Append, Sliding Window, Rolling Summary, and Hierarchical Episodic+Semantic Compaction across Early/Mid/Late needle recall, context drift, prefix cache hit rate, and token cost.",
+        "href": "memory-lab.html",
+        "tags": ["memory", "agent", "compaction", "context", "recall", "lost-in-the-middle", "prefix-cache", "drift"],
+    },
+    {
+        "id": "finops-lab",
+        "title": "Enterprise AI FinOps, API-vs-GPU Break-Even & Carbon Ledger",
+        "subtitle": "12-Month Forecast · API vs GPU vs Hybrid · Gross Margin & gCO2e",
+        "summary": "Deterministic 12-month enterprise AI FinOps and energy/carbon forecaster comparing API, Reserved Self-Hosted GPU, and Hybrid Model-Cascading across 4 workloads and US/EU grids with break-even QPS, gross-margin impact, semantic-cache savings, and kWh/gCO2e.",
+        "href": "finops-lab.html",
+        "tags": ["finops", "cost", "break-even", "gpu", "hybrid", "carbon", "energy", "margin", "cache", "cascading"],
     },
 )
 

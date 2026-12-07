@@ -1,0 +1,936 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "long-horizon-agent-memory-compaction-lab",
+  "architectures_total": 4,
+  "horizon_turns": 50,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "architecture": {
+      "id": "hierarchical_compaction",
+      "name": "Hierarchical Episodic+Semantic",
+      "tier_model": "three_tier_append_only",
+      "description": "Separates an append-only semantic fact ledger, immutable episodic session summaries, and an active working window to preserve Early/Mid/Late recall, KV cache hits, and low cost."
+    },
+    "config": {
+      "architecture": "hierarchical_compaction",
+      "total_turns": 50,
+      "sessions": 5,
+      "tokens_per_turn": 450,
+      "max_context_tokens": 16000,
+      "window_turns": 16,
+      "compaction_interval": 10,
+      "planted_facts": 12,
+      "output_tokens_per_turn": 180,
+      "input_price_per_1m_usd": 3.0,
+      "cached_input_discount": 0.75,
+      "output_price_per_1m_usd": 15.0,
+      "semantic_pinning": true,
+      "prefix_cache_enabled": true
+    },
+    "recall": {
+      "early": 0.8974,
+      "mid": 0.9199,
+      "late": 0.9424,
+      "overall": 0.9199,
+      "meets_mid_target": true,
+      "curve_points": [
+        {
+          "position_pct": 10,
+          "bucket": "Early",
+          "recall": 0.8899
+        },
+        {
+          "position_pct": 30,
+          "bucket": "Early-Mid",
+          "recall": 0.9049
+        },
+        {
+          "position_pct": 50,
+          "bucket": "Mid",
+          "recall": 0.9199
+        },
+        {
+          "position_pct": 70,
+          "bucket": "Mid-Late",
+          "recall": 0.9349
+        },
+        {
+          "position_pct": 90,
+          "bucket": "Late",
+          "recall": 0.9499
+        }
+      ]
+    },
+    "memory_health": {
+      "context_drift": 0.0585,
+      "drift_within_target": true,
+      "prefix_cache_hit_rate": 0.8859,
+      "cache_within_target": true,
+      "peak_prompt_tokens": 8040,
+      "final_prompt_tokens": 8040,
+      "context_overflow_turns": 0,
+      "compaction_events": 4
+    },
+    "cost": {
+      "total_input_tokens": 247100,
+      "total_cached_tokens": 202260,
+      "total_output_tokens": 11680,
+      "compaction_overhead_tokens": 21480,
+      "total_cost_usd": 0.4614,
+      "cost_per_turn_usd": 0.0092,
+      "cache_savings_usd": 0.4551,
+      "recall_per_dollar": 1.99
+    },
+    "turn_series": [
+      {
+        "turn": 1,
+        "prompt_tokens": 1085,
+        "cached_tokens": 0,
+        "cumulative_cost_usd": 0.006,
+        "cumulative_tokens": 1265
+      },
+      {
+        "turn": 2,
+        "prompt_tokens": 1535,
+        "cached_tokens": 1085,
+        "cumulative_cost_usd": 0.0108,
+        "cumulative_tokens": 2980
+      },
+      {
+        "turn": 3,
+        "prompt_tokens": 1985,
+        "cached_tokens": 1535,
+        "cumulative_cost_usd": 0.016,
+        "cumulative_tokens": 5145
+      },
+      {
+        "turn": 4,
+        "prompt_tokens": 2435,
+        "cached_tokens": 1985,
+        "cumulative_cost_usd": 0.0216,
+        "cumulative_tokens": 7760
+      },
+      {
+        "turn": 5,
+        "prompt_tokens": 2920,
+        "cached_tokens": 2435,
+        "cumulative_cost_usd": 0.0275,
+        "cumulative_tokens": 10860
+      },
+      {
+        "turn": 6,
+        "prompt_tokens": 3370,
+        "cached_tokens": 2920,
+        "cumulative_cost_usd": 0.0338,
+        "cumulative_tokens": 14410
+      },
+      {
+        "turn": 7,
+        "prompt_tokens": 3820,
+        "cached_tokens": 3370,
+        "cumulative_cost_usd": 0.0404,
+        "cumulative_tokens": 18410
+      },
+      {
+        "turn": 8,
+        "prompt_tokens": 4270,
+        "cached_tokens": 3820,
+        "cumulative_cost_usd": 0.0473,
+        "cumulative_tokens": 22860
+      },
+      {
+        "turn": 9,
+        "prompt_tokens": 4755,
+        "cached_tokens": 4270,
+        "cumulative_cost_usd": 0.0546,
+        "cumulative_tokens": 27795
+      },
+      {
+        "turn": 10,
+        "prompt_tokens": 5205,
+        "cached_tokens": 4755,
+        "cumulative_cost_usd": 0.0622,
+        "cumulative_tokens": 33180
+      },
+      {
+        "turn": 11,
+        "prompt_tokens": 1785,
+        "cached_tokens": 705,
+        "cumulative_cost_usd": 0.0929,
+        "cumulative_tokens": 40515
+      },
+      {
+        "turn": 12,
+        "prompt_tokens": 2235,
+        "cached_tokens": 1785,
+        "cumulative_cost_usd": 0.0983,
+        "cumulative_tokens": 42930
+      },
+      {
+        "turn": 13,
+        "prompt_tokens": 2720,
+        "cached_tokens": 2235,
+        "cumulative_cost_usd": 0.1041,
+        "cumulative_tokens": 45830
+      },
+      {
+        "turn": 14,
+        "prompt_tokens": 3170,
+        "cached_tokens": 2720,
+        "cumulative_cost_usd": 0.1102,
+        "cumulative_tokens": 49180
+      },
+      {
+        "turn": 15,
+        "prompt_tokens": 3620,
+        "cached_tokens": 3170,
+        "cumulative_cost_usd": 0.1166,
+        "cumulative_tokens": 52980
+      },
+      {
+        "turn": 16,
+        "prompt_tokens": 4070,
+        "cached_tokens": 3620,
+        "cumulative_cost_usd": 0.1234,
+        "cumulative_tokens": 57230
+      },
+      {
+        "turn": 17,
+        "prompt_tokens": 4555,
+        "cached_tokens": 4070,
+        "cumulative_cost_usd": 0.1306,
+        "cumulative_tokens": 61965
+      },
+      {
+        "turn": 18,
+        "prompt_tokens": 5005,
+        "cached_tokens": 4555,
+        "cumulative_cost_usd": 0.138,
+        "cumulative_tokens": 67150
+      },
+      {
+        "turn": 19,
+        "prompt_tokens": 5455,
+        "cached_tokens": 5005,
+        "cumulative_cost_usd": 0.1458,
+        "cumulative_tokens": 72785
+      },
+      {
+        "turn": 20,
+        "prompt_tokens": 5905,
+        "cached_tokens": 5455,
+        "cumulative_cost_usd": 0.154,
+        "cumulative_tokens": 78870
+      },
+      {
+        "turn": 21,
+        "prompt_tokens": 2520,
+        "cached_tokens": 1405,
+        "cumulative_cost_usd": 0.1852,
+        "cumulative_tokens": 86940
+      },
+      {
+        "turn": 22,
+        "prompt_tokens": 2970,
+        "cached_tokens": 2520,
+        "cumulative_cost_usd": 0.1912,
+        "cumulative_tokens": 90090
+      },
+      {
+        "turn": 23,
+        "prompt_tokens": 3420,
+        "cached_tokens": 2970,
+        "cumulative_cost_usd": 0.1975,
+        "cumulative_tokens": 93690
+      },
+      {
+        "turn": 24,
+        "prompt_tokens": 3870,
+        "cached_tokens": 3420,
+        "cumulative_cost_usd": 0.2041,
+        "cumulative_tokens": 97740
+      },
+      {
+        "turn": 25,
+        "prompt_tokens": 4320,
+        "cached_tokens": 3870,
+        "cumulative_cost_usd": 0.211,
+        "cumulative_tokens": 102240
+      },
+      {
+        "turn": 26,
+        "prompt_tokens": 4805,
+        "cached_tokens": 4320,
+        "cumulative_cost_usd": 0.2184,
+        "cumulative_tokens": 107225
+      },
+      {
+        "turn": 27,
+        "prompt_tokens": 5255,
+        "cached_tokens": 4805,
+        "cumulative_cost_usd": 0.2261,
+        "cumulative_tokens": 112660
+      },
+      {
+        "turn": 28,
+        "prompt_tokens": 5705,
+        "cached_tokens": 5255,
+        "cumulative_cost_usd": 0.2341,
+        "cumulative_tokens": 118545
+      },
+      {
+        "turn": 29,
+        "prompt_tokens": 6155,
+        "cached_tokens": 5705,
+        "cumulative_cost_usd": 0.2424,
+        "cumulative_tokens": 124880
+      },
+      {
+        "turn": 30,
+        "prompt_tokens": 6640,
+        "cached_tokens": 6155,
+        "cumulative_cost_usd": 0.2512,
+        "cumulative_tokens": 131700
+      },
+      {
+        "turn": 31,
+        "prompt_tokens": 3220,
+        "cached_tokens": 2140,
+        "cumulative_cost_usd": 0.2829,
+        "cumulative_tokens": 140470
+      },
+      {
+        "turn": 32,
+        "prompt_tokens": 3670,
+        "cached_tokens": 3220,
+        "cumulative_cost_usd": 0.2893,
+        "cumulative_tokens": 144320
+      },
+      {
+        "turn": 33,
+        "prompt_tokens": 4120,
+        "cached_tokens": 3670,
+        "cumulative_cost_usd": 0.2961,
+        "cumulative_tokens": 148620
+      },
+      {
+        "turn": 34,
+        "prompt_tokens": 4605,
+        "cached_tokens": 4120,
+        "cumulative_cost_usd": 0.3034,
+        "cumulative_tokens": 153405
+      },
+      {
+        "turn": 35,
+        "prompt_tokens": 5055,
+        "cached_tokens": 4605,
+        "cumulative_cost_usd": 0.3109,
+        "cumulative_tokens": 158640
+      },
+      {
+        "turn": 36,
+        "prompt_tokens": 5505,
+        "cached_tokens": 5055,
+        "cumulative_cost_usd": 0.3187,
+        "cumulative_tokens": 164325
+      },
+      {
+        "turn": 37,
+        "prompt_tokens": 5955,
+        "cached_tokens": 5505,
+        "cumulative_cost_usd": 0.3269,
+        "cumulative_tokens": 170460
+      },
+      {
+        "turn": 38,
+        "prompt_tokens": 6440,
+        "cached_tokens": 5955,
+        "cumulative_cost_usd": 0.3355,
+        "cumulative_tokens": 177080
+      },
+      {
+        "turn": 39,
+        "prompt_tokens": 6890,
+        "cached_tokens": 6440,
+        "cumulative_cost_usd": 0.3444,
+        "cumulative_tokens": 184150
+      },
+      {
+        "turn": 40,
+        "prompt_tokens": 7340,
+        "cached_tokens": 6890,
+        "cumulative_cost_usd": 0.3536,
+        "cumulative_tokens": 191670
+      },
+      {
+        "turn": 41,
+        "prompt_tokens": 3920,
+        "cached_tokens": 2840,
+        "cumulative_cost_usd": 0.3858,
+        "cumulative_tokens": 201140
+      },
+      {
+        "turn": 42,
+        "prompt_tokens": 4405,
+        "cached_tokens": 3920,
+        "cumulative_cost_usd": 0.3929,
+        "cumulative_tokens": 205725
+      },
+      {
+        "turn": 43,
+        "prompt_tokens": 4855,
+        "cached_tokens": 4405,
+        "cumulative_cost_usd": 0.4003,
+        "cumulative_tokens": 210760
+      },
+      {
+        "turn": 44,
+        "prompt_tokens": 5305,
+        "cached_tokens": 4855,
+        "cumulative_cost_usd": 0.408,
+        "cumulative_tokens": 216245
+      },
+      {
+        "turn": 45,
+        "prompt_tokens": 5755,
+        "cached_tokens": 5305,
+        "cumulative_cost_usd": 0.416,
+        "cumulative_tokens": 222180
+      },
+      {
+        "turn": 46,
+        "prompt_tokens": 6240,
+        "cached_tokens": 5755,
+        "cumulative_cost_usd": 0.4245,
+        "cumulative_tokens": 228600
+      },
+      {
+        "turn": 47,
+        "prompt_tokens": 6690,
+        "cached_tokens": 6240,
+        "cumulative_cost_usd": 0.4332,
+        "cumulative_tokens": 235470
+      },
+      {
+        "turn": 48,
+        "prompt_tokens": 7140,
+        "cached_tokens": 6690,
+        "cumulative_cost_usd": 0.4423,
+        "cumulative_tokens": 242790
+      },
+      {
+        "turn": 49,
+        "prompt_tokens": 7590,
+        "cached_tokens": 7140,
+        "cumulative_cost_usd": 0.4517,
+        "cumulative_tokens": 250560
+      },
+      {
+        "turn": 50,
+        "prompt_tokens": 8040,
+        "cached_tokens": 7590,
+        "cumulative_cost_usd": 0.4614,
+        "cumulative_tokens": 258780
+      }
+    ],
+    "comparison": [
+      {
+        "architecture": "raw_append",
+        "name": "Raw Append",
+        "early_recall": 0.05,
+        "mid_recall": 0.5553,
+        "late_recall": 0.5847,
+        "overall_recall": 0.3967,
+        "curve_points": [
+          {
+            "position_pct": 10,
+            "bucket": "Early",
+            "recall": 0.05
+          },
+          {
+            "position_pct": 30,
+            "bucket": "Early-Mid",
+            "recall": 0.05
+          },
+          {
+            "position_pct": 50,
+            "bucket": "Mid",
+            "recall": 0.5207
+          },
+          {
+            "position_pct": 70,
+            "bucket": "Mid-Late",
+            "recall": 0.4169
+          },
+          {
+            "position_pct": 90,
+            "bucket": "Late",
+            "recall": 0.6591
+          }
+        ],
+        "context_drift": 0.4946,
+        "prefix_cache_hit_rate": 0.518,
+        "total_cost_usd": 1.1333,
+        "recall_per_dollar": 0.35,
+        "final_prompt_tokens": 16000,
+        "cumulative_cost_series": [
+          0.0059,
+          0.0107,
+          0.0159,
+          0.0214,
+          0.0272,
+          0.0334,
+          0.0399,
+          0.0468,
+          0.054,
+          0.0615,
+          0.0694,
+          0.0776,
+          0.0862,
+          0.0951,
+          0.1043,
+          0.1138,
+          0.1237,
+          0.134,
+          0.1446,
+          0.1555,
+          0.1667,
+          0.1783,
+          0.1902,
+          0.2025,
+          0.2151,
+          0.228,
+          0.2413,
+          0.2549,
+          0.2689,
+          0.2832,
+          0.2978,
+          0.3128,
+          0.3281,
+          0.3437,
+          0.393,
+          0.4424,
+          0.4917,
+          0.5411,
+          0.5904,
+          0.6398,
+          0.6891,
+          0.7385,
+          0.7878,
+          0.8372,
+          0.8865,
+          0.9359,
+          0.9852,
+          1.0346,
+          1.0839,
+          1.1333
+        ]
+      },
+      {
+        "architecture": "sliding_window",
+        "name": "Sliding Window",
+        "early_recall": 0.04,
+        "mid_recall": 0.04,
+        "late_recall": 0.905,
+        "overall_recall": 0.3283,
+        "curve_points": [
+          {
+            "position_pct": 10,
+            "bucket": "Early",
+            "recall": 0.04
+          },
+          {
+            "position_pct": 30,
+            "bucket": "Early-Mid",
+            "recall": 0.04
+          },
+          {
+            "position_pct": 50,
+            "bucket": "Mid",
+            "recall": 0.04
+          },
+          {
+            "position_pct": 70,
+            "bucket": "Mid-Late",
+            "recall": 0.9412
+          },
+          {
+            "position_pct": 90,
+            "bucket": "Late",
+            "recall": 0.8912
+          }
+        ],
+        "context_drift": 0.6359,
+        "prefix_cache_hit_rate": 0.2482,
+        "total_cost_usd": 0.9554,
+        "recall_per_dollar": 0.34,
+        "final_prompt_tokens": 7800,
+        "cumulative_cost_series": [
+          0.0059,
+          0.0107,
+          0.0159,
+          0.0214,
+          0.0272,
+          0.0334,
+          0.0399,
+          0.0468,
+          0.054,
+          0.0615,
+          0.0694,
+          0.0776,
+          0.0862,
+          0.0951,
+          0.1043,
+          0.1138,
+          0.1386,
+          0.1633,
+          0.1881,
+          0.2128,
+          0.2376,
+          0.2623,
+          0.2871,
+          0.3118,
+          0.3366,
+          0.3613,
+          0.3861,
+          0.4108,
+          0.4356,
+          0.4603,
+          0.4851,
+          0.5098,
+          0.5346,
+          0.5594,
+          0.5841,
+          0.6089,
+          0.6336,
+          0.6584,
+          0.6831,
+          0.7079,
+          0.7326,
+          0.7574,
+          0.7821,
+          0.8069,
+          0.8316,
+          0.8564,
+          0.8811,
+          0.9059,
+          0.9306,
+          0.9554
+        ]
+      },
+      {
+        "architecture": "rolling_summary",
+        "name": "Rolling Summary",
+        "early_recall": 0.3801,
+        "mid_recall": 0.5561,
+        "late_recall": 0.816,
+        "overall_recall": 0.5841,
+        "curve_points": [
+          {
+            "position_pct": 10,
+            "bucket": "Early",
+            "recall": 0.3331
+          },
+          {
+            "position_pct": 30,
+            "bucket": "Early-Mid",
+            "recall": 0.4271
+          },
+          {
+            "position_pct": 50,
+            "bucket": "Mid",
+            "recall": 0.5476
+          },
+          {
+            "position_pct": 70,
+            "bucket": "Mid-Late",
+            "recall": 0.702
+          },
+          {
+            "position_pct": 90,
+            "bucket": "Late",
+            "recall": 0.93
+          }
+        ],
+        "context_drift": 0.4108,
+        "prefix_cache_hit_rate": 0.8671,
+        "total_cost_usd": 0.536,
+        "recall_per_dollar": 1.09,
+        "final_prompt_tokens": 8340,
+        "cumulative_cost_series": [
+          0.0059,
+          0.0107,
+          0.0159,
+          0.0214,
+          0.0272,
+          0.0334,
+          0.0399,
+          0.0468,
+          0.054,
+          0.0615,
+          0.0917,
+          0.0971,
+          0.1029,
+          0.109,
+          0.1155,
+          0.1223,
+          0.1294,
+          0.1369,
+          0.1447,
+          0.1528,
+          0.1957,
+          0.2018,
+          0.2081,
+          0.2149,
+          0.2219,
+          0.2293,
+          0.2371,
+          0.2452,
+          0.2536,
+          0.2623,
+          0.318,
+          0.3246,
+          0.3316,
+          0.3389,
+          0.3466,
+          0.3546,
+          0.363,
+          0.3717,
+          0.3807,
+          0.39,
+          0.4584,
+          0.4657,
+          0.4733,
+          0.4813,
+          0.4895,
+          0.4982,
+          0.5071,
+          0.5164,
+          0.526,
+          0.536
+        ]
+      },
+      {
+        "architecture": "hierarchical_compaction",
+        "name": "Hierarchical Episodic+Semantic",
+        "early_recall": 0.8974,
+        "mid_recall": 0.9199,
+        "late_recall": 0.9424,
+        "overall_recall": 0.9199,
+        "curve_points": [
+          {
+            "position_pct": 10,
+            "bucket": "Early",
+            "recall": 0.8899
+          },
+          {
+            "position_pct": 30,
+            "bucket": "Early-Mid",
+            "recall": 0.9049
+          },
+          {
+            "position_pct": 50,
+            "bucket": "Mid",
+            "recall": 0.9199
+          },
+          {
+            "position_pct": 70,
+            "bucket": "Mid-Late",
+            "recall": 0.9349
+          },
+          {
+            "position_pct": 90,
+            "bucket": "Late",
+            "recall": 0.9499
+          }
+        ],
+        "context_drift": 0.0585,
+        "prefix_cache_hit_rate": 0.8859,
+        "total_cost_usd": 0.4614,
+        "recall_per_dollar": 1.99,
+        "final_prompt_tokens": 8040,
+        "cumulative_cost_series": [
+          0.006,
+          0.0108,
+          0.016,
+          0.0216,
+          0.0275,
+          0.0338,
+          0.0404,
+          0.0473,
+          0.0546,
+          0.0622,
+          0.0929,
+          0.0983,
+          0.1041,
+          0.1102,
+          0.1166,
+          0.1234,
+          0.1306,
+          0.138,
+          0.1458,
+          0.154,
+          0.1852,
+          0.1912,
+          0.1975,
+          0.2041,
+          0.211,
+          0.2184,
+          0.2261,
+          0.2341,
+          0.2424,
+          0.2512,
+          0.2829,
+          0.2893,
+          0.2961,
+          0.3034,
+          0.3109,
+          0.3187,
+          0.3269,
+          0.3355,
+          0.3444,
+          0.3536,
+          0.3858,
+          0.3929,
+          0.4003,
+          0.408,
+          0.416,
+          0.4245,
+          0.4332,
+          0.4423,
+          0.4517,
+          0.4614
+        ]
+      }
+    ],
+    "targets": {
+      "min_mid_recall": 0.8,
+      "max_context_drift": 0.15,
+      "min_cache_hit_rate": 0.65
+    },
+    "mode": "live_python_simulator"
+  },
+  "architecture_benchmarks": [
+    {
+      "architecture": "raw_append",
+      "name": "Raw Append",
+      "tier_model": "single_flat_transcript",
+      "early_recall": 0.05,
+      "mid_recall": 0.5553,
+      "late_recall": 0.5847,
+      "overall_recall": 0.3967,
+      "meets_mid_target": false,
+      "context_drift": 0.4946,
+      "drift_within_target": false,
+      "prefix_cache_hit_rate": 0.518,
+      "cache_within_target": false,
+      "peak_prompt_tokens": 16000,
+      "total_cost_usd": 1.1333,
+      "recall_per_dollar": 0.35
+    },
+    {
+      "architecture": "sliding_window",
+      "name": "Sliding Window",
+      "tier_model": "fifo_turn_buffer",
+      "early_recall": 0.04,
+      "mid_recall": 0.04,
+      "late_recall": 0.905,
+      "overall_recall": 0.3283,
+      "meets_mid_target": false,
+      "context_drift": 0.6359,
+      "drift_within_target": false,
+      "prefix_cache_hit_rate": 0.2482,
+      "cache_within_target": false,
+      "peak_prompt_tokens": 7800,
+      "total_cost_usd": 0.9554,
+      "recall_per_dollar": 0.34
+    },
+    {
+      "architecture": "rolling_summary",
+      "name": "Rolling Summary",
+      "tier_model": "iterative_resummarization",
+      "early_recall": 0.3801,
+      "mid_recall": 0.5561,
+      "late_recall": 0.816,
+      "overall_recall": 0.5841,
+      "meets_mid_target": false,
+      "context_drift": 0.4108,
+      "drift_within_target": false,
+      "prefix_cache_hit_rate": 0.8671,
+      "cache_within_target": true,
+      "peak_prompt_tokens": 8340,
+      "total_cost_usd": 0.536,
+      "recall_per_dollar": 1.09
+    },
+    {
+      "architecture": "hierarchical_compaction",
+      "name": "Hierarchical Episodic+Semantic",
+      "tier_model": "three_tier_append_only",
+      "early_recall": 0.8974,
+      "mid_recall": 0.9199,
+      "late_recall": 0.9424,
+      "overall_recall": 0.9199,
+      "meets_mid_target": true,
+      "context_drift": 0.0585,
+      "drift_within_target": true,
+      "prefix_cache_hit_rate": 0.8859,
+      "cache_within_target": true,
+      "peak_prompt_tokens": 8040,
+      "total_cost_usd": 0.4614,
+      "recall_per_dollar": 1.99
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "four_architectures_simulated",
+      "passed": true,
+      "detail": "4/4 memory architectures simulated across 50 turns"
+    },
+    {
+      "id": "INV-02",
+      "name": "hierarchical_beats_baselines_on_mid_recall",
+      "passed": true,
+      "detail": "mid recall hier=0.92 > rolling=0.56, raw=0.56, sliding=0.04"
+    },
+    {
+      "id": "INV-03",
+      "name": "hierarchical_beats_raw_append_on_cost_efficiency",
+      "passed": true,
+      "detail": "50-turn cost hier=$0.4614 vs raw=$1.1333, rolling=$0.5360, sliding=$0.9554"
+    },
+    {
+      "id": "INV-04",
+      "name": "sliding_window_forgets_early_and_mid_facts",
+      "passed": true,
+      "detail": "sliding early=0.04, mid=0.04, late=0.91"
+    },
+    {
+      "id": "INV-05",
+      "name": "raw_append_exhibits_lost_in_the_middle_valley",
+      "passed": true,
+      "detail": "raw_append(32k) early=0.65 > mid=0.46 < late=0.68"
+    },
+    {
+      "id": "INV-06",
+      "name": "hierarchical_minimizes_context_drift",
+      "passed": true,
+      "detail": "drift hier=0.059 < rolling=0.411, raw=0.495, sliding=0.636"
+    },
+    {
+      "id": "INV-07",
+      "name": "prefix_cache_reduces_cost_and_hierarchical_maximizes_hit_rate",
+      "passed": true,
+      "detail": "cache hit hier=0.89 vs sliding=0.25; cost cached=$0.4614 vs uncached=$0.9165"
+    },
+    {
+      "id": "INV-08",
+      "name": "semantic_pinning_improves_hierarchical_recall_and_drift",
+      "passed": true,
+      "detail": "pinned recall=0.920 (drift=0.059) vs unpinned recall=0.680 (drift=0.309)"
+    }
+  ],
+  "receipt_sha256": "f198d86644b18cdea20c6a0d80bc0a13def48c216b4c815927433ded14f07f6e"
+}

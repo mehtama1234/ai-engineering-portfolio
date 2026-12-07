@@ -102,6 +102,9 @@ def run_browser_checks() -> tuple[list[str], dict]:
         "command-center.html",
         "certification.html",
         "api-docs.html",
+        "cluster-lab.html",
+        "memory-lab.html",
+        "finops-lab.html",
         "posttrain-lab.html",
         "rag-lab.html",
         "voice-lab.html",
@@ -168,7 +171,12 @@ def run_browser_checks() -> tuple[list[str], dict]:
                     context = browser.new_context(viewport={"width": w, "height": h})
                     page = context.new_page()
                     _attach(page)
-                    for fname in pages:
+                    for idx, fname in enumerate(pages):
+                        if idx > 0 and idx % 10 == 0:
+                            context.close()
+                            context = browser.new_context(viewport={"width": w, "height": h})
+                            page = context.new_page()
+                            _attach(page)
                         url = f"http://127.0.0.1:{port}/{fname}"
                         for attempt in range(3):
                             try:
@@ -177,7 +185,18 @@ def run_browser_checks() -> tuple[list[str], dict]:
                             except Exception:
                                 if attempt == 2:
                                     raise
-                                context.close()
+                                try:
+                                    context.close()
+                                except Exception:
+                                    pass
+                                try:
+                                    browser.close()
+                                except Exception:
+                                    pass
+                                browser = p.chromium.launch(
+                                    headless=True,
+                                    args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
+                                )
                                 context = browser.new_context(viewport={"width": w, "height": h})
                                 page = context.new_page()
                                 _attach(page)

@@ -407,7 +407,7 @@ def _build_components_schemas() -> dict[str, Any]:
 
 
 def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
-    """Structured OpenAPI 3.1 operation definitions for all 44 platform routes."""
+    """Structured OpenAPI 3.1 operation definitions for all 47 platform routes."""
     return {
         # ------------------------------------------------------------------
         # Workbench GET routes (13 existing + 3 Wave 2)
@@ -431,6 +431,9 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                             "/api/cert/exam",
                             "/api/cert/grade",
                             "/api/openapi.json",
+                            "/api/cluster-lab/simulate",
+                            "/api/memory-lab/simulate",
+                            "/api/finops/forecast",
                         ],
                     },
                 )

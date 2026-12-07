@@ -1,11 +1,11 @@
 """Live Telemetry Command Center — Cryptographic Verification & Aggregation Engine.
 
-Aggregates and cryptographically verifies all 15 live signed receipts across the
-Sense-to-Silicon platform (13 canonical ``receipt_sha256`` receipts plus
+Aggregates and cryptographically verifies all 18 live signed receipts across the
+Sense-to-Silicon platform (16 canonical ``receipt_sha256`` receipts plus
 ``PROOF_PASSPORT.json`` and ``reports/COMPLIANCE_PACK.json`` Merkle-rooted
 attestations). Recomputes SHA-256 digests and Merkle roots directly from the
 files on disk, detects tampering on any byte or field mutation, computes an
-aggregate 15-leaf Merkle root, and signs ``experiments/results/command_center_snapshot.json``
+aggregate 18-leaf Merkle root, and signs ``experiments/results/command_center_snapshot.json``
 with canonical ``receipt_sha256``.
 
 Python 3.10+ stdlib only (zero external runtime dependencies).
@@ -34,12 +34,12 @@ STACK_LAYERS: tuple[dict[str, str], ...] = (
     {
         "id": "silicon_serving",
         "name": "Silicon & Serving",
-        "subtitle": "Roofline physics, post-training alignment, and real-time voice latency",
+        "subtitle": "Roofline physics, 3D cluster goodput, post-training alignment, and real-time voice latency",
     },
     {
         "id": "retrieval_agents",
         "name": "Retrieval & Agents",
-        "subtitle": "Hybrid RAG diagnostics, multi-agent DAG replay, and system design",
+        "subtitle": "Hybrid RAG diagnostics, long-horizon agent memory, multi-agent DAG replay, and system design",
     },
     {
         "id": "control_plane",
@@ -54,7 +54,7 @@ STACK_LAYERS: tuple[dict[str, str], ...] = (
     {
         "id": "governance_proof",
         "name": "Governance & Proof",
-        "subtitle": "Compliance controls, skill passport, and hiring evidence packs",
+        "subtitle": "Compliance controls, FinOps & carbon ledger, skill passport, and hiring evidence packs",
     },
 )
 
@@ -67,6 +67,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "silicon_serving",
         "scheme": "receipt_sha256",
         "page_href": "roofline.html",
+    },
+    {
+        "id": "cluster_lab_receipt",
+        "title": "3D Cluster Goodput Lab",
+        "rel_path": "experiments/results/cluster_lab_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "receipt_sha256",
+        "page_href": "cluster-lab.html",
     },
     {
         "id": "posttrain_receipt",
@@ -92,6 +100,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "retrieval_agents",
         "scheme": "receipt_sha256",
         "page_href": "rag-lab.html",
+    },
+    {
+        "id": "memory_lab_receipt",
+        "title": "Agent Memory Compaction Lab",
+        "rel_path": "experiments/results/memory_lab_receipt.json",
+        "layer": "retrieval_agents",
+        "scheme": "receipt_sha256",
+        "page_href": "memory-lab.html",
     },
     {
         "id": "agent_debugger_receipt",
@@ -167,6 +183,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "governance_proof",
         "scheme": "compliance_pack",
         "page_href": "compliance.html",
+    },
+    {
+        "id": "finops_receipt",
+        "title": "Enterprise FinOps & Carbon",
+        "rel_path": "experiments/results/finops_receipt.json",
+        "layer": "governance_proof",
+        "scheme": "receipt_sha256",
+        "page_href": "finops-lab.html",
     },
     {
         "id": "proof_passport",
@@ -269,7 +293,15 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         passed = bool(data.get("all_verified")) and wf_tot > 0 and wf_ok == wf_tot
         return passed, f"{wf_ok}/{wf_tot} DAGs · {ckpts} checkpoints", wf_ok, wf_tot
 
-    if receipt_id in ("roofline_receipt", "posttrain_receipt", "rag_lab_receipt", "voice_lab_receipt"):
+    if receipt_id in (
+        "roofline_receipt",
+        "posttrain_receipt",
+        "rag_lab_receipt",
+        "voice_lab_receipt",
+        "cluster_lab_receipt",
+        "memory_lab_receipt",
+        "finops_receipt",
+    ):
         inv_ok = int(data.get("invariants_passed", 0))
         inv_tot = int(data.get("invariants_total", 0))
         passed = bool(data.get("all_verified")) and inv_tot > 0 and inv_ok == inv_tot
@@ -428,7 +460,7 @@ def verify_single_receipt(spec: dict[str, str], root: Path | None = None) -> dic
 
 
 def build_command_center_snapshot(root: Path | None = None) -> dict[str, Any]:
-    """Verify all 15 receipts on disk and build a signed, Merkle-rooted snapshot."""
+    """Verify all 18 receipts on disk and build a signed, Merkle-rooted snapshot."""
     base = Path(root) if root is not None else REPO_ROOT
     receipts = [verify_single_receipt(spec, root=base) for spec in RECEIPT_REGISTRY]
 

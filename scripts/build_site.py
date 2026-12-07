@@ -22,9 +22,12 @@ if str(REPO_ROOT / "src") not in sys.path:
 from ai_jobs.certification_exam import (
     load_or_run_receipt as load_or_run_certification_receipt,
 )
+from ai_jobs.cluster_lab import load_or_run_receipt as load_or_run_cluster_lab_receipt
 from ai_jobs.command_center import (
     load_or_build_snapshot as load_or_build_command_center_snapshot,
 )
+from ai_jobs.finops_lab import load_or_run_receipt as load_or_run_finops_receipt
+from ai_jobs.memory_lab import load_or_run_receipt as load_or_run_memory_lab_receipt
 from ai_jobs.openapi_gen import build_openapi_spec, write_openapi_and_cards
 from ai_jobs.posttrain_lab import load_or_run_receipt as load_or_run_posttrain_receipt
 from ai_jobs.rag_lab import load_or_run_receipt as load_or_run_rag_lab_receipt
@@ -39,16 +42,19 @@ from scripts.arena_page import build_arena_html
 from scripts.briefings_page import build_briefings_html
 from scripts.career_os_page import build_career_os_html
 from scripts.certification_page import build_certification_html
+from scripts.cluster_lab_page import build_cluster_lab_html
 from scripts.command_center_page import build_command_center_html
 from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
 from scripts.design_studio_page import build_design_studio_html
+from scripts.finops_lab_page import build_finops_lab_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
     build_passport_html,
     build_sandbox_html,
 )
 from scripts.lab_studio_page import build_lab_studio_html
+from scripts.memory_lab_page import build_memory_lab_html
 from scripts.posttrain_page import build_posttrain_html
 from scripts.product_pages import build_products_html
 from scripts.quickstart_page import build_quickstart_html
@@ -87,6 +93,9 @@ ROLLOUT_LEDGER = REPO_ROOT / "experiments/results/rollout_ledger.json"
 POSTTRAIN_RECEIPT = REPO_ROOT / "experiments/results/posttrain_receipt.json"
 RAG_LAB_RECEIPT = REPO_ROOT / "experiments/results/rag_lab_receipt.json"
 VOICE_LAB_RECEIPT = REPO_ROOT / "experiments/results/voice_lab_receipt.json"
+CLUSTER_LAB_RECEIPT = REPO_ROOT / "experiments/results/cluster_lab_receipt.json"
+MEMORY_LAB_RECEIPT = REPO_ROOT / "experiments/results/memory_lab_receipt.json"
+FINOPS_RECEIPT = REPO_ROOT / "experiments/results/finops_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
@@ -142,9 +151,12 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
             False,
             [
                 ("roofline.html", "Roofline", "roofline"),
+                ("cluster-lab.html", "Cluster Lab", "cluster-lab"),
                 ("posttrain-lab.html", "Post-Train", "posttrain-lab"),
                 ("rag-lab.html", "RAG Lab", "rag-lab"),
+                ("memory-lab.html", "Memory Lab", "memory-lab"),
                 ("voice-lab.html", "Voice Lab", "voice-lab"),
+                ("finops-lab.html", "FinOps Lab", "finops-lab"),
                 ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
                 ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
                 ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -827,6 +839,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     voice_lab_data = load_json(VOICE_LAB_RECEIPT, None) or load_or_run_voice_lab_receipt()
     (SITE_DIR / "voice-lab.html").write_text(
         build_voice_lab_html(page_shell, receipt=voice_lab_data),
+        encoding="utf-8",
+    )
+    cluster_lab_data = load_json(CLUSTER_LAB_RECEIPT, None) or load_or_run_cluster_lab_receipt()
+    (SITE_DIR / "cluster-lab.html").write_text(
+        build_cluster_lab_html(page_shell, receipt=cluster_lab_data),
+        encoding="utf-8",
+    )
+    memory_lab_data = load_json(MEMORY_LAB_RECEIPT, None) or load_or_run_memory_lab_receipt()
+    (SITE_DIR / "memory-lab.html").write_text(
+        build_memory_lab_html(page_shell, receipt=memory_lab_data),
+        encoding="utf-8",
+    )
+    finops_data = load_json(FINOPS_RECEIPT, None) or load_or_run_finops_receipt()
+    (SITE_DIR / "finops-lab.html").write_text(
+        build_finops_lab_html(page_shell, receipt=finops_data),
         encoding="utf-8",
     )
     command_center_data = load_json(COMMAND_CENTER_SNAPSHOT, None) or load_or_build_command_center_snapshot()

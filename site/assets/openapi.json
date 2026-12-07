@@ -76,7 +76,10 @@
                     "/api/command-center/snapshot",
                     "/api/cert/exam",
                     "/api/cert/grade",
-                    "/api/openapi.json"
+                    "/api/openapi.json",
+                    "/api/cluster-lab/simulate",
+                    "/api/memory-lab/simulate",
+                    "/api/finops/forecast"
                   ]
                 }
               }
@@ -3151,6 +3154,258 @@
                   "detail": "Unexpected backend error."
                 }
               }
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/cluster-lab/simulate": {
+      "post": {
+        "operationId": "post_api_cluster_lab_simulate",
+        "summary": "POST /api/cluster-lab/simulate",
+        "description": "Auto-discovered POST route on workbench server.",
+        "tags": [
+          "System"
+        ],
+        "x-server": "workbench",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "status": "ok",
+                  "path": "/api/cluster-lab/simulate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/memory-lab/simulate": {
+      "post": {
+        "operationId": "post_api_memory_lab_simulate",
+        "summary": "POST /api/memory-lab/simulate",
+        "description": "Auto-discovered POST route on workbench server.",
+        "tags": [
+          "System"
+        ],
+        "x-server": "workbench",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "status": "ok",
+                  "path": "/api/memory-lab/simulate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/finops/forecast": {
+      "post": {
+        "operationId": "post_api_finops_forecast",
+        "summary": "POST /api/finops/forecast",
+        "description": "Auto-discovered POST route on workbench server.",
+        "tags": [
+          "System"
+        ],
+        "x-server": "workbench",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "status": "ok",
+                  "path": "/api/finops/forecast"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "example": {}
             }
           }
         },

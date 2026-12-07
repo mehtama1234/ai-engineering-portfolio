@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "contract": "ai-portfolio.visual-snapshots.v1",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme": "light",
+  "full_page": false,
+  "snapshots": [
+    {
+      "slug": "index",
+      "page": "index.html",
+      "filename": "index.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 113507,
+      "sha256": "8cc20e181a244cdf94c81eaacf9cc4365c883ef98e7f316dc6c053287b09ee03",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    },
+    {
+      "slug": "command-center",
+      "page": "command-center.html",
+      "filename": "command-center.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 132444,
+      "sha256": "b4f25799b24bc451e4a1cf25fbec6ca7ad76652e45870c77308271381e166a07",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    },
+    {
+      "slug": "control-plane",
+      "page": "control-plane.html",
+      "filename": "control-plane.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 118302,
+      "sha256": "45e0938706998532f7bd395f4663c85fe0ef2fe665d46a1f6ad987a3a94b30ac",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    },
+    {
+      "slug": "roofline",
+      "page": "roofline.html",
+      "filename": "roofline.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 124237,
+      "sha256": "aa8f3243bc3850f2f681473dda85ffa7f0301c771264ec26abb51ce020a413d1",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    }
+  ],
+  "manifest_sha256": "a1a4ab0a544c7e63da45d97709a1e7f97ac8306fc01d65156892f76e66ef7f2e"
+}

@@ -1,0 +1,170 @@
+{
+  "all_verified": true,
+  "checksums_filename": "CHECKSUMS.txt",
+  "checksums_sha256": "870c62cb8fc5fd24d78d4000c8ac73dc8df96bd8a0c4da22a6791c5ad33b7f88",
+  "invariants": [
+    {
+      "detail": "Built 5/5 PEP 427 py3-none-any wheels.",
+      "id": "INV-01",
+      "name": "all_five_wheels_built",
+      "passed": true
+    },
+    {
+      "detail": "Root wheel declares ai-portfolio = ai_jobs.cli:main in entry_points.txt.",
+      "id": "INV-02",
+      "name": "root_wheel_exposes_ai_portfolio_cli",
+      "passed": true
+    },
+    {
+      "detail": "Packaged 4/4 drop-in integrations/* wheels.",
+      "id": "INV-03",
+      "name": "all_four_integrations_packaged",
+      "passed": true
+    },
+    {
+      "detail": "5/5 wheels passed PEP 427 RECORD SHA-256 and byte-size verification.",
+      "id": "INV-04",
+      "name": "pep427_record_hashes_verified",
+      "passed": true
+    },
+    {
+      "detail": "5/5 wheels imported cleanly under python3 -I isolated mode.",
+      "id": "INV-05",
+      "name": "isolated_python_import_smoke_passed",
+      "passed": true
+    },
+    {
+      "detail": "CHECKSUMS.txt contains 5 SHA-256 wheel digests.",
+      "id": "INV-06",
+      "name": "checksums_manifest_complete",
+      "passed": true
+    },
+    {
+      "detail": "All 5 wheels declare zero external runtime dependencies (Python 3.10+ stdlib only).",
+      "id": "INV-07",
+      "name": "zero_external_runtime_dependencies",
+      "passed": true
+    },
+    {
+      "detail": "Canonical timestamp-free receipt_sha256 computed over sorted JSON body.",
+      "id": "INV-08",
+      "name": "canonical_receipt_signature_ready",
+      "passed": true
+    }
+  ],
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "isolated_imports_passed": 5,
+  "packages_total": 5,
+  "python_requires": ">=3.10",
+  "receipt_sha256": "c4155804dea286efda2ed10919ee901a02d6c41c5da03fb9cefb63e5936b8e56",
+  "schema_version": "1.0.0",
+  "suite": "release-kit-wheel-builder",
+  "wheel_generator": "ai-engineering-portfolio-wheel-builder",
+  "wheels": [
+    {
+      "console_scripts": {
+        "ai-jobs": "ai_jobs.pipeline:main",
+        "ai-jobs-canonical": "ai_jobs.canonical_store:main",
+        "ai-jobs-cycle": "ai_jobs.cycle_runner:main",
+        "ai-jobs-live-agent-proof": "scripts.run_live_agent_proof:main",
+        "ai-jobs-live-inference-proof": "scripts.run_live_inference_proof:main",
+        "ai-jobs-suite": "ai_jobs.suite_cli:main",
+        "ai-jobs-tutorial-sources": "ai_jobs.tutorial_sources:main",
+        "ai-portfolio": "ai_jobs.cli:main"
+      },
+      "dependencies": [],
+      "dist_name": "ai_jobs_research",
+      "isolated_import_detail": "isolated python3 -I import succeeded",
+      "isolated_import_ok": true,
+      "member_count": 36,
+      "name": "ai-jobs-research",
+      "package_id": "root",
+      "pyproject": "pyproject.toml",
+      "record_errors": [],
+      "record_verified": true,
+      "sha256": "e428f0799d3aed42789754ceb17f3701f587136459bbebd373db4eb89f1f93cd",
+      "size_bytes": 263642,
+      "smoke_target": "ai_jobs.cli:main",
+      "version": "0.1.0",
+      "wheel_filename": "ai_jobs_research-0.1.0-py3-none-any.whl"
+    },
+    {
+      "console_scripts": {
+        "gatekeeper-action": "entrypoint:main"
+      },
+      "dependencies": [],
+      "dist_name": "gatekeeper_action",
+      "isolated_import_detail": "isolated python3 -I import succeeded",
+      "isolated_import_ok": true,
+      "member_count": 5,
+      "name": "gatekeeper-action",
+      "package_id": "gatekeeper-action",
+      "pyproject": "integrations/gatekeeper-action/pyproject.toml",
+      "record_errors": [],
+      "record_verified": true,
+      "sha256": "616c64612616bdf488a71eb296b2bfe835298b09285256ada72478dba39da86d",
+      "size_bytes": 2493,
+      "smoke_target": "entrypoint:main",
+      "version": "0.1.0",
+      "wheel_filename": "gatekeeper_action-0.1.0-py3-none-any.whl"
+    },
+    {
+      "console_scripts": {
+        "agentbox-mcp-sidecar": "sidecar:main"
+      },
+      "dependencies": [],
+      "dist_name": "agentbox_mcp_sidecar",
+      "isolated_import_detail": "isolated python3 -I import succeeded",
+      "isolated_import_ok": true,
+      "member_count": 5,
+      "name": "agentbox-mcp-sidecar",
+      "package_id": "agentbox-mcp-sidecar",
+      "pyproject": "integrations/agentbox-mcp-sidecar/pyproject.toml",
+      "record_errors": [],
+      "record_verified": true,
+      "sha256": "2f1a28aef980cf9e7c09af324a8cd745c144cea79399d265c7ffde691408f1cd",
+      "size_bytes": 2741,
+      "smoke_target": "sidecar:MCPSecuritySidecar",
+      "version": "0.1.0",
+      "wheel_filename": "agentbox_mcp_sidecar-0.1.0-py3-none-any.whl"
+    },
+    {
+      "console_scripts": {},
+      "dependencies": [],
+      "dist_name": "inferlens_proxy",
+      "isolated_import_detail": "isolated python3 -I import succeeded",
+      "isolated_import_ok": true,
+      "member_count": 4,
+      "name": "inferlens-proxy",
+      "package_id": "inferlens-proxy",
+      "pyproject": "integrations/inferlens-proxy/pyproject.toml",
+      "record_errors": [],
+      "record_verified": true,
+      "sha256": "8452f2aeb4c89d8aa9aa3661fb08517c2a85574085c476a6f30bfe52a6ecf99f",
+      "size_bytes": 2587,
+      "smoke_target": "proxy:InferLensRouterState",
+      "version": "0.1.0",
+      "wheel_filename": "inferlens_proxy-0.1.0-py3-none-any.whl"
+    },
+    {
+      "console_scripts": {},
+      "dependencies": [],
+      "dist_name": "trustplane_middleware",
+      "isolated_import_detail": "isolated python3 -I import succeeded",
+      "isolated_import_ok": true,
+      "member_count": 4,
+      "name": "trustplane-middleware",
+      "package_id": "trustplane-middleware",
+      "pyproject": "integrations/trustplane-middleware/pyproject.toml",
+      "record_errors": [],
+      "record_verified": true,
+      "sha256": "2965685adb637483f2fcad07abb90882e1a845cd9a4b9d47cd505877842754a7",
+      "size_bytes": 2848,
+      "smoke_target": "middleware:TrustPlaneWSGIMiddleware",
+      "version": "0.1.0",
+      "wheel_filename": "trustplane_middleware-0.1.0-py3-none-any.whl"
+    }
+  ],
+  "wheels_built": 5
+}

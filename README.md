@@ -1,37 +1,90 @@
-# AI Jobs · Sense to Silicon
+# AI Engineering Portfolio · Sense to Silicon
 
-An evidence-backed AI hiring intelligence, learning, and engineering portfolio platform turning **3,341 deduplicated AI job postings across 389 companies** into **50 standalone zero-dependency Python packages**, **9 flagship deployable products**, **10 plain-language lifecycle chapters**, **10 broken-system debugging labs**, and a **dual-mode interactive browser workbench & product hub**.
+An evidence-backed AI engineering, systems verification, and portfolio platform turning **3,341 deduplicated AI job postings across 389 companies** into **50 standalone zero-dependency Python packages**, **9 deployable products**, a **6-hop live control plane**, **18 cryptographically verified SHA-256 + Merkle receipts**, **10 lifecycle chapters**, and **10 broken-system debugging labs**.
 
-- **Live Editorial Site & Interactive Workbench:** `https://mehtama1234.github.io/ai-engineering-portfolio/`
-- **Unified 9-Product Showcase Hub:** `https://mehtama1234.github.io/ai-engineering-portfolio/products.html`
-- **Interactive 5-Tool Workbench:** `https://mehtama1234.github.io/ai-engineering-portfolio/workbench.html`
-- **System-Design Interview & Debugging Trainer:** `https://mehtama1234.github.io/ai-engineering-portfolio/interview.html`
-- **50-Company Longitudinal AI Hiring Pulse:** `https://mehtama1234.github.io/ai-engineering-portfolio/pulse.html`
+<p align="center">
+  <a href="https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="site/assets/profile-card-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="site/assets/profile-card-light.svg">
+      <img alt="Verified AI Engineering Portfolio Proof Card" src="site/assets/profile-card-light.svg" width="720">
+    </picture>
+  </a>
+</p>
+
+## Live Showcase (GitHub Pages)
+
+- **Flagship Home & Role Selector:** https://mehtama1234.github.io/ai-engineering-portfolio/
+- **3-Minute Guided Tour:** https://mehtama1234.github.io/ai-engineering-portfolio/tour.html
+- **Live Telemetry Command Center (18/18 Receipts):** https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html
+- **6-Hop Control Plane & Chaos Game-Day:** https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html
+- **P1 Incident War-Room (8/8 Drills):** https://mehtama1234.github.io/ai-engineering-portfolio/war-room.html
+- **GPU Roofline & 3D Cluster Lab:** https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html · https://mehtama1234.github.io/ai-engineering-portfolio/cluster-lab.html
+- **Staff AI Certification Exam (12 Challenges):** https://mehtama1234.github.io/ai-engineering-portfolio/certification.html
+- **OpenAPI 3.1 Interactive Explorer & 9-Product Hub:** https://mehtama1234.github.io/ai-engineering-portfolio/api-docs.html · https://mehtama1234.github.io/ai-engineering-portfolio/products.html
 
 ---
 
-## 30-Second Quickstart
+## Start Here by Role
+
+| Role | 2-Minute Curated Path (4 High-Signal Pages) |
+|---|---|
+| **CTO/VP Eng** | [Command Center](https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html) · [AI FinOps & Carbon](https://mehtama1234.github.io/ai-engineering-portfolio/finops-lab.html) · [Compliance Pack](https://mehtama1234.github.io/ai-engineering-portfolio/compliance.html) · [9 Flagship Products](https://mehtama1234.github.io/ai-engineering-portfolio/products.html) |
+| **Staff AI Infra** | [GPU Roofline](https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html) · [3D Cluster Lab](https://mehtama1234.github.io/ai-engineering-portfolio/cluster-lab.html) · [6-Hop Control Plane](https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html) · [P1 War-Room](https://mehtama1234.github.io/ai-engineering-portfolio/war-room.html) |
+| **AI Security Lead** | [Adversarial Red-Team](https://mehtama1234.github.io/ai-engineering-portfolio/redteam.html) · [Compliance Pack](https://mehtama1234.github.io/ai-engineering-portfolio/compliance.html) · [Pareto Defense Arena](https://mehtama1234.github.io/ai-engineering-portfolio/arena.html) · [Control Plane Firewall](https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html) |
+| **Applied AI/Agents** | [Hybrid RAG Lab](https://mehtama1234.github.io/ai-engineering-portfolio/rag-lab.html) · [Agent Memory Lab](https://mehtama1234.github.io/ai-engineering-portfolio/memory-lab.html) · [Agent DAG Debugger](https://mehtama1234.github.io/ai-engineering-portfolio/agent-debugger.html) · [Post-Training & KL Lab](https://mehtama1234.github.io/ai-engineering-portfolio/posttrain-lab.html) |
+| **Technical Recruiter** | [Role Briefings](https://mehtama1234.github.io/ai-engineering-portfolio/briefings.html) · [Skill Passport](https://mehtama1234.github.io/ai-engineering-portfolio/passport.html) · [Staff Certification Exam](https://mehtama1234.github.io/ai-engineering-portfolio/certification.html) · [Executive Showcase](https://mehtama1234.github.io/ai-engineering-portfolio/showcase.html) |
+
+---
+
+## 6-Hop Runtime Control Plane
+
+Every live request traverses six deterministic stdlib-only middleware hops (`control_plane/pipeline.py`):
+
+`TrustPlane → InferLens → AgentBox → VeriCite → Gatekeeper → PilotPulse`
+
+| Hop | Subsystem | Responsibility |
+|---|---|---|
+| **1** | **TrustPlane** | Prompt-injection blocking (Base64 and zero-width decode), PII redaction, and SHA-256 tamper-evident audit chaining |
+| **2** | **InferLens** | EWMA latency-aware upstream router, circuit breaker, and automated 5xx failover across model endpoints |
+| **3** | **AgentBox** | HMAC-SHA256 MCP capability token verification, tool allowlist enforcement, and runaway loop breaker |
+| **4** | **VeriCite** | Grounded citation verification against retrieved knowledge-base spans before response release |
+| **5** | **Gatekeeper** | Shadow schema/quality evaluation and rolling drift sentinel with automated rollback signals |
+| **6** | **PilotPulse** | Per-tenant token/cost accounting and p95 latency SLO telemetry |
+
+---
+
+## 1-Command Quickstart
 
 ```bash
-# 1. Run the full 10-stage verification gate (experiments, HTTP lab, 10 debugging labs,
-#    50-company Market Pulse, all 50 package test suites, site build, Playwright checks,
-#    and root + 9 flagship product pytest suites)
-./go
+# 1. Launch the full stack with Docker Compose
+#    Control Plane: http://127.0.0.1:8090  |  Workbench + Live API: http://127.0.0.1:8765
+docker compose up --build
 
-# 2. List or run any of the 50 standalone Python portfolio packages
+# 2. Or run the local CLI server directly (zero external runtime dependencies)
+ai-portfolio serve --port 8080
+# Zero-install equivalent:
+PYTHONPATH=src python3 -m ai_jobs.cli serve --port 8080
+
+# 3. Run the full verification gate (experiments, chaos game-day, war-room drills,
+#    50 package test suites, 18-receipt Command Center rollup, OpenAPI 3.1, site build,
+#    Playwright desktop/mobile light/dark checks, and full pytest suite)
+./go
+```
+
+Additional CLI workflows:
+
+```bash
+# List or test all 50 standalone Python packages
 PYTHONPATH=src python3 -m ai_jobs.suite_cli list
 PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all
 
-# 3. Tailor evidence-backed resume bullets to any LinkedIn job description
-PYTHONPATH=src python3 -m ai_jobs.resume_tailor \
-  --title "Staff AI Inference Engineer" \
-  --jd "Optimize 70B GPU serving, KV cache, FP8 quantization, and p95 latency SLOs."
+# Run chaos game-day, P1 war-room drills, or cryptographic passport export
+PYTHONPATH=src python3 -m ai_jobs.cli gameday
+PYTHONPATH=src python3 -m ai_jobs.cli war-room --verify-all
+PYTHONPATH=src python3 -m ai_jobs.cli passport
 
-# 4. Launch the combined static site + live API server (includes /api/products & /api/products/<name>/run)
-PYTHONPATH=src python3 -m ai_jobs.workbench_server --port 8080
-# or: docker compose up --build
-
-# 5. Run any of the 9 standalone flagship products directly (demo, benchmark, or HTTP UI)
+# Run any of the 9 standalone flagship products directly
 PYTHONPATH=products/gatekeeper/src python3 -m gatekeeper.cli --demo
 PYTHONPATH=products/gatekeeper/src python3 -m gatekeeper.cli --serve --port 8081
 ```
@@ -40,7 +93,7 @@ PYTHONPATH=products/gatekeeper/src python3 -m gatekeeper.cli --serve --port 8081
 
 ## 9 Flagship Deployable Products (`products/`)
 
-Every flagship product wraps 5–10 standalone packages from `packages/` with a real domain workflow engine (`ProductEngine`), zero-PII scenario datasets, CLI (`--demo`, `--bench`, `--serve`, `--export-report`), standalone HTTP API + UI, and unified dual-mode execution in `site/products.html` and `workbench_server.py`:
+Every flagship product wraps 5–10 standalone packages from `packages/` with a domain workflow engine (`ProductEngine`), zero-PII scenario datasets, CLI (`--demo`, `--bench`, `--serve`, `--export-report`), standalone HTTP API + UI, and dual-mode execution in `site/products.html` and `workbench_server.py`:
 
 | Product | Focus | Wrapped Packages (50 Total) | Live API Route |
 |---|---|---|---|
@@ -76,9 +129,10 @@ Every flagship product wraps 5–10 standalone packages from `packages/` with a 
 ## Core Pipelines & Verification
 
 - **Canonical Deduplicated Store:** `data/canonical/expansion.sqlite` + `reports/canonical-expansion-index.json` (11,741 raw captures → 3,341 unique postings, 71.54% duplicates collapsed, 15 controlled themes).
+- **18-Receipt Command Center Rollup:** `experiments/results/command_center_snapshot.json` verifies all 18 signed platform receipts under a single SHA-256 Merkle root.
 - **Parameterized ATS Cycle Runner:** `python3 scripts/run_cycle.py --config config/matched-panel.json --dry-run` (automated weekly via `.github/workflows/weekly-pulse.yml`).
 - **Live HTTP OpenAI-Compatible Lab:** `python3 experiments/live_benchmark_lab.py --mode local-server` (or `--mode live-api` with `OPENAI_BASE_URL` / `OPENAI_API_KEY`).
-- **CI & Automated Releases:** `.github/workflows/site-ci.yml` (reusable GitHub Pages CI), `.github/workflows/weekly-pulse.yml`, and `.github/workflows/release-packages.yml` (wheel builds on `v*` tags).
+- **CI & Automated Releases:** `.github/workflows/site-ci.yml` (GitHub Pages CI), `.github/workflows/weekly-pulse.yml`, and tag-triggered wheel release workflows.
 
 ## Evidence & Scope Boundaries
 

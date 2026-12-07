@@ -99,6 +99,7 @@ def run_browser_checks() -> tuple[list[str], dict]:
     priority_pages = [
         "products.html",
         "index.html",
+        "tour.html",
         "command-center.html",
         "certification.html",
         "api-docs.html",
@@ -149,10 +150,6 @@ def run_browser_checks() -> tuple[list[str], dict]:
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
-            )
             console_errs: list[str] = []
             ext_reqs: list[str] = []
 
@@ -166,54 +163,68 @@ def run_browser_checks() -> tuple[list[str], dict]:
                     else None,
                 )
 
+            def _launch_browser():
+                return p.chromium.launch(
+                    headless=True,
+                    args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
+                )
+
             for vp_name, w, h in [("desktop", 1280, 800), ("mobile", 390, 844)]:
                 for theme in ("light", "dark"):
+                    browser = _launch_browser()
                     context = browser.new_context(viewport={"width": w, "height": h})
                     page = context.new_page()
                     _attach(page)
-                    for idx, fname in enumerate(pages):
-                        if idx > 0 and idx % 10 == 0:
-                            context.close()
-                            context = browser.new_context(viewport={"width": w, "height": h})
-                            page = context.new_page()
-                            _attach(page)
-                        url = f"http://127.0.0.1:{port}/{fname}"
-                        for attempt in range(3):
-                            try:
-                                page.goto(url, wait_until="load")
-                                break
-                            except Exception:
-                                if attempt == 2:
-                                    raise
-                                try:
-                                    context.close()
-                                except Exception:
-                                    pass
-                                try:
-                                    browser.close()
-                                except Exception:
-                                    pass
-                                browser = p.chromium.launch(
-                                    headless=True,
-                                    args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"],
-                                )
+                    try:
+                        for idx, fname in enumerate(pages):
+                            if idx > 0 and idx % 8 == 0:
+                                context.close()
+                                browser.close()
+                                browser = _launch_browser()
                                 context = browser.new_context(viewport={"width": w, "height": h})
                                 page = context.new_page()
                                 _attach(page)
-                        page.evaluate(f"document.documentElement.setAttribute('data-theme', '{theme}')")
-                        page.wait_for_timeout(80)
-                        ov = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
-                        stats["checks"] += 1
-                        if ov["sw"] > ov["iw"] + 1:
-                            stats["overflows"] += 1
-                            errors.append(f"Overflow on {fname} ({vp_name}/{theme}): {ov['sw']} > {ov['iw']}")
-                    context.close()
+                            url = f"http://127.0.0.1:{port}/{fname}"
+                            for attempt in range(4):
+                                try:
+                                    page.goto(url, wait_until="load")
+                                    break
+                                except Exception:
+                                    if attempt == 3:
+                                        raise
+                                    try:
+                                        context.close()
+                                    except Exception:
+                                        pass
+                                    try:
+                                        browser.close()
+                                    except Exception:
+                                        pass
+                                    browser = _launch_browser()
+                                    context = browser.new_context(viewport={"width": w, "height": h})
+                                    page = context.new_page()
+                                    _attach(page)
+                            page.evaluate(f"document.documentElement.setAttribute('data-theme', '{theme}')")
+                            page.wait_for_timeout(80)
+                            ov = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+                            stats["checks"] += 1
+                            if ov["sw"] > ov["iw"] + 1:
+                                stats["overflows"] += 1
+                                errors.append(f"Overflow on {fname} ({vp_name}/{theme}): {ov['sw']} > {ov['iw']}")
+                    finally:
+                        try:
+                            context.close()
+                        except Exception:
+                            pass
+                        try:
+                            browser.close()
+                        except Exception:
+                            pass
 
             stats["console_errors"] = len(console_errs)
             stats["external_reqs"] = len(ext_reqs)
             errors.extend(f"Console error: {e}" for e in console_errs)
             errors.extend(f"External request: {u}" for u in ext_reqs)
-            browser.close()
     finally:
         httpd.shutdown()
         httpd.server_close()

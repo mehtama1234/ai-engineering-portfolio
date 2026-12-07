@@ -213,8 +213,8 @@ def test_built_site_includes_v5_pages_receipts_search_manifest_nav_and_guardrail
     search_index_data = json.loads((SITE_DIR / "assets/search-index.json").read_text(encoding="utf-8"))
     ok, errs = verify_search_index(search_index_data)
     assert ok, f"search-index.json failed verification: {errs}"
-    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 41
-    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 139
+    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 42
+    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 140
     indexed_hrefs = {item["href"] for item in search_index_data["items"]}
     for page_name in v5_pages:
         assert page_name in indexed_hrefs, f"{page_name} missing from search-index.json"

@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 41,
+    "pages": 42,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -390,6 +390,14 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic 12-month enterprise AI FinOps and energy/carbon forecaster comparing API, Reserved Self-Hosted GPU, and Hybrid Model-Cascading across 4 workloads and US/EU grids with break-even QPS, gross-margin impact, semantic-cache savings, and kWh/gCO2e.",
         "href": "finops-lab.html",
         "tags": ["finops", "cost", "break-even", "gpu", "hybrid", "carbon", "energy", "margin", "cache", "cascading"],
+    },
+    {
+        "id": "tour",
+        "title": "3-Minute Guided Tour",
+        "subtitle": "Interactive 5-Step Walkthrough · Telemetry to Skill Passport",
+        "summary": "Interactive 5-step guided tour walking through Live Telemetry Command Center, 6-Hop Control Plane & Chaos Game-Day, P1 Incident War-Room, GPU Roofline & Cluster Physics, and Cryptographic Skill Passport & Compliance Pack.",
+        "href": "tour.html",
+        "tags": ["tour", "walkthrough", "guided", "onboarding", "command-center", "control-plane", "war-room", "roofline", "passport"],
     },
 )
 

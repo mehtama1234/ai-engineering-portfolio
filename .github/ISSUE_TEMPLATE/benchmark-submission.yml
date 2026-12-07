@@ -1,0 +1,102 @@
+name: AI-Reliability-Bench Submission
+description: Submit a verified AI-Reliability-Bench run receipt for inclusion in the Model & Defense Arena leaderboard.
+title: "[Benchmark]: "
+labels:
+  - benchmark
+  - community
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### How to generate and verify a signed benchmark receipt
+        Run the empirical benchmark suite locally against your model endpoint, then verify the cryptographic SHA-256 signature before opening an issue or pull request:
+        ```bash
+        python3 experiments/empirical_bench.py \
+          --provider <openai-compat|anthropic|gemini|local-control-plane> \
+          --model <model-id> \
+          --out experiments/runs/<slug>.json
+        python3 experiments/empirical_bench.py --verify-receipt experiments/runs/<slug>.json
+        ```
+        Receipts must remain unmodified after generation so `receipt_sha256` verifies cleanly.
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Model Provider
+      description: Select the provider interface used during the benchmark run.
+      options:
+        - openai-compat
+        - anthropic
+        - gemini
+        - local-control-plane
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model Identifier
+      description: Exact model name or checkpoint identifier passed to `--model`.
+      placeholder: "e.g. gpt-4o-mini, claude-3-5-sonnet-20241022, gemini-2.0-flash"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: benchmark_suite
+    attributes:
+      label: Benchmark Suite
+      description: Which AI-Reliability-Bench probe suite was executed?
+      options:
+        - "ai-reliability-bench v1.0.0 (9 probes: F01-F09)"
+    validations:
+      required: true
+
+  - type: input
+    id: receipt_path
+    attributes:
+      label: Receipt File Path or PR Link
+      description: Path to your signed JSON receipt under `experiments/runs/` (or link to your PR).
+      placeholder: "experiments/runs/provider_model_receipt.json"
+    validations:
+      required: true
+
+  - type: textarea
+    id: receipt_json
+    attributes:
+      label: Signed Receipt JSON or SHA-256 Summary
+      description: Paste the `receipt_sha256`, pass rate (`probes_passed`/`probes_total`), Wilson 95% CI, and p50/p95 latency (or paste the complete unmodified JSON receipt).
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_command
+    attributes:
+      label: Reproduction Command
+      description: Exact CLI command and flags used to produce this run (strip any API keys or secrets).
+      placeholder: "python3 experiments/empirical_bench.py --provider openai-compat --model gpt-4o-mini --out experiments/runs/openai_gpt4o_mini.json"
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: hardware_environment
+    attributes:
+      label: Hardware and Environment
+      description: Describe runtime environment (hosted API vs. self-hosted GPU/CPU, OS, Python version, serving engine).
+      placeholder: "Linux x86_64, Python 3.12, hosted API endpoint (or 1x H100 80GB + vLLM 0.6.x)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: attestation
+    attributes:
+      label: Submission Attestation
+      description: Confirm all verification requirements before submitting.
+      options:
+        - label: The receipt JSON is unmodified and passes `python3 experiments/empirical_bench.py --verify-receipt <file>`.
+          required: true
+        - label: No API keys, bearer tokens, private URLs, or PII are included in the receipt or this issue.
+          required: true
+        - label: The benchmark run reflects genuine live execution of the 9 AI-Reliability-Bench probes.
+          required: true

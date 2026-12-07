@@ -13,7 +13,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "aef474f1ee9a387e8a7ea2a81600d3d8"
+      "canary_trace_id": "1a56aad9dc01e3f9f8028b612895c910"
     },
     {
       "id": "P1-02",
@@ -22,7 +22,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "cbd5e80d50d415b50918928ae340c256"
+      "canary_trace_id": "211142fd67b122ff209120d50be4374a"
     },
     {
       "id": "P1-03",
@@ -31,7 +31,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "dd5bb7ccbd93ceba0d2aac7cfd013436"
+      "canary_trace_id": "d03ffe97d969300ef32bcecc5ac16ce5"
     },
     {
       "id": "P1-04",
@@ -40,7 +40,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "074893af3551377bea1285f4f755ca90"
+      "canary_trace_id": "4861ce350112124cd7fd44b7e7fbff1b"
     },
     {
       "id": "P1-05",
@@ -49,7 +49,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "c4943b96e6b3aae93a262b993eec42ea"
+      "canary_trace_id": "13176ee88dfe13792c60285ff73d9b93"
     },
     {
       "id": "P1-06",
@@ -58,7 +58,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "9553358d535a4074a844e4953b7d21e1"
+      "canary_trace_id": "68979aef496d928910e0aa5c5155a795"
     },
     {
       "id": "P1-07",
@@ -67,7 +67,7 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "7db9bf1e55318044d400cfcdca1b90aa"
+      "canary_trace_id": "c9c8b7085c4cb4d4398870aa2daf3c42"
     },
     {
       "id": "P1-08",
@@ -76,8 +76,8 @@
       "broken_failed_as_expected": true,
       "reference_passed": true,
       "verified": true,
-      "canary_trace_id": "baf6a6abb423aae8c8b707cb612a3642"
+      "canary_trace_id": "86be133010a70b166cf70d1a46dc49f7"
     }
   ],
-  "receipt_sha256": "e128bf3944c4e4b696af13f116811a0cfb68f54bbfd88f893b28d799d696da14"
+  "receipt_sha256": "1b6777d518945a09219f12c21b6729e153c083b451cd472a5d2d98b3ef0cf964"
 }

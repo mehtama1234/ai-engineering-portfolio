@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 41,
-    "total": 139
+    "pages": 42,
+    "total": 140
   },
   "items": [
     {
@@ -764,6 +764,27 @@
         "cascading"
       ],
       "keywords": "finops-lab Enterprise AI FinOps, API-vs-GPU Break-Even & Carbon Ledger 12-Month Forecast · API vs GPU vs Hybrid · Gross Margin & gCO2e Deterministic 12-month enterprise AI FinOps and energy/carbon forecaster comparing API, Reserved Self-Hosted GPU, and Hybrid Model-Cascading across 4 workloads and US/EU grids with break-even QPS, gross-margin impact, semantic-cache savings, and kWh/gCO2e. finops-lab.html finops cost break-even gpu hybrid carbon energy margin cache cascading"
+    },
+    {
+      "id": "page:tour",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "3-Minute Guided Tour",
+      "subtitle": "Interactive 5-Step Walkthrough · Telemetry to Skill Passport",
+      "summary": "Interactive 5-step guided tour walking through Live Telemetry Command Center, 6-Hop Control Plane & Chaos Game-Day, P1 Incident War-Room, GPU Roofline & Cluster Physics, and Cryptographic Skill Passport & Compliance Pack.",
+      "href": "tour.html",
+      "tags": [
+        "tour",
+        "walkthrough",
+        "guided",
+        "onboarding",
+        "command-center",
+        "control-plane",
+        "war-room",
+        "roofline",
+        "passport"
+      ],
+      "keywords": "tour 3-Minute Guided Tour Interactive 5-Step Walkthrough · Telemetry to Skill Passport Interactive 5-step guided tour walking through Live Telemetry Command Center, 6-Hop Control Plane & Chaos Game-Day, P1 Incident War-Room, GPU Roofline & Cluster Physics, and Cryptographic Skill Passport & Compliance Pack. tour.html tour walkthrough guided onboarding command-center control-plane war-room roofline passport"
     },
     {
       "id": "prod:gatekeeper",
@@ -2470,5 +2491,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "291898fc201a7778fb4f961060ed1e9bae750caac4607c34a267ef9fc89da1ae"
+  "index_sha256": "5b999740d89ff72652fc04af33bc6717d0ecce0687e5464c23981b5db8f2ae98"
 }

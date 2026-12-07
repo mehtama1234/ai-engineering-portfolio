@@ -70,13 +70,74 @@
       .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
     
+    .fh-eyebrow { display:inline-block; margin:0 0 14px; padding:4px 10px; border-radius:var(--radius-pill); background:var(--rust); color:var(--on-rust); font:600 12px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; }
+    .fh-status-strip { margin:24px 0 32px; background:var(--paper); border:1px solid var(--line-strong); border-left:4px solid var(--rust); border-radius:var(--radius-research); padding:16px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; box-sizing:border-box; }
+    .fh-status-items { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; min-width:0; }
+    .fh-status-item { font:500 14px/1.35 var(--font-body); color:var(--ink); min-width:0; overflow-wrap:anywhere; }
+    .fh-status-item strong { color:var(--ink); font-weight:700; }
+    .fh-status-mono { font:600 13px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--rust-dark); background:var(--peach-soft); padding:3px 8px; border-radius:var(--radius-mark); }
+    .fh-pill { display:inline-block; padding:4px 10px; border-radius:var(--radius-pill); font:700 12px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; }
+    .fh-pill--ok { background:var(--rust); color:var(--on-rust); }
+    .fh-pill--warn { background:var(--hold-wash); color:var(--hold); border:1px solid var(--hold); }
+    .fh-mode-badge { display:inline-block; padding:3px 8px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; }
+    .fh-status-link { font:600 13.5px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--link); text-decoration:none; white-space:nowrap; }
+    .fh-status-link:hover, .fh-status-link:focus-visible { text-decoration:underline; outline:none; }
+    .fh-tour-box { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:22px; box-sizing:border-box; }
+    .fh-tour-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:16px; }
+    .fh-tour-head h2 { margin:0 0 6px; }
+    .fh-tour-sub { margin:0; font:400 15.5px/1.5 var(--font-body); color:var(--muted); max-width:680px; }
+    .fh-tour-ctas { display:flex; flex-wrap:wrap; gap:10px; }
+    .fh-inline-btn { display:inline-block; padding:9px 14px; border-radius:var(--radius-mark); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; text-decoration:none; border:1px solid var(--line-strong); color:var(--ink); background:var(--sand); }
+    .fh-inline-btn:hover, .fh-inline-btn:focus-visible { border-color:var(--rust); color:var(--rust-dark); outline:none; }
+    .fh-inline-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .fh-inline-btn--primary:hover, .fh-inline-btn--primary:focus-visible { opacity:0.92; color:var(--on-rust); }
+    .fh-role-bar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+    .fh-role-btn { appearance:none; cursor:pointer; padding:8px 14px; border-radius:var(--radius-pill); border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); font:600 13px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; transition:background 0.15s ease, border-color 0.15s ease; }
+    .fh-role-btn:hover, .fh-role-btn:focus-visible { border-color:var(--rust); outline:2px solid var(--rust); outline-offset:1px; }
+    .fh-role-btn.is-active, .fh-role-btn[aria-pressed="true"] { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .fh-role-tagline { margin:0 0 16px; padding:10px 14px; background:var(--sand); border-radius:var(--radius-mark); font:500 14.5px/1.45 var(--font-body); color:var(--ink); }
+    .fh-tour-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .fh-tour-card { background:var(--page); border:1px solid var(--line); border-radius:var(--radius-research); padding:16px; display:flex; flex-direction:column; gap:8px; min-width:0; box-sizing:border-box; }
+    .fh-tour-card__top { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .fh-step-num { font:700 12px/1 var(--font-label); letter-spacing:0.06em; color:var(--muted); }
+    .fh-tag { display:inline-block; padding:3px 8px; border-radius:var(--radius-pill); background:var(--peach-soft); color:var(--rust-dark); font:600 11.5px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; }
+    .fh-tour-card h3 { margin:0; font:600 17px/1.25 var(--font-display); color:var(--ink); }
+    .fh-tour-card h3 a, .fh-lab-card h3 a, .fh-chapter-card h3 a { color:inherit; text-decoration:none; }
+    .fh-tour-card h3 a:hover, .fh-lab-card h3 a:hover, .fh-chapter-card h3 a:hover { color:var(--link); text-decoration:underline; }
+    .fh-tour-card p { margin:0; font:400 14px/1.45 var(--font-body); color:var(--muted); flex:1; }
+    .fh-card-link { margin-top:4px; font:600 13px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--link); text-decoration:none; }
+    .fh-card-link:hover, .fh-card-link:focus-visible { text-decoration:underline; outline:none; }
+    .fh-labs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .fh-lab-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; box-sizing:border-box; }
+    .fh-lab-card__head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .fh-lab-card__meta { display:flex; flex-direction:column; align-items:flex-end; gap:4px; min-width:0; }
+    .fh-metric { font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); text-align:right; }
+    .fh-badge-svg { flex-shrink:0; display:block; }
+    .fh-lab-card h3 { margin:0; font:600 19px/1.25 var(--font-display); color:var(--ink); }
+    .fh-lab-card p { margin:0; font:400 14.5px/1.5 var(--font-body); color:var(--muted); flex:1; }
+    .fh-arch-stack { display:grid; grid-template-columns:1fr; gap:20px; }
+    .fh-arch-panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; min-width:0; box-sizing:border-box; }
+    .fh-arch-panel h3 { margin:0 0 12px; font:600 18px/1.25 var(--font-display); color:var(--ink); }
+    .fh-svg-frame { width:100%; overflow-x:auto; }
+    .fh-chapter-profile { font-size:13px; color:var(--muted); }
+    @media (max-width:960px) {
+      .fh-tour-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .fh-labs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:640px) {
+      .fh-tour-box { padding:16px; }
+      .fh-tour-grid { grid-template-columns:1fr; }
+      .fh-labs-grid { grid-template-columns:1fr; }
+      .fh-status-strip { padding:14px; }
+    }
+    
   </style>
 </head>
 <body>
   <header class="sd-bar">
     <div class="sd-bar__in">
       <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
-      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum is-on">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a is-on">Home</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum is-on">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a is-on">Home</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
         <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
       </nav>
@@ -86,29 +147,65 @@
     <section class="sd-hero">
       <div class="sd-hero__in">
         <div>
-          <p class="ev-pill ev-pill--rust" style="margin-bottom:14px;">SENSE TO SILICON · TWO-STREAM PLATFORM</p>
-          <h1>What skills do real AI jobs demand—and what runnable proof earns the role?</h1>
-          <p class="sd-hero__ans">Not another keyword list: 3,341 deduplicated postings across 389 companies distilled into 10 sequential plain-language chapters and 50 standalone, zero-dependency Python packages you can install, test, and showcase.</p>
+          <p class="fh-eyebrow">SENSE TO SILICON · VERIFIED AI ENGINEERING PLATFORM</p>
+          <h1>Production AI systems from GPU roofline physics to cryptographic proof.</h1>
+          <p class="sd-hero__ans">Built from 3,341 deduplicated AI job postings across 389 companies: 50 standalone zero-dependency Python packages, 9 deployable products, a 6-hop live control plane, and 18 SHA-256 verified receipts.</p>
           <div class="sd-btns">
-            <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
-            <a class="sd-btn" href="chapter-01.html">Start Chapter 01</a>
-            <a class="sd-btn" href="packages.html">Explore 50 Packages</a>
-            <a class="sd-btn" href="themes.html">Theme Atlas</a>
+            <a class="sd-btn sd-btn--rust" href="tour.html">Start 3-Min Guided Tour</a>
+            <a class="sd-btn" href="command-center.html">Open Command Center</a>
+            <a class="sd-btn" href="products.html">Explore 9 Products</a>
+            <a class="sd-btn" href="control-plane.html">6-Hop Control Plane</a>
           </div>
         </div>
         <div class="sd-stats">
+          <div class="sd-stat"><strong id="fh-hero-receipts">18/18</strong><span>Verified Receipts</span></div>
+          <div class="sd-stat"><strong>50/50</strong><span>Zero-Dep Packages</span></div>
           <div class="sd-stat"><strong>3,341</strong><span>Unique Postings</span></div>
-          <div class="sd-stat"><strong>389</strong><span>Companies</span></div>
-          <div class="sd-stat"><strong>50/50</strong><span>Verified Packages</span></div>
-          <div class="sd-stat"><strong>10/10</strong><span>Published Chapters</span></div>
+          <div class="sd-stat"><strong>389</strong><span>Companies Tracked</span></div>
         </div>
       </div>
     </section>
     <main class="sd-wrap">
-      <section class="sd-sec">
-        <h2>How the Platform Connects Hiring Evidence to Portfolio Proof</h2>
-        <p class="sd-lead">Every chapter translates real employer requirements into plain-language engineering mechanics, then hands you five standalone zero-dependency Python packages to run and prove the skill.</p>
-        <svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Sense to Silicon Pipeline">
+      <section class="fh-status-strip" id="fh-status-strip" aria-label="Live receipt verification status">
+        <div class="fh-status-items">
+          <span class="fh-pill fh-pill--ok" id="fh-status-pill">HEALTHY</span>
+          <span class="fh-status-item"><strong id="fh-receipt-count">18/18</strong> Verified Receipts</span>
+          <span class="fh-status-item"><strong id="fh-layer-count">5/5</strong> Healthy Layers</span>
+          <span class="fh-status-mono" id="fh-merkle-prefix" title="90ee3479fdfad005249314a2ef87a324978b87200246c92b4b0aab7a15363fd3">Merkle 90ee3479fdfad005&hellip;</span>
+          <span class="fh-mode-badge" id="fh-mode-badge">STATIC VERIFIED</span>
+        </div>
+        <a class="fh-status-link" href="command-center.html">Inspect all 18 receipts &#8594;</a>
+      </section>
+
+      <section class="sd-sec fh-tour-box" id="fh-role-tour" aria-label="Role-based 2-minute guided tour">
+        <div class="fh-tour-head">
+          <div>
+            <h2>Choose Your 2-Minute Guided Tour</h2>
+            <p class="fh-tour-sub">Select your role to filter the 4 highest-signal interactive pages, or launch the full 5-step walkthrough.</p>
+          </div>
+          <div class="fh-tour-ctas">
+            <a class="fh-inline-btn fh-inline-btn--primary" href="tour.html">5-Step Guided Tour &#8594;</a>
+            <a class="fh-inline-btn" href="products.html">All 9 Products &#8594;</a>
+          </div>
+        </div>
+        <div class="fh-role-bar" role="group" aria-label="Select reader role">
+          <button type="button" class="fh-role-btn is-active" data-role="cto" aria-pressed="true">CTO/VP Eng</button><button type="button" class="fh-role-btn" data-role="infra" aria-pressed="false">Staff AI Infra</button><button type="button" class="fh-role-btn" data-role="security" aria-pressed="false">AI Security Lead</button><button type="button" class="fh-role-btn" data-role="applied" aria-pressed="false">Applied AI/Agents</button><button type="button" class="fh-role-btn" data-role="recruiter" aria-pressed="false">Technical Recruiter</button>
+        </div>
+        <p class="fh-role-tagline" id="fh-role-tagline">Verify platform integrity, unit economics, compliance posture, and shippable product breadth in 2 minutes.</p>
+        <div class="fh-tour-grid" id="fh-role-grid" aria-live="polite">
+          <article class="fh-tour-card"><div class="fh-tour-card__top"><span class="fh-step-num">01</span><span class="fh-tag">18/18 Receipts</span></div><h3><a href="command-center.html">Live Telemetry Command Center</a></h3><p>Inspect all 18 SHA-256 and Merkle-verified receipts across 5 platform layers.</p><a class="fh-card-link" href="command-center.html">Open page &#8594;</a></article><article class="fh-tour-card"><div class="fh-tour-card__top"><span class="fh-step-num">02</span><span class="fh-tag">Break-Even QPS</span></div><h3><a href="finops-lab.html">Enterprise AI FinOps &amp; Carbon</a></h3><p>Compare API vs. reserved GPU vs. hybrid cascading economics and grid carbon intensity.</p><a class="fh-card-link" href="finops-lab.html">Open page &#8594;</a></article><article class="fh-tour-card"><div class="fh-tour-card__top"><span class="fh-step-num">03</span><span class="fh-tag">Audit Controls</span></div><h3><a href="compliance.html">Compliance &amp; Governance Pack</a></h3><p>Review NIST AI RMF, EU AI Act, and OWASP LLM Top-10 control coverage.</p><a class="fh-card-link" href="compliance.html">Open page &#8594;</a></article><article class="fh-tour-card"><div class="fh-tour-card__top"><span class="fh-step-num">04</span><span class="fh-tag">50 Packages</span></div><h3><a href="products.html">9 Flagship Deployable Products</a></h3><p>Test all 9 deployable products wrapping 50 standalone zero-dependency packages.</p><a class="fh-card-link" href="products.html">Open page &#8594;</a></article>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="fh-flagship-labs">
+        <h2>Flagship Interactive Labs &amp; Verification Systems</h2>
+        <p class="sd-lead">Six runnable systems spanning live telemetry, 6-hop control-plane routing, P1 outage drills, GPU roofline physics, 3D cluster training goodput, and a timed Staff capstone exam.</p>
+        <div class="fh-labs-grid">
+          <article class="fh-lab-card" data-lab="command-center"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><circle cx="18" cy="18" r="8" fill="none" stroke="var(--rust-dark)" stroke-width="1.6"/><path d="M18 10v8l5 3" fill="none" stroke="var(--rust-dark)" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="18" r="2" fill="var(--rust-dark)"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">Live Telemetry</span><span class="fh-metric">18/18 Verified Receipts</span></div></div><h3><a href="command-center.html">Command Center</a></h3><p>Sense-to-Silicon system map verifying all 18 SHA-256 receipts and the Merkle attestation root across 5 layers.</p><a class="fh-card-link" href="command-center.html">Launch lab &#8594;</a></article><article class="fh-lab-card" data-lab="control-plane"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><path d="M9 12h18M9 18h18M9 24h18" stroke="var(--rust-dark)" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="12" r="2.2" fill="var(--rust-dark)"/><circle cx="22" cy="18" r="2.2" fill="var(--rust-dark)"/><circle cx="16" cy="24" r="2.2" fill="var(--rust-dark)"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">Runtime Gateway</span><span class="fh-metric">6-Hop · 10/10 Chaos</span></div></div><h3><a href="control-plane.html">Control Plane</a></h3><p>Live 6-hop gateway (TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, PilotPulse) with chaos game-day verification.</p><a class="fh-card-link" href="control-plane.html">Launch lab &#8594;</a></article><article class="fh-lab-card" data-lab="war-room"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><path d="M18 9l9 16H9z" fill="none" stroke="var(--rust-dark)" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 15v5" stroke="var(--rust-dark)" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="22.5" r="1.2" fill="var(--rust-dark)"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">Incident Response</span><span class="fh-metric">8/8 Drills Passed</span></div></div><h3><a href="war-room.html">P1 War-Room</a></h3><p>Interactive production outage simulator covering KV-cache OOM, prompt-injection bypass, drift spikes, and failover.</p><a class="fh-card-link" href="war-room.html">Launch lab &#8594;</a></article><article class="fh-lab-card" data-lab="roofline"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><path d="M9 25V11M9 25h18" stroke="var(--rust-dark)" stroke-width="1.5" stroke-linecap="round"/><path d="M10 24l8-10h9" fill="none" stroke="var(--rust-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="14" r="2" fill="var(--rust-dark)"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">Serving Physics</span><span class="fh-metric">H100 / B200 · FP8</span></div></div><h3><a href="roofline.html">GPU Roofline</a></h3><p>Arithmetic intensity and HBM bandwidth ceilings for 8B-405B LLM prefill, decode batching, and KV-cache quantization.</p><a class="fh-card-link" href="roofline.html">Launch lab &#8594;</a></article><article class="fh-lab-card" data-lab="cluster-lab"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="var(--rust-dark)"/><rect x="21" y="9" width="6" height="6" rx="1" fill="var(--rust-dark)"/><rect x="9" y="21" width="6" height="6" rx="1" fill="var(--rust-dark)"/><rect x="21" y="21" width="6" height="6" rx="1" fill="var(--rust-dark)"/><path d="M15 12h6M12 15v6M24 15v6M15 24h6" stroke="var(--rust-dark)" stroke-width="1.4"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">3D Parallelism</span><span class="fh-metric">64-4,096 GPUs</span></div></div><h3><a href="cluster-lab.html">Distributed Cluster Lab</a></h3><p>Deterministic DP/TP/PP/EP and FSDP simulator modeling NVLink vs. InfiniBand, failure rollback overhead, and run cost.</p><a class="fh-card-link" href="cluster-lab.html">Launch lab &#8594;</a></article><article class="fh-lab-card" data-lab="certification"><div class="fh-lab-card__head"><svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/><circle cx="18" cy="15" r="5.5" fill="none" stroke="var(--rust-dark)" stroke-width="1.6"/><path d="M15 20l-2 7 5-2.5L23 27l-2-7" fill="none" stroke="var(--rust-dark)" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.8 15l1.6 1.6 3-3" fill="none" stroke="var(--rust-dark)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fh-lab-card__meta"><span class="fh-tag">Practical Capstone</span><span class="fh-metric">12 Challenges · 6 Domains</span></div></div><h3><a href="certification.html">Staff Certification Exam</a></h3><p>Timed Staff AI Engineering practical exam with programmatic grading and downloadable Web Crypto SHA-256 transcript.</p><a class="fh-card-link" href="certification.html">Launch lab &#8594;</a></article>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="fh-architecture"><h2>Architecture &amp; Evidence Pipeline</h2><p class="sd-lead">Every subsystem connects real employer requirements to plain-language mechanics, standalone Python packages, and SHA-256 signed verification receipts.</p><div class="fh-arch-stack"><div class="fh-arch-panel"><h3>Hiring Evidence to Verifiable Proof Pipeline</h3><div class="fh-svg-frame"><svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Sense to Silicon Pipeline">
   <rect x="8" y="8" width="1144" height="344" rx="10" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.5"/>
   <text x="36" y="46" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--muted)" letter-spacing="1.4">END-TO-END PORTFOLIO PIPELINE · ONE RUST ACCENT ON THE PROOF GATE</text>
   <g transform="translate(36,80)">
@@ -150,19 +247,108 @@
     <text x="16" y="132" font-family="var(--font-body)" font-size="14" fill="var(--ink)">layout checks, and Pages deploy.</text>
   </g>
   <text x="36" y="315" font-family="var(--font-body)" font-size="14" fill="var(--muted)">Every job profile moves left-to-right: real employer requirements → plain-language mechanics → runnable code → auditable launch.</text>
-</svg>
-        <div class="sd-strip"><strong>Meaning:</strong> Reading builds mental models; running the 50 zero-dependency CLIs and tests produces auditable proof for every target AI job profile.</div>
-      </section>
-      <section class="sd-sec">
-        <h2>Reading-Depth Ladder (Live Status)</h2>
-        <svg class="sd-svg" viewBox="0 0 960 310" role="img" aria-label="Reading-Depth Ladder"><g transform="translate(24,26)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 1 · Raw Hiring Signal</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">11,741 captures → 3,341 unique URLs (389 companies)</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,80)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 2 · Controlled Taxonomy</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">2,779 raw labels → 15 stable themes</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,134)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 3 · Sequential Chapters</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 plain-language 4-Beat chapters</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,188)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 4 · Production Packages</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">50/50 installable zero-dependency Python CLIs</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,242)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 5 · Local Verification Lab</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 deterministic zero-GPU reruns measured</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g></svg>
-      </section>
-      <section class="sd-sec">
-        <h2>10 Sequential Chapters · Full AI Engineering Lifecycle</h2>
-        <p class="sd-lead">Read in order from evaluation gates and retrieval through agents, inference, post-training, security, product ROI, clinical safety, robotics, and domain frontiers.</p>
-        <div class="sd-grid"><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 01</span><span class="ev-pill ev-pill--rust">T01</span></div><h3><a href="chapter-01.html" style="color:inherit;text-decoration:none;">From Guesswork to Measured Gates: AI Evaluation &amp; Observability</a></h3><p>How do teams tell whether a model update actually improved the product instead of breaking it quietly?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Evaluation &amp; Observability Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 02</span><span class="ev-pill ev-pill--rust">T02</span></div><h3><a href="chapter-02.html" style="color:inherit;text-decoration:none;">Context Before Answers: AI Data, Retrieval &amp; Knowledge Systems</a></h3><p>Why does a strong language model still hallucinate when handed a messy document store?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Data &amp; Retrieval Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 03</span><span class="ev-pill ev-pill--rust">T03</span></div><h3><a href="chapter-03.html" style="color:inherit;text-decoration:none;">Bounded Autonomy: AI Agents &amp; Developer Workflows</a></h3><p>What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Agent &amp; Developer Tools Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 04</span><span class="ev-pill ev-pill--rust">T04</span></div><h3><a href="chapter-04.html" style="color:inherit;text-decoration:none;">Tokens Under Load: AI Infrastructure, Inference &amp; Serving</a></h3><p>Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Platform &amp; Inference Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 05</span><span class="ev-pill ev-pill--rust">T05</span></div><h3><a href="chapter-05.html" style="color:inherit;text-decoration:none;">Shaping Behavior: Frontier Model Training &amp; Post-Training</a></h3><p>When does fine-tuning or preference optimization actually beat prompting, and how do you prove it?</p><p style="font-size:13px;color:var(--muted);">Profile: Post-Training &amp; ML Research Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 06</span><span class="ev-pill ev-pill--rust">T06</span></div><h3><a href="chapter-06.html" style="color:inherit;text-decoration:none;">Trust as Code: AI Security, Privacy &amp; Governance</a></h3><p>How do organizations turn privacy rules and AI risk policies into checks that run on every release?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Security, Safety &amp; Governance Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 07</span><span class="ev-pill ev-pill--rust">T11</span></div><h3><a href="chapter-07.html" style="color:inherit;text-decoration:none;">From Demo to Workflow Value: AI Product &amp; Customer Deployment</a></h3><p>Why do most AI pilots stall after a great demo, and what math proves real workflow value?</p><p style="font-size:13px;color:var(--muted);">Profile: AI Product &amp; Forward-Deployed Solutions Lead</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 08</span><span class="ev-pill ev-pill--rust">T10</span></div><h3><a href="chapter-08.html" style="color:inherit;text-decoration:none;">High-Consequence Decisions: Clinical &amp; Regulated Healthcare AI</a></h3><p>What extra engineering controls are mandatory when a wrong model prediction can harm a patient or violate law?</p><p style="font-size:13px;color:var(--muted);">Profile: Clinical &amp; Regulated AI Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 09</span><span class="ev-pill ev-pill--rust">T07</span></div><h3><a href="chapter-09.html" style="color:inherit;text-decoration:none;">Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</a></h3><p>Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p><p style="font-size:13px;color:var(--muted);">Profile: Robotics, Physical AI &amp; Hardware Systems Engineer</p></article><article class="sd-card"><div class="ev-pills"><span class="ev-pill">Chapter 10</span><span class="ev-pill ev-pill--rust">T09</span></div><h3><a href="chapter-10.html" style="color:inherit;text-decoration:none;">Domain Frontiers &amp; Your Portfolio: Science, Voice, Energy &amp; Job Intelligence</a></h3><p>How do scientific, real-time voice, and grid AI systems close the loop—and how do you prove these skills to employers?</p><p style="font-size:13px;color:var(--muted);">Profile: Domain AI Specialist &amp; Career Portfolio Builder</p></article></div>
-      </section>
+</svg></div><div class="sd-strip"><strong>Meaning:</strong> Reading builds mental models; running the 50 zero-dependency CLIs and tests produces auditable proof for every target AI engineering role.</div></div><div class="fh-arch-panel"><h3>Reading-Depth Ladder (10 Chapters · 50 Packages · 10 Labs)</h3><div class="fh-svg-frame"><svg class="sd-svg" viewBox="0 0 960 310" role="img" aria-label="Reading-Depth Ladder"><g transform="translate(24,26)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 1 · Raw Hiring Signal</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">11,741 captures → 3,341 unique URLs (389 companies)</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,80)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 2 · Controlled Taxonomy</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">2,779 raw labels → 15 stable themes</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,134)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 3 · Sequential Chapters</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 plain-language 4-Beat chapters</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,188)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 4 · Production Packages</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">50/50 installable zero-dependency Python CLIs</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g><g transform="translate(24,242)"><rect x="0" y="0" width="912" height="42" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.4"/><text x="16" y="26" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--ink)">Rung 5 · Local Verification Lab</text><text x="290" y="26" font-family="var(--font-body)" font-size="14" fill="var(--muted)">10/10 deterministic zero-GPU reruns measured</text><text x="892" y="26" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--rust)">VERIFIED</text></g></svg></div></div></div></section>
+      <section class="sd-sec" id="fh-curriculum"><h2>10 Sequential Chapters · Full AI Engineering Lifecycle</h2><p class="sd-lead">Read in order from evaluation gates and retrieval through agents, inference, post-training, security, product ROI, clinical safety, robotics, and domain frontiers.</p><div class="sd-grid"><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 01</span><span class="ev-pill ev-pill--rust">T01</span></div><h3><a href="chapter-01.html">From Guesswork to Measured Gates: AI Evaluation &amp; Observability</a></h3><p>How do teams tell whether a model update actually improved the product instead of breaking it quietly?</p><p class="fh-chapter-profile">Profile: AI Evaluation &amp; Observability Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 02</span><span class="ev-pill ev-pill--rust">T02</span></div><h3><a href="chapter-02.html">Context Before Answers: AI Data, Retrieval &amp; Knowledge Systems</a></h3><p>Why does a strong language model still hallucinate when handed a messy document store?</p><p class="fh-chapter-profile">Profile: AI Data &amp; Retrieval Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 03</span><span class="ev-pill ev-pill--rust">T03</span></div><h3><a href="chapter-03.html">Bounded Autonomy: AI Agents &amp; Developer Workflows</a></h3><p>What keeps a tool-calling agent from deleting production data or looping forever on a flaky API?</p><p class="fh-chapter-profile">Profile: AI Agent &amp; Developer Tools Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 04</span><span class="ev-pill ev-pill--rust">T04</span></div><h3><a href="chapter-04.html">Tokens Under Load: AI Infrastructure, Inference &amp; Serving</a></h3><p>Why does a model that feels fast for one user stall or blow the GPU budget at fifty concurrent requests?</p><p class="fh-chapter-profile">Profile: AI Platform &amp; Inference Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 05</span><span class="ev-pill ev-pill--rust">T05</span></div><h3><a href="chapter-05.html">Shaping Behavior: Frontier Model Training &amp; Post-Training</a></h3><p>When does fine-tuning or preference optimization actually beat prompting, and how do you prove it?</p><p class="fh-chapter-profile">Profile: Post-Training &amp; ML Research Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 06</span><span class="ev-pill ev-pill--rust">T06</span></div><h3><a href="chapter-06.html">Trust as Code: AI Security, Privacy &amp; Governance</a></h3><p>How do organizations turn privacy rules and AI risk policies into checks that run on every release?</p><p class="fh-chapter-profile">Profile: AI Security, Safety &amp; Governance Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 07</span><span class="ev-pill ev-pill--rust">T11</span></div><h3><a href="chapter-07.html">From Demo to Workflow Value: AI Product &amp; Customer Deployment</a></h3><p>Why do most AI pilots stall after a great demo, and what math proves real workflow value?</p><p class="fh-chapter-profile">Profile: AI Product &amp; Forward-Deployed Solutions Lead</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 08</span><span class="ev-pill ev-pill--rust">T10</span></div><h3><a href="chapter-08.html">High-Consequence Decisions: Clinical &amp; Regulated Healthcare AI</a></h3><p>What extra engineering controls are mandatory when a wrong model prediction can harm a patient or violate law?</p><p class="fh-chapter-profile">Profile: Clinical &amp; Regulated AI Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 09</span><span class="ev-pill ev-pill--rust">T07</span></div><h3><a href="chapter-09.html">Where Software Meets Physics: Robotics, Physical AI &amp; Accelerators</a></h3><p>Why do policies that succeed in simulation fail in the field, and what limits hardware throughput?</p><p class="fh-chapter-profile">Profile: Robotics, Physical AI &amp; Hardware Systems Engineer</p></article><article class="sd-card fh-chapter-card"><div class="ev-pills"><span class="ev-pill">Chapter 10</span><span class="ev-pill ev-pill--rust">T09</span></div><h3><a href="chapter-10.html">Domain Frontiers &amp; Your Portfolio: Science, Voice, Energy &amp; Job Intelligence</a></h3><p>How do scientific, real-time voice, and grid AI systems close the loop—and how do you prove these skills to employers?</p><p class="fh-chapter-profile">Profile: Domain AI Specialist &amp; Career Portfolio Builder</p></article></div></section>
     </main>
+    <script id="fh-snapshot-data" type="application/json">{"receipts_total":18,"receipts_verified":18,"layers_total":5,"layers_healthy":5,"all_verified":true,"overall_status":"HEALTHY","merkle_root":"90ee3479fdfad005249314a2ef87a324978b87200246c92b4b0aab7a15363fd3","merkle_prefix":"90ee3479fdfad005"}</script>
+    <script id="fh-role-tours-data" type="application/json">[{"id":"cto","label":"CTO/VP Eng","tagline":"Verify platform integrity, unit economics, compliance posture, and shippable product breadth in 2 minutes.","pages":[{"title":"Live Telemetry Command Center","href":"command-center.html","tag":"18/18 Receipts","why":"Inspect all 18 SHA-256 and Merkle-verified receipts across 5 platform layers."},{"title":"Enterprise AI FinOps & Carbon","href":"finops-lab.html","tag":"Break-Even QPS","why":"Compare API vs. reserved GPU vs. hybrid cascading economics and grid carbon intensity."},{"title":"Compliance & Governance Pack","href":"compliance.html","tag":"Audit Controls","why":"Review NIST AI RMF, EU AI Act, and OWASP LLM Top-10 control coverage."},{"title":"9 Flagship Deployable Products","href":"products.html","tag":"50 Packages","why":"Test all 9 deployable products wrapping 50 standalone zero-dependency packages."}]},{"id":"infra","label":"Staff AI Infra","tagline":"Stress-test GPU arithmetic intensity, 3D training goodput, 6-hop routing resilience, and P1 incident drills.","pages":[{"title":"GPU Roofline Simulator","href":"roofline.html","tag":"Prefill vs Decode","why":"Model H100/B200 HBM bandwidth ceilings, KV-cache pressure, and TTFT/TPOT budgets."},{"title":"3D Distributed Cluster Lab","href":"cluster-lab.html","tag":"64-4,096 GPUs","why":"Simulate DP/TP/PP/EP, NVLink vs. InfiniBand, MTBF rollbacks, and effective MFU."},{"title":"6-Hop Live Control Plane","href":"control-plane.html","tag":"Chaos Game-Day","why":"Trace live requests through TrustPlane, InferLens, AgentBox, VeriCite, Gatekeeper, PilotPulse."},{"title":"P1 Incident War-Room","href":"war-room.html","tag":"8/8 Drills","why":"Diagnose and patch realistic production outages with deterministic rollback receipts."}]},{"id":"security","label":"AI Security Lead","tagline":"Evaluate adversarial prompt-injection defenses, Pareto defense trade-offs, and policy-as-code enforcement.","pages":[{"title":"Adversarial Red-Team Harness","href":"redteam.html","tag":"Injection & PII","why":"Run deterministic jailbreak, encoding-bypass, and secret-exfiltration attack suites."},{"title":"Compliance & Audit Controls","href":"compliance.html","tag":"Signed Pack","why":"Verify tamper-evident audit chains, PII redaction gates, and regulatory control mappings."},{"title":"Pareto Defense Arena","href":"arena.html","tag":"ASR vs Latency","why":"Compare defense stacks across attack success rate, false positives, and p95 overhead."},{"title":"6-Hop Control Plane Firewall","href":"control-plane.html","tag":"MCP Allowlist","why":"Inspect TrustPlane input sanitization and AgentBox HMAC-SHA256 tool capability enforcement."}]},{"id":"applied","label":"Applied AI/Agents","tagline":"Inspect hybrid retrieval provenance, 50-turn agent memory compaction, DAG replay, and DPO/RLHF alignment.","pages":[{"title":"Hybrid RAG Diagnostics Lab","href":"rag-lab.html","tag":"BM25 + Dense","why":"Measure chunk provenance, citation faithfulness, and recall@k across retrieval pipelines."},{"title":"Long-Horizon Agent Memory Lab","href":"memory-lab.html","tag":"50-Turn Recall","why":"Compare Raw Append, Sliding Window, Rolling Summary, and Hierarchical compaction."},{"title":"Multi-Agent DAG Debugger","href":"agent-debugger.html","tag":"Trace Replay","why":"Step through bounded agent trajectories, tool-call contracts, and runaway loop breakers."},{"title":"Post-Training & KL Alignment Lab","href":"posttrain-lab.html","tag":"DPO / RLHF","why":"Audit preference pair hygiene, reward hacking drift, and KL divergence constraints."}]},{"id":"recruiter","label":"Technical Recruiter","tagline":"Verify runnable engineering proof, timed Staff capstone results, and role-mapped hiring briefs in under 2 minutes.","pages":[{"title":"Role-Mapped Hiring Briefings","href":"briefings.html","tag":"3,341 Postings","why":"Review concise capability briefs mapped directly to real employer hiring rubrics."},{"title":"Cryptographic Skill Passport","href":"passport.html","tag":"SHA-256 Proof","why":"Verify signed, reproducible proof artifacts backed by automated test suites."},{"title":"Staff AI Certification Exam","href":"certification.html","tag":"12 Challenges","why":"Inspect the 6-domain practical Staff capstone exam and downloadable Web Crypto transcript."},{"title":"Executive Showcase","href":"showcase.html","tag":"Full Index","why":"Scan top highlights across systems, benchmarks, labs, and standalone packages."}]}]</script>
+    <script>
+    (function() {
+      var toursEl = document.getElementById("fh-role-tours-data");
+      var roleGrid = document.getElementById("fh-role-grid");
+      var roleTagline = document.getElementById("fh-role-tagline");
+      var roleBtns = Array.prototype.slice.call(document.querySelectorAll(".fh-role-btn"));
+      var tours = [];
+      try {
+        tours = toursEl ? JSON.parse(toursEl.textContent || "[]") : [];
+      } catch (_e) {
+        tours = [];
+      }
+      var tourById = {};
+      tours.forEach(function(t) { tourById[t.id] = t; });
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function selectRole(roleId) {
+        var tour = tourById[roleId];
+        if (!tour || !roleGrid) return;
+        roleBtns.forEach(function(btn) {
+          var active = btn.getAttribute("data-role") === roleId;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (roleTagline) {
+          roleTagline.textContent = tour.tagline;
+        }
+        roleGrid.innerHTML = tour.pages.map(function(p, idx) {
+          return (
+            '<article class="fh-tour-card">' +
+            '<div class="fh-tour-card__top">' +
+            '<span class="fh-step-num">0' + (idx + 1) + '</span>' +
+            '<span class="fh-tag">' + escHtml(p.tag) + '</span>' +
+            '</div>' +
+            '<h3><a href="' + escHtml(p.href) + '">' + escHtml(p.title) + '</a></h3>' +
+            '<p>' + escHtml(p.why) + '</p>' +
+            '<a class="fh-card-link" href="' + escHtml(p.href) + '">Open page &#8594;</a>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      roleBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          selectRole(btn.getAttribute("data-role"));
+        });
+      });
+
+      function applyLiveSnapshot(fresh) {
+        if (!fresh || !fresh.payload || !fresh.payload.summary) return;
+        var s = fresh.payload.summary;
+        var receiptsText = s.receipts_verified + "/" + s.receipts_total;
+        var layersText = s.layers_healthy + "/" + s.layers_total;
+        var merkle = fresh.merkle_root || (fresh.attestation && fresh.attestation.merkle_root) || "";
+        var pill = document.getElementById("fh-status-pill");
+        var rc = document.getElementById("fh-receipt-count");
+        var hc = document.getElementById("fh-hero-receipts");
+        var lc = document.getElementById("fh-layer-count");
+        var mp = document.getElementById("fh-merkle-prefix");
+        if (rc) rc.textContent = receiptsText;
+        if (hc) hc.textContent = receiptsText;
+        if (lc) lc.textContent = layersText;
+        if (mp && merkle) {
+          mp.textContent = "Merkle " + merkle.slice(0, 16) + "\u2026";
+          mp.setAttribute("title", merkle);
+        }
+        if (pill) {
+          var ok = Boolean(s.all_verified);
+          pill.textContent = s.overall_status || (ok ? "HEALTHY" : "DEGRADED");
+          pill.className = ok ? "fh-pill fh-pill--ok" : "fh-pill fh-pill--warn";
+        }
+      }
+
+      fetch("runtime-mode.json")
+        .then(function(r) { return r.ok ? r.json() : { mode: "static_browser" }; })
+        .then(function(d) {
+          var live = Boolean(d && d.mode === "live_python_backend");
+          var badge = document.getElementById("fh-mode-badge");
+          if (badge) {
+            badge.textContent = live ? "LIVE BACKEND" : "STATIC VERIFIED";
+          }
+          if (!live) return;
+          fetch("/api/command-center/snapshot")
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(fresh) { if (fresh) applyLiveSnapshot(fresh); })
+            .catch(function() {});
+        })
+        .catch(function() {});
+    })();
+    </script>
     
   <footer class="sd-close">
     <div class="sd-close__in">

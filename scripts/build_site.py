@@ -48,6 +48,7 @@ from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
 from scripts.design_studio_page import build_design_studio_html
 from scripts.finops_lab_page import build_finops_lab_html
+from scripts.flagship_home import build_flagship_index_html
 from scripts.horizon_pages import (
     build_leaderboard_html,
     build_passport_html,
@@ -62,6 +63,7 @@ from scripts.rag_lab_page import build_rag_lab_html
 from scripts.redteam_page import build_redteam_html
 from scripts.rollout_page import build_rollout_html
 from scripts.roofline_page import build_roofline_html
+from scripts.tour_page import build_tour_html
 from scripts.voice_lab_page import build_voice_lab_html
 from scripts.war_room_page import build_war_room_html
 from scripts.workbench_pages import (
@@ -123,6 +125,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
             False,
             [
                 ("index.html", "Home", "start"),
+                ("tour.html", "3-Min Tour", "tour"),
                 ("command-center.html", "Command Center", "command-center"),
                 ("quickstart.html", "Quickstart", "quickstart"),
                 ("showcase.html", "Showcase", "showcase"),
@@ -469,58 +472,29 @@ def build_site() -> dict[str, Any]:
     done_chs = sum(1 for p in ch_projects if by_id.get(p["id"], {}).get("status") == "done")
     charts_by_query = exp.get("charts_by_query", {})
 
-    # 1. Build site/index.html
-    doors_html = "".join(
-        f'<article class="sd-card">'
-        f'<div class="ev-pills"><span class="ev-pill">Chapter {c["chapter"]:02d}</span><span class="ev-pill ev-pill--rust">{esc(c["theme_id"])}</span></div>'
-        f'<h3><a href="chapter-{c["chapter"]:02d}.html" style="color:inherit;text-decoration:none;">{esc(c["title"])}</a></h3>'
-        f'<p>{esc(c["question"])}</p>'
-        f'<p style="font-size:13px;color:var(--muted);">Profile: {esc(c["profile"])}</p>'
-        f'</article>'
-        for c in ch_projects
-    )
+    # 1. Build site/index.html (Flagship Home) and site/tour.html (3-Minute Guided Tour)
     canon_sum = canon.get("summary", {})
-    index_body = f"""
-    <section class="sd-hero">
-      <div class="sd-hero__in">
-        <div>
-          <p class="ev-pill ev-pill--rust" style="margin-bottom:14px;">SENSE TO SILICON · TWO-STREAM PLATFORM</p>
-          <h1>What skills do real AI jobs demand—and what runnable proof earns the role?</h1>
-          <p class="sd-hero__ans">Not another keyword list: 3,341 deduplicated postings across 389 companies distilled into 10 sequential plain-language chapters and 50 standalone, zero-dependency Python packages you can install, test, and showcase.</p>
-          <div class="sd-btns">
-            <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
-            <a class="sd-btn" href="chapter-01.html">Start Chapter 01</a>
-            <a class="sd-btn" href="packages.html">Explore 50 Packages</a>
-            <a class="sd-btn" href="themes.html">Theme Atlas</a>
-          </div>
-        </div>
-        <div class="sd-stats">
-          <div class="sd-stat"><strong>{canon_sum.get("unique_postings", 3341):,}</strong><span>Unique Postings</span></div>
-          <div class="sd-stat"><strong>{canon_sum.get("unique_companies", 389):,}</strong><span>Companies</span></div>
-          <div class="sd-stat"><strong>{done_pkgs}/50</strong><span>Verified Packages</span></div>
-          <div class="sd-stat"><strong>{done_chs}/10</strong><span>Published Chapters</span></div>
-        </div>
-      </div>
-    </section>
-    <main class="sd-wrap">
-      <section class="sd-sec">
-        <h2>How the Platform Connects Hiring Evidence to Portfolio Proof</h2>
-        <p class="sd-lead">Every chapter translates real employer requirements into plain-language engineering mechanics, then hands you five standalone zero-dependency Python packages to run and prove the skill.</p>
-        {pipeline_svg()}
-        <div class="sd-strip"><strong>Meaning:</strong> Reading builds mental models; running the 50 zero-dependency CLIs and tests produces auditable proof for every target AI job profile.</div>
-      </section>
-      <section class="sd-sec">
-        <h2>Reading-Depth Ladder (Live Status)</h2>
-        {ladder_svg(done_pkgs, done_chs, exp.get("experiment_count", 0))}
-      </section>
-      <section class="sd-sec">
-        <h2>10 Sequential Chapters · Full AI Engineering Lifecycle</h2>
-        <p class="sd-lead">Read in order from evaluation gates and retrieval through agents, inference, post-training, security, product ROI, clinical safety, robotics, and domain frontiers.</p>
-        <div class="sd-grid">{doors_html}</div>
-      </section>
-    </main>
-    """
-    (SITE_DIR / "index.html").write_text(page_shell("Start", "start", index_body), encoding="utf-8")
+    command_center_data = (
+        load_json(COMMAND_CENTER_SNAPSHOT, None) or load_or_build_command_center_snapshot()
+    )
+    (SITE_DIR / "index.html").write_text(
+        build_flagship_index_html(
+            page_shell,
+            snapshot=command_center_data,
+            canon=canon,
+            ch_projects=ch_projects,
+            done_pkgs=done_pkgs,
+            done_chs=done_chs,
+            exp_count=exp.get("experiment_count", 0),
+            pipeline_svg_html=pipeline_svg(),
+            ladder_svg_html=ladder_svg(done_pkgs, done_chs, exp.get("experiment_count", 0)),
+        ),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "tour.html").write_text(
+        build_tour_html(page_shell, snapshot=command_center_data),
+        encoding="utf-8",
+    )
 
     # 2. Build 10 sequential chapter pages (site/chapter-01.html .. chapter-10.html)
     for c in ch_projects:
@@ -856,7 +830,6 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
         build_finops_lab_html(page_shell, receipt=finops_data),
         encoding="utf-8",
     )
-    command_center_data = load_json(COMMAND_CENTER_SNAPSHOT, None) or load_or_build_command_center_snapshot()
     (SITE_DIR / "command-center.html").write_text(
         build_command_center_html(page_shell, snapshot=command_center_data),
         encoding="utf-8",

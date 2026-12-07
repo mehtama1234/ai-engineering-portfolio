@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Minute Guided Tour — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .tour-hero { background:var(--espresso); color:var(--on-espresso); padding:36px 20px 32px; }
+    .tour-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,0.8fr); gap:24px; align-items:center; }
+    .tour-hero__eyebrow { font:600 12px/1.2 var(--font-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--on-espresso-muted); margin:0 0 8px; }
+    .tour-hero h1 { margin:0 0 10px; font:500 clamp(26px,3.8vw,40px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .tour-hero__lead { margin:0; font:400 17px/1.55 var(--font-body); color:var(--on-espresso-muted); max-width:64ch; }
+    .tour-hero__stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .tour-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius-research); padding:12px 14px; min-width:0; }
+    .tour-stat strong { display:block; font:600 22px/1.15 var(--font-display); color:var(--on-espresso); overflow-wrap:anywhere; }
+    .tour-stat span { display:block; margin-top:4px; font:500 11.5px/1.3 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--on-espresso-muted); }
+
+    .tour-tracker { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:20px; margin:24px 0 20px; display:flex; flex-direction:column; gap:14px; }
+    .tour-tracker__head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .tour-tracker__status { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
+    .tour-counter { font:600 20px/1.2 var(--font-display); color:var(--ink); }
+    .tour-eta { font:500 13px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); }
+    .tour-tracker__controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+
+    .tour-bar-track { width:100%; height:12px; background:var(--sand); border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+    .tour-bar-fill { height:100%; width:0%; background:var(--rust); border-radius:999px; transition:width 0.22s ease; }
+
+    .tour-pills { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+    .tour-pill { display:flex; align-items:center; gap:8px; padding:9px 10px; background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); color:var(--ink); cursor:pointer; text-align:left; font:500 12.5px/1.25 var(--font-label); min-width:0; }
+    .tour-pill:hover, .tour-pill:focus-visible { border-color:var(--rust); outline:none; }
+    .tour-pill.is-current { background:var(--paper); border-color:var(--rust); box-shadow:inset 0 0 0 1px var(--rust); }
+    .tour-pill.is-done { background:var(--peach-soft); border-color:var(--rust); color:var(--ink); }
+    .tour-pill__num { flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:var(--paper); border:1px solid var(--line-strong); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; font:600 12px/1 var(--font-label); }
+    .tour-pill.is-done .tour-pill__num { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .tour-pill__label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    .tour-pill__check { margin-left:auto; font:700 12px/1 var(--font-label); color:var(--rust-dark); }
+
+    .tour-ctrl-btn { padding:8px 14px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; }
+    .tour-ctrl-btn:hover:not(:disabled), .tour-ctrl-btn:focus-visible:not(:disabled) { border-color:var(--rust); background:var(--peach-soft); outline:none; }
+    .tour-ctrl-btn:disabled { opacity:0.5; cursor:not-allowed; }
+    .tour-ctrl-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .tour-ctrl-btn--primary:hover:not(:disabled), .tour-ctrl-btn--primary:focus-visible:not(:disabled) { background:var(--rust-dark); border-color:var(--rust-dark); color:var(--on-rust); }
+
+    .tour-complete-banner { background:var(--peach-soft); border:2px solid var(--rust); border-radius:var(--radius-research); padding:20px 22px; margin:0 0 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .tour-complete-banner[hidden] { display:none; }
+    .tour-complete-banner h2 { margin:0 0 6px; font:600 22px/1.2 var(--font-display); color:var(--ink); }
+    .tour-complete-banner p { margin:0; font:400 15.5px/1.5 var(--font-body); color:var(--ink); max-width:62ch; }
+    .tour-complete-banner__links { display:flex; flex-wrap:wrap; gap:10px; }
+
+    .tour-steps { display:flex; flex-direction:column; gap:16px; }
+    .tour-card { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--line-strong); border-radius:var(--radius-research); padding:20px 22px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+    .tour-card.is-active { border-color:var(--rust); border-left-width:5px; }
+    .tour-card.is-done { border-left-color:var(--rust); }
+    .tour-card__top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .tour-card__meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .tour-eyebrow { font:600 12px/1.2 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; color:var(--rust-dark); }
+    .tour-window { font:500 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:2px 7px; }
+    .tour-badge { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--ink); background:var(--sand); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+    .tour-card__title { margin:0; display:flex; align-items:center; gap:10px; font:500 23px/1.2 var(--font-display); color:var(--ink); }
+    .tour-card__num { flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--sand); border:1px solid var(--line-strong); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; font:600 14px/1 var(--font-label); }
+    .tour-card.is-done .tour-card__num { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .tour-card__summary { margin:0; font:400 16px/1.55 var(--font-body); color:var(--ink); max-width:74ch; }
+    .tour-card__inspect { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:12px 16px; }
+    .tour-card__inspect h3 { margin:0 0 8px; font:600 12.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); }
+    .tour-card__inspect ul { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:5px; font:400 14.5px/1.45 var(--font-body); color:var(--ink); }
+    .tour-card__actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:4px; }
+    .tour-card__links { display:flex; flex-wrap:wrap; gap:8px; }
+    .tour-link { display:inline-block; padding:9px 14px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--sand); color:var(--ink); text-decoration:none; font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; }
+    .tour-link:hover, .tour-link:focus-visible { border-color:var(--rust); background:var(--peach-soft); outline:none; }
+    .tour-link--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .tour-link--primary:hover, .tour-link--primary:focus-visible { background:var(--rust-dark); border-color:var(--rust-dark); color:var(--on-rust); }
+
+    .tour-toggle-btn { padding:9px 14px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:600 12.5px/1.1 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; }
+    .tour-toggle-btn:hover, .tour-toggle-btn:focus-visible { border-color:var(--rust); background:var(--peach-soft); outline:none; }
+    .tour-toggle-btn.is-done { background:var(--peach-soft); border-color:var(--rust); color:var(--rust-dark); }
+
+    @media (max-width: 900px) {
+      .tour-hero__in { grid-template-columns:1fr; }
+      .tour-pills { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .tour-hero { padding:26px 16px 24px; }
+      .tour-pills { grid-template-columns:1fr; }
+      .tour-card { padding:16px; }
+      .tour-card__title { font-size:20px; }
+      .tour-card__actions { flex-direction:column; align-items:stretch; }
+      .tour-toggle-btn { width:100%; text-align:center; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum is-on">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="tour.html" class="sd-more__a is-on">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+<section class="tour-hero">
+  <div class="tour-hero__in">
+    <div>
+      <p class="tour-hero__eyebrow">Interactive 3-Minute Walkthrough · Sense to Silicon</p>
+      <h1>3-Minute Guided Tour</h1>
+      <p class="tour-hero__lead">
+        Inspect the entire AI engineering platform in five focused stops: live cryptographic
+        telemetry, a 6-hop runtime control plane, P1 incident response, GPU roofline &amp;
+        cluster physics, and verifiable compliance proofs.
+      </p>
+    </div>
+    <div class="tour-hero__stats" aria-label="Tour summary metrics">
+      <div class="tour-stat">
+        <strong>5 Steps</strong>
+        <span>3 Minutes Total</span>
+      </div>
+      <div class="tour-stat">
+        <strong>18/18</strong>
+        <span>Signed Receipts Verified</span>
+      </div>
+      <div class="tour-stat">
+        <strong>Zero CDN</strong>
+        <span>Local Assets &amp; Tokens</span>
+      </div>
+      <div class="tour-stat">
+        <strong>90ee3479fdfa</strong>
+        <span>Merkle Root Prefix</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sd-wrap">
+  <section class="tour-tracker" aria-label="Guided tour progress tracker">
+    <div class="tour-tracker__head">
+      <div class="tour-tracker__status">
+        <span id="tour-counter" class="tour-counter">0 / 5 completed</span>
+        <span id="tour-eta" class="tour-eta">3:00 remaining</span>
+      </div>
+      <div class="tour-tracker__controls">
+        <button type="button" id="tour-prev-btn" class="tour-ctrl-btn" disabled>Previous Step</button>
+        <button type="button" id="tour-next-btn" class="tour-ctrl-btn tour-ctrl-btn--primary">Next Step</button>
+        <button type="button" id="tour-reset-btn" class="tour-ctrl-btn">Reset Tour</button>
+      </div>
+    </div>
+    <div
+      id="tour-progressbar"
+      class="tour-bar-track"
+      role="progressbar"
+      aria-label="Guided tour completion progress"
+      aria-valuemin="0"
+      aria-valuemax="5"
+      aria-valuenow="0"
+    >
+      <div id="tour-bar-fill" class="tour-bar-fill" style="width:0%"></div>
+    </div>
+    <div class="tour-pills" role="navigation" aria-label="Tour step quick jump">
+      <button type="button" class="tour-pill is-current" data-step-jump="0" aria-label="Jump to Step 1: Live Telemetry Command Center"><span class="tour-pill__num">1</span><span class="tour-pill__label">Live Telemetry Command Center</span><span class="tour-pill__check" aria-hidden="true"></span></button><button type="button" class="tour-pill" data-step-jump="1" aria-label="Jump to Step 2: 6-Hop Control Plane &amp; Chaos Game-Day"><span class="tour-pill__num">2</span><span class="tour-pill__label">6-Hop Control Plane &amp; Chaos Game-Day</span><span class="tour-pill__check" aria-hidden="true"></span></button><button type="button" class="tour-pill" data-step-jump="2" aria-label="Jump to Step 3: P1 Incident War-Room"><span class="tour-pill__num">3</span><span class="tour-pill__label">P1 Incident War-Room</span><span class="tour-pill__check" aria-hidden="true"></span></button><button type="button" class="tour-pill" data-step-jump="3" aria-label="Jump to Step 4: GPU Roofline &amp; Cluster Physics"><span class="tour-pill__num">4</span><span class="tour-pill__label">GPU Roofline &amp; Cluster Physics</span><span class="tour-pill__check" aria-hidden="true"></span></button><button type="button" class="tour-pill" data-step-jump="4" aria-label="Jump to Step 5: Cryptographic Skill Passport &amp; Compliance Pack"><span class="tour-pill__num">5</span><span class="tour-pill__label">Cryptographic Skill Passport &amp; Compliance Pack</span><span class="tour-pill__check" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <section id="tour-complete-banner" class="tour-complete-banner" hidden aria-live="polite">
+    <div>
+      <h2>Tour Complete (5 / 5 Verified)</h2>
+      <p>
+        You have walked through telemetry attestation, runtime resilience, P1 incident
+        patching, silicon &amp; cluster physics, and cryptographic compliance. Next, test
+        your skills on the Staff Certification Exam or inspect the OpenAPI 3.1 Explorer.
+      </p>
+    </div>
+    <div class="tour-complete-banner__links">
+      <a class="tour-link tour-link--primary" href="certification.html">Take Certification Exam &rarr;</a>
+      <a class="tour-link" href="api-docs.html">Explore OpenAPI 3.1 &rarr;</a>
+      <a class="tour-link" href="index.html">Back to Home &rarr;</a>
+    </div>
+  </section>
+
+  <section class="tour-steps" aria-label="Guided tour steps">
+    <article class="tour-card is-active" id="tour-step-1" data-step-index="0" data-step-id="command-center">  <div class="tour-card__top">    <div class="tour-card__meta">      <span class="tour-eyebrow">Step 1 · Telemetry &amp; Attestation</span>      <span class="tour-window">0:00 - 0:35</span>    </div>    <span class="tour-badge">18 Signed Receipts · Merkle-Rooted</span>  </div>  <h2 class="tour-card__title">    <span class="tour-card__num">1</span>    <span>Live Telemetry Command Center</span>  </h2>  <p class="tour-card__summary">Start with the unified 5-layer Sense-to-Silicon System Map. Every subsystem emits a deterministic, SHA-256 signed receipt rolled into a single Merkle root so you can audit platform health in seconds.</p>  <div class="tour-card__inspect">    <h3>What to inspect in ~35 seconds</h3>    <ul><li>Inspect the 5-layer SVG architecture map and click any subsystem node to view its SHA-256 digest.</li><li>Verify the Merkle root and per-layer receipt verification counts.</li><li>Confirm zero-404 dual-mode behavior (live local API with static fallback).</li></ul>  </div>  <div class="tour-card__actions">    <div class="tour-card__links"><a class="tour-link tour-link--primary" href="command-center.html">Open Command Center &rarr;</a></div>    <button type="button" class="tour-toggle-btn" data-toggle-step="0" aria-pressed="false">      Mark Step 1 Complete    </button>  </div></article><article class="tour-card" id="tour-step-2" data-step-index="1" data-step-id="control-plane-gameday">  <div class="tour-card__top">    <div class="tour-card__meta">      <span class="tour-eyebrow">Step 2 · Runtime Resilience</span>      <span class="tour-window">0:35 - 1:15</span>    </div>    <span class="tour-badge">6 Production Hops · 10 Chaos Scenarios</span>  </div>  <h2 class="tour-card__title">    <span class="tour-card__num">2</span>    <span>6-Hop Control Plane &amp; Chaos Game-Day</span>  </h2>  <p class="tour-card__summary">Trace a live request across all 6 production hops: prompt-injection guardrail, EWMA smart router, circuit breaker, MCP tool sandbox, locked-holdout eval gate, and hash-chained audit ledger. Then review 10 deterministic fault-injection Chaos Game-Day scenarios.</p>  <div class="tour-card__inspect">    <h3>What to inspect in ~40 seconds</h3>    <ul><li>Walk through each hop in the 6-hop AI Control Plane diagram and live telemetry.</li><li>Review Chaos Game-Day scenarios covering provider brownouts, latency spikes, and injection attacks.</li><li>Verify that circuit breakers and default-deny MCP policies hold under fault injection.</li></ul>  </div>  <div class="tour-card__actions">    <div class="tour-card__links"><a class="tour-link tour-link--primary" href="control-plane.html">Open Control Plane &rarr;</a><a class="tour-link" href="control-plane.html#gameday-console">Open Chaos Game-Day &rarr;</a></div>    <button type="button" class="tour-toggle-btn" data-toggle-step="1" aria-pressed="false">      Mark Step 2 Complete    </button>  </div></article><article class="tour-card" id="tour-step-3" data-step-index="2" data-step-id="war-room">  <div class="tour-card__top">    <div class="tour-card__meta">      <span class="tour-eyebrow">Step 3 · Incident Response</span>      <span class="tour-window">1:15 - 1:50</span>    </div>    <span class="tour-badge">8 P1 Incident Drills · Verified Patches</span>  </div>  <h2 class="tour-card__title">    <span class="tour-card__num">3</span>    <span>P1 Incident War-Room</span>  </h2>  <p class="tour-card__summary">Step into 8 realistic Staff-level P1 production incidents spanning KV-cache OOM storms, silent retrieval regressions, prompt-injection exfiltration, and canary rollouts. Each drill pairs root-cause logs with verified remediation patches.</p>  <div class="tour-card__inspect">    <h3>What to inspect in ~35 seconds</h3>    <ul><li>Open a P1 drill, read the symptom telemetry, and compare candidate root causes.</li><li>Verify how each mitigation restores SLOs without introducing regressions.</li><li>Check the signed war-room receipt confirming all 8 drills pass automated checks.</li></ul>  </div>  <div class="tour-card__actions">    <div class="tour-card__links"><a class="tour-link tour-link--primary" href="war-room.html">Open P1 War-Room &rarr;</a></div>    <button type="button" class="tour-toggle-btn" data-toggle-step="2" aria-pressed="false">      Mark Step 3 Complete    </button>  </div></article><article class="tour-card" id="tour-step-4" data-step-index="3" data-step-id="roofline-cluster">  <div class="tour-card__top">    <div class="tour-card__meta">      <span class="tour-eyebrow">Step 4 · Silicon &amp; Scale Physics</span>      <span class="tour-window">1:50 - 2:25</span>    </div>    <span class="tour-badge">H100 / B200 Roofline · 64-4,096 GPUs</span>  </div>  <h2 class="tour-card__title">    <span class="tour-card__num">4</span>    <span>GPU Roofline &amp; Cluster Physics</span>  </h2>  <p class="tour-card__summary">Quantify inference and training economics from hardware arithmetic intensity up to 4,096-GPU clusters. Compare prefill compute-bound vs. decode memory-bandwidth-bound regimes, then model 3D parallelism (DP/TP/PP/EP) and failure-recovery goodput.</p>  <div class="tour-card__inspect">    <h3>What to inspect in ~35 seconds</h3>    <ul><li>Adjust batch size, quantization, and sequence length in the GPU Roofline Lab to see TTFT and TPOT shift.</li><li>Switch to the 3D Cluster Lab to inspect MFU, pipeline bubbles, and effective goodput under hardware MTBF.</li><li>Verify Python-to-JS parity between server simulation and browser interactive controls.</li></ul>  </div>  <div class="tour-card__actions">    <div class="tour-card__links"><a class="tour-link tour-link--primary" href="roofline.html">Open GPU Roofline &rarr;</a><a class="tour-link" href="cluster-lab.html">Open Cluster Lab &rarr;</a></div>    <button type="button" class="tour-toggle-btn" data-toggle-step="3" aria-pressed="false">      Mark Step 4 Complete    </button>  </div></article><article class="tour-card" id="tour-step-5" data-step-index="4" data-step-id="passport-compliance">  <div class="tour-card__top">    <div class="tour-card__meta">      <span class="tour-eyebrow">Step 5 · Cryptographic Proof &amp; Governance</span>      <span class="tour-window">2:25 - 3:00</span>    </div>    <span class="tour-badge">Merkle Proof · NIST / OWASP / EU AI Act</span>  </div>  <h2 class="tour-card__title">    <span class="tour-card__num">5</span>    <span>Cryptographic Skill Passport &amp; Compliance Pack</span>  </h2>  <p class="tour-card__summary">Finish with independently verifiable proof. Inspect the Merkle-rooted Skill Passport linking every artifact hash, and review the automated NIST AI RMF, OWASP LLM Top 10, and EU AI Act compliance mapping.</p>  <div class="tour-card__inspect">    <h3>What to inspect in ~35 seconds</h3>    <ul><li>Inspect the Merkle-rooted PROOF_PASSPORT evidence tree and artifact digests.</li><li>Review control mappings across NIST AI RMF, OWASP LLM Top 10, and EU AI Act.</li><li>Verify every claim is backed by reproducible local commands (./go and ai-portfolio doctor).</li></ul>  </div>  <div class="tour-card__actions">    <div class="tour-card__links"><a class="tour-link tour-link--primary" href="passport.html">Open Skill Passport &rarr;</a><a class="tour-link" href="compliance.html">Open Compliance Pack &rarr;</a></div>    <button type="button" class="tour-toggle-btn" data-toggle-step="4" aria-pressed="false">      Mark Step 5 Complete    </button>  </div></article>
+  </section>
+</div>
+
+<script id="tour-steps-data" type="application/json">[{"step": 1, "id": "command-center", "duration_sec": 35, "window": "0:00 - 0:35", "eyebrow": "Step 1 \u00b7 Telemetry & Attestation", "title": "Live Telemetry Command Center", "summary": "Start with the unified 5-layer Sense-to-Silicon System Map. Every subsystem emits a deterministic, SHA-256 signed receipt rolled into a single Merkle root so you can audit platform health in seconds.", "what_to_inspect": ["Inspect the 5-layer SVG architecture map and click any subsystem node to view its SHA-256 digest.", "Verify the Merkle root and per-layer receipt verification counts.", "Confirm zero-404 dual-mode behavior (live local API with static fallback)."], "metric_badge": "18 Signed Receipts \u00b7 Merkle-Rooted", "primary_link": {"href": "command-center.html", "label": "Open Command Center"}, "secondary_links": []}, {"step": 2, "id": "control-plane-gameday", "duration_sec": 40, "window": "0:35 - 1:15", "eyebrow": "Step 2 \u00b7 Runtime Resilience", "title": "6-Hop Control Plane & Chaos Game-Day", "summary": "Trace a live request across all 6 production hops: prompt-injection guardrail, EWMA smart router, circuit breaker, MCP tool sandbox, locked-holdout eval gate, and hash-chained audit ledger. Then review 10 deterministic fault-injection Chaos Game-Day scenarios.", "what_to_inspect": ["Walk through each hop in the 6-hop AI Control Plane diagram and live telemetry.", "Review Chaos Game-Day scenarios covering provider brownouts, latency spikes, and injection attacks.", "Verify that circuit breakers and default-deny MCP policies hold under fault injection."], "metric_badge": "6 Production Hops \u00b7 10 Chaos Scenarios", "primary_link": {"href": "control-plane.html", "label": "Open Control Plane"}, "secondary_links": [{"href": "control-plane.html#gameday-console", "label": "Open Chaos Game-Day"}]}, {"step": 3, "id": "war-room", "duration_sec": 35, "window": "1:15 - 1:50", "eyebrow": "Step 3 \u00b7 Incident Response", "title": "P1 Incident War-Room", "summary": "Step into 8 realistic Staff-level P1 production incidents spanning KV-cache OOM storms, silent retrieval regressions, prompt-injection exfiltration, and canary rollouts. Each drill pairs root-cause logs with verified remediation patches.", "what_to_inspect": ["Open a P1 drill, read the symptom telemetry, and compare candidate root causes.", "Verify how each mitigation restores SLOs without introducing regressions.", "Check the signed war-room receipt confirming all 8 drills pass automated checks."], "metric_badge": "8 P1 Incident Drills \u00b7 Verified Patches", "primary_link": {"href": "war-room.html", "label": "Open P1 War-Room"}, "secondary_links": []}, {"step": 4, "id": "roofline-cluster", "duration_sec": 35, "window": "1:50 - 2:25", "eyebrow": "Step 4 \u00b7 Silicon & Scale Physics", "title": "GPU Roofline & Cluster Physics", "summary": "Quantify inference and training economics from hardware arithmetic intensity up to 4,096-GPU clusters. Compare prefill compute-bound vs. decode memory-bandwidth-bound regimes, then model 3D parallelism (DP/TP/PP/EP) and failure-recovery goodput.", "what_to_inspect": ["Adjust batch size, quantization, and sequence length in the GPU Roofline Lab to see TTFT and TPOT shift.", "Switch to the 3D Cluster Lab to inspect MFU, pipeline bubbles, and effective goodput under hardware MTBF.", "Verify Python-to-JS parity between server simulation and browser interactive controls."], "metric_badge": "H100 / B200 Roofline \u00b7 64-4,096 GPUs", "primary_link": {"href": "roofline.html", "label": "Open GPU Roofline"}, "secondary_links": [{"href": "cluster-lab.html", "label": "Open Cluster Lab"}]}, {"step": 5, "id": "passport-compliance", "duration_sec": 35, "window": "2:25 - 3:00", "eyebrow": "Step 5 \u00b7 Cryptographic Proof & Governance", "title": "Cryptographic Skill Passport & Compliance Pack", "summary": "Finish with independently verifiable proof. Inspect the Merkle-rooted Skill Passport linking every artifact hash, and review the automated NIST AI RMF, OWASP LLM Top 10, and EU AI Act compliance mapping.", "what_to_inspect": ["Inspect the Merkle-rooted PROOF_PASSPORT evidence tree and artifact digests.", "Review control mappings across NIST AI RMF, OWASP LLM Top 10, and EU AI Act.", "Verify every claim is backed by reproducible local commands (./go and ai-portfolio doctor)."], "metric_badge": "Merkle Proof \u00b7 NIST / OWASP / EU AI Act", "primary_link": {"href": "passport.html", "label": "Open Skill Passport"}, "secondary_links": [{"href": "compliance.html", "label": "Open Compliance Pack"}]}]</script>
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "ai_portfolio_tour_v1";
+  var dataEl = document.getElementById("tour-steps-data");
+  var STEPS = [];
+  try {
+    STEPS = dataEl ? JSON.parse(dataEl.textContent || "[]") : [];
+  } catch (_err) {
+    STEPS = [];
+  }
+  var TOTAL = STEPS.length || 5;
+
+  var state = {
+    current: 0,
+    completed: {}
+  };
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        if (typeof parsed.current === "number" && parsed.current >= 0 && parsed.current < TOTAL) {
+          state.current = parsed.current;
+        }
+        if (parsed.completed && typeof parsed.completed === "object") {
+          state.completed = parsed.completed;
+        }
+      }
+    } catch (_err) {
+      // Safe fallback to in-memory state when localStorage is unavailable.
+    }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_err) {
+      // Ignore storage quota or private-mode errors.
+    }
+  }
+
+  function formatSeconds(sec) {
+    var s = Math.max(0, Math.round(sec));
+    var m = Math.floor(s / 60);
+    var rem = s % 60;
+    return m + ":" + (rem < 10 ? "0" + rem : String(rem));
+  }
+
+  function render(shouldScroll) {
+    var doneCount = 0;
+    var remainingSec = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      if (state.completed[String(i)]) {
+        doneCount += 1;
+      } else {
+        remainingSec += (STEPS[i] && STEPS[i].duration_sec) ? STEPS[i].duration_sec : 36;
+      }
+    }
+
+    var pct = Math.round((doneCount / TOTAL) * 100);
+    var counterEl = document.getElementById("tour-counter");
+    var etaEl = document.getElementById("tour-eta");
+    var barEl = document.getElementById("tour-progressbar");
+    var fillEl = document.getElementById("tour-bar-fill");
+    var prevBtn = document.getElementById("tour-prev-btn");
+    var nextBtn = document.getElementById("tour-next-btn");
+    var bannerEl = document.getElementById("tour-complete-banner");
+
+    if (counterEl) counterEl.textContent = doneCount + " / " + TOTAL + " completed";
+    if (etaEl) {
+      etaEl.textContent = doneCount === TOTAL
+        ? "All steps completed"
+        : formatSeconds(remainingSec) + " remaining";
+    }
+    if (barEl) barEl.setAttribute("aria-valuenow", String(doneCount));
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (prevBtn) prevBtn.disabled = state.current <= 0;
+    if (nextBtn) nextBtn.disabled = state.current >= TOTAL - 1;
+    if (bannerEl) bannerEl.hidden = doneCount < TOTAL;
+
+    var pills = document.querySelectorAll("[data-step-jump]");
+    for (var p = 0; p < pills.length; p++) {
+      var pIdx = Number(pills[p].getAttribute("data-step-jump"));
+      var pDone = Boolean(state.completed[String(pIdx)]);
+      pills[p].classList.toggle("is-current", pIdx === state.current);
+      pills[p].classList.toggle("is-done", pDone);
+      var chk = pills[p].querySelector(".tour-pill__check");
+      if (chk) chk.textContent = pDone ? "✓" : "";
+    }
+
+    var cards = document.querySelectorAll(".tour-card[data-step-index]");
+    for (var c = 0; c < cards.length; c++) {
+      var cIdx = Number(cards[c].getAttribute("data-step-index"));
+      var cDone = Boolean(state.completed[String(cIdx)]);
+      cards[c].classList.toggle("is-active", cIdx === state.current);
+      cards[c].classList.toggle("is-done", cDone);
+      var btn = cards[c].querySelector("[data-toggle-step]");
+      if (btn) {
+        btn.classList.toggle("is-done", cDone);
+        btn.setAttribute("aria-pressed", cDone ? "true" : "false");
+        btn.textContent = cDone
+          ? "Completed (Undo Step " + (cIdx + 1) + ")"
+          : "Mark Step " + (cIdx + 1) + " Complete";
+      }
+    }
+
+    if (shouldScroll) {
+      var activeCard = document.getElementById("tour-step-" + (state.current + 1));
+      if (activeCard && typeof activeCard.scrollIntoView === "function") {
+        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  function setStep(idx, shouldScroll) {
+    if (idx < 0 || idx >= TOTAL) return;
+    state.current = idx;
+    saveState();
+    render(Boolean(shouldScroll));
+  }
+
+  function toggleComplete(idx) {
+    var key = String(idx);
+    if (state.completed[key]) {
+      delete state.completed[key];
+    } else {
+      state.completed[key] = true;
+      if (idx === state.current && idx < TOTAL - 1) {
+        state.current = idx + 1;
+      }
+    }
+    saveState();
+    render(false);
+  }
+
+  function resetTour() {
+    state.current = 0;
+    state.completed = {};
+    saveState();
+    render(false);
+  }
+
+  loadState();
+  render(false);
+
+  var prevBtn = document.getElementById("tour-prev-btn");
+  var nextBtn = document.getElementById("tour-next-btn");
+  var resetBtn = document.getElementById("tour-reset-btn");
+  if (prevBtn) prevBtn.addEventListener("click", function () { setStep(state.current - 1, true); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { setStep(state.current + 1, true); });
+  if (resetBtn) resetBtn.addEventListener("click", resetTour);
+
+  var jumpBtns = document.querySelectorAll("[data-step-jump]");
+  for (var j = 0; j < jumpBtns.length; j++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        setStep(Number(btn.getAttribute("data-step-jump")), true);
+      });
+    })(jumpBtns[j]);
+  }
+
+  var toggleBtns = document.querySelectorAll("[data-toggle-step]");
+  for (var t = 0; t < toggleBtns.length; t++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        toggleComplete(Number(btn.getAttribute("data-toggle-step")));
+      });
+    })(toggleBtns[t]);
+  }
+})();
+</script>
+
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

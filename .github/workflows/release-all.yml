@@ -1,0 +1,57 @@
+name: Release All Wheels
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release-wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and smoke-verify all 5 PEP 427 wheels
+        run: |
+          python3 scripts/build_release_wheels.py \
+            --out-dir dist \
+            --receipt experiments/results/release_kit_receipt.json
+
+      - name: Verify CHECKSUMS.txt and signed release receipt
+        run: |
+          (cd dist && sha256sum -c CHECKSUMS.txt)
+          python3 scripts/build_release_wheels.py \
+            --out-dir dist \
+            --receipt experiments/results/release_kit_receipt.json \
+            --verify-only
+
+      - name: Upload wheel bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-wheels-bundle
+          path: |
+            dist/*.whl
+            dist/CHECKSUMS.txt
+            experiments/results/release_kit_receipt.json
+
+      - name: Publish GitHub Release on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/*.whl \
+            dist/CHECKSUMS.txt \
+            experiments/results/release_kit_receipt.json \
+            --title "AI Engineering Portfolio ${GITHUB_REF_NAME}" \
+            --generate-notes

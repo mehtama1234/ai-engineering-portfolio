@@ -1,0 +1,117 @@
+name: Community Benchmark PR Verification
+
+on:
+  pull_request:
+    paths:
+      - "experiments/runs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-community-benchmark:
+    name: Verify Receipts & Rebuild Arena Report
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify all signed benchmark receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          receipts=(experiments/runs/*.json)
+          if [ "${#receipts[@]}" -eq 0 ]; then
+            echo "ERROR: No receipt JSON files found under experiments/runs/" >&2
+            exit 1
+          fi
+          for f in "${receipts[@]}"; do
+            python3 experiments/empirical_bench.py --verify-receipt "$f"
+          done
+
+      - name: Rebuild and verify Arena report
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=.:src python3 experiments/arena_runner.py
+          PYTHONPATH=.:src python3 experiments/arena_runner.py --verify-receipt experiments/results/arena_report.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report_path = Path("experiments/results/arena_report.json")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          summary = report["summary"]
+          rejected = int(summary["rejected_receipts"])
+          ingested = int(summary["ingested_receipts"])
+          assert rejected == 0, f"Expected 0 rejected receipts, found {rejected}"
+          assert ingested >= 1, f"Expected >= 1 ingested receipts, found {ingested}"
+          print(
+              f"Arena verification PASS: ingested={ingested}, "
+              f"rejected={rejected}, frontier={report['pareto_frontier_ids']}"
+          )
+          PY
+
+      - name: Rebuild static site and verify Arena page
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/build_site.py
+          test -s site/arena.html
+
+      - name: Write verification summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("experiments/results/arena_report.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          lines = [
+              "## Community Benchmark PR Verification",
+              "",
+              f"- **Ingested Receipts:** `{summary['ingested_receipts']}`",
+              f"- **Rejected Receipts:** `{summary['rejected_receipts']}`",
+              f"- **Total Arena Entries:** `{summary['entries_total']}`",
+              f"- **Pareto Frontier:** `{', '.join(report['pareto_frontier_ids'])}`",
+              f"- **Arena Report SHA-256:** `{report['receipt_sha256']}`",
+              "",
+              "### Verified Runs",
+              "",
+              "| Receipt File | Provider | Model | Pass Rate | SHA-256 (prefix) |",
+              "| --- | --- | --- | --- | --- |",
+          ]
+          for path in sorted(Path("experiments/runs").glob("*.json")):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              passed = data.get("probes_passed", "?")
+              total = data.get("probes_total", "?")
+              lines.append(
+                  f"| `{path.name}` | `{data.get('provider', 'unknown')}` | "
+                  f"`{data.get('model', 'unknown')}` | `{passed}/{total}` | "
+                  f"`{str(data.get('receipt_sha256', ''))[:16]}` |"
+              )
+          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_file:
+              with open(summary_file, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+
+      - name: Upload Arena verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: community-benchmark-arena-verification
+          path: |
+            experiments/results/arena_report.json
+            site/arena.html
+          retention-days: 14

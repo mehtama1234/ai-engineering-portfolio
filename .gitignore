@@ -6,3 +6,4 @@ data/raw/
 data/html/
 
 .agents/
+dist/

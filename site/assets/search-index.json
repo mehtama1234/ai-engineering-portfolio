@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 42,
-    "total": 140
+    "pages": 43,
+    "total": 141
   },
   "items": [
     {
@@ -29,6 +29,27 @@
         "sense to silicon"
       ],
       "keywords": "index Start — AI Jobs · Sense to Silicon Portfolio Home & Executive Overview Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts. index.html home start overview portfolio sense to silicon"
+    },
+    {
+      "id": "page:studio",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Signal Desk v0.4 Studio — Interactive Workspace",
+      "subtitle": "React + TypeScript Evidence Atlas, CnUnit Course Reader, Flow Control Plane & Systems Lab Bench",
+      "summary": "Zero-CDN Signal Desk v0.4.0 Studio unifying the North Star Evidence Atlas, 10 interactive CnUnit chapters with live toys, 6-hop Flow Control Plane, 8-tab Systems Lab Bench, 50-package Bento gallery, P1 War-Room, and verifiable Proof Studio.",
+      "href": "studio/index.html",
+      "tags": [
+        "studio",
+        "signal desk",
+        "atlas",
+        "course",
+        "flow",
+        "labs",
+        "bento",
+        "war-room",
+        "proof"
+      ],
+      "keywords": "studio Signal Desk v0.4 Studio — Interactive Workspace React + TypeScript Evidence Atlas, CnUnit Course Reader, Flow Control Plane & Systems Lab Bench Zero-CDN Signal Desk v0.4.0 Studio unifying the North Star Evidence Atlas, 10 interactive CnUnit chapters with live toys, 6-hop Flow Control Plane, 8-tab Systems Lab Bench, 50-package Bento gallery, P1 War-Room, and verifiable Proof Studio. studio/index.html studio signal desk atlas course flow labs bento war-room proof"
     },
     {
       "id": "page:control-plane",
@@ -2491,5 +2512,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "5b999740d89ff72652fc04af33bc6717d0ecce0687e5464c23981b5db8f2ae98"
+  "index_sha256": "0c16f31682e01bf71e318d7da7a2d1476b661e5341cdee629a24b0c27c1aa698"
 }

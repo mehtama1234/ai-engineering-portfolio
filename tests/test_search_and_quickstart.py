@@ -89,9 +89,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert counts["war_room"] == 8
     assert counts["design_studio"] == 6
     assert counts["agent_dags"] == 5
-    assert counts["pages"] == 42
-    assert counts["total"] == 140
-    assert len(index["items"]) == 140
+    assert counts["pages"] == 43
+    assert counts["total"] == 141
+    assert len(index["items"]) == 141
 
     hrefs = {item["href"] for item in index["items"]}
     assert "roofline.html" in hrefs
@@ -341,7 +341,7 @@ def test_quickstart_page_handles_empty_fallback_inputs() -> None:
 
 def test_verify_search_index_rejects_javascript_and_traversal_hrefs() -> None:
     base = build_search_index()
-    for bad_href in ("javascript:alert(1)//.html", "../secret.html", "..html", "sub/page.html"):
+    for bad_href in ("javascript:alert(1)//.html", "../secret.html", "..html", "sub/../page.html", "a/b/c.html"):
         tampered = copy.deepcopy(base)
         tampered["items"][0]["href"] = bad_href
         tampered["index_sha256"] = compute_index_sha256(tampered)

@@ -69,24 +69,30 @@ def check_static_integrity() -> list[str]:
     if themes_path.exists() and themes_path.stat().st_size >= 300 * 1024:
         errors.append(f"themes.html exceeds 300 KB ({themes_path.stat().st_size} bytes)")
 
-    for hfile in sorted(SITE_DIR.glob("*.html")):
+    html_files = list(sorted(SITE_DIR.glob("*.html")))
+    studio_html = SITE_DIR / "studio" / "index.html"
+    if studio_html.is_file():
+        html_files.append(studio_html)
+
+    for hfile in html_files:
         content = hfile.read_text(encoding="utf-8")
         parser = LinkCollector()
         parser.feed(content)
         visible = " ".join(parser.text_chunks).lower()
+        rel_label = str(hfile.relative_to(SITE_DIR))
         for word in BANNED_CLICHES:
             if re.search(rf"\b{re.escape(word)}\b", visible):
-                errors.append(f"Banned cliché '{word}' in {hfile.name}")
+                errors.append(f"Banned cliché '{word}' in {rel_label}")
         for tag, ref in parser.refs:
             if ref.startswith(("#", "mailto:")):
                 continue
             if ref.startswith(("http://", "https://")):
                 if tag in ("link", "script", "img"):
-                    errors.append(f"External CDN asset in {hfile.name}: <{tag}> {ref}")
+                    errors.append(f"External CDN asset in {rel_label}: <{tag}> {ref}")
                 continue
             target = (hfile.parent / ref.split("#", 1)[0]).resolve()
             if not target.exists():
-                errors.append(f"Broken local link in {hfile.name}: {ref}")
+                errors.append(f"Broken local link in {rel_label}: {ref}")
     return errors
 
 
@@ -96,9 +102,12 @@ def run_browser_checks() -> tuple[list[str], dict]:
     errors: list[str] = []
     stats = {"checks": 0, "overflows": 0, "console_errors": 0, "external_reqs": 0}
     all_html = sorted(p.name for p in SITE_DIR.glob("*.html"))
+    if (SITE_DIR / "studio" / "index.html").is_file():
+        all_html.append("studio/index.html")
     priority_pages = [
         "products.html",
         "index.html",
+        "studio/index.html",
         "tour.html",
         "command-center.html",
         "certification.html",

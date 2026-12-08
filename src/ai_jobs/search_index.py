@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 42,
+    "pages": 43,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -57,7 +57,7 @@ CATEGORY_TO_COUNT_KEY: dict[str, str] = {
 }
 
 HUB_PAGES: tuple[dict[str, Any], ...] = (
-    # Primary & Interactive Studios (22)
+    # Primary & Interactive Studios (23)
     {
         "id": "index",
         "title": "Start — AI Jobs · Sense to Silicon",
@@ -65,6 +65,14 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts.",
         "href": "index.html",
         "tags": ["home", "start", "overview", "portfolio", "sense to silicon"],
+    },
+    {
+        "id": "studio",
+        "title": "Signal Desk v0.4 Studio — Interactive Workspace",
+        "subtitle": "React + TypeScript Evidence Atlas, CnUnit Course Reader, Flow Control Plane & Systems Lab Bench",
+        "summary": "Zero-CDN Signal Desk v0.4.0 Studio unifying the North Star Evidence Atlas, 10 interactive CnUnit chapters with live toys, 6-hop Flow Control Plane, 8-tab Systems Lab Bench, 50-package Bento gallery, P1 War-Room, and verifiable Proof Studio.",
+        "href": "studio/index.html",
+        "tags": ["studio", "signal desk", "atlas", "course", "flow", "labs", "bento", "war-room", "proof"],
     },
     {
         "id": "control-plane",
@@ -754,7 +762,7 @@ def verify_search_index(data: dict[str, Any]) -> tuple[bool, list[str]]:
                 errors.append(f"item[{idx}] ({item_id}) href must not contain query string: {href!r}")
             if not href.endswith(".html"):
                 errors.append(f"item[{idx}] ({item_id}) href must end with .html: {href!r}")
-            if ".." in href or not re.fullmatch(r"[A-Za-z0-9._-]+\.html", href):
+            if ".." in href or not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)?[A-Za-z0-9._-]+\.html", href):
                 errors.append(f"item[{idx}] ({item_id}) invalid relative html href: {href!r}")
 
         count_key = CATEGORY_TO_COUNT_KEY.get(category)

@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"],
+      "react/jsx-dev-runtime": ["./node_modules/@types/react/jsx-dev-runtime.d.ts"],
+      "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/client": ["./node_modules/@types/react-dom/client.d.ts"],
+      "@mehtama1234/signal-desk-ui": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/core.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/charts": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/charts/index.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/flow": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/flow/index.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/flow/*": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/flow/*"
+      ],
+      "@mehtama1234/signal-desk-ui/boards": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/boards/index.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/boards/CnUnit": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/boards/CnUnit.tsx"
+      ],
+      "@mehtama1234/signal-desk-ui/boards/reexports/*": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/boards/reexports/*"
+      ],
+      "@mehtama1234/signal-desk-ui/boards/*": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/boards/*"
+      ],
+      "@mehtama1234/signal-desk-ui/story": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/story/index.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/agent": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/agent/index.ts"
+      ],
+      "@mehtama1234/signal-desk-ui/words": [
+        "/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d/src/words.ts"
+      ]
+    }
+  },
+  "include": ["src"]
+}

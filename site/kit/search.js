@@ -419,7 +419,7 @@
 
   function navigateTo(item) {
     if (!item || typeof item.href !== "string") return;
-    if (!/^[A-Za-z0-9._-]+\.html$/.test(item.href) || item.href.indexOf("..") >= 0) return;
+    if (!/^(?:[A-Za-z0-9_-]+\/)?[A-Za-z0-9._-]+\.html$/.test(item.href) || item.href.indexOf("..") >= 0) return;
     closeModal();
     if (typeof window !== "undefined" && window.location) {
       window.location.href = item.href;

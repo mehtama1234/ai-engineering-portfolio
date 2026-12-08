@@ -264,9 +264,11 @@ def test_python_and_js_simulator_exact_parity():
         "console.log(JSON.stringify(out));\n"
     )
     proc = subprocess.run(
-        [node_bin, "-e", harness],
+        [node_bin],
+        input=harness,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
         timeout=10,
     )
@@ -330,7 +332,7 @@ def test_ds06_half_integer_score_python_js_parity():
         f"const rNeg = simulateStatic(DS06, {json.dumps(cfg_neg_stale)});\n"
         "console.log(JSON.stringify({r1, r5, rNeg}));\n"
     )
-    proc = subprocess.run([node_bin, "-e", harness], capture_output=True, text=True, check=True, timeout=10)
+    proc = subprocess.run([node_bin], input=harness, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
     js_out = json.loads(proc.stdout)
 
     assert (js_out["r1"]["checks_passed"], js_out["r1"]["checks_total"], js_out["r1"]["score"]) == (1, 8, 13)

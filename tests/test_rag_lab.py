@@ -316,9 +316,11 @@ def test_python_and_js_rag_lab_exact_parity():
         "console.log(JSON.stringify({ qOut, bOut }));\n"
     )
     proc = subprocess.run(
-        [node_bin, "-e", harness],
+        [node_bin],
+        input=harness,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
         timeout=15,
     )

@@ -242,7 +242,9 @@ def run_playwright_audit() -> tuple[list[str], dict[str, Any]]:
                         context = browser.new_context(viewport={"width": width, "height": height})
                         context.add_init_script(
                             f"localStorage.setItem('sd-studio-theme', {json.dumps(theme)});"
-                            f"document.documentElement.setAttribute('data-theme', {json.dumps(theme)});"
+                            f"document.addEventListener('DOMContentLoaded', () => {{"
+                            f" if (document.documentElement) document.documentElement.setAttribute('data-theme', {json.dumps(theme)});"
+                            f"}});"
                         )
                         page = context.new_page()
 
@@ -341,7 +343,9 @@ def run_playwright_audit() -> tuple[list[str], dict[str, Any]]:
                 smoke_ctx = browser.new_context(viewport={"width": 1280, "height": 800})
                 smoke_ctx.add_init_script(
                     "localStorage.setItem('sd-studio-theme', 'research-light');"
-                    "document.documentElement.setAttribute('data-theme', 'research-light');"
+                    "document.addEventListener('DOMContentLoaded', () => {"
+                    " if (document.documentElement) document.documentElement.setAttribute('data-theme', 'research-light');"
+                    "});"
                 )
                 smoke_page = smoke_ctx.new_page()
                 smoke_errs: list[str] = []

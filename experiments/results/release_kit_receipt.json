@@ -1,7 +1,7 @@
 {
   "all_verified": true,
   "checksums_filename": "CHECKSUMS.txt",
-  "checksums_sha256": "870c62cb8fc5fd24d78d4000c8ac73dc8df96bd8a0c4da22a6791c5ad33b7f88",
+  "checksums_sha256": "433dc597e2e037b5c1571e12f4bad4e0fe56c71040f4930a465bd49cf55919d1",
   "invariants": [
     {
       "detail": "Built 5/5 PEP 427 py3-none-any wheels.",
@@ -57,7 +57,7 @@
   "isolated_imports_passed": 5,
   "packages_total": 5,
   "python_requires": ">=3.10",
-  "receipt_sha256": "c4155804dea286efda2ed10919ee901a02d6c41c5da03fb9cefb63e5936b8e56",
+  "receipt_sha256": "eb97db81b9868da7b677fabbec92571fdffbb83909368a25d7293de3e76862a2",
   "schema_version": "1.0.0",
   "suite": "release-kit-wheel-builder",
   "wheel_generator": "ai-engineering-portfolio-wheel-builder",
@@ -83,8 +83,8 @@
       "pyproject": "pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "e428f0799d3aed42789754ceb17f3701f587136459bbebd373db4eb89f1f93cd",
-      "size_bytes": 263642,
+      "sha256": "9b31e8001fd9e3d4bca0c54d34df58a4104472603f38b0fc72b59179de92a9e3",
+      "size_bytes": 265478,
       "smoke_target": "ai_jobs.cli:main",
       "version": "0.1.0",
       "wheel_filename": "ai_jobs_research-0.1.0-py3-none-any.whl"
@@ -103,8 +103,8 @@
       "pyproject": "integrations/gatekeeper-action/pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "616c64612616bdf488a71eb296b2bfe835298b09285256ada72478dba39da86d",
-      "size_bytes": 2493,
+      "sha256": "8156329ad2eb536be8915617ed98662f3cf44d91e88473295b43409805f3c6d0",
+      "size_bytes": 2511,
       "smoke_target": "entrypoint:main",
       "version": "0.1.0",
       "wheel_filename": "gatekeeper_action-0.1.0-py3-none-any.whl"
@@ -123,8 +123,8 @@
       "pyproject": "integrations/agentbox-mcp-sidecar/pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "2f1a28aef980cf9e7c09af324a8cd745c144cea79399d265c7ffde691408f1cd",
-      "size_bytes": 2741,
+      "sha256": "4923ea7c38eb191b93003440a0c2d36b7b16c72a2d18a5e88a76dae05e96bfd8",
+      "size_bytes": 2758,
       "smoke_target": "sidecar:MCPSecuritySidecar",
       "version": "0.1.0",
       "wheel_filename": "agentbox_mcp_sidecar-0.1.0-py3-none-any.whl"
@@ -141,8 +141,8 @@
       "pyproject": "integrations/inferlens-proxy/pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "8452f2aeb4c89d8aa9aa3661fb08517c2a85574085c476a6f30bfe52a6ecf99f",
-      "size_bytes": 2587,
+      "sha256": "a90821c4bea3e694e75f3075b72eb8790c86072d36d31bd558cbe35a74d30e72",
+      "size_bytes": 2607,
       "smoke_target": "proxy:InferLensRouterState",
       "version": "0.1.0",
       "wheel_filename": "inferlens_proxy-0.1.0-py3-none-any.whl"
@@ -159,8 +159,8 @@
       "pyproject": "integrations/trustplane-middleware/pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "2965685adb637483f2fcad07abb90882e1a845cd9a4b9d47cd505877842754a7",
-      "size_bytes": 2848,
+      "sha256": "590e4c674871c799f79248eccf1da5a394b35c1dd37679cce4ed18c67d8d69fc",
+      "size_bytes": 2865,
       "smoke_target": "middleware:TrustPlaneWSGIMiddleware",
       "version": "0.1.0",
       "wheel_filename": "trustplane_middleware-0.1.0-py3-none-any.whl"

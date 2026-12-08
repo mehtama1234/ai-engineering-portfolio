@@ -44,10 +44,10 @@ def _extract_headline_metric(payload: Any) -> str:
     return "bench_ok"
 
 
-def run_package_bench(slug: str, module: str, timeout: float = 15.0) -> dict[str, Any]:
+def run_package_bench(slug: str, module: str, timeout: float = 30.0) -> dict[str, Any]:
     src_dir = REPO_ROOT / "packages" / slug / "src"
     env = dict(os.environ)
-    env["PYTHONPATH"] = f"{src_dir}:{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(src_dir)
+    env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(src_dir)
     t0 = time.perf_counter()
     res = subprocess.run(
         [sys.executable, "-m", f"{module}.cli", "--bench"],

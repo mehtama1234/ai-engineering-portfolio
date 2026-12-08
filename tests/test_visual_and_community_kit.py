@@ -111,8 +111,23 @@ def _find_playwright_python() -> str | None:
 
 
 def test_visual_snapshots_does_not_eagerly_import_playwright() -> None:
-    assert "playwright" not in sys.modules
-    assert "playwright.sync_api" not in sys.modules
+    res = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys; sys.path.insert(0, 'scripts'); "
+                "import visual_snapshots; "
+                "assert 'playwright' not in sys.modules; "
+                "assert 'playwright.sync_api' not in sys.modules"
+            ),
+        ],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr
 
 
 def test_read_png_dimensions_valid_synthetic_png() -> None:

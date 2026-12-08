@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -56,7 +57,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     env = dict(os.environ)
     src_path = str(REPO_ROOT / spec["owned_path"] / "src")
-    env["PYTHONPATH"] = f"{src_path}:{env['PYTHONPATH']}" if env.get("PYTHONPATH") else src_path
+    env["PYTHONPATH"] = f"{src_path}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else src_path
     cmd = [sys.executable, "-m", f"{spec['module']}.cli", *args.pkg_args]
     return subprocess.run(cmd, env=env, cwd=str(REPO_ROOT), check=False).returncode
 
@@ -68,7 +69,22 @@ def cmd_test_all(args: argparse.Namespace) -> int:
         return 0
     failed = []
     for s in specs:
-        res = subprocess.run(s["acceptance_cmd"], shell=True, cwd=str(REPO_ROOT), capture_output=True, text=True)
+        tokens = shlex.split(s["acceptance_cmd"])
+        env = dict(os.environ)
+        idx = 0
+        while idx < len(tokens) and "=" in tokens[idx] and not tokens[idx].startswith("-"):
+            k, v = tokens[idx].split("=", 1)
+            if k == "PYTHONPATH" and env.get("PYTHONPATH"):
+                env[k] = f"{v}{os.pathsep}{env['PYTHONPATH']}"
+            else:
+                env[k] = v
+            idx += 1
+        cmd = tokens[idx:]
+        if cmd and cmd[0] == "pytest":
+            cmd = [sys.executable, "-m", "pytest", *cmd[1:]]
+        elif cmd and cmd[0] in ("python", "python3"):
+            cmd = [sys.executable, *cmd[1:]]
+        res = subprocess.run(cmd, env=env, cwd=str(REPO_ROOT), capture_output=True, text=True)
         if res.returncode != 0:
             failed.append((s["slug"], (res.stderr or res.stdout)[-300:]))
     print(f"Package Suite Tests: {len(specs) - len(failed)}/{len(specs)} passed")

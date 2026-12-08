@@ -1621,11 +1621,14 @@ def run_benchmark(num_entries: int = 64) -> dict[str, Any]:
         sqlite_audit_ms = (time.perf_counter() - t_audit) * 1000.0
 
         # Flip 1 byte in a copy of the SQLite file inside a stored payload string
+        # (flip every occurrence in case B-tree page splits left stale copies in free space)
         raw_db = bytearray(db_path.read_bytes())
         marker = b"DEC-BENCH-00001"
         offset = raw_db.find(marker)
         if offset != -1:
-            raw_db[offset + len(marker) - 1] ^= 0x01
+            while offset != -1:
+                raw_db[offset + len(marker) - 1] ^= 0x01
+                offset = raw_db.find(marker, offset + len(marker))
         else:
             raw_db[-1] ^= 0x01
         tampered_path.write_bytes(bytes(raw_db))

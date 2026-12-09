@@ -128,18 +128,19 @@ Every flagship product wraps 5–10 standalone packages from `packages/` with a 
 
 ## 10-for-10 Standalone Flagship Portfolio Map
 
-`ai-engineering-portfolio` is the pure-stdlib verification hub and editorial atlas. Each of the 10 hiring-market areas is paired with a dedicated standalone production repository using real frameworks (FastAPI, SQLite FTS5/Postgres, `httpx` async SSE, NumPy/PyTorch/TRL, Signal Desk UI):
+`ai-engineering-portfolio` is the pure-stdlib verification hub and editorial atlas. Each of the 10 hiring-market areas is paired with a dedicated standalone production repository using real frameworks (FastAPI, SQLite FTS5/Postgres, `httpx` async SSE, NumPy/PyTorch/TRL, Signal Desk UI), unified end-to-end by **[`ai-platform-mesh`](https://github.com/mehtama1234/ai-platform-mesh)** (`docker-compose.yml`, Postgres 16, Prometheus + Grafana SLO alerts, W3C `traceparent`, multi-tenant auth, live 6-service chaos failover, and closed-loop HITL → DPO flywheel):
 
 | Area | Standalone Flagship Repo | Stack & Core Proof |
 |---|---|---|
+| **00 · Unified Production Mesh** | [`ai-platform-mesh`](https://github.com/mehtama1234/ai-platform-mesh) | Live 6-service HTTP mesh (`TrustPlane -> InferLens -> VeriCite -> Clinical Audit -> DataForge`), Postgres migrations, Prometheus `/metrics` + Grafana SLOs, `0` dropped requests on mid-load 503 failover (`18` tests, signed E2E receipt) |
 | **01 · Eval & Observability** | `meridian` (+ `products/gatekeeper`) | Evaluator-isolated optimization kernel (`capsule.lock.json`, hash-chained `events.jsonl`) and CI release gates |
-| **02 · Data & Retrieval (RAG)** | `vericite-rag` | FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval, RRF, span-level citation verifier, calibrated abstention (`Recall@5=0.9722`, `MRR=1.0000`, `22` tests) |
+| **02 · Data & Retrieval (RAG)** | [`vericite-rag`](https://github.com/mehtama1234/vericite-rag) | FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval, RRF, span-level citation verifier, calibrated abstention (`Recall@5=0.9722`, `MRR=1.0000`, `22` tests) |
 | **03 · Agents & Dev Tools** | `atlas-mep` · `agentic-enterprise-platform` | 8-agent built-world engineering OS (`0` hard clashes, `8/8` code gates, locked PE seal) and multi-service enterprise agent workspace |
-| **04 · Inference & Serving** | `inferlens-bench` | Async SSE TTFT/ITL profiler, EWMA circuit-breaker multi-upstream router, KV-cache & GPU roofline planner, vLLM/SGLang configs (`20` tests) |
-| **05 · Post-Training & Alignment** | `dataforge-align` | Exact + MinHash/LSH dedup, 8/13-gram leakage quarantine, preference-pair audit, CPU DPO beta sweep (`81.25% -> 100.0%` holdout win-rate), TRL/PEFT GPU configs (`21` tests) |
-| **06 · Security & Governance** | `trustplane-firewall` | OpenAI-compatible reverse proxy, obfuscation-aware injection detector, Luhn PII/secret redactor, HMAC MCP tool firewall, `74`-probe benchmark (`ASR 100% -> 2.38%`, `FPR 0.00%`, `24` tests) |
+| **04 · Inference & Serving** | [`inferlens-bench`](https://github.com/mehtama1234/inferlens-bench) | Async SSE TTFT/ITL profiler, EWMA circuit-breaker multi-upstream router, KV-cache & GPU roofline planner, vLLM/SGLang configs (`20` tests) |
+| **05 · Post-Training & Alignment** | [`dataforge-align`](https://github.com/mehtama1234/dataforge-align) | Exact + MinHash/LSH dedup, 8/13-gram leakage quarantine, preference-pair audit, CPU DPO beta sweep (`81.25% -> 100.0%` holdout win-rate), TRL/PEFT GPU configs (`21` tests) |
+| **06 · Security & Governance** | [`trustplane-firewall`](https://github.com/mehtama1234/trustplane-firewall) | OpenAI-compatible reverse proxy, obfuscation-aware injection detector, Luhn PII/secret redactor, HMAC MCP tool firewall, `74`-probe benchmark (`ASR 100% -> 2.38%`, `FPR 0.00%`, `24` tests) |
 | **07 · Product, FinOps & Deployment** | `auralis-voice-os` · `agentic-enterprise-platform` | Multi-tenant SaaS architectures with Postgres worker leases, RS256 OIDC RBAC, per-tenant metering, and `@mehtama1234/signal-desk-ui` |
-| **08 · Clinical & Regulated AI** | `clinical-audit-workbench` | HIPAA Safe Harbor PHI de-identifier, risk-stratified clinical abstention, durable SQLite HITL sign-off queue, immutable Merkle vault & 21 CFR Part 11 / EU AI Act ZIP exporter (`21` tests) |
+| **08 · Clinical & Regulated AI** | [`clinical-audit-workbench`](https://github.com/mehtama1234/clinical-audit-workbench) | HIPAA Safe Harbor PHI de-identifier, risk-stratified clinical abstention, durable SQLite HITL sign-off queue, immutable Merkle vault & 21 CFR Part 11 / EU AI Act ZIP exporter (`21` tests) |
 | **09 · Robotics & Hardware** | `ai-hardware-analysis` · `atlas-mep` | Pre-silicon AI hardware co-design & mixed-signal compiler (Sense-to-Silicon) and OpenUSD / MuJoCo robotics digital twins |
 | **10 · Frontiers (Voice / Science / Neuro)** | `auralis-voice-os` · `ai-for-sciences` (`SDL-OS`) · `neuro-foundation-platform` | Live duplex Voice OS, safety-gated scientific workbenches, and TD-fNIRS + EEG brain foundation model on OpenNeuro Kernel Flow 2 |
 

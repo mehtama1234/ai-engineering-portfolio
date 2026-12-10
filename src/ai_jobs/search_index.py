@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 43,
+    "pages": 46,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -73,6 +73,30 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Zero-CDN Signal Desk v0.4.0 Studio unifying the North Star Evidence Atlas, 10 interactive CnUnit chapters with live toys, 6-hop Flow Control Plane, 8-tab Systems Lab Bench, 50-package Bento gallery, P1 War-Room, and verifiable Proof Studio.",
         "href": "studio/index.html",
         "tags": ["studio", "signal desk", "atlas", "course", "flow", "labs", "bento", "war-room", "proof"],
+    },
+    {
+        "id": "flagships",
+        "title": "Playbook Flagships & 10-for-10 Ecosystem Explorer",
+        "subtitle": "4-Step Live Platform Mesh Showcase & 10 Standalone Domain Repositories",
+        "summary": "Plain-English flagship landing page showcasing the live six-service ai-platform-mesh screenshots, 10-for-10 hiring-market repository explorer, verified receipts, and honest scope boundaries.",
+        "href": "flagships.html",
+        "tags": ["flagships", "ecosystem", "mesh", "10-for-10", "showcase", "playbook"],
+    },
+    {
+        "id": "deck",
+        "title": "12-Slide Interactive Architecture & Proof Deck",
+        "subtitle": "16:9 Archival Pitch Deck with Keyboard Navigation, Speaker Notes & PDF Export",
+        "summary": "Twelve-slide interactive ink-and-paper presentation covering the 3,341-posting market signal, 5-gate cutaway architecture, TrustPlane, VeriCite, InferLens, Clinical Audit, DataForge, and honest scope boundaries.",
+        "href": "deck.html",
+        "tags": ["deck", "slides", "pitch", "presentation", "pdf", "architecture"],
+    },
+    {
+        "id": "one-pager",
+        "title": "1-Page Executive & Hiring Tear-Sheet",
+        "subtitle": "Printable US-Letter Summary Across All 7 Core Repositories",
+        "summary": "Single-page US-Letter executive brief summarizing the 30-second pitch, 5-gate architecture strip, verified test counts across 7 repositories, 10-for-10 ecosystem map, and honest scope boundaries.",
+        "href": "one-pager.html",
+        "tags": ["one-pager", "executive", "brief", "tear-sheet", "pdf", "hiring"],
     },
     {
         "id": "control-plane",

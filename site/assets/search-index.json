@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 43,
-    "total": 141
+    "pages": 46,
+    "total": 144
   },
   "items": [
     {
@@ -50,6 +50,60 @@
         "proof"
       ],
       "keywords": "studio Signal Desk v0.4 Studio — Interactive Workspace React + TypeScript Evidence Atlas, CnUnit Course Reader, Flow Control Plane & Systems Lab Bench Zero-CDN Signal Desk v0.4.0 Studio unifying the North Star Evidence Atlas, 10 interactive CnUnit chapters with live toys, 6-hop Flow Control Plane, 8-tab Systems Lab Bench, 50-package Bento gallery, P1 War-Room, and verifiable Proof Studio. studio/index.html studio signal desk atlas course flow labs bento war-room proof"
+    },
+    {
+      "id": "page:flagships",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Playbook Flagships & 10-for-10 Ecosystem Explorer",
+      "subtitle": "4-Step Live Platform Mesh Showcase & 10 Standalone Domain Repositories",
+      "summary": "Plain-English flagship landing page showcasing the live six-service ai-platform-mesh screenshots, 10-for-10 hiring-market repository explorer, verified receipts, and honest scope boundaries.",
+      "href": "flagships.html",
+      "tags": [
+        "flagships",
+        "ecosystem",
+        "mesh",
+        "10-for-10",
+        "showcase",
+        "playbook"
+      ],
+      "keywords": "flagships Playbook Flagships & 10-for-10 Ecosystem Explorer 4-Step Live Platform Mesh Showcase & 10 Standalone Domain Repositories Plain-English flagship landing page showcasing the live six-service ai-platform-mesh screenshots, 10-for-10 hiring-market repository explorer, verified receipts, and honest scope boundaries. flagships.html flagships ecosystem mesh 10-for-10 showcase playbook"
+    },
+    {
+      "id": "page:deck",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "12-Slide Interactive Architecture & Proof Deck",
+      "subtitle": "16:9 Archival Pitch Deck with Keyboard Navigation, Speaker Notes & PDF Export",
+      "summary": "Twelve-slide interactive ink-and-paper presentation covering the 3,341-posting market signal, 5-gate cutaway architecture, TrustPlane, VeriCite, InferLens, Clinical Audit, DataForge, and honest scope boundaries.",
+      "href": "deck.html",
+      "tags": [
+        "deck",
+        "slides",
+        "pitch",
+        "presentation",
+        "pdf",
+        "architecture"
+      ],
+      "keywords": "deck 12-Slide Interactive Architecture & Proof Deck 16:9 Archival Pitch Deck with Keyboard Navigation, Speaker Notes & PDF Export Twelve-slide interactive ink-and-paper presentation covering the 3,341-posting market signal, 5-gate cutaway architecture, TrustPlane, VeriCite, InferLens, Clinical Audit, DataForge, and honest scope boundaries. deck.html deck slides pitch presentation pdf architecture"
+    },
+    {
+      "id": "page:one-pager",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "1-Page Executive & Hiring Tear-Sheet",
+      "subtitle": "Printable US-Letter Summary Across All 7 Core Repositories",
+      "summary": "Single-page US-Letter executive brief summarizing the 30-second pitch, 5-gate architecture strip, verified test counts across 7 repositories, 10-for-10 ecosystem map, and honest scope boundaries.",
+      "href": "one-pager.html",
+      "tags": [
+        "one-pager",
+        "executive",
+        "brief",
+        "tear-sheet",
+        "pdf",
+        "hiring"
+      ],
+      "keywords": "one-pager 1-Page Executive & Hiring Tear-Sheet Printable US-Letter Summary Across All 7 Core Repositories Single-page US-Letter executive brief summarizing the 30-second pitch, 5-gate architecture strip, verified test counts across 7 repositories, 10-for-10 ecosystem map, and honest scope boundaries. one-pager.html one-pager executive brief tear-sheet pdf hiring"
     },
     {
       "id": "page:control-plane",
@@ -2512,5 +2566,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "0c16f31682e01bf71e318d7da7a2d1476b661e5341cdee629a24b0c27c1aa698"
+  "index_sha256": "1e35a3271f2dc0c41aaafa01300dffeb4db4f28ed6667ada9d7699a7d0d5b2f8"
 }

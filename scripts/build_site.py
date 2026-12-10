@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,11 @@ from scripts.horizon_pages import (
     build_sandbox_html,
 )
 from scripts.lab_studio_page import build_lab_studio_html
+from scripts.launch_pages import (
+    build_deck_html,
+    build_flagships_html,
+    build_one_pager_html,
+)
 from scripts.memory_lab_page import build_memory_lab_html
 from scripts.posttrain_page import build_posttrain_html
 from scripts.product_pages import build_products_html
@@ -125,6 +131,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
             False,
             [
                 ("index.html", "Home", "start"),
+                ("flagships.html", "Flagships", "flagships"),
+                ("deck.html", "12-Slide Deck", "deck"),
+                ("one-pager.html", "1-Page Brief", "one-pager"),
                 ("studio/index.html", "Signal Desk Studio", "studio"),
                 ("tour.html", "3-Min Tour", "tour"),
                 ("command-center.html", "Command Center", "command-center"),
@@ -496,6 +505,19 @@ def build_site() -> dict[str, Any]:
         build_tour_html(page_shell, snapshot=command_center_data),
         encoding="utf-8",
     )
+
+    # 1b. Sync local mesh screenshots (if present in docs/screenshots/mesh/) and build 3 launch pages
+    mesh_src_dir = REPO_ROOT / "docs" / "screenshots" / "mesh"
+    mesh_dst_dir = SITE_DIR / "assets" / "mesh-screenshots"
+    if mesh_src_dir.is_dir():
+        mesh_dst_dir.mkdir(parents=True, exist_ok=True)
+        for png in sorted(mesh_src_dir.glob("*.png")):
+            target_png = mesh_dst_dir / png.name
+            if not target_png.exists() or target_png.read_bytes() != png.read_bytes():
+                shutil.copy2(png, target_png)
+    (SITE_DIR / "flagships.html").write_text(build_flagships_html(page_shell), encoding="utf-8")
+    (SITE_DIR / "deck.html").write_text(build_deck_html(), encoding="utf-8")
+    (SITE_DIR / "one-pager.html").write_text(build_one_pager_html(), encoding="utf-8")
 
     # 2. Build 10 sequential chapter pages (site/chapter-01.html .. chapter-10.html)
     for c in ch_projects:

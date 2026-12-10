@@ -569,6 +569,9 @@ def build_flagship_index_html(
           <p class="sd-hero__ans">Built from {unique_postings:,} deduplicated AI job postings across {unique_companies:,} companies: {done_pkgs} standalone zero-dependency Python packages, 9 deployable products, a 6-hop live control plane, and {snap_sum["receipts_total"]} SHA-256 verified receipts.</p>
           <div class="sd-btns">
             <a class="sd-btn sd-btn--rust" href="studio/index.html">Launch Signal Desk v0.4 Studio</a>
+            <a class="sd-btn" href="flagships.html">Playbook Flagships</a>
+            <a class="sd-btn" href="deck.html">12-Slide Deck</a>
+            <a class="sd-btn" href="one-pager.html">1-Page Brief</a>
             <a class="sd-btn" href="tour.html">Start 3-Min Guided Tour</a>
             <a class="sd-btn" href="command-center.html">Open Command Center</a>
             <a class="sd-btn" href="products.html">Explore 9 Products</a>

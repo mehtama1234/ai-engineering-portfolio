@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flagships &amp; 10-for-10 Ecosystem — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .fl-eyebrow { font:600 12.5px/1.2 var(--font-label); letter-spacing:0.09em; text-transform:uppercase; color:var(--on-espresso-muted); margin:0 0 10px; }
+    .fl-receipts-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 32px; }
+    .fl-receipt { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px 16px; }
+    .fl-receipt strong { display:block; font:600 22px/1.2 var(--font-display); color:var(--ink); }
+    .fl-receipt span { display:block; margin-top:4px; font:500 12.5px/1.35 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); }
+    .fl-mesh-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .fl-shot-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); overflow:hidden; display:flex; flex-direction:column; }
+    .fl-shot-card img { width:100%; height:auto; display:block; border-bottom:1px solid var(--line); background:var(--sand); }
+    .fl-shot-body { padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
+    .fl-shot-step { font:600 12px/1.2 var(--font-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+    .fl-shot-body h3 { margin:0; font:600 18px/1.25 var(--font-display); color:var(--ink); }
+    .fl-shot-body p { margin:0; font:400 15px/1.5 var(--font-body); color:var(--muted); }
+    .fl-eco-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .fl-eco-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .fl-eco-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .fl-eco-num { font:600 12px/1 var(--font-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+    .fl-eco-metric { font:600 12.5px/1.3 var(--font-label); color:var(--ink); background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:3px 8px; }
+    .fl-eco-card h3 { margin:0; font:600 19px/1.25 var(--font-display); color:var(--ink); }
+    .fl-eco-card p { margin:0; font:400 14.5px/1.5 var(--font-body); color:var(--muted); flex:1; }
+    .fl-repo-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .fl-repo-a { display:inline-block; font:600 12.5px/1.2 var(--font-label); letter-spacing:0.03em; color:var(--ink); text-decoration:none; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); }
+    .fl-repo-a:hover, .fl-repo-a:focus-visible { border-color:var(--rust); color:var(--rust); outline:none; }
+    .fl-boundary { background:var(--sand); border:1px solid var(--line-strong); border-left:4px solid var(--ink); border-radius:var(--radius-research); padding:20px 22px; }
+    .fl-boundary h2 { margin:0 0 8px; font:600 22px/1.25 var(--font-display); color:var(--ink); }
+    .fl-boundary ul { margin:10px 0 0; padding-left:20px; display:grid; gap:8px; font:400 15px/1.5 var(--font-body); color:var(--ink); }
+    @media (max-width:860px) {
+      .fl-receipts-bar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .fl-mesh-grid, .fl-eco-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:520px) {
+      .fl-receipts-bar { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum is-on">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a is-on">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <p class="fl-eyebrow">PLAYBOOK FLAGSHIPS · 10-FOR-10 ECOSYSTEM EXPLORER</p>
+          <h1>From 3,341 real AI job postings to a live, verified six-service platform.</h1>
+          <p class="sd-hero__ans">Every hiring requirement across 389 companies mapped into plain-English architecture, standalone tested repositories, and a runnable five-gate platform mesh you can inspect in two minutes.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="deck.html">Open 12-Slide Deck</a>
+            <a class="sd-btn" href="one-pager.html">1-Page Executive Brief</a>
+            <a class="sd-btn" href="studio/index.html">Signal Desk Studio</a>
+            <a class="sd-btn" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">Live Mesh Repo &#8599;</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>24/24</strong><span>Live Mesh Tests</span></div>
+          <div class="sd-stat"><strong>0 Dropped</strong><span>Mid-Load 503 Failover</span></div>
+          <div class="sd-stat"><strong>10 / 10</strong><span>Hiring Areas Shipped</span></div>
+          <div class="sd-stat"><strong>9.5 / 10</strong><span>3 Cold Readers Score</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap">
+      <section class="fl-receipts-bar" aria-label="Verified Playbook receipts">
+        <div class="fl-receipt"><strong>24 / 24 Passed</strong><span>Platform Mesh Integration Suite</span></div>
+        <div class="fl-receipt"><strong>10 / 10 Served</strong><span>0 Dropped on Live 503 Outage</span></div>
+        <div class="fl-receipt"><strong>0 / 0 / 0 Guards</strong><span>Zero Green · Zero Small-Text · Zero Overflow</span></div>
+        <div class="fl-receipt"><strong>672+ Tests</strong><span>540+ Hub + 132 Standalone + 18 Receipts</span></div>
+      </section>
+
+      <section class="sd-sec" id="mesh-walkthrough">
+        <h2>4-Step Live Platform Mesh Showcase</h2>
+        <p class="sd-lead">Real DPR-2 captures from the running <code>ai-platform-mesh</code> six-service stack—showing what breaks without guardrails, how requests traverse all five gates, how live 503 faults fail over with zero drops, and how regulated outputs require 3-of-3 named human sign-off.</p>
+        <div class="fl-mesh-grid"><article class="fl-shot-card"><img src="assets/mesh-screenshots/step1-overview-1440.png" alt="AI Platform Mesh Step 1 overview showing unguarded versus 5-gate architecture proof" loading="lazy"><div class="fl-shot-body"><span class="fl-shot-step">Step 01</span><h3>Platform Overview &amp; Before/After Proof</h3><p>Plain-English architectural map contrasting an unguarded model endpoint against the five live production gates—no jargon required to see what each gate stops.</p></div></article><article class="fl-shot-card"><img src="assets/mesh-screenshots/step2-trylive-1440.png" alt="AI Platform Mesh Step 2 live request runner inspecting firewall, retrieval, and citation verdicts" loading="lazy"><div class="fl-shot-body"><span class="fl-shot-step">Step 02</span><h3>Try Live Across All 5 Safety &amp; Grounding Gates</h3><p>Run benign, adversarial, or unsupported prompts through the live six-service mesh and inspect exact firewall verdicts, retrieved source spans, and abstention decisions.</p></div></article><article class="fl-shot-card"><img src="assets/mesh-screenshots/step3-stress-1440.png" alt="AI Platform Mesh Step 3 stress test showing 10 of 10 requests served with 0 dropped during primary 503 outage" loading="lazy"><div class="fl-shot-body"><span class="fl-shot-step">Step 03</span><h3>Mid-Load 503 Overload Failover (0 Dropped)</h3><p>Inject a real HTTP 503 fault into the primary inference worker mid-burst: InferLens trips its circuit breaker and serves 10/10 requests with 0 drops.</p></div></article><article class="fl-shot-card"><img src="assets/mesh-screenshots/step4-signoff-1440.png" alt="AI Platform Mesh Step 4 clinical sign-off workflow advancing from 0 of 3 to 3 of 3 roles with Merkle root" loading="lazy"><div class="fl-shot-body"><span class="fl-shot-step">Step 04</span><h3>3-Role Clinical Sign-Off &amp; Merkle Audit Vault</h3><p>High-stakes outputs stay locked until Attending, Pharmacist, and Safety Officer record explicit 21 CFR Part 11 sign-offs sealed in a SHA-256 Merkle chain.</p></div></article></div>
+      </section>
+
+      <section class="sd-sec" id="ecosystem-10-for-10">
+        <h2>10-for-10 Hiring-Market Ecosystem Explorer</h2>
+        <p class="sd-lead">Every one of the ten core AI engineering domains identified in the 3,341-posting corpus is backed by a standalone, independently testable repository with explicit contracts and measured receipts.</p>
+        <div class="fl-eco-grid"><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 01 of 10</span><span class="fl-eco-metric">24/24 tests · 0 dropped on 503 failover · 9.5/10 Cold Readers</span></div><h3>End-to-End Platform Mesh</h3><p>Live six-service platform wiring safety firewall, failover router, grounded retrieval, 3-role sign-off vault, and alignment flywheel behind one auditable walkthrough.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 02 of 10</span><span class="fl-eco-metric">540+ hub tests · 18 SHA-256/Merkle receipts · 50 stdlib packages</span></div><h3>Eval, Observability &amp; Release Gates</h3><p>Locked holdouts, slice-weighted release gates, and cryptographic verification packs replacing single-average demo scores.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/meridian" target="_blank" rel="noopener noreferrer">meridian &#8599;</a><a class="fl-repo-a" href="https://github.com/mehtama1234/ai-engineering-portfolio" target="_blank" rel="noopener noreferrer">ai-engineering-portfolio &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 03 of 10</span><span class="fl-eco-metric">22/22 tests · Recall@5 97.2% · MRR 1.000 · Abstention 100%</span></div><h3>Grounded Knowledge &amp; Hybrid RAG</h3><p>SQLite FTS5 lexical + SVD dense hybrid retrieval with Reciprocal Rank Fusion and strict abstention when source evidence is missing.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/vericite-rag" target="_blank" rel="noopener noreferrer">vericite-rag &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 04 of 10</span><span class="fl-eco-metric">Default-deny MCP allowlists · HMAC-SHA256 tool tokens · DAG replay</span></div><h3>Bounded Agents &amp; Enterprise Orchestration</h3><p>Explicit tool capability contracts, bounded execution budgets, checkpointed state snapshots, and runaway loop breakers.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/atlas-mep" target="_blank" rel="noopener noreferrer">atlas-mep &#8599;</a><a class="fl-repo-a" href="https://github.com/mehtama1234/agentic-enterprise-platform" target="_blank" rel="noopener noreferrer">agentic-enterprise-platform &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 05 of 10</span><span class="fl-eco-metric">20/20 tests · Async SSE TTFT/ITL · 10/10 served / 0 dropped on 503</span></div><h3>Inference, Serving &amp; 0-Drop Failover</h3><p>Streaming TTFT/ITL profiler and EWMA circuit-breaker router that shifts live traffic to a healthy fallback without dropping requests.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/inferlens-bench" target="_blank" rel="noopener noreferrer">inferlens-bench &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 06 of 10</span><span class="fl-eco-metric">21/21 tests · 49 → 30 cleaned · DPO win-rate 81.25% → 100.0%</span></div><h3>Post-Training &amp; Alignment Data Hygiene</h3><p>MinHash/LSH deduplication and 8/13-gram benchmark leakage quarantine turning audited production traces into clean preference pairs.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/dataforge-align" target="_blank" rel="noopener noreferrer">dataforge-align &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 07 of 10</span><span class="fl-eco-metric">24/24 tests · 74 probes · ASR 100% → 2.38% · FPR 0.00% · PII 100%</span></div><h3>AI Security, Privacy &amp; Governance</h3><p>Policy-as-code ingress firewall blocking prompt injection, encoding bypasses, and PII leakage with zero false positives on benign prompts.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/trustplane-firewall" target="_blank" rel="noopener noreferrer">trustplane-firewall &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 08 of 10</span><span class="fl-eco-metric">Sub-500ms turn-budget modeling · Barge-in &amp; streaming telemetry</span></div><h3>Real-Time Voice &amp; Multimodal Audio</h3><p>End-to-end voice turn-latency decomposition across VAD, ASR, LLM prefill, and TTS synthesis with explicit jitter budgets.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/auralis-voice-os" target="_blank" rel="noopener noreferrer">auralis-voice-os &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 09 of 10</span><span class="fl-eco-metric">21/21 tests · 0/3 → 3/3 explicit roles · 30 PHI redactions · Merkle vault</span></div><h3>Clinical &amp; Regulated AI Audit</h3><p>21 CFR Part 11 multi-role human sign-off (Attending, Pharmacist, Safety Officer) backed by tamper-evident Merkle audit proofs.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench &#8599;</a></div></article><article class="fl-eco-card"><div class="fl-eco-head"><span class="fl-eco-num">Area 10 of 10</span><span class="fl-eco-metric">Roofline physics · Scientific discovery loops · Neural foundation benchmarks</span></div><h3>Silicon, Hardware &amp; Scientific / Neuro AI</h3><p>Hardware arithmetic-intensity ceilings, closed-loop scientific assay tooling, and neuro-foundation model evaluation harnesses.</p><div class="fl-repo-links"><a class="fl-repo-a" href="https://github.com/mehtama1234/ai-hardware-analysis" target="_blank" rel="noopener noreferrer">ai-hardware-analysis &#8599;</a><a class="fl-repo-a" href="https://github.com/mehtama1234/ai-for-sciences" target="_blank" rel="noopener noreferrer">ai-for-sciences &#8599;</a><a class="fl-repo-a" href="https://github.com/mehtama1234/neuro-foundation-platform" target="_blank" rel="noopener noreferrer">neuro-foundation-platform &#8599;</a></div></article></div>
+      </section>
+
+      <section class="sd-sec" id="honest-boundaries">
+        <div class="fl-boundary">
+          <h2>What this does not show</h2>
+          <p style="margin:0;color:var(--muted);font:400 15px/1.5 var(--font-body);">Clear scope boundaries separate what is measured locally from what requires external cloud infrastructure or regulated clinical environments:</p>
+          <ul>
+            <li><strong>Local deterministic benchmarks vs. multi-node GPU clusters:</strong> Roofline, TTFT/ITL, and failover tests run reproducibly on a single CPU/local HTTP stack; multi-node H100/B200 InfiniBand training throughput is modeled analytically, not executed on a live 1,024-GPU cluster.</li>
+            <li><strong>Synthetic zero-PHI fixtures vs. live hospital EHRs:</strong> The 21 CFR Part 11 clinical audit vault and 30 PHI redaction cases use synthetic, non-patient test records—not production Protected Health Information or an FDA-cleared medical device.</li>
+            <li><strong>Deterministic local upstreams vs. paid frontier API volatility:</strong> Security probes, RAG abstention, and 503 failover are verified against local deterministic workers so every test is repeatable offline without third-party API keys or billing drift.</li>
+            <li><strong>Static GitHub Pages snapshot vs. live six-service runtime:</strong> These pages display verified receipts and captured UI states; to trigger live HTTP 503 failover or submit custom prompts interactively, run <code>ai-platform-mesh</code> locally.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

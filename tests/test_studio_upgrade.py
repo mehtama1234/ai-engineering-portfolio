@@ -91,8 +91,8 @@ def test_search_index_includes_studio_entry() -> None:
     data = json.loads(search_index_path.read_text(encoding="utf-8"))
     ok, errs = verify_search_index(data)
     assert ok, f"search-index.json failed verification: {errs}"
-    assert data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 43
-    assert data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 141
+    assert data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 46
+    assert data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 144
     hrefs = {item["href"] for item in data["items"]}
     assert "studio/index.html" in hrefs
 

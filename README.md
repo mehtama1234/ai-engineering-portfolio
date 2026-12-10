@@ -15,7 +15,7 @@ An evidence-backed AI engineering, systems verification, and portfolio platform 
 ## Live Showcase (GitHub Pages)
 
 - **Playbook Flagships & 10-for-10 Ecosystem Explorer:** https://mehtama1234.github.io/ai-engineering-portfolio/flagships.html
-- **12-Slide Interactive Pitch & Architecture Deck:** https://mehtama1234.github.io/ai-engineering-portfolio/deck.html · [16:9 Vector PDF](docs/AI_Platform_Portfolio_Deck.pdf)
+- **12-Slide Interactive Pitch & Architecture Deck:** https://mehtama1234.github.io/ai-engineering-portfolio/deck.html · [16:9 Vector PDF](docs/AI_Platform_Portfolio_Deck.pdf) · [Google Slides](https://docs.google.com/presentation/d/13LuXo2dcer7_p97cymDTuB_4MTnXyY9YUruwIkKLUCw/edit)
 - **1-Page Executive & Hiring Tear-Sheet:** https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html · [US-Letter PDF](docs/EXECUTIVE_ONE_PAGER.pdf)
 - **Flagship Home & Role Selector:** https://mehtama1234.github.io/ai-engineering-portfolio/
 - **3-Minute Guided Tour:** https://mehtama1234.github.io/ai-engineering-portfolio/tour.html

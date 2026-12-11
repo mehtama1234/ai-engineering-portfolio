@@ -1,0 +1,452 @@
+{
+  "contract": "ai-jobs.ats-ingestor.v1",
+  "mode": "live",
+  "cycle_id": "weekly-flywheel-2026-12-11",
+  "run_id": "weekly-flywheel-2026-12-11-live-1796954980729",
+  "executed_at": "2026-12-11T02:09:25.894978+00:00",
+  "panel_size": 50,
+  "boards_attempted": 50,
+  "boards_succeeded": 49,
+  "provider_counts": {
+    "greenhouse": 13,
+    "ashby": 35,
+    "lever": 2
+  },
+  "captured_rows": 5034,
+  "new_postings": 3633,
+  "recurring_postings": 1401,
+  "failures_count": 1,
+  "failures": [
+    {
+      "company": "Cursor",
+      "provider": "ashby",
+      "board": "cursor",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/cursor",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "paid_requests": 0,
+  "db_mutated": true,
+  "market_deltas": {
+    "postings_before": 3341,
+    "postings_after": 6974,
+    "net_new_postings": 3633,
+    "companies_before": 389,
+    "companies_after": 389,
+    "panel_coverage_before": 50,
+    "panel_coverage_after": 50,
+    "theme_deltas": [
+      {
+        "theme_id": "T01",
+        "label": "AI Evaluation & Observability",
+        "before": 148,
+        "after": 198,
+        "delta": 50
+      },
+      {
+        "theme_id": "T02",
+        "label": "AI Data, Retrieval & Knowledge Systems",
+        "before": 102,
+        "after": 140,
+        "delta": 38
+      },
+      {
+        "theme_id": "T03",
+        "label": "AI Agents & Developer Workflows",
+        "before": 150,
+        "after": 347,
+        "delta": 197
+      },
+      {
+        "theme_id": "T04",
+        "label": "AI Infrastructure, Inference & Serving",
+        "before": 325,
+        "after": 655,
+        "delta": 330
+      },
+      {
+        "theme_id": "T05",
+        "label": "Frontier Model Training & Post-Training",
+        "before": 65,
+        "after": 256,
+        "delta": 191
+      },
+      {
+        "theme_id": "T06",
+        "label": "AI Security, Privacy & Governance",
+        "before": 477,
+        "after": 1278,
+        "delta": 801
+      },
+      {
+        "theme_id": "T07",
+        "label": "Robotics & Physical AI",
+        "before": 393,
+        "after": 504,
+        "delta": 111
+      },
+      {
+        "theme_id": "T08",
+        "label": "AI Hardware & Accelerator Systems",
+        "before": 348,
+        "after": 424,
+        "delta": 76
+      },
+      {
+        "theme_id": "T09",
+        "label": "Scientific & Biomedical AI",
+        "before": 107,
+        "after": 129,
+        "delta": 22
+      },
+      {
+        "theme_id": "T10",
+        "label": "Clinical & Regulated Healthcare AI",
+        "before": 60,
+        "after": 113,
+        "delta": 53
+      },
+      {
+        "theme_id": "T11",
+        "label": "Applied AI Product & Customer Deployment",
+        "before": 345,
+        "after": 1467,
+        "delta": 1122
+      },
+      {
+        "theme_id": "T12",
+        "label": "Voice, Audio & Real-Time Multimodal AI",
+        "before": 72,
+        "after": 85,
+        "delta": 13
+      },
+      {
+        "theme_id": "T13",
+        "label": "Energy, Climate & Industrial AI",
+        "before": 152,
+        "after": 257,
+        "delta": 105
+      },
+      {
+        "theme_id": "T14",
+        "label": "Aerospace, Defense & Autonomy Assurance",
+        "before": 32,
+        "after": 40,
+        "delta": 8
+      },
+      {
+        "theme_id": "T15",
+        "label": "Vertical & Enterprise Domain AI",
+        "before": 565,
+        "after": 1081,
+        "delta": 516
+      }
+    ]
+  },
+  "market_pulse": {
+    "contract": "ai-jobs.market-pulse.v1",
+    "generated_at": "2026-12-11T02:09:40.747010+00:00",
+    "temporal_gate": {
+      "directional_trend_permitted": true,
+      "earliest_date": "2026-11-19",
+      "latest_date": "2026-12-11",
+      "matched_panel_overlap": 50,
+      "refusal_reasons": []
+    },
+    "matched_panel": {
+      "configured_companies": 50,
+      "observed_companies": 50,
+      "panel_unique_postings": 5286,
+      "panel_persisting_postings": 1478,
+      "panel_persistence_rate_pct": 28.0
+    },
+    "recent_window_start": "2026-11-25",
+    "daily_arrivals": [
+      {
+        "date": "2026-11-19",
+        "new_unique_postings": 407,
+        "active_last_seen": 167
+      },
+      {
+        "date": "2026-11-20",
+        "new_unique_postings": 563,
+        "active_last_seen": 207
+      },
+      {
+        "date": "2026-11-21",
+        "new_unique_postings": 294,
+        "active_last_seen": 177
+      },
+      {
+        "date": "2026-11-22",
+        "new_unique_postings": 406,
+        "active_last_seen": 355
+      },
+      {
+        "date": "2026-11-23",
+        "new_unique_postings": 48,
+        "active_last_seen": 12
+      },
+      {
+        "date": "2026-11-24",
+        "new_unique_postings": 1462,
+        "active_last_seen": 753
+      },
+      {
+        "date": "2026-11-25",
+        "new_unique_postings": 161,
+        "active_last_seen": 269
+      },
+      {
+        "date": "2026-12-11",
+        "new_unique_postings": 3633,
+        "active_last_seen": 5034
+      }
+    ],
+    "theme_velocity": [
+      {
+        "theme_id": "T11",
+        "label": "Applied AI Product & Customer Deployment",
+        "unique_postings": 1467,
+        "persisting_postings": 247,
+        "persistence_rate_pct": 16.8,
+        "recent_window_new": 1150,
+        "recent_share_pct": 78.4
+      },
+      {
+        "theme_id": "T06",
+        "label": "AI Security, Privacy & Governance",
+        "unique_postings": 1278,
+        "persisting_postings": 302,
+        "persistence_rate_pct": 23.6,
+        "recent_window_new": 825,
+        "recent_share_pct": 64.6
+      },
+      {
+        "theme_id": "T15",
+        "label": "Vertical & Enterprise Domain AI",
+        "unique_postings": 1081,
+        "persisting_postings": 381,
+        "persistence_rate_pct": 35.2,
+        "recent_window_new": 537,
+        "recent_share_pct": 49.7
+      },
+      {
+        "theme_id": "T04",
+        "label": "AI Infrastructure, Inference & Serving",
+        "unique_postings": 655,
+        "persisting_postings": 191,
+        "persistence_rate_pct": 29.2,
+        "recent_window_new": 352,
+        "recent_share_pct": 53.7
+      },
+      {
+        "theme_id": "T07",
+        "label": "Robotics & Physical AI",
+        "unique_postings": 504,
+        "persisting_postings": 273,
+        "persistence_rate_pct": 54.2,
+        "recent_window_new": 113,
+        "recent_share_pct": 22.4
+      },
+      {
+        "theme_id": "T08",
+        "label": "AI Hardware & Accelerator Systems",
+        "unique_postings": 424,
+        "persisting_postings": 225,
+        "persistence_rate_pct": 53.1,
+        "recent_window_new": 89,
+        "recent_share_pct": 21.0
+      },
+      {
+        "theme_id": "T03",
+        "label": "AI Agents & Developer Workflows",
+        "unique_postings": 347,
+        "persisting_postings": 113,
+        "persistence_rate_pct": 32.6,
+        "recent_window_new": 206,
+        "recent_share_pct": 59.4
+      },
+      {
+        "theme_id": "T13",
+        "label": "Energy, Climate & Industrial AI",
+        "unique_postings": 257,
+        "persisting_postings": 85,
+        "persistence_rate_pct": 33.1,
+        "recent_window_new": 108,
+        "recent_share_pct": 42.0
+      },
+      {
+        "theme_id": "T05",
+        "label": "Frontier Model Training & Post-Training",
+        "unique_postings": 256,
+        "persisting_postings": 59,
+        "persistence_rate_pct": 23.0,
+        "recent_window_new": 197,
+        "recent_share_pct": 77.0
+      },
+      {
+        "theme_id": "T01",
+        "label": "AI Evaluation & Observability",
+        "unique_postings": 198,
+        "persisting_postings": 115,
+        "persistence_rate_pct": 58.1,
+        "recent_window_new": 57,
+        "recent_share_pct": 28.8
+      },
+      {
+        "theme_id": "T02",
+        "label": "AI Data, Retrieval & Knowledge Systems",
+        "unique_postings": 140,
+        "persisting_postings": 62,
+        "persistence_rate_pct": 44.3,
+        "recent_window_new": 48,
+        "recent_share_pct": 34.3
+      },
+      {
+        "theme_id": "T09",
+        "label": "Scientific & Biomedical AI",
+        "unique_postings": 129,
+        "persisting_postings": 90,
+        "persistence_rate_pct": 69.8,
+        "recent_window_new": 28,
+        "recent_share_pct": 21.7
+      },
+      {
+        "theme_id": "T10",
+        "label": "Clinical & Regulated Healthcare AI",
+        "unique_postings": 113,
+        "persisting_postings": 48,
+        "persistence_rate_pct": 42.5,
+        "recent_window_new": 56,
+        "recent_share_pct": 49.6
+      },
+      {
+        "theme_id": "T12",
+        "label": "Voice, Audio & Real-Time Multimodal AI",
+        "unique_postings": 85,
+        "persisting_postings": 48,
+        "persistence_rate_pct": 56.5,
+        "recent_window_new": 18,
+        "recent_share_pct": 21.2
+      },
+      {
+        "theme_id": "T14",
+        "label": "Aerospace, Defense & Autonomy Assurance",
+        "unique_postings": 40,
+        "persisting_postings": 16,
+        "persistence_rate_pct": 40.0,
+        "recent_window_new": 10,
+        "recent_share_pct": 25.0
+      }
+    ],
+    "charts": {
+      "daily_arrivals": {
+        "type": "bars",
+        "title": "New Unique Postings Discovered by Date",
+        "axisLabel": "Unique new postings",
+        "unit": "",
+        "items": [
+          {
+            "label": "2026-11-19",
+            "value": 407,
+            "em": false
+          },
+          {
+            "label": "2026-11-20",
+            "value": 563,
+            "em": false
+          },
+          {
+            "label": "2026-11-21",
+            "value": 294,
+            "em": false
+          },
+          {
+            "label": "2026-11-22",
+            "value": 406,
+            "em": false
+          },
+          {
+            "label": "2026-11-23",
+            "value": 48,
+            "em": false
+          },
+          {
+            "label": "2026-11-24",
+            "value": 1462,
+            "em": false
+          },
+          {
+            "label": "2026-11-25",
+            "value": 161,
+            "em": true
+          },
+          {
+            "label": "2026-12-11",
+            "value": 3633,
+            "em": true
+          }
+        ]
+      },
+      "theme_persistence": {
+        "type": "bars",
+        "title": "Multi-Cycle Role Persistence Rate by Theme (%)",
+        "axisLabel": "Roles persisting across 2+ cycles (%)",
+        "unit": "%",
+        "items": [
+          {
+            "label": "T09 Scientific & Biomedical AI",
+            "value": 69.8,
+            "em": true
+          },
+          {
+            "label": "T01 AI Evaluation & Observability",
+            "value": 58.1,
+            "em": true
+          },
+          {
+            "label": "T12 Voice, Audio & Real-Time Multimodal AI",
+            "value": 56.5,
+            "em": true
+          },
+          {
+            "label": "T07 Robotics & Physical AI",
+            "value": 54.2,
+            "em": false
+          },
+          {
+            "label": "T08 AI Hardware & Accelerator Systems",
+            "value": 53.1,
+            "em": false
+          },
+          {
+            "label": "T02 AI Data, Retrieval & Knowledge Systems",
+            "value": 44.3,
+            "em": false
+          },
+          {
+            "label": "T10 Clinical & Regulated Healthcare AI",
+            "value": 42.5,
+            "em": false
+          },
+          {
+            "label": "T14 Aerospace, Defense & Autonomy Assurance",
+            "value": 40.0,
+            "em": false
+          },
+          {
+            "label": "T15 Vertical & Enterprise Domain AI",
+            "value": 35.2,
+            "em": false
+          },
+          {
+            "label": "T13 Energy, Climate & Industrial AI",
+            "value": 33.1,
+            "em": false
+          }
+        ]
+      }
+    }
+  }
+}

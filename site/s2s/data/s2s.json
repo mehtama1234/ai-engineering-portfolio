@@ -1,0 +1,1292 @@
+{
+  "catches": [
+    {
+      "claim": {
+        "file": "HANDOFF.md",
+        "line": 52,
+        "text": "*(Note: `@<owner>/signal-desk-ui` is referenced as a local file dependency or built from `https://github.com/<owner>/signal-desk-ui.git` @ `215df7d`; check `web/package.json` before running `npm install`.)*",
+        "value": "local file dependency"
+      },
+      "code": {
+        "how": "web/package.json declares only react, react-dom and build tools. web/vite.config.ts resolves the kit from SIGNAL_DESK_UI_PATH or an absolute path outside this repository, so a clean clone cannot typecheck or rebuild web/: after npm install, npm run typecheck stops with TS2307 (cannot find module) for every kit import.",
+        "unit": "web/package.json dependencies + devDependencies; fallback path at web/vite.config.ts:7",
+        "value": "0 entries"
+      },
+      "focus": true,
+      "id": "studio-kit-dependency",
+      "title": "The studio's design kit is not declared anywhere it can be installed from",
+      "verdict": "Claim not met"
+    },
+    {
+      "claim": {
+        "file": "scripts/build_site.py",
+        "line": 905,
+        "text": "<p>Canonical Store: <strong>{canon_sum.get(\"unique_postings\", 3341):,}</strong> unique postings across <strong>{canon_sum.get(\"unique_companies\", 389):,}</strong> companies ({canon_sum.get(\"duplicate_rate_pct\", 71.54)}% duplicates collapsed). Factory Progress:",
+        "value": "3,341 \u00b7 389"
+      },
+      "code": {
+        "how": "Today the index exists and agrees, so the published numbers are real. But the generator falls back to hard-coded 3341 / 389 / 71.54 instead of failing or showing an unknown, so a lost index would still publish the README headline. The S2S pages read the same index and show a ghost instead.",
+        "unit": "reports/canonical-expansion-index.json summary",
+        "value": "literal defaults"
+      },
+      "focus": false,
+      "id": "ledger-literal-fallback",
+      "title": "The ledger page would print the corpus size even if the corpus index were missing",
+      "verdict": "Silent fallback"
+    }
+  ],
+  "contract": "ai-jobs.s2s-pages.v1",
+  "layers": [
+    {
+      "healthy": 4,
+      "name": "Silicon & Serving",
+      "status": "HEALTHY",
+      "total": 4
+    },
+    {
+      "healthy": 4,
+      "name": "Retrieval & Agents",
+      "status": "HEALTHY",
+      "total": 4
+    },
+    {
+      "healthy": 3,
+      "name": "Runtime Control Plane",
+      "status": "HEALTHY",
+      "total": 3
+    },
+    {
+      "healthy": 3,
+      "name": "Security & Evaluation",
+      "status": "HEALTHY",
+      "total": 3
+    },
+    {
+      "healthy": 4,
+      "name": "Governance & Proof",
+      "status": "HEALTHY",
+      "total": 4
+    }
+  ],
+  "packages": [
+    {
+      "bench_elapsed_ms": 202.8,
+      "bench_name": "ablation-ledger-scale",
+      "bench_passed": true,
+      "chapter": 5,
+      "cli": [
+        "ablation-ledger"
+      ],
+      "dependencies": 0,
+      "description": "Reproducible experiment tracker enforcing budget-matched baselines, seeds, and paired significance checks.",
+      "factory_status": "done",
+      "name": "ablation-ledger",
+      "profile": "Post-Training & ML Research Engineer",
+      "requires_python": ">=3.10",
+      "slug": "ablation-ledger",
+      "src_loc": 1341,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T05",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 229.0,
+      "bench_name": "accel-roofline-calc-hierarchy-suite",
+      "bench_passed": true,
+      "chapter": 9,
+      "cli": [
+        "accel-roofline-calc"
+      ],
+      "dependencies": 0,
+      "description": "Hardware roofline analyzer computing arithmetic intensity, compute vs. memory-bandwidth bounds, and utilization.",
+      "factory_status": "done",
+      "name": "accel-roofline-calc",
+      "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+      "requires_python": ">=3.10",
+      "slug": "accel-roofline-calc",
+      "src_loc": 1547,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T07",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 214.7,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 7,
+      "cli": [
+        "adoption-rework-sim"
+      ],
+      "dependencies": 0,
+      "description": "Discrete-event queueing and human-review simulator showing when AI errors create more review work than they save.",
+      "factory_status": "done",
+      "name": "adoption-rework-sim",
+      "profile": "AI Product & Forward-Deployed Solutions Lead",
+      "requires_python": ">=3.10",
+      "slug": "adoption-rework-sim",
+      "src_loc": 1369,
+      "test_files": 1,
+      "test_functions": 13,
+      "theme_id": "T11",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 289.9,
+      "bench_name": "agent-policy-box",
+      "bench_passed": true,
+      "chapter": 3,
+      "cli": [
+        "agent-policy-box"
+      ],
+      "dependencies": 0,
+      "description": "Default-deny tool allowlist, write-approval gate, step budget, and deadline enforcer for agent loops.",
+      "factory_status": "done",
+      "name": "agent-policy-box",
+      "profile": "AI Agent & Developer Tools Engineer",
+      "requires_python": ">=3.10",
+      "slug": "agent-policy-box",
+      "src_loc": 1441,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T03",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 297.3,
+      "bench_name": "ai-prd-scorer",
+      "bench_passed": true,
+      "chapter": 7,
+      "cli": [
+        "ai-prd-scorer"
+      ],
+      "dependencies": 0,
+      "description": "Structured AI product-spec linter verifying named user, non-AI baseline, failure cost, and exit criteria.",
+      "factory_status": "done",
+      "name": "ai-prd-scorer",
+      "profile": "AI Product & Forward-Deployed Solutions Lead",
+      "requires_python": ">=3.10",
+      "slug": "ai-prd-scorer",
+      "src_loc": 1591,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T11",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 396.3,
+      "bench_name": "ats_skill_mapper_scale_stress",
+      "bench_passed": true,
+      "chapter": 10,
+      "cli": [
+        "ats-skill-mapper"
+      ],
+      "dependencies": 0,
+      "description": "Map raw job postings onto controlled AI capability taxonomies and surface missing portfolio proof areas.",
+      "factory_status": "done",
+      "name": "ats-skill-mapper",
+      "profile": "Domain AI Specialist & Career Portfolio Builder",
+      "requires_python": ">=3.10",
+      "slug": "ats-skill-mapper",
+      "src_loc": 1818,
+      "test_files": 1,
+      "test_functions": 8,
+      "theme_id": "T09",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 278.4,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 4,
+      "cli": [
+        "batch-slo-sim"
+      ],
+      "dependencies": 0,
+      "description": "Discrete-event continuous-batching simulator measuring TTFT, TPOT, p95 latency, and throughput under load.",
+      "factory_status": "done",
+      "name": "batch-slo-sim",
+      "profile": "AI Platform & Inference Engineer",
+      "requires_python": ">=3.10",
+      "slug": "batch-slo-sim",
+      "src_loc": 1731,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T04",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 237.5,
+      "bench_name": "bio-assay-loop",
+      "bench_passed": true,
+      "chapter": 10,
+      "cli": [
+        "bio-assay-loop"
+      ],
+      "dependencies": 0,
+      "description": "Lab-in-the-loop candidate ranker tracking assay provenance, uncertainty intervals, and hit-rate feedback.",
+      "factory_status": "done",
+      "name": "bio-assay-loop",
+      "profile": "Domain AI Specialist & Career Portfolio Builder",
+      "requires_python": ">=3.10",
+      "slug": "bio-assay-loop",
+      "src_loc": 1311,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T09",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 213.1,
+      "bench_name": "chunk-provenance",
+      "bench_passed": true,
+      "chapter": 2,
+      "cli": [
+        "chunk-provenance"
+      ],
+      "dependencies": 0,
+      "description": "Versioned document chunker with SHA-256 lineage, tenant isolation, and tombstone deletion tracking.",
+      "factory_status": "done",
+      "name": "chunk-provenance",
+      "profile": "AI Data & Retrieval Engineer",
+      "requires_python": ">=3.10",
+      "slug": "chunk-provenance",
+      "src_loc": 1566,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T02",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 267.7,
+      "bench_name": "citation-verifier",
+      "bench_passed": true,
+      "chapter": 2,
+      "cli": [
+        "citation-verifier"
+      ],
+      "dependencies": 0,
+      "description": "Verify that every claim sentence in a generated answer is supported by an exact retrieved span.",
+      "factory_status": "done",
+      "name": "citation-verifier",
+      "profile": "AI Data & Retrieval Engineer",
+      "requires_python": ">=3.10",
+      "slug": "citation-verifier",
+      "src_loc": 1639,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T02",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 274.7,
+      "bench_name": "clinical-hitl-gate-scale",
+      "bench_passed": true,
+      "chapter": 8,
+      "cli": [
+        "clinical-hitl-gate"
+      ],
+      "dependencies": 0,
+      "description": "Confidence-floor and clinician-review state machine enforcing explicit signoff before finalization.",
+      "factory_status": "done",
+      "name": "clinical-hitl-gate",
+      "profile": "Clinical & Regulated AI Engineer",
+      "requires_python": ">=3.10",
+      "slug": "clinical-hitl-gate",
+      "src_loc": 2080,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T10",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 250.1,
+      "bench_name": "cascading_rtbf_propagation",
+      "bench_passed": true,
+      "chapter": 8,
+      "cli": [
+        "consent-lineage-kit"
+      ],
+      "dependencies": 0,
+      "description": "Purpose-limitation and patient-consent ledger verifying data retention windows and revocation propagation.",
+      "factory_status": "done",
+      "name": "consent-lineage-kit",
+      "profile": "Clinical & Regulated AI Engineer",
+      "requires_python": ">=3.10",
+      "slug": "consent-lineage-kit",
+      "src_loc": 1406,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T10",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 221.2,
+      "bench_name": "context-budgeter-pq-eviction",
+      "bench_passed": true,
+      "chapter": 2,
+      "cli": [
+        "context-budgeter"
+      ],
+      "dependencies": 0,
+      "description": "Deterministic token-budget allocator packing system rules, retrieved chunks, and history under strict context window limits.",
+      "factory_status": "done",
+      "name": "context-budgeter",
+      "profile": "AI Data & Retrieval Engineer",
+      "requires_python": ">=3.10",
+      "slug": "context-budgeter",
+      "src_loc": 1567,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T02",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 281.2,
+      "bench_name": "dpo_vs_ipo_vs_simpo_vs_orpo",
+      "bench_passed": true,
+      "chapter": 5,
+      "cli": [
+        "dpo-rlhf-sim"
+      ],
+      "dependencies": 0,
+      "description": "Pure-Python preference-optimization loss and KL-penalty simulator comparing DPO beta schedules against baselines.",
+      "factory_status": "done",
+      "name": "dpo-rlhf-sim",
+      "profile": "Post-Training & ML Research Engineer",
+      "requires_python": ">=3.10",
+      "slug": "dpo-rlhf-sim",
+      "src_loc": 1613,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T05",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 243.7,
+      "bench_name": "drift-sentinel",
+      "bench_passed": true,
+      "chapter": 1,
+      "cli": [
+        "drift-sentinel"
+      ],
+      "dependencies": 0,
+      "description": "Zero-dependency PSI and KL-divergence monitor for detecting input, embedding, and score distribution drift.",
+      "factory_status": "done",
+      "name": "drift-sentinel",
+      "profile": "AI Evaluation & Observability Engineer",
+      "requires_python": ">=3.10",
+      "slug": "drift-sentinel",
+      "src_loc": 1582,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T01",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 257.4,
+      "bench_name": "edge-thermal-budget-rc-network",
+      "bench_passed": true,
+      "chapter": 9,
+      "cli": [
+        "edge-thermal-budget"
+      ],
+      "dependencies": 0,
+      "description": "Edge-AI power, thermal throttling, and latency budget planner for on-device robotics and accelerators.",
+      "factory_status": "done",
+      "name": "edge-thermal-budget",
+      "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+      "requires_python": ">=3.10",
+      "slug": "edge-thermal-budget",
+      "src_loc": 1224,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T07",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 211.9,
+      "bench_name": "eval_gate_scale_stress",
+      "bench_passed": true,
+      "chapter": 1,
+      "cli": [
+        "eval-gate"
+      ],
+      "dependencies": 0,
+      "description": "Deterministic release-gate runner with locked holdouts, slice metrics, and severity-based deployment blocking.",
+      "factory_status": "done",
+      "name": "eval-gate",
+      "profile": "AI Evaluation & Observability Engineer",
+      "requires_python": ">=3.10",
+      "slug": "eval-gate",
+      "src_loc": 1582,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T01",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 296.3,
+      "bench_name": "fleet-telemetry-pack",
+      "bench_passed": true,
+      "chapter": 9,
+      "cli": [
+        "fleet-telemetry-pack"
+      ],
+      "dependencies": 0,
+      "description": "Compact robot fleet incident-bundle packer computing intervention rates and mean time between disengagements.",
+      "factory_status": "done",
+      "name": "fleet-telemetry-pack",
+      "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+      "requires_python": ">=3.10",
+      "slug": "fleet-telemetry-pack",
+      "src_loc": 1140,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T07",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 328.5,
+      "bench_name": "multi_horizon_receding_battery_dispatch",
+      "bench_passed": true,
+      "chapter": 10,
+      "cli": [
+        "grid-forecast-dispatch"
+      ],
+      "dependencies": 0,
+      "description": "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints.",
+      "factory_status": "done",
+      "name": "grid-forecast-dispatch",
+      "profile": "Domain AI Specialist & Career Portfolio Builder",
+      "requires_python": ">=3.10",
+      "slug": "grid-forecast-dispatch",
+      "src_loc": 1664,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T09",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 296.2,
+      "bench_name": "hybrid_rag_eval_scale",
+      "bench_passed": true,
+      "chapter": 2,
+      "cli": [
+        "hybrid-rag-eval"
+      ],
+      "dependencies": 0,
+      "description": "BM25 and dense-vector reciprocal-rank fusion engine with Recall@k, MRR, and nDCG@10 evaluation.",
+      "factory_status": "done",
+      "name": "hybrid-rag-eval",
+      "profile": "AI Data & Retrieval Engineer",
+      "requires_python": ">=3.10",
+      "slug": "hybrid-rag-eval",
+      "src_loc": 1488,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T02",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 460.9,
+      "bench_name": "idempotent-runner-wal-cb-dlq",
+      "bench_passed": true,
+      "chapter": 3,
+      "cli": [
+        "idempotent-runner"
+      ],
+      "dependencies": 0,
+      "description": "Retry-safe tool executor with idempotency keys, exponential backoff, and deterministic replay logs.",
+      "factory_status": "done",
+      "name": "idempotent-runner",
+      "profile": "AI Agent & Developer Tools Engineer",
+      "requires_python": ">=3.10",
+      "slug": "idempotent-runner",
+      "src_loc": 1988,
+      "test_files": 1,
+      "test_functions": 12,
+      "theme_id": "T03",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 221.5,
+      "bench_name": "incident_runbook_gen_stress",
+      "bench_passed": true,
+      "chapter": 6,
+      "cli": [
+        "incident-runbook-gen"
+      ],
+      "dependencies": 0,
+      "description": "Severity classifier and structured AI incident response packet generator with rollback and escalation steps.",
+      "factory_status": "done",
+      "name": "incident-runbook-gen",
+      "profile": "AI Security, Safety & Governance Engineer",
+      "requires_python": ">=3.10",
+      "slug": "incident-runbook-gen",
+      "src_loc": 1619,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T06",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 212.1,
+      "bench_name": true,
+      "bench_passed": true,
+      "chapter": 4,
+      "cli": [
+        "kv-cache-planner"
+      ],
+      "dependencies": 0,
+      "description": "Compute exact KV-cache memory footprints across GQA/MQA/MLA, sequence lengths, precisions, and batch sizes.",
+      "factory_status": "done",
+      "name": "kv-cache-planner",
+      "profile": "AI Platform & Inference Engineer",
+      "requires_python": ">=3.10",
+      "slug": "kv-cache-planner",
+      "src_loc": 1603,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T04",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 300.9,
+      "bench_name": "minhash_13gram_contamination",
+      "bench_passed": true,
+      "chapter": 5,
+      "cli": [
+        "leakage-detector"
+      ],
+      "dependencies": 0,
+      "description": "N-gram and fuzzy-overlap contamination scanner checking training corpora against held-out benchmarks.",
+      "factory_status": "done",
+      "name": "leakage-detector",
+      "profile": "Post-Training & ML Research Engineer",
+      "requires_python": ">=3.10",
+      "slug": "leakage-detector",
+      "src_loc": 1559,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T05",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 183.3,
+      "bench_name": "lineage-guard-scale",
+      "bench_passed": true,
+      "chapter": 2,
+      "cli": [
+        "lineage-guard"
+      ],
+      "dependencies": 0,
+      "description": "Dataset schema, freshness, and upstream provenance validator that blocks stale training or retrieval slices.",
+      "factory_status": "done",
+      "name": "lineage-guard",
+      "profile": "AI Data & Retrieval Engineer",
+      "requires_python": ">=3.10",
+      "slug": "lineage-guard",
+      "src_loc": 1679,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T02",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 178.6,
+      "bench_name": "llm-judge-calib",
+      "bench_passed": true,
+      "chapter": 1,
+      "cli": [
+        "llm-judge-calib"
+      ],
+      "dependencies": 0,
+      "description": "Calibrate automated rubric graders against human labels using Cohen's kappa, bias checks, and anchor drift.",
+      "factory_status": "done",
+      "name": "llm-judge-calib",
+      "profile": "AI Evaluation & Observability Engineer",
+      "requires_python": ">=3.10",
+      "slug": "llm-judge-calib",
+      "src_loc": 1066,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T01",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 256.1,
+      "bench_name": "mcp-perm-proxy-jsonrpc-router",
+      "bench_passed": true,
+      "chapter": 3,
+      "cli": [
+        "mcp-perm-proxy"
+      ],
+      "dependencies": 0,
+      "description": "Least-privilege capability proxy separating model clients from authorized tool servers and scopes.",
+      "factory_status": "done",
+      "name": "mcp-perm-proxy",
+      "profile": "AI Agent & Developer Tools Engineer",
+      "requires_python": ">=3.10",
+      "slug": "mcp-perm-proxy",
+      "src_loc": 2085,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T03",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 224.1,
+      "bench_name": "model-card-auditor",
+      "bench_passed": true,
+      "chapter": 6,
+      "cli": [
+        "model-card-auditor"
+      ],
+      "dependencies": 0,
+      "description": "Zero-dependency schema validator checking model registrations, intended-use bounds, owner signoff, and review expiry dates.",
+      "factory_status": "done",
+      "name": "model-card-auditor",
+      "profile": "AI Security, Safety & Governance Engineer",
+      "requires_python": ">=3.10",
+      "slug": "model-card-auditor",
+      "src_loc": 2098,
+      "test_files": 1,
+      "test_functions": 12,
+      "theme_id": "T06",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 270.7,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 6,
+      "cli": [
+        "pii-redaction-gate"
+      ],
+      "dependencies": 0,
+      "description": "Deterministic PII detector and reversible pseudonymizer for emails, SSNs, cards, phones, and keys.",
+      "factory_status": "done",
+      "name": "pii-redaction-gate",
+      "profile": "AI Security, Safety & Governance Engineer",
+      "requires_python": ">=3.10",
+      "slug": "pii-redaction-gate",
+      "src_loc": 1192,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T06",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 274.3,
+      "bench_name": "policy-as-tests",
+      "bench_passed": true,
+      "chapter": 6,
+      "cli": [
+        "policy-as-tests"
+      ],
+      "dependencies": 0,
+      "description": "Declarative governance rule engine turning compliance policies into pass/fail CI release checks.",
+      "factory_status": "done",
+      "name": "policy-as-tests",
+      "profile": "AI Security, Safety & Governance Engineer",
+      "requires_python": ">=3.10",
+      "slug": "policy-as-tests",
+      "src_loc": 1751,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T06",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 279.3,
+      "bench_name": "portfolio_proof_bundle_pipeline",
+      "bench_passed": true,
+      "chapter": 10,
+      "cli": [
+        "portfolio-proof-cli"
+      ],
+      "dependencies": 0,
+      "description": "Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet.",
+      "factory_status": "done",
+      "name": "portfolio-proof-cli",
+      "profile": "Domain AI Specialist & Career Portfolio Builder",
+      "requires_python": ">=3.10",
+      "slug": "portfolio-proof-cli",
+      "src_loc": 1633,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T09",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 231.6,
+      "bench_name": "pref_pair_auditor_stress",
+      "bench_passed": true,
+      "chapter": 5,
+      "cli": [
+        "pref-pair-auditor"
+      ],
+      "dependencies": 0,
+      "description": "Audit human and synthetic preference pairs for length bias, label flips, ties, and annotator disagreement.",
+      "factory_status": "done",
+      "name": "pref-pair-auditor",
+      "profile": "Post-Training & ML Research Engineer",
+      "requires_python": ">=3.10",
+      "slug": "pref-pair-auditor",
+      "src_loc": 1428,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T05",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 273.8,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 6,
+      "cli": [
+        "prompt-inject-shield"
+      ],
+      "dependencies": 0,
+      "description": "Instruction-vs-data boundary scanner detecting indirect prompt injection and exfiltration patterns.",
+      "factory_status": "done",
+      "name": "prompt-inject-shield",
+      "profile": "AI Security, Safety & Governance Engineer",
+      "requires_python": ">=3.10",
+      "slug": "prompt-inject-shield",
+      "src_loc": 1979,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T06",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 317.7,
+      "bench_name": "quant_tradeoff_lab_scale_bench",
+      "bench_passed": true,
+      "chapter": 4,
+      "cli": [
+        "quant-tradeoff-lab"
+      ],
+      "dependencies": 0,
+      "description": "Model FP16/FP8/INT8/INT4 memory compression, bandwidth speedup, and perplexity-budget tradeoffs.",
+      "factory_status": "done",
+      "name": "quant-tradeoff-lab",
+      "profile": "AI Platform & Inference Engineer",
+      "requires_python": ">=3.10",
+      "slug": "quant-tradeoff-lab",
+      "src_loc": 1585,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T04",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 241.2,
+      "bench_name": "redteam-harness-scale",
+      "bench_passed": true,
+      "chapter": 1,
+      "cli": [
+        "redteam-harness"
+      ],
+      "dependencies": 0,
+      "description": "Structured adversarial test-case runner scoring refusal rates, policy violations, and severity breakdowns.",
+      "factory_status": "done",
+      "name": "redteam-harness",
+      "profile": "AI Evaluation & Observability Engineer",
+      "requires_python": ">=3.10",
+      "slug": "redteam-harness",
+      "src_loc": 1758,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T01",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 311.1,
+      "bench_name": "regulated-audit-pack",
+      "bench_passed": true,
+      "chapter": 8,
+      "cli": [
+        "regulated-audit-pack"
+      ],
+      "dependencies": 0,
+      "description": "Immutable hash-chained audit log assembler for regulated AI decisions, overrides, and model versions.",
+      "factory_status": "done",
+      "name": "regulated-audit-pack",
+      "profile": "Clinical & Regulated AI Engineer",
+      "requires_python": ">=3.10",
+      "slug": "regulated-audit-pack",
+      "src_loc": 2561,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T10",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 244.8,
+      "bench_name": "sprt_canary_engine",
+      "bench_passed": true,
+      "chapter": 7,
+      "cli": [
+        "rollout-gatekeeper"
+      ],
+      "dependencies": 0,
+      "description": "Shadow-mode, canary, and phased rollout decision engine using live quality and override thresholds.",
+      "factory_status": "done",
+      "name": "rollout-gatekeeper",
+      "profile": "AI Product & Forward-Deployed Solutions Lead",
+      "requires_python": ">=3.10",
+      "slug": "rollout-gatekeeper",
+      "src_loc": 1650,
+      "test_files": 1,
+      "test_functions": 11,
+      "theme_id": "T11",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 242.8,
+      "bench_name": "routing_fallback_sim",
+      "bench_passed": true,
+      "chapter": 4,
+      "cli": [
+        "routing-fallback-sim"
+      ],
+      "dependencies": 0,
+      "description": "Multi-tier model router simulator with circuit breakers, latency SLOs, and cost-aware fallback cascades.",
+      "factory_status": "done",
+      "name": "routing-fallback-sim",
+      "profile": "AI Platform & Inference Engineer",
+      "requires_python": ">=3.10",
+      "slug": "routing-fallback-sim",
+      "src_loc": 1666,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T04",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 212.0,
+      "bench_name": "safety-case-builder",
+      "bench_passed": true,
+      "chapter": 8,
+      "cli": [
+        "safety-case-builder"
+      ],
+      "dependencies": 0,
+      "description": "Goal-Structuring-Notation (GSN) safety-case validator linking hazards, mitigations, and verification evidence.",
+      "factory_status": "done",
+      "name": "safety-case-builder",
+      "profile": "Clinical & Regulated AI Engineer",
+      "requires_python": ">=3.10",
+      "slug": "safety-case-builder",
+      "src_loc": 1830,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T10",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 248.3,
+      "bench_name": "sensor_fault_abort_redundant_supervisor",
+      "bench_passed": true,
+      "chapter": 9,
+      "cli": [
+        "sensor-fault-abort"
+      ],
+      "dependencies": 0,
+      "description": "Real-time sensor-health watchdog and safe-abort state machine for dropped frames, drift, and stale telemetry.",
+      "factory_status": "done",
+      "name": "sensor-fault-abort",
+      "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+      "requires_python": ">=3.10",
+      "slug": "sensor-fault-abort",
+      "src_loc": 1425,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T07",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 261.5,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 4,
+      "cli": [
+        "serving-cost-model"
+      ],
+      "dependencies": 0,
+      "description": "Unit-economics calculator for GPU utilization, $/1M tokens, autoscaling headroom, and break-even traffic.",
+      "factory_status": "done",
+      "name": "serving-cost-model",
+      "profile": "AI Platform & Inference Engineer",
+      "requires_python": ">=3.10",
+      "slug": "serving-cost-model",
+      "src_loc": 1312,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T04",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 222.4,
+      "bench_name": "sim2real-envelope-scale",
+      "bench_passed": true,
+      "chapter": 9,
+      "cli": [
+        "sim2real-envelope"
+      ],
+      "dependencies": 0,
+      "description": "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.",
+      "factory_status": "done",
+      "name": "sim2real-envelope",
+      "profile": "Robotics, Physical AI & Hardware Systems Engineer",
+      "requires_python": ">=3.10",
+      "slug": "sim2real-envelope",
+      "src_loc": 1250,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T07",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 246.8,
+      "bench_name": "synth-data-filter",
+      "bench_passed": true,
+      "chapter": 5,
+      "cli": [
+        "synth-data-filter"
+      ],
+      "dependencies": 0,
+      "description": "Multi-stage synthetic dataset deduplicator, complexity scorer, and diversity filter using MinHash-style n-grams.",
+      "factory_status": "done",
+      "name": "synth-data-filter",
+      "profile": "Post-Training & ML Research Engineer",
+      "requires_python": ">=3.10",
+      "slug": "synth-data-filter",
+      "src_loc": 1541,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T05",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 294.7,
+      "bench_name": "tco_build_vs_buy_36m_engine",
+      "bench_passed": true,
+      "chapter": 7,
+      "cli": [
+        "tco-build-vs-buy"
+      ],
+      "dependencies": 0,
+      "description": "12-month total-cost-of-ownership comparator for hosted APIs, fine-tuned open models, and self-hosted GPUs.",
+      "factory_status": "done",
+      "name": "tco-build-vs-buy",
+      "profile": "AI Product & Forward-Deployed Solutions Lead",
+      "requires_python": ">=3.10",
+      "slug": "tco-build-vs-buy",
+      "src_loc": 1681,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T11",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 223.1,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 3,
+      "cli": [
+        "tool-contract-lint"
+      ],
+      "dependencies": 0,
+      "description": "Static validator for JSON tool schemas checking required fields, bounds, and side-effect declarations.",
+      "factory_status": "done",
+      "name": "tool-contract-lint",
+      "profile": "AI Agent & Developer Tools Engineer",
+      "requires_python": ">=3.10",
+      "slug": "tool-contract-lint",
+      "src_loc": 1938,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T03",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 262.9,
+      "bench_name": "trace-replay-diff",
+      "bench_passed": true,
+      "chapter": 1,
+      "cli": [
+        "trace-replay-diff"
+      ],
+      "dependencies": 0,
+      "description": "Compare execution traces between two model versions to isolate regressions in tool calls, latency, and output.",
+      "factory_status": "done",
+      "name": "trace-replay-diff",
+      "profile": "AI Evaluation & Observability Engineer",
+      "requires_python": ">=3.10",
+      "slug": "trace-replay-diff",
+      "src_loc": 2017,
+      "test_files": 1,
+      "test_functions": 9,
+      "theme_id": "T01",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 345.5,
+      "bench_name": "trajectory-scorer",
+      "bench_passed": true,
+      "chapter": 3,
+      "cli": [
+        "trajectory-scorer"
+      ],
+      "dependencies": 0,
+      "description": "Evaluate multi-step agent trajectories on end-state correctness, wasted steps, and recovery behavior.",
+      "factory_status": "done",
+      "name": "trajectory-scorer",
+      "profile": "AI Agent & Developer Tools Engineer",
+      "requires_python": ">=3.10",
+      "slug": "trajectory-scorer",
+      "src_loc": 1589,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T03",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 279.5,
+      "bench_name": null,
+      "bench_passed": true,
+      "chapter": 8,
+      "cli": [
+        "triage-abstention-lab"
+      ],
+      "dependencies": 0,
+      "description": "Selective-prediction threshold optimizer trading coverage against false-negative risk via abstention.",
+      "factory_status": "done",
+      "name": "triage-abstention-lab",
+      "profile": "Clinical & Regulated AI Engineer",
+      "requires_python": ">=3.10",
+      "slug": "triage-abstention-lab",
+      "src_loc": 1379,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T10",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 230.2,
+      "bench_name": "voice-turn-latency",
+      "bench_passed": true,
+      "chapter": 10,
+      "cli": [
+        "voice-turn-latency"
+      ],
+      "dependencies": 0,
+      "description": "Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing.",
+      "factory_status": "done",
+      "name": "voice-turn-latency",
+      "profile": "Domain AI Specialist & Career Portfolio Builder",
+      "requires_python": ">=3.10",
+      "slug": "voice-turn-latency",
+      "src_loc": 1261,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T09",
+      "version": "0.1.0"
+    },
+    {
+      "bench_elapsed_ms": 217.6,
+      "bench_name": "workflow_roi_calc_monte_carlo",
+      "bench_passed": true,
+      "chapter": 7,
+      "cli": [
+        "workflow-roi-calc"
+      ],
+      "dependencies": 0,
+      "description": "Baseline-vs-assisted workflow economics calculator tracking handle time, rework rate, adoption, and payback.",
+      "factory_status": "done",
+      "name": "workflow-roi-calc",
+      "profile": "AI Product & Forward-Deployed Solutions Lead",
+      "requires_python": ">=3.10",
+      "slug": "workflow-roi-calc",
+      "src_loc": 956,
+      "test_files": 1,
+      "test_functions": 10,
+      "theme_id": "T11",
+      "version": "0.1.0"
+    }
+  ],
+  "receipts": [
+    {
+      "bytes": 17809,
+      "layer": "Silicon & Serving",
+      "page": "roofline.html",
+      "path": "experiments/results/roofline_receipt.json",
+      "title": "GPU Roofline Simulator",
+      "verified": true
+    },
+    {
+      "bytes": 10627,
+      "layer": "Silicon & Serving",
+      "page": "cluster-lab.html",
+      "path": "experiments/results/cluster_lab_receipt.json",
+      "title": "3D Cluster Goodput Lab",
+      "verified": true
+    },
+    {
+      "bytes": 9171,
+      "layer": "Silicon & Serving",
+      "page": "posttrain-lab.html",
+      "path": "experiments/results/posttrain_receipt.json",
+      "title": "Post-Training & Alignment Lab",
+      "verified": true
+    },
+    {
+      "bytes": 7124,
+      "layer": "Silicon & Serving",
+      "page": "voice-lab.html",
+      "path": "experiments/results/voice_lab_receipt.json",
+      "title": "Real-Time Voice Latency Lab",
+      "verified": true
+    },
+    {
+      "bytes": 8710,
+      "layer": "Retrieval & Agents",
+      "page": "rag-lab.html",
+      "path": "experiments/results/rag_lab_receipt.json",
+      "title": "Hybrid RAG Diagnostics Lab",
+      "verified": true
+    },
+    {
+      "bytes": 23898,
+      "layer": "Retrieval & Agents",
+      "page": "memory-lab.html",
+      "path": "experiments/results/memory_lab_receipt.json",
+      "title": "Agent Memory Compaction Lab",
+      "verified": true
+    },
+    {
+      "bytes": 6510,
+      "layer": "Retrieval & Agents",
+      "page": "agent-debugger.html",
+      "path": "experiments/results/agent_debugger_receipt.json",
+      "title": "Multi-Agent DAG Debugger",
+      "verified": true
+    },
+    {
+      "bytes": 5655,
+      "layer": "Retrieval & Agents",
+      "page": "design-studio.html",
+      "path": "experiments/results/design_studio_receipt.json",
+      "title": "Staff Design Studio",
+      "verified": true
+    },
+    {
+      "bytes": 2622,
+      "layer": "Runtime Control Plane",
+      "page": "control-plane.html",
+      "path": "experiments/runs/local_control_plane_receipt.json",
+      "title": "Live Control Plane Bench",
+      "verified": true
+    },
+    {
+      "bytes": 34893,
+      "layer": "Runtime Control Plane",
+      "page": "control-plane.html",
+      "path": "experiments/results/gameday_report.json",
+      "title": "Chaos GameDay Suite",
+      "verified": true
+    },
+    {
+      "bytes": 2745,
+      "layer": "Runtime Control Plane",
+      "page": "war-room.html",
+      "path": "experiments/results/war_room_receipt.json",
+      "title": "Incident War-Room Drills",
+      "verified": true
+    },
+    {
+      "bytes": 52966,
+      "layer": "Security & Evaluation",
+      "page": "redteam.html",
+      "path": "experiments/results/redteam_report.json",
+      "title": "Adversarial Red-Team Lab",
+      "verified": true
+    },
+    {
+      "bytes": 31059,
+      "layer": "Security & Evaluation",
+      "page": "arena.html",
+      "path": "experiments/results/arena_report.json",
+      "title": "Model & Defense Arena",
+      "verified": true
+    },
+    {
+      "bytes": 29088,
+      "layer": "Security & Evaluation",
+      "page": "rollout-lab.html",
+      "path": "experiments/results/rollout_ledger.json",
+      "title": "Canary Rollout & Regression Lab",
+      "verified": true
+    },
+    {
+      "bytes": 18417,
+      "layer": "Governance & Proof",
+      "page": "compliance.html",
+      "path": "reports/COMPLIANCE_PACK.json",
+      "title": "NIST / OWASP / EU AI Act Pack",
+      "verified": true
+    },
+    {
+      "bytes": 14725,
+      "layer": "Governance & Proof",
+      "page": "finops-lab.html",
+      "path": "experiments/results/finops_receipt.json",
+      "title": "Enterprise FinOps & Carbon",
+      "verified": true
+    },
+    {
+      "bytes": 3338,
+      "layer": "Governance & Proof",
+      "page": "passport.html",
+      "path": "PROOF_PASSPORT.json",
+      "title": "AI Proof Passport",
+      "verified": true
+    },
+    {
+      "bytes": 50982,
+      "layer": "Governance & Proof",
+      "page": "briefings.html",
+      "path": "reports/hiring_proof_pack.json",
+      "title": "Hiring Evidence Briefings",
+      "verified": true
+    }
+  ],
+  "summary": {
+    "bench_collected_at": "2026-12-08T21:28:17.903329+00:00",
+    "chapters": 10,
+    "companies": 389,
+    "hops": 6,
+    "labs": 10,
+    "layers_healthy": 5,
+    "layers_total": 5,
+    "live_api": null,
+    "merkle_root": "7546bed4c809e54b71e8c7b7a3fc97280900374d8e731d62544e8389377314e9",
+    "package_src_loc": 79779,
+    "package_test_functions": 501,
+    "packages": 50,
+    "packages_bench_passed": 50,
+    "packages_with_runtime_deps": 0,
+    "postings": 3341,
+    "products": 9,
+    "raw_captures": 11741,
+    "receipts_total": 18,
+    "receipts_verified": 18,
+    "repo_test_functions": 322,
+    "runtime_mode": "static_browser"
+  }
+}

@@ -68,6 +68,7 @@ from scripts.quickstart_page import build_quickstart_html
 from scripts.rag_lab_page import build_rag_lab_html
 from scripts.redteam_page import build_redteam_html
 from scripts.rollout_page import build_rollout_html
+from scripts.s2s_pages import build_s2s_pages
 from scripts.roofline_page import build_roofline_html
 from scripts.tour_page import build_tour_html
 from scripts.voice_lab_page import build_voice_lab_html
@@ -915,6 +916,9 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
 
     # 7b. Refresh site/assets/search-index.json before Step 8 manifest hashing
     write_search_index()
+
+    # 7c. Sense-to-Silicon scale-model pages (site/s2s/), read from repository metadata
+    build_s2s_pages(SITE_DIR, REPO_ROOT)
 
     # 8. Emit site/manifest.json with SHA-256 hashes
     files_meta: dict[str, dict[str, Any]] = {}

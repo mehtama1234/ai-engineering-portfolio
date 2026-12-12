@@ -25,6 +25,7 @@ An evidence-backed AI engineering, systems verification, and portfolio platform 
 - **GPU Roofline & 3D Cluster Lab:** https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html · https://mehtama1234.github.io/ai-engineering-portfolio/cluster-lab.html
 - **Staff AI Certification Exam (12 Challenges):** https://mehtama1234.github.io/ai-engineering-portfolio/certification.html
 - **OpenAPI 3.1 Interactive Explorer & 9-Product Hub:** https://mehtama1234.github.io/ai-engineering-portfolio/api-docs.html · https://mehtama1234.github.io/ai-engineering-portfolio/products.html
+- **Semantic Trust Plane (OKF + Apache Ossie + SHA-256 + Postgres RLS + MCP + Locked-Exam CI):** https://github.com/mehtama1234/semantic-trust-plane (wired as Hop 6 in [AI Platform Mesh](https://github.com/mehtama1234/ai-platform-mesh))
 
 ---
 

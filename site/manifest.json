@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.sense-to-silicon-site.v1",
-  "file_count": 206,
+  "file_count": 224,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -467,6 +467,78 @@
     "runtime-mode.json": {
       "bytes": 34,
       "sha256": "d96ac502a6a918a159af2ddf47433dd5721b01ee843099882e742cb95e4419e3"
+    },
+    "s2s/data/s2s.json": {
+      "bytes": 40771,
+      "sha256": "aa0a98280b81d0a44cdef5681bd3b0086d70b9cb433a385c061e82f110a870d6"
+    },
+    "s2s/evidence.html": {
+      "bytes": 2467,
+      "sha256": "7689777fdc905303551c9c4550e96dbb5ab398399f449eb7729ff7c23e81f7f5"
+    },
+    "s2s/fonts/OFL-Fraunces.txt": {
+      "bytes": 4504,
+      "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e"
+    },
+    "s2s/fonts/OFL-InterTight.txt": {
+      "bytes": 4489,
+      "sha256": "1e1c8b3dc6dfcbd5498a33f17fcc68ff2d39c599f6e8195fbf14601261dbef6a"
+    },
+    "s2s/fonts/OFL-JetBrainsMono.txt": {
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    "s2s/fonts/fraunces-latin-400-italic.woff2": {
+      "bytes": 22864,
+      "sha256": "ed2efc3595c8a2a1dbf3bab1a287cf3522c42d59e535356a7d4ab5c374a8ff41"
+    },
+    "s2s/fonts/fraunces-latin-400-normal.woff2": {
+      "bytes": 17968,
+      "sha256": "e558f39453a9c611908be04294b50dea5f21ae6c49b41c6e47f4115e91f90209"
+    },
+    "s2s/fonts/inter-tight-latin-400-normal.woff2": {
+      "bytes": 22016,
+      "sha256": "6f32da94d4f26e98cb6ccd97034d306aa38945322c816f54a93c7d15dc0905b8"
+    },
+    "s2s/fonts/inter-tight-latin-500-normal.woff2": {
+      "bytes": 22616,
+      "sha256": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6"
+    },
+    "s2s/fonts/jetbrains-mono-latin-400-normal.woff2": {
+      "bytes": 21168,
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb"
+    },
+    "s2s/fonts/jetbrains-mono-latin-500-normal.woff2": {
+      "bytes": 21832,
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+    },
+    "s2s/index.html": {
+      "bytes": 3009,
+      "sha256": "e25e460f9c555f79fef05d45200cfc1bab9ed7431282f43e933ac111b39ce035"
+    },
+    "s2s/kit/s2s-kit.js": {
+      "bytes": 32747,
+      "sha256": "57403cf5cf5d74314364fdd5fd4263e36d934121c5a0a0c5ff445609ff909d94"
+    },
+    "s2s/kit/s2s-tokens.css": {
+      "bytes": 1914,
+      "sha256": "a60838e946f674ec9e3d4571b9b03a94de1061f3b8495a16f44a5967cb874f6a"
+    },
+    "s2s/kit/s2s.css": {
+      "bytes": 4789,
+      "sha256": "a3cea63c0173585d0d4b387e338f0f6e6e950532f7542a3c5f044495dfcd65ba"
+    },
+    "s2s/kit/s2s.js": {
+      "bytes": 14768,
+      "sha256": "00248cdd3a8455793d9647e715d1b435aec31cbf9f774bdd5a5726de53d8cd76"
+    },
+    "s2s/kit/site.css": {
+      "bytes": 14904,
+      "sha256": "99c922fdcca93697b1114b39cf09154dd9f2cde7bb56f24a9d988d1e705c86ec"
+    },
+    "s2s/packages.html": {
+      "bytes": 2527,
+      "sha256": "d9c0484b4627e8e0bf78aba88d05b5e5a7cffc6e2073744700c31036c2d8c9af"
     },
     "sandbox.html": {
       "bytes": 20312,

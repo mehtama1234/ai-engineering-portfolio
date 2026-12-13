@@ -1,23 +1,5 @@
 {
-  "catches": [
-    {
-      "claim": {
-        "file": "scripts/build_site.py",
-        "line": 905,
-        "text": "<p>Canonical Store: <strong>{canon_sum.get(\"unique_postings\", 3341):,}</strong> unique postings across <strong>{canon_sum.get(\"unique_companies\", 389):,}</strong> companies ({canon_sum.get(\"duplicate_rate_pct\", 71.54)}% duplicates collapsed). Factory Progress:",
-        "value": "3,341 \u00b7 389"
-      },
-      "code": {
-        "how": "Today the index exists and agrees, so the published numbers are real. But the generator falls back to hard-coded 3341 / 389 / 71.54 instead of failing or showing an unknown, so a lost index would still publish the README headline. The S2S pages read the same index and show a ghost instead.",
-        "unit": "reports/canonical-expansion-index.json summary",
-        "value": "literal defaults"
-      },
-      "focus": false,
-      "id": "ledger-literal-fallback",
-      "title": "The ledger page would print the corpus size even if the corpus index were missing",
-      "verdict": "Silent fallback"
-    }
-  ],
+  "catches": [],
   "contract": "ai-jobs.s2s-pages.v1",
   "corrected": [
     {
@@ -26,6 +8,13 @@
       "line": 52,
       "text": "*(Note: `@<owner>/signal-desk-ui` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `SIGNAL_DESK_UI_PATH`, falling back to an absolute path outside this repo. Set `SIGNAL_DESK_UI_PATH` to a checkout of `https://github.com/<owner>/signa",
       "title": "Design kit dependency is described as it is resolved"
+    },
+    {
+      "file": "scripts/build_site.py",
+      "id": "ledger-literal-fallback",
+      "line": 910,
+      "text": "<p>Canonical Store: <strong>{_canon(canon_sum.get(\"unique_postings\"), \"{:,}\")}</strong> unique postings across <strong>{_canon(canon_sum.get(\"unique_companies\"), \"{:,}\")}</strong> companies ({_canon(canon_sum.get(\"duplicate_rate_pct\"), \"{}\")}% duplicates colla",
+      "title": "Corpus figures show \u201cnot measured\u201d instead of literal fallbacks"
     }
   ],
   "layers": [

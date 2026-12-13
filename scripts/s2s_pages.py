@@ -167,6 +167,10 @@ def collect_corrected(root: Path) -> list[dict[str, Any]]:
     if hit:
         out.append({"id": "studio-kit-dependency", "title": "Design kit dependency is described as it is resolved",
                     "file": "HANDOFF.md", "line": hit[0], "text": hit[1][:260]})
+    hit = _find_line(root / "scripts/build_site.py", '_canon(canon_sum.get("unique_postings")')
+    if hit:
+        out.append({"id": "ledger-literal-fallback", "title": "Corpus figures show \u201cnot measured\u201d instead of literal fallbacks",
+                    "file": "scripts/build_site.py", "line": hit[0], "text": hit[1].strip()[:260]})
     return out
 
 

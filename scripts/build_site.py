@@ -114,6 +114,11 @@ MARKET_PULSE = REPO_ROOT / "reports/market-pulse.json"
 CANONICAL_INDEX = REPO_ROOT / "reports/canonical-expansion-index.json"
 
 
+
+def _canon(value, fmt):
+    """Format a corpus-index figure, or show the not-measured marker when the index lacks it."""
+    return "\u2014 \u00b7 not measured" if value is None else fmt.format(value)
+
 def esc(v: Any) -> str:
     return html.escape(str(v or ""), quote=True)
 
@@ -902,7 +907,7 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
       <p class="sd-lead">Privacy-redacted status across all 60 disjoint factory projects (50 packages + 10 chapters), zero-GPU experiment receipts, and canonical deduplication counts.</p>
       <div class="sd-card" style="margin-bottom:20px;">
         <h3>Corpus &amp; Factory Receipts</h3>
-        <p>Canonical Store: <strong>{canon_sum.get("unique_postings", 3341):,}</strong> unique postings across <strong>{canon_sum.get("unique_companies", 389):,}</strong> companies ({canon_sum.get("duplicate_rate_pct", 71.54)}% duplicates collapsed). Factory Progress: <strong>{done_pkgs}/50</strong> packages verified, <strong>{done_chs}/10</strong> chapters verified.</p>
+        <p>Canonical Store: <strong>{_canon(canon_sum.get("unique_postings"), "{:,}")}</strong> unique postings across <strong>{_canon(canon_sum.get("unique_companies"), "{:,}")}</strong> companies ({_canon(canon_sum.get("duplicate_rate_pct"), "{}")}% duplicates collapsed). Factory Progress: <strong>{done_pkgs}/50</strong> packages verified, <strong>{done_chs}/10</strong> chapters verified.</p>
       </div>
       <div class="sd-table-wrap">
         <table class="sd-table">

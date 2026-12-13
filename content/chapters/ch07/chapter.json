@@ -55,5 +55,42 @@
     "How should a product lead price the hidden risk of silent errors—bad outputs that pass human review without triggering rework until a customer complains weeks later?",
     "When does building a custom gated workflow beat buying a bundled vendor feature once model-upgrade velocity and internal maintenance turnover are included in three-year TCO?",
     "What is the smallest continuous audit sample size needed to detect policy or data drift before a previously profitable workflow slips back below breakeven?"
+  ],
+  "mental_model": {
+    "title": "Test-Driving on One Lane Before Opening the Highway",
+    "everyday_analogy": "A city does not divert all rush-hour traffic onto a newly paved bridge on day one. It runs weight tests, opens one lane (1%), watches sensors, and closes the lane automatically if vibration spikes.",
+    "plain_rule": "Ship AI features through shadow runs and statistical canary gates, and measure dollars per resolved task—not demo applause."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why do impressive AI prototypes stall before reaching real production users?",
+      "answer": "Demos hide the messy 20% of edge cases, slow tail latency, and per-request token bills that destroy unit economics at scale."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Economics",
+      "question": "Why can a slightly more accurate giant model lose money compared to a routed cascade?",
+      "answer": "If 80% of tickets are routine, sending every query to a $15/1M-token model burns margin; routing easy cases to a fast small model keeps quality high at a fraction of the cost."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Statistics",
+      "question": "Why do canary rollouts need statistical tests instead of eyeballing dashboards?",
+      "answer": "Small traffic slices (1%–5%) fluctuate naturally; a Welch t-test separates real quality/latency regressions from normal noise."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Operations",
+      "question": "Why must rollback triggers be automated rather than waiting for a Monday review?",
+      "answer": "A bad prompt or model drift can burn through a monthly token budget or degrade thousands of customer tickets in under an hour."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Business Limit",
+      "question": "When should a team NOT deploy an AI workflow at all?",
+      "answer": "When total cost (inference + human review of errors + maintenance) exceeds the value of the resolved task, a deterministic script beats an LLM."
+    }
   ]
 }

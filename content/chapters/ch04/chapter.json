@@ -55,5 +55,42 @@
     "When workloads mix 500-token chat turns with 64k-token document reviews, where is the exact break-even point for disaggregating prefill and decode onto separate GPU pools?",
     "How should automated canary pipelines detect subtle long-context degradation when upgrading a serving stack from BF16 KV cache to FP8 KV cache?",
     "At what daily traffic curve and prefix-cache hit rate does self-hosted inference reliably beat managed API endpoints once engineering on-call and idle night-time GPU capacity are included?"
+  ],
+  "mental_model": {
+    "title": "Reading a Whole Page at Once vs. Reading One Word per Trip to the Warehouse",
+    "everyday_analogy": "Prefill is like photocopying a full page in one flash (compute-heavy). Decode is like walking to a giant warehouse and hauling every book back just to write one single word—you are limited by hallway width (memory bandwidth), not writing speed.",
+    "plain_rule": "Optimize prefill for compute (TTFT) and decode for memory bandwidth + KV-cache capacity (tok/s and concurrency)."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why does a model feel snappy for 1 user but freeze at 50 concurrent users?",
+      "answer": "Because each active conversation pins a growing KV cache in GPU memory; once VRAM fills, new requests wait in queue or evict cached prefixes."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Hardware",
+      "question": "Why are GPU compute cores mostly idle during token-by-token generation?",
+      "answer": "Generating 1 token requires reading billions of model weights from HBM memory, which takes far longer than the math itself (low arithmetic intensity)."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Math",
+      "question": "Why does continuous batching multiply throughput so dramatically?",
+      "answer": "Reading the weights once from HBM and applying them to 32 active requests at once amortizes memory traffic across 32 tokens instead of 1."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Hardware",
+      "question": "Why does FP8 or INT4 quantization speed up decode almost linearly?",
+      "answer": "Cutting weight size in half cuts the bytes hauled across memory bandwidth in half and frees twice as much VRAM for concurrent KV caches."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Physical Limit",
+      "question": "What is the hard floor on latency even with perfect batching?",
+      "answer": "Bytes per token divided by HBM memory bandwidth (TB/s) sets a hard physical speed limit—you cannot beat wire bandwidth without moving fewer bytes."
+    }
   ]
 }

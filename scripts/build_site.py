@@ -43,6 +43,7 @@ from scripts.arena_page import build_arena_html
 from scripts.briefings_page import build_briefings_html
 from scripts.career_os_page import build_career_os_html
 from scripts.certification_page import build_certification_html
+from scripts.chapter_illustrations import render_chapter_illustration
 from scripts.cluster_lab_page import build_cluster_lab_html
 from scripts.command_center_page import build_command_center_html
 from scripts.compliance_page import build_compliance_html
@@ -559,6 +560,32 @@ def build_site() -> dict[str, Any]:
             )
             counter_html = "".join(f"<li>{esc(x)}</li>" for x in ch_data.get("counterevidence", []))
             open_q_html = "".join(f"<li>{esc(x)}</li>" for x in ch_data.get("open_questions", []))
+            mm = ch_data.get("mental_model") or {}
+            mm_html = (
+                f'<div class="sd-card" style="border-left:4px solid var(--rust);">'
+                f'<div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>'
+                f'<h3>{esc(mm.get("title", ""))}</h3>'
+                f'<p>{esc(mm.get("everyday_analogy", ""))}</p>'
+                f'<p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> {esc(mm.get("plain_rule", ""))}</p>'
+                f"</div>"
+                if mm
+                else ""
+            )
+            why_items = ch_data.get("why_ladder") or []
+            why_html = (
+                '<div class="arc-stack">'
+                + "".join(
+                    f'<article class="beat{" beat--limit" if int(r.get("rung", 0)) == 5 else ""}">'
+                    f'<div class="beat__head"><span class="ev-pill{" ev-pill--rust" if int(r.get("rung", 0)) == 5 else ""}">Rung {esc(r.get("rung"))} · {esc(r.get("limit_type", ""))}</span></div>'
+                    f'<h3>{esc(r.get("question", ""))}</h3>'
+                    f'<p>{esc(r.get("answer", ""))}</p>'
+                    f"</article>"
+                    for r in why_items
+                )
+                + "</div>"
+                if why_items
+                else ""
+            )
         else:
             beats_html = (
                 '<div class="arc-stack">'
@@ -567,6 +594,8 @@ def build_site() -> dict[str, Any]:
             )
             worked_html = ""
             vs_html = ""
+            mm_html = ""
+            why_html = ""
             counter_html = "<li>Pending chapter worker completion.</li>"
             open_q_html = "<li>Pending chapter worker completion.</li>"
 
@@ -591,8 +620,10 @@ def build_site() -> dict[str, Any]:
           </div>
           <h1 style="font:500 clamp(26px,3.6vw,40px)/1.15 var(--font-display);margin:0 0 10px;">{esc(c["title"])}</h1>
           <p class="sd-lead">{esc(c["question"])}</p>
-          <section class="sd-sec">{chapter_svg(ch_num, c["title"], c["profile"])}</section>
+          <section class="sd-sec">{render_chapter_illustration(ch_num)}</section>
+          {f'<section class="sd-sec"><h2>Mental Model in Everyday Words</h2>{mm_html}</section>' if mm_html else ''}
           <section class="sd-sec"><h2>4-Beat Conceptual Arc</h2><div class="arc-stack">{beats_html}</div></section>
+          {f'<section class="sd-sec"><h2>5-Rung Why-Ladder — Asking "Why?" Down to Physical Limits</h2>{why_html}</section>' if why_html else ''}
           {f'<section class="sd-sec"><h2>Shortcut vs. Mechanism</h2>{vs_html}</section>' if vs_html else ''}
           {f'<section class="sd-sec">{worked_html}</section>' if worked_html else ''}
           {f'<section class="sd-sec"><h2>Measured Zero-GPU Lab Result</h2>{chart_figure(ch_chart)}</section>' if ch_chart else ''}

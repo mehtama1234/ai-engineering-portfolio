@@ -55,5 +55,42 @@
     "Can future model architectures enforce a hard structural separation between system instructions and untrusted retrieved data, rather than relying on statistical training to respect instruction hierarchy?",
     "How should privacy teams measure and bound indirect leakage—where sensitive facts are inferred across multiple redacted turns—when single-turn regex and entity redaction no longer suffice?",
     "What minimum bundle of machine-verifiable artifacts (model cards, evaluation hashes, policy test logs, and incident runbooks) will regulators and enterprise auditors accept as binding evidence of AI governance?"
+  ],
+  "mental_model": {
+    "title": "Airport Security Before the Boarding Gate",
+    "everyday_analogy": "Airlines do not ask pilots to pat down passengers in the cockpit. Screening happens at a dedicated checkpoint before anyone reaches the plane, and every scan is logged.",
+    "plain_rule": "Treat all text entering an LLM as untrusted—normalize obfuscation, redact PII, and write hash-chained audit logs at the boundary."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why can a user steal system prompts or leak secrets just by typing clever sentences?",
+      "answer": "Because LLMs process developer instructions and user text in one flat token stream with no hardware privilege separation."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Security",
+      "question": "Why do simple keyword blocklists fail against real attackers?",
+      "answer": "Attackers insert invisible zero-width Unicode characters, Base64 encoding, or lookalike homoglyphs that bypass naive string checks while the model still decodes them."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Privacy",
+      "question": "Why must PII be redacted before the prompt ever leaves your boundary?",
+      "answer": "Once an SSN or API key hits a third-party model log or trace store, you cannot un-send it or prove deletion to an auditor."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Cryptography",
+      "question": "Why chain audit logs with SHA-256 hashes instead of plain text files?",
+      "answer": "If every log entry hashes the previous entry's digest, altering or deleting even one historical line breaks the chain immediately."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Theoretical Limit",
+      "question": "Why is there no 100% pure-text prompt-injection filter?",
+      "answer": "Natural language is infinitely expressive; defense-in-depth (input guard + scoped MCP tools + output citation check) contains blast radius even if a novel phrasing slips past layer 1."
+    }
   ]
 }

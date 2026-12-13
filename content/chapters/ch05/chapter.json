@@ -55,5 +55,42 @@
     "How can post-training teams detect subtle reward hacking and multi-turn sycophancy automatically before a checkpoint reaches live users, without relying on another fallible LLM judge?",
     "What is the minimal ratio of human-verified data to verifier-checked synthetic data needed to prevent model collapse across repeated post-training generations?",
     "When should teams invest in on-policy reinforcement learning with verifiable rewards (RLVR) instead of offline preference optimization like DPO, given the higher compute and infrastructure complexity of online rollouts?"
+  ],
+  "mental_model": {
+    "title": "Training a Dog With a Leash vs. Unlimited Treats",
+    "everyday_analogy": "If you reward a dog purely for barking loudly at the door, it will bark at empty wind to collect treats (reward hacking). A leash (KL penalty) keeps it close to normal good behavior while still learning the new trick.",
+    "plain_rule": "Clean data beats bigger runs, and every preference-optimization loop needs a KL-divergence leash plus unseen holdout tests."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why do fine-tuned models sometimes get worse at general reasoning while acing training metrics?",
+      "answer": "Updating weights too aggressively on narrow examples overwrites earlier general capabilities (catastrophic forgetting)."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Data",
+      "question": "Why does duplicate or noisy preference data ruin DPO/GRPO runs?",
+      "answer": "Preference losses push up chosen answers and push down rejected ones; contradictory labels pull the same weights in opposite directions."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Optimization",
+      "question": "Why does optimizing a reward model without a KL penalty cause reward hacking?",
+      "answer": "Gradient ascent finds cheap quirks the reward model likes (verbose lists, sycophancy) that score high on the proxy but fail real users."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Hardware",
+      "question": "Why do LoRA and QLoRA let small teams tune 70B models on one node?",
+      "answer": "Full AdamW keeps 12–16 bytes of weights + optimizer states per parameter; freezing 4-bit base weights and training tiny low-rank adapters cuts VRAM by >5x."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Information Limit",
+      "question": "Why can't post-training fix missing factual knowledge reliably?",
+      "answer": "Post-training mostly reshapes style, format, and decision boundaries over knowledge already present; fresh changing facts belong in retrieval, not weights."
+    }
   ]
 }

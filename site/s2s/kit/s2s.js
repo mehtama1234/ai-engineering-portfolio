@@ -59,12 +59,12 @@
   function stats(items) {
     return '<ul class="stats">' + items.map(function (x) { return '<li><span class="n">' + val(x[0]) + '</span><span class="k">' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>';
   }
-  /* Hide SVG labels whenever the figure is drawn so small that 14-unit text would fall under 13px. */
+  /* Hide SVG labels only when the figure is drawn so small that 14-unit text would fall under 9px. */
   function guardLabels() {
     var svg = $('#fig svg');
     if (!svg) return;
     var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width;
-    if (vb && vb.width) svg.classList.toggle('lo-res', (w / vb.width) * 14 < 13);
+    if (vb && vb.width) svg.classList.toggle('lo-res', (w / vb.width) * 14 < 9);
   }
 
   /* ---------- FIG. 1: the repository as a scale model ---------- */

@@ -107,6 +107,19 @@ export interface ChapterWorkedExample {
   takeaway: string;
 }
 
+export interface ChapterMentalModel {
+  title: string;
+  everyday_analogy: string;
+  plain_rule: string;
+}
+
+export interface ChapterWhyRung {
+  rung: number;
+  limit_type: string;
+  question: string;
+  answer: string;
+}
+
 export interface ChapterData {
   chapter: number;
   slug: string;
@@ -120,6 +133,9 @@ export interface ChapterData {
   worked_example: ChapterWorkedExample;
   counterevidence: string[];
   open_questions: string[];
+  mental_model?: ChapterMentalModel;
+  why_ladder?: ChapterWhyRung[];
+  illustration_svg?: string;
 }
 
 /* ---------- Broken Debugging Labs (lab01..lab10) ---------- */

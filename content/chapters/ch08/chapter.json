@@ -55,5 +55,42 @@
     "How should hospitals measure and audit automation bias in live practice without creating intrusive surveillance or slowing down time-critical care?",
     "When a clinical model is updated continuously or fine-tuned on local hospital data, what is the minimal reproducible evidence package required for a regulator to re-approve it under a Predetermined Change Control Plan (PCCP)?",
     "When a model abstains on a disproportionate share of patients from an underrepresented demographic group, how should teams balance the safety of abstaining against the operational delay that extra manual review imposes on those patients?"
+  ],
+  "mental_model": {
+    "title": "The Triage Nurse Who Escalates Doubt Immediately",
+    "everyday_analogy": "In an ER, guessing with 70% confidence on a dangerous symptom is unacceptable. The safest system flags uncertainty immediately and hands the chart to a specialist with every source highlighted.",
+    "plain_rule": "In clinical and regulated AI, calibrated abstention and named human sign-off are mandatory safety features, not optional extras."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why is a 95% accurate medical model still dangerous if deployed without guardrails?",
+      "answer": "Because the remaining 5% of errors can be silent, high-severity misses (like a missed drug interaction) presented with the same confident tone as correct answers."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Statistics",
+      "question": "Why does raw model confidence (softmax probability) mislead clinicians?",
+      "answer": "Unaligned neural networks are often overconfident on out-of-distribution patients; probabilities must be calibrated against real outcomes."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Architecture",
+      "question": "Why must regulated systems enforce explicit abstention thresholds?",
+      "answer": "When evidence is missing or confidence falls below a verified floor, returning 'Abstain — Escalate to Clinician' prevents fabricated advice."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Compliance",
+      "question": "Why do clinical workflows require de-identification and immutable audit trails?",
+      "answer": "Laws like HIPAA and EU AI Act require proving who signed off, which guideline version was cited, and that patient identifiers never leaked."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Accountability Limit",
+      "question": "Why can't an AI model hold legal or clinical liability?",
+      "answer": "Software cannot bear professional duty of care; a named, accountable human clinician must own final sign-off on high-consequence decisions."
+    }
   ]
 }

@@ -131,10 +131,14 @@ def _slim_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
 
 
 def _load_chapters() -> list[dict[str, Any]]:
+    from scripts.chapter_illustrations import render_chapter_illustration
+
     chapters: list[dict[str, Any]] = []
     for idx in range(1, 11):
         slug = f"ch{idx:02d}"
-        chapters.append(_read_json(f"content/chapters/{slug}/chapter.json"))
+        ch = _read_json(f"content/chapters/{slug}/chapter.json")
+        ch["illustration_svg"] = render_chapter_illustration(idx)
+        chapters.append(ch)
     return chapters
 
 

@@ -48,5 +48,42 @@
     "How should teams group approval boundaries—such as batching reversible sandbox edits while gating external production writes—so human reviewers stay alert instead of rubber-stamping?",
     "What is the minimum external state snapshot needed in idempotent-runner and trajectory-scorer to replay an agent run faithfully when live third-party SaaS APIs have changed since the original execution?",
     "When a primary agent delegates subtasks to sub-agents across multiple Model Context Protocol (MCP) servers, how should mcp-perm-proxy narrow capability tokens at each hop without breaking legitimate cross-repository workflows?"
+  ],
+  "mental_model": {
+    "title": "The Junior Intern With a Scoped Keycard",
+    "everyday_analogy": "You do not protect a bank vault by asking a new intern nicely not to open it. You give them a keycard that only opens the reading room, expires at 5 PM, and logs every swipe.",
+    "plain_rule": "Enforce tool permissions, argument checks, and step limits in deterministic code outside the model—never only in the system prompt."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why can a helpful coding or support agent delete data or spin in an infinite loop?",
+      "answer": "Because a language model predicts plausible next tool calls without knowing real blast radius or noticing it has retried the same failing API 20 times."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Architecture",
+      "question": "Why isn't a strict instruction in the system prompt enough to stop bad tool calls?",
+      "answer": "Prompts share the same text channel as untrusted user data and tool outputs; a crafted string inside a ticket can override polite instructions."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Systems",
+      "question": "Why do flaky downstream APIs trigger runaway token bills?",
+      "answer": "Without a hard per-trace step cap and circuit breaker, each retry appends another error trace to the prompt, growing token cost quadratically."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Security",
+      "question": "Why do agents need short-lived capability tokens instead of shared service keys?",
+      "answer": "A broad API key turns one tricked prompt into full tenant compromise; a scoped HMAC token limits every call to one tenant, one tool, and a short TTL."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Control Limit",
+      "question": "Why can't we make agents 100% autonomous on irreversible writes?",
+      "answer": "Probabilistic systems always have a non-zero error rate; when an action cannot be undone, a deterministic dry-run or human confirmation is the only hard bound on loss."
+    }
   ]
 }

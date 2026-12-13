@@ -156,7 +156,18 @@ def collect(root: Path = REPO_ROOT) -> dict[str, Any]:
         "layers": layers,
         "receipts": receipts,
         "catches": collect_catches(root),
+        "corrected": collect_corrected(root),
     }
+
+
+def collect_corrected(root: Path) -> list[dict[str, Any]]:
+    """Doc lines that used to disagree with the tree and now match it. Found by text, so line numbers follow edits."""
+    out: list[dict[str, Any]] = []
+    hit = _find_line(root / "HANDOFF.md", "is not listed in `web/package.json`")
+    if hit:
+        out.append({"id": "studio-kit-dependency", "title": "Design kit dependency is described as it is resolved",
+                    "file": "HANDOFF.md", "line": hit[0], "text": hit[1][:260]})
+    return out
 
 
 def collect_catches(root: Path) -> list[dict[str, Any]]:

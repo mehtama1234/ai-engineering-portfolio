@@ -2,23 +2,6 @@
   "catches": [
     {
       "claim": {
-        "file": "HANDOFF.md",
-        "line": 52,
-        "text": "*(Note: `@<owner>/signal-desk-ui` is referenced as a local file dependency or built from `https://github.com/<owner>/signal-desk-ui.git` @ `215df7d`; check `web/package.json` before running `npm install`.)*",
-        "value": "local file dependency"
-      },
-      "code": {
-        "how": "web/package.json declares only react, react-dom and build tools. web/vite.config.ts resolves the kit from SIGNAL_DESK_UI_PATH or an absolute path outside this repository, so a clean clone cannot typecheck or rebuild web/: after npm install, npm run typecheck stops with TS2307 (cannot find module) for every kit import.",
-        "unit": "web/package.json dependencies + devDependencies; fallback path at web/vite.config.ts:7",
-        "value": "0 entries"
-      },
-      "focus": true,
-      "id": "studio-kit-dependency",
-      "title": "The studio's design kit is not declared anywhere it can be installed from",
-      "verdict": "Claim not met"
-    },
-    {
-      "claim": {
         "file": "scripts/build_site.py",
         "line": 905,
         "text": "<p>Canonical Store: <strong>{canon_sum.get(\"unique_postings\", 3341):,}</strong> unique postings across <strong>{canon_sum.get(\"unique_companies\", 389):,}</strong> companies ({canon_sum.get(\"duplicate_rate_pct\", 71.54)}% duplicates collapsed). Factory Progress:",
@@ -36,6 +19,15 @@
     }
   ],
   "contract": "ai-jobs.s2s-pages.v1",
+  "corrected": [
+    {
+      "file": "HANDOFF.md",
+      "id": "studio-kit-dependency",
+      "line": 52,
+      "text": "*(Note: `@<owner>/signal-desk-ui` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `SIGNAL_DESK_UI_PATH`, falling back to an absolute path outside this repo. Set `SIGNAL_DESK_UI_PATH` to a checkout of `https://github.com/<owner>/signa",
+      "title": "Design kit dependency is described as it is resolved"
+    }
+  ],
   "layers": [
     {
       "healthy": 4,

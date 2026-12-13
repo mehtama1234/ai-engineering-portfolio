@@ -25,7 +25,7 @@ An evidence-backed AI engineering, systems verification, and portfolio platform 
 - **GPU Roofline & 3D Cluster Lab:** https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html · https://mehtama1234.github.io/ai-engineering-portfolio/cluster-lab.html
 - **Staff AI Certification Exam (12 Challenges):** https://mehtama1234.github.io/ai-engineering-portfolio/certification.html
 - **OpenAPI 3.1 Interactive Explorer & 9-Product Hub:** https://mehtama1234.github.io/ai-engineering-portfolio/api-docs.html · https://mehtama1234.github.io/ai-engineering-portfolio/products.html
-- **Semantic Trust Plane (OKF + Apache Ossie + SHA-256 + Postgres RLS + MCP + Locked-Exam CI):** https://github.com/mehtama1234/semantic-trust-plane (wired as Hop 6 in [AI Platform Mesh](https://github.com/mehtama1234/ai-platform-mesh))
+- **Semantic Trust Plane (OKF v1.1 + Apache Ossie + SHA-256 + Postgres 17 RLS + MCP + Phase 3 Drift Sentinel):** https://github.com/mehtama1234/semantic-trust-plane — **17+ repos / 26+ verified OKF <-> Ossie concepts** with zero-drift attestation via live `GET /v1/workspace/observatory` and autonomous Phase 3 Drift Sentinel governance (`trustplane sentinel` / `/v1/sentinel/*`, wired as Hop 6 in [AI Platform Mesh](https://github.com/mehtama1234/ai-platform-mesh))
 
 ---
 
@@ -154,6 +154,7 @@ Every flagship product wraps 5–10 standalone packages from `packages/` with a 
 
 - **Canonical Deduplicated Store:** `data/canonical/expansion.sqlite` + `reports/canonical-expansion-index.json` (11,741 raw captures → 3,341 unique postings, 71.54% duplicates collapsed, 15 controlled themes).
 - **18-Receipt Command Center Rollup:** `experiments/results/command_center_snapshot.json` verifies all 18 signed platform receipts under a single SHA-256 Merkle root.
+- **17+ Repo / 26+ Concept Governance Observatory & Phase 3 Drift Sentinel:** [`semantic-trust-plane`](https://github.com/mehtama1234/semantic-trust-plane) continuously audits **17+ repos / 26+ verified OKF <-> Ossie concepts** (`GET /v1/workspace/observatory`, including `ai-hardware-analysis`, `invention-os`, `continual-rl-os`, `doe-pia-buildings`, `industry-SOTA`, and `startups-landscape`) with zero-drift SHA-256 attestation and Phase 3 Drift Sentinel governance (`trustplane sentinel` / `/v1/sentinel/*`) emitting Ed25519 + Cosign Merkle incident receipts on drift.
 - **Parameterized ATS Cycle Runner:** `python3 scripts/run_cycle.py --config config/matched-panel.json --dry-run` (automated weekly via `.github/workflows/weekly-pulse.yml`).
 - **Live HTTP OpenAI-Compatible Lab:** `python3 experiments/live_benchmark_lab.py --mode local-server` (or `--mode live-api` with `OPENAI_BASE_URL` / `OPENAI_API_KEY`).
 - **CI & Automated Releases:** `.github/workflows/site-ci.yml` (GitHub Pages CI), `.github/workflows/weekly-pulse.yml`, and tag-triggered wheel release workflows.

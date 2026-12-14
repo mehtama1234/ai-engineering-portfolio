@@ -55,5 +55,42 @@
     "How should active-learning wet-lab loops weight assay failure modes—such as toxicity or insolubility—when those measurements arrive days later than primary binding scores?",
     "What objective metric best captures conversational quality in voice agents when lower turn latency directly trades off against premature interruptions and barge-in errors?",
     "As AI coding tools make polished demo repositories easy to generate, what lightweight verification signals will hiring teams rely on to distinguish genuine systems understanding from auto-generated portfolio code?"
+  ],
+  "mental_model": {
+    "title": "A Live Conversation vs. Mailing Letters Back and Forth",
+    "everyday_analogy": "Humans notice awkward silence whenever a reply takes longer than half a second (500ms) and expect you to stop talking the instant they interrupt. Waiting for a whole paragraph before speaking feels broken, no matter how smart the paragraph is.",
+    "plain_rule": "In real-time voice and specialized domains, design around the domain's hard physical budget—and prove every claim with runnable code and signed receipts."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why do voice AI agents feel robotic even when the underlying LLM is smart?",
+      "answer": "Waiting for full speech-to-text, full LLM generation, and full text-to-speech stacks latencies past 2–3 seconds—far slower than human turn-taking."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Systems",
+      "question": "Why does streaming every stage (VAD → ASR → LLM TTFT → chunked TTS) cut delay by 4x?",
+      "answer": "Each stage starts working on the first phrase immediately instead of waiting for the entire sentence to finish."
+    },
+    {
+      "rung": 3,
+      "limit_type": "UX & Control",
+      "question": "Why is barge-in cancellation just as important as fast first-audio latency?",
+      "answer": "If a user interrupts mid-sentence and the agent keeps talking over them, the conversation breaks; VAD must cancel playback and flush audio buffers in <100ms."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Verification",
+      "question": "Why does a verifiable engineering portfolio beat a list of buzzwords on a resume?",
+      "answer": "Anyone can claim 'built RAG and agents'; runnable zero-dependency packages, broken-system debugging labs, and SHA-256 test receipts let reviewers verify real skill in seconds."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Human & Physical Limit",
+      "question": "What sets the ultimate budget for domain AI systems?",
+      "answer": "Human perception (~500ms conversational gap), physics (network RTT + silicon bandwidth), and economics ($/hour)—every architecture trade-off starts from those hard limits."
+    }
   ]
 }

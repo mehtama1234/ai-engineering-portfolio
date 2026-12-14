@@ -55,5 +55,42 @@
     "How small can a human-labeled calibration set be while still detecting judge drift after a model provider silently updates a hosted checkpoint?",
     "What is the most reliable way to evaluate multi-turn conversations offline when a new assistant response in turn one invalidates the recorded user message in turn two?",
     "How should an engineering team split its compute and human-review budget between pre-release adversarial probing (`redteam-harness`) and post-release production drift monitoring (`drift-sentinel`)?"
+  ],
+  "mental_model": {
+    "title": "The Restaurant Health Inspector vs. Star Rating",
+    "everyday_analogy": "A restaurant can have a 4.8-star average because 90 diners loved the breadsticks while 10 diners got food poisoning from the fish. An overall average hides danger; a health inspector checks every critical station separately and shuts down service if even one safety station fails.",
+    "plain_rule": "Never ship an AI change on one blended score—split tests by risk and block any drop on high-stakes slices."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why do AI updates quietly break production when unit tests still pass?",
+      "answer": "Because a language model returns fluent English even when its facts, policy choice, or tool call are wrong—nothing throws a syntax crash."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Workflow",
+      "question": "Why does spot-checking 15 prompts fail to catch those regressions?",
+      "answer": "A 15-example check has huge sampling noise: a 10% failure rate on billing tickets can easily show 0 failures in a tiny manual check."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Statistics",
+      "question": "Why does one combined average score still approve broken releases?",
+      "answer": "High-volume easy questions outweigh rare, expensive ones. A +4% gain on 800 FAQs mathematically erases a -12% collapse on 200 billing disputes."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Measurement",
+      "question": "Why can't an uncalibrated LLM judge replace human review?",
+      "answer": "Model judges carry systematic biases (preferring longer answers or the first option shown), so their error rate shifts whenever prompts change."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Information Limit",
+      "question": "Why is there still a ceiling even with perfect offline replay?",
+      "answer": "Offline logs freeze past user replies. In multi-turn chats, changing turn 1 changes what a real human would say in turn 2—information that does not exist until live traffic runs."
+    }
   ]
 }

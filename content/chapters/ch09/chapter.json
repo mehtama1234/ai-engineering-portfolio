@@ -55,5 +55,42 @@
     "How can engineers tighten runtime safety cages around neural controllers so they guarantee collision-free operation without cutting task throughput below economic viability?",
     "What is the minimum real-world fine-tuning dataset required to close the remaining sim-to-real gap on contact-rich tasks such as deformable-object handling or cable routing?",
     "How should embedded accelerator architectures allocate die area across compute arrays, on-chip SRAM, and memory bandwidth when physical AI model architectures shift every 12 to 18 months?"
+  ],
+  "mental_model": {
+    "title": "The Anti-Lock Brake System Under the Driver's Foot",
+    "everyday_analogy": "Even if a driver slams the brake pedal too hard on ice, the car's mechanical ABS controller overrides the wheel pressure in milliseconds so the car does not spin out. A learned policy is the driver; the safety shield is ABS.",
+    "plain_rule": "Never put a neural network directly on raw actuators—bound every command with a deterministic physics shield and a strict latency/thermal budget."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why does a robot policy that scores 99% in simulation fail on real hardware?",
+      "answer": "Real joints have friction, backlash, sensor noise, and communication jitter that clean physics simulators leave out (the sim-to-real gap)."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Real-Time Systems",
+      "question": "Why is a 40ms latency spike fatal for a robot arm when a chatbot barely notices it?",
+      "answer": "Physical momentum keeps moving while the controller waits; a missed control deadline turns into overshoot, oscillation, or collision."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Hardware",
+      "question": "Why do edge robots run quantized INT8/FP8 models instead of cloud frontier models?",
+      "answer": "Battery watts, heat dissipation, and zero-network reliability force inference onto local NPUs with tight memory and thermal ceilings."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Control Theory",
+      "question": "Why must a deterministic safety shield sit between the learned policy and the motors?",
+      "answer": "A neural policy can output an out-of-bounds torque on an unseen camera glare; a hard control barrier clamps torque, speed, and workspace limits before power reaches the motor."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Physical Limit",
+      "question": "Why can't software updates undo physical collisions?",
+      "answer": "Energy and momentum obey conservation laws—unlike a bad database write, you cannot roll back a broken actuator, so safety must be guaranteed before actuation."
+    }
   ]
 }

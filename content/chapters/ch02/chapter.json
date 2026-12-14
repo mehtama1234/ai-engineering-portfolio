@@ -55,5 +55,42 @@
     "How should a retrieval system weigh document freshness against authority when a newly posted engineering memo contradicts an older, formally approved compliance policy?",
     "What is the lowest-cost way to continuously detect retrieval drift on real user queries without paying human annotators to label thousands of passage pairs every month?",
     "When two retrieved sources legitimately disagree, should the context budgeter preserve both viewpoints and force the model to surface the conflict, or escalate to a human owner?"
+  ],
+  "mental_model": {
+    "title": "The Open-Book Exam With a Messy Binder",
+    "everyday_analogy": "Even a brilliant student fails an open-book exam if the binder has torn pages, two conflicting editions of the rules, and no index. Fixing the student's penmanship will not fix a missing page.",
+    "plain_rule": "When a grounded system hallucinates, inspect the exact chunks handed to the model before touching the prompt or weights."
+  },
+  "why_ladder": [
+    {
+      "rung": 1,
+      "limit_type": "Symptom",
+      "question": "Why does a capable model invent policy details even when connected to company docs?",
+      "answer": "Because the retriever handed it irrelevant or outdated paragraphs, and the model filled the gap with plausible-sounding guesses."
+    },
+    {
+      "rung": 2,
+      "limit_type": "Architecture",
+      "question": "Why does vector-only search miss exact error codes and product IDs?",
+      "answer": "Dense embeddings compress text into smooth meaning vectors, which blur exact alphanumeric strings like 'ERR-4092' or SKU codes."
+    },
+    {
+      "rung": 3,
+      "limit_type": "Architecture",
+      "question": "Why does keyword-only search (BM25) miss plain-English questions?",
+      "answer": "If a user asks 'how do I cancel my plan?' and the doc says 'subscription termination', exact word overlap drops to zero."
+    },
+    {
+      "rung": 4,
+      "limit_type": "Information Limit",
+      "question": "Why does stuffing 40 chunks into a huge context window still hurt accuracy?",
+      "answer": "Attention spreads thinner over noisy context, burying key facts in the middle while multiplying token cost and latency."
+    },
+    {
+      "rung": 5,
+      "limit_type": "Data Limit",
+      "question": "Why does retrieval still fail even with hybrid RRF plus a reranker?",
+      "answer": "No ranking algorithm can recover an answer that was stripped during bad chunk splitting, never indexed, or overwritten by stale permissions."
+    }
   ]
 }

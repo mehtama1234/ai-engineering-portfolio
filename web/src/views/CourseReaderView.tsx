@@ -323,11 +323,17 @@ const COURSE_READER_STYLES = `
 .sd-cr-tab.is-active {
   background: var(--espresso, #3a2e26);
   border-color: var(--espresso, #3a2e26);
-  color: #f3ece1;
+  color: #fbf7f0;
   font-weight: 600;
 }
 
-[data-theme='research-dark'] .sd-cr-tab.is-active {
+.sd-cr-tab.is-active,
+.sd-cr-tab.is-active * {
+  color: #fbf7f0;
+}
+
+[data-theme='research-dark'] .sd-cr-tab.is-active,
+[data-theme='research-dark'] .sd-cr-tab.is-active * {
   background: var(--rust, #e3b98f);
   border-color: var(--rust, #e3b98f);
   color: #2b2622;
@@ -959,11 +965,55 @@ export function CourseReaderView({
             </section>
           )}
 
-          {/* Plain-Language Mental-Model Callouts (Shortcut vs. Mechanism) */}
+          {/* Plain-Language Mental-Model, Conceptual Illustration & 5-Rung Deep Why-Ladder */}
           <section id="sec-mental-model" className="sd-cr-beat">
             <div style={{ marginBottom: '0.55rem' }}>
-              <StatusTag kind="reading">Mental Model · Shortcut vs. Mechanism</StatusTag>
+              <StatusTag kind="reading">Mental Model · Everyday Words &amp; 5-Rung Why-Ladder</StatusTag>
             </div>
+            {activeChapter.illustration_svg && (
+              <div
+                style={{ marginBottom: '1rem' }}
+                dangerouslySetInnerHTML={{ __html: activeChapter.illustration_svg }}
+              />
+            )}
+            {activeChapter.mental_model && (
+              <Card
+                kicker="Everyday Mental Model"
+                title={activeChapter.mental_model.title}
+                style={{ marginBottom: '1rem', borderLeft: '4px solid var(--rust, #9a4a22)' }}
+              >
+                <p style={{ margin: '0 0 0.55rem', lineHeight: 1.6 }}>
+                  {activeChapter.mental_model.everyday_analogy}
+                </p>
+                <p style={{ margin: 0, lineHeight: 1.55, fontWeight: 600 }}>
+                  Plain Rule: {activeChapter.mental_model.plain_rule}
+                </p>
+              </Card>
+            )}
+            {activeChapter.why_ladder && activeChapter.why_ladder.length > 0 && (
+              <div style={{ display: 'grid', gap: '0.65rem', marginBottom: '1rem' }}>
+                <h3 style={{ margin: '0.25rem 0', fontFamily: 'var(--font-display, Georgia, serif)' }}>
+                  5-Rung Why-Ladder — Asking &ldquo;Why?&rdquo; Down to Physical Limits
+                </h3>
+                {activeChapter.why_ladder.map((rung) => (
+                  <div
+                    key={rung.rung}
+                    style={{
+                      padding: '0.75rem 0.9rem',
+                      borderRadius: '6px',
+                      background: 'var(--sand, #ece4d5)',
+                      borderLeft: rung.rung === 5 ? '4px solid var(--rust, #9a4a22)' : '3px solid var(--line-strong, #8f7d69)',
+                    }}
+                  >
+                    <div style={{ fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--rust, #9a4a22)', marginBottom: '0.2rem' }}>
+                      Rung {rung.rung} · {rung.limit_type}
+                    </div>
+                    <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>{rung.question}</div>
+                    <p style={{ margin: 0, lineHeight: 1.55 }}>{rung.answer}</p>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="sd-cr-two-col">
               <AsideNote label={activeChapter.shortcut_vs_mechanism.shortcut_title}>
                 <p style={{ margin: 0, lineHeight: 1.55 }}>

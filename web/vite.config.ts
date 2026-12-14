@@ -2,9 +2,8 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const SD_PATH =
-  process.env.SIGNAL_DESK_UI_PATH ||
-  '/home/antigravity/.gemini/jetski/scratch/teamwork_tmp/signal-desk-ui-215df7d';
+// Design kit checkout: set SIGNAL_DESK_UI_PATH, or check it out at web/vendor/signal-desk-ui (gitignored).
+const SD_PATH = process.env.SIGNAL_DESK_UI_PATH || resolve(__dirname, 'vendor/signal-desk-ui');
 
 const PKG = '@mehtama1234/signal-desk-ui';
 

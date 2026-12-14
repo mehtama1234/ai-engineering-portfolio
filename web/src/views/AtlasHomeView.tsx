@@ -212,7 +212,9 @@ export function AtlasHomeView({ bundle, runtimeMode, onNavigate }: StudioViewPro
         sub={`Every claim in this portfolio resolves to a SHA-256 hashed artifact and Merkle root (${cc.merkle_root.slice(0, 16)}…). Runtime: ${runtimeMode === 'live_python_backend' ? 'Live Python backend' : 'Static browser parity'}.`}
       />
 
-      <AtlasVerdicts tiles={verdicts} />
+      <div className="sd-studio-verdicts-2x2">
+        <AtlasVerdicts tiles={verdicts} />
+      </div>
 
       <div className="sd-studio-stat-wrap">
         <StatStrip

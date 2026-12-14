@@ -13,3 +13,6 @@ web/dist/
 
 *.sqlite-shm
 *.sqlite-wal
+
+# Design kit checkout used by web/ (see HANDOFF.md)
+/web/vendor/

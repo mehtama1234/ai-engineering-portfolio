@@ -49,7 +49,7 @@ Run these steps in order to complete final verification and polish of the Signal
    python3 scripts/verify_studio.py
    ```
    Fix any layout overflow, console error, contrast issue, or broken interaction found in `web/src/` and rebuild (`cd web && npm install && npm run build`) if you touch `web/src/`.
-   *(Note: `@mehtama1234/signal-desk-ui` is referenced as a local file dependency or built from `https://github.com/mehtama1234/signal-desk-ui.git` @ `215df7d`; check `web/package.json` before running `npm install`.)*
+   *(Note: `@mehtama1234/signal-desk-ui` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `SIGNAL_DESK_UI_PATH`, falling back to the repo-relative `web/vendor/signal-desk-ui` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.mjs` first, which clones `https://github.com/mehtama1234/signal-desk-ui.git` @ `215df7d` there when it is missing and runs the kit's `scripts/gen.mjs` to create its gitignored generated files. Set `SIGNAL_DESK_UI_PATH` to use your own checkout instead.)*
 3. **Run the full `./go` verification gate end-to-end** (all stages including `scripts/verify_site.py` and the full `540+` test `pytest -q` suite):
    ```bash
    ./go

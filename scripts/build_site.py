@@ -33,6 +33,7 @@ from ai_jobs.data_curation_lab import (
 )
 from ai_jobs.edge_quant_lab import load_or_run_receipt as load_or_run_edge_quant_receipt
 from ai_jobs.finops_lab import load_or_run_receipt as load_or_run_finops_receipt
+from ai_jobs.interview_sim import load_or_run_receipt as load_or_run_interview_sim_receipt
 from ai_jobs.memory_lab import load_or_run_receipt as load_or_run_memory_lab_receipt
 from ai_jobs.openapi_gen import build_openapi_spec, write_openapi_and_cards
 from ai_jobs.posttrain_lab import load_or_run_receipt as load_or_run_posttrain_receipt
@@ -64,6 +65,7 @@ from scripts.horizon_pages import (
     build_passport_html,
     build_sandbox_html,
 )
+from scripts.interview_sim_page import build_interview_sim_html
 from scripts.lab_studio_page import build_lab_studio_html
 from scripts.launch_pages import (
     build_deck_html,
@@ -117,6 +119,7 @@ FINOPS_RECEIPT = REPO_ROOT / "experiments/results/finops_receipt.json"
 DATA_CURATION_RECEIPT = REPO_ROOT / "experiments/results/data_curation_receipt.json"
 EDGE_QUANT_RECEIPT = REPO_ROOT / "experiments/results/edge_quant_receipt.json"
 ANN_INDEX_RECEIPT = REPO_ROOT / "experiments/results/ann_index_receipt.json"
+INTERVIEW_SIM_RECEIPT = REPO_ROOT / "experiments/results/interview_sim_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
@@ -217,6 +220,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
             True,
             [
                 ("certification.html", "Capstone Exam", "certification"),
+                ("interview-sim.html", "Interview Sim", "interview-sim"),
                 ("briefings.html", "Briefings", "briefings"),
                 ("career-os.html", "Career OS", "career-os"),
                 ("passport.html", "Passport", "passport"),
@@ -926,6 +930,11 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     certification_data = load_json(CERTIFICATION_RECEIPT, None) or load_or_run_certification_receipt()
     (SITE_DIR / "certification.html").write_text(
         build_certification_html(page_shell, receipt=certification_data),
+        encoding="utf-8",
+    )
+    interview_sim_data = load_json(INTERVIEW_SIM_RECEIPT, None) or load_or_run_interview_sim_receipt()
+    (SITE_DIR / "interview-sim.html").write_text(
+        build_interview_sim_html(page_shell, receipt=interview_sim_data),
         encoding="utf-8",
     )
     write_openapi_and_cards(root=REPO_ROOT)

@@ -39,8 +39,8 @@ export const STUDIO_NAV_ITEMS: readonly NavItemConfig[] = [
     route: 'labs',
     label: 'Systems Lab Bench',
     shortLabel: 'Labs',
-    badge: '8',
-    description: 'Roofline, Cluster, Post-Train, RAG, Voice, Memory, FinOps, Arena',
+    badge: '11',
+    description: 'Roofline, Cluster, Post-Train, RAG, Voice, Memory, FinOps, Data Curation, Edge Quant, Vector ANN, Arena',
   },
   {
     route: 'portfolio',
@@ -83,6 +83,20 @@ export function StudioShell({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const ccSummary = bundle.command_center?.payload?.summary;
+  const receiptsBadge = String(ccSummary?.receipts_total ?? 22);
+  const simulatorsBadge = String(Object.keys(bundle.simulators ?? {}).length || 11);
+
+  const navItems = STUDIO_NAV_ITEMS.map((item) => {
+    if (item.route === 'atlas') {
+      return { ...item, badge: receiptsBadge };
+    }
+    if (item.route === 'labs') {
+      return { ...item, badge: simulatorsBadge };
+    }
+    return item;
+  });
+
   useEffect(() => {
     setMobileOpen(false);
   }, [activeRoute]);
@@ -98,7 +112,7 @@ export function StudioShell({
   }, [mobileOpen]);
 
   const currentNav =
-    STUDIO_NAV_ITEMS.find((item) => item.route === activeRoute) ?? STUDIO_NAV_ITEMS[0];
+    navItems.find((item) => item.route === activeRoute) ?? navItems[0];
 
   return (
     <div className={`sd-studio-shell ${collapsed ? 'is-collapsed' : ''}`}>
@@ -129,7 +143,7 @@ export function StudioShell({
             {!collapsed && (
               <span className="sd-studio-brand-text">
                 <strong>Signal Desk</strong>
-                <small>AI Portfolio v0.4</small>
+                <small>AI Portfolio v0.5</small>
               </span>
             )}
           </button>
@@ -155,7 +169,7 @@ export function StudioShell({
         </div>
 
         <nav className="sd-studio-nav" aria-label="Primary Studio views">
-          {STUDIO_NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = item.route === activeRoute;
             return (
               <button

@@ -68,9 +68,12 @@ function routeForReceipt(receipt: CommandCenterReceipt): {
   if (id.includes('memory')) return { route: 'labs', params: { tab: 'memory' } };
   if (id.includes('finops')) return { route: 'labs', params: { tab: 'finops' } };
   if (id.includes('arena')) return { route: 'labs', params: { tab: 'arena' } };
+  if (id.includes('data_curation')) return { route: 'labs', params: { tab: 'data_curation' } };
+  if (id.includes('edge_quant')) return { route: 'labs', params: { tab: 'edge_quant' } };
+  if (id.includes('ann_index')) return { route: 'labs', params: { tab: 'ann_index' } };
   if (id.includes('agent_debugger')) return { route: 'flow', params: { mode: 'dags' } };
   if (id.includes('gameday') || id.includes('control_plane')) return { route: 'flow' };
-  if (id.includes('war_room')) return { route: 'war-room' };
+  if (id.includes('war_room') || id.includes('interview_sim')) return { route: 'war-room' };
   if (id.includes('compliance') || id.includes('passport') || id.includes('hiring')) {
     return { route: 'proof' };
   }
@@ -167,8 +170,8 @@ export function AtlasHomeView({ bundle, runtimeMode, onNavigate }: StudioViewPro
         route: 'labs',
         kicker: 'Signal Desk Charts',
         title: 'Systems Lab Bench',
-        metric: '8 deterministic physics & cost simulators',
-        body: 'Explore GPU Roofline, 3D Cluster Goodput, Post-Training KL, Hybrid RAG, Voice Latency, Agent Memory, FinOps, and Arena.',
+        metric: `${Object.keys(bundle.simulators).length} deterministic physics, data, edge & ANN simulators`,
+        body: 'Explore GPU Roofline, 3D Cluster Goodput, Post-Training KL, Hybrid RAG, Voice Latency, Agent Memory, FinOps, Arena, Data Curation, Edge Quantization, and Vector ANN.',
         action: 'Open Systems Lab Bench',
       },
       {
@@ -207,8 +210,8 @@ export function AtlasHomeView({ bundle, runtimeMode, onNavigate }: StudioViewPro
   return (
     <EaxPage className="sd-studio-atlas-page">
       <EaxHero
-        kicker="NORTH STAR EVIDENCE ATLAS · SIGNAL DESK V0.4.0"
-        title={['Eighteen signed receipts,', 'verified from silicon to governance.']}
+        kicker="NORTH STAR EVIDENCE ATLAS · SIGNAL DESK V0.5.0"
+        title={[`${summary.receipts_verified}/${summary.receipts_total} signed receipts,`, 'verified from silicon to governance.']}
         sub={`Every claim in this portfolio resolves to a SHA-256 hashed artifact and Merkle root (${cc.merkle_root.slice(0, 16)}…). Runtime: ${runtimeMode === 'live_python_backend' ? 'Live Python backend' : 'Static browser parity'}.`}
       />
 

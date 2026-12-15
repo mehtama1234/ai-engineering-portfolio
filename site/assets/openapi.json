@@ -82,7 +82,8 @@
                     "/api/finops/forecast",
                     "/api/data-curation/simulate",
                     "/api/edge-quant/simulate",
-                    "/api/ann-index/simulate"
+                    "/api/ann-index/simulate",
+                    "/api/interview-sim/grade"
                   ]
                 }
               }
@@ -3993,6 +3994,204 @@
                   ],
                   "receipt_sha256": "3f4e5d6c7b8a90123456789abcdef0123456789abcdef0123456789abcdef012",
                   "transcript_sha256": "3f4e5d6c7b8a90123456789abcdef0123456789abcdef0123456789abcdef012"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/interview-sim/grade": {
+      "post": {
+        "operationId": "gradeInterviewSim",
+        "summary": "Grade a single Staff AI Interview Loop scenario or the full 4-round loop",
+        "description": "Programmatically grades either a single scenario (`scenario_id` + `answer`) or a full 4-round, 12-scenario Staff AI Engineer interview loop (`answers` map), returning per-round scores, hiring bar verdict, prioritized remediation links, and a canonical SHA-256 receipt.",
+        "tags": [
+          "Command Center & Certification"
+        ],
+        "x-server": "workbench",
+        "requestBody": {
+          "required": true,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Provide either `answers` (full 4-round loop) or `scenario_id` + `answer` (single scenario).",
+                "properties": {
+                  "candidate_name": {
+                    "type": "string",
+                    "default": "Anonymous Engineer"
+                  },
+                  "elapsed_sec": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 86400,
+                    "default": 0.0
+                  },
+                  "answers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "example": "INT-01"
+                  },
+                  "answer": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "candidate_name": "Staff Candidate",
+                "elapsed_sec": 900.0,
+                "answers": {
+                  "INT-01": {
+                    "tensor_parallel": 4,
+                    "kv_cache_dtype": "fp8",
+                    "disaggregate_prefill_decode": true,
+                    "max_batch_tokens": 4096
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Graded Staff AI Interview Loop scorecard and remediation plan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "suite": {
+                      "type": "string"
+                    },
+                    "candidate_name": {
+                      "type": "string"
+                    },
+                    "elapsed_sec": {
+                      "type": "number"
+                    },
+                    "passed": {
+                      "type": "boolean"
+                    },
+                    "total_passed": {
+                      "type": "integer"
+                    },
+                    "total_scenarios": {
+                      "type": "integer"
+                    },
+                    "score_pct": {
+                      "type": "number"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "per_round": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "remediation_plan": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "receipt_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "schema_version": "1.0.0",
+                  "suite": "staff_ai_interview_loop_v1",
+                  "candidate_name": "Staff Candidate",
+                  "elapsed_sec": 900.0,
+                  "passed": false,
+                  "total_passed": 1,
+                  "total_scenarios": 12,
+                  "score_pct": 8.3,
+                  "verdict": "No Hire (Needs Remediation)",
+                  "per_round": [
+                    {
+                      "round_id": "round_1_arch",
+                      "round_label": "Round 1: Serving/RAG/Edge Architecture",
+                      "passed": 1,
+                      "total": 3,
+                      "score_pct": 33.3
+                    }
+                  ],
+                  "remediation_plan": [
+                    {
+                      "scenario_id": "INT-02",
+                      "round_id": "round_1_arch",
+                      "remediation_links": [
+                        {
+                          "label": "Hybrid RAG Lab",
+                          "href": "rag-lab.html"
+                        }
+                      ]
+                    }
+                  ],
+                  "receipt_sha256": "709a980391266c720123456789abcdef0123456789abcdef0123456789abcdef"
                 }
               }
             }

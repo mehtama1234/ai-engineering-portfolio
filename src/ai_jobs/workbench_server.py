@@ -285,6 +285,7 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/data-curation/simulate",
                         "/api/edge-quant/simulate",
                         "/api/ann-index/simulate",
+                        "/api/interview-sim/grade",
                     ],
                 },
             )
@@ -650,6 +651,11 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                     candidate_name=candidate_raw,
                     elapsed_sec=elapsed_val,
                 )
+                self._send_json(200, res)
+            elif path == "/api/interview-sim/grade":
+                from ai_jobs.interview_sim import grade_request_payload
+
+                res = grade_request_payload(body)
                 self._send_json(200, res)
             else:
                 self._send_json(404, {"error": "not_found"})

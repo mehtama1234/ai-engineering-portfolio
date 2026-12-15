@@ -395,8 +395,8 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
 
     # Count checks
     cc_summary = data.get("command_center", {}).get("payload", {}).get("summary", {})
-    if cc_summary.get("receipts_verified") != 21:
-        errors.append(f"Expected 21 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
+    if cc_summary.get("receipts_verified") != 22:
+        errors.append(f"Expected 22 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
     if len(data.get("chapters", [])) != 10:
         errors.append(f"Expected 10 chapters, got {len(data.get('chapters', []))}")
     if len(data.get("labs", [])) != 10:

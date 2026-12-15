@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "adaptive-staff-ai-interview-loop-sim",
+  "status": "PASS",
+  "all_verified": true,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "rounds_total": 4,
+  "scenarios_total": 12,
+  "naive_baseline_passed": 0,
+  "staff_reference_passed": 12,
+  "per_round_summary": [
+    {
+      "round_id": "round_1_arch",
+      "round_label": "Round 1: Serving, RAG & Edge Architecture Defense",
+      "short_label": "Architecture",
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0
+    },
+    {
+      "round_id": "round_2_incident",
+      "round_label": "Round 2: Multi-Hop Incident Post-Mortem Triage",
+      "short_label": "Incident Triage",
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0
+    },
+    {
+      "round_id": "round_3_security",
+      "round_label": "Round 3: Security, MCP & HIPAA Governance Review",
+      "short_label": "Security & HIPAA",
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0
+    },
+    {
+      "round_id": "round_4_finops",
+      "round_label": "Round 4: FinOps Unit-Economics & Canary Rollout Pitch",
+      "short_label": "FinOps & Rollout",
+      "passed": 3,
+      "total": 3,
+      "score_pct": 100.0
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "four_rounds_twelve_scenarios",
+      "passed": true,
+      "detail": "rounds=4, scenarios=12, per_round={'round_1_arch': 3, 'round_2_incident': 3, 'round_3_security': 3, 'round_4_finops': 3}"
+    },
+    {
+      "id": "INV-02",
+      "name": "naive_baseline_zero_pass",
+      "passed": true,
+      "detail": "naive_passed=0/12, verdict=No Hire (Needs Remediation)"
+    },
+    {
+      "id": "INV-03",
+      "name": "staff_reference_all_pass",
+      "passed": true,
+      "detail": "staff_passed=12/12, verdict=Strong Hire (Principal)"
+    },
+    {
+      "id": "INV-04",
+      "name": "public_payload_no_answer_leak",
+      "passed": true,
+      "detail": "leaked_keys=False, passing_public_presets=0"
+    },
+    {
+      "id": "INV-05",
+      "name": "remediation_links_present",
+      "passed": true,
+      "detail": "naive_remediation_items=12, staff_remediation_items=0"
+    },
+    {
+      "id": "INV-06",
+      "name": "per_round_floor_gating",
+      "passed": true,
+      "detail": "10/12 with Round 3 = 1/3 -> passed=False, verdict=Lean / Developing"
+    },
+    {
+      "id": "INV-07",
+      "name": "deterministic_replay",
+      "passed": true,
+      "detail": "replay_sha256_match=True"
+    },
+    {
+      "id": "INV-08",
+      "name": "malformed_inner_field_resilience",
+      "passed": true,
+      "detail": "malformed INT-01 checks_passed=0/3"
+    }
+  ],
+  "receipt_sha256": "709a980391266c729097bd636d115512d127dafb460345db27b7a808c87b98c4"
+}

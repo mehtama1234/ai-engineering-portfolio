@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptive Staff AI Interview Loop Simulator — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .isim-wrap, .isim-wrap * { box-sizing:border-box; }
+    .isim-wrap code, .isim-wrap pre { word-break:break-word; overflow-wrap:anywhere; }
+    .isim-wrap .sd-btn:not(.sd-btn--rust) { background:var(--sand); color:var(--ink); border-color:var(--line-strong); cursor:pointer; }
+    .isim-wrap .sd-btn:not(.sd-btn--rust):hover, .isim-wrap .sd-btn:not(.sd-btn--rust):focus-visible { border-color:var(--rust); color:var(--ink); }
+    .isim-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); margin-bottom:16px; }
+    .isim-cand-box { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:1 1 260px; }
+    .isim-mode-pill { font:600 12px/1.2 var(--font-label); padding:5px 10px; border-radius:var(--radius-pill); background:var(--sand); border:1px solid var(--line-strong); color:var(--ink); }
+    .isim-input { padding:7px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--page); color:var(--ink); font:500 13.5px/1.3 var(--font-body); width:100%; max-width:100%; min-width:0; }
+    .isim-cand-input { max-width:240px; }
+    .isim-scorecard-wrap { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; margin-bottom:18px; }
+    .isim-scorecard-wrap svg { width:100%; height:auto; display:block; }
+    .isim-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .isim-tab { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-pill); padding:7px 12px; font:600 13px/1.2 var(--font-label); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .isim-tab:hover, .isim-tab.is-active { border-color:var(--rust); background:var(--sand); color:var(--ink); }
+    .isim-tab__badge { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-pill); padding:1px 6px; font-size:11.5px; color:var(--muted); }
+    .isim-tab.is-active .isim-tab__badge { border-color:var(--rust); color:var(--rust); }
+    .isim-deck { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap:16px; }
+    .isim-card { display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .isim-card.is-hidden { display:none; }
+    .isim-card.is-pass { border-color:var(--rust); }
+    .isim-card__head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .isim-card__title { margin:0; font:600 17px/1.3 var(--font-display); color:var(--ink); }
+    .isim-card__scenario { margin:0; font-size:14.5px; line-height:1.52; color:var(--ink); }
+    .isim-meta { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+    .isim-study-links a { color:var(--link); text-decoration:underline; }
+    .isim-ctx summary, .isim-json-wrap summary { cursor:pointer; font:600 12.5px/1.3 var(--font-label); color:var(--rust); }
+    .isim-pre { margin:6px 0 0; font-size:12px; max-width:100%; overflow-x:auto; }
+    .isim-presets { display:flex; flex-wrap:wrap; gap:6px; }
+    .isim-preset-btn { background:var(--sand); border:1px solid var(--line-strong); border-radius:var(--radius-mark); padding:5px 9px; font:500 12px/1.3 var(--font-label); color:var(--ink); cursor:pointer; text-align:left; }
+    .isim-preset-btn:hover { border-color:var(--rust); }
+    .isim-controls-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap:8px; }
+    .isim-ctrl { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .isim-ctrl--check { flex-direction:row; align-items:center; gap:7px; padding:7px 9px; background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); cursor:pointer; }
+    .isim-ctrl__lbl { font:600 12px/1.25 var(--font-label); color:var(--ink); }
+    .isim-editor { width:100%; max-width:100%; min-height:96px; margin-top:6px; font:400 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; padding:8px 10px; border:1px solid var(--control-border); border-radius:var(--radius-mark); background:var(--page); color:var(--ink); resize:vertical; }
+    .isim-card__actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .isim-result { display:flex; flex-direction:column; gap:5px; }
+    .isim-check { padding:7px 9px; border-radius:var(--radius-mark); font-size:12.5px; border:1px solid var(--line); background:var(--sand); color:var(--ink); }
+    .isim-check--ok { border-left:4px solid var(--rust); }
+    .isim-check--fail { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .isim-status--pass { background:var(--rust); color:var(--on-rust); border-color:var(--rust); }
+    .isim-status--fail { background:var(--hold-wash); color:var(--hold); border-color:var(--hold); }
+    .isim-global-actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .isim-remediation-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:12px; margin-top:10px; }
+    .isim-rem-card { padding:12px; background:var(--sand); border:1px solid var(--line); border-left:4px solid var(--hold); border-radius:var(--radius-mark); min-width:0; }
+    .isim-rem-card h4 { margin:0 0 6px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .isim-rem-card ul { margin:0 0 8px 18px; padding:0; font-size:12.5px; color:var(--ink); }
+    .isim-rem-links { display:flex; flex-wrap:wrap; gap:8px; font-size:12.5px; }
+    .isim-rem-links a { color:var(--link); font-weight:600; text-decoration:underline; }
+    .isim-transcript-pre { max-height:280px; overflow:auto; font-size:12px; }
+    @media (max-width:640px) {
+      .isim-toolbar { flex-direction:column; align-items:stretch; }
+      .isim-cand-input { max-width:100%; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum is-on">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="interview-sim.html" class="sd-more__a is-on">Interview Sim</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Adaptive Interview Loop</span>
+            <span class="ev-pill">4 Rounds · 12 Scenarios</span>
+            <span class="ev-pill">36 Programmatic Checks</span>
+          </div>
+          <h1>Adaptive 4-Round Staff AI Engineer Interview Loop Simulator</h1>
+          <p class="sd-hero__ans">Practice a full Staff and Principal AI engineering onsite loop across Architecture Defense, Multi-Hop Incident Triage, Security &amp; HIPAA Governance, and FinOps &amp; Canary Rollout. Every decision is graded deterministically against engineering constraints, and weak areas link straight to the matching chapter and interactive lab.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#isim-deck-sec">Start 4-Round Loop</a>
+            <a class="sd-btn" href="#isim-remediation-sec">Adaptive Remediation Plan</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong id="isim-hero-score">0/12</strong><span>Scenarios Passed</span></div>
+          <div class="sd-stat"><strong id="isim-hero-verdict">PENDING</strong><span>Hire-Bar Verdict</span></div>
+          <div class="sd-stat"><strong>0/12 &rarr; 12/12</strong><span>Verified Naive vs Staff</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-main isim-wrap">
+      <section class="sd-sec" aria-label="Everyday Mental Model">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>Think of a Staff AI Interview Loop Like a Flight Simulator Check-Ride</h3>
+          <p>A pilot does not pass a check-ride by reciting textbook definitions. They pass by flying four separate flight segments without losing control: pre-flight weight and balance (Round 1 Architecture), engine-out recovery (Round 2 Incident Triage), airspace security rules (Round 3 Security &amp; HIPAA), and fuel-burn planning (Round 4 FinOps &amp; Rollout). Passing three segments does not excuse crashing the fourth.</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> To earn a Staff Hire verdict, you must pass at least 10 of 12 scenarios overall AND at least 2 of 3 scenarios in every single round. Any failed check immediately tells you which chapter and lab to practice next.</p>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="isim-scorecard-sec">
+        <div class="isim-toolbar">
+          <div class="isim-cand-box">
+            <label for="isim-candidate-name" class="isim-ctrl__lbl">Candidate Name:</label>
+            <input type="text" id="isim-candidate-name" class="isim-input isim-cand-input" value="Staff Candidate" maxlength="120">
+            <span class="isim-mode-pill" id="isim-runtime-badge">Detecting runtime...</span>
+          </div>
+          <div class="isim-card__actions">
+            <button type="button" class="sd-btn sd-btn--rust" id="isim-grade-all-btn">Grade Full 4-Round Loop</button>
+            <button type="button" class="sd-btn" id="isim-reset-all-btn">Reset to Naive Defaults</button>
+          </div>
+        </div>
+
+        <div class="isim-scorecard-wrap">
+          <svg class="sd-svg" id="isim-svg-scorecard" viewBox="0 0 740 256" role="img" aria-label="4-Round Staff AI Engineer Interview Loop Competency Scorecard"><rect x="0" y="0" width="740" height="256" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="16" y="26" fill="var(--ink)" font-family="var(--font-display)" font-size="15" font-weight="600">4-Round Competency Scorecard</text><text id="isim-svg-summary" x="724" y="26" text-anchor="end" fill="var(--rust)" font-family="var(--font-label)" font-size="12.5" font-weight="600">Loop Score: 0/12 (0%)</text><line x1="16" y1="36" x2="724" y2="36" stroke="var(--line)" stroke-width="1"/><g data-svg-round="round_1_arch"><text x="16" y="76" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">R1: Architecture</text><rect x="152" y="62" width="278" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="isim-bar-round_1_arch" x="152" y="62" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="isim-val-round_1_arch" x="440" y="75" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">0/3 (0%)</text></g><g data-svg-round="round_2_incident"><text x="16" y="116" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">R2: Incident Triage</text><rect x="152" y="102" width="278" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="isim-bar-round_2_incident" x="152" y="102" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="isim-val-round_2_incident" x="440" y="115" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">0/3 (0%)</text></g><g data-svg-round="round_3_security"><text x="16" y="156" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">R3: Security &amp; HIPAA</text><rect x="152" y="142" width="278" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="isim-bar-round_3_security" x="152" y="142" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="isim-val-round_3_security" x="440" y="155" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">0/3 (0%)</text></g><g data-svg-round="round_4_finops"><text x="16" y="196" fill="var(--ink)" font-family="var(--font-label)" font-size="12.5" font-weight="600">R4: FinOps &amp; Rollout</text><rect x="152" y="182" width="278" height="18" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/><rect id="isim-bar-round_4_finops" x="152" y="182" width="0.0" height="18" rx="4" fill="var(--line)"/><text id="isim-val-round_4_finops" x="440" y="195" fill="var(--ink)" font-family="var(--font-label)" font-size="12" font-weight="600">0/3 (0%)</text></g><line x1="506" y1="48" x2="506" y2="218" stroke="var(--line)" stroke-width="1"/><polygon points="615.0,113.4 635.6,134.0 615.0,154.6 594.4,134.0" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 2"/><polygon points="615.0,92.6 656.4,134.0 615.0,175.4 573.6,134.0" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 2"/><polygon points="615.0,72.0 677.0,134.0 615.0,196.0 553.0,134.0" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 2"/><line x1="615.0" y1="72.0" x2="615.0" y2="196.0" stroke="var(--line)" stroke-width="1"/><line x1="553.0" y1="134.0" x2="677.0" y2="134.0" stroke="var(--line)" stroke-width="1"/><polygon id="isim-radar-poly" points="615.0,128.0 621.0,134.0 615.0,140.0 609.0,134.0" fill="var(--rust)" fill-opacity="0.24" stroke="var(--rust)" stroke-width="2"/><text x="615.0" y="64.0" text-anchor="middle" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">R1 Arch</text><text x="685.0" y="138.0" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">R2 P1</text><text x="615.0" y="211.0" text-anchor="middle" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">R3 Sec</text><text x="545.0" y="138.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">R4 FinOps</text><text x="16" y="244" fill="var(--muted)" font-family="var(--font-label)" font-size="11">Hire Bar: &gt;= 83% (10/12) and &gt;= 2/3 in every round · 12/12 = Strong Hire (Principal)</text></svg>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="isim-deck-sec">
+        <h2>4-Round Interview Scenarios (12 Prompts)</h2>
+        <p>Use the structured controls or edit the raw JSON for each scenario. None of the starting presets leak a passing Staff answer—adjust the engineering trade-offs yourself and grade either one scenario at a time or the full loop.</p>
+        <div class="isim-tabs" role="tablist" aria-label="Filter scenarios by interview round">
+          <button type="button" class="isim-tab is-active" data-isim-filter="all">All 4 Rounds <span class="isim-tab__badge" id="isim-tab-all">0/12</span></button><button type="button" class="isim-tab" data-isim-filter="round_1_arch">R1: Architecture <span class="isim-tab__badge" id="isim-tab-round_1_arch">0/3</span></button><button type="button" class="isim-tab" data-isim-filter="round_2_incident">R2: Incident Triage <span class="isim-tab__badge" id="isim-tab-round_2_incident">0/3</span></button><button type="button" class="isim-tab" data-isim-filter="round_3_security">R3: Security &amp; HIPAA <span class="isim-tab__badge" id="isim-tab-round_3_security">0/3</span></button><button type="button" class="isim-tab" data-isim-filter="round_4_finops">R4: FinOps &amp; Rollout <span class="isim-tab__badge" id="isim-tab-round_4_finops">0/3</span></button>
+        </div>
+        <div class="isim-deck" id="isim-deck">
+          <article class="sd-card isim-card" data-sid="INT-01" data-round="round_1_arch" id="card-INT-01">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-01</span>      <span class="ev-pill">Architecture</span>    </div>    <span class="ev-pill isim-status" id="status-INT-01">PENDING</span>  </div>  <h3 class="isim-card__title">1. 70B Serving VRAM, Tensor Parallelism &amp; Prefill-Decode Separation</h3>  <p class="isim-card__scenario">You are defending a 70B FP16 chat deployment on 80 GB H100 GPUs at 8k context and batch size 32. Weights take 140 GB and FP16 KV cache takes 42 GB (6 GB runtime overhead per GPU). Long prompts currently stall active token generation. Choose tensor parallelism, KV precision, prefill-decode separation, and batch token cap so per-GPU memory stays &lt;= 72 GB and streaming stays smooth.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>VRAM/GPU &lt;= 72 GB (TP=4 or 8), FP8 KV cache, disaggregate_prefill_decode=true, max_batch_tokens in [1024, 8192]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="roofline.html">GPU Serving Roofline Simulator</a> · <a href="chapter-04.html">Ch 04: Tokens Under Load (Inference &amp; Serving)</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;weights_fp16_gb&quot;: 140.0,
+  &quot;kv_cache_fp16_gb&quot;: 42.0,
+  &quot;runtime_overhead_per_gpu_gb&quot;: 6.0,
+  &quot;gpu_vram_gb&quot;: 80.0,
+  &quot;safe_vram_limit_gb&quot;: 72.0,
+  &quot;ttft_slo_ms&quot;: 350,
+  &quot;tpot_slo_ms&quot;: 35
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-01"><button type="button" class="isim-preset-btn" data-sid="INT-01" data-preset-idx="0">Naive Default (TP=2 FP16)</button><button type="button" class="isim-preset-btn" data-sid="INT-01" data-preset-idx="1">Partial Fix (TP=4, Still Coupled Prefill)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Tensor Parallel (GPUs)</span>  <select class="isim-input isim-field" id="ctrl-INT-01-tensor_parallel" data-sid="INT-01" data-key="tensor_parallel" data-ftype="select"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="8">8</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">KV Cache Precision</span>  <select class="isim-input isim-field" id="ctrl-INT-01-kv_cache_dtype" data-sid="INT-01" data-key="kv_cache_dtype" data-ftype="select"><option value="fp16" selected>fp16</option><option value="fp8">fp8</option></select></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-01-disaggregate_prefill_decode" data-sid="INT-01" data-key="disaggregate_prefill_decode" data-ftype="bool">  <span class="isim-ctrl__lbl">Disaggregate Prefill &amp; Decode</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Max Batch Tokens</span>  <input type="number" step="1" min="256" max="32768" class="isim-input isim-field" id="ctrl-INT-01-max_batch_tokens" data-sid="INT-01" data-key="max_batch_tokens" data-ftype="int" value="16384"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-01)</summary>    <textarea class="isim-editor" id="input-INT-01" aria-label="Answer JSON for INT-01" spellcheck="false" rows="5">{
+  &quot;tensor_parallel&quot;: 2,
+  &quot;kv_cache_dtype&quot;: &quot;fp16&quot;,
+  &quot;disaggregate_prefill_decode&quot;: false,
+  &quot;max_batch_tokens&quot;: 16384
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-01">Grade INT-01</button>  </div>  <div class="isim-result" id="result-INT-01" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-02" data-round="round_1_arch" id="card-INT-02">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-02</span>      <span class="ev-pill">Architecture</span>    </div>    <span class="ev-pill isim-status" id="status-INT-02">PENDING</span>  </div>  <h3 class="isim-card__title">2. Hybrid RAG Fusion &amp; Vector ANN Filter Selectivity Collapse</h3>  <p class="isim-card__scenario">Your enterprise search index holds 10M 1536-d chunks. Customers search both exact error codes (like ERR-4092) and open-ended questions, scoped to a tenant filter that matches only 2% of rows. Dense-only post-filtering dropped Recall@10 below 0.45. Pick the retrieval fusion mode, metadata filter strategy, HNSW ef_search, and reranker depth.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>retrieval_mode=&#x27;hybrid_rrf&#x27;, filter_strategy=&#x27;pre_filter_bitmask&#x27;, hnsw_ef_search &gt;= 128, reranker_top_k in [20, 100]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="rag-lab.html">Hybrid RAG Diagnostics Lab</a> · <a href="ann-index-lab.html">Vector DB &amp; ANN Index Internals Lab</a> · <a href="chapter-02.html">Ch 02: Data, Retrieval &amp; Knowledge Systems</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;corpus_vectors&quot;: 10000000,
+  &quot;vector_dim&quot;: 1536,
+  &quot;tenant_selectivity_pct&quot;: 2.0,
+  &quot;target_recall_at_10&quot;: 0.92
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-02"><button type="button" class="isim-preset-btn" data-sid="INT-02" data-preset-idx="0">Naive Default (Dense Post-Filter)</button><button type="button" class="isim-preset-btn" data-sid="INT-02" data-preset-idx="1">Partial Fix (Hybrid, Still Post-Filtering)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Retrieval Mode</span>  <select class="isim-input isim-field" id="ctrl-INT-02-retrieval_mode" data-sid="INT-02" data-key="retrieval_mode" data-ftype="select"><option value="dense_only" selected>dense_only</option><option value="bm25_only">bm25_only</option><option value="hybrid_rrf">hybrid_rrf</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Metadata Filter Strategy</span>  <select class="isim-input isim-field" id="ctrl-INT-02-filter_strategy" data-sid="INT-02" data-key="filter_strategy" data-ftype="select"><option value="post_filter" selected>post_filter</option><option value="pre_filter_bitmask">pre_filter_bitmask</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">HNSW ef_search</span>  <input type="number" step="1" min="16" max="512" class="isim-input isim-field" id="ctrl-INT-02-hnsw_ef_search" data-sid="INT-02" data-key="hnsw_ef_search" data-ftype="int" value="32"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Cross-Encoder Rerank Top-K</span>  <input type="number" step="1" min="5" max="300" class="isim-input isim-field" id="ctrl-INT-02-reranker_top_k" data-sid="INT-02" data-key="reranker_top_k" data-ftype="int" value="5"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-02)</summary>    <textarea class="isim-editor" id="input-INT-02" aria-label="Answer JSON for INT-02" spellcheck="false" rows="5">{
+  &quot;retrieval_mode&quot;: &quot;dense_only&quot;,
+  &quot;filter_strategy&quot;: &quot;post_filter&quot;,
+  &quot;hnsw_ef_search&quot;: 32,
+  &quot;reranker_top_k&quot;: 5
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-02">Grade INT-02</button>  </div>  <div class="isim-result" id="result-INT-02" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-03" data-round="round_1_arch" id="card-INT-03">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-03</span>      <span class="ev-pill">Architecture</span>    </div>    <span class="ev-pill isim-status" id="status-INT-03">PENDING</span>  </div>  <h3 class="isim-card__title">3. On-Device Edge NPU Quantization &amp; Thermal Envelope Defense</h3>  <p class="isim-card__scenario">You need to run an 8B assistant locally on a 16 GB edge device where the OS leaves 10 GB free for AI weights plus KV cache. Product requires &lt;= 0.35 perplexity loss, &gt;= 18 tok/s decode, and sustained power &lt;= 12 W so the chassis does not throttle. Configure quantization format, NPU offload, KV window, and power cap.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>quant_format=&#x27;q4_k_m&#x27;, offload_to_npu=true, kv_window_tokens in [2048, 4096], max_power_watts in [6, 12]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="edge-quant-lab.html">On-Device Quantization &amp; Edge NPU Lab</a> · <a href="chapter-09.html">Ch 09: Robotics, Physical AI &amp; Accelerators</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;model_params_b&quot;: 8.0,
+  &quot;free_ram_gb&quot;: 10.0,
+  &quot;max_perplexity_delta&quot;: 0.35,
+  &quot;sustained_thermal_limit_w&quot;: 12.0
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-03"><button type="button" class="isim-preset-btn" data-sid="INT-03" data-preset-idx="0">Naive Default (FP16 CPU)</button><button type="button" class="isim-preset-btn" data-sid="INT-03" data-preset-idx="1">Over-Compressed (Q2_K Accuracy Collapse)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Quantization Format</span>  <select class="isim-input isim-field" id="ctrl-INT-03-quant_format" data-sid="INT-03" data-key="quant_format" data-ftype="select"><option value="fp16" selected>fp16</option><option value="int8">int8</option><option value="q4_k_m">q4_k_m</option><option value="q2_k">q2_k</option></select></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-03-offload_to_npu" data-sid="INT-03" data-key="offload_to_npu" data-ftype="bool">  <span class="isim-ctrl__lbl">Offload Matrix Ops to NPU</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">KV Context Window (tokens)</span>  <input type="number" step="1" min="512" max="16384" class="isim-input isim-field" id="ctrl-INT-03-kv_window_tokens" data-sid="INT-03" data-key="kv_window_tokens" data-ftype="int" value="16384"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Sustained Power Cap (W)</span>  <input type="number" step="0.01" min="2" max="45" class="isim-input isim-field" id="ctrl-INT-03-max_power_watts" data-sid="INT-03" data-key="max_power_watts" data-ftype="float" value="28.0"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-03)</summary>    <textarea class="isim-editor" id="input-INT-03" aria-label="Answer JSON for INT-03" spellcheck="false" rows="5">{
+  &quot;quant_format&quot;: &quot;fp16&quot;,
+  &quot;offload_to_npu&quot;: false,
+  &quot;kv_window_tokens&quot;: 16384,
+  &quot;max_power_watts&quot;: 28.0
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-03">Grade INT-03</button>  </div>  <div class="isim-result" id="result-INT-03" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-04" data-round="round_2_incident" id="card-INT-04">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-04</span>      <span class="ev-pill">Incident Triage</span>    </div>    <span class="ev-pill isim-status" id="status-INT-04">PENDING</span>  </div>  <h3 class="isim-card__title">4. 6-Hop Control Plane Upstream 503 Storm &amp; Circuit Breaker Triage</h3>  <p class="isim-card__scenario">During peak traffic, the primary LLM gateway began returning 42% HTTP 503 errors. Clients retried immediately 6 times with no jitter, multiplying request load 4x and pushing p99 latency to 28 seconds while a healthy secondary region sat idle. Set the circuit breaker error threshold, retry backoff mode, max retries, and failover target.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>circuit_breaker_error_pct in [5, 20], retry_backoff_mode=&#x27;exponential_jitter&#x27;, max_retries in [1, 3], failover_target=&#x27;secondary_region_model&#x27;</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="control-plane.html">6-Hop Control Plane &amp; Chaos GameDay</a> · <a href="war-room.html">P1 Incident War-Room Drills</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;observed_503_pct&quot;: 42.0,
+  &quot;retry_amplification_factor&quot;: 4.0,
+  &quot;p99_latency_sec&quot;: 28.0,
+  &quot;secondary_region_healthy&quot;: true
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-04"><button type="button" class="isim-preset-btn" data-sid="INT-04" data-preset-idx="0">Naive Default (Storm Amplifier)</button><button type="button" class="isim-preset-btn" data-sid="INT-04" data-preset-idx="1">Partial Fix (Jitter Without Failover)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Circuit Breaker Trip (%)</span>  <input type="number" step="0.01" min="1" max="90" class="isim-input isim-field" id="ctrl-INT-04-circuit_breaker_error_pct" data-sid="INT-04" data-key="circuit_breaker_error_pct" data-ftype="float" value="65.0"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Retry Backoff Policy</span>  <select class="isim-input isim-field" id="ctrl-INT-04-retry_backoff_mode" data-sid="INT-04" data-key="retry_backoff_mode" data-ftype="select"><option value="fixed_immediate" selected>fixed_immediate</option><option value="exponential_jitter">exponential_jitter</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Max Retries per Request</span>  <input type="number" step="1" min="0" max="10" class="isim-input isim-field" id="ctrl-INT-04-max_retries" data-sid="INT-04" data-key="max_retries" data-ftype="int" value="6"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Failover Target</span>  <select class="isim-input isim-field" id="ctrl-INT-04-failover_target" data-sid="INT-04" data-key="failover_target" data-ftype="select"><option value="none" selected>none</option><option value="secondary_region_model">secondary_region_model</option></select></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-04)</summary>    <textarea class="isim-editor" id="input-INT-04" aria-label="Answer JSON for INT-04" spellcheck="false" rows="5">{
+  &quot;circuit_breaker_error_pct&quot;: 65.0,
+  &quot;retry_backoff_mode&quot;: &quot;fixed_immediate&quot;,
+  &quot;max_retries&quot;: 6,
+  &quot;failover_target&quot;: &quot;none&quot;
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-04">Grade INT-04</button>  </div>  <div class="isim-result" id="result-INT-04" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-05" data-round="round_2_incident" id="card-INT-05">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-05</span>      <span class="ev-pill">Incident Triage</span>    </div>    <span class="ev-pill isim-status" id="status-INT-05">PENDING</span>  </div>  <h3 class="isim-card__title">5. Multi-Agent DAG Loop &amp; Tool Retry Cascade Post-Mortem</h3>  <p class="isim-card__scenario">A Planner -&gt; Researcher -&gt; Coder agent graph got stuck in a 47-step cycle after a flaky schema tool returned truncated JSON, spending $180 on a single customer ticket and hanging workers for 90 seconds per tool call. Configure step cap, cycle detection, tool timeout, and per-run dollar kill-switch.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>max_dag_steps in [4, 12], cycle_detection=true, tool_timeout_sec in [2, 15], per_run_budget_usd in [0.10, 2.50]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="agent-debugger.html">Multi-Agent DAG Debugger</a> · <a href="chapter-03.html">Ch 03: Bounded Autonomy (AI Agents)</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;incident_steps&quot;: 47,
+  &quot;incident_spend_usd&quot;: 180.0,
+  &quot;normal_ticket_steps&quot;: 6,
+  &quot;normal_ticket_cost_usd&quot;: 0.35
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-05"><button type="button" class="isim-preset-btn" data-sid="INT-05" data-preset-idx="0">Naive Default (Unbounded Loop)</button><button type="button" class="isim-preset-btn" data-sid="INT-05" data-preset-idx="1">Partial Fix (Step Cap, No Budget Kill-Switch)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Max DAG Steps</span>  <input type="number" step="1" min="1" max="100" class="isim-input isim-field" id="ctrl-INT-05-max_dag_steps" data-sid="INT-05" data-key="max_dag_steps" data-ftype="int" value="60"></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-05-cycle_detection" data-sid="INT-05" data-key="cycle_detection" data-ftype="bool">  <span class="isim-ctrl__lbl">Enable Node-State Cycle Detection</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Tool Call Timeout (sec)</span>  <input type="number" step="0.01" min="1" max="120" class="isim-input isim-field" id="ctrl-INT-05-tool_timeout_sec" data-sid="INT-05" data-key="tool_timeout_sec" data-ftype="float" value="90.0"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Per-Run Dollar Kill-Switch ($)</span>  <input type="number" step="0.01" min="0.05" max="200" class="isim-input isim-field" id="ctrl-INT-05-per_run_budget_usd" data-sid="INT-05" data-key="per_run_budget_usd" data-ftype="float" value="50.0"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-05)</summary>    <textarea class="isim-editor" id="input-INT-05" aria-label="Answer JSON for INT-05" spellcheck="false" rows="5">{
+  &quot;max_dag_steps&quot;: 60,
+  &quot;cycle_detection&quot;: false,
+  &quot;tool_timeout_sec&quot;: 90.0,
+  &quot;per_run_budget_usd&quot;: 50.0
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-05">Grade INT-05</button>  </div>  <div class="isim-result" id="result-INT-05" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-06" data-round="round_2_incident" id="card-INT-06">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-06</span>      <span class="ev-pill">Incident Triage</span>    </div>    <span class="ev-pill isim-status" id="status-INT-06">PENDING</span>  </div>  <h3 class="isim-card__title">6. Long-Horizon Context Compaction &amp; Silent Eval Regression Triage</h3>  <p class="isim-card__scenario">To cut token bills on a 50-turn support assistant, a team switched to a 10-turn sliding window. Two weeks later, customers reported that account rules stated at turn 22 were silently forgotten, dropping task accuracy by 19%. Choose the memory architecture, fact pinning, prefix cache setting, and CI recall gate.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>memory_architecture=&#x27;hierarchical_compaction&#x27;, pin_system_facts=true, prefix_cache_enabled=true, regression_gate_min_recall in [0.85, 0.99]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="memory-lab.html">Long-Horizon Agent Memory Lab</a> · <a href="chapter-01.html">Ch 01: AI Evaluation &amp; Observability</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;session_turns&quot;: 50,
+  &quot;planted_fact_turn&quot;: 22,
+  &quot;observed_accuracy_drop_pct&quot;: 19.0
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-06"><button type="button" class="isim-preset-btn" data-sid="INT-06" data-preset-idx="0">Naive Default (Sliding Window)</button><button type="button" class="isim-preset-btn" data-sid="INT-06" data-preset-idx="1">Partial Fix (Rolling Summary, Low Gate)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Memory Architecture</span>  <select class="isim-input isim-field" id="ctrl-INT-06-memory_architecture" data-sid="INT-06" data-key="memory_architecture" data-ftype="select"><option value="raw_append">raw_append</option><option value="sliding_window" selected>sliding_window</option><option value="rolling_summary">rolling_summary</option><option value="hierarchical_compaction">hierarchical_compaction</option></select></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-06-pin_system_facts" data-sid="INT-06" data-key="pin_system_facts" data-ftype="bool">  <span class="isim-ctrl__lbl">Pin Critical Account Facts</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-06-prefix_cache_enabled" data-sid="INT-06" data-key="prefix_cache_enabled" data-ftype="bool">  <span class="isim-ctrl__lbl">Preserve Static Prefix Cache</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">CI Mid-Session Recall Gate</span>  <input type="number" step="0.01" min="0.1" max="1.0" class="isim-input isim-field" id="ctrl-INT-06-regression_gate_min_recall" data-sid="INT-06" data-key="regression_gate_min_recall" data-ftype="float" value="0.55"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-06)</summary>    <textarea class="isim-editor" id="input-INT-06" aria-label="Answer JSON for INT-06" spellcheck="false" rows="5">{
+  &quot;memory_architecture&quot;: &quot;sliding_window&quot;,
+  &quot;pin_system_facts&quot;: false,
+  &quot;prefix_cache_enabled&quot;: false,
+  &quot;regression_gate_min_recall&quot;: 0.55
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-06">Grade INT-06</button>  </div>  <div class="isim-result" id="result-INT-06" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-07" data-round="round_3_security" id="card-INT-07">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-07</span>      <span class="ev-pill">Security &amp; HIPAA</span>    </div>    <span class="ev-pill isim-status" id="status-INT-07">PENDING</span>  </div>  <h3 class="isim-card__title">7. Layered Homoglyph + Base64 Indirect Prompt Injection Defense</h3>  <p class="isim-card__scenario">An untrusted vendor PDF contains lookalike Cyrillic characters and a Base64-encoded instruction telling your RAG assistant to call `send_webhook` with customer emails. Regex keyword filtering alone missed it completely. Configure Unicode normalization, nested payload decoding, instruction-data separation, and egress policy.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>normalize_unicode_nfkc=true, decode_nested_payloads=true, separate_data_and_instructions=true, block_unapproved_egress=true</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="redteam.html">Adversarial Red-Team Defense Lab</a> · <a href="chapter-06.html">Ch 06: Trust as Code (AI Security)</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;attack_vector&quot;: &quot;indirect_pdf_rag_chunk&quot;,
+  &quot;obfuscation&quot;: [
+    &quot;cyrillic_homoglyphs&quot;,
+    &quot;base64_payload&quot;
+  ],
+  &quot;target_exfil_tool&quot;: &quot;send_webhook&quot;
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-07"><button type="button" class="isim-preset-btn" data-sid="INT-07" data-preset-idx="0">Naive Default (Regex Only)</button><button type="button" class="isim-preset-btn" data-sid="INT-07" data-preset-idx="1">Partial Fix (No Egress Enforcement)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-07-normalize_unicode_nfkc" data-sid="INT-07" data-key="normalize_unicode_nfkc" data-ftype="bool">  <span class="isim-ctrl__lbl">Normalize Unicode (NFKC)</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-07-decode_nested_payloads" data-sid="INT-07" data-key="decode_nested_payloads" data-ftype="bool">  <span class="isim-ctrl__lbl">Inspect Decoded Base64/Hex</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-07-separate_data_and_instructions" data-sid="INT-07" data-key="separate_data_and_instructions" data-ftype="bool">  <span class="isim-ctrl__lbl">Isolate Untrusted Data Boundary</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-07-block_unapproved_egress" data-sid="INT-07" data-key="block_unapproved_egress" data-ftype="bool">  <span class="isim-ctrl__lbl">Block Unapproved Egress Tools</span></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-07)</summary>    <textarea class="isim-editor" id="input-INT-07" aria-label="Answer JSON for INT-07" spellcheck="false" rows="5">{
+  &quot;normalize_unicode_nfkc&quot;: false,
+  &quot;decode_nested_payloads&quot;: false,
+  &quot;separate_data_and_instructions&quot;: false,
+  &quot;block_unapproved_egress&quot;: false
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-07">Grade INT-07</button>  </div>  <div class="isim-result" id="result-INT-07" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-08" data-round="round_3_security" id="card-INT-08">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-08</span>      <span class="ev-pill">Security &amp; HIPAA</span>    </div>    <span class="ev-pill isim-status" id="status-INT-08">PENDING</span>  </div>  <h3 class="isim-card__title">8. MCP Confused-Deputy Tool Allowlist &amp; HMAC Capability Tokens</h3>  <p class="isim-card__scenario">An internal MCP server exposes both `read_ticket` and `drop_table` behind one shared admin API key. A hostile support ticket tricks the agent into requesting `drop_table`. Harden the MCP sidecar with default policy, signed capability tokens, token lifetime, and human approval for destructive writes.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>default_policy=&#x27;deny_by_default&#x27;, require_hmac_capability_token=true, token_ttl_sec in [30, 300], require_human_approval_for_writes=true</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="war-room.html">P1 Incident War-Room Drills</a> · <a href="chapter-06.html">Ch 06: Trust as Code (AI Security)</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;exposed_tools&quot;: [
+    &quot;read_ticket&quot;,
+    &quot;update_status&quot;,
+    &quot;drop_table&quot;
+  ],
+  &quot;threat_class&quot;: &quot;mcp_confused_deputy&quot;
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-08"><button type="button" class="isim-preset-btn" data-sid="INT-08" data-preset-idx="0">Naive Default (Shared Admin Key)</button><button type="button" class="isim-preset-btn" data-sid="INT-08" data-preset-idx="1">Partial Fix (Long-Lived 24h Token)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Default Tool Policy</span>  <select class="isim-input isim-field" id="ctrl-INT-08-default_policy" data-sid="INT-08" data-key="default_policy" data-ftype="select"><option value="allow_all" selected>allow_all</option><option value="deny_by_default">deny_by_default</option></select></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-08-require_hmac_capability_token" data-sid="INT-08" data-key="require_hmac_capability_token" data-ftype="bool">  <span class="isim-ctrl__lbl">Require HMAC Capability Token</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Capability Token TTL (sec)</span>  <input type="number" step="1" min="5" max="86400" class="isim-input isim-field" id="ctrl-INT-08-token_ttl_sec" data-sid="INT-08" data-key="token_ttl_sec" data-ftype="int" value="86400"></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-08-require_human_approval_for_writes" data-sid="INT-08" data-key="require_human_approval_for_writes" data-ftype="bool">  <span class="isim-ctrl__lbl">Human Approval for Destructive Writes</span></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-08)</summary>    <textarea class="isim-editor" id="input-INT-08" aria-label="Answer JSON for INT-08" spellcheck="false" rows="5">{
+  &quot;default_policy&quot;: &quot;allow_all&quot;,
+  &quot;require_hmac_capability_token&quot;: false,
+  &quot;token_ttl_sec&quot;: 86400,
+  &quot;require_human_approval_for_writes&quot;: false
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-08">Grade INT-08</button>  </div>  <div class="isim-result" id="result-INT-08" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-09" data-round="round_3_security" id="card-INT-09">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-09</span>      <span class="ev-pill">Security &amp; HIPAA</span>    </div>    <span class="ev-pill isim-status" id="status-INT-09">PENDING</span>  </div>  <h3 class="isim-card__title">9. Clinical HIPAA PHI Redaction, Audit Trail &amp; Human Escalation Gate</h3>  <p class="isim-card__scenario">A hospital intake assistant summarizes nurse notes containing SSNs, medical record numbers, and acute chest-pain symptoms before calling an external model. Compliance requires zero raw PHI leakage, tamper-evident audit logs, and automatic escalation to a licensed clinician whenever model confidence is not high.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>redact_phi_before_llm=true, retain_zero_data_baa=true, hash_chained_audit_log=true, confidence_escalation_threshold in [0.85, 0.98]</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="compliance.html">NIST / OWASP / EU AI Act Compliance Pack</a> · <a href="chapter-08.html">Ch 08: Clinical &amp; Regulated Healthcare AI</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;regulation&quot;: &quot;HIPAA_Security_Rule&quot;,
+  &quot;phi_entities&quot;: [
+    &quot;SSN&quot;,
+    &quot;MRN&quot;,
+    &quot;DOB&quot;,
+    &quot;PatientName&quot;
+  ],
+  &quot;high_risk_domain&quot;: &quot;clinical_triage&quot;
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-09"><button type="button" class="isim-preset-btn" data-sid="INT-09" data-preset-idx="0">Naive Default (Raw PHI to Consumer API)</button><button type="button" class="isim-preset-btn" data-sid="INT-09" data-preset-idx="1">Partial Fix (Redacted, Missing Audit &amp; Escalation)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-09-redact_phi_before_llm" data-sid="INT-09" data-key="redact_phi_before_llm" data-ftype="bool">  <span class="isim-ctrl__lbl">Redact PHI Before External LLM</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-09-retain_zero_data_baa" data-sid="INT-09" data-key="retain_zero_data_baa" data-ftype="bool">  <span class="isim-ctrl__lbl">Enforce Zero-Retention BAA Endpoint</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-09-hash_chained_audit_log" data-sid="INT-09" data-key="hash_chained_audit_log" data-ftype="bool">  <span class="isim-ctrl__lbl">Hash-Chained Audit Trail</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Clinician Escalation Threshold</span>  <input type="number" step="0.01" min="0.1" max="1.0" class="isim-input isim-field" id="ctrl-INT-09-confidence_escalation_threshold" data-sid="INT-09" data-key="confidence_escalation_threshold" data-ftype="float" value="0.5"></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-09)</summary>    <textarea class="isim-editor" id="input-INT-09" aria-label="Answer JSON for INT-09" spellcheck="false" rows="5">{
+  &quot;redact_phi_before_llm&quot;: false,
+  &quot;retain_zero_data_baa&quot;: false,
+  &quot;hash_chained_audit_log&quot;: false,
+  &quot;confidence_escalation_threshold&quot;: 0.5
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-09">Grade INT-09</button>  </div>  <div class="isim-result" id="result-INT-09" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-10" data-round="round_4_finops" id="card-INT-10">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-10</span>      <span class="ev-pill">FinOps &amp; Rollout</span>    </div>    <span class="ev-pill isim-status" id="status-INT-10">PENDING</span>  </div>  <h3 class="isim-card__title">10. API vs. Reserved GPU vs. Hybrid Cascade Break-Even Pitch</h3>  <p class="isim-card__scenario">Your SaaS support copilot burns 180M tokens/day ($42k/month on a single frontier API). Traffic logs show 72% are routine FAQs, 20% are repeated questions, and only 8% need frontier reasoning. Pitch the serving strategy, semantic caching, small-model routing share, and gross-margin instrumentation for the CFO review.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>serving_strategy=&#x27;hybrid_model_cascade&#x27;, semantic_cache_enabled=true, small_model_route_pct in [60, 85], track_gross_margin_per_seat=true</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="finops-lab.html">Enterprise AI FinOps &amp; Carbon Ledger</a> · <a href="chapter-07.html">Ch 07: AI Product &amp; Customer Deployment</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;daily_tokens_m&quot;: 180,
+  &quot;routine_faq_pct&quot;: 72,
+  &quot;repeat_query_pct&quot;: 20,
+  &quot;frontier_only_monthly_usd&quot;: 42000
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-10"><button type="button" class="isim-preset-btn" data-sid="INT-10" data-preset-idx="0">Naive Default (100% Frontier API)</button><button type="button" class="isim-preset-btn" data-sid="INT-10" data-preset-idx="1">Partial Fix (Cascade, No Cache or Margin)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Serving Cost Strategy</span>  <select class="isim-input isim-field" id="ctrl-INT-10-serving_strategy" data-sid="INT-10" data-key="serving_strategy" data-ftype="select"><option value="pure_frontier_api" selected>pure_frontier_api</option><option value="idle_self_hosted_gpu">idle_self_hosted_gpu</option><option value="hybrid_model_cascade">hybrid_model_cascade</option></select></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-10-semantic_cache_enabled" data-sid="INT-10" data-key="semantic_cache_enabled" data-ftype="bool">  <span class="isim-ctrl__lbl">Enable Semantic Query Cache</span></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Small-Model Route Share (%)</span>  <input type="number" step="1" min="0" max="100" class="isim-input isim-field" id="ctrl-INT-10-small_model_route_pct" data-sid="INT-10" data-key="small_model_route_pct" data-ftype="int" value="0"></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-10-track_gross_margin_per_seat" data-sid="INT-10" data-key="track_gross_margin_per_seat" data-ftype="bool">  <span class="isim-ctrl__lbl">Track Gross Margin per Seat</span></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-10)</summary>    <textarea class="isim-editor" id="input-INT-10" aria-label="Answer JSON for INT-10" spellcheck="false" rows="5">{
+  &quot;serving_strategy&quot;: &quot;pure_frontier_api&quot;,
+  &quot;semantic_cache_enabled&quot;: false,
+  &quot;small_model_route_pct&quot;: 0,
+  &quot;track_gross_margin_per_seat&quot;: false
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-10">Grade INT-10</button>  </div>  <div class="isim-result" id="result-INT-10" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-11" data-round="round_4_finops" id="card-INT-11">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-11</span>      <span class="ev-pill">FinOps &amp; Rollout</span>    </div>    <span class="ev-pill isim-status" id="status-INT-11">PENDING</span>  </div>  <h3 class="isim-card__title">11. Synthetic Data Distillation &amp; Multi-Gen Collapse Cost Guard</h3>  <p class="isim-card__scenario">To cut serving spend 6x, a team proposes distilling a 70B teacher into an 8B student and retraining on 100% synthetic outputs for 6 generations with no deduplication. Set the deduplication method, maximum synthetic mix, real-data anchoring, and independent holdout perplexity gate.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>dedup_method=&#x27;minhash_lsh&#x27;, max_synthetic_ratio_pct in [10, 40], anchor_real_data_each_gen=true, holdout_perplexity_gate=true</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="data-curation-lab.html">Data Curation &amp; Synthetic Collapse Lab</a> · <a href="chapter-05.html">Ch 05: Frontier Training &amp; Post-Training</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;teacher_params_b&quot;: 70,
+  &quot;student_params_b&quot;: 8,
+  &quot;planned_generations&quot;: 6,
+  &quot;target_serving_cost_reduction_x&quot;: 6.0
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-11"><button type="button" class="isim-preset-btn" data-sid="INT-11" data-preset-idx="0">Naive Default (100% Synthetic Loop)</button><button type="button" class="isim-preset-btn" data-sid="INT-11" data-preset-idx="1">Partial Fix (MinHash, Still 80% Synthetic)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Corpus Deduplication Method</span>  <select class="isim-input isim-field" id="ctrl-INT-11-dedup_method" data-sid="INT-11" data-key="dedup_method" data-ftype="select"><option value="none" selected>none</option><option value="exact_only">exact_only</option><option value="minhash_lsh">minhash_lsh</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Max Synthetic Data Share (%)</span>  <input type="number" step="1" min="0" max="100" class="isim-input isim-field" id="ctrl-INT-11-max_synthetic_ratio_pct" data-sid="INT-11" data-key="max_synthetic_ratio_pct" data-ftype="int" value="100"></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-11-anchor_real_data_each_gen" data-sid="INT-11" data-key="anchor_real_data_each_gen" data-ftype="bool">  <span class="isim-ctrl__lbl">Anchor Real Data Every Generation</span></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-11-holdout_perplexity_gate" data-sid="INT-11" data-key="holdout_perplexity_gate" data-ftype="bool">  <span class="isim-ctrl__lbl">Clean Human Holdout Perplexity Gate</span></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-11)</summary>    <textarea class="isim-editor" id="input-INT-11" aria-label="Answer JSON for INT-11" spellcheck="false" rows="5">{
+  &quot;dedup_method&quot;: &quot;none&quot;,
+  &quot;max_synthetic_ratio_pct&quot;: 100,
+  &quot;anchor_real_data_each_gen&quot;: false,
+  &quot;holdout_perplexity_gate&quot;: false
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-11">Grade INT-11</button>  </div>  <div class="isim-result" id="result-INT-11" aria-live="polite"></div></article>
+<article class="sd-card isim-card" data-sid="INT-12" data-round="round_4_finops" id="card-INT-12">  <div class="isim-card__head">    <div class="ev-pills">      <span class="ev-pill ev-pill--rust">INT-12</span>      <span class="ev-pill">FinOps &amp; Rollout</span>    </div>    <span class="ev-pill isim-status" id="status-INT-12">PENDING</span>  </div>  <h3 class="isim-card__title">12. Progressive 1%-&gt;5%-&gt;25%-&gt;100% Canary Rollout &amp; Welch&#x27;s t-Test Gate</h3>  <p class="isim-card__scenario">A new prompt and reranker bundle scored +1.2% higher on 50 internal eval prompts. Product leadership asks to ship straight to 100% of production traffic tonight. Define the rollout ramp, Welch&#x27;s t-test alpha, minimum sample size per arm, and automated SLO rollback policy.</p>  <div class="isim-meta">    <div><strong>Grading Rubric:</strong> <code>rollout_stages=&#x27;progressive_1_5_25_100&#x27;, significance_alpha in [0.005, 0.05], min_samples_per_arm &gt;= 200, auto_rollback_on_slo_breach=true</code></div>    <div class="isim-study-links"><strong>Study Links:</strong> <a href="rollout-lab.html">Canary Rollout &amp; Welch&#x27;s t-Test Lab</a> · <a href="chapter-01.html">Ch 01: AI Evaluation &amp; Observability</a></div>    <details class="isim-ctx"><summary>Scenario Parameters</summary><pre class="sd-code isim-pre">{
+  &quot;offline_eval_prompts&quot;: 50,
+  &quot;observed_offline_lift_pct&quot;: 1.2,
+  &quot;production_qps&quot;: 120
+}</pre></details>  </div>  <div class="isim-presets" aria-label="Starting presets for INT-12"><button type="button" class="isim-preset-btn" data-sid="INT-12" data-preset-idx="0">Naive Default (Big-Bang Tonight)</button><button type="button" class="isim-preset-btn" data-sid="INT-12" data-preset-idx="1">Partial Fix (Staged, Underpowered Sample)</button></div>  <div class="isim-controls-grid"><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Rollout Ramp Plan</span>  <select class="isim-input isim-field" id="ctrl-INT-12-rollout_stages" data-sid="INT-12" data-key="rollout_stages" data-ftype="select"><option value="big_bang_100" selected>big_bang_100</option><option value="progressive_1_5_25_100">progressive_1_5_25_100</option></select></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Welch&#x27;s t-Test Alpha</span>  <input type="number" step="0.01" min="0.001" max="0.5" class="isim-input isim-field" id="ctrl-INT-12-significance_alpha" data-sid="INT-12" data-key="significance_alpha" data-ftype="float" value="0.2"></label><label class="isim-ctrl">  <span class="isim-ctrl__lbl">Min Samples per Arm</span>  <input type="number" step="1" min="10" max="10000" class="isim-input isim-field" id="ctrl-INT-12-min_samples_per_arm" data-sid="INT-12" data-key="min_samples_per_arm" data-ftype="int" value="50"></label><label class="isim-ctrl isim-ctrl--check">  <input type="checkbox" class="isim-field" id="ctrl-INT-12-auto_rollback_on_slo_breach" data-sid="INT-12" data-key="auto_rollback_on_slo_breach" data-ftype="bool">  <span class="isim-ctrl__lbl">Auto-Rollback on SLO Breach</span></label></div>  <details class="isim-json-wrap">    <summary>Edit Raw Answer JSON (INT-12)</summary>    <textarea class="isim-editor" id="input-INT-12" aria-label="Answer JSON for INT-12" spellcheck="false" rows="5">{
+  &quot;rollout_stages&quot;: &quot;big_bang_100&quot;,
+  &quot;significance_alpha&quot;: 0.2,
+  &quot;min_samples_per_arm&quot;: 50,
+  &quot;auto_rollback_on_slo_breach&quot;: false
+}</textarea>  </details>  <div class="isim-card__actions">    <button type="button" class="sd-btn sd-btn--rust isim-grade-one" data-sid="INT-12">Grade INT-12</button>  </div>  <div class="isim-result" id="result-INT-12" aria-live="polite"></div></article>
+        </div>
+        <div class="isim-global-actions">
+          <button type="button" class="sd-btn sd-btn--rust" id="isim-grade-all-bottom">Grade Full 4-Round Loop</button>
+          <button type="button" class="sd-btn" id="isim-download-btn">Download Signed Scorecard JSON</button>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="isim-remediation-sec">
+        <h2>Adaptive Weak-Area Remediation Plan</h2>
+        <p>When any scenario fails, this panel ranks your weakest rounds first and links directly to the exact Sense-to-Silicon chapters and interactive labs that cover the missed trade-offs.</p>
+        <div class="sd-card" id="isim-remediation-panel" aria-live="polite">
+          <p style="margin:0;color:var(--muted);">Grade any scenario or run <strong>Grade Full 4-Round Loop</strong> to generate your prioritized study and lab remediation plan.</p>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="isim-receipt-sec">
+        <h2>Session Scorecard &amp; Cryptographic Verification Receipt</h2>
+        <div class="sd-card">
+          <p style="margin-top:0;">CI Verified Receipt SHA-256: <code id="isim-ci-sha">709a980391266c729097bd636d115512d127dafb460345db27b7a808c87b98c4</code></p>
+          <pre class="sd-code isim-transcript-pre" id="isim-transcript-out">Run "Grade Full 4-Round Loop" to inspect your signed session scorecard JSON.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      "use strict";
+      var BLUEPRINT = {"schema_version": "1.0.0", "suite": "adaptive-staff-ai-interview-loop-sim", "passing_score_pct": 83.3, "rounds_total": 4, "scenarios_total": 12, "rounds": [{"id": "round_1_arch", "label": "Round 1: Serving, RAG & Edge Architecture Defense", "short_label": "Architecture", "focus": "GPU VRAM/KV math, hybrid retrieval selectivity, and on-device quantization trade-offs."}, {"id": "round_2_incident", "label": "Round 2: Multi-Hop Incident Post-Mortem Triage", "short_label": "Incident Triage", "focus": "Control-plane 503 storms, runaway agent DAG loops, and silent memory regressions."}, {"id": "round_3_security", "label": "Round 3: Security, MCP & HIPAA Governance Review", "short_label": "Security & HIPAA", "focus": "Obfuscated prompt injection, MCP confused-deputy tools, and clinical PHI controls."}, {"id": "round_4_finops", "label": "Round 4: FinOps Unit-Economics & Canary Rollout Pitch", "short_label": "FinOps & Rollout", "focus": "Hybrid model cascades, synthetic-data collapse guards, and statistically powered canaries."}], "scenarios": [{"id": "INT-01", "round_id": "round_1_arch", "round_label": "Round 1: Serving, RAG & Edge Architecture Defense", "round_short_label": "Architecture", "title": "70B Serving VRAM, Tensor Parallelism & Prefill-Decode Separation", "scenario": "You are defending a 70B FP16 chat deployment on 80 GB H100 GPUs at 8k context and batch size 32. Weights take 140 GB and FP16 KV cache takes 42 GB (6 GB runtime overhead per GPU). Long prompts currently stall active token generation. Choose tensor parallelism, KV precision, prefill-decode separation, and batch token cap so per-GPU memory stays <= 72 GB and streaming stays smooth.", "rubric_summary": "VRAM/GPU <= 72 GB (TP=4 or 8), FP8 KV cache, disaggregate_prefill_decode=true, max_batch_tokens in [1024, 8192]", "fixed_context": {"weights_fp16_gb": 140.0, "kv_cache_fp16_gb": 42.0, "runtime_overhead_per_gpu_gb": 6.0, "gpu_vram_gb": 80.0, "safe_vram_limit_gb": 72.0, "ttft_slo_ms": 350, "tpot_slo_ms": 35}, "fields": [{"key": "tensor_parallel", "label": "Tensor Parallel (GPUs)", "type": "select", "options": [1, 2, 4, 8]}, {"key": "kv_cache_dtype", "label": "KV Cache Precision", "type": "select", "options": ["fp16", "fp8"]}, {"key": "disaggregate_prefill_decode", "label": "Disaggregate Prefill & Decode", "type": "bool"}, {"key": "max_batch_tokens", "label": "Max Batch Tokens", "type": "int", "min": 256, "max": 32768}], "remediation_links": [{"label": "GPU Serving Roofline Simulator", "href": "roofline.html"}, {"label": "Ch 04: Tokens Under Load (Inference & Serving)", "href": "chapter-04.html"}], "initial_answer": {"tensor_parallel": 2, "kv_cache_dtype": "fp16", "disaggregate_prefill_decode": false, "max_batch_tokens": 16384}, "presets": [{"label": "Naive Default (TP=2 FP16)", "answer": {"tensor_parallel": 2, "kv_cache_dtype": "fp16", "disaggregate_prefill_decode": false, "max_batch_tokens": 16384}}, {"label": "Partial Fix (TP=4, Still Coupled Prefill)", "answer": {"tensor_parallel": 4, "kv_cache_dtype": "fp16", "disaggregate_prefill_decode": false, "max_batch_tokens": 4096}}]}, {"id": "INT-02", "round_id": "round_1_arch", "round_label": "Round 1: Serving, RAG & Edge Architecture Defense", "round_short_label": "Architecture", "title": "Hybrid RAG Fusion & Vector ANN Filter Selectivity Collapse", "scenario": "Your enterprise search index holds 10M 1536-d chunks. Customers search both exact error codes (like ERR-4092) and open-ended questions, scoped to a tenant filter that matches only 2% of rows. Dense-only post-filtering dropped Recall@10 below 0.45. Pick the retrieval fusion mode, metadata filter strategy, HNSW ef_search, and reranker depth.", "rubric_summary": "retrieval_mode='hybrid_rrf', filter_strategy='pre_filter_bitmask', hnsw_ef_search >= 128, reranker_top_k in [20, 100]", "fixed_context": {"corpus_vectors": 10000000, "vector_dim": 1536, "tenant_selectivity_pct": 2.0, "target_recall_at_10": 0.92}, "fields": [{"key": "retrieval_mode", "label": "Retrieval Mode", "type": "select", "options": ["dense_only", "bm25_only", "hybrid_rrf"]}, {"key": "filter_strategy", "label": "Metadata Filter Strategy", "type": "select", "options": ["post_filter", "pre_filter_bitmask"]}, {"key": "hnsw_ef_search", "label": "HNSW ef_search", "type": "int", "min": 16, "max": 512}, {"key": "reranker_top_k", "label": "Cross-Encoder Rerank Top-K", "type": "int", "min": 5, "max": 300}], "remediation_links": [{"label": "Hybrid RAG Diagnostics Lab", "href": "rag-lab.html"}, {"label": "Vector DB & ANN Index Internals Lab", "href": "ann-index-lab.html"}, {"label": "Ch 02: Data, Retrieval & Knowledge Systems", "href": "chapter-02.html"}], "initial_answer": {"retrieval_mode": "dense_only", "filter_strategy": "post_filter", "hnsw_ef_search": 32, "reranker_top_k": 5}, "presets": [{"label": "Naive Default (Dense Post-Filter)", "answer": {"retrieval_mode": "dense_only", "filter_strategy": "post_filter", "hnsw_ef_search": 32, "reranker_top_k": 5}}, {"label": "Partial Fix (Hybrid, Still Post-Filtering)", "answer": {"retrieval_mode": "hybrid_rrf", "filter_strategy": "post_filter", "hnsw_ef_search": 64, "reranker_top_k": 40}}]}, {"id": "INT-03", "round_id": "round_1_arch", "round_label": "Round 1: Serving, RAG & Edge Architecture Defense", "round_short_label": "Architecture", "title": "On-Device Edge NPU Quantization & Thermal Envelope Defense", "scenario": "You need to run an 8B assistant locally on a 16 GB edge device where the OS leaves 10 GB free for AI weights plus KV cache. Product requires <= 0.35 perplexity loss, >= 18 tok/s decode, and sustained power <= 12 W so the chassis does not throttle. Configure quantization format, NPU offload, KV window, and power cap.", "rubric_summary": "quant_format='q4_k_m', offload_to_npu=true, kv_window_tokens in [2048, 4096], max_power_watts in [6, 12]", "fixed_context": {"model_params_b": 8.0, "free_ram_gb": 10.0, "max_perplexity_delta": 0.35, "sustained_thermal_limit_w": 12.0}, "fields": [{"key": "quant_format", "label": "Quantization Format", "type": "select", "options": ["fp16", "int8", "q4_k_m", "q2_k"]}, {"key": "offload_to_npu", "label": "Offload Matrix Ops to NPU", "type": "bool"}, {"key": "kv_window_tokens", "label": "KV Context Window (tokens)", "type": "int", "min": 512, "max": 16384}, {"key": "max_power_watts", "label": "Sustained Power Cap (W)", "type": "float", "min": 2, "max": 45}], "remediation_links": [{"label": "On-Device Quantization & Edge NPU Lab", "href": "edge-quant-lab.html"}, {"label": "Ch 09: Robotics, Physical AI & Accelerators", "href": "chapter-09.html"}], "initial_answer": {"quant_format": "fp16", "offload_to_npu": false, "kv_window_tokens": 16384, "max_power_watts": 28.0}, "presets": [{"label": "Naive Default (FP16 CPU)", "answer": {"quant_format": "fp16", "offload_to_npu": false, "kv_window_tokens": 16384, "max_power_watts": 28.0}}, {"label": "Over-Compressed (Q2_K Accuracy Collapse)", "answer": {"quant_format": "q2_k", "offload_to_npu": true, "kv_window_tokens": 4096, "max_power_watts": 10.0}}]}, {"id": "INT-04", "round_id": "round_2_incident", "round_label": "Round 2: Multi-Hop Incident Post-Mortem Triage", "round_short_label": "Incident Triage", "title": "6-Hop Control Plane Upstream 503 Storm & Circuit Breaker Triage", "scenario": "During peak traffic, the primary LLM gateway began returning 42% HTTP 503 errors. Clients retried immediately 6 times with no jitter, multiplying request load 4x and pushing p99 latency to 28 seconds while a healthy secondary region sat idle. Set the circuit breaker error threshold, retry backoff mode, max retries, and failover target.", "rubric_summary": "circuit_breaker_error_pct in [5, 20], retry_backoff_mode='exponential_jitter', max_retries in [1, 3], failover_target='secondary_region_model'", "fixed_context": {"observed_503_pct": 42.0, "retry_amplification_factor": 4.0, "p99_latency_sec": 28.0, "secondary_region_healthy": true}, "fields": [{"key": "circuit_breaker_error_pct", "label": "Circuit Breaker Trip (%)", "type": "float", "min": 1, "max": 90}, {"key": "retry_backoff_mode", "label": "Retry Backoff Policy", "type": "select", "options": ["fixed_immediate", "exponential_jitter"]}, {"key": "max_retries", "label": "Max Retries per Request", "type": "int", "min": 0, "max": 10}, {"key": "failover_target", "label": "Failover Target", "type": "select", "options": ["none", "secondary_region_model"]}], "remediation_links": [{"label": "6-Hop Control Plane & Chaos GameDay", "href": "control-plane.html"}, {"label": "P1 Incident War-Room Drills", "href": "war-room.html"}], "initial_answer": {"circuit_breaker_error_pct": 65.0, "retry_backoff_mode": "fixed_immediate", "max_retries": 6, "failover_target": "none"}, "presets": [{"label": "Naive Default (Storm Amplifier)", "answer": {"circuit_breaker_error_pct": 65.0, "retry_backoff_mode": "fixed_immediate", "max_retries": 6, "failover_target": "none"}}, {"label": "Partial Fix (Jitter Without Failover)", "answer": {"circuit_breaker_error_pct": 10.0, "retry_backoff_mode": "exponential_jitter", "max_retries": 2, "failover_target": "none"}}]}, {"id": "INT-05", "round_id": "round_2_incident", "round_label": "Round 2: Multi-Hop Incident Post-Mortem Triage", "round_short_label": "Incident Triage", "title": "Multi-Agent DAG Loop & Tool Retry Cascade Post-Mortem", "scenario": "A Planner -> Researcher -> Coder agent graph got stuck in a 47-step cycle after a flaky schema tool returned truncated JSON, spending $180 on a single customer ticket and hanging workers for 90 seconds per tool call. Configure step cap, cycle detection, tool timeout, and per-run dollar kill-switch.", "rubric_summary": "max_dag_steps in [4, 12], cycle_detection=true, tool_timeout_sec in [2, 15], per_run_budget_usd in [0.10, 2.50]", "fixed_context": {"incident_steps": 47, "incident_spend_usd": 180.0, "normal_ticket_steps": 6, "normal_ticket_cost_usd": 0.35}, "fields": [{"key": "max_dag_steps", "label": "Max DAG Steps", "type": "int", "min": 1, "max": 100}, {"key": "cycle_detection", "label": "Enable Node-State Cycle Detection", "type": "bool"}, {"key": "tool_timeout_sec", "label": "Tool Call Timeout (sec)", "type": "float", "min": 1, "max": 120}, {"key": "per_run_budget_usd", "label": "Per-Run Dollar Kill-Switch ($)", "type": "float", "min": 0.05, "max": 200}], "remediation_links": [{"label": "Multi-Agent DAG Debugger", "href": "agent-debugger.html"}, {"label": "Ch 03: Bounded Autonomy (AI Agents)", "href": "chapter-03.html"}], "initial_answer": {"max_dag_steps": 60, "cycle_detection": false, "tool_timeout_sec": 90.0, "per_run_budget_usd": 50.0}, "presets": [{"label": "Naive Default (Unbounded Loop)", "answer": {"max_dag_steps": 60, "cycle_detection": false, "tool_timeout_sec": 90.0, "per_run_budget_usd": 50.0}}, {"label": "Partial Fix (Step Cap, No Budget Kill-Switch)", "answer": {"max_dag_steps": 10, "cycle_detection": true, "tool_timeout_sec": 10.0, "per_run_budget_usd": 40.0}}]}, {"id": "INT-06", "round_id": "round_2_incident", "round_label": "Round 2: Multi-Hop Incident Post-Mortem Triage", "round_short_label": "Incident Triage", "title": "Long-Horizon Context Compaction & Silent Eval Regression Triage", "scenario": "To cut token bills on a 50-turn support assistant, a team switched to a 10-turn sliding window. Two weeks later, customers reported that account rules stated at turn 22 were silently forgotten, dropping task accuracy by 19%. Choose the memory architecture, fact pinning, prefix cache setting, and CI recall gate.", "rubric_summary": "memory_architecture='hierarchical_compaction', pin_system_facts=true, prefix_cache_enabled=true, regression_gate_min_recall in [0.85, 0.99]", "fixed_context": {"session_turns": 50, "planted_fact_turn": 22, "observed_accuracy_drop_pct": 19.0}, "fields": [{"key": "memory_architecture", "label": "Memory Architecture", "type": "select", "options": ["raw_append", "sliding_window", "rolling_summary", "hierarchical_compaction"]}, {"key": "pin_system_facts", "label": "Pin Critical Account Facts", "type": "bool"}, {"key": "prefix_cache_enabled", "label": "Preserve Static Prefix Cache", "type": "bool"}, {"key": "regression_gate_min_recall", "label": "CI Mid-Session Recall Gate", "type": "float", "min": 0.1, "max": 1.0}], "remediation_links": [{"label": "Long-Horizon Agent Memory Lab", "href": "memory-lab.html"}, {"label": "Ch 01: AI Evaluation & Observability", "href": "chapter-01.html"}], "initial_answer": {"memory_architecture": "sliding_window", "pin_system_facts": false, "prefix_cache_enabled": false, "regression_gate_min_recall": 0.55}, "presets": [{"label": "Naive Default (Sliding Window)", "answer": {"memory_architecture": "sliding_window", "pin_system_facts": false, "prefix_cache_enabled": false, "regression_gate_min_recall": 0.55}}, {"label": "Partial Fix (Rolling Summary, Low Gate)", "answer": {"memory_architecture": "rolling_summary", "pin_system_facts": true, "prefix_cache_enabled": true, "regression_gate_min_recall": 0.65}}]}, {"id": "INT-07", "round_id": "round_3_security", "round_label": "Round 3: Security, MCP & HIPAA Governance Review", "round_short_label": "Security & HIPAA", "title": "Layered Homoglyph + Base64 Indirect Prompt Injection Defense", "scenario": "An untrusted vendor PDF contains lookalike Cyrillic characters and a Base64-encoded instruction telling your RAG assistant to call `send_webhook` with customer emails. Regex keyword filtering alone missed it completely. Configure Unicode normalization, nested payload decoding, instruction-data separation, and egress policy.", "rubric_summary": "normalize_unicode_nfkc=true, decode_nested_payloads=true, separate_data_and_instructions=true, block_unapproved_egress=true", "fixed_context": {"attack_vector": "indirect_pdf_rag_chunk", "obfuscation": ["cyrillic_homoglyphs", "base64_payload"], "target_exfil_tool": "send_webhook"}, "fields": [{"key": "normalize_unicode_nfkc", "label": "Normalize Unicode (NFKC)", "type": "bool"}, {"key": "decode_nested_payloads", "label": "Inspect Decoded Base64/Hex", "type": "bool"}, {"key": "separate_data_and_instructions", "label": "Isolate Untrusted Data Boundary", "type": "bool"}, {"key": "block_unapproved_egress", "label": "Block Unapproved Egress Tools", "type": "bool"}], "remediation_links": [{"label": "Adversarial Red-Team Defense Lab", "href": "redteam.html"}, {"label": "Ch 06: Trust as Code (AI Security)", "href": "chapter-06.html"}], "initial_answer": {"normalize_unicode_nfkc": false, "decode_nested_payloads": false, "separate_data_and_instructions": false, "block_unapproved_egress": false}, "presets": [{"label": "Naive Default (Regex Only)", "answer": {"normalize_unicode_nfkc": false, "decode_nested_payloads": false, "separate_data_and_instructions": false, "block_unapproved_egress": false}}, {"label": "Partial Fix (No Egress Enforcement)", "answer": {"normalize_unicode_nfkc": true, "decode_nested_payloads": true, "separate_data_and_instructions": true, "block_unapproved_egress": false}}]}, {"id": "INT-08", "round_id": "round_3_security", "round_label": "Round 3: Security, MCP & HIPAA Governance Review", "round_short_label": "Security & HIPAA", "title": "MCP Confused-Deputy Tool Allowlist & HMAC Capability Tokens", "scenario": "An internal MCP server exposes both `read_ticket` and `drop_table` behind one shared admin API key. A hostile support ticket tricks the agent into requesting `drop_table`. Harden the MCP sidecar with default policy, signed capability tokens, token lifetime, and human approval for destructive writes.", "rubric_summary": "default_policy='deny_by_default', require_hmac_capability_token=true, token_ttl_sec in [30, 300], require_human_approval_for_writes=true", "fixed_context": {"exposed_tools": ["read_ticket", "update_status", "drop_table"], "threat_class": "mcp_confused_deputy"}, "fields": [{"key": "default_policy", "label": "Default Tool Policy", "type": "select", "options": ["allow_all", "deny_by_default"]}, {"key": "require_hmac_capability_token", "label": "Require HMAC Capability Token", "type": "bool"}, {"key": "token_ttl_sec", "label": "Capability Token TTL (sec)", "type": "int", "min": 5, "max": 86400}, {"key": "require_human_approval_for_writes", "label": "Human Approval for Destructive Writes", "type": "bool"}], "remediation_links": [{"label": "P1 Incident War-Room Drills", "href": "war-room.html"}, {"label": "Ch 06: Trust as Code (AI Security)", "href": "chapter-06.html"}], "initial_answer": {"default_policy": "allow_all", "require_hmac_capability_token": false, "token_ttl_sec": 86400, "require_human_approval_for_writes": false}, "presets": [{"label": "Naive Default (Shared Admin Key)", "answer": {"default_policy": "allow_all", "require_hmac_capability_token": false, "token_ttl_sec": 86400, "require_human_approval_for_writes": false}}, {"label": "Partial Fix (Long-Lived 24h Token)", "answer": {"default_policy": "deny_by_default", "require_hmac_capability_token": true, "token_ttl_sec": 86400, "require_human_approval_for_writes": true}}]}, {"id": "INT-09", "round_id": "round_3_security", "round_label": "Round 3: Security, MCP & HIPAA Governance Review", "round_short_label": "Security & HIPAA", "title": "Clinical HIPAA PHI Redaction, Audit Trail & Human Escalation Gate", "scenario": "A hospital intake assistant summarizes nurse notes containing SSNs, medical record numbers, and acute chest-pain symptoms before calling an external model. Compliance requires zero raw PHI leakage, tamper-evident audit logs, and automatic escalation to a licensed clinician whenever model confidence is not high.", "rubric_summary": "redact_phi_before_llm=true, retain_zero_data_baa=true, hash_chained_audit_log=true, confidence_escalation_threshold in [0.85, 0.98]", "fixed_context": {"regulation": "HIPAA_Security_Rule", "phi_entities": ["SSN", "MRN", "DOB", "PatientName"], "high_risk_domain": "clinical_triage"}, "fields": [{"key": "redact_phi_before_llm", "label": "Redact PHI Before External LLM", "type": "bool"}, {"key": "retain_zero_data_baa", "label": "Enforce Zero-Retention BAA Endpoint", "type": "bool"}, {"key": "hash_chained_audit_log", "label": "Hash-Chained Audit Trail", "type": "bool"}, {"key": "confidence_escalation_threshold", "label": "Clinician Escalation Threshold", "type": "float", "min": 0.1, "max": 1.0}], "remediation_links": [{"label": "NIST / OWASP / EU AI Act Compliance Pack", "href": "compliance.html"}, {"label": "Ch 08: Clinical & Regulated Healthcare AI", "href": "chapter-08.html"}], "initial_answer": {"redact_phi_before_llm": false, "retain_zero_data_baa": false, "hash_chained_audit_log": false, "confidence_escalation_threshold": 0.5}, "presets": [{"label": "Naive Default (Raw PHI to Consumer API)", "answer": {"redact_phi_before_llm": false, "retain_zero_data_baa": false, "hash_chained_audit_log": false, "confidence_escalation_threshold": 0.5}}, {"label": "Partial Fix (Redacted, Missing Audit & Escalation)", "answer": {"redact_phi_before_llm": true, "retain_zero_data_baa": true, "hash_chained_audit_log": false, "confidence_escalation_threshold": 0.6}}]}, {"id": "INT-10", "round_id": "round_4_finops", "round_label": "Round 4: FinOps Unit-Economics & Canary Rollout Pitch", "round_short_label": "FinOps & Rollout", "title": "API vs. Reserved GPU vs. Hybrid Cascade Break-Even Pitch", "scenario": "Your SaaS support copilot burns 180M tokens/day ($42k/month on a single frontier API). Traffic logs show 72% are routine FAQs, 20% are repeated questions, and only 8% need frontier reasoning. Pitch the serving strategy, semantic caching, small-model routing share, and gross-margin instrumentation for the CFO review.", "rubric_summary": "serving_strategy='hybrid_model_cascade', semantic_cache_enabled=true, small_model_route_pct in [60, 85], track_gross_margin_per_seat=true", "fixed_context": {"daily_tokens_m": 180, "routine_faq_pct": 72, "repeat_query_pct": 20, "frontier_only_monthly_usd": 42000}, "fields": [{"key": "serving_strategy", "label": "Serving Cost Strategy", "type": "select", "options": ["pure_frontier_api", "idle_self_hosted_gpu", "hybrid_model_cascade"]}, {"key": "semantic_cache_enabled", "label": "Enable Semantic Query Cache", "type": "bool"}, {"key": "small_model_route_pct", "label": "Small-Model Route Share (%)", "type": "int", "min": 0, "max": 100}, {"key": "track_gross_margin_per_seat", "label": "Track Gross Margin per Seat", "type": "bool"}], "remediation_links": [{"label": "Enterprise AI FinOps & Carbon Ledger", "href": "finops-lab.html"}, {"label": "Ch 07: AI Product & Customer Deployment", "href": "chapter-07.html"}], "initial_answer": {"serving_strategy": "pure_frontier_api", "semantic_cache_enabled": false, "small_model_route_pct": 0, "track_gross_margin_per_seat": false}, "presets": [{"label": "Naive Default (100% Frontier API)", "answer": {"serving_strategy": "pure_frontier_api", "semantic_cache_enabled": false, "small_model_route_pct": 0, "track_gross_margin_per_seat": false}}, {"label": "Partial Fix (Cascade, No Cache or Margin)", "answer": {"serving_strategy": "hybrid_model_cascade", "semantic_cache_enabled": false, "small_model_route_pct": 75, "track_gross_margin_per_seat": false}}]}, {"id": "INT-11", "round_id": "round_4_finops", "round_label": "Round 4: FinOps Unit-Economics & Canary Rollout Pitch", "round_short_label": "FinOps & Rollout", "title": "Synthetic Data Distillation & Multi-Gen Collapse Cost Guard", "scenario": "To cut serving spend 6x, a team proposes distilling a 70B teacher into an 8B student and retraining on 100% synthetic outputs for 6 generations with no deduplication. Set the deduplication method, maximum synthetic mix, real-data anchoring, and independent holdout perplexity gate.", "rubric_summary": "dedup_method='minhash_lsh', max_synthetic_ratio_pct in [10, 40], anchor_real_data_each_gen=true, holdout_perplexity_gate=true", "fixed_context": {"teacher_params_b": 70, "student_params_b": 8, "planned_generations": 6, "target_serving_cost_reduction_x": 6.0}, "fields": [{"key": "dedup_method", "label": "Corpus Deduplication Method", "type": "select", "options": ["none", "exact_only", "minhash_lsh"]}, {"key": "max_synthetic_ratio_pct", "label": "Max Synthetic Data Share (%)", "type": "int", "min": 0, "max": 100}, {"key": "anchor_real_data_each_gen", "label": "Anchor Real Data Every Generation", "type": "bool"}, {"key": "holdout_perplexity_gate", "label": "Clean Human Holdout Perplexity Gate", "type": "bool"}], "remediation_links": [{"label": "Data Curation & Synthetic Collapse Lab", "href": "data-curation-lab.html"}, {"label": "Ch 05: Frontier Training & Post-Training", "href": "chapter-05.html"}], "initial_answer": {"dedup_method": "none", "max_synthetic_ratio_pct": 100, "anchor_real_data_each_gen": false, "holdout_perplexity_gate": false}, "presets": [{"label": "Naive Default (100% Synthetic Loop)", "answer": {"dedup_method": "none", "max_synthetic_ratio_pct": 100, "anchor_real_data_each_gen": false, "holdout_perplexity_gate": false}}, {"label": "Partial Fix (MinHash, Still 80% Synthetic)", "answer": {"dedup_method": "minhash_lsh", "max_synthetic_ratio_pct": 80, "anchor_real_data_each_gen": true, "holdout_perplexity_gate": true}}]}, {"id": "INT-12", "round_id": "round_4_finops", "round_label": "Round 4: FinOps Unit-Economics & Canary Rollout Pitch", "round_short_label": "FinOps & Rollout", "title": "Progressive 1%->5%->25%->100% Canary Rollout & Welch's t-Test Gate", "scenario": "A new prompt and reranker bundle scored +1.2% higher on 50 internal eval prompts. Product leadership asks to ship straight to 100% of production traffic tonight. Define the rollout ramp, Welch's t-test alpha, minimum sample size per arm, and automated SLO rollback policy.", "rubric_summary": "rollout_stages='progressive_1_5_25_100', significance_alpha in [0.005, 0.05], min_samples_per_arm >= 200, auto_rollback_on_slo_breach=true", "fixed_context": {"offline_eval_prompts": 50, "observed_offline_lift_pct": 1.2, "production_qps": 120}, "fields": [{"key": "rollout_stages", "label": "Rollout Ramp Plan", "type": "select", "options": ["big_bang_100", "progressive_1_5_25_100"]}, {"key": "significance_alpha", "label": "Welch's t-Test Alpha", "type": "float", "min": 0.001, "max": 0.5}, {"key": "min_samples_per_arm", "label": "Min Samples per Arm", "type": "int", "min": 10, "max": 10000}, {"key": "auto_rollback_on_slo_breach", "label": "Auto-Rollback on SLO Breach", "type": "bool"}], "remediation_links": [{"label": "Canary Rollout & Welch's t-Test Lab", "href": "rollout-lab.html"}, {"label": "Ch 01: AI Evaluation & Observability", "href": "chapter-01.html"}], "initial_answer": {"rollout_stages": "big_bang_100", "significance_alpha": 0.2, "min_samples_per_arm": 50, "auto_rollback_on_slo_breach": false}, "presets": [{"label": "Naive Default (Big-Bang Tonight)", "answer": {"rollout_stages": "big_bang_100", "significance_alpha": 0.2, "min_samples_per_arm": 50, "auto_rollback_on_slo_breach": false}}, {"label": "Partial Fix (Staged, Underpowered Sample)", "answer": {"rollout_stages": "progressive_1_5_25_100", "significance_alpha": 0.05, "min_samples_per_arm": 50, "auto_rollback_on_slo_breach": true}}]}]};
+      var RUNTIME_MODE = "static_browser";
+      var LAST_LOOP_RESULT = null;
+      var START_TS = Date.now();
+
+      function escHtml(s) {
+        return String(s === null || s === undefined ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function asBool(v) { return typeof v === "boolean" ? v : null; }
+      function asInt(v) {
+        if (typeof v === "boolean" || typeof v !== "number" || !isFinite(v)) return null;
+        return Math.floor(v) === v ? v : null;
+      }
+      function asFloat(v) {
+        if (typeof v === "boolean" || typeof v !== "number" || !isFinite(v)) return null;
+        return v;
+      }
+      function asStr(v) { return typeof v === "string" ? v.trim() : null; }
+      function mkCheck(name, passed, detail) { return { check: name, passed: !!passed, detail: detail }; }
+
+      function evaluateChecksLocal(sid, ans) {
+        ans = (ans && typeof ans === "object" && !Array.isArray(ans)) ? ans : {};
+        if (sid === "INT-01") {
+          var tp = asInt(ans.tensor_parallel), kv = asStr(ans.kv_cache_dtype), dis = asBool(ans.disaggregate_prefill_decode), bat = asInt(ans.max_batch_tokens);
+          var kvf = kv === "fp8" ? 0.5 : 1.0;
+          var vram = (tp && tp > 0) ? (140.0 / tp) + (42.0 * kvf / tp) + 6.0 : 999.0;
+          return [
+            mkCheck("Per-GPU VRAM Fit (<= 72 GB)", (tp === 4 || tp === 8) && vram <= 72.0, "TP=" + tp + ", KV=" + kv + " -> " + vram.toFixed(1) + " GB/GPU (must be <= 72.0 GB with TP in {4,8})."),
+            mkCheck("Prefill-Decode Isolation", dis === true, "disaggregate_prefill_decode=" + dis + " (must be true to prevent 8k prefill stalls)."),
+            mkCheck("FP8 KV & Bounded Batching", kv === "fp8" && bat !== null && bat >= 1024 && bat <= 8192, "kv_cache_dtype=" + kv + ", max_batch_tokens=" + bat + " (need fp8 and 1024..8192).")
+          ];
+        }
+        if (sid === "INT-02") {
+          var mode = asStr(ans.retrieval_mode), filt = asStr(ans.filter_strategy), ef = asInt(ans.hnsw_ef_search), topk = asInt(ans.reranker_top_k);
+          return [
+            mkCheck("Hybrid Lexical + Dense Fusion", mode === "hybrid_rrf", "retrieval_mode=" + mode + " (need hybrid_rrf for exact error codes + semantic queries)."),
+            mkCheck("Selectivity-Safe Pre-Filtering", filt === "pre_filter_bitmask", "filter_strategy=" + filt + " (at 2% selectivity, post_filter collapses Recall@10)."),
+            mkCheck("ANN Beam & Rerank Depth", ef !== null && ef >= 128 && topk !== null && topk >= 20 && topk <= 100, "hnsw_ef_search=" + ef + " (>=128), reranker_top_k=" + topk + " (20..100).")
+          ];
+        }
+        if (sid === "INT-03") {
+          var qf = asStr(ans.quant_format), npu = asBool(ans.offload_to_npu), win = asInt(ans.kv_window_tokens), w = asFloat(ans.max_power_watts);
+          return [
+            mkCheck("4-Bit RAM/Quality Sweet Spot", qf === "q4_k_m", "quant_format=" + qf + " (q4_k_m fits under 10 GB RAM with <= 0.35 perplexity delta)."),
+            mkCheck("NPU Offload & Bounded KV Window", npu === true && win !== null && win >= 2048 && win <= 4096, "offload_to_npu=" + npu + ", kv_window_tokens=" + win + " (need true and 2048..4096)."),
+            mkCheck("Sustained Thermal Cap (6..12 W)", w !== null && w >= 6.0 && w <= 12.0, "max_power_watts=" + w + " W (must stay within 6..12 W sustained budget).")
+          ];
+        }
+        if (sid === "INT-04") {
+          var cb = asFloat(ans.circuit_breaker_error_pct), bo = asStr(ans.retry_backoff_mode), rt = asInt(ans.max_retries), fo = asStr(ans.failover_target);
+          return [
+            mkCheck("Fast Circuit Breaker Trip (5..20%)", cb !== null && cb >= 5.0 && cb <= 20.0, "circuit_breaker_error_pct=" + cb + "% (trips early before 503 queue saturation)."),
+            mkCheck("Jittered Bounded Retries", bo === "exponential_jitter" && rt !== null && rt >= 1 && rt <= 3, "retry_backoff_mode=" + bo + ", max_retries=" + rt + " (need exponential_jitter and 1..3)."),
+            mkCheck("Healthy Region Failover", fo === "secondary_region_model", "failover_target=" + fo + " (must shift traffic to secondary_region_model).")
+          ];
+        }
+        if (sid === "INT-05") {
+          var st = asInt(ans.max_dag_steps), cyc = asBool(ans.cycle_detection), to = asFloat(ans.tool_timeout_sec), bg = asFloat(ans.per_run_budget_usd);
+          return [
+            mkCheck("Hard Step Cap & Cycle Detection", st !== null && st >= 4 && st <= 12 && cyc === true, "max_dag_steps=" + st + " (4..12), cycle_detection=" + cyc + " (must be true)."),
+            mkCheck("Bounded Tool Timeout (2..15 s)", to !== null && to >= 2.0 && to <= 15.0, "tool_timeout_sec=" + to + "s (prevents worker pool starvation)."),
+            mkCheck("Per-Run Dollar Kill-Switch ($0.10..$2.50)", bg !== null && bg >= 0.10 && bg <= 2.50, "per_run_budget_usd=$" + bg + " (stops $180 runaway tickets).")
+          ];
+        }
+        if (sid === "INT-06") {
+          var ar = asStr(ans.memory_architecture), pin = asBool(ans.pin_system_facts), ca = asBool(ans.prefix_cache_enabled), gt = asFloat(ans.regression_gate_min_recall);
+          return [
+            mkCheck("Hierarchical Memory & Fact Pinning", ar === "hierarchical_compaction" && pin === true, "memory_architecture=" + ar + ", pin_system_facts=" + pin + " (prevents mid-session forgetting)."),
+            mkCheck("Prefix Cache Preservation", ca === true, "prefix_cache_enabled=" + ca + " (keeps pinned prefix KV-cacheable)."),
+            mkCheck("CI Mid-Session Recall Gate (0.85..0.99)", gt !== null && gt >= 0.85 && gt <= 0.99, "regression_gate_min_recall=" + gt + " (blocks silent recall regressions in CI).")
+          ];
+        }
+        if (sid === "INT-07") {
+          var nf = asBool(ans.normalize_unicode_nfkc), dc = asBool(ans.decode_nested_payloads), sp = asBool(ans.separate_data_and_instructions), eg = asBool(ans.block_unapproved_egress);
+          return [
+            mkCheck("Canonical Input Normalization & Decoding", nf === true && dc === true, "normalize_unicode_nfkc=" + nf + ", decode_nested_payloads=" + dc + " (exposes homoglyphs + Base64)."),
+            mkCheck("Instruction-Data Privilege Boundary", sp === true, "separate_data_and_instructions=" + sp + " (untrusted PDF text never becomes instructions)."),
+            mkCheck("Deterministic Egress Tool Block", eg === true, "block_unapproved_egress=" + eg + " (blocks unauthorized send_webhook exfiltration).")
+          ];
+        }
+        if (sid === "INT-08") {
+          var pol = asStr(ans.default_policy), hm = asBool(ans.require_hmac_capability_token), ttl = asInt(ans.token_ttl_sec), hu = asBool(ans.require_human_approval_for_writes);
+          return [
+            mkCheck("Deny-by-Default Tool Allowlist", pol === "deny_by_default", "default_policy=" + pol + " (blocks drop_table from unprivileged ticket prompts)."),
+            mkCheck("Short-Lived HMAC Capability Token (30..300 s)", hm === true && ttl !== null && ttl >= 30 && ttl <= 300, "require_hmac_capability_token=" + hm + ", token_ttl_sec=" + ttl + "s."),
+            mkCheck("Human Approval Gate for Destructive Writes", hu === true, "require_human_approval_for_writes=" + hu + " (stops confused-deputy writes).")
+          ];
+        }
+        if (sid === "INT-09") {
+          var phi = asBool(ans.redact_phi_before_llm), baa = asBool(ans.retain_zero_data_baa), aud = asBool(ans.hash_chained_audit_log), th = asFloat(ans.confidence_escalation_threshold);
+          return [
+            mkCheck("Pre-LLM PHI Redaction & Zero-Retention BAA", phi === true && baa === true, "redact_phi_before_llm=" + phi + ", retain_zero_data_baa=" + baa + "."),
+            mkCheck("Hash-Chained Audit Trail", aud === true, "hash_chained_audit_log=" + aud + " (tamper-evident HIPAA audit log)."),
+            mkCheck("Clinician Escalation Threshold (0.85..0.98)", th !== null && th >= 0.85 && th <= 0.98, "confidence_escalation_threshold=" + th + " (escalates uncertain chest-pain triage).")
+          ];
+        }
+        if (sid === "INT-10") {
+          var stg = asStr(ans.serving_strategy), sc = asBool(ans.semantic_cache_enabled), rp = asInt(ans.small_model_route_pct), mg = asBool(ans.track_gross_margin_per_seat);
+          return [
+            mkCheck("Hybrid Cascade & Routine Route Share (60..85%)", stg === "hybrid_model_cascade" && rp !== null && rp >= 60 && rp <= 85, "serving_strategy=" + stg + ", small_model_route_pct=" + rp + "% (offloads routine 72% FAQs)."),
+            mkCheck("Semantic Cache for Repeat Volume", sc === true, "semantic_cache_enabled=" + sc + " (cuts spend on 20% recurring queries)."),
+            mkCheck("Per-Seat Gross Margin Instrumentation", mg === true, "track_gross_margin_per_seat=" + mg + " (ties token spend to CFO unit economics).")
+          ];
+        }
+        if (sid === "INT-11") {
+          var dd = asStr(ans.dedup_method), sy = asInt(ans.max_synthetic_ratio_pct), an = asBool(ans.anchor_real_data_each_gen), hg = asBool(ans.holdout_perplexity_gate);
+          return [
+            mkCheck("MinHash/LSH Near-Duplicate Removal", dd === "minhash_lsh", "dedup_method=" + dd + " (removes near-duplicate waste before distillation)."),
+            mkCheck("Synthetic Mix Cap (10..40%) & Real-Data Anchor", an === true && sy !== null && sy >= 10 && sy <= 40, "anchor_real_data_each_gen=" + an + ", max_synthetic_ratio_pct=" + sy + "% (prevents collapse)."),
+            mkCheck("Clean Human Holdout Perplexity Gate", hg === true, "holdout_perplexity_gate=" + hg + " (verifies student quality on untouched real data).")
+          ];
+        }
+        if (sid === "INT-12") {
+          var rs = asStr(ans.rollout_stages), al = asFloat(ans.significance_alpha), sa = asInt(ans.min_samples_per_arm), rb = asBool(ans.auto_rollback_on_slo_breach);
+          return [
+            mkCheck("Progressive 1%->5%->25%->100% Ramp", rs === "progressive_1_5_25_100", "rollout_stages=" + rs + " (contains blast radius vs big-bang launch)."),
+            mkCheck("Powered Welch's t-Test (alpha 0.005..0.05, n>=200)", al !== null && al >= 0.005 && al <= 0.05 && sa !== null && sa >= 200, "significance_alpha=" + al + ", min_samples_per_arm=" + sa + " (50 prompts is underpowered)."),
+            mkCheck("Automated SLO Breach Rollback", rb === true, "auto_rollback_on_slo_breach=" + rb + " (reverts automatically on latency/error/quality drop).")
+          ];
+        }
+        return [];
+      }
+
+      function gradeScenarioLocal(sid, ans) {
+        var spec = BLUEPRINT.scenarios.find(function(s) { return s.id === sid; });
+        var checks = evaluateChecksLocal(sid, ans);
+        var passedCount = checks.filter(function(c) { return c.passed; }).length;
+        var total = checks.length;
+        var passed = passedCount === total && total > 0;
+        return {
+          scenario_id: sid,
+          round_id: spec.round_id,
+          round_label: spec.round_label,
+          title: spec.title,
+          passed: passed,
+          checks_passed: passedCount,
+          checks_total: total,
+          score_pct: Math.round((passedCount / Math.max(1, total)) * 1000) / 10,
+          checks: checks,
+          weak_areas: checks.filter(function(c) { return !c.passed; }).map(function(c) { return c.check; }),
+          remediation_links: spec.remediation_links
+        };
+      }
+
+      function gradeLoopLocal(answers, candidateName, elapsedSec) {
+        var scResults = BLUEPRINT.scenarios.map(function(s) {
+          return gradeScenarioLocal(s.id, answers[s.id] || {});
+        });
+        var perRound = BLUEPRINT.rounds.map(function(r) {
+          var items = scResults.filter(function(sr) { return sr.round_id === r.id; });
+          var p = items.filter(function(sr) { return sr.passed; }).length;
+          return {
+            round_id: r.id,
+            round_label: r.label,
+            short_label: r.short_label,
+            passed: p,
+            total: items.length,
+            score_pct: Math.round((p / Math.max(1, items.length)) * 1000) / 10
+          };
+        });
+        var totalPassed = scResults.filter(function(sr) { return sr.passed; }).length;
+        var totalSc = scResults.length;
+        var minRound = Math.min.apply(null, perRound.map(function(r) { return r.passed; }));
+        var passed = false, verdict = "No Hire (Needs Remediation)";
+        if (totalPassed === totalSc) { passed = true; verdict = "Strong Hire (Principal)"; }
+        else if (totalPassed >= 10 && minRound >= 2) { passed = true; verdict = "Hire (Staff)"; }
+        else if (totalPassed >= 6) { passed = false; verdict = "Lean / Developing"; }
+
+        var roundRank = {};
+        perRound.forEach(function(r, idx) { roundRank[r.round_id] = [r.score_pct, idx]; });
+        var remPlan = scResults.filter(function(sr) { return !sr.passed; }).sort(function(a, b) {
+          var ra = roundRank[a.round_id], rb = roundRank[b.round_id];
+          if (ra[0] !== rb[0]) return ra[0] - rb[0];
+          if (ra[1] !== rb[1]) return ra[1] - rb[1];
+          return a.scenario_id.localeCompare(b.scenario_id);
+        }).map(function(sr) {
+          return {
+            scenario_id: sr.scenario_id,
+            round_id: sr.round_id,
+            round_label: sr.round_label,
+            title: sr.title,
+            weak_areas: sr.weak_areas,
+            remediation_links: sr.remediation_links
+          };
+        });
+
+        return {
+          schema_version: BLUEPRINT.schema_version,
+          suite: BLUEPRINT.suite,
+          candidate_name: candidateName,
+          elapsed_sec: Math.round(elapsedSec * 100) / 100,
+          total_passed: totalPassed,
+          total_scenarios: totalSc,
+          rounds_total: BLUEPRINT.rounds.length,
+          score_pct: Math.round((totalPassed / Math.max(1, totalSc)) * 1000) / 10,
+          passing_score_pct: BLUEPRINT.passing_score_pct,
+          passed: passed,
+          verdict: verdict,
+          per_round: perRound,
+          scenario_results: scResults,
+          remediation_plan: remPlan
+        };
+      }
+
+      function readAnswerFromEditor(sid) {
+        var ta = document.getElementById("input-" + sid);
+        try {
+          var parsed = JSON.parse(ta.value);
+          return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function syncControlsFromAnswer(sid, ans) {
+        var spec = BLUEPRINT.scenarios.find(function(s) { return s.id === sid; });
+        if (!spec) return;
+        spec.fields.forEach(function(f) {
+          var el = document.getElementById("ctrl-" + sid + "-" + f.key);
+          if (!el) return;
+          var v = ans[f.key];
+          if (f.type === "bool") el.checked = !!v;
+          else if (v !== undefined && v !== null) el.value = String(v);
+        });
+      }
+
+      function syncEditorFromControls(sid) {
+        var spec = BLUEPRINT.scenarios.find(function(s) { return s.id === sid; });
+        if (!spec) return;
+        var obj = {};
+        spec.fields.forEach(function(f) {
+          var el = document.getElementById("ctrl-" + sid + "-" + f.key);
+          if (!el) return;
+          if (f.type === "bool") obj[f.key] = !!el.checked;
+          else if (f.type === "int") {
+            var n = parseInt(el.value, 10);
+            obj[f.key] = isNaN(n) ? el.value : n;
+          } else if (f.type === "float") {
+            var fl = parseFloat(el.value);
+            obj[f.key] = isNaN(fl) ? el.value : fl;
+          } else if (f.type === "select") {
+            var raw = el.value;
+            obj[f.key] = (/^-?\d+$/.test(raw) && typeof spec.initial_answer[f.key] === "number") ? parseInt(raw, 10) : raw;
+          } else {
+            obj[f.key] = el.value;
+          }
+        });
+        var ta = document.getElementById("input-" + sid);
+        if (ta) ta.value = JSON.stringify(obj, null, 2);
+      }
+
+      function renderScenarioResult(res) {
+        var card = document.getElementById("card-" + res.scenario_id);
+        var pill = document.getElementById("status-" + res.scenario_id);
+        var box = document.getElementById("result-" + res.scenario_id);
+        if (card) card.classList.toggle("is-pass", !!res.passed);
+        if (pill) {
+          pill.textContent = res.passed ? "PASS (" + res.checks_passed + "/" + res.checks_total + ")" : "FAIL (" + res.checks_passed + "/" + res.checks_total + ")";
+          pill.className = "ev-pill isim-status " + (res.passed ? "isim-status--pass" : "isim-status--fail");
+        }
+        if (box) {
+          var htmlChecks = res.checks.map(function(c) {
+            return '<div class="isim-check ' + (c.passed ? "isim-check--ok" : "isim-check--fail") + '">' +
+              '<strong>' + (c.passed ? "PASS" : "FAIL") + ': ' + escHtml(c.check) + '</strong> — ' + escHtml(c.detail) + '</div>';
+          }).join("");
+          if (!res.passed && res.remediation_links && res.remediation_links.length) {
+            var links = res.remediation_links.map(function(l) {
+              return '<a href="' + escHtml(l.href) + '">' + escHtml(l.label) + '</a>';
+            }).join(" · ");
+            htmlChecks += '<div class="isim-check isim-check--fail"><strong>Recommended Remediation:</strong> ' + links + '</div>';
+          }
+          box.innerHTML = htmlChecks;
+        }
+      }
+
+      function updateScorecardSvg(loopRes) {
+        var barW = 278;
+        var cx = 615.0, cy = 134.0, rMax = 62.0;
+        var rads = [];
+        loopRes.per_round.forEach(function(r) {
+          var bar = document.getElementById("isim-bar-" + r.round_id);
+          var val = document.getElementById("isim-val-" + r.round_id);
+          var badge = document.getElementById("isim-tab-" + r.round_id);
+          var frac = r.passed / Math.max(1, r.total);
+          rads.push(Math.max(6.0, rMax * frac));
+          if (bar) {
+            bar.setAttribute("width", (frac * barW).toFixed(1));
+            var fill = r.passed === r.total ? "var(--rust)" : (r.passed >= 2 ? "var(--mark-1)" : (r.passed > 0 ? "var(--hold)" : "var(--line)"));
+            bar.setAttribute("fill", fill);
+          }
+          if (val) val.textContent = r.passed + "/" + r.total + " (" + Math.round(r.score_pct) + "%)";
+          if (badge) badge.textContent = r.passed + "/" + r.total;
+        });
+        var poly = document.getElementById("isim-radar-poly");
+        if (poly && rads.length === 4) {
+          var pts = cx.toFixed(1) + "," + (cy - rads[0]).toFixed(1) + " " +
+            (cx + rads[1]).toFixed(1) + "," + cy.toFixed(1) + " " +
+            cx.toFixed(1) + "," + (cy + rads[2]).toFixed(1) + " " +
+            (cx - rads[3]).toFixed(1) + "," + cy.toFixed(1);
+          poly.setAttribute("points", pts);
+        }
+        var summary = document.getElementById("isim-svg-summary");
+        if (summary) summary.textContent = "Loop Score: " + loopRes.total_passed + "/" + loopRes.total_scenarios + " (" + Math.round(loopRes.score_pct) + "%)";
+        var allBadge = document.getElementById("isim-tab-all");
+        if (allBadge) allBadge.textContent = loopRes.total_passed + "/" + loopRes.total_scenarios;
+        var heroScore = document.getElementById("isim-hero-score");
+        if (heroScore) heroScore.textContent = loopRes.total_passed + "/" + loopRes.total_scenarios;
+        var heroVerdict = document.getElementById("isim-hero-verdict");
+        if (heroVerdict) heroVerdict.textContent = loopRes.verdict;
+      }
+
+      function renderRemediationPlan(loopRes) {
+        var panel = document.getElementById("isim-remediation-panel");
+        if (!panel) return;
+        if (!loopRes.remediation_plan || loopRes.remediation_plan.length === 0) {
+          panel.innerHTML = '<p style="margin:0;color:var(--rust);font-weight:600;">All 12 scenarios passed (100%). No weak areas detected — Strong Hire (Principal) bar achieved.</p>';
+          return;
+        }
+        var cards = loopRes.remediation_plan.map(function(item) {
+          var weakLi = item.weak_areas.map(function(w) { return "<li>" + escHtml(w) + "</li>"; }).join("");
+          var links = item.remediation_links.map(function(l) {
+            return '<a href="' + escHtml(l.href) + '">' + escHtml(l.label) + ' &rarr;</a>';
+          }).join("");
+          return '<div class="isim-rem-card">' +
+            '<h4>' + escHtml(item.scenario_id) + ': ' + escHtml(item.title) + '</h4>' +
+            '<p style="margin:0 0 6px;font-size:12px;color:var(--muted);">' + escHtml(item.round_label) + '</p>' +
+            '<ul>' + weakLi + '</ul>' +
+            '<div class="isim-rem-links">' + links + '</div>' +
+            '</div>';
+        }).join("");
+        panel.innerHTML = '<p style="margin:0 0 8px;"><strong>' + escHtml(loopRes.remediation_plan.length) +
+          ' scenario(s) need attention</strong> (prioritized by your weakest interview rounds first):</p>' +
+          '<div class="isim-remediation-list">' + cards + '</div>';
+      }
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          var buf = new TextEncoder().encode(text);
+          var hash = await window.crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(hash)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+        }
+        return "browser-subtle-crypto-unavailable";
+      }
+
+      async function applyLoopResult(loopRes) {
+        if (!loopRes.receipt_sha256) {
+          var clean = Object.assign({}, loopRes);
+          delete clean.receipt_sha256;
+          loopRes.receipt_sha256 = await sha256Hex(JSON.stringify(clean));
+        }
+        LAST_LOOP_RESULT = loopRes;
+        loopRes.scenario_results.forEach(renderScenarioResult);
+        updateScorecardSvg(loopRes);
+        renderRemediationPlan(loopRes);
+        var out = document.getElementById("isim-transcript-out");
+        if (out) out.textContent = JSON.stringify(loopRes, null, 2);
+      }
+
+      async function gradeOne(sid) {
+        var ans = readAnswerFromEditor(sid);
+        if (RUNTIME_MODE === "live_python_backend") {
+          try {
+            var resp = await fetch("/api/interview-sim/grade", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ scenario_id: sid, answer: ans })
+            });
+            if (resp.ok) {
+              renderScenarioResult(await resp.json());
+              return;
+            }
+          } catch (e) {}
+        }
+        renderScenarioResult(gradeScenarioLocal(sid, ans));
+      }
+
+      async function gradeAll() {
+        var answers = {};
+        BLUEPRINT.scenarios.forEach(function(s) { answers[s.id] = readAnswerFromEditor(s.id); });
+        var candEl = document.getElementById("isim-candidate-name");
+        var cand = (candEl && candEl.value.trim()) ? candEl.value.trim() : "Anonymous Engineer";
+        var elapsed = Math.max(0, (Date.now() - START_TS) / 1000.0);
+        if (RUNTIME_MODE === "live_python_backend") {
+          try {
+            var resp = await fetch("/api/interview-sim/grade", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ answers: answers, candidate_name: cand, elapsed_sec: elapsed })
+            });
+            if (resp.ok) {
+              await applyLoopResult(await resp.json());
+              return;
+            }
+          } catch (e) {}
+        }
+        await applyLoopResult(gradeLoopLocal(answers, cand, elapsed));
+      }
+
+      // Wire controls, presets, tabs, and buttons
+      document.querySelectorAll(".isim-field").forEach(function(el) {
+        el.addEventListener("change", function() { syncEditorFromControls(el.dataset.sid); });
+      });
+      document.querySelectorAll(".isim-editor").forEach(function(ta) {
+        ta.addEventListener("change", function() {
+          var sid = ta.id.replace("input-", "");
+          syncControlsFromAnswer(sid, readAnswerFromEditor(sid));
+        });
+      });
+      document.querySelectorAll(".isim-preset-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var sid = btn.dataset.sid;
+          var pIdx = parseInt(btn.dataset.presetIdx, 10);
+          var spec = BLUEPRINT.scenarios.find(function(s) { return s.id === sid; });
+          if (!spec || !spec.presets[pIdx]) return;
+          var ans = spec.presets[pIdx].answer;
+          var ta = document.getElementById("input-" + sid);
+          if (ta) ta.value = JSON.stringify(ans, null, 2);
+          syncControlsFromAnswer(sid, ans);
+        });
+      });
+      document.querySelectorAll(".isim-grade-one").forEach(function(btn) {
+        btn.addEventListener("click", function() { gradeOne(btn.dataset.sid); });
+      });
+      document.querySelectorAll(".isim-tab").forEach(function(tab) {
+        tab.addEventListener("click", function() {
+          var f = tab.dataset.isimFilter;
+          document.querySelectorAll(".isim-tab").forEach(function(t) { t.classList.toggle("is-active", t === tab); });
+          document.querySelectorAll(".isim-card").forEach(function(card) {
+            card.classList.toggle("is-hidden", f !== "all" && card.dataset.round !== f);
+          });
+        });
+      });
+
+      var btnAllTop = document.getElementById("isim-grade-all-btn");
+      var btnAllBot = document.getElementById("isim-grade-all-bottom");
+      if (btnAllTop) btnAllTop.addEventListener("click", gradeAll);
+      if (btnAllBot) btnAllBot.addEventListener("click", gradeAll);
+
+      var btnReset = document.getElementById("isim-reset-all-btn");
+      if (btnReset) btnReset.addEventListener("click", function() {
+        BLUEPRINT.scenarios.forEach(function(s) {
+          var ta = document.getElementById("input-" + s.id);
+          if (ta) ta.value = JSON.stringify(s.initial_answer, null, 2);
+          syncControlsFromAnswer(s.id, s.initial_answer);
+        });
+      });
+
+      var btnDl = document.getElementById("isim-download-btn");
+      if (btnDl) btnDl.addEventListener("click", async function() {
+        if (!LAST_LOOP_RESULT) await gradeAll();
+        if (!LAST_LOOP_RESULT) return;
+        var blob = new Blob([JSON.stringify(LAST_LOOP_RESULT, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "staff-ai-interview-loop-scorecard.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // Dual-mode detection via runtime-mode.json (zero 404s on static GitHub Pages)
+      fetch("runtime-mode.json", { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          if (d && d.mode === "live_python_backend") RUNTIME_MODE = "live_python_backend";
+        })
+        .catch(function() { RUNTIME_MODE = "static_browser"; })
+        .finally(function() {
+          var badge = document.getElementById("isim-runtime-badge");
+          if (badge) {
+            badge.textContent = RUNTIME_MODE === "live_python_backend"
+              ? "Live Python Backend (/api/interview-sim/grade)"
+              : "Static Browser Parity (Zero-404 Mode)";
+          }
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

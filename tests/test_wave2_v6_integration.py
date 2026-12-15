@@ -91,8 +91,8 @@ def test_live_get_command_center_snapshot(live_workbench_url: str) -> None:
     assert status == 200
     check = verify_command_center_snapshot(snap)
     assert check["verified"] is True, f"Snapshot verification failed: {check['errors']}"
-    assert check["receipts_total"] == 21
-    assert check["receipts_verified"] == 21
+    assert check["receipts_total"] == 22
+    assert check["receipts_verified"] == 22
 
 
 def test_live_get_cert_exam(live_workbench_url: str) -> None:
@@ -241,8 +241,8 @@ def test_grouped_navigation_and_v6_site_artifacts() -> None:
     search_index_data = json.loads((SITE_DIR / "assets/search-index.json").read_text(encoding="utf-8"))
     ok, errs = verify_search_index(search_index_data)
     assert ok, f"search-index.json failed verification: {errs}"
-    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 49
-    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 147
+    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 50
+    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 148
     indexed_hrefs = {item["href"] for item in search_index_data["items"]}
     for page_name in v6_pages:
         assert page_name in indexed_hrefs, f"{page_name} missing from search-index.json"
@@ -279,6 +279,7 @@ def test_grouped_navigation_and_v6_site_artifacts() -> None:
         "leaderboard.html",
         "ledger.html",
         "certification.html",
+        "interview-sim.html",
         "briefings.html",
         "career-os.html",
         "passport.html",
@@ -328,9 +329,9 @@ def test_go_script_has_34_stages() -> None:
     totals = {total for _, total in matches}
     assert len(totals) == 1, f"Inconsistent stage totals in ./go: {totals}"
     total = next(iter(totals))
-    assert total == 44, f"Expected exactly 44 stages in ./go, got {total}"
+    assert total == 46, f"Expected exactly 46 stages in ./go, got {total}"
     stages = [idx for idx, _ in matches]
-    assert stages == list(range(1, 45)), f"Expected contiguous stages 1..44 in ./go, got {stages}"
+    assert stages == list(range(1, 47)), f"Expected contiguous stages 1..46 in ./go, got {stages}"
 
     voice_pos = go_text.index("ai_jobs.voice_lab")
     cc_pos = go_text.index("ai_jobs.command_center")

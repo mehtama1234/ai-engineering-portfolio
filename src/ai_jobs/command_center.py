@@ -1,11 +1,11 @@
 """Live Telemetry Command Center — Cryptographic Verification & Aggregation Engine.
 
-Aggregates and cryptographically verifies all 18 live signed receipts across the
-Sense-to-Silicon platform (16 canonical ``receipt_sha256`` receipts plus
+Aggregates and cryptographically verifies all 22 live signed receipts across the
+Sense-to-Silicon platform (20 canonical ``receipt_sha256`` receipts plus
 ``PROOF_PASSPORT.json`` and ``reports/COMPLIANCE_PACK.json`` Merkle-rooted
 attestations). Recomputes SHA-256 digests and Merkle roots directly from the
 files on disk, detects tampering on any byte or field mutation, computes an
-aggregate 18-leaf Merkle root, and signs ``experiments/results/command_center_snapshot.json``
+aggregate 22-leaf Merkle root, and signs ``experiments/results/command_center_snapshot.json``
 with canonical ``receipt_sha256``.
 
 Python 3.10+ stdlib only (zero external runtime dependencies).
@@ -232,6 +232,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "receipt_sha256",
         "page_href": "briefings.html",
     },
+    {
+        "id": "interview_sim_receipt",
+        "title": "Staff Interview Loop Simulator",
+        "rel_path": "experiments/results/interview_sim_receipt.json",
+        "layer": "governance_proof",
+        "scheme": "receipt_sha256",
+        "page_href": "interview-sim.html",
+    },
 )
 
 LAYER_NAMES: dict[str, str] = {layer["id"]: layer["name"] for layer in STACK_LAYERS}
@@ -355,6 +363,27 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         p95 = float(data.get("p95_latency_ms", 0.0))
         passed = pr_tot > 0 and pr_ok == pr_tot and float(data.get("pass_rate", 0.0)) >= 1.0
         return passed, f"{pr_ok}/{pr_tot} HTTP probes · {p95:.2f}ms p95", pr_ok, pr_tot
+
+    if receipt_id == "interview_sim_receipt":
+        inv_ok = int(data.get("invariants_passed", 0))
+        inv_tot = int(data.get("invariants_total", 0))
+        naive_ok = int(data.get("naive_baseline_passed", -1))
+        staff_ok = int(data.get("staff_reference_passed", 0))
+        scenarios_tot = int(data.get("scenarios_total", 12))
+        passed = (
+            bool(data.get("all_verified"))
+            and str(data.get("status", "")).upper() == "PASS"
+            and inv_tot > 0
+            and inv_ok == inv_tot
+            and naive_ok == 0
+            and staff_ok == 12
+        )
+        return (
+            passed,
+            f"{staff_ok}/{scenarios_tot} Staff · {naive_ok}/{scenarios_tot} naive · {inv_ok}/{inv_tot} invariants",
+            inv_ok,
+            inv_tot,
+        )
 
     return False, "unknown receipt type", 0, 0
 
@@ -487,7 +516,7 @@ def verify_single_receipt(spec: dict[str, str], root: Path | None = None) -> dic
 
 
 def build_command_center_snapshot(root: Path | None = None) -> dict[str, Any]:
-    """Verify all 18 receipts on disk and build a signed, Merkle-rooted snapshot."""
+    """Verify all 22 receipts on disk and build a signed, Merkle-rooted snapshot."""
     base = Path(root) if root is not None else REPO_ROOT
     receipts = [verify_single_receipt(spec, root=base) for spec in RECEIPT_REGISTRY]
 

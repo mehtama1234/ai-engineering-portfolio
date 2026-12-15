@@ -293,7 +293,7 @@ def test_real_playwright_capture_end_to_end(tmp_path: Path) -> None:
     assert vs.main(["--out-dir", str(out_dir), "--verify-only"]) == 0
 
     manifest = json.loads((out_dir / vs.MANIFEST_FILENAME).read_text(encoding="utf-8"))
-    assert len(manifest["snapshots"]) == 4
+    assert len(manifest["snapshots"]) == len(vs.FLAGSHIP_PAGES)
     for entry in manifest["snapshots"]:
         png_path = out_dir / entry["filename"]
         assert png_path.is_file()

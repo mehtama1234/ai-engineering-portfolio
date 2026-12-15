@@ -1,7 +1,7 @@
 {
   "all_verified": true,
   "checksums_filename": "CHECKSUMS.txt",
-  "checksums_sha256": "3eeb631bb5a276d864ba0088612f2cb923b5303e63495f6e32aa601ea0f6edc7",
+  "checksums_sha256": "09c1572e907a388fbd6ac54cd8679755130681b3eb7deca0d987eeb91549f2d3",
   "invariants": [
     {
       "detail": "Built 5/5 PEP 427 py3-none-any wheels.",
@@ -57,7 +57,7 @@
   "isolated_imports_passed": 5,
   "packages_total": 5,
   "python_requires": ">=3.10",
-  "receipt_sha256": "8b9e56a52ea0862d28b2e009c26eed1582590d088269690fc97facf9d00fe4d8",
+  "receipt_sha256": "2338f484d44ecdfd48550d154d355d25ea4978aa32c97afa550b2fa29ae921d8",
   "schema_version": "1.0.0",
   "suite": "release-kit-wheel-builder",
   "wheel_generator": "ai-engineering-portfolio-wheel-builder",
@@ -77,14 +77,14 @@
       "dist_name": "ai_jobs_research",
       "isolated_import_detail": "isolated python3 -I import succeeded",
       "isolated_import_ok": true,
-      "member_count": 39,
+      "member_count": 40,
       "name": "ai-jobs-research",
       "package_id": "root",
       "pyproject": "pyproject.toml",
       "record_errors": [],
       "record_verified": true,
-      "sha256": "bd1e00616825087994bf0446f9836d0a2847adfbef45f3b742e35e4fd75864cc",
-      "size_bytes": 294586,
+      "sha256": "f7d78dad2053fc63ea7bf9ed6a6faa2199690823b5d92c2bc1a9c586f37a7074",
+      "size_bytes": 312881,
       "smoke_target": "ai_jobs.cli:main",
       "version": "0.1.0",
       "wheel_filename": "ai_jobs_research-0.1.0-py3-none-any.whl"

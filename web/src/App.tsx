@@ -31,7 +31,7 @@ const ProofCareerView = lazy(() =>
 function ViewLoadingFallback() {
   return (
     <div className="sd-studio-state-screen" aria-busy="true">
-      <p className="sd-studio-loading-kicker">SIGNAL DESK V0.4.0</p>
+      <p className="sd-studio-loading-kicker">SIGNAL DESK V0.5.0</p>
       <h2>Loading workspace module…</h2>
     </div>
   );
@@ -106,7 +106,7 @@ export function App() {
   if (!bundle) {
     return (
       <div className="sd-studio-state-screen" aria-busy="true">
-        <p className="sd-studio-loading-kicker">SIGNAL DESK V0.4.0</p>
+        <p className="sd-studio-loading-kicker">SIGNAL DESK V0.5.0</p>
         <h1>Loading verified portfolio evidence bundle…</h1>
       </div>
     );

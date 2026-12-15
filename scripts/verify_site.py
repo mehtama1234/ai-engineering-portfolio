@@ -114,6 +114,7 @@ def run_browser_checks() -> tuple[list[str], dict]:
         "tour.html",
         "command-center.html",
         "certification.html",
+        "interview-sim.html",
         "api-docs.html",
         "cluster-lab.html",
         "memory-lab.html",

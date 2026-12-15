@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 49,
+    "pages": 50,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -377,8 +377,8 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "command-center",
         "title": "Live Telemetry Command Center",
-        "subtitle": "21 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-        "summary": "Aggregates and cryptographically verifies all 21 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+        "subtitle": "22 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+        "summary": "Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
         "href": "command-center.html",
         "tags": ["command-center", "telemetry", "merkle", "receipts", "verification", "system-map", "health"],
     },
@@ -391,10 +391,18 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "tags": ["certification", "capstone", "exam", "staff", "transcript", "scorecard", "grading"],
     },
     {
+        "id": "interview-sim",
+        "title": "Adaptive Staff AI Interview Loop Simulator",
+        "subtitle": "4 Rounds · 12 Scenarios · Rubric Grading & Remediation Plan",
+        "summary": "Deterministic 4-round Staff/Principal AI Engineering interview loop covering Serving/RAG/Edge Architecture Defense, Multi-Hop Incident Triage, Security/MCP/HIPAA Governance, and FinOps/Canary Rollout with rubric grading and direct chapter/lab remediation links.",
+        "href": "interview-sim.html",
+        "tags": ["interview", "interview-sim", "staff", "principal", "rubric", "remediation", "career", "architecture"],
+    },
+    {
         "id": "api-docs",
         "title": "API Explorer & Embeddable Profile Cards",
-        "subtitle": "OpenAPI 3.1.0 · 50 Live Routes · Try-It Console · Light/Dark SVG Cards",
-        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 50 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+        "subtitle": "OpenAPI 3.1.0 · 51 Live Routes · Try-It Console · Light/Dark SVG Cards",
+        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 51 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
         "href": "api-docs.html",
         "tags": ["api", "openapi", "swagger", "explorer", "endpoints", "profile-card", "svg", "embed"],
     },

@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.market-pulse.v1",
-  "generated_at": "2026-12-15T22:25:31.406938+00:00",
+  "generated_at": "2026-12-15T23:36:06.507146+00:00",
   "temporal_gate": {
     "directional_trend_permitted": true,
     "earliest_date": "2026-11-19",

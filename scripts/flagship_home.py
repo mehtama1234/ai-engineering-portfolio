@@ -41,8 +41,8 @@ ROLE_TOURS: list[dict[str, Any]] = [
             {
                 "title": "Live Telemetry Command Center",
                 "href": "command-center.html",
-                "tag": "21/21 Receipts",
-                "why": "Inspect all 21 SHA-256 and Merkle-verified receipts across 5 platform layers.",
+                "tag": "22/22 Receipts",
+                "why": "Inspect all 22 SHA-256 and Merkle-verified receipts across 5 platform layers.",
             },
             {
                 "title": "Enterprise AI FinOps & Carbon",
@@ -197,8 +197,8 @@ FLAGSHIP_LABS: list[dict[str, str]] = [
         "title": "Command Center",
         "href": "command-center.html",
         "category": "Live Telemetry",
-        "metric": "21/21 Verified Receipts",
-        "summary": "Sense-to-Silicon system map verifying all 21 SHA-256 receipts and the Merkle attestation root across 5 layers.",
+        "metric": "22/22 Verified Receipts",
+        "summary": "Sense-to-Silicon system map verifying all 22 SHA-256 receipts and the Merkle attestation root across 5 layers.",
         "svg": (
             '<svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">'
             '<rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/>'
@@ -315,10 +315,10 @@ def _load_default_snapshot() -> dict[str, Any]:
             "contract": "ai-portfolio.command-center-snapshot.v1",
             "payload": {
                 "summary": {
-                    "receipts_total": 21,
+                    "receipts_total": 22,
                     "receipts_verified": 0,
                     "receipts_degraded": 0,
-                    "receipts_missing": 21,
+                    "receipts_missing": 22,
                     "layers_total": 5,
                     "layers_healthy": 0,
                     "all_verified": False,
@@ -358,7 +358,7 @@ def _load_default_chapters() -> list[dict[str, Any]]:
 def _extract_snapshot_summary(snapshot: dict[str, Any]) -> dict[str, Any]:
     payload = snapshot.get("payload") if isinstance(snapshot.get("payload"), dict) else {}
     summary = payload.get("summary") if isinstance(payload.get("summary"), dict) else {}
-    receipts_total = int(summary.get("receipts_total", 21))
+    receipts_total = int(summary.get("receipts_total", 22))
     receipts_verified = int(summary.get("receipts_verified", 0))
     layers_total = int(summary.get("layers_total", 5))
     layers_healthy = int(summary.get("layers_healthy", 0))

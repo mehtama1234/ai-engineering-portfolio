@@ -24,6 +24,9 @@ const SIMULATOR_LABELS: Array<{ key: string; title: string; subtitle: string }> 
   { key: 'voice', title: 'Voice Latency & Barge-In Waterfall', subtitle: '500ms conversational & 300ms barge-in SLA' },
   { key: 'memory', title: 'Long-Horizon Agent Memory Lab', subtitle: '50-turn recall curve, drift & prefix cache hits' },
   { key: 'finops', title: 'Enterprise AI FinOps & Carbon Ledger', subtitle: '12-month API vs GPU break-even & gCO2e' },
+  { key: 'data_curation', title: 'Data Curation & Synthetic Collapse Lab', subtitle: 'MinHash dedup, distillation scaling & recursive collapse' },
+  { key: 'edge_quant', title: 'On-Device Quantization & Edge NPU Lab', subtitle: 'FP16 to Q2_K RAM, perplexity delta, tok/s & thermal budget' },
+  { key: 'ann_index', title: 'Vector DB & ANN Index Internals Lab', subtitle: 'Flat, HNSW, IVF-PQ, DiskANN Recall@10, QPS & selectivity' },
   { key: 'arena', title: 'AI Reliability Arena & Pareto Frontier', subtitle: '9 security/reliability probes across 5 profiles' },
 ];
 
@@ -34,11 +37,16 @@ export function CommandSearch({ bundle, onNavigate }: CommandSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const index = useMemo<SearchEntry[]>(() => {
+    const ccSummary = bundle.command_center?.payload?.summary;
+    const receiptsVerified = ccSummary?.receipts_verified ?? 22;
+    const receiptsTotal = ccSummary?.receipts_total ?? 22;
+    const layersTotal = ccSummary?.layers_total ?? 5;
+    const simCount = Object.keys(bundle.simulators ?? {}).length || SIMULATOR_LABELS.length;
     const entries: SearchEntry[] = [
-      { id: 'view-atlas', group: 'Views', title: 'North Star Evidence Atlas', subtitle: '18/18 verified cryptographic receipts across 5 layers', route: 'atlas', keywords: 'home atlas receipts merkle command center' },
+      { id: 'view-atlas', group: 'Views', title: 'North Star Evidence Atlas', subtitle: `${receiptsVerified}/${receiptsTotal} verified cryptographic receipts across ${layersTotal} layers`, route: 'atlas', keywords: 'home atlas receipts merkle command center' },
       { id: 'view-course', group: 'Views', title: 'Sense-to-Silicon Course Reader', subtitle: '10 interactive chapters + 5 live toys + lab drawer', route: 'course', keywords: 'chapters book course cnunit toys reading' },
       { id: 'view-flow', group: 'Views', title: 'Control Plane & Multi-Agent Flow', subtitle: '6-hop control plane, 10 chaos scenarios, 5 agent DAGs', route: 'flow', keywords: 'control plane chaos gameday dag flow graph' },
-      { id: 'view-labs', group: 'Views', title: 'Systems Lab Bench (8 Simulators)', subtitle: 'Roofline, Cluster 3D, Post-Train, RAG, Voice, Memory, FinOps, Arena', route: 'labs', keywords: 'simulators charts roofline cluster rag voice memory finops arena' },
+      { id: 'view-labs', group: 'Views', title: `Systems Lab Bench (${simCount} Simulators)`, subtitle: 'Roofline, Cluster 3D, Post-Train, RAG, Voice, Memory, FinOps, Data Curation, Edge Quant, Vector ANN, Arena', route: 'labs', keywords: 'simulators charts roofline cluster rag voice memory finops data curation edge quant ann index arena' },
       { id: 'view-portfolio', group: 'Views', title: 'Portfolio Bento Gallery', subtitle: '50 packages & 9 flagship products with benchmark sparklines', route: 'portfolio', keywords: 'packages products bento benchmarks sandbox' },
       { id: 'view-warroom', group: 'Views', title: 'P1 War-Room & Staff Certification', subtitle: '8 SEV-1/SEV-2 incident drills & 12-challenge practical exam', route: 'war-room', keywords: 'war room incidents p1 certification exam grading' },
       { id: 'view-proof', group: 'Views', title: 'Career OS, Compliance & Skill Passport', subtitle: 'JD Gap Engine, 5 briefings, 16 controls, SHA-256 passport', route: 'proof', keywords: 'career jd briefings compliance nist owasp eu ai act passport' },

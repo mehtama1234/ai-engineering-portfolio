@@ -39,6 +39,8 @@ FLAGSHIP_PAGES: tuple[tuple[str, str], ...] = (
     ("command-center", "command-center.html"),
     ("control-plane", "control-plane.html"),
     ("roofline", "roofline.html"),
+    ("studio", "studio/index.html"),
+    ("s2s", "s2s/index.html"),
 )
 
 CONTAINER_SAFE_CHROMIUM_ARGS: tuple[str, ...] = (
@@ -145,12 +147,14 @@ def _capture_single_attempt(
             else None,
         )
 
-        page.goto(url, wait_until="load", timeout=30_000)
+        page.goto(url, wait_until="networkidle", timeout=30_000)
         page.evaluate(
             "(t) => document.documentElement.setAttribute('data-theme', t)",
             theme,
         )
-        page.wait_for_timeout(150)
+        if page_name == "studio/index.html":
+            page.wait_for_selector("#root h1, #root h2", timeout=15_000)
+        page.wait_for_timeout(200)
         page.screenshot(path=str(out_png), full_page=full_page)
 
         if console_errs:

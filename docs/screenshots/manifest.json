@@ -14,8 +14,8 @@
       "filename": "index.png",
       "width": 1280,
       "height": 800,
-      "bytes": 116405,
-      "sha256": "8070d2e4e2260ec363158ba693f5a9647b54077ccded362169da34f1a5d51d58",
+      "bytes": 116986,
+      "sha256": "038f623caa130eab328847d243a698cee67af983678f7b38d0e46939c92c9d8d",
       "console_errors": 0,
       "external_requests": 0,
       "http_errors": 0
@@ -26,8 +26,8 @@
       "filename": "command-center.png",
       "width": 1280,
       "height": 800,
-      "bytes": 140423,
-      "sha256": "f8b6281f8070e9bc52d61c13f0834fd75d53948b5455ee317a58625e8255642f",
+      "bytes": 133138,
+      "sha256": "16ee146763338bff06bbebe34f84d5ba508b0feb44d69414d892dd97d2ca8bb5",
       "console_errors": 0,
       "external_requests": 0,
       "http_errors": 0
@@ -38,8 +38,8 @@
       "filename": "control-plane.png",
       "width": 1280,
       "height": 800,
-      "bytes": 125106,
-      "sha256": "61a77bfd0f6a1bc6de6936ca16b9afb8e46c0370d0f0d21e29aa545233e92d29",
+      "bytes": 119533,
+      "sha256": "7de64e4170a69a839e19aa12db8ebf25fa236716eeaa632ff9e630d1f6fe81fd",
       "console_errors": 0,
       "external_requests": 0,
       "http_errors": 0
@@ -50,12 +50,36 @@
       "filename": "roofline.png",
       "width": 1280,
       "height": 800,
-      "bytes": 127624,
-      "sha256": "ce3258b4a942892a3f2fab5e78590aa93586f2d0abc61cfd8001bd24867aa335",
+      "bytes": 124237,
+      "sha256": "aa8f3243bc3850f2f681473dda85ffa7f0301c771264ec26abb51ce020a413d1",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    },
+    {
+      "slug": "studio",
+      "page": "studio/index.html",
+      "filename": "studio.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 134902,
+      "sha256": "11b8daecbcbd014ce07c325eba1a86fd79875db4668cf7d8031315f920e7a2ab",
+      "console_errors": 0,
+      "external_requests": 0,
+      "http_errors": 0
+    },
+    {
+      "slug": "s2s",
+      "page": "s2s/index.html",
+      "filename": "s2s.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 186830,
+      "sha256": "8b5c8d2016dafcec823f4f19d0b3df4f7382f3ad499863386bfb1c99ab55fc6b",
       "console_errors": 0,
       "external_requests": 0,
       "http_errors": 0
     }
   ],
-  "manifest_sha256": "3f68c217bf41f8b5eae7ecc9d0b453962ec7a2b80ef3a54a36ed842a4b60e141"
+  "manifest_sha256": "d00a38c0daa7c1a19432eda13d8706ccbcecd1e1f884f4d582b4fb5f88efec28"
 }

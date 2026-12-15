@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Banner,
   Card,
@@ -53,7 +53,10 @@ type LabTabId =
   | 'voice'
   | 'memory'
   | 'finops'
-  | 'arena';
+  | 'arena'
+  | 'data_curation'
+  | 'edge_quant'
+  | 'ann_index';
 
 const VALID_TABS: readonly LabTabId[] = [
   'roofline',
@@ -64,6 +67,9 @@ const VALID_TABS: readonly LabTabId[] = [
   'memory',
   'finops',
   'arena',
+  'data_curation',
+  'edge_quant',
+  'ann_index',
 ];
 
 const SELECT_STYLE: React.CSSProperties = {
@@ -120,6 +126,14 @@ export function SystemsLabBenchView({
     ? (routeParams.tab as LabTabId)
     : 'roofline';
   const [activeTab, setActiveTab] = useState<LabTabId>(initialTab);
+  const lastRouteTabRef = useRef<string | undefined>(routeParams.tab);
+  useEffect(() => {
+    const incoming = routeParams.tab;
+    if (incoming && incoming !== lastRouteTabRef.current && VALID_TABS.includes(incoming as LabTabId)) {
+      setActiveTab(incoming as LabTabId);
+    }
+    lastRouteTabRef.current = incoming;
+  }, [routeParams.tab]);
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
   const [liveSyncSource, setLiveSyncSource] = useState<'static' | 'live'>('static');
   const [liveSyncBusy, setLiveSyncBusy] = useState<boolean>(false);
@@ -242,6 +256,92 @@ export function SystemsLabBenchView({
   );
   const [arenaParetoOnly, setArenaParetoOnly] = useState<boolean>(false);
 
+  /* ========== 9. Data Curation & Synthetic Collapse State ========== */
+  const dcCatalogs = (sims.data_curation?.catalogs ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
+  const dcCorpora = dcCatalogs.corpora ?? {};
+  const dcDedupMethods = dcCatalogs.dedup_methods ?? {};
+  const dcPairs = dcCatalogs.distillation_pairs ?? {};
+  const [dcCorpus, setDcCorpus] = useState<string>(
+    routeParams.corpus && dcCorpora[routeParams.corpus] ? routeParams.corpus : 'web_crawl_common',
+  );
+  const [dcDedup, setDcDedup] = useState<string>(
+    routeParams.dedup && dcDedupMethods[routeParams.dedup] ? routeParams.dedup : 'minhash_lsh',
+  );
+  const [dcPair, setDcPair] = useState<string>(
+    routeParams.pair && dcPairs[routeParams.pair] ? routeParams.pair : 'teacher_70b_to_8b',
+  );
+  const [dcRawT, setDcRawT] = useState<number>(clampRange(Number(routeParams.raw_t ?? 10), 0.5, 50));
+  const [dcJaccard, setDcJaccard] = useState<number>(clampRange(Number(routeParams.jacc ?? 0.8), 0.5, 0.98));
+  const [dcToxStrict, setDcToxStrict] = useState<number>(clampRange(Number(routeParams.tox ?? 0.65), 0, 1));
+  const [dcPiiStrict, setDcPiiStrict] = useState<number>(clampRange(Number(routeParams.pii ?? 0.8), 0, 1));
+  const [dcSynPct, setDcSynPct] = useState<number>(clampRange(Number(routeParams.syn ?? 30), 0, 100));
+  const [dcTemp, setDcTemp] = useState<number>(clampRange(Number(routeParams.temp ?? 1.6), 0.5, 3.0));
+  const [dcBudgetB, setDcBudgetB] = useState<number>(clampRange(Number(routeParams.budget_b ?? 500), 50, 4000));
+  const [dcGens, setDcGens] = useState<number>(clampRange(Number(routeParams.gens ?? 8), 2, 8));
+  const [dcLiveOverride, setDcLiveOverride] = useState<Record<string, unknown> | null>(null);
+
+  /* ========== 10. On-Device Quantization & Edge NPU State ========== */
+  const eqCatalogs = (sims.edge_quant?.catalogs ?? {}) as Record<string, unknown>;
+  const eqModels = (eqCatalogs.models ?? {}) as Record<string, Record<string, unknown>>;
+  const eqDevices = (eqCatalogs.devices ?? {}) as Record<string, Record<string, unknown>>;
+  const eqFormats = (eqCatalogs.quant_formats ?? {}) as Record<string, Record<string, unknown>>;
+  const eqKvMap = (eqCatalogs.kv_precisions ?? {}) as Record<string, Record<string, unknown>>;
+  const eqQuantOrder = (Array.isArray(eqCatalogs.quant_order)
+    ? eqCatalogs.quant_order
+    : ['fp16', 'int8_q8_0', 'gguf_q4_k_m', 'awq_int4', 'gptq_int4', 'q2_k']) as string[];
+  const eqDeviceOrder = (Array.isArray(eqCatalogs.device_order)
+    ? eqCatalogs.device_order
+    : ['apple_m4_max', 'snapdragon_x_elite', 'jetson_orin_nano', 'iphone_16_pro', 'rpi5_ai_hat']) as string[];
+  const [eqModel, setEqModel] = useState<string>(
+    routeParams.eq_model && eqModels[routeParams.eq_model] ? routeParams.eq_model : '8b',
+  );
+  const [eqDevice, setEqDevice] = useState<string>(
+    routeParams.eq_dev && eqDevices[routeParams.eq_dev] ? routeParams.eq_dev : 'snapdragon_x_elite',
+  );
+  const [eqQuant, setEqQuant] = useState<string>(
+    routeParams.eq_q && eqFormats[routeParams.eq_q] ? routeParams.eq_q : 'gguf_q4_k_m',
+  );
+  const [eqKv, setEqKv] = useState<string>(
+    routeParams.eq_kv && eqKvMap[routeParams.eq_kv] ? routeParams.eq_kv : 'fp16',
+  );
+  const [eqCtx, setEqCtx] = useState<number>(clampRange(Number(routeParams.eq_ctx ?? 4096), 512, 32768));
+  const [eqBatch, setEqBatch] = useState<number>(clampRange(Number(routeParams.eq_batch ?? 1), 1, 8));
+  const [eqCalibQ, setEqCalibQ] = useState<number>(clampRange(Number(routeParams.eq_calib ?? 0.9), 0.2, 1.0));
+  const [eqAmbTemp, setEqAmbTemp] = useState<number>(clampRange(Number(routeParams.eq_temp ?? 25), 10, 55));
+  const [eqLiveOverride, setEqLiveOverride] = useState<Record<string, unknown> | null>(null);
+
+  /* ========== 11. Vector DB & ANN Index Internals State ========== */
+  const annCatalogs = (sims.ann_index?.catalogs ?? {}) as Record<string, unknown>;
+  const annFamilies = (annCatalogs.index_families ?? {}) as Record<string, Record<string, unknown>>;
+  const annFilterModes = (annCatalogs.filter_modes ?? {}) as Record<string, Record<string, unknown>>;
+  const annSelectivitySweep = (Array.isArray(annCatalogs.selectivity_sweep_pct)
+    ? annCatalogs.selectivity_sweep_pct.map((x) => safeNum(x, 10))
+    : [1, 2, 5, 10, 20, 35, 50, 75, 100]) as number[];
+  const annValidPq = (Array.isArray(annCatalogs.valid_subquantizers)
+    ? annCatalogs.valid_subquantizers.map((x) => safeNum(x, 96))
+    : [8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384]) as number[];
+  const [annFamily, setAnnFamily] = useState<'flat' | 'hnsw' | 'ivf_pq' | 'diskann'>(
+    (['flat', 'hnsw', 'ivf_pq', 'diskann'].includes(routeParams.ann_fam ?? '')
+      ? routeParams.ann_fam
+      : 'hnsw') as 'flat' | 'hnsw' | 'ivf_pq' | 'diskann',
+  );
+  const [annFilterMode, setAnnFilterMode] = useState<'pre_filter' | 'post_filter'>(
+    routeParams.ann_fm === 'post_filter' ? 'post_filter' : 'pre_filter',
+  );
+  const [annNumM, setAnnNumM] = useState<number>(clampRange(Number(routeParams.ann_m ?? 10), 1, 100));
+  const [annSelPct, setAnnSelPct] = useState<number>(clampRange(Number(routeParams.ann_sel ?? 10), 1, 100));
+  const [annHnswM, setAnnHnswM] = useState<number>(clampRange(Number(routeParams.ann_hm ?? 32), 8, 64));
+  const [annEfSearch, setAnnEfSearch] = useState<number>(clampRange(Number(routeParams.ann_ef ?? 128), 16, 512));
+  const [annIvfNlist, setAnnIvfNlist] = useState<number>(clampRange(Number(routeParams.ann_nl ?? 4096), 256, 65536));
+  const [annIvfNprobe, setAnnIvfNprobe] = useState<number>(clampRange(Number(routeParams.ann_np ?? 64), 1, 1024));
+  const [annPqM, setAnnPqM] = useState<number>(
+    annValidPq.includes(Number(routeParams.ann_pq ?? 96)) ? Number(routeParams.ann_pq ?? 96) : 96,
+  );
+  const [annVamanaR, setAnnVamanaR] = useState<number>(clampRange(Number(routeParams.ann_vr ?? 64), 32, 128));
+  const [annBeamW, setAnnBeamW] = useState<number>(clampRange(Number(routeParams.ann_bw ?? 64), 16, 256));
+  const [annTopK] = useState<number>(10);
+  const [annLiveOverride, setAnnLiveOverride] = useState<Record<string, unknown> | null>(null);
+
   /* Sync URL hash params when tab or primary parameters change */
   const currentShareParams = useMemo((): Record<string, string> => {
     switch (activeTab) {
@@ -261,6 +361,12 @@ export function SystemsLabBenchView({
         return { tab: 'finops', workload: finWorkload, grid: finGrid, qps: String(finQps), cache: String(finCachePct) };
       case 'arena':
         return { tab: 'arena' };
+      case 'data_curation':
+        return { tab: 'data_curation', corpus: dcCorpus, dedup: dcDedup, pair: dcPair, syn: String(dcSynPct), jacc: String(dcJaccard), gens: String(dcGens) };
+      case 'edge_quant':
+        return { tab: 'edge_quant', eq_model: eqModel, eq_dev: eqDevice, eq_q: eqQuant, eq_ctx: String(eqCtx), eq_kv: eqKv };
+      case 'ann_index':
+        return { tab: 'ann_index', ann_fam: annFamily, ann_m: String(annNumM), ann_fm: annFilterMode, ann_sel: String(annSelPct), ann_ef: String(annEfSearch) };
     }
   }, [
     activeTab, rfAcc, rfModel, rfQuant, rfBatch, rfCtx, rfTp,
@@ -270,6 +376,9 @@ export function SystemsLabBenchView({
     voiceProfile,
     memArch, memTurns, memMaxCtx,
     finWorkload, finGrid, finQps, finCachePct,
+    dcCorpus, dcDedup, dcPair, dcSynPct, dcJaccard, dcGens,
+    eqModel, eqDevice, eqQuant, eqCtx, eqKv,
+    annFamily, annNumM, annFilterMode, annSelPct, annEfSearch,
   ]);
 
   useEffect(() => {
@@ -431,6 +540,76 @@ export function SystemsLabBenchView({
         );
         setLiveSyncSource(res.source);
         if (res.source === 'live' && res.data) setFinLiveOverride(res.data);
+      } else if (activeTab === 'data_curation') {
+        const res = await callApiOrFallback<Record<string, unknown> | null>(
+          '/api/data-curation/simulate',
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              corpus: dcCorpus,
+              dedup_method: dcDedup,
+              distillation_pair: dcPair,
+              raw_tokens_t: dcRawT,
+              jaccard_threshold: dcJaccard,
+              toxicity_strictness: dcToxStrict,
+              pii_strictness: dcPiiStrict,
+              synthetic_ratio_pct: dcSynPct,
+              distillation_temp: dcTemp,
+              student_token_budget_b: dcBudgetB,
+              generations: dcGens,
+            }),
+          },
+          () => null,
+          runtimeMode,
+        );
+        setLiveSyncSource(res.source);
+        if (res.source === 'live' && res.data) setDcLiveOverride(res.data);
+      } else if (activeTab === 'edge_quant') {
+        const res = await callApiOrFallback<Record<string, unknown> | null>(
+          '/api/edge-quant/simulate',
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              model: eqModel,
+              device: eqDevice,
+              quant_format: eqQuant,
+              context_length: eqCtx,
+              kv_precision: eqKv,
+              batch_size: eqBatch,
+              calibration_quality: eqCalibQ,
+              ambient_temp_c: eqAmbTemp,
+            }),
+          },
+          () => null,
+          runtimeMode,
+        );
+        setLiveSyncSource(res.source);
+        if (res.source === 'live' && res.data) setEqLiveOverride(res.data);
+      } else if (activeTab === 'ann_index') {
+        const res = await callApiOrFallback<Record<string, unknown> | null>(
+          '/api/ann-index/simulate',
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              index_family: annFamily,
+              num_vectors_m: annNumM,
+              hnsw_m: annHnswM,
+              ef_search: annEfSearch,
+              ivf_nlist: annIvfNlist,
+              ivf_nprobe: Math.min(annIvfNprobe, annIvfNlist),
+              pq_subquantizers: annPqM,
+              vamana_r: annVamanaR,
+              diskann_beam_width: annBeamW,
+              filter_mode: annFilterMode,
+              filter_selectivity_pct: annSelPct,
+              top_k: annTopK,
+            }),
+          },
+          () => null,
+          runtimeMode,
+        );
+        setLiveSyncSource(res.source);
+        if (res.source === 'live' && res.data) setAnnLiveOverride(res.data);
       }
     } finally {
       setLiveSyncBusy(false);
@@ -1027,6 +1206,544 @@ export function SystemsLabBenchView({
     const sB = scoreEntry(arenaB);
     return arenaA === arenaB ? [sA] : [sA, sB];
   }, [arenaEntries, arenaA, arenaB]);
+
+  /* ========== 9. Data Curation & Synthetic Collapse Physics ========== */
+  const dcResult = useMemo(() => {
+    const corpus = dcCorpora[dcCorpus] ?? dcCorpora.web_crawl_common ?? {};
+    const method = dcDedupMethods[dcDedup] ?? dcDedupMethods.minhash_lsh ?? {};
+    const pair = dcPairs[dcPair] ?? dcPairs.teacher_70b_to_8b ?? {};
+
+    const exactDupRate = safeNum(corpus.exact_dup_rate, 0.24);
+    const nearDupRate = safeNum(corpus.near_dup_rate, 0.22);
+    const toxicRate = safeNum(corpus.toxic_rate, 0.042);
+    const piiRate = safeNum(corpus.pii_rate, 0.019);
+    const baseQuality = safeNum(corpus.base_quality, 0.56);
+    const basePpl = safeNum(corpus.base_perplexity, 16.4);
+
+    const exactCap = safeNum(method.exact_capture, 0.99);
+    const nearDupCap = safeNum(method.near_dup_capture, 0.88);
+    const fpLoss = safeNum(method.false_positive_loss, 0.014);
+    const infoLift = safeNum(method.info_density_lift, 0.22);
+
+    const baseStu = safeNum(pair.base_student_score, 58.0);
+    const capCeil = safeNum(pair.capacity_ceiling, 78.5);
+    const teacherScore = safeNum(pair.teacher_score, 84.5);
+    const scaleAlpha = safeNum(pair.scaling_alpha, 0.34);
+
+    const aggr = clampRange((1 - dcJaccard) / 0.50, 0.04, 1.0);
+    const exactRem = exactDupRate * exactCap;
+    const nearCap = nearDupCap * (0.45 + 0.55 * aggr);
+    const nearRem = (1 - exactRem) * nearDupRate * nearCap;
+    const dedupFp = (1 - exactRem - nearRem) * fpLoss * Math.pow(aggr, 1.4);
+    const afterDedupFrac = clampRange(1 - exactRem - nearRem - dedupFp, 0.15, 0.98);
+    const afterDedupT = dcRawT * afterDedupFrac;
+    const uniqueInfoDensity = clampRange(
+      baseQuality * 100 + (exactRem + nearRem) * 32 + infoLift * 22 - dedupFp * 65,
+      20,
+      99,
+    );
+
+    const toxRecall = 1 - Math.exp(-3.4 * dcToxStrict);
+    const toxRem = toxicRate * toxRecall;
+    const toxFp = 0.065 * Math.pow(dcToxStrict, 2.2);
+    const resToxPct = toxicRate * (1 - toxRecall) * 100;
+
+    const piiRecall = 1 - Math.exp(-3.8 * dcPiiStrict);
+    const piiRem = piiRate * piiRecall;
+    const piiFp = 0.035 * Math.pow(dcPiiStrict, 2.0);
+    const resPiiPct = piiRate * (1 - piiRecall) * 100;
+
+    const filterRetFrac = clampRange(1 - toxRem - toxFp - piiRem - piiFp, 0.35, 1.0);
+    const cleanRealT = afterDedupT * filterRetFrac;
+    const cleanYieldPct = dcRawT > 0 ? (cleanRealT / dcRawT) * 100 : 0;
+
+    const synFrac = dcSynPct / 100;
+    const tempQ = Math.exp(-0.5 * Math.pow((dcTemp - 1.6) / 0.95, 2));
+    const cleanQ = clampRange((uniqueInfoDensity / 100) * (1 - (resToxPct / 100) * 0.6), 0.35, 1.0);
+    const distillBoost = (1 - Math.exp(-3.2 * synFrac)) * tempQ;
+    const divPen = Math.pow(Math.max(0, synFrac - 0.50), 1.8) * 14.0;
+    const bScale =
+      (1 - Math.exp(-scaleAlpha * (dcBudgetB / 100))) /
+      Math.max(1e-6, 1 - Math.exp(-scaleAlpha * 5.0));
+    const studentScore = clampRange(
+      baseStu + (capCeil - baseStu) * (0.42 * cleanQ + 0.58 * distillBoost) * clampRange(bScale, 0.45, 1.18) - divPen,
+      35,
+      capCeil,
+    );
+    const teacherRetentionPct = teacherScore > 0 ? (studentScore / teacherScore) * 100 : 0;
+
+    const qualityLift = (uniqueInfoDensity - baseQuality * 100) / 45.0;
+    const basePplCurated = basePpl * clampRange(1 - 0.08 * qualityLift, 0.86, 1.05);
+    const pureRate = (0.28 + 0.14 * (1 - tempQ)) * (1 - 0.18 * (uniqueInfoDensity / 100));
+
+    const loopPpl = (sf: number, step: number) =>
+      step === 0
+        ? basePplCurated
+        : basePplCurated * Math.exp(0.004 * step + Math.pow(sf, 1.65) * pureRate * 0.92 * Math.pow(step, 1.18));
+    const loopTailVar = (sf: number, step: number) =>
+      step === 0 ? 100 : 100 * Math.exp(-(0.003 + Math.pow(sf, 1.65) * pureRate * 1.15) * step);
+
+    const curve = Array.from({ length: dcGens }, (_, idx) => ({
+      label: `G${idx + 1}`,
+      realPpl: round2(loopPpl(0, idx)),
+      mixedPpl: round2(loopPpl(synFrac, idx)),
+      purePpl: round2(loopPpl(1, idx)),
+      mixedTailVar: round1(loopTailVar(synFrac, idx)),
+    }));
+
+    const finalPt = curve[curve.length - 1] ?? {
+      realPpl: round2(basePplCurated),
+      mixedPpl: round2(basePplCurated),
+      purePpl: round2(basePplCurated),
+      mixedTailVar: 100,
+    };
+    const mixedRatio = basePplCurated > 0 ? finalPt.mixedPpl / basePplCurated : 1;
+    const verdict =
+      mixedRatio <= 1.45 && resToxPct <= 1.2 && resPiiPct <= 1.0
+        ? 'Stable Curated Mix'
+        : mixedRatio <= 2.2
+          ? 'Moderate Tail Drift'
+          : 'Model Collapse Risk';
+
+    const curatedMixT = cleanRealT + (dcBudgetB / 1000) * synFrac;
+    const funnel = [
+      { label: 'Raw Corpus', tokensT: round2(dcRawT), pct: 100 },
+      { label: 'After Dedup', tokensT: round2(afterDedupT), pct: round1((afterDedupT / Math.max(0.01, dcRawT)) * 100) },
+      { label: 'Tox & PII Clean', tokensT: round2(cleanRealT), pct: round1(cleanYieldPct) },
+      { label: 'Curated Mix', tokensT: round2(curatedMixT), pct: round1((curatedMixT / Math.max(0.01, dcRawT)) * 100) },
+      { label: 'Student Budget', tokensT: round2(dcBudgetB / 1000), pct: round1(((dcBudgetB / 1000) / Math.max(0.01, dcRawT)) * 100) },
+    ];
+
+    if (dcLiveOverride && typeof dcLiveOverride.collapse_summary === 'object') {
+      const cs = dcLiveOverride.collapse_summary as Record<string, unknown>;
+      const dd = (dcLiveOverride.dedup ?? {}) as Record<string, unknown>;
+      const fl = (dcLiveOverride.filtering ?? {}) as Record<string, unknown>;
+      const ds = (dcLiveOverride.distillation ?? {}) as Record<string, unknown>;
+      return {
+        cleanYieldPct: round1(safeNum(fl.overall_clean_yield_pct, cleanYieldPct)),
+        uniqueInfoDensity: round1(safeNum(dd.unique_info_density, uniqueInfoDensity)),
+        resToxPct: round2(safeNum(fl.residual_toxicity_pct, resToxPct)),
+        resPiiPct: round2(safeNum(fl.residual_pii_pct, resPiiPct)),
+        studentScore: round1(safeNum(ds.student_score, studentScore)),
+        teacherRetentionPct: round1(safeNum(ds.teacher_retention_pct, teacherRetentionPct)),
+        mixedRatio: round2(safeNum(cs.mixed_collapse_ratio, mixedRatio)),
+        finalMixedTailVar: round1(safeNum(cs.final_mixed_tail_var_pct, finalPt.mixedTailVar)),
+        verdict: String(cs.verdict_label ?? verdict),
+        curve,
+        funnel,
+      };
+    }
+
+    return {
+      cleanYieldPct: round1(cleanYieldPct),
+      uniqueInfoDensity: round1(uniqueInfoDensity),
+      resToxPct: round2(resToxPct),
+      resPiiPct: round2(resPiiPct),
+      studentScore: round1(studentScore),
+      teacherRetentionPct: round1(teacherRetentionPct),
+      mixedRatio: round2(mixedRatio),
+      finalMixedTailVar: round1(finalPt.mixedTailVar),
+      verdict,
+      curve,
+      funnel,
+    };
+  }, [
+    dcCorpora, dcDedupMethods, dcPairs, dcCorpus, dcDedup, dcPair,
+    dcRawT, dcJaccard, dcToxStrict, dcPiiStrict, dcSynPct, dcTemp, dcBudgetB, dcGens,
+    dcLiveOverride,
+  ]);
+
+  /* ========== 10. On-Device Quantization & Edge NPU Physics ========== */
+  interface EdgeFormatRow {
+    quant_id: string;
+    quant_short: string;
+    total_ram_gb: number;
+    usable_ram_gb: number;
+    ppl_delta: number;
+    decode_tps: number;
+    thermal_watts: number;
+    battery_hours: number | null;
+    oom: boolean;
+    thermal_throttled: boolean;
+    verdict: string;
+  }
+
+  const eqResult = useMemo(() => {
+    const mod = eqModels[eqModel] ?? eqModels['8b'] ?? {};
+    const dev = eqDevices[eqDevice] ?? eqDevices.snapdragon_x_elite ?? {};
+    const kv = eqKvMap[eqKv] ?? eqKvMap.fp16 ?? {};
+
+    const evalFormat = (qId: string): EdgeFormatRow => {
+      const q = eqFormats[qId] ?? eqFormats.gguf_q4_k_m ?? {};
+      const paramsB = safeNum(mod.params_b, 8.03);
+      const numLayers = safeNum(mod.num_layers, 32);
+      const numKvHeads = safeNum(mod.num_kv_heads, 8);
+      const headDim = safeNum(mod.head_dim, 128);
+      const qSensMult = safeNum(mod.quant_sensitivity_mult, 1.0);
+
+      const usableRamGb = safeNum(dev.usable_ram_gb, 12.0);
+      const memBw = safeNum(dev.mem_bw_gb_s, 135.0);
+      const npuTops = safeNum(dev.npu_tops, 45.0);
+      const tdpW = safeNum(dev.thermal_tdp_w, 28.0);
+      const idleW = safeNum(dev.idle_power_w, 5.0);
+      const activeScaleW = safeNum(dev.active_power_scale_w, 19.0);
+      const battWh = safeNum(dev.battery_wh, 70.0);
+      const powerProf = String(dev.power_profile ?? 'battery');
+      const rtOverGb = safeNum(dev.runtime_overhead_gb, 0.7);
+
+      const bitsW = safeNum(q.bits_per_weight, 4.5);
+      const scaleBits = safeNum(q.scale_overhead_bits, 0.35);
+      const dequantOver = safeNum(q.dequant_overhead_frac, 0.09);
+      const npuEff = safeNum(q.npu_efficiency_factor, 0.86);
+      const calibSens = safeNum(q.calibration_sensitivity, 0.35);
+      const basePplD = safeNum(q.base_ppl_delta, 0.11);
+
+      const kvBytes = safeNum(kv.bytes_per_elem, 2.0);
+      const kvPplPen = safeNum(kv.ppl_penalty, 0.0);
+
+      const effBits = bitsW + scaleBits;
+      const weightsGb = (paramsB * effBits) / 8.0;
+      const kvGb = (2 * numLayers * numKvHeads * headDim * eqCtx * eqBatch * kvBytes) / 1e9;
+      const runtimeGb = rtOverGb + 0.03 * paramsB * eqBatch;
+      const totalRamGb = weightsGb + kvGb + runtimeGb;
+      const oom = totalRamGb > usableRamGb;
+
+      const calibPen = calibSens * (1 - eqCalibQ) * 1.25;
+      const pplDelta = (basePplD + calibPen) * qSensMult + kvPplPen;
+
+      const bytesPerTokGb = weightsGb + kvGb * 0.50;
+      const effBw = (memBw * npuEff) / (1 + dequantOver);
+      const bwTps = bytesPerTokGb > 0 ? (effBw / bytesPerTokGb) * Math.pow(eqBatch, 0.85) : 0;
+      const precMult = bitsW >= 16 ? 0.42 : 0.72;
+      const effTops = npuTops * precMult * npuEff;
+      const compTps =
+        ((effTops * 1000) / Math.max(1e-6, 2 * paramsB * (1 + dequantOver))) * Math.pow(eqBatch, 0.90);
+      const ambDerate = Math.max(0.70, 1 - Math.max(0, eqAmbTemp - 25) * 0.012);
+      const rawTps = Math.min(bwTps, compTps) * ambDerate;
+      const decodeTps = oom ? 0 : rawTps;
+
+      const bwUtil = Math.min(1, (rawTps * bytesPerTokGb) / Math.max(1e-6, memBw));
+      const compUtil = Math.min(1, (rawTps * 2 * paramsB) / Math.max(1e-6, npuTops * 1000));
+      const loadFactor = Math.min(1, 0.25 + 0.55 * bwUtil + 0.35 * compUtil + 0.08 * dequantOver);
+      const thermalW = idleW + activeScaleW * loadFactor * (1 + Math.max(0, eqAmbTemp - 25) * 0.015);
+      const effTdpW = tdpW * Math.max(0.40, (85 - eqAmbTemp) / 60);
+      const thermalThrottled = thermalW > effTdpW;
+      const batteryHrs = powerProf === 'battery' && battWh > 0 ? battWh / Math.max(0.1, thermalW) : null;
+
+      const verdict = oom
+        ? 'FAIL_OOM'
+        : thermalThrottled
+          ? 'WARN_THERMAL'
+          : pplDelta > 0.75
+            ? 'WARN_QUALITY'
+            : 'PASS';
+
+      return {
+        quant_id: qId,
+        quant_short: String(q.short_label ?? q.name ?? qId),
+        total_ram_gb: round2(totalRamGb),
+        usable_ram_gb: round1(usableRamGb),
+        ppl_delta: round2(pplDelta),
+        decode_tps: round1(decodeTps),
+        thermal_watts: round1(thermalW),
+        battery_hours: batteryHrs !== null ? round2(batteryHrs) : null,
+        oom,
+        thermal_throttled: thermalThrottled,
+        verdict,
+      };
+    };
+
+    const rows = eqQuantOrder.map(evalFormat);
+    const active = rows.find((r) => r.quant_id === eqQuant) ?? rows[0];
+
+    if (eqLiveOverride && typeof eqLiveOverride.memory === 'object' && typeof eqLiveOverride.performance === 'object') {
+      const m = eqLiveOverride.memory as Record<string, unknown>;
+      const p = eqLiveOverride.performance as Record<string, unknown>;
+      const q = (eqLiveOverride.quality ?? {}) as Record<string, unknown>;
+      const t = (eqLiveOverride.thermals_power ?? {}) as Record<string, unknown>;
+      const v = (eqLiveOverride.verdict ?? {}) as Record<string, unknown>;
+      return {
+        active: {
+          ...active,
+          total_ram_gb: round2(safeNum(m.total_ram_gb, active.total_ram_gb)),
+          usable_ram_gb: round1(safeNum(m.usable_ram_gb, active.usable_ram_gb)),
+          oom: Boolean(m.oom ?? active.oom),
+          ppl_delta: round2(safeNum(q.ppl_delta, active.ppl_delta)),
+          decode_tps: round1(safeNum(p.decode_tps, active.decode_tps)),
+          thermal_watts: round1(safeNum(t.thermal_watts, active.thermal_watts)),
+          thermal_throttled: Boolean(t.thermal_throttled ?? active.thermal_throttled),
+          battery_hours: t.battery_hours != null ? round2(safeNum(t.battery_hours, 0)) : active.battery_hours,
+          verdict: String(v.code ?? active.verdict),
+        },
+        rows,
+        deviceName: String(dev.name ?? eqDevice),
+      };
+    }
+
+    return {
+      active,
+      rows,
+      deviceName: String(dev.name ?? eqDevice),
+    };
+  }, [eqModels, eqDevices, eqFormats, eqKvMap, eqQuantOrder, eqModel, eqDevice, eqQuant, eqKv, eqCtx, eqBatch, eqCalibQ, eqAmbTemp, eqLiveOverride]);
+
+  const eqColumns: TableColumn<EdgeFormatRow>[] = [
+    { key: 'quant_short', header: 'Format', primary: true },
+    {
+      key: 'total_ram_gb',
+      header: 'RAM Used / Limit',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.total_ram_gb,
+      render: (r) => `${r.total_ram_gb} / ${r.usable_ram_gb} GB`,
+    },
+    {
+      key: 'ppl_delta',
+      header: 'PPL Delta',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.ppl_delta,
+      render: (r) => `+${r.ppl_delta.toFixed(2)}`,
+    },
+    {
+      key: 'decode_tps',
+      header: 'Decode tok/s',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.decode_tps,
+      render: (r) => (r.oom ? 'OOM' : `${r.decode_tps} tok/s`),
+    },
+    {
+      key: 'thermal_watts',
+      header: 'Power',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.thermal_watts,
+      render: (r) => `${r.thermal_watts} W`,
+    },
+    {
+      key: 'battery_hours',
+      header: 'Battery',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.battery_hours ?? 0,
+      render: (r) => (r.battery_hours !== null ? `${r.battery_hours} hr` : 'Wall AC'),
+    },
+    {
+      key: 'verdict',
+      header: 'Verdict',
+      tone: 'label',
+    },
+  ];
+
+  /* ========== 11. Vector DB & ANN Index Internals Physics ========== */
+  interface AnnFamilyRow {
+    id: string;
+    label: string;
+    recall_pct: number;
+    qps: number;
+    p95_ms: number;
+    ram_gb: number;
+    ssd_gb: number;
+    build_min: number;
+  }
+
+  const annResult = useMemo(() => {
+    const computeFamily = (
+      fam: 'flat' | 'hnsw' | 'ivf_pq' | 'diskann',
+      fMode: 'pre_filter' | 'post_filter',
+      selPctVal: number,
+    ): AnnFamilyRow => {
+      const nVecs = annNumM * 1e6;
+      const rawGb = (nVecs * 6144) / 1e9;
+      const scaleLog = Math.log10(annNumM + 1);
+      const log2N = Math.log2(Math.max(2, nVecs));
+      const sel = clampRange(selPctVal / 100, 0.01, 1.0);
+      const pre = fMode === 'pre_filter';
+      const nprobeClamped = Math.min(annIvfNprobe, annIvfNlist);
+
+      let ramGb = rawGb;
+      let ssdGb = rawGb;
+      let baseRecall = 1.0;
+      let p50 = 1.0;
+      let p95 = 1.2;
+      let qps = 1000;
+      let buildMin = 1.0;
+
+      if (fam === 'flat') {
+        ramGb = rawGb * 1.02;
+        ssdGb = rawGb * 1.05;
+        baseRecall = 1.0;
+        const scanFrac = pre ? 0.03 + 0.97 * sel : 1.0;
+        p50 = (rawGb / 120) * 1000 * scanFrac + 0.40;
+        p95 = p50 * 1.18;
+        qps = 4000 / Math.max(0.01, p50);
+        buildMin = annNumM * 0.18;
+      } else if (fam === 'hnsw') {
+        const graphB = 2.25 * annHnswM * 4 + 16;
+        ramGb = ((nVecs * (6144 + graphB)) / 1e9) * 1.04;
+        ssdGb = ramGb * 1.02;
+        const effEf = annEfSearch / (1 + 0.18 * scaleLog);
+        const mBoost = 1 - Math.exp(-annHnswM / 14);
+        baseRecall = Math.min(0.999, 0.52 + 0.479 * (1 - Math.exp(-effEf / 38)) * (0.72 + 0.28 * mBoost));
+        const evals = annEfSearch * (1.2 + 0.42 * log2N) * (0.65 + 0.35 * (annHnswM / 32));
+        const baseP50 = evals * 0.0018 + 0.35;
+        const fMult = pre ? 1 + 0.95 * (Math.pow(1 / Math.max(sel, 0.01), 0.35) - 1) : 1.06;
+        p50 = baseP50 * fMult;
+        p95 = p50 * 1.45;
+        qps = 24000 / Math.max(0.01, p50);
+        buildMin = annNumM * (1 + 0.28 * scaleLog) * (annHnswM / 32) * 6.5;
+      } else if (fam === 'ivf_pq') {
+        ramGb = ((nVecs * (annPqM + 8) + (annIvfNlist + 256) * 6144) / 1e9) * 1.08;
+        ssdGb = ramGb * 1.10 + rawGb * 0.15;
+        const probeRatio = nprobeClamped / Math.max(1, annIvfNlist);
+        const partRecall =
+          1 - Math.exp((-4.8 * Math.pow(probeRatio, 0.42) * Math.pow(annIvfNlist, 0.12)) / (1 + 0.08 * scaleLog));
+        const pqFid = 0.62 + 0.35 * (1 - Math.exp(-annPqM / 48));
+        baseRecall = Math.min(0.965, partRecall * pqFid);
+        const coarseMs = annIvfNlist * 0.00018;
+        const fineMs = nVecs * probeRatio * (annPqM / 96) * 0.000008;
+        p50 = pre ? 0.25 + coarseMs + fineMs * (0.35 + 0.65 * sel) + 0.15 * (1 - sel) : 0.25 + coarseMs + fineMs * 1.04;
+        p95 = p50 * 1.28;
+        qps = 28000 / Math.max(0.01, p50);
+        buildMin = annNumM * (2.1 + 0.00025 * annIvfNlist) * (0.75 + 0.25 * (annPqM / 96));
+      } else {
+        ramGb = ((nVecs * (annPqM + 12)) / 1e9) * 1.12;
+        ssdGb = ((nVecs * (6144 + annVamanaR * 4 + 32)) / 1e9) * 1.08;
+        const effBeam = annBeamW / (1 + 0.16 * scaleLog);
+        const rBoost = 1 - Math.exp(-annVamanaR / 28);
+        const pqNav = 0.88 + 0.12 * (1 - Math.exp(-annPqM / 48));
+        baseRecall = Math.min(0.995, 0.55 + 0.445 * (1 - Math.exp(-effBeam / 24)) * (0.76 + 0.24 * rBoost) * pqNav);
+        let nvmeReads = Math.max(4, (annBeamW * 0.35 + 6 * scaleLog) * (0.88 + 0.12 * (annVamanaR / 64)));
+        const baseP50 = 0.45 + (nvmeReads / 4) * 0.16 * 3 + annBeamW * 0.012;
+        let fMult = 1.05;
+        if (pre) {
+          fMult = 1 + 0.70 * (Math.pow(1 / Math.max(sel, 0.01), 0.30) - 1);
+          nvmeReads *= 1 + 0.45 * (Math.pow(1 / Math.max(sel, 0.01), 0.25) - 1);
+        }
+        p50 = baseP50 * fMult;
+        p95 = p50 * 1.55;
+        qps = Math.min(600000 / Math.max(nvmeReads, 1), 18000 / Math.max(0.01, p50));
+        buildMin = annNumM * (1 + 0.20 * scaleLog) * (annVamanaR / 64) * 4.4;
+      }
+
+      const kFetch = Math.max(annTopK * 4, 40);
+      let filterRecallFactor = 1.0;
+      if (!pre) {
+        const ratio = (kFetch * sel) / Math.max(1, annTopK);
+        const denom = 1 - Math.exp(-1.25 * (kFetch / Math.max(1, annTopK)));
+        filterRecallFactor = Math.min(1, (1 - Math.exp(-1.25 * ratio)) / Math.max(1e-6, denom));
+      } else {
+        filterRecallFactor = fam === 'flat' ? 1.0 : 1.0 - 0.055 * Math.pow(1 - sel, 2.4);
+      }
+
+      const effectiveRecallPct = Math.min(1, baseRecall * filterRecallFactor) * 100;
+      const meta = annFamilies[fam] ?? {};
+      return {
+        id: fam,
+        label: String(meta.short_label ?? meta.name ?? fam),
+        recall_pct: round1(effectiveRecallPct),
+        qps: round1(qps),
+        p95_ms: round2(p95),
+        ram_gb: round2(ramGb),
+        ssd_gb: round2(ssdGb),
+        build_min: round1(buildMin),
+      };
+    };
+
+    const allFamilies: AnnFamilyRow[] = (['flat', 'hnsw', 'ivf_pq', 'diskann'] as const).map((f) =>
+      computeFamily(f, annFilterMode, annSelPct),
+    );
+    const active = allFamilies.find((r) => r.id === annFamily) ?? allFamilies[1];
+    const selectivityCurve = annSelectivitySweep.map((sp) => {
+      const preRow = computeFamily(annFamily, 'pre_filter', sp);
+      const postRow = computeFamily(annFamily, 'post_filter', sp);
+      return {
+        label: `${sp}%`,
+        preRecall: preRow.recall_pct,
+        postRecall: postRow.recall_pct,
+      };
+    });
+
+    if (annLiveOverride && typeof annLiveOverride.metrics === 'object') {
+      const m = annLiveOverride.metrics as Record<string, unknown>;
+      return {
+        active: {
+          ...active,
+          recall_pct: round1(safeNum(m.recall_at_10_pct, active.recall_pct)),
+          qps: round1(safeNum(m.qps, active.qps)),
+          p95_ms: round2(safeNum(m.p95_latency_ms, active.p95_ms)),
+          ram_gb: round2(safeNum(m.ram_footprint_gb, active.ram_gb)),
+          ssd_gb: round2(safeNum(m.ssd_footprint_gb, active.ssd_gb)),
+          build_min: round1(safeNum(m.build_time_minutes, active.build_min)),
+        },
+        allFamilies,
+        selectivityCurve,
+      };
+    }
+
+    return {
+      active,
+      allFamilies,
+      selectivityCurve,
+    };
+  }, [
+    annFamilies, annSelectivitySweep, annFamily, annFilterMode, annNumM, annSelPct,
+    annHnswM, annEfSearch, annIvfNlist, annIvfNprobe, annPqM, annVamanaR, annBeamW, annTopK,
+    annLiveOverride,
+  ]);
+
+  const annColumns: TableColumn<AnnFamilyRow>[] = [
+    { key: 'label', header: 'Index Family', primary: true },
+    {
+      key: 'recall_pct',
+      header: 'Recall@10',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.recall_pct,
+      render: (r) => `${r.recall_pct}%`,
+    },
+    {
+      key: 'qps',
+      header: 'Throughput',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.qps,
+      render: (r) => `${r.qps.toLocaleString()} QPS`,
+    },
+    {
+      key: 'p95_ms',
+      header: 'P95 Latency',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.p95_ms,
+      render: (r) => `${r.p95_ms} ms`,
+    },
+    {
+      key: 'ram_gb',
+      header: 'RAM (GB)',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.ram_gb,
+      render: (r) => `${r.ram_gb} GB`,
+    },
+    {
+      key: 'ssd_gb',
+      header: 'SSD (GB)',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.ssd_gb,
+      render: (r) => `${r.ssd_gb} GB`,
+    },
+    {
+      key: 'build_min',
+      header: 'Build Time',
+      align: 'end',
+      tone: 'number',
+      sortValue: (r) => r.build_min,
+      render: (r) => `${r.build_min} min`,
+    },
+  ];
 
   /* ========== Tab Panels ========== */
 
@@ -1625,6 +2342,300 @@ export function SystemsLabBenchView({
     </div>
   );
 
+  const dataCurationPanel = (
+    <ChartSyncProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
+        <Banner kind="info" title="Everyday Mental Model: Photocopying a Photocopy">
+          Training a model purely on its own previous outputs blurs rare facts first, just like photocopying a photocopy fades fine details on every pass. Keeping fresh real-world text in the mix and removing duplicate boilerplate keeps later generations sharp.
+        </Banner>
+
+        <Card title="Data Curation, Deduplication & Synthetic Collapse Parameters">
+          <div style={CONTROL_GRID}>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Source Corpus</span>
+              <select style={SELECT_STYLE} value={dcCorpus} onChange={(e) => { setDcCorpus(e.target.value); setDcLiveOverride(null); }}>
+                {Object.keys(dcCorpora).map((k) => (
+                  <option key={k} value={k}>{String(dcCorpora[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Deduplication Method</span>
+              <select style={SELECT_STYLE} value={dcDedup} onChange={(e) => { setDcDedup(e.target.value); setDcLiveOverride(null); }}>
+                {Object.keys(dcDedupMethods).map((k) => (
+                  <option key={k} value={k}>{String(dcDedupMethods[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Teacher → Student Pair</span>
+              <select style={SELECT_STYLE} value={dcPair} onChange={(e) => { setDcPair(e.target.value); setDcLiveOverride(null); }}>
+                {Object.keys(dcPairs).map((k) => (
+                  <option key={k} value={k}>{String(dcPairs[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <Slider label="Raw Corpus Size" value={dcRawT} min={0.5} max={50} step={0.5} format={(v) => `${v.toFixed(1)} T`} onChange={(v) => { setDcRawT(v); setDcLiveOverride(null); }} />
+            <Slider label="Jaccard Threshold" value={dcJaccard} min={0.5} max={0.98} step={0.02} format={(v) => v.toFixed(2)} onChange={(v) => { setDcJaccard(v); setDcLiveOverride(null); }} />
+            <Slider label="Synthetic Mix Ratio" value={dcSynPct} min={0} max={100} step={5} format={(v) => `${v}%`} onChange={(v) => { setDcSynPct(v); setDcLiveOverride(null); }} />
+            <Slider label="Toxicity Strictness" value={dcToxStrict} min={0} max={1} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => { setDcToxStrict(v); setDcLiveOverride(null); }} />
+            <Slider label="PII Strictness" value={dcPiiStrict} min={0} max={1} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => { setDcPiiStrict(v); setDcLiveOverride(null); }} />
+            <Slider label="Distillation Temp" value={dcTemp} min={0.5} max={3.0} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => { setDcTemp(v); setDcLiveOverride(null); }} />
+            <Slider label="Student Token Budget" value={dcBudgetB} min={50} max={4000} step={50} format={(v) => `${v} B`} onChange={(v) => { setDcBudgetB(v); setDcLiveOverride(null); }} />
+            <Slider label="Recursive Generations" value={dcGens} min={2} max={8} step={1} format={(v) => `${v} gens`} onChange={(v) => { setDcGens(v); setDcLiveOverride(null); }} />
+          </div>
+        </Card>
+
+        {dcResult.mixedRatio > 2.2 && (
+          <Banner kind="warning" title="Model Collapse Risk Detected">
+            At {dcSynPct}% synthetic mix over {dcGens} generations, perplexity rises by {dcResult.mixedRatio}x and tail variance drops to {dcResult.finalMixedTailVar}%. Lower the synthetic share or raise deduplication quality.
+          </Banner>
+        )}
+
+        <StatStrip
+          label="Data Curation & Collapse Telemetry"
+          items={[
+            { label: 'Collapse Verdict', value: dcResult.verdict, tag: <StatusTag kind={dcResult.mixedRatio <= 1.45 ? 'public' : 'reading'}>{dcResult.mixedRatio}x PPL</StatusTag> },
+            { label: 'Clean Token Yield', value: `${dcResult.cleanYieldPct}%`, tag: <StatusTag kind="public">Density {dcResult.uniqueInfoDensity}</StatusTag> },
+            { label: 'Student Distillation Score', value: `${dcResult.studentScore}`, tag: <StatusTag kind="reading">{dcResult.teacherRetentionPct}% of teacher</StatusTag> },
+            { label: 'Residual Tox / PII', value: `${dcResult.resToxPct}% / ${dcResult.resPiiPct}%` },
+          ]}
+        />
+
+        <div style={CHART_GRID}>
+          <LineChart
+            title="Multi-Generation Synthetic Collapse Curve (Perplexity)"
+            subtitle="Lower perplexity is better; pure synthetic loops diverge sharply after generation 4"
+            x={dcResult.curve.map((p) => p.label)}
+            xTitle="Training Generation"
+            unit="PPL"
+            min={0}
+            dots
+            series={[
+              { key: 'real', label: 'Real-Only Anchor', values: dcResult.curve.map((p) => p.realPpl), status: 'public' },
+              { key: 'mixed', label: `Curated Mix (${dcSynPct}% syn)`, values: dcResult.curve.map((p) => p.mixedPpl), status: 'reading' },
+              { key: 'pure', label: '100% Synthetic Loop', values: dcResult.curve.map((p) => p.purePpl), status: 'proposal' },
+            ]}
+          />
+          <BarChart
+            title="Curation Token Funnel (Trillions of Tokens)"
+            subtitle="Volume retained after deduplication, toxicity/PII filtering, and synthetic blending"
+            unit="T"
+            bars={dcResult.funnel.map((s, idx) => ({
+              label: s.label,
+              value: clampNonNeg(s.tokensT),
+              status: idx === 2 ? 'public' : idx === 3 ? 'reading' : 'company',
+            }))}
+          />
+        </div>
+      </div>
+    </ChartSyncProvider>
+  );
+
+  const edgeQuantPanel = (
+    <ChartSyncProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
+        <Banner kind="info" title="Everyday Mental Model: Packing a Library into a Carry-On Bag">
+          Quantization shrinks each weight from 16 bits down to 4 bits so an 8B model fits inside laptop or phone memory. Going down to 4 bits barely changes answer quality while multiplying decode speed, but squeezing to 2 bits damages rare knowledge.
+        </Banner>
+
+        <Card title="On-Device Quantization & Edge NPU Parameters">
+          <div style={CONTROL_GRID}>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Model Size</span>
+              <select style={SELECT_STYLE} value={eqModel} onChange={(e) => { setEqModel(e.target.value); setEqLiveOverride(null); }}>
+                {Object.keys(eqModels).map((k) => (
+                  <option key={k} value={k}>{String(eqModels[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Edge Hardware Target</span>
+              <select style={SELECT_STYLE} value={eqDevice} onChange={(e) => { setEqDevice(e.target.value); setEqLiveOverride(null); }}>
+                {eqDeviceOrder.filter((k) => Boolean(eqDevices[k])).map((k) => (
+                  <option key={k} value={k}>{String(eqDevices[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Quantization Format</span>
+              <select style={SELECT_STYLE} value={eqQuant} onChange={(e) => { setEqQuant(e.target.value); setEqLiveOverride(null); }}>
+                {eqQuantOrder.filter((k) => Boolean(eqFormats[k])).map((k) => (
+                  <option key={k} value={k}>{String(eqFormats[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>KV-Cache Precision</span>
+              <select style={SELECT_STYLE} value={eqKv} onChange={(e) => { setEqKv(e.target.value); setEqLiveOverride(null); }}>
+                {Object.keys(eqKvMap).map((k) => (
+                  <option key={k} value={k}>{String(eqKvMap[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <Slider label="Context Length" value={eqCtx} min={512} max={32768} step={512} format={(v) => `${v} tok`} onChange={(v) => { setEqCtx(v); setEqLiveOverride(null); }} />
+            <Slider label="Batch Size" value={eqBatch} min={1} max={8} step={1} format={(v) => `${v} req`} onChange={(v) => { setEqBatch(v); setEqLiveOverride(null); }} />
+            <Slider label="Calibration Quality" value={eqCalibQ} min={0.2} max={1.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => { setEqCalibQ(v); setEqLiveOverride(null); }} />
+            <Slider label="Ambient Temperature" value={eqAmbTemp} min={10} max={55} step={1} format={(v) => `${v}°C`} onChange={(v) => { setEqAmbTemp(v); setEqLiveOverride(null); }} />
+          </div>
+        </Card>
+
+        {eqResult.active.oom && (
+          <Banner kind="warning" title="Out of Memory (OOM) on Selected Device">
+            {eqResult.active.quant_short} needs {eqResult.active.total_ram_gb} GB RAM, exceeding the {eqResult.active.usable_ram_gb} GB usable ceiling on {eqResult.deviceName}. Switch to 4-bit quantization (Q4_K_M / AWQ-INT4) or INT8 KV cache.
+          </Banner>
+        )}
+
+        {!eqResult.active.oom && eqResult.active.thermal_throttled && (
+          <Banner kind="warning" title="Thermal Envelope Exceeded">
+            Sustained draw ({eqResult.active.thermal_watts} W) exceeds the effective thermal budget at {eqAmbTemp}°C ambient. Expect sustained clock throttling.
+          </Banner>
+        )}
+
+        <StatStrip
+          label="Edge Quantization & NPU Telemetry"
+          items={[
+            { label: 'Deployment Verdict', value: eqResult.active.verdict, tag: <StatusTag kind={eqResult.active.verdict === 'PASS' ? 'public' : 'reading'}>{eqResult.active.quant_short}</StatusTag> },
+            { label: 'RAM Footprint', value: `${eqResult.active.total_ram_gb} / ${eqResult.active.usable_ram_gb} GB` },
+            { label: 'Decode Speed', value: eqResult.active.oom ? '0 tok/s (OOM)' : `${eqResult.active.decode_tps} tok/s`, tag: <StatusTag kind="public">PPL +{eqResult.active.ppl_delta.toFixed(2)}</StatusTag> },
+            { label: 'Power / Battery', value: `${eqResult.active.thermal_watts} W · ${eqResult.active.battery_hours !== null ? `${eqResult.active.battery_hours} hr` : 'AC'}` },
+          ]}
+        />
+
+        <div style={CHART_GRID}>
+          <BarChart
+            title="Decode Throughput Across Quantization Formats (tok/s)"
+            subtitle="OOM formats report 0 tok/s; 4-bit formats maximize memory-bandwidth speed"
+            unit="tok/s"
+            bars={eqResult.rows.map((r) => ({
+              label: r.quant_short,
+              value: clampNonNeg(r.decode_tps),
+              status: r.quant_id === eqQuant ? 'public' : r.oom ? 'proposal' : 'company',
+            }))}
+          />
+          <BarChart
+            title={`Total RAM Footprint vs ${eqResult.active.usable_ram_gb} GB Limit (GB)`}
+            subtitle="Includes quantized weights, KV cache, and edge runtime overhead"
+            unit="GB"
+            bars={eqResult.rows.map((r) => ({
+              label: r.quant_short,
+              value: clampNonNeg(r.total_ram_gb),
+              status: r.oom ? 'proposal' : r.quant_id === eqQuant ? 'public' : 'reading',
+            }))}
+          />
+        </div>
+
+        <Table
+          caption={`All 6 Quantization Formats on ${eqResult.deviceName}`}
+          showCaption
+          columns={eqColumns}
+          rows={eqResult.rows}
+          rowKey={(r) => r.quant_id}
+          rowNoun={['format', 'formats']}
+        />
+      </div>
+    </ChartSyncProvider>
+  );
+
+  const annIndexPanel = (
+    <ChartSyncProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
+        <Banner kind="info" title="Everyday Mental Model: Card Catalog vs Reading Every Book">
+          Flat search checks every vector (100% accurate, slow at scale). HNSW builds a highway graph in RAM, IVF-PQ compresses vectors into short codes, and DiskANN stores the graph on NVMe SSD. When a metadata filter matches only 1–5% of rows, post-filtering throws away most top-K hits and collapses recall.
+        </Banner>
+
+        <Card title="Vector DB & ANN Index Internals Parameters (1536-d Embeddings)">
+          <div style={CONTROL_GRID}>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Index Family</span>
+              <select style={SELECT_STYLE} value={annFamily} onChange={(e) => { setAnnFamily(e.target.value as 'flat' | 'hnsw' | 'ivf_pq' | 'diskann'); setAnnLiveOverride(null); }}>
+                {(['flat', 'hnsw', 'ivf_pq', 'diskann'] as const).map((k) => (
+                  <option key={k} value={k}>{String(annFamilies[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>Metadata Filter Strategy</span>
+              <select style={SELECT_STYLE} value={annFilterMode} onChange={(e) => { setAnnFilterMode(e.target.value as 'pre_filter' | 'post_filter'); setAnnLiveOverride(null); }}>
+                {(['pre_filter', 'post_filter'] as const).map((k) => (
+                  <option key={k} value={k}>{String(annFilterModes[k]?.name ?? k)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={LABEL_STYLE}>
+              <span style={MONO_CAPTION}>PQ Subquantizers (M)</span>
+              <select style={SELECT_STYLE} value={annPqM} onChange={(e) => { setAnnPqM(Number(e.target.value)); setAnnLiveOverride(null); }}>
+                {annValidPq.map((m) => (
+                  <option key={m} value={m}>{m} subvectors ({m} B/vec)</option>
+                ))}
+              </select>
+            </label>
+            <Slider label="Dataset Size" value={annNumM} min={1} max={100} step={1} format={(v) => `${v}M vecs`} onChange={(v) => { setAnnNumM(v); setAnnLiveOverride(null); }} />
+            <Slider label="Filter Selectivity" value={annSelPct} min={1} max={100} step={1} format={(v) => `${v}%`} onChange={(v) => { setAnnSelPct(v); setAnnLiveOverride(null); }} />
+            <Slider label="HNSW Graph M" value={annHnswM} min={8} max={64} step={4} format={(v) => `M=${v}`} onChange={(v) => { setAnnHnswM(v); setAnnLiveOverride(null); }} />
+            <Slider label="HNSW ef_search" value={annEfSearch} min={16} max={512} step={16} format={(v) => `ef=${v}`} onChange={(v) => { setAnnEfSearch(v); setAnnLiveOverride(null); }} />
+            <Slider label="IVF nlist" value={annIvfNlist} min={256} max={16384} step={256} format={(v) => `${v}`} onChange={(v) => { setAnnIvfNlist(v); setAnnLiveOverride(null); }} />
+            <Slider label="IVF nprobe" value={annIvfNprobe} min={1} max={256} step={1} format={(v) => `${v}`} onChange={(v) => { setAnnIvfNprobe(v); setAnnLiveOverride(null); }} />
+            <Slider label="DiskANN Vamana R" value={annVamanaR} min={32} max={128} step={8} format={(v) => `R=${v}`} onChange={(v) => { setAnnVamanaR(v); setAnnLiveOverride(null); }} />
+            <Slider label="DiskANN Beam Width" value={annBeamW} min={16} max={256} step={8} format={(v) => `L=${v}`} onChange={(v) => { setAnnBeamW(v); setAnnLiveOverride(null); }} />
+          </div>
+        </Card>
+
+        {annFilterMode === 'post_filter' && annSelPct <= 10 && (
+          <Banner kind="warning" title="Post-Filter Selectivity Collapse">
+            With only {annSelPct}% of vectors matching the metadata predicate, post-filtering drops Recall@10 to {annResult.active.recall_pct}%. Switch to Pre-Filter to preserve recall.
+          </Banner>
+        )}
+
+        <StatStrip
+          label="Vector ANN Index Telemetry"
+          items={[
+            { label: 'Recall@10', value: `${annResult.active.recall_pct}%`, tag: <StatusTag kind={annResult.active.recall_pct >= 90 ? 'public' : 'reading'}>{annResult.active.label}</StatusTag> },
+            { label: 'Throughput / P95', value: `${annResult.active.qps.toLocaleString()} QPS`, tag: <StatusTag kind="public">{annResult.active.p95_ms} ms p95</StatusTag> },
+            { label: 'RAM / SSD Footprint', value: `${annResult.active.ram_gb} GB / ${annResult.active.ssd_gb} GB` },
+            { label: 'Index Build Time', value: `${annResult.active.build_min} min` },
+          ]}
+        />
+
+        <div style={CHART_GRID}>
+          <LineChart
+            title="Metadata Filter Selectivity Collapse (Pre-Filter vs Post-Filter)"
+            subtitle="Recall@10 (%) across 1%–100% metadata filter selectivity for the active index family"
+            x={annResult.selectivityCurve.map((p) => p.label)}
+            xTitle="Metadata Filter Selectivity"
+            unit="%"
+            min={0}
+            max={100}
+            dots
+            series={[
+              { key: 'pre', label: 'Pre-Filter Recall@10', values: annResult.selectivityCurve.map((p) => p.preRecall), status: 'public' },
+              { key: 'post', label: 'Post-Filter Recall@10', values: annResult.selectivityCurve.map((p) => p.postRecall), status: 'proposal' },
+            ]}
+          />
+          <BarChart
+            title={`RAM Footprint by Index Family at ${annNumM}M 1536-d Vectors (GB)`}
+            subtitle="IVF-PQ and DiskANN cut RAM by >20x compared to in-memory HNSW"
+            unit="GB"
+            bars={annResult.allFamilies.map((f) => ({
+              label: f.label,
+              value: clampNonNeg(f.ram_gb),
+              status: f.id === annFamily ? 'public' : 'company',
+            }))}
+          />
+        </div>
+
+        <Table
+          caption={`4-Family ANN Comparison (${annNumM}M 1536-d vectors, ${annSelPct}% ${annFilterMode === 'pre_filter' ? 'pre-filter' : 'post-filter'})`}
+          showCaption
+          columns={annColumns}
+          rows={annResult.allFamilies}
+          rowKey={(r) => r.id}
+          rowNoun={['family', 'families']}
+        />
+      </div>
+    </ChartSyncProvider>
+  );
+
   return (
     <div
       style={{
@@ -1655,7 +2666,7 @@ export function SystemsLabBenchView({
               color: 'var(--rust)',
             }}
           >
-            Unified 8-Tab ./charts Systems Lab Bench
+            Unified 11-Tab ./charts Systems Lab Bench
           </div>
           <h2
             style={{
@@ -1665,7 +2676,7 @@ export function SystemsLabBenchView({
               lineHeight: 1.2,
             }}
           >
-            AI Systems Physics, Memory, FinOps & Defense Arena
+            AI Systems Physics, Data Curation, Edge NPU, ANN & FinOps
           </h2>
           <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', maxWidth: '68ch' }}>
             Every tab runs deterministic physics and cost models synced to URL hash state, with optional live Python backend execution when running locally.
@@ -1706,6 +2717,9 @@ export function SystemsLabBenchView({
           { id: 'memory', label: '6. Agent Memory', content: memoryPanel },
           { id: 'finops', label: '7. FinOps', content: finopsPanel },
           { id: 'arena', label: '8. Arena', content: arenaPanel },
+          { id: 'data_curation', label: '9. Data Curation', content: dataCurationPanel },
+          { id: 'edge_quant', label: '10. Edge Quant', content: edgeQuantPanel },
+          { id: 'ann_index', label: '11. Vector ANN', content: annIndexPanel },
         ]}
       />
     </div>

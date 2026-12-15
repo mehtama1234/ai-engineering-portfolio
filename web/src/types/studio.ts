@@ -18,7 +18,7 @@ export interface StudioViewProps {
   routeParams: Record<string, string>;
 }
 
-/* ---------- Command Center (18 Receipts) ---------- */
+/* ---------- Command Center Receipts ---------- */
 
 export interface CommandCenterSummary {
   receipts_total: number;
@@ -319,7 +319,7 @@ export interface AgentDagWorkflow {
   };
 }
 
-/* ---------- 8 Systems Simulators ---------- */
+/* ---------- 11 Systems Simulators ---------- */
 
 export interface SimulatorBundleEntry {
   catalogs: Record<string, unknown>;
@@ -335,6 +335,9 @@ export interface SimulatorsBundle {
   voice: SimulatorBundleEntry;
   memory: SimulatorBundleEntry;
   finops: SimulatorBundleEntry;
+  data_curation?: SimulatorBundleEntry;
+  edge_quant?: SimulatorBundleEntry;
+  ann_index?: SimulatorBundleEntry;
   arena: Record<string, unknown>;
 }
 

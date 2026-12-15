@@ -14,7 +14,7 @@
     },
     "architecture.html": {
       "bytes": 19736,
-      "sha256": "5aa4f9bfa3a0a90411aefbfecdcde78d86ef137cac2a7c9348e36a1b8e35de35"
+      "sha256": "2defaa4e0eec2860dc2604cf0ca1e8a48586bbebc6e24b27baf7781106d88749"
     },
     "arena.html": {
       "bytes": 58754,
@@ -81,8 +81,8 @@
       "sha256": "ad6c47e615c0571e1853bdae60c35f9dc1a232a81497343dbb45e1861e707daf"
     },
     "career-os.html": {
-      "bytes": 63774,
-      "sha256": "049a05f7f7f9dbc025a69f9ce842e53e16cbc5035b04561058e2de3d9c49ba6b"
+      "bytes": 63750,
+      "sha256": "3b382fb537f4e973953bc25d9fe0a800248da6a031d7768cc4d4c35399bed040"
     },
     "certification.html": {
       "bytes": 94497,
@@ -126,7 +126,7 @@
     },
     "chapter-10.html": {
       "bytes": 31780,
-      "sha256": "ccf4e3da4f906aa8425002137741ecbf89655604d494936b9a3ad6394370d034"
+      "sha256": "29e60b521cb800c232ba1db7f9209afc7508fa83c57f0007a908d1ff9714d4d7"
     },
     "cluster-lab.html": {
       "bytes": 83448,
@@ -157,8 +157,8 @@
       "sha256": "8db97f6b3045e761674b686e4e3bf6e85738bab9654c2ed027ab79751b38b85f"
     },
     "deep-live-http-lab.html": {
-      "bytes": 16680,
-      "sha256": "b8ac64972e550d6dedc29f3cb9b958be1c9afe2faf4fa388ece321f41d29758c"
+      "bytes": 16674,
+      "sha256": "6244cb8e12fdc17400753fef3dda7bb030ae8f984a74df0acdd0d10a217257c5"
     },
     "deep-reads.html": {
       "bytes": 14610,
@@ -182,7 +182,7 @@
     },
     "index.html": {
       "bytes": 53326,
-      "sha256": "8750e2cd6c58b09851bb020e06f5f2f838c5cb463bd666c63e70fdfb8963c7f4"
+      "sha256": "dcc4b4f104f109bb8a45292002c0002eb5ef529e91c8dddb40b8c7e62de836af"
     },
     "interview.html": {
       "bytes": 29189,
@@ -410,7 +410,7 @@
     },
     "ledger.html": {
       "bytes": 22831,
-      "sha256": "cac2c2269a92316c7fedd81f7b14111e2a8366c319ad45735802b54d2fa9ae59"
+      "sha256": "33d9c2bc8ec4b29dbf986efddd498aba0b45e994ce47f78c267b3667dbc9ddf0"
     },
     "memory-lab.html": {
       "bytes": 77284,
@@ -437,8 +437,8 @@
       "sha256": "7ce87bfc0c23e57f3981fbf70a5cc58ed04b804957b7a7dcdf5283c1a8093814"
     },
     "pulse.html": {
-      "bytes": 17498,
-      "sha256": "0a362416e59e33aaa9bb8f429c35730acd165a59230a5ccfde932e51a4f85704"
+      "bytes": 17529,
+      "sha256": "496be192da43cbbfcf70f180742a04576a83375ceb0bee70448d20bdb143d16a"
     },
     "quickstart.html": {
       "bytes": 34896,
@@ -470,7 +470,7 @@
     },
     "s2s/data/s2s.json": {
       "bytes": 39633,
-      "sha256": "c57cc3dd8c9e2dca2fea3a1cdf32aafef285ed0b40017180574d8367916b1169"
+      "sha256": "58f1d1355b7f5cb43b05f34c3f228eb578c3959f0693db93b3fcb54aed8d5385"
     },
     "s2s/evidence.html": {
       "bytes": 2467,
@@ -854,7 +854,7 @@
     },
     "theme-ai-agents-developer-workflows.html": {
       "bytes": 13400,
-      "sha256": "e9ebe81df468d7126ea9d9f1183319a854a6bb2b4d50f8fbd830660190a83b93"
+      "sha256": "667fcbd988cdd09dcced901a1426c6efa4a1eac9a60ab7199e5aab933dc2fddb"
     },
     "theme-ai-data-retrieval-knowledge.html": {
       "bytes": 13427,
@@ -862,31 +862,31 @@
     },
     "theme-ai-evaluation-observability.html": {
       "bytes": 13412,
-      "sha256": "2c8409350164075acb3ce9c07cb31315eed0b6c230cfb0794e07a0a2a4060f82"
+      "sha256": "b040f6d085c97268e25d245cba653a2a78614c4075b1b78a925fd565fc9e78d8"
     },
     "theme-ai-hardware-accelerator-systems.html": {
       "bytes": 13412,
-      "sha256": "5470958544c0a15bece6954f7aa1da02c27cdffde31d3bad502e0669fc2aa6eb"
+      "sha256": "9f1640e3785fdc78a8e718fd10dd1246f13d4ac780d15e29c703a12c07a9ad60"
     },
     "theme-ai-infrastructure-inference-serving.html": {
       "bytes": 13424,
-      "sha256": "88b5cdc2ab7ea862607480c09132f68880962cff0676e76c15a68007867f02e2"
+      "sha256": "c88619c48860fec0547d817881f775cba0a645c4817ac8bde9d053d3553c8f3b"
     },
     "theme-ai-security-privacy-governance.html": {
       "bytes": 13412,
-      "sha256": "ce2ffdc6ab15dc242b7fda594e3c23a969ae9c07d9f777998f205fdd68f6ddee"
+      "sha256": "59a0d23217ff0fc62afdcd1213f02fe71e9ddf55cb1d0cc3bae86d05fa04b10e"
     },
     "theme-applied-ai-product-customer-deployment.html": {
       "bytes": 13433,
-      "sha256": "c0569c60adbb697f0aa59a8c553b6d9d5d1c5c0721fef7f779a05589b1c72366"
+      "sha256": "842cb0d3f96e936d2615f2c6e23f13157ddb3021bac7b7678acb61a6eeb0a533"
     },
     "theme-clinical-regulated-ai.html": {
       "bytes": 13415,
-      "sha256": "848568e89569b671e938e4a2a2c3ebd836b0f0301147685ba3dd632382914381"
+      "sha256": "1286df0f60b9d30d98c7808d44e8cd1550ac3d3e20de72382a98d297bee4a8ef"
     },
     "theme-energy-climate-industrial-ai.html": {
       "bytes": 13413,
-      "sha256": "800f0d454696d13857aac9a65f5a7179fefc5a842ee21baab682b36589270bcb"
+      "sha256": "5ae212c250918084c6c42756ca2d10e46478f69a5b7a5a388edf35b26dc85f20"
     },
     "theme-frontier-model-training-posttraining.html": {
       "bytes": 13416,
@@ -902,7 +902,7 @@
     },
     "theme-vertical-enterprise-domain-ai.html": {
       "bytes": 13420,
-      "sha256": "421bb6895f4387a063fe03fd5024ab393a05e15b7573c118a6414bcfc2a6d134"
+      "sha256": "f22f18dc643e6965cfbb7fb1dca7053a3ea70b5c6404ba076fc148649de3f74b"
     },
     "theme-voice-audio-realtime-multimodal.html": {
       "bytes": 13426,
@@ -910,7 +910,7 @@
     },
     "themes.html": {
       "bytes": 20643,
-      "sha256": "dc37eefc6657363bcc7c68eb9d9de57aa00b69ae23b57eaca20e54585cff5ad3"
+      "sha256": "aca3c221f2f7783c69831193a0ceca6e2c37b864fae7d761cb26e8e7b33187e2"
     },
     "tour.html": {
       "bytes": 43957,

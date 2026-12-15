@@ -282,6 +282,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/cluster-lab/simulate",
                         "/api/memory-lab/simulate",
                         "/api/finops/forecast",
+                        "/api/data-curation/simulate",
+                        "/api/edge-quant/simulate",
+                        "/api/ann-index/simulate",
                     ],
                 },
             )
@@ -608,6 +611,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 from ai_jobs.finops_lab import forecast_finops
 
                 res = forecast_finops(body)
+                self._send_json(200, res)
+            elif path == "/api/data-curation/simulate":
+                from ai_jobs.data_curation_lab import simulate_data_curation
+
+                res = simulate_data_curation(body)
+                self._send_json(200, res)
+            elif path == "/api/edge-quant/simulate":
+                from ai_jobs.edge_quant_lab import simulate_edge_quant
+
+                res = simulate_edge_quant(body)
+                self._send_json(200, res)
+            elif path == "/api/ann-index/simulate":
+                from ai_jobs.ann_index_lab import simulate_ann_index
+
+                res = simulate_ann_index(body)
                 self._send_json(200, res)
             elif path == "/api/cert/grade":
                 from ai_jobs.certification_exam import grade_exam

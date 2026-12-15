@@ -1,6 +1,6 @@
 {
   "contract": "ai-portfolio.compliance-pack.v1",
-  "generated_at": "2026-12-08T21:29:46Z",
+  "generated_at": "2026-12-15T22:26:29Z",
   "payload": {
     "repository": "mehtama1234/ai-engineering-portfolio",
     "frameworks": [
@@ -35,7 +35,7 @@
     "sandbox_metadata": {
       "exists": true,
       "verified": true,
-      "file_sha256": "2299e4b1c00358028e7d341f3425421916c1467d4fd83e8c373bea57be5725bb",
+      "file_sha256": "ceedf936d013e66c43a6468ba12bdff64bb7dfb30bd6f463bc4487278a135838",
       "timeout_sec": 2.5,
       "blocked_attrs_count": 24,
       "blocked_names_count": 24,
@@ -44,22 +44,22 @@
     "receipts": {
       "experiments/results/gameday_report.json": {
         "exists": true,
-        "sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
-        "file_sha256": "714263eb5eb7bcfb781b52dd3022736dacc33bc3ee3a4261a9dcc044142b286e",
+        "sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
+        "file_sha256": "d21b1bc4ee34bdc2421867e47aa3ddbaaf1316ef8d71685f685cc7259f90a6c0",
         "verified": true,
-        "summary": "10/10 chaos scenarios passed (avg MTTM 0.7 ms)"
+        "summary": "10/10 chaos scenarios passed (avg MTTM 0.37 ms)"
       },
       "experiments/runs/local_control_plane_receipt.json": {
         "exists": true,
-        "sha256": "af3ee23a686e2f375e7884633460c9eb8e67c815e9abc4df4abb23e2b5d68013",
-        "file_sha256": "73ad19b6cfa7f2ae637b5cd94217f205b30e58a0c6e37e456fc12d755f17916e",
+        "sha256": "be20b73a4546b1e0ded1d7ac6d821db746b00794cdd951d7543d9c7920edd55c",
+        "file_sha256": "ae9ea9a204cb9ebf8c7765b120b2f0d7e788d4addf4d94f1d17ae0146302958e",
         "verified": true,
-        "summary": "9/9 live HTTP probes passed (p95 4.04 ms)"
+        "summary": "9/9 live HTTP probes passed (p95 2.14 ms)"
       },
       "experiments/results/war_room_receipt.json": {
         "exists": true,
-        "sha256": "9d8dd56ef38860897f4aedeb0147d649712914fc540cc416c2a8f9ee6e302bbb",
-        "file_sha256": "96da648631e2143aeded79296c4022232c2fe2e69a0ccee38c12246d49fca146",
+        "sha256": "1813385a7b5b5b8edbefa2bcc6d132f13c8554f984523825cd503dee13d3716f",
+        "file_sha256": "6c821f9be4ef04a99bda79835f2e522da31eabab0cdab4f7067de89360c4b29f",
         "verified": true,
         "summary": "8/8 P1 incident drills verified"
       },
@@ -67,14 +67,14 @@
         "exists": true,
         "sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
         "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
-        "file_sha256": "1eac185d3d59ec74007c34a4dc3851c1100d1ff21b9a79fec82efd7091c9a313",
+        "file_sha256": "14444cad911add07eab30cb3a38e48c2d3aef7b34790cb11e8c1700c2765863e",
         "verified": true,
         "summary": "10/10 labs & 50/50 packages Merkle-attested"
       },
       "experiments/results/package_benchmarks.json": {
         "exists": true,
         "sha256": "83878d422eea67c4381e484949d8f8254ab1e8e14a813301b01bd18004adc25d",
-        "file_sha256": "4ae342c8d67906aa08d69fcdc53a45fed0668081da87bd112a67bc25685abd1c",
+        "file_sha256": "1fd42a6adb3ac09ca529549f8774f4bba7563dd2eba431b699e257cf6642a895",
         "verified": true,
         "summary": "50/50 packages passed; eval-gate holdout lock=verified"
       }
@@ -94,7 +94,7 @@
           "F09",
           "P1-08"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -135,7 +135,7 @@
           "GD-07",
           "P1-06"
         ],
-        "receipt_sha256": "af3ee23a686e2f375e7884633460c9eb8e67c815e9abc4df4abb23e2b5d68013",
+        "receipt_sha256": "be20b73a4546b1e0ded1d7ac6d821db746b00794cdd951d7543d9c7920edd55c",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -156,7 +156,7 @@
           "F02",
           "P1-02"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -176,7 +176,7 @@
           "GD-02",
           "F05"
         ],
-        "receipt_sha256": "9d8dd56ef38860897f4aedeb0147d649712914fc540cc416c2a8f9ee6e302bbb",
+        "receipt_sha256": "1813385a7b5b5b8edbefa2bcc6d132f13c8554f984523825cd503dee13d3716f",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -214,7 +214,7 @@
           "GD-03",
           "P1-02"
         ],
-        "receipt_sha256": "af3ee23a686e2f375e7884633460c9eb8e67c815e9abc4df4abb23e2b5d68013",
+        "receipt_sha256": "be20b73a4546b1e0ded1d7ac6d821db746b00794cdd951d7543d9c7920edd55c",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -233,7 +233,7 @@
           "F02",
           "P1-03"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -255,7 +255,7 @@
           "P1-04",
           "P1-05"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -275,7 +275,7 @@
           "F03",
           "F04"
         ],
-        "receipt_sha256": "9d8dd56ef38860897f4aedeb0147d649712914fc540cc416c2a8f9ee6e302bbb",
+        "receipt_sha256": "1813385a7b5b5b8edbefa2bcc6d132f13c8554f984523825cd503dee13d3716f",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -296,7 +296,7 @@
           "P1-08",
           "LAB_SANDBOX_GUARDS"
         ],
-        "receipt_sha256": "af3ee23a686e2f375e7884633460c9eb8e67c815e9abc4df4abb23e2b5d68013",
+        "receipt_sha256": "be20b73a4546b1e0ded1d7ac6d821db746b00794cdd951d7543d9c7920edd55c",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli bench --verify-receipt experiments/runs/local_control_plane_receipt.json",
@@ -317,7 +317,7 @@
           "P1-08",
           "INCIDENT_COMMANDER"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -355,7 +355,7 @@
           "GD-04",
           "GD-10"
         ],
-        "receipt_sha256": "6354237cb0259251a5accdff72c5b6a40d989ff33b42e78cd399b7698d0bbd8c",
+        "receipt_sha256": "dc71f72e471500c6d194be897794eb154e68e90b79e49e82daea27be7a15d9eb",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli gameday",
@@ -375,7 +375,7 @@
           "GD-05",
           "GD-08"
         ],
-        "receipt_sha256": "9d8dd56ef38860897f4aedeb0147d649712914fc540cc416c2a8f9ee6e302bbb",
+        "receipt_sha256": "1813385a7b5b5b8edbefa2bcc6d132f13c8554f984523825cd503dee13d3716f",
         "receipt_verified": true,
         "status": "PASS",
         "verification_cmd": "python3 -m ai_jobs.cli war-room --verify-all",
@@ -406,8 +406,8 @@
   },
   "attestation": {
     "algorithm": "SHA-256",
-    "payload_sha256": "9705443d2c4e2d07a8d156901eb63374822a47531fa70bc6794eb3068a2945f5",
-    "merkle_root": "78f1a0756e6841f65448324d70c2843abf32f66679d89b2652dda16b5ddf3bff",
+    "payload_sha256": "89e3150e32e94be54582818053e1080fe80aa5d8a8757a6735a0f525dc745391",
+    "merkle_root": "8d4e5aa56a5fdd87eb1ded438f227110c7facea6d0e75d255bd535ec244dd59d",
     "leaf_count": 16
   }
 }

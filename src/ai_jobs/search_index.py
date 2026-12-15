@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 46,
+    "pages": 49,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -377,8 +377,8 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "command-center",
         "title": "Live Telemetry Command Center",
-        "subtitle": "18 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-        "summary": "Aggregates and cryptographically verifies all 18 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+        "subtitle": "21 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+        "summary": "Aggregates and cryptographically verifies all 21 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
         "href": "command-center.html",
         "tags": ["command-center", "telemetry", "merkle", "receipts", "verification", "system-map", "health"],
     },
@@ -393,8 +393,8 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "api-docs",
         "title": "API Explorer & Embeddable Profile Cards",
-        "subtitle": "OpenAPI 3.1.0 · 47 Live Routes · Try-It Console · Light/Dark SVG Cards",
-        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 47 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+        "subtitle": "OpenAPI 3.1.0 · 50 Live Routes · Try-It Console · Light/Dark SVG Cards",
+        "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 50 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
         "href": "api-docs.html",
         "tags": ["api", "openapi", "swagger", "explorer", "endpoints", "profile-card", "svg", "embed"],
     },
@@ -422,6 +422,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic 12-month enterprise AI FinOps and energy/carbon forecaster comparing API, Reserved Self-Hosted GPU, and Hybrid Model-Cascading across 4 workloads and US/EU grids with break-even QPS, gross-margin impact, semantic-cache savings, and kWh/gCO2e.",
         "href": "finops-lab.html",
         "tags": ["finops", "cost", "break-even", "gpu", "hybrid", "carbon", "energy", "margin", "cache", "cascading"],
+    },
+    # Next Frontier Technical Labs (3)
+    {
+        "id": "data-curation-lab",
+        "title": "Synthetic Data, Deduplication & Distillation Collapse Lab",
+        "subtitle": "MinHash/SimHash Dedup · Toxicity/PII Funnel · Gen 1..8 Model Collapse",
+        "summary": "Deterministic data-curation and synthetic-collapse simulator modeling MinHash/SimHash deduplication ratios, toxicity/PII filtering yield, 70B-to-8B/3B distillation scaling laws, and recursive model-collapse perplexity curves across generations 1..8.",
+        "href": "data-curation-lab.html",
+        "tags": ["data-curation", "synthetic", "deduplication", "minhash", "simhash", "distillation", "model-collapse", "pii", "toxicity"],
+    },
+    {
+        "id": "edge-quant-lab",
+        "title": "On-Device Quantization & Edge NPU Deployment Lab",
+        "subtitle": "FP16..Q2_K · 5 Edge Targets · RAM+KV Footprint, Tok/s & Thermal Verdict",
+        "summary": "Deterministic edge quantization and NPU deployment simulator comparing FP16, INT8/Q8_0, AWQ-INT4, GPTQ-INT4, GGUF Q4_K_M, and Q2_K across Apple M4 Max, iPhone 16 Pro, Jetson Orin Nano, Snapdragon X Elite, and Raspberry Pi 5 for 1B..14B models.",
+        "href": "edge-quant-lab.html",
+        "tags": ["quantization", "edge", "npu", "gguf", "awq", "gptq", "int4", "int8", "on-device", "battery", "thermal", "oom"],
+    },
+    {
+        "id": "ann-index-lab",
+        "title": "Vector DB & ANN Index Internals Lab",
+        "subtitle": "Flat · HNSW · IVF-PQ · DiskANN · 1M..100M Vectors & Filter Selectivity",
+        "summary": "Deterministic ANN index internals simulator comparing Flat Brute-Force, HNSW, IVF-PQ, and DiskANN/Vamana across 1M..100M 1536-d vectors with Recall@10, QPS, p95 latency, RAM/SSD footprint, and pre-filter vs post-filter selectivity collapse.",
+        "href": "ann-index-lab.html",
+        "tags": ["vector-db", "ann", "hnsw", "ivf-pq", "diskann", "vamana", "recall", "qps", "selectivity", "filtering", "embeddings"],
     },
     {
         "id": "tour",

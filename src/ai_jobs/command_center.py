@@ -92,6 +92,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "receipt_sha256",
         "page_href": "voice-lab.html",
     },
+    {
+        "id": "edge_quant_receipt",
+        "title": "Edge Quantization & NPU Lab",
+        "rel_path": "experiments/results/edge_quant_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "receipt_sha256",
+        "page_href": "edge-quant-lab.html",
+    },
     # Layer 2: Retrieval & Agents
     {
         "id": "rag_lab_receipt",
@@ -100,6 +108,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "retrieval_agents",
         "scheme": "receipt_sha256",
         "page_href": "rag-lab.html",
+    },
+    {
+        "id": "ann_index_receipt",
+        "title": "Vector DB & ANN Index Lab",
+        "rel_path": "experiments/results/ann_index_receipt.json",
+        "layer": "retrieval_agents",
+        "scheme": "receipt_sha256",
+        "page_href": "ann-index-lab.html",
     },
     {
         "id": "memory_lab_receipt",
@@ -174,6 +190,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "security_eval",
         "scheme": "receipt_sha256",
         "page_href": "rollout-lab.html",
+    },
+    {
+        "id": "data_curation_receipt",
+        "title": "Data Curation & Collapse Lab",
+        "rel_path": "experiments/results/data_curation_receipt.json",
+        "layer": "security_eval",
+        "scheme": "receipt_sha256",
+        "page_href": "data-curation-lab.html",
     },
     # Layer 5: Governance & Proof
     {
@@ -301,6 +325,9 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         "cluster_lab_receipt",
         "memory_lab_receipt",
         "finops_receipt",
+        "data_curation_receipt",
+        "edge_quant_receipt",
+        "ann_index_receipt",
     ):
         inv_ok = int(data.get("invariants_passed", 0))
         inv_tot = int(data.get("invariants_total", 0))

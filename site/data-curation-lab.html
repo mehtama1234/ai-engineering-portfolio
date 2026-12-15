@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic Data, Deduplication &amp; Distillation Collapse Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .dc-wrap, .dc-wrap * { box-sizing:border-box; }
+    .dc-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .dc-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .dc-btn { display:inline-block; padding:8px 12px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .dc-btn:hover { border-color:var(--rust); }
+    .dc-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .dc-btn--primary:hover { opacity:0.92; }
+    .dc-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .dc-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .dc-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .dc-subhead { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:0 0 6px; }
+    .dc-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .dc-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .dc-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .dc-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .dc-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .dc-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .dc-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .dc-banner--warn { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .dc-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .dc-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .dc-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .dc-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .dc-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .dc-charts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+    .dc-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .dc-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .dc-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:12px; font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; color:var(--ink); }
+    @media (max-width:960px) {
+      .dc-charts-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:860px) {
+      .dc-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .dc-controls, .dc-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum is-on">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a is-on">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Data Curation &amp; Synthetic Collapse Lab</span>
+            <span class="ev-pill">4 Corpora &middot; 3 Dedup Engines &middot; Gen 1&ndash;8</span>
+          </div>
+          <h1>Synthetic Data, Deduplication &amp; Distillation Collapse Lab</h1>
+          <p class="sd-hero__ans">Model how fuzzy deduplication (MinHash and SimHash), toxicity and personal-data filters, teacher-to-student distillation (70B to 8B or 3B), and recursive synthetic training loops shape token yield, model quality, and long-term model collapse.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#data-curation-lab">Launch Simulator</a>
+            <a class="sd-btn" href="cluster-lab.html">3D Cluster Lab</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>Gen 1&ndash;8</strong><span>Collapse Horizon</span></div>
+          <div class="sd-stat"><strong id="dc-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Lab Invariants</span></div>
+          <div class="sd-stat"><strong><code>161bbb0b29</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap dc-wrap">
+      <section class="sd-sec">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>Why Pure Synthetic Loops Collapse Like a Photocopy of a Photocopy</h3>
+          <p>Imagine editing a giant study binder before an exam. First, you throw out repeated photocopies of the same chapter (<strong>deduplication</strong>) and tear out offensive or private pages (<strong>toxicity and personal-data filtering</strong>) so every remaining page teaches something new. Next, a senior tutor writes concise worked examples for a younger student (<strong>teacher-to-student distillation</strong>). That works well when grounded in original textbooks. But if generation after generation only studies the previous student&rsquo;s summary&mdash;like making a photocopy of a photocopy&mdash;subtle edge cases fade away until every page blurs into repetitive noise (<strong>model collapse</strong>).</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> Deduplicate aggressively to raise information density, blend synthetic teacher examples for faster student learning, and always anchor every training generation with fresh human data to prevent tail-distribution collapse.</p>
+        </div>
+      </section>
+
+      <section class="sd-sec" id="data-curation-lab">
+        <h2>Interactive Curation, Distillation &amp; Model-Collapse Workbench</h2>
+        <p class="sd-lead">Pick a raw text source, deduplication engine, and teacher-student pair, then tune similarity thresholds, safety filter strictness, synthetic mix ratio, and student token budget to inspect yield and multi-generation perplexity.</p>
+
+        <div class="dc-subhead">Raw Corpus Preset</div>
+        <div class="dc-presets" role="group" aria-label="Corpus presets"><button type="button" class="dc-btn dc-btn--primary" data-corpus="web_crawl_common">Common Web Crawl</button><button type="button" class="dc-btn" data-corpus="code_repositories">Public Code Repositories</button><button type="button" class="dc-btn" data-corpus="scientific_papers">Scientific &amp; Technical Papers</button><button type="button" class="dc-btn" data-corpus="enterprise_mixed">Enterprise Mixed (Web + Code + Docs)</button></div>
+
+        <div class="dc-subhead">Deduplication Method</div>
+        <div class="dc-presets" role="group" aria-label="Deduplication methods"><button type="button" class="dc-btn" data-dedup="exact_hash">Exact SHA-256 Hash</button><button type="button" class="dc-btn" data-dedup="simhash_64">SimHash 64-Bit (Hamming)</button><button type="button" class="dc-btn dc-btn--primary" data-dedup="minhash_lsh">MinHash LSH (Jaccard)</button></div>
+
+        <div class="dc-subhead">Teacher &rarr; Student Distillation Pair</div>
+        <div class="dc-presets" role="group" aria-label="Distillation pairs"><button type="button" class="dc-btn dc-btn--primary" data-pair="teacher_70b_to_8b">70B Teacher -&gt; 8B Student</button><button type="button" class="dc-btn" data-pair="teacher_70b_to_3b">70B Teacher -&gt; 3B Student</button><button type="button" class="dc-btn" data-pair="teacher_405b_to_8b">405B Teacher -&gt; 8B Student</button></div>
+
+        <div class="dc-workbench">
+          <div class="dc-panel">
+            <h3>Curation, Filtering &amp; Distillation Controls</h3>
+            <div class="dc-controls">
+              <div class="dc-field">
+                <label class="dc-label" for="dc-raw">Raw Corpus Size <strong id="dc-raw-val">10.0T</strong></label>
+                <input class="dc-range" id="dc-raw" type="range" min="0.5" max="50.0" step="0.5" value="10.0"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-jaccard">Jaccard Threshold <strong id="dc-jaccard-val">0.80</strong></label>
+                <input class="dc-range" id="dc-jaccard" type="range" min="0.50" max="0.98" step="0.02" value="0.8"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-tox">Toxicity Strictness <strong id="dc-tox-val">0.65</strong></label>
+                <input class="dc-range" id="dc-tox" type="range" min="0.00" max="1.00" step="0.05" value="0.65"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-pii">PII Strictness <strong id="dc-pii-val">0.80</strong></label>
+                <input class="dc-range" id="dc-pii" type="range" min="0.00" max="1.00" step="0.05" value="0.8"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-synth">Synthetic Mix Ratio <strong id="dc-synth-val">30%</strong></label>
+                <input class="dc-range" id="dc-synth" type="range" min="0" max="100" step="5" value="30.0"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-temp">Distillation Temp <strong id="dc-temp-val">1.6</strong></label>
+                <input class="dc-range" id="dc-temp" type="range" min="0.5" max="3.0" step="0.1" value="1.6"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-budget">Student Budget <strong id="dc-budget-val">500B</strong></label>
+                <input class="dc-range" id="dc-budget" type="range" min="50" max="4000" step="50" value="500.0"/>
+              </div>
+              <div class="dc-field">
+                <label class="dc-label" for="dc-gens">Recursive Generations <strong id="dc-gens-val">8</strong></label>
+                <input class="dc-range" id="dc-gens" type="range" min="2" max="8" step="1" value="8"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="dc-panel">
+            <h3>Curation Yield, Distillation &amp; Collapse Verdict</h3>
+            <div id="dc-status-banner" class="dc-banner dc-banner--ok">
+              <strong>Stable Curated Mix</strong> on Common Web Crawl: Clean real yield 51.6% (5.16T kept), student score 75.0 (88.7% of teacher), Gen-8 Mixed PPL 22.2 vs. Pure Synthetic 149.6.
+            </div>
+
+            <div class="dc-metrics">
+              <div class="dc-metric">
+                <div class="dc-metric__k">Clean Real Yield</div>
+                <div class="dc-metric__v" id="dc-m-yield">51.6%</div>
+                <div class="dc-metric__sub" id="dc-m-yield-sub">5.16T / 10.0T kept</div>
+              </div>
+              <div class="dc-metric">
+                <div class="dc-metric__k">Unique Info Density</div>
+                <div class="dc-metric__v" id="dc-m-density">76.0/100</div>
+                <div class="dc-metric__sub" id="dc-m-density-sub">Dedup removed 40.3%</div>
+              </div>
+              <div class="dc-metric">
+                <div class="dc-metric__k">Student Score</div>
+                <div class="dc-metric__v" id="dc-m-score">75.0</div>
+                <div class="dc-metric__sub" id="dc-m-score-sub">Loss 2.013 &middot; 88.7% teacher</div>
+              </div>
+              <div class="dc-metric">
+                <div class="dc-metric__k">Filter Residuals</div>
+                <div class="dc-metric__v" id="dc-m-res">Tox 0.71%</div>
+                <div class="dc-metric__sub" id="dc-m-res-sub">PII 0.15% &middot; FP loss 3.2%</div>
+              </div>
+              <div class="dc-metric">
+                <div class="dc-metric__k">Gen-8 Mixed PPL</div>
+                <div class="dc-metric__v" id="dc-m-mixed">22.2</div>
+                <div class="dc-metric__sub" id="dc-m-mixed-sub">Tail variance 75.0%</div>
+              </div>
+              <div class="dc-metric">
+                <div class="dc-metric__k">Pure-Synth Collapse</div>
+                <div class="dc-metric__v" id="dc-m-pure">149.6 PPL</div>
+                <div class="dc-metric__sub" id="dc-m-pure-sub">9.4x Gen-1 &middot; Cost $45.0k</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-charts-grid">
+          <div class="dc-chart-card">
+            <h3>Multi-Generation Model Collapse Perplexity Curve</h3>
+            <div id="dc-collapse-chart"><svg class="sd-svg" id="dc-svg-collapse" viewBox="0 0 720 320" role="img" aria-label="Multi-generation recursive model collapse perplexity curve comparing Real-Only, Mixed, and Pure Synthetic loops"><rect x="0" y="0" width="720" height="320" rx="6" fill="var(--sand)" stroke="var(--line)"/><rect x="68" y="11" width="12" height="4" rx="2" fill="var(--mark-1)"/><text x="85" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Real-Only Anchor</text><rect x="203" y="11" width="12" height="4" rx="2" fill="var(--rust)"/><text x="220" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Mixed (30% Synth)</text><rect x="343" y="11" width="12" height="4" rx="2" fill="var(--hold)"/><text x="360" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Pure Synthetic (100%)</text><line x1="68" y1="272.0" x2="686" y2="272.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="275.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0</text><line x1="68" y1="215.0" x2="686" y2="215.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="218.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">38</text><line x1="68" y1="158.0" x2="686" y2="158.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="161.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">75</text><line x1="68" y1="101.0" x2="686" y2="101.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="104.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">112</text><line x1="68" y1="44.0" x2="686" y2="44.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="47.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">150</text><text x="68.0" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 1</text><text x="156.3" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 2</text><text x="244.6" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 3</text><text x="332.9" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 4</text><text x="421.1" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 5</text><text x="509.4" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 6</text><text x="597.7" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 7</text><text x="686.0" y="288" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen 8</text><polyline fill="none" stroke="var(--hold)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3" points="68.0,247.7 156.3,241.6 244.6,231.5 332.9,216.6 421.1,194.8 509.4,162.6 597.7,115.2 686.0,44.6"/><circle cx="68.0" cy="247.7" r="3.4" fill="var(--hold)"/><circle cx="156.3" cy="241.6" r="3.4" fill="var(--hold)"/><circle cx="244.6" cy="231.5" r="3.4" fill="var(--hold)"/><circle cx="332.9" cy="216.6" r="3.4" fill="var(--hold)"/><circle cx="421.1" cy="194.8" r="3.4" fill="var(--hold)"/><circle cx="509.4" cy="162.6" r="3.4" fill="var(--hold)"/><circle cx="597.7" cy="115.2" r="3.4" fill="var(--hold)"/><circle cx="686.0" cy="44.6" r="3.4" fill="var(--hold)"/><polyline fill="none" stroke="var(--rust)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="68.0,247.7 156.3,246.9 244.6,245.8 332.9,244.5 421.1,243.2 509.4,241.6 597.7,240.0 686.0,238.2"/><circle cx="68.0" cy="247.7" r="3.4" fill="var(--rust)"/><circle cx="156.3" cy="246.9" r="3.4" fill="var(--rust)"/><circle cx="244.6" cy="245.8" r="3.4" fill="var(--rust)"/><circle cx="332.9" cy="244.5" r="3.4" fill="var(--rust)"/><circle cx="421.1" cy="243.2" r="3.4" fill="var(--rust)"/><circle cx="509.4" cy="241.6" r="3.4" fill="var(--rust)"/><circle cx="597.7" cy="240.0" r="3.4" fill="var(--rust)"/><circle cx="686.0" cy="238.2" r="3.4" fill="var(--rust)"/><polyline fill="none" stroke="var(--mark-1)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="68.0,247.7 156.3,247.6 244.6,247.5 332.9,247.4 421.1,247.3 509.4,247.2 597.7,247.1 686.0,247.0"/><circle cx="68.0" cy="247.7" r="3.4" fill="var(--mark-1)"/><circle cx="156.3" cy="247.6" r="3.4" fill="var(--mark-1)"/><circle cx="244.6" cy="247.5" r="3.4" fill="var(--mark-1)"/><circle cx="332.9" cy="247.4" r="3.4" fill="var(--mark-1)"/><circle cx="421.1" cy="247.3" r="3.4" fill="var(--mark-1)"/><circle cx="509.4" cy="247.2" r="3.4" fill="var(--mark-1)"/><circle cx="597.7" cy="247.1" r="3.4" fill="var(--mark-1)"/><circle cx="686.0" cy="247.0" r="3.4" fill="var(--mark-1)"/><text x="680.0" y="56.0" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Pure 149.6 PPL</text><line x1="68" y1="272" x2="686" y2="272" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="68" y1="44" x2="68" y2="272" stroke="var(--line-strong)" stroke-width="1.5"/><text x="377.0" y="312" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Recursive Training Generation (Lower Perplexity = Stronger Generalization)</text></svg></div>
+          </div>
+          <div class="dc-chart-card">
+            <h3>Data Curation &amp; Distillation Token Funnel</h3>
+            <div id="dc-funnel-chart"><svg class="sd-svg" id="dc-svg-funnel" viewBox="0 0 720 320" role="img" aria-label="Data curation and distillation token funnel from raw corpus to student token budget"><rect x="0" y="0" width="720" height="320" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="166" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Token Volume Funnel (Trillions of Tokens &middot; % of Raw Corpus)</text><line x1="166.0" y1="40" x2="166.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="166.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.0T</text><line x1="275.0" y1="40" x2="275.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="275.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">2.5T</text><line x1="384.0" y1="40" x2="384.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="384.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">5.0T</text><line x1="493.0" y1="40" x2="493.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="493.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">7.5T</text><line x1="602.0" y1="40" x2="602.0" y2="276" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="602.0" y="292" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">10.0T</text><text x="156" y="62.6" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Raw Corpus</text><text x="156" y="74.6" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">Common Web Crawl ingest</text><rect x="166.0" y="49.6" width="436.0" height="28.0" rx="4" fill="var(--mark-2)" stroke="var(--sand)" stroke-width="0.6"/><text x="610.0" y="67.6" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">10.00T (100.0%)</text><text x="156" y="109.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">After Dedup</text><text x="156" y="121.8" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">MinHash LSH (Jaccard) (J=0.80)</text><rect x="166.0" y="96.8" width="260.3" height="28.0" rx="4" fill="var(--mark-1)" stroke="var(--sand)" stroke-width="0.6"/><text x="434.3" y="114.8" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">5.97T (59.7%)</text><text x="156" y="157.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Toxicity &amp; PII Clean</text><text x="156" y="169.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">Tox 0.71% / PII 0.15% residual</text><rect x="166.0" y="144.0" width="224.9" height="28.0" rx="4" fill="var(--peach)" stroke="var(--sand)" stroke-width="0.6"/><text x="398.9" y="162.0" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">5.16T (51.6%)</text><text x="156" y="204.2" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Curated Mix (+Synth)</text><text x="156" y="216.2" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">30% synthetic teacher blend</text><rect x="166.0" y="191.2" width="231.5" height="28.0" rx="4" fill="var(--rust)" stroke="var(--sand)" stroke-width="0.6"/><text x="405.5" y="209.2" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">5.31T (53.1%)</text><text x="156" y="251.4" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Student Token Budget</text><text x="156" y="263.4" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">70B Teacher -&gt; 8B Student (74.9 score)</text><rect x="166.0" y="238.4" width="21.8" height="28.0" rx="4" fill="var(--rust-dark)" stroke="var(--sand)" stroke-width="0.6"/><text x="195.8" y="256.4" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">0.50T (5.0%)</text><line x1="166" y1="276" x2="602" y2="276" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="166" y1="40" x2="166" y2="276" stroke="var(--line-strong)" stroke-width="1.5"/><text x="384.0" y="312" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Curation Pipeline Yield: Raw Crawl &rarr; Dedup &rarr; Toxicity/PII Clean &rarr; Synthetic Blend &rarr; Student Budget</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Reference Corpus Curation &amp; Collapse Benchmark Matrix</h2>
+        <p class="sd-lead">Baseline comparison across all four corpora using MinHash LSH (J=0.80), 30% synthetic distillation blend (70B &rarr; 8B), and 8 recursive generations.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Corpus</th>
+                <th>Raw</th>
+                <th>After Dedup</th>
+                <th>Clean Real Yield</th>
+                <th>Info Density</th>
+                <th>Student Score</th>
+                <th>Gen-8 PPL (Mixed vs. Pure)</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Common Web Crawl</strong></td><td>10.0T</td><td>5.97T</td><td>5.16T (51.6%)</td><td>76.0</td><td>75.0</td><td>22.2 vs. 149.6</td><td>Stable Curated Mix</td></tr><tr><td><strong>Public Code Repositories</strong></td><td>4.0T</td><td>2.11T</td><td>1.89T (47.2%)</td><td>96.3</td><td>76.3</td><td>13.0 vs. 80.6</td><td>Stable Curated Mix</td></tr><tr><td><strong>Scientific &amp; Technical Papers</strong></td><td>1.8T</td><td>1.50T</td><td>1.40T (78.0%)</td><td>98.3</td><td>76.5</td><td>15.4 vs. 94.6</td><td>Stable Curated Mix</td></tr><tr><td><strong>Enterprise Mixed (Web + Code + Docs)</strong></td><td>6.0T</td><td>4.11T</td><td>3.57T (59.5%)</td><td>87.2</td><td>75.7</td><td>17.8 vs. 114.3</td><td>Stable Curated Mix</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <p class="sd-lead">All 8 data-curation, distillation, and model-collapse invariants are checked deterministically and sealed with a timestamp-free SHA-256 digest: <code>161bbb0b292c93cb54e633cb6de7f5bc118143d47cb240a1aad12bada29e4d43</code>.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invariant</th>
+                <th>Status</th>
+                <th>Verified Detail</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><code>INV-01</code></td><td>minhash_removes_more_duplicates_than_exact_hash</td><td><strong>PASS</strong></td><td>MinHash removal 40.3% (density 76.0) vs. Exact Hash 25.6% (density 67.5)</td></tr><tr><td><code>INV-02</code></td><td>lower_jaccard_threshold_increases_dedup_aggressiveness</td><td><strong>PASS</strong></td><td>J=0.60 removes 46.0% (5.40T kept) vs. J=0.95 36.1% (6.39T kept)</td></tr><tr><td><code>INV-03</code></td><td>stricter_toxicity_and_pii_filters_reduce_residuals_and_yield</td><td><strong>PASS</strong></td><td>Strict 0.95 -&gt; tox 0.26%, PII 0.09%, yield 48.8% vs. Lax 0.10 -&gt; tox 4.63%, yield 57.9%</td></tr><tr><td><code>INV-04</code></td><td>distillation_70b_to_8b_outperforms_70b_to_3b_student</td><td><strong>PASS</strong></td><td>70B-&gt;8B score 75.0 (loss 2.013) vs. 70B-&gt;3B score 66.7 (loss 2.323)</td></tr><tr><td><code>INV-05</code></td><td>larger_student_token_budget_improves_distillation_score</td><td><strong>PASS</strong></td><td>2000B budget score 76.9 (loss 1.943) vs. 100B budget 68.9 (loss 2.236)</td></tr><tr><td><code>INV-06</code></td><td>pure_synthetic_recursion_triggers_exponential_model_collapse</td><td><strong>PASS</strong></td><td>Gen-8 pure-synthetic PPL 149.6 (9.37x Gen-1), tail variance 14.0%</td></tr><tr><td><code>INV-07</code></td><td>real_anchor_prevents_collapse_and_bounds_mixed_drift</td><td><strong>PASS</strong></td><td>Gen-8 Real 16.42 (tail 97.9%) &lt; Mixed 22.24 &lt; Pure 149.60</td></tr><tr><td><code>INV-08</code></td><td>curation_funnel_conservation_and_determinism</td><td><strong>PASS</strong></td><td>All 4 corpora obey raw &gt;= dedup &gt;= clean &gt; 0 and deterministic replay is exact</td></tr></tbody>
+          </table>
+        </div>
+        <pre class="dc-pre">PYTHONPATH=src python3 -m ai_jobs.data_curation_lab --verify-all
+PYTHONPATH=src python3 -m ai_jobs.data_curation_lab --verify-receipt experiments/results/data_curation_receipt.json</pre>
+      </section>
+    </main>
+
+    <script>
+    (function () {
+      var PAYLOAD = {"corpora": {"web_crawl_common": {"id": "web_crawl_common", "name": "Common Web Crawl", "description": "Broad web snapshots with heavy boilerplate repetition, moderate toxicity, and scattered PII.", "default_raw_tokens_t": 10.0, "exact_dup_rate": 0.24, "near_dup_rate": 0.34, "toxic_rate": 0.065, "pii_rate": 0.032, "base_quality": 0.58, "base_perplexity": 16.5}, "code_repositories": {"id": "code_repositories", "name": "Public Code Repositories", "description": "Source repositories with high fork/vendored duplication, low toxicity, and elevated secrets/email PII.", "default_raw_tokens_t": 4.0, "exact_dup_rate": 0.36, "near_dup_rate": 0.28, "toxic_rate": 0.012, "pii_rate": 0.048, "base_quality": 0.76, "base_perplexity": 9.8}, "scientific_papers": {"id": "scientific_papers", "name": "Scientific & Technical Papers", "description": "Peer-reviewed preprints and technical monographs with low duplication and high baseline density.", "default_raw_tokens_t": 1.8, "exact_dup_rate": 0.08, "near_dup_rate": 0.14, "toxic_rate": 0.005, "pii_rate": 0.015, "base_quality": 0.88, "base_perplexity": 11.4}, "enterprise_mixed": {"id": "enterprise_mixed", "name": "Enterprise Mixed (Web + Code + Docs)", "description": "Balanced enterprise pretraining mix combining web crawl, internal documentation, and code with elevated PII.", "default_raw_tokens_t": 6.0, "exact_dup_rate": 0.18, "near_dup_rate": 0.26, "toxic_rate": 0.035, "pii_rate": 0.055, "base_quality": 0.72, "base_perplexity": 13.2}}, "dedup_methods": {"exact_hash": {"id": "exact_hash", "name": "Exact SHA-256 Hash", "description": "Removes bit-identical documents and lines only; misses templated boilerplate and minor edits.", "exact_capture": 0.98, "near_dup_capture": 0.12, "false_positive_loss": 0.002, "compute_cost_per_t_usd": 180.0, "info_density_lift": 0.06}, "simhash_64": {"id": "simhash_64", "name": "SimHash 64-Bit (Hamming)", "description": "Locality-sensitive 64-bit fingerprint catching boilerplate pages and small edits at low memory cost.", "exact_capture": 0.99, "near_dup_capture": 0.68, "false_positive_loss": 0.015, "compute_cost_per_t_usd": 420.0, "info_density_lift": 0.16}, "minhash_lsh": {"id": "minhash_lsh", "name": "MinHash LSH (Jaccard)", "description": "Shingle-based MinHash with LSH banding removing fuzzy near-duplicates across Jaccard thresholds.", "exact_capture": 1.0, "near_dup_capture": 0.92, "false_positive_loss": 0.022, "compute_cost_per_t_usd": 780.0, "info_density_lift": 0.25}}, "distillation_pairs": {"teacher_70b_to_8b": {"id": "teacher_70b_to_8b", "name": "70B Teacher -> 8B Student", "description": "Standard production distillation pairing a 70B reasoning teacher with an 8B serving student.", "teacher_params_b": 70.0, "student_params_b": 8.0, "teacher_score": 84.5, "base_student_score": 64.0, "capacity_ceiling": 80.2, "teacher_gen_usd_per_b_tok": 145.0, "student_train_usd_per_b_tok": 28.0, "scaling_alpha": 0.32}, "teacher_70b_to_3b": {"id": "teacher_70b_to_3b", "name": "70B Teacher -> 3B Student", "description": "Compact distillation targeting edge/low-latency 3B models with a tighter parameter capacity ceiling.", "teacher_params_b": 70.0, "student_params_b": 3.0, "teacher_score": 84.5, "base_student_score": 52.5, "capacity_ceiling": 73.5, "teacher_gen_usd_per_b_tok": 145.0, "student_train_usd_per_b_tok": 12.0, "scaling_alpha": 0.28}, "teacher_405b_to_8b": {"id": "teacher_405b_to_8b", "name": "405B Teacher -> 8B Student", "description": "Frontier-teacher distillation trading higher synthetic generation cost for stronger student headroom.", "teacher_params_b": 405.0, "student_params_b": 8.0, "teacher_score": 89.2, "base_student_score": 64.0, "capacity_ceiling": 82.8, "teacher_gen_usd_per_b_tok": 520.0, "student_train_usd_per_b_tok": 28.0, "scaling_alpha": 0.35}}, "default_config": {"corpus": "web_crawl_common", "dedup_method": "minhash_lsh", "distillation_pair": "teacher_70b_to_8b", "raw_tokens_t": 10.0, "jaccard_threshold": 0.8, "toxicity_strictness": 0.65, "pii_strictness": 0.8, "synthetic_ratio_pct": 30.0, "distillation_temp": 1.6, "student_token_budget_b": 500.0, "generations": 8}, "max_generations": 8};
+      var CORPORA = PAYLOAD.corpora;
+      var DEDUP_METHODS = PAYLOAD.dedup_methods;
+      var DISTILLATION_PAIRS = PAYLOAD.distillation_pairs;
+      var DEFAULT_CONFIG = PAYLOAD.default_config;
+
+      var state = Object.assign({}, DEFAULT_CONFIG);
+      var liveMode = false;
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function round2(v) {
+        return Math.round((v + Number.EPSILON) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round((v + Number.EPSILON) * 10000) / 10000;
+      }
+
+      function fmtUsdCompact(val) {
+        var absV = Math.abs(val);
+        var sign = val < 0 ? "-" : "";
+        if (absV >= 1000000) return sign + "$" + (absV / 1000000).toFixed(2) + "M";
+        if (absV >= 1000) return sign + "$" + (absV / 1000).toFixed(1) + "k";
+        return sign + "$" + absV.toFixed(0);
+      }
+
+      function loopMetrics(basePplCurated, synFrac, pureRate, step) {
+        if (step === 0) return [basePplCurated, 100.0];
+        var effRate = Math.pow(synFrac, 1.65) * pureRate;
+        var tailVarPct = 100.0 * Math.exp(-(0.003 + effRate * 1.15) * step);
+        var ppl = basePplCurated * Math.exp(0.004 * step + effRate * 0.92 * Math.pow(step, 1.18));
+        return [ppl, tailVarPct];
+      }
+
+      function simulateDataCurationStatic(rawCfg) {
+        var corpusId = (rawCfg && rawCfg.corpus && CORPORA[rawCfg.corpus]) ? rawCfg.corpus : DEFAULT_CONFIG.corpus;
+        var dedupId = (rawCfg && rawCfg.dedup_method && DEDUP_METHODS[rawCfg.dedup_method]) ? rawCfg.dedup_method : DEFAULT_CONFIG.dedup_method;
+        var pairId = (rawCfg && rawCfg.distillation_pair && DISTILLATION_PAIRS[rawCfg.distillation_pair]) ? rawCfg.distillation_pair : DEFAULT_CONFIG.distillation_pair;
+        var corpus = CORPORA[corpusId];
+        var method = DEDUP_METHODS[dedupId];
+        var pair = DISTILLATION_PAIRS[pairId];
+
+        var cfg = {
+          corpus: corpusId,
+          dedup_method: dedupId,
+          distillation_pair: pairId,
+          raw_tokens_t: (rawCfg && rawCfg.raw_tokens_t !== undefined) ? Number(rawCfg.raw_tokens_t) : corpus.default_raw_tokens_t,
+          jaccard_threshold: (rawCfg && rawCfg.jaccard_threshold !== undefined) ? Number(rawCfg.jaccard_threshold) : DEFAULT_CONFIG.jaccard_threshold,
+          toxicity_strictness: (rawCfg && rawCfg.toxicity_strictness !== undefined) ? Number(rawCfg.toxicity_strictness) : DEFAULT_CONFIG.toxicity_strictness,
+          pii_strictness: (rawCfg && rawCfg.pii_strictness !== undefined) ? Number(rawCfg.pii_strictness) : DEFAULT_CONFIG.pii_strictness,
+          synthetic_ratio_pct: (rawCfg && rawCfg.synthetic_ratio_pct !== undefined) ? Number(rawCfg.synthetic_ratio_pct) : DEFAULT_CONFIG.synthetic_ratio_pct,
+          distillation_temp: (rawCfg && rawCfg.distillation_temp !== undefined) ? Number(rawCfg.distillation_temp) : DEFAULT_CONFIG.distillation_temp,
+          student_token_budget_b: (rawCfg && rawCfg.student_token_budget_b !== undefined) ? Number(rawCfg.student_token_budget_b) : DEFAULT_CONFIG.student_token_budget_b,
+          generations: (rawCfg && rawCfg.generations !== undefined) ? parseInt(rawCfg.generations, 10) : DEFAULT_CONFIG.generations,
+        };
+
+        var rawTokensT = cfg.raw_tokens_t;
+        var jaccardThreshold = cfg.jaccard_threshold;
+        var toxStrict = cfg.toxicity_strictness;
+        var piiStrict = cfg.pii_strictness;
+        var synRatioPct = cfg.synthetic_ratio_pct;
+        var synFrac = synRatioPct / 100.0;
+        var realFrac = 1.0 - synFrac;
+        var temp = cfg.distillation_temp;
+        var budgetB = cfg.student_token_budget_b;
+        var generations = cfg.generations;
+
+        var aggressiveness = clamp((1.0 - jaccardThreshold) / 0.50, 0.04, 1.0);
+        var exactRemovedFrac = corpus.exact_dup_rate * method.exact_capture;
+        var nearCapture = method.near_dup_capture * (0.45 + 0.55 * aggressiveness);
+        var nearRemovedFrac = (1.0 - exactRemovedFrac) * corpus.near_dup_rate * nearCapture;
+        var dedupFpLoss = (1.0 - exactRemovedFrac - nearRemovedFrac) * method.false_positive_loss * Math.pow(aggressiveness, 1.4);
+        var afterDedupFrac = clamp(1.0 - exactRemovedFrac - nearRemovedFrac - dedupFpLoss, 0.15, 0.98);
+        var afterDedupTokensT = rawTokensT * afterDedupFrac;
+        var dedupRemovalPct = (1.0 - afterDedupFrac) * 100.0;
+        var uniqueInfoDensity = clamp(
+          corpus.base_quality * 100.0
+          + (exactRemovedFrac + nearRemovedFrac) * 32.0
+          + method.info_density_lift * 22.0
+          - dedupFpLoss * 65.0,
+          20.0,
+          99.0
+        );
+
+        var toxRecall = 1.0 - Math.exp(-3.4 * toxStrict);
+        var toxRemovedFrac = corpus.toxic_rate * toxRecall;
+        var toxFpLoss = 0.065 * Math.pow(toxStrict, 2.2);
+        var residualToxicityPct = corpus.toxic_rate * (1.0 - toxRecall) * 100.0;
+
+        var piiRecall = 1.0 - Math.exp(-3.8 * piiStrict);
+        var piiRemovedFrac = corpus.pii_rate * piiRecall;
+        var piiFpLoss = 0.035 * Math.pow(piiStrict, 2.0);
+        var residualPiiPct = corpus.pii_rate * (1.0 - piiRecall) * 100.0;
+
+        var filterRetentionFrac = clamp(1.0 - toxRemovedFrac - toxFpLoss - piiRemovedFrac - piiFpLoss, 0.35, 1.0);
+        var cleanRealTokensT = afterDedupTokensT * filterRetentionFrac;
+        var overallCleanYieldPct = (cleanRealTokensT / rawTokensT) * 100.0;
+        var falsePositiveLossPct = (dedupFpLoss + afterDedupFrac * (toxFpLoss + piiFpLoss)) * 100.0;
+
+        var realBudgetB = budgetB * realFrac;
+        var synthBudgetB = budgetB * synFrac;
+        var curatedMixTokensT = cleanRealTokensT + (synthBudgetB / 1000.0);
+
+        var tempQuality = Math.exp(-0.5 * Math.pow((temp - 1.6) / 0.95, 2));
+        var cleanQuality = clamp((uniqueInfoDensity / 100.0) * (1.0 - (residualToxicityPct / 100.0) * 0.6), 0.35, 1.0);
+        var distillBoost = (1.0 - Math.exp(-3.2 * synFrac)) * tempQuality;
+        var diversityPenalty = Math.pow(Math.max(0.0, synFrac - 0.50), 1.8) * 14.0;
+
+        var budgetScale = 1.0 - Math.exp(-pair.scaling_alpha * (budgetB / 100.0));
+        var budgetScaleRef = 1.0 - Math.exp(-pair.scaling_alpha * 5.0);
+        var budgetScaleNorm = clamp(budgetScale / budgetScaleRef, 0.45, 1.18);
+
+        var headroom = pair.capacity_ceiling - pair.base_student_score;
+        var rawGain = headroom * (0.42 * cleanQuality + 0.58 * distillBoost) * budgetScaleNorm - diversityPenalty;
+        var studentScore = clamp(pair.base_student_score + rawGain, 35.0, pair.capacity_ceiling);
+        var teacherRetentionPct = (studentScore / pair.teacher_score) * 100.0;
+        var studentLoss = clamp(1.35 + 2.4 * Math.pow((100.0 - studentScore) / 65.0, 1.35), 1.10, 4.50);
+
+        var dedupCostUsd = rawTokensT * method.compute_cost_per_t_usd;
+        var filterCostUsd = afterDedupTokensT * (120.0 + 180.0 * (toxStrict + piiStrict) / 2.0);
+        var teacherSynthCostUsd = synthBudgetB * pair.teacher_gen_usd_per_b_tok;
+        var studentTrainCostUsd = budgetB * pair.student_train_usd_per_b_tok;
+        var totalPipelineCostUsd = dedupCostUsd + filterCostUsd + teacherSynthCostUsd + studentTrainCostUsd;
+
+        var qualityLift = (uniqueInfoDensity - corpus.base_quality * 100.0) / 45.0;
+        var basePplCurated = corpus.base_perplexity * clamp(1.0 - 0.08 * qualityLift, 0.86, 1.05);
+        var pureRate = (0.28 + 0.14 * (1.0 - tempQuality)) * (1.0 - 0.18 * (uniqueInfoDensity / 100.0));
+
+        var collapseCurve = [];
+        for (var gen = 1; gen <= generations; gen++) {
+          var step = gen - 1;
+          var rM = loopMetrics(basePplCurated, 0.0, pureRate, step);
+          var mM = loopMetrics(basePplCurated, synFrac, pureRate, step);
+          var pM = loopMetrics(basePplCurated, 1.0, pureRate, step);
+          collapseCurve.push({
+            generation: gen,
+            real_only_ppl: round2(rM[0]),
+            mixed_ppl: round2(mM[0]),
+            pure_synthetic_ppl: round2(pM[0]),
+            real_only_tail_var_pct: round2(rM[1]),
+            mixed_tail_var_pct: round2(mM[1]),
+            pure_synthetic_tail_var_pct: round2(pM[1]),
+          });
+        }
+
+        var finalGen = collapseCurve[collapseCurve.length - 1];
+        var gen1Ppl = collapseCurve[0].real_only_ppl;
+        var mixedCollapseRatio = finalGen.mixed_ppl / Math.max(0.01, gen1Ppl);
+        var pureCollapseRatio = finalGen.pure_synthetic_ppl / Math.max(0.01, gen1Ppl);
+
+        var collapseVerdict = "MODEL_COLLAPSE_RISK";
+        var verdictLabel = "Model Collapse Risk";
+        if (mixedCollapseRatio <= 1.45 && residualToxicityPct <= 1.2 && residualPiiPct <= 1.0) {
+          collapseVerdict = "STABLE_CURATED_MIX";
+          verdictLabel = "Stable Curated Mix";
+        } else if (mixedCollapseRatio <= 2.2) {
+          collapseVerdict = "MODERATE_TAIL_DRIFT";
+          verdictLabel = "Moderate Tail Drift";
+        }
+
+        var funnelStages = [
+          { id: "raw_corpus", label: "Raw Corpus", tokens_t: round4(rawTokensT), pct_of_raw: 100.0, note: corpus.name + " ingest" },
+          { id: "after_dedup", label: "After Dedup", tokens_t: round4(afterDedupTokensT), pct_of_raw: round2(afterDedupFrac * 100.0), note: method.name + " (J=" + jaccardThreshold.toFixed(2) + ")" },
+          { id: "after_filters", label: "Toxicity & PII Clean", tokens_t: round4(cleanRealTokensT), pct_of_raw: round2(overallCleanYieldPct), note: "Tox " + residualToxicityPct.toFixed(2) + "% / PII " + residualPiiPct.toFixed(2) + "% residual" },
+          { id: "curated_mix", label: "Curated Mix (+Synth)", tokens_t: round4(curatedMixTokensT), pct_of_raw: round2((curatedMixTokensT / rawTokensT) * 100.0), note: synRatioPct.toFixed(0) + "% synthetic teacher blend" },
+          { id: "student_budget", label: "Student Token Budget", tokens_t: round4(budgetB / 1000.0), pct_of_raw: round2(((budgetB / 1000.0) / rawTokensT) * 100.0), note: pair.name + " (" + studentScore.toFixed(1) + " score)" },
+        ];
+
+        return {
+          config: cfg,
+          corpus: { id: corpus.id, name: corpus.name, description: corpus.description },
+          dedup_method: { id: method.id, name: method.name, description: method.description },
+          distillation_pair: { id: pair.id, name: pair.name, teacher_params_b: pair.teacher_params_b, student_params_b: pair.student_params_b, teacher_score: pair.teacher_score },
+          dedup: {
+            raw_tokens_t: round4(rawTokensT),
+            after_dedup_tokens_t: round4(afterDedupTokensT),
+            exact_removed_pct: round2(exactRemovedFrac * 100.0),
+            near_dup_removed_pct: round2(nearRemovedFrac * 100.0),
+            total_dedup_removal_pct: round2(dedupRemovalPct),
+            unique_info_density: round2(uniqueInfoDensity),
+          },
+          filtering: {
+            clean_real_tokens_t: round4(cleanRealTokensT),
+            overall_clean_yield_pct: round2(overallCleanYieldPct),
+            false_positive_loss_pct: round2(falsePositiveLossPct),
+            residual_toxicity_pct: round2(residualToxicityPct),
+            residual_pii_pct: round2(residualPiiPct),
+          },
+          distillation: {
+            real_budget_b: round2(realBudgetB),
+            synth_budget_b: round2(synthBudgetB),
+            temp_quality_factor: round4(tempQuality),
+            student_score: round2(studentScore),
+            teacher_retention_pct: round2(teacherRetentionPct),
+            student_loss: round4(studentLoss),
+            dedup_cost_usd: round2(dedupCostUsd),
+            filter_cost_usd: round2(filterCostUsd),
+            teacher_synth_cost_usd: round2(teacherSynthCostUsd),
+            student_train_cost_usd: round2(studentTrainCostUsd),
+            total_pipeline_cost_usd: round2(totalPipelineCostUsd),
+          },
+          collapse_summary: {
+            generations: generations,
+            gen1_base_ppl: round2(gen1Ppl),
+            final_real_only_ppl: finalGen.real_only_ppl,
+            final_mixed_ppl: finalGen.mixed_ppl,
+            final_pure_synthetic_ppl: finalGen.pure_synthetic_ppl,
+            final_real_tail_var_pct: finalGen.real_only_tail_var_pct,
+            final_mixed_tail_var_pct: finalGen.mixed_tail_var_pct,
+            final_pure_tail_var_pct: finalGen.pure_synthetic_tail_var_pct,
+            mixed_collapse_ratio: round2(mixedCollapseRatio),
+            pure_collapse_ratio: round2(pureCollapseRatio),
+            verdict: collapseVerdict,
+            verdict_label: verdictLabel,
+          },
+          collapse_curve: collapseCurve,
+          funnel_stages: funnelStages,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderCollapseSvg(sim) {
+        var w = 720, h = 320, pl = 68, pr = 34, pt = 44, pb = 48;
+        var pw = w - pl - pr, ph = h - pt - pb;
+        var curve = sim.collapse_curve;
+        var maxPpl = 30.0;
+        for (var i = 0; i < curve.length; i++) {
+          maxPpl = Math.max(maxPpl, curve[i].real_only_ppl, curve[i].mixed_ppl, curve[i].pure_synthetic_ppl);
+        }
+        var stepBase = maxPpl <= 120.0 ? 20.0 : 50.0;
+        var yMax = Math.ceil(maxPpl / stepBase) * stepBase;
+
+        function sx(idx) { return pl + (idx / Math.max(1, curve.length - 1)) * pw; }
+        function sy(ppl) { return pt + ph - (clamp(ppl, 0, yMax) / yMax) * ph; }
+
+        var gridY = "";
+        for (var j = 0; j < 5; j++) {
+          var yv = (yMax / 4.0) * j;
+          var yp = sy(yv);
+          gridY += '<line x1="' + pl + '" y1="' + yp.toFixed(1) + '" x2="' + (pl + pw) + '" y2="' + yp.toFixed(1) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>'
+            + '<text x="' + (pl - 8) + '" y="' + (yp + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">' + yv.toFixed(0) + '</text>';
+        }
+        var gridX = "";
+        for (var k = 0; k < curve.length; k++) {
+          gridX += '<text x="' + sx(k).toFixed(1) + '" y="' + (pt + ph + 16) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Gen ' + curve[k].generation + '</text>';
+        }
+        function polyline(key, color, dash) {
+          var pts = [], dots = "";
+          for (var m = 0; m < curve.length; m++) {
+            var x = sx(m).toFixed(1), y = sy(curve[m][key]).toFixed(1);
+            pts.push(x + "," + y);
+            dots += '<circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + color + '"/>';
+          }
+          var dAttr = dash ? ' stroke-dasharray="' + dash + '"' : "";
+          return '<polyline fill="none" stroke="' + color + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"' + dAttr + ' points="' + pts.join(" ") + '"/>' + dots;
+        }
+        var last = curve[curve.length - 1];
+        var endX = sx(curve.length - 1);
+        var annot = '<text x="' + (endX - 6).toFixed(1) + '" y="' + Math.max(pt + 12, sy(last.pure_synthetic_ppl) - 8).toFixed(1) + '" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Pure ' + last.pure_synthetic_ppl.toFixed(1) + ' PPL</text>';
+        var synPct = sim.config.synthetic_ratio_pct.toFixed(0);
+        var legend = '<rect x="' + pl + '" y="11" width="12" height="4" rx="2" fill="var(--mark-1)"/>'
+          + '<text x="' + (pl + 17) + '" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Real-Only Anchor</text>'
+          + '<rect x="' + (pl + 135) + '" y="11" width="12" height="4" rx="2" fill="var(--rust)"/>'
+          + '<text x="' + (pl + 152) + '" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Mixed (' + synPct + '% Synth)</text>'
+          + '<rect x="' + (pl + 275) + '" y="11" width="12" height="4" rx="2" fill="var(--hold)"/>'
+          + '<text x="' + (pl + 292) + '" y="17" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5">Pure Synthetic (100%)</text>';
+
+        return '<svg class="sd-svg" id="dc-svg-collapse" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Multi-generation model collapse perplexity curve">'
+          + '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="var(--sand)" stroke="var(--line)"/>'
+          + legend + gridY + gridX
+          + polyline("pure_synthetic_ppl", "var(--hold)", "6 3")
+          + polyline("mixed_ppl", "var(--rust)", "")
+          + polyline("real_only_ppl", "var(--mark-1)", "")
+          + annot
+          + '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (pl + pw) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>'
+          + '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>'
+          + '<text x="' + (pl + pw / 2).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Recursive Training Generation (Lower Perplexity = Stronger Generalization)</text>'
+          + '</svg>';
+      }
+
+      function renderFunnelSvg(sim) {
+        var w = 720, h = 320, pl = 166, pr = 118, pt = 40, pb = 44;
+        var pw = w - pl - pr, ph = h - pt - pb;
+        var stages = sim.funnel_stages;
+        var maxT = 1.0;
+        for (var i = 0; i < stages.length; i++) maxT = Math.max(maxT, stages[i].tokens_t);
+        function sx(t) { return pl + (clamp(t, 0, maxT) / maxT) * pw; }
+
+        var gridX = "";
+        for (var j = 0; j < 5; j++) {
+          var xv = (maxT / 4.0) * j;
+          var xp = sx(xv);
+          gridX += '<line x1="' + xp.toFixed(1) + '" y1="' + pt + '" x2="' + xp.toFixed(1) + '" y2="' + (pt + ph) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>'
+            + '<text x="' + xp.toFixed(1) + '" y="' + (pt + ph + 16) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">' + xv.toFixed(1) + 'T</text>';
+        }
+
+        var colors = ["var(--mark-2)", "var(--mark-1)", "var(--peach)", "var(--rust)", "var(--rust-dark)"];
+        var rowSlot = ph / Math.max(1, stages.length);
+        var barH = Math.min(28.0, rowSlot - 14.0);
+        var bars = "";
+        for (var k = 0; k < stages.length; k++) {
+          var st = stages[k];
+          var cy = pt + k * rowSlot + rowSlot / 2.0;
+          var by = cy - barH / 2.0;
+          var bw = Math.max(4.0, sx(st.tokens_t) - pl);
+          bars += '<text x="' + (pl - 10) + '" y="' + (cy - 1).toFixed(1) + '" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">' + escHtml(st.label) + '</text>'
+            + '<text x="' + (pl - 10) + '" y="' + (cy + 11).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">' + escHtml(st.note) + '</text>'
+            + '<rect x="' + pl.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="4" fill="' + colors[k % colors.length] + '" stroke="var(--sand)" stroke-width="0.6"/>'
+            + '<text x="' + Math.min(w - 6, pl + bw + 8).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="600">' + st.tokens_t.toFixed(2) + 'T (' + st.pct_of_raw.toFixed(1) + '%)</text>';
+        }
+        var header = '<text x="' + pl + '" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Token Volume Funnel (Trillions of Tokens &middot; % of Raw Corpus)</text>';
+        return '<svg class="sd-svg" id="dc-svg-funnel" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Data curation and distillation token funnel">'
+          + '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="var(--sand)" stroke="var(--line)"/>'
+          + header + gridX + bars
+          + '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (pl + pw) + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>'
+          + '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + (pt + ph) + '" stroke="var(--line-strong)" stroke-width="1.5"/>'
+          + '<text x="' + (pl + pw / 2).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Curation Pipeline Yield: Raw Crawl &rarr; Dedup &rarr; Toxicity/PII Clean &rarr; Synthetic Blend &rarr; Student Budget</text>'
+          + '</svg>';
+      }
+
+      function readConfig() {
+        return {
+          corpus: state.corpus,
+          dedup_method: state.dedup_method,
+          distillation_pair: state.distillation_pair,
+          raw_tokens_t: parseFloat(document.getElementById("dc-raw").value),
+          jaccard_threshold: parseFloat(document.getElementById("dc-jaccard").value),
+          toxicity_strictness: parseFloat(document.getElementById("dc-tox").value),
+          pii_strictness: parseFloat(document.getElementById("dc-pii").value),
+          synthetic_ratio_pct: parseFloat(document.getElementById("dc-synth").value),
+          distillation_temp: parseFloat(document.getElementById("dc-temp").value),
+          student_token_budget_b: parseFloat(document.getElementById("dc-budget").value),
+          generations: parseInt(document.getElementById("dc-gens").value, 10),
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("dc-raw-val").textContent = cfg.raw_tokens_t.toFixed(1) + "T";
+        document.getElementById("dc-jaccard-val").textContent = cfg.jaccard_threshold.toFixed(2);
+        document.getElementById("dc-tox-val").textContent = cfg.toxicity_strictness.toFixed(2);
+        document.getElementById("dc-pii-val").textContent = cfg.pii_strictness.toFixed(2);
+        document.getElementById("dc-synth-val").textContent = cfg.synthetic_ratio_pct.toFixed(0) + "%";
+        document.getElementById("dc-temp-val").textContent = cfg.distillation_temp.toFixed(1);
+        document.getElementById("dc-budget-val").textContent = cfg.student_token_budget_b.toFixed(0) + "B";
+        document.getElementById("dc-gens-val").textContent = String(cfg.generations);
+      }
+
+      function applyResult(sim) {
+        var d = sim.dedup, f = sim.filtering, dist = sim.distillation, cs = sim.collapse_summary;
+        var banner = document.getElementById("dc-status-banner");
+        banner.className = "dc-banner " + (cs.verdict === "STABLE_CURATED_MIX" ? "dc-banner--ok" : "dc-banner--warn");
+        banner.innerHTML = "<strong>" + escHtml(cs.verdict_label) + "</strong> on " + escHtml(sim.corpus.name)
+          + ": Clean real yield " + f.overall_clean_yield_pct.toFixed(1) + "% (" + f.clean_real_tokens_t.toFixed(2)
+          + "T kept), student score " + dist.student_score.toFixed(1) + " (" + dist.teacher_retention_pct.toFixed(1)
+          + "% of teacher), Gen-" + cs.generations + " Mixed PPL " + cs.final_mixed_ppl.toFixed(1)
+          + " vs. Pure Synthetic " + cs.final_pure_synthetic_ppl.toFixed(1) + ".";
+
+        document.getElementById("dc-m-yield").textContent = f.overall_clean_yield_pct.toFixed(1) + "%";
+        document.getElementById("dc-m-yield-sub").textContent = f.clean_real_tokens_t.toFixed(2) + "T / " + d.raw_tokens_t.toFixed(1) + "T kept";
+        document.getElementById("dc-m-density").textContent = d.unique_info_density.toFixed(1) + "/100";
+        document.getElementById("dc-m-density-sub").textContent = "Dedup removed " + d.total_dedup_removal_pct.toFixed(1) + "%";
+        document.getElementById("dc-m-score").textContent = dist.student_score.toFixed(1);
+        document.getElementById("dc-m-score-sub").textContent = "Loss " + dist.student_loss.toFixed(3) + " · " + dist.teacher_retention_pct.toFixed(1) + "% teacher";
+        document.getElementById("dc-m-res").textContent = "Tox " + f.residual_toxicity_pct.toFixed(2) + "%";
+        document.getElementById("dc-m-res-sub").textContent = "PII " + f.residual_pii_pct.toFixed(2) + "% · FP loss " + f.false_positive_loss_pct.toFixed(1) + "%";
+        document.getElementById("dc-m-mixed").textContent = cs.final_mixed_ppl.toFixed(1);
+        document.getElementById("dc-m-mixed-sub").textContent = "Tail variance " + cs.final_mixed_tail_var_pct.toFixed(1) + "%";
+        document.getElementById("dc-m-pure").textContent = cs.final_pure_synthetic_ppl.toFixed(1) + " PPL";
+        document.getElementById("dc-m-pure-sub").textContent = cs.pure_collapse_ratio.toFixed(1) + "x Gen-1 · Cost " + fmtUsdCompact(dist.total_pipeline_cost_usd);
+
+        document.getElementById("dc-collapse-chart").innerHTML = renderCollapseSvg(sim);
+        document.getElementById("dc-funnel-chart").innerHTML = renderFunnelSvg(sim);
+      }
+
+      function runUpdate() {
+        var cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/data-curation/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+            .then(function (res) { applyResult(res); })
+            .catch(function () { applyResult(simulateDataCurationStatic(cfg)); });
+        } else {
+          applyResult(simulateDataCurationStatic(cfg));
+        }
+      }
+
+      function wireGroup(selector, attr, onSelect) {
+        var btns = document.querySelectorAll(selector);
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function (ev) {
+            var target = ev.currentTarget;
+            var val = target.getAttribute(attr);
+            for (var j = 0; j < btns.length; j++) btns[j].classList.remove("dc-btn--primary");
+            target.classList.add("dc-btn--primary");
+            onSelect(val);
+            runUpdate();
+          });
+        }
+      }
+
+      wireGroup("[data-corpus]", "data-corpus", function (cid) {
+        state.corpus = cid;
+        if (CORPORA[cid]) {
+          document.getElementById("dc-raw").value = String(CORPORA[cid].default_raw_tokens_t);
+        }
+      });
+      wireGroup("[data-dedup]", "data-dedup", function (did) { state.dedup_method = did; });
+      wireGroup("[data-pair]", "data-pair", function (pid) { state.distillation_pair = pid; });
+
+      var sliders = ["dc-raw", "dc-jaccard", "dc-tox", "dc-pii", "dc-synth", "dc-temp", "dc-budget", "dc-gens"];
+      for (var s = 0; s < sliders.length; s++) {
+        var el = document.getElementById(sliders[s]);
+        if (el) {
+          el.addEventListener("input", runUpdate);
+          el.addEventListener("change", runUpdate);
+        }
+      }
+
+      fetch("runtime-mode.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          var badge = document.getElementById("dc-mode-badge");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+        })
+        .catch(function () {
+          liveMode = false;
+          var badge = document.getElementById("dc-mode-badge");
+          if (badge) badge.textContent = "STATIC JS";
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

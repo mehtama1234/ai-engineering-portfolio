@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-Device Quantization &amp; Edge NPU Deployment Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .eq-wrap, .eq-wrap * { box-sizing:border-box; }
+    .eq-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .eq-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .eq-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .eq-btn:hover { border-color:var(--rust); }
+    .eq-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .eq-btn--primary:hover { opacity:0.92; }
+    .eq-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .eq-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .eq-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .eq-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .eq-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .eq-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .eq-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .eq-select { width:100%; max-width:100%; padding:7px 9px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:500 13px/1.25 var(--font-body); }
+    .eq-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .eq-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .eq-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .eq-banner--warn { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .eq-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .eq-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .eq-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .eq-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .eq-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .eq-charts { display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .eq-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .eq-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .eq-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:860px) {
+      .eq-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .eq-controls, .eq-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum is-on">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a is-on">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">On-Device Quantization &amp; Edge NPU</span>
+            <span class="ev-pill">6 Formats &middot; 5 Edge Targets &middot; 1B..14B Models</span>
+          </div>
+          <h1>On-Device Quantization &amp; Edge NPU Deployment Lab</h1>
+          <p class="sd-hero__ans">Compare FP16, INT8/Q8_0, AWQ-INT4, GPTQ-INT4, GGUF Q4_K_M, and Q2_K across Apple M4 Max, iPhone 16 Pro NPU, Jetson Orin Nano, Snapdragon X Elite, and Raspberry Pi 5 + AI HAT. Measure exact RAM and KV-cache footprint, perplexity loss, memory-bandwidth decode speed, thermal watts, battery life, and OOM/thermal pass-fail verdicts.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#edge-quant-lab">Launch Simulator</a>
+            <a class="sd-btn" href="roofline.html">Serving Roofline</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>6 Formats</strong><span>FP16 to 2-bit Q2_K</span></div>
+          <div class="sd-stat"><strong id="eq-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Physics Invariants</span></div>
+          <div class="sd-stat"><strong><code>1e23e52ece</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap eq-wrap" id="edge-quant-lab">
+      <section class="sd-sec">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>Packing a Suitcase for an Overhead Carry-On Bin</h3>
+          <p>Deploying a language model on a phone or laptop is like packing winter coats into an airplane carry-on bin. Uncompressed 16-bit weights (FP16) have zero wrinkles, but they burst the memory limit and crash with an Out-of-Memory (OOM) error. 4-bit quantization (GGUF Q4_K_M or AWQ-INT4) vacuum-seals those weights into a quarter of the space so they fit inside RAM and stream out of memory nearly four times faster, adding only tiny creases (small perplexity drift). Pushing down to 2-bit (Q2_K) crushes the numbers so tightly that answer quality visibly frays.</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> Single-user token generation on edge hardware is limited by how fast the chip reads weights from RAM (memory bandwidth in GB/s), not just headline NPU TOPS. Shrink weights to 4-bit first to clear the RAM ceiling and multiply decode speed before considering 2-bit.</p>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Interactive Edge Quantization &amp; NPU Workbench</h2>
+        <p class="sd-lead" id="eq-mode-note">Detecting runtime mode...</p>
+
+        <div class="eq-presets" role="group" aria-label="Edge hardware and model presets">
+          <button type="button" class="eq-btn" data-model="14b" data-device="apple_m4_max" data-quant="gguf_q4_k_m">M4 Max / 14B Q4_K_M</button><button type="button" class="eq-btn eq-btn--primary" data-model="8b" data-device="snapdragon_x_elite" data-quant="gguf_q4_k_m">Snapdragon X / 8B Q4_K_M</button><button type="button" class="eq-btn" data-model="3b" data-device="jetson_orin_nano" data-quant="awq_int4">Jetson Orin / 3B AWQ-INT4</button><button type="button" class="eq-btn" data-model="3b" data-device="iphone_16_pro" data-quant="gguf_q4_k_m">iPhone 16 Pro / 3B Q4_K_M</button><button type="button" class="eq-btn" data-model="1b" data-device="rpi5_ai_hat" data-quant="int8_q8_0">RPi 5 + HAT / 1B INT8</button><button type="button" class="eq-btn" data-model="14b" data-device="iphone_16_pro" data-quant="fp16">iPhone 16 Pro / 14B FP16 (OOM)</button>
+        </div>
+
+        <div class="eq-workbench">
+          <div class="eq-panel">
+            <h3>Model, Hardware &amp; Thermal Controls</h3>
+            <div class="eq-controls">
+              <label class="eq-field">
+                <span class="eq-label">Model Size</span>
+                <select id="eq-model" class="eq-select"><option value="1b">1B Edge (1.24B params)</option><option value="3b">3B Mobile (3.21B params)</option><option value="8b" selected>8B Standard (8.03B params)</option><option value="14b">14B Pro (14.70B params)</option></select>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Edge Target</span>
+                <select id="eq-device" class="eq-select"><option value="apple_m4_max">Apple M4 Max (48 GB usable)</option><option value="snapdragon_x_elite" selected>Snapdragon X Elite (12 GB usable)</option><option value="jetson_orin_nano">Jetson Orin Nano (6 GB usable)</option><option value="iphone_16_pro">iPhone 16 Pro NPU (5 GB usable)</option><option value="rpi5_ai_hat">Raspberry Pi 5 + AI HAT (6 GB usable)</option></select>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Quantization Format</span>
+                <select id="eq-quant" class="eq-select"><option value="fp16">FP16</option><option value="int8_q8_0">INT8/Q8_0</option><option value="gguf_q4_k_m" selected>GGUF Q4_K_M</option><option value="awq_int4">AWQ-INT4</option><option value="gptq_int4">GPTQ-INT4</option><option value="q2_k">Q2_K</option></select>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">KV-Cache Precision</span>
+                <select id="eq-kv" class="eq-select"><option value="fp16" selected>FP16 KV-Cache (2 bytes)</option><option value="int8">INT8 KV-Cache (1 byte)</option><option value="int4">INT4 KV-Cache (0.5 bytes)</option></select>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Context Length <strong id="eq-ctx-val">4,096 tok</strong></span>
+                <input id="eq-ctx" class="eq-range" type="range" min="512" max="32768" step="512" value="4096"/>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Batch Size <strong id="eq-batch-val">1</strong></span>
+                <input id="eq-batch" class="eq-range" type="range" min="1" max="8" step="1" value="1"/>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Calibration Quality <strong id="eq-calib-val">0.90</strong></span>
+                <input id="eq-calib" class="eq-range" type="range" min="0.20" max="1.00" step="0.05" value="0.90"/>
+              </label>
+              <label class="eq-field">
+                <span class="eq-label">Ambient Temp <strong id="eq-temp-val">25 &deg;C</strong></span>
+                <input id="eq-temp" class="eq-range" type="range" min="10" max="55" step="1" value="25"/>
+              </label>
+            </div>
+          </div>
+
+          <div class="eq-panel">
+            <h3>Live Footprint, Speed &amp; Thermal Verdict</h3>
+            <div id="eq-banner" class="eq-banner eq-banner--ok">
+              <strong>PASS — Fits RAM &amp; Thermal Envelope</strong> &mdash;
+              8B in GGUF Q4_K_M uses
+              6.35 GB / 12.0 GB usable RAM on Snapdragon X Elite.
+            </div>
+
+            <div class="eq-metrics">
+              <div class="eq-metric">
+                <div class="eq-metric__k">Total RAM Footprint</div>
+                <div class="eq-metric__v" id="eq-m-ram">6.35 GB</div>
+                <div class="eq-metric__sub" id="eq-m-ram-sub">W:4.87 + KV:0.54 + RT:0.94 GB</div>
+              </div>
+              <div class="eq-metric">
+                <div class="eq-metric__k">Decode Speed</div>
+                <div class="eq-metric__v" id="eq-m-tps">20.3 tok/s</div>
+                <div class="eq-metric__sub" id="eq-m-tps-sub">49.2 ms/tok (memory_bandwidth)</div>
+              </div>
+              <div class="eq-metric">
+                <div class="eq-metric__k">Perplexity Delta</div>
+                <div class="eq-metric__v" id="eq-m-ppl">+0.1350</div>
+                <div class="eq-metric__sub" id="eq-m-ppl-sub">PPL 6.38 (FP16 6.24)</div>
+              </div>
+              <div class="eq-metric">
+                <div class="eq-metric__k">Thermal Draw</div>
+                <div class="eq-metric__v" id="eq-m-watts">19.58 W</div>
+                <div class="eq-metric__sub" id="eq-m-watts-sub">Ceiling 28.0 W (Headroom +8.4 W)</div>
+              </div>
+              <div class="eq-metric">
+                <div class="eq-metric__k">Battery / Energy</div>
+                <div class="eq-metric__v" id="eq-m-bat">3.57 h</div>
+                <div class="eq-metric__sub" id="eq-m-bat-sub">0.2678 Wh / 1k tok</div>
+              </div>
+              <div class="eq-metric">
+                <div class="eq-metric__k">Effective Bits / Weight</div>
+                <div class="eq-metric__v" id="eq-m-bits">4.85 b/wt</div>
+                <div class="eq-metric__sub" id="eq-m-bits-sub">RAM util 52.9%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-charts">
+          <div class="eq-chart-card">
+            <h3>Perplexity Delta vs. RAM Footprint Pareto Frontier (All 6 Formats)</h3>
+            <div id="eq-pareto-host"><svg class="sd-svg" id="eq-svg-pareto" viewBox="0 0 720 280" role="img" aria-label="Perplexity delta versus RAM footprint across 6 quantization formats"><rect x="0" y="0" width="720" height="280" rx="6" fill="var(--sand)" stroke="var(--line)"/><line x1="64" y1="232.0" x2="692" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="235.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+0.00</text><line x1="64.0" y1="36" x2="64.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="64.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.0 GB</text><line x1="64" y1="183.0" x2="692" y2="183.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="186.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+0.31</text><line x1="221.0" y1="36" x2="221.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="221.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">4.7 GB</text><line x1="64" y1="134.0" x2="692" y2="134.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="137.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+0.62</text><line x1="378.0" y1="36" x2="378.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="378.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">9.5 GB</text><line x1="64" y1="85.0" x2="692" y2="85.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="88.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+0.93</text><line x1="535.0" y1="36" x2="535.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="535.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">14.2 GB</text><line x1="64" y1="36.0" x2="692" y2="36.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="56" y="39.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+1.25</text><line x1="692.0" y1="36" x2="692.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="692.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">18.9 GB</text><rect x="461.8" y="36" width="230.2" height="196" fill="var(--hold-wash)" opacity="0.55"/><line x1="64" y1="36" x2="64" y2="232" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="64" y1="232" x2="692" y2="232" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="461.8" y1="36" x2="461.8" y2="232" stroke="var(--hold)" stroke-width="2" stroke-dasharray="5 4"/><text x="467.8" y="50" text-anchor="start" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">RAM Ceiling: 12.0 GB</text><polyline fill="none" stroke="var(--mark-2)" stroke-width="1.8" stroke-dasharray="4 3" points="212.9,65.9 254.3,203.1 254.3,191.3 274.5,210.8 395.8,224.3 645.5,232.0"/><circle cx="212.9" cy="65.9" r="5.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="220.9" y="54.9" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Q2_K</text><circle cx="254.3" cy="203.1" r="5.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="262.3" y="220.1" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">AWQ-INT4</text><circle cx="254.3" cy="191.3" r="5.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="262.3" y="180.3" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">GPTQ-INT4</text><circle cx="274.5" cy="210.8" r="12" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="274.5" cy="210.8" r="7.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><text x="282.5" y="226.0" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Q4_K_M</text><circle cx="395.8" cy="224.3" r="5.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="403.8" y="213.3" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">INT8/Q8_0</text><circle cx="645.5" cy="232.0" r="5.5" fill="var(--hold)" stroke="var(--paper)" stroke-width="1.5"/><text x="637.5" y="226.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">FP16 (OOM)</text><text x="378.0" y="270" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Total RAM Footprint (Weights + KV-Cache + Runtime, GB) — Lower is Better</text><text x="16" y="134.0" text-anchor="middle" transform="rotate(-90 16 134.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Perplexity Delta (+PPL)</text><text x="64" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">8B on Snapdragon X Elite &middot; Lower-Left = Best Quality &amp; Smallest RAM</text></svg></div>
+          </div>
+          <div class="eq-chart-card">
+            <h3>Decode Throughput (tok/s) Across Quantization Formats</h3>
+            <div id="eq-tps-host"><svg class="sd-svg" id="eq-svg-tps" viewBox="0 0 720 260" role="img" aria-label="Decode speed in tokens per second across 6 quantization formats"><rect x="0" y="0" width="720" height="260" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="112" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Decode Throughput (tok/s) &middot; 8B on Snapdragon X Elite</text><line x1="112.0" y1="34" x2="112.0" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="112.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0</text><line x1="241.0" y1="34" x2="241.0" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="241.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">7</text><line x1="370.0" y1="34" x2="370.0" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="370.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">14</text><line x1="499.0" y1="34" x2="499.0" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="499.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">21</text><line x1="628.0" y1="34" x2="628.0" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="628.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">28</text><line x1="112" y1="34" x2="112" y2="226" stroke="var(--line-strong)" stroke-width="1.5"/><text x="102" y="54.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">FP16</text><rect x="114" y="40.1" width="110" height="19.8" rx="3" fill="var(--hold-wash)" stroke="var(--hold)" stroke-width="1"/><text x="122" y="54.0" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">OOM (17.5 GB)</text><text x="102" y="86.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">INT8/Q8_0</text><rect x="112" y="72.1" width="243.2" height="19.8" rx="3" fill="var(--mark-2)"/><text x="362.2" y="86.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">13.2 tok/s</text><text x="102" y="118.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Q4_K_M</text><rect x="112" y="104.1" width="375.6" height="19.8" rx="3" fill="var(--rust)"/><text x="494.6" y="118.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">20.3 tok/s</text><text x="102" y="150.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">AWQ-INT4</text><rect x="112" y="136.1" width="416.7" height="19.8" rx="3" fill="var(--mark-2)"/><text x="535.7" y="150.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">22.5 tok/s</text><text x="102" y="182.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">GPTQ-INT4</text><rect x="112" y="168.1" width="394.7" height="19.8" rx="3" fill="var(--mark-2)"/><text x="513.7" y="182.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">21.3 tok/s</text><text x="102" y="214.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="500">Q2_K</text><rect x="112" y="200.1" width="460.7" height="19.8" rx="3" fill="var(--mark-2)"/><text x="579.7" y="214.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">24.9 tok/s</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Reference Edge Deployment Benchmark Matrix</h2>
+        <p class="sd-lead">Verified reference profiles across all five edge hardware targets, including an intentional iPhone 16 Pro 14B FP16 out-of-memory guard check.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Edge Target</th>
+                <th>Model</th>
+                <th>Format</th>
+                <th>RAM / Usable</th>
+                <th>PPL Delta</th>
+                <th>Decode Speed</th>
+                <th>Power</th>
+                <th>Battery</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Apple M4 Max</strong></td><td>14B Pro (14.70B params)</td><td><code>GGUF Q4_K_M</code></td><td>11.01 / 48.0 GB</td><td>+0.1148</td><td><strong>45.3 tok/s</strong></td><td>38.7 W</td><td>2.59 h</td><td><code>PASS</code></td></tr><tr><td><strong>Snapdragon X Elite</strong></td><td>8B Standard (8.03B params)</td><td><code>GGUF Q4_K_M</code></td><td>6.35 / 12.0 GB</td><td>+0.1350</td><td><strong>20.3 tok/s</strong></td><td>19.6 W</td><td>3.57 h</td><td><code>PASS</code></td></tr><tr><td><strong>Jetson Orin Nano</strong></td><td>3B Mobile (3.21B params)</td><td><code>AWQ-INT4</code></td><td>2.92 / 6.5 GB</td><td>+0.2205</td><td><strong>39.8 tok/s</strong></td><td>17.2 W</td><td>Plugged-in</td><td><code>PASS</code></td></tr><tr><td><strong>iPhone 16 Pro NPU</strong></td><td>3B Mobile (3.21B params)</td><td><code>GGUF Q4_K_M</code></td><td>2.96 / 5.0 GB</td><td>+0.1620</td><td><strong>21.3 tok/s</strong></td><td>5.4 W</td><td>2.55 h</td><td><code>PASS</code></td></tr><tr><td><strong>Raspberry Pi 5 + AI HAT</strong></td><td>1B Edge (1.24B params)</td><td><code>INT8/Q8_0</code></td><td>1.99 / 6.0 GB</td><td>+0.0707</td><td><strong>15.8 tok/s</strong></td><td>11.1 W</td><td>Plugged-in</td><td><code>PASS</code></td></tr><tr><td><strong>iPhone 16 Pro NPU</strong></td><td>14B Pro (14.70B params)</td><td><code>FP16</code></td><td>31.10 / 5.0 GB</td><td>+0.0000</td><td><strong>0.0 tok/s</strong></td><td>5.7 W</td><td>2.44 h</td><td><code>FAIL_OOM</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <p class="sd-lead">Canonical timestamp-free SHA-256 receipt verifying 8/8 deterministic edge quantization physics invariants: <code>1e23e52ece1104150e9a7200f7b22cb8d9316403a025270c83e7eb37284691a5</code></p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invariant</th>
+                <th>Status</th>
+                <th>Verified Observation</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><code>INV-01</code></td><td><code>all_five_devices_and_six_formats_valid</code></td><td><strong>PASS</strong></td><td>30/30 device x quant combinations verified with valid RAM, perplexity, power, and verdict</td></tr><tr><td><code>INV-02</code></td><td><code>ram_footprint_strictly_decreases_with_lower_bitwidth</code></td><td><strong>PASS</strong></td><td>8B RAM: FP16=17.69GB &gt; INT8=10.16GB &gt; Q4_K_M=6.50GB &gt; AWQ4=5.89GB &gt; Q2_K=4.64GB</td></tr><tr><td><code>INV-03</code></td><td><code>perplexity_delta_increases_under_aggressive_quantization</code></td><td><strong>PASS</strong></td><td>8B ppl delta: FP16=0.00 &lt; INT8=0.0487 &lt; Q4_K_M=0.1350 &lt; AWQ4=0.1837 &lt; GPTQ4=0.2587 &lt; Q2_K=1.0562</td></tr><tr><td><code>INV-04</code></td><td><code>quantization_accelerates_memory_bound_decode</code></td><td><strong>PASS</strong></td><td>M4 Max 8B decode: FP16=28.8 tok/s &lt; INT8=53.2 &lt; Q4_K_M=82.1, AWQ4=91.1 tok/s</td></tr><tr><td><code>INV-05</code></td><td><code>oom_verdict_triggers_when_model_exceeds_device_ram</code></td><td><strong>PASS</strong></td><td>iPhone 16 Pro (5.0 GB): 14B FP16=31.10GB (FAIL_OOM) vs 1B Q4_K_M=1.37GB (PASS, 56.6 tok/s)</td></tr><tr><td><code>INV-06</code></td><td><code>longer_context_grows_kv_cache_and_int4_kv_shrinks_it</code></td><td><strong>PASS</strong></td><td>KV-cache: 2k FP16=0.27GB -&gt; 16k FP16=2.15GB -&gt; 16k INT4=0.54GB</td></tr><tr><td><code>INV-07</code></td><td><code>bandwidth_ranking_orders_edge_targets_on_decode_speed</code></td><td><strong>PASS</strong></td><td>3B Q4_K_M decode: M4 Max=193.4 &gt; Snapdragon X=47.8 &gt; RPi 5+HAT=9.1 tok/s</td></tr><tr><td><code>INV-08</code></td><td><code>thermal_stress_raises_watts_and_reduces_battery_life</code></td><td><strong>PASS</strong></td><td>iPhone 3B Q4_K_M: 25C=5.44W (2.55h, PASS) -&gt; 45C=5.89W (2.36h, WARN_THERMAL)</td></tr></tbody>
+          </table>
+        </div>
+        <pre class="eq-pre">PYTHONPATH=src python3 -m ai_jobs.edge_quant_lab --verify-all
+PYTHONPATH=src python3 -m ai_jobs.edge_quant_lab --verify-receipt experiments/results/edge_quant_receipt.json</pre>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const PAYLOAD = {"quant_formats": {"fp16": {"id": "fp16", "name": "FP16", "short_label": "FP16", "bits_per_weight": 16.0, "scale_overhead_bits": 0.0, "dequant_overhead_frac": 0.0, "npu_efficiency_factor": 0.86, "calibration_sensitivity": 0.0, "base_ppl_delta": 0.0, "group_size": 0, "description": "Uncompressed 16-bit floating-point reference weights. Zero accuracy loss, highest RAM and bandwidth cost."}, "int8_q8_0": {"id": "int8_q8_0", "name": "INT8/Q8_0", "short_label": "INT8/Q8_0", "bits_per_weight": 8.0, "scale_overhead_bits": 0.5, "dequant_overhead_frac": 0.05, "npu_efficiency_factor": 0.9, "calibration_sensitivity": 0.15, "base_ppl_delta": 0.03, "group_size": 32, "description": "8-bit integer quantization with per-32 block scales (~8.5 bits/wt). Cuts weight RAM nearly in half with minimal drift."}, "gguf_q4_k_m": {"id": "gguf_q4_k_m", "name": "GGUF Q4_K_M", "short_label": "Q4_K_M", "bits_per_weight": 4.5, "scale_overhead_bits": 0.35, "dequant_overhead_frac": 0.1, "npu_efficiency_factor": 0.85, "calibration_sensitivity": 0.2, "base_ppl_delta": 0.11, "group_size": 32, "description": "Mixed-precision K-quant (~4.85 bits/wt) keeping sensitive attention projections in 6-bit for strong quality without calibration."}, "awq_int4": {"id": "awq_int4", "name": "AWQ-INT4", "short_label": "AWQ-INT4", "bits_per_weight": 4.0, "scale_overhead_bits": 0.25, "dequant_overhead_frac": 0.11, "npu_efficiency_factor": 0.84, "calibration_sensitivity": 0.35, "base_ppl_delta": 0.14, "group_size": 128, "description": "Activation-aware 4-bit quantization (~4.25 bits/wt) that protects the top 1% salient weight channels to preserve accuracy."}, "gptq_int4": {"id": "gptq_int4", "name": "GPTQ-INT4", "short_label": "GPTQ-INT4", "bits_per_weight": 4.0, "scale_overhead_bits": 0.25, "dequant_overhead_frac": 0.13, "npu_efficiency_factor": 0.81, "calibration_sensitivity": 0.55, "base_ppl_delta": 0.19, "group_size": 128, "description": "Second-order Hessian 4-bit weight quantization (~4.25 bits/wt). Compact footprint with higher sensitivity to calibration data."}, "q2_k": {"id": "q2_k", "name": "Q2_K", "short_label": "Q2_K", "bits_per_weight": 2.5, "scale_overhead_bits": 0.5, "dequant_overhead_frac": 0.19, "npu_efficiency_factor": 0.72, "calibration_sensitivity": 0.85, "base_ppl_delta": 0.95, "group_size": 16, "description": "Extreme 2-bit mixed quantization (~3.0 bits/wt). Squeezes large models into tight RAM at a steep perplexity penalty."}}, "devices": {"apple_m4_max": {"id": "apple_m4_max", "name": "Apple M4 Max", "short_label": "M4 Max", "form_factor": "Workstation Laptop", "total_ram_gb": 64.0, "usable_ram_gb": 48.0, "mem_bw_gb_s": 546.0, "npu_tops": 180.0, "thermal_tdp_w": 58.0, "idle_power_w": 8.5, "active_power_scale_w": 44.0, "battery_wh": 100.0, "power_profile": "battery", "runtime_overhead_gb": 0.85, "description": "Unified LPDDR5X workstation silicon (546 GB/s, 48 GB wired ML budget, 100 Wh battery)."}, "iphone_16_pro": {"id": "iphone_16_pro", "name": "iPhone 16 Pro NPU", "short_label": "iPhone 16 Pro", "form_factor": "Smartphone", "total_ram_gb": 8.0, "usable_ram_gb": 5.0, "mem_bw_gb_s": 60.0, "npu_tops": 35.0, "thermal_tdp_w": 6.2, "idle_power_w": 1.2, "active_power_scale_w": 6.2, "battery_wh": 13.9, "power_profile": "battery", "runtime_overhead_gb": 0.45, "description": "A18 Pro 16-core Neural Engine with strict 5.0 GB iOS app RAM limit and passive 6.2 W thermal ceiling."}, "jetson_orin_nano": {"id": "jetson_orin_nano", "name": "Jetson Orin Nano", "short_label": "Jetson Orin", "form_factor": "Edge Robotics Module", "total_ram_gb": 8.0, "usable_ram_gb": 6.5, "mem_bw_gb_s": 102.0, "npu_tops": 67.0, "thermal_tdp_w": 25.0, "idle_power_w": 4.0, "active_power_scale_w": 19.5, "battery_wh": 0.0, "power_profile": "plugged_in", "runtime_overhead_gb": 0.65, "description": "Wall-powered 25 W edge AI module (67 TOPS, 102 GB/s LPDDR5, 6.5 GB usable unified RAM)."}, "snapdragon_x_elite": {"id": "snapdragon_x_elite", "name": "Snapdragon X Elite", "short_label": "Snapdragon X", "form_factor": "Thin-and-Light Laptop", "total_ram_gb": 16.0, "usable_ram_gb": 12.0, "mem_bw_gb_s": 135.0, "npu_tops": 45.0, "thermal_tdp_w": 28.0, "idle_power_w": 4.5, "active_power_scale_w": 22.0, "battery_wh": 70.0, "power_profile": "battery", "runtime_overhead_gb": 0.7, "description": "45 TOPS Hexagon NPU laptop platform (135 GB/s LPDDR5X, 12 GB usable RAM, 70 Wh battery)."}, "rpi5_ai_hat": {"id": "rpi5_ai_hat", "name": "Raspberry Pi 5 + AI HAT", "short_label": "RPi 5 + HAT", "form_factor": "Single-Board Computer", "total_ram_gb": 8.0, "usable_ram_gb": 6.0, "mem_bw_gb_s": 25.6, "npu_tops": 26.0, "thermal_tdp_w": 15.0, "idle_power_w": 3.5, "active_power_scale_w": 10.5, "battery_wh": 0.0, "power_profile": "plugged_in", "runtime_overhead_gb": 0.5, "description": "Low-cost SBC paired with a 26 TOPS PCIe NPU module, heavily constrained by 25.6 GB/s memory bandwidth."}}, "models": {"1b": {"id": "1b", "name": "1B Edge (1.24B params)", "short_label": "1B", "params_b": 1.24, "num_layers": 16, "num_kv_heads": 8, "head_dim": 64, "hidden_size": 2048, "base_fp16_ppl": 9.4, "quant_sensitivity_mult": 1.45, "description": "Compact 1B-class model for smartphones and SBCs; fast decode but more sensitive to low-bit rounding."}, "3b": {"id": "3b", "name": "3B Mobile (3.21B params)", "short_label": "3B", "params_b": 3.21, "num_layers": 28, "num_kv_heads": 8, "head_dim": 128, "hidden_size": 3072, "base_fp16_ppl": 7.6, "quant_sensitivity_mult": 1.2, "description": "Mobile sweet-spot 3B model balancing on-device summarization quality and sub-3 GB 4-bit footprint."}, "8b": {"id": "8b", "name": "8B Standard (8.03B params)", "short_label": "8B", "params_b": 8.03, "num_layers": 32, "num_kv_heads": 8, "head_dim": 128, "hidden_size": 4096, "base_fp16_ppl": 6.24, "quant_sensitivity_mult": 1.0, "description": "Workhorse 8B general-purpose model; fits comfortably in 12 GB laptops at 4-bit but OOMs in FP16."}, "14b": {"id": "14b", "name": "14B Pro (14.70B params)", "short_label": "14B", "params_b": 14.7, "num_layers": 48, "num_kv_heads": 8, "head_dim": 128, "hidden_size": 5120, "base_fp16_ppl": 5.35, "quant_sensitivity_mult": 0.85, "description": "High-reasoning 14B model; tolerates 4-bit quantization well but requires workstation-class unified RAM."}}, "kv_precisions": {"fp16": {"id": "fp16", "name": "FP16 KV-Cache (2 bytes)", "bytes_per_elem": 2.0, "ppl_penalty": 0.0}, "int8": {"id": "int8", "name": "INT8 KV-Cache (1 byte)", "bytes_per_elem": 1.0, "ppl_penalty": 0.02}, "int4": {"id": "int4", "name": "INT4 KV-Cache (0.5 bytes)", "bytes_per_elem": 0.5, "ppl_penalty": 0.07}}, "quant_order": ["fp16", "int8_q8_0", "gguf_q4_k_m", "awq_int4", "gptq_int4", "q2_k"], "device_order": ["apple_m4_max", "snapdragon_x_elite", "jetson_orin_nano", "iphone_16_pro", "rpi5_ai_hat"], "default_config": {"model": "8b", "device": "snapdragon_x_elite", "quant_format": "gguf_q4_k_m", "context_length": 4096, "kv_precision": "fp16", "batch_size": 1, "calibration_quality": 0.9, "ambient_temp_c": 25.0}};
+      const QUANT_CATALOG = PAYLOAD.quant_formats;
+      const DEVICE_CATALOG = PAYLOAD.devices;
+      const MODEL_CATALOG = PAYLOAD.models;
+      const KV_PRECISION_CATALOG = PAYLOAD.kv_precisions;
+      const QUANT_ORDER = PAYLOAD.quant_order;
+      const DEVICE_ORDER = PAYLOAD.device_order;
+      const DEFAULT_CONFIG = PAYLOAD.default_config;
+
+      let liveMode = false;
+
+      function round2(v) {
+        return Math.round(Number(v) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round(Number(v) * 10000) / 10000;
+      }
+
+      function evaluateSingleStatic(model, device, quant, kv, contextLength, batchSize, calibrationQuality, ambientTempC) {
+        const effectiveBits = quant.bits_per_weight + quant.scale_overhead_bits;
+        const weightsGb = (model.params_b * effectiveBits) / 8.0;
+        const kvCacheGb = (
+          2.0 * model.num_layers * model.num_kv_heads * model.head_dim *
+          contextLength * batchSize * kv.bytes_per_elem
+        ) / 1e9;
+        const runtimeGb = device.runtime_overhead_gb + 0.03 * model.params_b * batchSize;
+        const totalRamGb = weightsGb + kvCacheGb + runtimeGb;
+        const usableRamGb = device.usable_ram_gb;
+        const ramUtilizationPct = (totalRamGb / usableRamGb) * 100.0;
+        const ramHeadroomGb = usableRamGb - totalRamGb;
+        const oom = totalRamGb > usableRamGb;
+
+        const calibPenalty = quant.calibration_sensitivity * (1.0 - calibrationQuality) * 1.25;
+        const pplDelta = (quant.base_ppl_delta + calibPenalty) * model.quant_sensitivity_mult + kv.ppl_penalty;
+        const effectivePpl = model.base_fp16_ppl + pplDelta;
+        const pplIncreasePct = (pplDelta / model.base_fp16_ppl) * 100.0;
+
+        const bytesPerTokenGb = weightsGb + kvCacheGb * 0.50;
+        const effectiveBwGbS = (device.mem_bw_gb_s * quant.npu_efficiency_factor) / (1.0 + quant.dequant_overhead_frac);
+        const bwLimitedTps = (effectiveBwGbS / bytesPerTokenGb) * Math.pow(batchSize, 0.85);
+
+        const precisionComputeMult = quant.bits_per_weight >= 16.0 ? 0.42 : 0.72;
+        const effectiveTops = device.npu_tops * precisionComputeMult * quant.npu_efficiency_factor;
+        const computeLimitedTps = (
+          (effectiveTops * 1000.0) /
+          (2.0 * model.params_b * (1.0 + quant.dequant_overhead_frac))
+        ) * Math.pow(batchSize, 0.90);
+
+        const ambientDerate = Math.max(0.70, 1.0 - Math.max(0.0, ambientTempC - 25.0) * 0.012);
+        const rawDecodeTps = Math.min(bwLimitedTps, computeLimitedTps) * ambientDerate;
+        const bottleneck = bwLimitedTps <= computeLimitedTps ? "memory_bandwidth" : "npu_compute";
+        const decodeTps = oom ? 0.0 : rawDecodeTps;
+        const msPerToken = decodeTps <= 0.0 ? 0.0 : (1000.0 / decodeTps);
+
+        const bwUtil = Math.min(1.0, (rawDecodeTps * bytesPerTokenGb) / Math.max(1e-6, device.mem_bw_gb_s));
+        const computeUtil = Math.min(1.0, (rawDecodeTps * 2.0 * model.params_b) / Math.max(1e-6, device.npu_tops * 1000.0));
+        const loadFactor = Math.min(
+          1.0,
+          0.25 + 0.55 * bwUtil + 0.35 * computeUtil + 0.08 * quant.dequant_overhead_frac
+        );
+        const tempMult = 1.0 + Math.max(0.0, ambientTempC - 25.0) * 0.015;
+        const thermalWatts = device.idle_power_w + device.active_power_scale_w * loadFactor * tempMult;
+        const effectiveTdpW = device.thermal_tdp_w * Math.max(0.40, (85.0 - ambientTempC) / 60.0);
+        const thermalHeadroomW = effectiveTdpW - thermalWatts;
+        const thermalThrottled = thermalWatts > effectiveTdpW;
+
+        let batteryHours = null;
+        if (device.power_profile === "battery" && device.battery_wh > 0.0) {
+          batteryHours = round2(device.battery_wh / thermalWatts);
+        }
+
+        const energyWhPer1kTok = decodeTps <= 0.0 ? 0.0 : (thermalWatts / decodeTps) * (1000.0 / 3600.0);
+
+        let verdict = "PASS";
+        let verdictLabel = "PASS — Fits RAM & Thermal Envelope";
+        let passAll = true;
+        if (oom) {
+          verdict = "FAIL_OOM";
+          verdictLabel = "FAIL — Out of Memory (OOM)";
+          passAll = false;
+        } else if (thermalThrottled) {
+          verdict = "WARN_THERMAL";
+          verdictLabel = "WARN — Thermal Ceiling Exceeded";
+          passAll = false;
+        } else if (pplDelta > 0.75) {
+          verdict = "WARN_QUALITY";
+          verdictLabel = "WARN — High Perplexity Loss";
+          passAll = true;
+        }
+
+        return {
+          quant_id: quant.id,
+          quant_name: quant.name,
+          quant_short: quant.short_label,
+          device_id: device.id,
+          device_name: device.name,
+          device_short: device.short_label,
+          effective_bits_per_weight: round2(effectiveBits),
+          weights_gb: round2(weightsGb),
+          kv_cache_gb: round2(kvCacheGb),
+          runtime_gb: round2(runtimeGb),
+          total_ram_gb: round2(totalRamGb),
+          usable_ram_gb: round2(usableRamGb),
+          ram_headroom_gb: round2(ramHeadroomGb),
+          ram_utilization_pct: round2(ramUtilizationPct),
+          oom: oom,
+          base_fp16_ppl: round2(model.base_fp16_ppl),
+          ppl_delta: round4(pplDelta),
+          effective_ppl: round2(effectivePpl),
+          ppl_increase_pct: round2(pplIncreasePct),
+          bw_limited_tps: round2(bwLimitedTps),
+          compute_limited_tps: round2(computeLimitedTps),
+          theoretical_decode_tps: round2(rawDecodeTps),
+          decode_tps: round2(decodeTps),
+          ms_per_token: round2(msPerToken),
+          bottleneck: bottleneck,
+          thermal_watts: round2(thermalWatts),
+          thermal_tdp_w: round2(effectiveTdpW),
+          thermal_headroom_w: round2(thermalHeadroomW),
+          thermal_throttled: thermalThrottled,
+          power_profile: device.power_profile,
+          battery_hours: batteryHours,
+          energy_wh_per_1k_tok: round4(energyWhPer1kTok),
+          verdict: verdict,
+          verdict_label: verdictLabel,
+          pass_all: passAll,
+        };
+      }
+
+      function simulateEdgeQuantStatic(rawCfg) {
+        const cfg = Object.assign({}, DEFAULT_CONFIG, rawCfg || {});
+        const model = MODEL_CATALOG[cfg.model] || MODEL_CATALOG[DEFAULT_CONFIG.model];
+        const device = DEVICE_CATALOG[cfg.device] || DEVICE_CATALOG[DEFAULT_CONFIG.device];
+        const quant = QUANT_CATALOG[cfg.quant_format] || QUANT_CATALOG[DEFAULT_CONFIG.quant_format];
+        const kv = KV_PRECISION_CATALOG[cfg.kv_precision] || KV_PRECISION_CATALOG[DEFAULT_CONFIG.kv_precision];
+        const contextLength = Number(cfg.context_length);
+        const batchSize = Number(cfg.batch_size);
+        const calibrationQuality = Number(cfg.calibration_quality);
+        const ambientTempC = Number(cfg.ambient_temp_c);
+
+        const primary = evaluateSingleStatic(
+          model, device, quant, kv, contextLength, batchSize, calibrationQuality, ambientTempC
+        );
+        const formatComparison = QUANT_ORDER.map((qid) =>
+          evaluateSingleStatic(
+            model, device, QUANT_CATALOG[qid], kv, contextLength, batchSize, calibrationQuality, ambientTempC
+          )
+        );
+        const deviceComparison = DEVICE_ORDER.map((did) =>
+          evaluateSingleStatic(
+            model, DEVICE_CATALOG[did], quant, kv, contextLength, batchSize, calibrationQuality, ambientTempC
+          )
+        );
+
+        return {
+          config: cfg,
+          model: model,
+          device: device,
+          quant_format: quant,
+          kv_precision: kv,
+          memory: {
+            weights_gb: primary.weights_gb,
+            kv_cache_gb: primary.kv_cache_gb,
+            runtime_gb: primary.runtime_gb,
+            total_ram_gb: primary.total_ram_gb,
+            usable_ram_gb: primary.usable_ram_gb,
+            ram_headroom_gb: primary.ram_headroom_gb,
+            ram_utilization_pct: primary.ram_utilization_pct,
+            effective_bits_per_weight: primary.effective_bits_per_weight,
+            oom: primary.oom,
+          },
+          quality: {
+            base_fp16_ppl: primary.base_fp16_ppl,
+            ppl_delta: primary.ppl_delta,
+            effective_ppl: primary.effective_ppl,
+            ppl_increase_pct: primary.ppl_increase_pct,
+          },
+          performance: {
+            bw_limited_tps: primary.bw_limited_tps,
+            compute_limited_tps: primary.compute_limited_tps,
+            theoretical_decode_tps: primary.theoretical_decode_tps,
+            decode_tps: primary.decode_tps,
+            ms_per_token: primary.ms_per_token,
+            bottleneck: primary.bottleneck,
+          },
+          thermals_power: {
+            thermal_watts: primary.thermal_watts,
+            thermal_tdp_w: primary.thermal_tdp_w,
+            thermal_headroom_w: primary.thermal_headroom_w,
+            thermal_throttled: primary.thermal_throttled,
+            power_profile: primary.power_profile,
+            battery_hours: primary.battery_hours,
+            energy_wh_per_1k_tok: primary.energy_wh_per_1k_tok,
+          },
+          verdict: {
+            code: primary.verdict,
+            label: primary.verdict_label,
+            pass_all: primary.pass_all,
+          },
+          format_comparison: formatComparison,
+          device_comparison: deviceComparison,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderParetoSvg(sim) {
+        const w = 720, h = 280;
+        const padL = 64, padR = 28, padT = 36, padB = 48;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const rows = sim.format_comparison;
+        const usableRam = Number(sim.memory.usable_ram_gb);
+        const activeQid = sim.quant_format.id;
+        const maxRam = Math.max(usableRam * 1.15, ...rows.map(r => Number(r.total_ram_gb) * 1.08));
+        const maxPpl = Math.max(0.40, ...rows.map(r => Number(r.ppl_delta) * 1.18));
+        const sx = (ram) => padL + (ram / maxRam) * plotW;
+        const sy = (ppl) => padT + plotH - (ppl / maxPpl) * plotH;
+
+        const out = [
+          `<svg class="sd-svg" id="eq-svg-pareto" viewBox="0 0 ${w} ${h}" role="img" aria-label="Perplexity delta versus RAM footprint across 6 quantization formats">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`
+        ];
+
+        for (let step = 0; step < 5; step++) {
+          const frac = step / 4.0;
+          const yv = maxPpl * frac;
+          const yy = sy(yv);
+          out.push(`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${w - padR}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">+${yv.toFixed(2)}</text>`);
+          const xv = maxRam * frac;
+          const xx = sx(xv);
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${xv.toFixed(1)} GB</text>`);
+        }
+
+        const ceilX = sx(usableRam);
+        if (ceilX < w - padR) {
+          out.push(`<rect x="${ceilX.toFixed(1)}" y="${padT}" width="${(w - padR - ceilX).toFixed(1)}" height="${plotH}" fill="var(--hold-wash)" opacity="0.55"/>`);
+        }
+
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${ceilX.toFixed(1)}" y1="${padT}" x2="${ceilX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--hold)" stroke-width="2" stroke-dasharray="5 4"/>`);
+
+        const ceilAnchor = ceilX > w - padR - 120 ? "end" : "start";
+        const ceilDx = ceilAnchor === "end" ? -6 : 6;
+        out.push(`<text x="${(ceilX + ceilDx).toFixed(1)}" y="${padT + 14}" text-anchor="${ceilAnchor}" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">RAM Ceiling: ${usableRam.toFixed(1)} GB</text>`);
+
+        const ordered = rows.slice().sort((a, b) => Number(a.total_ram_gb) - Number(b.total_ram_gb));
+        const polyPts = ordered.map(r => `${sx(Number(r.total_ram_gb)).toFixed(1)},${sy(Number(r.ppl_delta)).toFixed(1)}`).join(" ");
+        out.push(`<polyline fill="none" stroke="var(--mark-2)" stroke-width="1.8" stroke-dasharray="4 3" points="${polyPts}"/>`);
+
+        ordered.forEach((r, idx) => {
+          const cx = sx(Number(r.total_ram_gb));
+          const cy = sy(Number(r.ppl_delta));
+          const isActive = r.quant_id === activeQid;
+          const isOom = Boolean(r.oom);
+          const fill = isOom ? "var(--hold)" : (isActive ? "var(--rust)" : "var(--mark-1)");
+          const radius = isActive ? 7.5 : 5.5;
+          if (isActive) {
+            out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/>`);
+          }
+          out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${radius}" fill="${fill}" stroke="var(--paper)" stroke-width="1.5"/>`);
+          const rawLy = idx % 2 === 0 ? cy - 11 : cy + 17;
+          const ly = Math.max(padT + 12, Math.min(padT + plotH - 6, rawLy));
+          const anchor = cx > w - padR - 70 ? "end" : "start";
+          const lx = anchor === "end" ? cx - 8 : cx + 8;
+          const suffix = isOom ? " (OOM)" : "";
+          out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="${isActive ? "700" : "500"}">${escHtml(r.quant_short)}${suffix}</text>`);
+        });
+
+        out.push(`<text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Total RAM Footprint (Weights + KV-Cache + Runtime, GB) — Lower is Better</text>`);
+        out.push(`<text x="16" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(padT + plotH / 2).toFixed(1)})" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Perplexity Delta (+PPL)</text>`);
+        out.push(`<text x="${padL}" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">${escHtml(sim.model.short_label)} on ${escHtml(sim.device.name)} · Lower-Left = Best Quality &amp; Smallest RAM</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function renderTpsSvg(sim) {
+        const w = 720, h = 260;
+        const padL = 112, padR = 92, padT = 34, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const rows = sim.format_comparison;
+        const activeQid = sim.quant_format.id;
+        const maxTps = Math.max(20.0, ...rows.map(r => Number(r.decode_tps) * 1.12));
+        const rowH = plotH / Math.max(1, rows.length);
+        const barH = Math.min(22.0, rowH * 0.62);
+
+        const out = [
+          `<svg class="sd-svg" id="eq-svg-tps" viewBox="0 0 ${w} ${h}" role="img" aria-label="Decode speed in tokens per second across 6 quantization formats">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`,
+          `<text x="${padL}" y="20" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Decode Throughput (tok/s) · ${escHtml(sim.model.short_label)} on ${escHtml(sim.device.name)}</text>`
+        ];
+
+        for (let step = 0; step < 5; step++) {
+          const frac = step / 4.0;
+          const xv = maxTps * frac;
+          const xx = padL + frac * plotW;
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${xv.toFixed(0)}</text>`);
+        }
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        rows.forEach((r, idx) => {
+          const cy = padT + idx * rowH + rowH / 2.0;
+          const y0 = cy - barH / 2.0;
+          const tps = Number(r.decode_tps);
+          const isActive = r.quant_id === activeQid;
+          const isOom = Boolean(r.oom);
+          const bw = tps > 0.0 ? (tps / maxTps) * plotW : 0.0;
+          out.push(`<text x="${padL - 10}" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="${isActive ? "700" : "500"}">${escHtml(r.quant_short)}</text>`);
+          if (isOom) {
+            out.push(`<rect x="${padL + 2}" y="${y0.toFixed(1)}" width="110" height="${barH.toFixed(1)}" rx="3" fill="var(--hold-wash)" stroke="var(--hold)" stroke-width="1"/>`);
+            out.push(`<text x="${padL + 10}" y="${(cy + 4).toFixed(1)}" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">OOM (${Number(r.total_ram_gb).toFixed(1)} GB)</text>`);
+          } else {
+            const fill = isActive ? "var(--rust)" : "var(--mark-2)";
+            out.push(`<rect x="${padL}" y="${y0.toFixed(1)}" width="${Math.max(2.0, bw).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${fill}"/>`);
+            out.push(`<text x="${(padL + bw + 7).toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="${isActive ? "700" : "500"}">${tps.toFixed(1)} tok/s</text>`);
+          }
+        });
+
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function readConfig() {
+        return {
+          model: document.getElementById("eq-model").value,
+          device: document.getElementById("eq-device").value,
+          quant_format: document.getElementById("eq-quant").value,
+          kv_precision: document.getElementById("eq-kv").value,
+          context_length: Number(document.getElementById("eq-ctx").value),
+          batch_size: Number(document.getElementById("eq-batch").value),
+          calibration_quality: Number(document.getElementById("eq-calib").value),
+          ambient_temp_c: Number(document.getElementById("eq-temp").value),
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("eq-ctx-val").textContent = cfg.context_length.toLocaleString() + " tok";
+        document.getElementById("eq-batch-val").textContent = String(cfg.batch_size);
+        document.getElementById("eq-calib-val").textContent = cfg.calibration_quality.toFixed(2);
+        document.getElementById("eq-temp-val").textContent = cfg.ambient_temp_c.toFixed(0) + " °C";
+      }
+
+      function applyResult(res) {
+        const mem = res.memory;
+        const qual = res.quality;
+        const perf = res.performance;
+        const therm = res.thermals_power;
+        const verd = res.verdict;
+
+        const banner = document.getElementById("eq-banner");
+        banner.className = verd.pass_all ? "eq-banner eq-banner--ok" : "eq-banner eq-banner--warn";
+        banner.innerHTML =
+          `<strong>${escHtml(verd.label)}</strong> — ` +
+          `${escHtml(res.model.short_label)} in ${escHtml(res.quant_format.name)} uses ` +
+          `${Number(mem.total_ram_gb).toFixed(2)} GB / ${Number(mem.usable_ram_gb).toFixed(1)} GB usable RAM on ${escHtml(res.device.name)}.`;
+
+        document.getElementById("eq-m-ram").textContent = Number(mem.total_ram_gb).toFixed(2) + " GB";
+        document.getElementById("eq-m-ram-sub").textContent =
+          `W:${Number(mem.weights_gb).toFixed(2)} + KV:${Number(mem.kv_cache_gb).toFixed(2)} + RT:${Number(mem.runtime_gb).toFixed(2)} GB`;
+        document.getElementById("eq-m-tps").textContent = Number(perf.decode_tps).toFixed(1) + " tok/s";
+        document.getElementById("eq-m-tps-sub").textContent =
+          `${Number(perf.ms_per_token).toFixed(1)} ms/tok (${perf.bottleneck})`;
+        document.getElementById("eq-m-ppl").textContent = "+" + Number(qual.ppl_delta).toFixed(4);
+        document.getElementById("eq-m-ppl-sub").textContent =
+          `PPL ${Number(qual.effective_ppl).toFixed(2)} (FP16 ${Number(qual.base_fp16_ppl).toFixed(2)})`;
+        document.getElementById("eq-m-watts").textContent = Number(therm.thermal_watts).toFixed(2) + " W";
+        const hdSign = Number(therm.thermal_headroom_w) >= 0 ? "+" : "";
+        document.getElementById("eq-m-watts-sub").textContent =
+          `Ceiling ${Number(therm.thermal_tdp_w).toFixed(1)} W (Headroom ${hdSign}${Number(therm.thermal_headroom_w).toFixed(1)} W)`;
+        document.getElementById("eq-m-bat").textContent =
+          therm.battery_hours !== null && therm.battery_hours !== undefined
+            ? Number(therm.battery_hours).toFixed(2) + " h"
+            : "Plugged-in";
+        document.getElementById("eq-m-bat-sub").textContent =
+          Number(therm.energy_wh_per_1k_tok).toFixed(4) + " Wh / 1k tok";
+        document.getElementById("eq-m-bits").textContent =
+          Number(mem.effective_bits_per_weight).toFixed(2) + " b/wt";
+        document.getElementById("eq-m-bits-sub").textContent =
+          `RAM util ${Number(mem.ram_utilization_pct).toFixed(1)}%`;
+
+        document.getElementById("eq-pareto-host").innerHTML = renderParetoSvg(res);
+        document.getElementById("eq-tps-host").innerHTML = renderTpsSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/edge-quant/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+            .then((data) => applyResult(data))
+            .catch(() => applyResult(simulateEdgeQuantStatic(cfg)));
+        } else {
+          applyResult(simulateEdgeQuantStatic(cfg));
+        }
+      }
+
+      ["eq-model", "eq-device", "eq-quant", "eq-kv", "eq-ctx", "eq-batch", "eq-calib", "eq-temp"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll(".eq-presets .eq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".eq-presets .eq-btn").forEach((b) => b.classList.remove("eq-btn--primary"));
+          btn.classList.add("eq-btn--primary");
+          document.getElementById("eq-model").value = btn.dataset.model;
+          document.getElementById("eq-device").value = btn.dataset.device;
+          document.getElementById("eq-quant").value = btn.dataset.quant;
+          runSimulation();
+        });
+      });
+
+      fetch("runtime-mode.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          const badge = document.getElementById("eq-mode-badge");
+          const note = document.getElementById("eq-mode-note");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+          if (note) {
+            note.textContent = liveMode
+              ? "Connected to local Python backend (POST /api/edge-quant/simulate)."
+              : "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        })
+        .catch(() => {
+          liveMode = false;
+          const badge = document.getElementById("eq-mode-badge");
+          const note = document.getElementById("eq-mode-note");
+          if (badge) badge.textContent = "STATIC JS";
+          if (note) {
+            note.textContent = "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

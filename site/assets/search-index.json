@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 46,
-    "total": 144
+    "pages": 49,
+    "total": 147
   },
   "items": [
     {
@@ -722,8 +722,8 @@
       "category": "page",
       "category_label": "Hub Page",
       "title": "Live Telemetry Command Center",
-      "subtitle": "18 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-      "summary": "Aggregates and cryptographically verifies all 18 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+      "subtitle": "21 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
+      "summary": "Aggregates and cryptographically verifies all 21 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
       "href": "command-center.html",
       "tags": [
         "command-center",
@@ -734,7 +734,7 @@
         "system-map",
         "health"
       ],
-      "keywords": "command-center Live Telemetry Command Center 18 Signed Receipts · Merkle Root · Sense-to-Silicon System Map Aggregates and cryptographically verifies all 18 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG. command-center.html command-center telemetry merkle receipts verification system-map health"
+      "keywords": "command-center Live Telemetry Command Center 21 Signed Receipts · Merkle Root · Sense-to-Silicon System Map Aggregates and cryptographically verifies all 21 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG. command-center.html command-center telemetry merkle receipts verification system-map health"
     },
     {
       "id": "page:certification",
@@ -760,8 +760,8 @@
       "category": "page",
       "category_label": "Hub Page",
       "title": "API Explorer & Embeddable Profile Cards",
-      "subtitle": "OpenAPI 3.1.0 · 47 Live Routes · Try-It Console · Light/Dark SVG Cards",
-      "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 47 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
+      "subtitle": "OpenAPI 3.1.0 · 50 Live Routes · Try-It Console · Light/Dark SVG Cards",
+      "summary": "Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 50 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards.",
       "href": "api-docs.html",
       "tags": [
         "api",
@@ -773,7 +773,7 @@
         "svg",
         "embed"
       ],
-      "keywords": "api-docs API Explorer & Embeddable Profile Cards OpenAPI 3.1.0 · 47 Live Routes · Try-It Console · Light/Dark SVG Cards Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 47 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards. api-docs.html api openapi swagger explorer endpoints profile-card svg embed"
+      "keywords": "api-docs API Explorer & Embeddable Profile Cards OpenAPI 3.1.0 · 50 Live Routes · Try-It Console · Light/Dark SVG Cards Zero-CDN interactive Swagger-style OpenAPI 3.1 API Explorer covering all 50 Workbench and Control Plane routes with Try-It execution, POSIX-safe cURL copy, and embeddable light/dark SVG profile cards. api-docs.html api openapi swagger explorer endpoints profile-card svg embed"
     },
     {
       "id": "page:cluster-lab",
@@ -839,6 +839,74 @@
         "cascading"
       ],
       "keywords": "finops-lab Enterprise AI FinOps, API-vs-GPU Break-Even & Carbon Ledger 12-Month Forecast · API vs GPU vs Hybrid · Gross Margin & gCO2e Deterministic 12-month enterprise AI FinOps and energy/carbon forecaster comparing API, Reserved Self-Hosted GPU, and Hybrid Model-Cascading across 4 workloads and US/EU grids with break-even QPS, gross-margin impact, semantic-cache savings, and kWh/gCO2e. finops-lab.html finops cost break-even gpu hybrid carbon energy margin cache cascading"
+    },
+    {
+      "id": "page:data-curation-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Synthetic Data, Deduplication & Distillation Collapse Lab",
+      "subtitle": "MinHash/SimHash Dedup · Toxicity/PII Funnel · Gen 1..8 Model Collapse",
+      "summary": "Deterministic data-curation and synthetic-collapse simulator modeling MinHash/SimHash deduplication ratios, toxicity/PII filtering yield, 70B-to-8B/3B distillation scaling laws, and recursive model-collapse perplexity curves across generations 1..8.",
+      "href": "data-curation-lab.html",
+      "tags": [
+        "data-curation",
+        "synthetic",
+        "deduplication",
+        "minhash",
+        "simhash",
+        "distillation",
+        "model-collapse",
+        "pii",
+        "toxicity"
+      ],
+      "keywords": "data-curation-lab Synthetic Data, Deduplication & Distillation Collapse Lab MinHash/SimHash Dedup · Toxicity/PII Funnel · Gen 1..8 Model Collapse Deterministic data-curation and synthetic-collapse simulator modeling MinHash/SimHash deduplication ratios, toxicity/PII filtering yield, 70B-to-8B/3B distillation scaling laws, and recursive model-collapse perplexity curves across generations 1..8. data-curation-lab.html data-curation synthetic deduplication minhash simhash distillation model-collapse pii toxicity"
+    },
+    {
+      "id": "page:edge-quant-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "On-Device Quantization & Edge NPU Deployment Lab",
+      "subtitle": "FP16..Q2_K · 5 Edge Targets · RAM+KV Footprint, Tok/s & Thermal Verdict",
+      "summary": "Deterministic edge quantization and NPU deployment simulator comparing FP16, INT8/Q8_0, AWQ-INT4, GPTQ-INT4, GGUF Q4_K_M, and Q2_K across Apple M4 Max, iPhone 16 Pro, Jetson Orin Nano, Snapdragon X Elite, and Raspberry Pi 5 for 1B..14B models.",
+      "href": "edge-quant-lab.html",
+      "tags": [
+        "quantization",
+        "edge",
+        "npu",
+        "gguf",
+        "awq",
+        "gptq",
+        "int4",
+        "int8",
+        "on-device",
+        "battery",
+        "thermal",
+        "oom"
+      ],
+      "keywords": "edge-quant-lab On-Device Quantization & Edge NPU Deployment Lab FP16..Q2_K · 5 Edge Targets · RAM+KV Footprint, Tok/s & Thermal Verdict Deterministic edge quantization and NPU deployment simulator comparing FP16, INT8/Q8_0, AWQ-INT4, GPTQ-INT4, GGUF Q4_K_M, and Q2_K across Apple M4 Max, iPhone 16 Pro, Jetson Orin Nano, Snapdragon X Elite, and Raspberry Pi 5 for 1B..14B models. edge-quant-lab.html quantization edge npu gguf awq gptq int4 int8 on-device battery thermal oom"
+    },
+    {
+      "id": "page:ann-index-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Vector DB & ANN Index Internals Lab",
+      "subtitle": "Flat · HNSW · IVF-PQ · DiskANN · 1M..100M Vectors & Filter Selectivity",
+      "summary": "Deterministic ANN index internals simulator comparing Flat Brute-Force, HNSW, IVF-PQ, and DiskANN/Vamana across 1M..100M 1536-d vectors with Recall@10, QPS, p95 latency, RAM/SSD footprint, and pre-filter vs post-filter selectivity collapse.",
+      "href": "ann-index-lab.html",
+      "tags": [
+        "vector-db",
+        "ann",
+        "hnsw",
+        "ivf-pq",
+        "diskann",
+        "vamana",
+        "recall",
+        "qps",
+        "selectivity",
+        "filtering",
+        "embeddings"
+      ],
+      "keywords": "ann-index-lab Vector DB & ANN Index Internals Lab Flat · HNSW · IVF-PQ · DiskANN · 1M..100M Vectors & Filter Selectivity Deterministic ANN index internals simulator comparing Flat Brute-Force, HNSW, IVF-PQ, and DiskANN/Vamana across 1M..100M 1536-d vectors with Recall@10, QPS, p95 latency, RAM/SSD footprint, and pre-filter vs post-filter selectivity collapse. ann-index-lab.html vector-db ann hnsw ivf-pq diskann vamana recall qps selectivity filtering embeddings"
     },
     {
       "id": "page:tour",
@@ -2566,5 +2634,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "1e35a3271f2dc0c41aaafa01300dffeb4db4f28ed6667ada9d7699a7d0d5b2f8"
+  "index_sha256": "a645dea0cf9144b1dd08217e3e2eff483a2938f6ff47347479af70ea1008d914"
 }

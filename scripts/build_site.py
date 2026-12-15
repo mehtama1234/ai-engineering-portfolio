@@ -20,6 +20,7 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from ai_jobs.ann_index_lab import load_or_run_receipt as load_or_run_ann_index_receipt
 from ai_jobs.certification_exam import (
     load_or_run_receipt as load_or_run_certification_receipt,
 )
@@ -27,6 +28,10 @@ from ai_jobs.cluster_lab import load_or_run_receipt as load_or_run_cluster_lab_r
 from ai_jobs.command_center import (
     load_or_build_snapshot as load_or_build_command_center_snapshot,
 )
+from ai_jobs.data_curation_lab import (
+    load_or_run_receipt as load_or_run_data_curation_receipt,
+)
+from ai_jobs.edge_quant_lab import load_or_run_receipt as load_or_run_edge_quant_receipt
 from ai_jobs.finops_lab import load_or_run_receipt as load_or_run_finops_receipt
 from ai_jobs.memory_lab import load_or_run_receipt as load_or_run_memory_lab_receipt
 from ai_jobs.openapi_gen import build_openapi_spec, write_openapi_and_cards
@@ -38,6 +43,7 @@ from ai_jobs.search_index import write_search_index
 from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
+from scripts.ann_index_page import build_ann_index_html
 from scripts.api_docs_page import build_api_docs_html
 from scripts.arena_page import build_arena_html
 from scripts.briefings_page import build_briefings_html
@@ -48,7 +54,9 @@ from scripts.cluster_lab_page import build_cluster_lab_html
 from scripts.command_center_page import build_command_center_html
 from scripts.compliance_page import build_compliance_html
 from scripts.control_plane_page import build_control_plane_html
+from scripts.data_curation_page import build_data_curation_html
 from scripts.design_studio_page import build_design_studio_html
+from scripts.edge_quant_page import build_edge_quant_html
 from scripts.finops_lab_page import build_finops_lab_html
 from scripts.flagship_home import build_flagship_index_html
 from scripts.horizon_pages import (
@@ -106,6 +114,9 @@ VOICE_LAB_RECEIPT = REPO_ROOT / "experiments/results/voice_lab_receipt.json"
 CLUSTER_LAB_RECEIPT = REPO_ROOT / "experiments/results/cluster_lab_receipt.json"
 MEMORY_LAB_RECEIPT = REPO_ROOT / "experiments/results/memory_lab_receipt.json"
 FINOPS_RECEIPT = REPO_ROOT / "experiments/results/finops_receipt.json"
+DATA_CURATION_RECEIPT = REPO_ROOT / "experiments/results/data_curation_receipt.json"
+EDGE_QUANT_RECEIPT = REPO_ROOT / "experiments/results/edge_quant_receipt.json"
+ANN_INDEX_RECEIPT = REPO_ROOT / "experiments/results/ann_index_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
 PKG_BENCHMARKS = REPO_ROOT / "experiments/results/package_benchmarks.json"
@@ -177,6 +188,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
                 ("memory-lab.html", "Memory Lab", "memory-lab"),
                 ("voice-lab.html", "Voice Lab", "voice-lab"),
                 ("finops-lab.html", "FinOps Lab", "finops-lab"),
+                ("data-curation-lab.html", "Data Curation", "data-curation-lab"),
+                ("edge-quant-lab.html", "Edge Quant", "edge-quant-lab"),
+                ("ann-index-lab.html", "ANN Index", "ann-index-lab"),
                 ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
                 ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
                 ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -888,6 +902,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     finops_data = load_json(FINOPS_RECEIPT, None) or load_or_run_finops_receipt()
     (SITE_DIR / "finops-lab.html").write_text(
         build_finops_lab_html(page_shell, receipt=finops_data),
+        encoding="utf-8",
+    )
+    data_curation_data = load_json(DATA_CURATION_RECEIPT, None) or load_or_run_data_curation_receipt()
+    (SITE_DIR / "data-curation-lab.html").write_text(
+        build_data_curation_html(page_shell, receipt=data_curation_data),
+        encoding="utf-8",
+    )
+    edge_quant_data = load_json(EDGE_QUANT_RECEIPT, None) or load_or_run_edge_quant_receipt()
+    (SITE_DIR / "edge-quant-lab.html").write_text(
+        build_edge_quant_html(page_shell, receipt=edge_quant_data),
+        encoding="utf-8",
+    )
+    ann_index_data = load_json(ANN_INDEX_RECEIPT, None) or load_or_run_ann_index_receipt()
+    (SITE_DIR / "ann-index-lab.html").write_text(
+        build_ann_index_html(page_shell, receipt=ann_index_data),
         encoding="utf-8",
     )
     (SITE_DIR / "command-center.html").write_text(

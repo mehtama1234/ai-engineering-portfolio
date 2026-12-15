@@ -40,8 +40,8 @@ def test_studio_bundle_schema_and_counts() -> None:
 
     cc = bundle["command_center"]
     cc_summary = cc.get("payload", cc)["summary"]
-    assert cc_summary["receipts_total"] == 18
-    assert cc_summary["receipts_verified"] == 18
+    assert cc_summary["receipts_total"] == 21
+    assert cc_summary["receipts_verified"] == 21
 
     assert len(bundle["chapters"]) == 10
     assert len(bundle["labs"]) == 10
@@ -51,7 +51,7 @@ def test_studio_bundle_schema_and_counts() -> None:
     assert len(bundle["control_plane"]["hops"]) == 6
     assert len(bundle["control_plane"]["gameday"]["scenarios"]) == 10
     assert len(bundle["agent_dags"]) == 5
-    assert len(bundle["simulators"]) == 8
+    assert len(bundle["simulators"]) == 11
     assert len(bundle["war_room"]["incidents"]) == 8
     cert = bundle["certification"]
     assert len(cert.get("exam", cert)["challenges"]) == 12
@@ -91,8 +91,8 @@ def test_search_index_includes_studio_entry() -> None:
     data = json.loads(search_index_path.read_text(encoding="utf-8"))
     ok, errs = verify_search_index(data)
     assert ok, f"search-index.json failed verification: {errs}"
-    assert data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 46
-    assert data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 144
+    assert data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 49
+    assert data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 147
     hrefs = {item["href"] for item in data["items"]}
     assert "studio/index.html" in hrefs
 
@@ -107,8 +107,8 @@ def test_go_script_includes_studio_stages_in_order() -> None:
     go_text = (REPO_ROOT / "go").read_text(encoding="utf-8")
     matches = [(int(m.group(1)), int(m.group(2))) for m in re.finditer(r'"(\d+)/(\d+)\s+', go_text)]
     totals = {total for _, total in matches}
-    assert totals == {41}
-    assert [idx for idx, _ in matches] == list(range(1, 42))
+    assert totals == {44}
+    assert [idx for idx, _ in matches] == list(range(1, 45))
 
     export_pos = go_text.index("scripts/export_studio_data.py")
     build_pos = go_text.index("scripts/build_site.py")

@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "vector-db-ann-index-internals-lab",
+  "index_families_total": 4,
+  "filter_modes_total": 2,
+  "vector_dim": 1536,
+  "scale_points_m": [
+    1.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0,
+    100.0
+  ],
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "index_family": "hnsw",
+      "num_vectors_m": 10.0,
+      "hnsw_m": 32,
+      "ef_search": 128,
+      "ivf_nlist": 4096,
+      "ivf_nprobe": 64,
+      "pq_subquantizers": 96,
+      "vamana_r": 64,
+      "diskann_beam_width": 64,
+      "filter_mode": "pre_filter",
+      "filter_selectivity_pct": 10.0,
+      "top_k": 10
+    },
+    "index_family": {
+      "id": "hnsw",
+      "name": "HNSW (Hierarchical Graph)",
+      "storage_tier": "ram_graph",
+      "short_label": "HNSW",
+      "description": "Multi-layer proximity graph kept entirely in RAM. Delivers low-millisecond latency and high recall via tunable M and ef_search, at the cost of heavy DRAM footprint and slow build time.",
+      "tuning_summary": "Tunable graph degree M (8..64) and search beam ef_search (16..512)"
+    },
+    "filter_mode": {
+      "id": "pre_filter",
+      "name": "Pre-Filtering (Bitmap-Guided Traversal)",
+      "description": "Applies a roaring-bitmap metadata filter during graph or partition traversal (falling back to exact scan at ultra-low selectivity). Preserves Recall@10 across 1%..100% selectivity with modest traversal latency overhead."
+    },
+    "vector_dim": 1536,
+    "metrics": {
+      "raw_dataset_gb": 61.44,
+      "base_recall_at_10_pct": 95.81,
+      "recall_at_10_pct": 91.72,
+      "recall_collapse_pct": 4.09,
+      "filter_recall_factor": 0.9573,
+      "expected_post_survivors": 4.0,
+      "qps": 3832.7,
+      "p50_latency_ms": 6.26,
+      "p95_latency_ms": 9.08,
+      "ram_footprint_gb": 67.06,
+      "ssd_footprint_gb": 68.4,
+      "ram_compression_ratio": 0.92,
+      "nvme_reads_per_query": 0.0,
+      "build_time_minutes": 83.95,
+      "build_time_hours": 1.4
+    },
+    "verdict": {
+      "status": "ok",
+      "bottleneck": "balanced",
+      "summary": "Healthy ANN operating point: 91.7% Recall@10 at 3833 QPS (9.08 ms p95) using 67.06 GB RAM and 68.40 GB SSD."
+    },
+    "pareto_frontier": [
+      {
+        "index_family": "flat",
+        "family_label": "Flat",
+        "knob_label": "Exact Scan",
+        "recall_at_10_pct": 100.0,
+        "qps": 61.14,
+        "p95_latency_ms": 77.2,
+        "ram_footprint_gb": 62.67
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=16",
+        "recall_at_10_pct": 63.08,
+        "qps": 16558.83,
+        "p95_latency_ms": 2.1,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=32",
+        "recall_at_10_pct": 72.41,
+        "qps": 11231.32,
+        "p95_latency_ms": 3.1,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=64",
+        "recall_at_10_pct": 83.54,
+        "qps": 6833.93,
+        "p95_latency_ms": 5.09,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=128",
+        "recall_at_10_pct": 91.72,
+        "qps": 3832.7,
+        "p95_latency_ms": 9.08,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=256",
+        "recall_at_10_pct": 94.17,
+        "qps": 2040.48,
+        "p95_latency_ms": 17.05,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "hnsw",
+        "family_label": "HNSW",
+        "knob_label": "ef=512",
+        "recall_at_10_pct": 94.33,
+        "qps": 1054.39,
+        "p95_latency_ms": 33.0,
+        "ram_footprint_gb": 67.06
+      },
+      {
+        "index_family": "ivf_pq",
+        "family_label": "IVF-PQ",
+        "knob_label": "nprobe=4",
+        "recall_at_10_pct": 42.4,
+        "qps": 24248.68,
+        "p95_latency_ms": 1.48,
+        "ram_footprint_gb": 1.15
+      },
+      {
+        "index_family": "ivf_pq",
+        "family_label": "IVF-PQ",
+        "knob_label": "nprobe=16",
+        "recall_at_10_pct": 60.93,
+        "qps": 22364.8,
+        "p95_latency_ms": 1.6,
+        "ram_footprint_gb": 1.15
+      },
+      {
+        "index_family": "ivf_pq",
+        "family_label": "IVF-PQ",
+        "knob_label": "nprobe=64",
+        "recall_at_10_pct": 77.46,
+        "qps": 17062.45,
+        "p95_latency_ms": 2.1,
+        "ram_footprint_gb": 1.15
+      },
+      {
+        "index_family": "ivf_pq",
+        "family_label": "IVF-PQ",
+        "knob_label": "nprobe=128",
+        "recall_at_10_pct": 82.97,
+        "qps": 12964.28,
+        "p95_latency_ms": 2.76,
+        "ram_footprint_gb": 1.15
+      },
+      {
+        "index_family": "ivf_pq",
+        "family_label": "IVF-PQ",
+        "knob_label": "nprobe=256",
+        "recall_at_10_pct": 86.25,
+        "qps": 8757.44,
+        "p95_latency_ms": 4.09,
+        "ram_footprint_gb": 1.15
+      },
+      {
+        "index_family": "diskann",
+        "family_label": "DiskANN",
+        "knob_label": "beam=16",
+        "recall_at_10_pct": 70.45,
+        "qps": 5140.48,
+        "p95_latency_ms": 5.43,
+        "ram_footprint_gb": 1.21
+      },
+      {
+        "index_family": "diskann",
+        "family_label": "DiskANN",
+        "knob_label": "beam=32",
+        "recall_at_10_pct": 80.5,
+        "qps": 3623.51,
+        "p95_latency_ms": 7.7,
+        "ram_footprint_gb": 1.21
+      },
+      {
+        "index_family": "diskann",
+        "family_label": "DiskANN",
+        "knob_label": "beam=64",
+        "recall_at_10_pct": 89.38,
+        "qps": 2278.65,
+        "p95_latency_ms": 12.24,
+        "ram_footprint_gb": 1.21
+      },
+      {
+        "index_family": "diskann",
+        "family_label": "DiskANN",
+        "knob_label": "beam=128",
+        "recall_at_10_pct": 93.11,
+        "qps": 1307.84,
+        "p95_latency_ms": 21.33,
+        "ram_footprint_gb": 1.21
+      },
+      {
+        "index_family": "diskann",
+        "family_label": "DiskANN",
+        "knob_label": "beam=256",
+        "recall_at_10_pct": 93.53,
+        "qps": 706.14,
+        "p95_latency_ms": 39.51,
+        "ram_footprint_gb": 1.21
+      }
+    ],
+    "selectivity_curve": [
+      {
+        "selectivity_pct": 1.0,
+        "pre_filter_recall_pct": 90.66,
+        "post_filter_recall_pct": 4.7,
+        "recall_gap_pct": 85.96,
+        "pre_filter_p95_ms": 20.07,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 2.0,
+        "pre_filter_recall_pct": 90.79,
+        "post_filter_recall_pct": 9.18,
+        "recall_gap_pct": 81.61,
+        "pre_filter_p95_ms": 15.79,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 5.0,
+        "pre_filter_recall_pct": 91.15,
+        "post_filter_recall_pct": 21.34,
+        "recall_gap_pct": 69.81,
+        "pre_filter_p95_ms": 11.52,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 10.0,
+        "pre_filter_recall_pct": 91.72,
+        "post_filter_recall_pct": 37.95,
+        "recall_gap_pct": 53.77,
+        "pre_filter_p95_ms": 9.08,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 20.0,
+        "pre_filter_recall_pct": 92.72,
+        "post_filter_recall_pct": 60.97,
+        "recall_gap_pct": 31.75,
+        "pre_filter_p95_ms": 7.17,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 35.0,
+        "pre_filter_recall_pct": 93.93,
+        "post_filter_recall_pct": 79.7,
+        "recall_gap_pct": 14.23,
+        "pre_filter_p95_ms": 5.93,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 50.0,
+        "pre_filter_recall_pct": 94.81,
+        "post_filter_recall_pct": 88.54,
+        "recall_gap_pct": 6.27,
+        "pre_filter_p95_ms": 5.26,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 75.0,
+        "pre_filter_recall_pct": 95.62,
+        "post_filter_recall_pct": 94.19,
+        "recall_gap_pct": 1.43,
+        "pre_filter_p95_ms": 4.59,
+        "post_filter_p95_ms": 4.42
+      },
+      {
+        "selectivity_pct": 100.0,
+        "pre_filter_recall_pct": 95.81,
+        "post_filter_recall_pct": 95.81,
+        "recall_gap_pct": 0.0,
+        "pre_filter_p95_ms": 4.17,
+        "post_filter_p95_ms": 4.42
+      }
+    ],
+    "mode": "live_python_simulator"
+  },
+  "family_benchmarks": [
+    {
+      "index_family": "flat",
+      "name": "Flat Brute-Force",
+      "storage_tier": "ram_exact",
+      "num_vectors_m": 10.0,
+      "recall_at_10_pct": 100.0,
+      "qps": 7.81,
+      "p95_latency_ms": 604.63,
+      "ram_footprint_gb": 62.67,
+      "ssd_footprint_gb": 64.51,
+      "build_time_minutes": 1.8,
+      "build_time_hours": 0.03,
+      "ram_compression_ratio": 1.0
+    },
+    {
+      "index_family": "hnsw",
+      "name": "HNSW (Hierarchical Graph)",
+      "storage_tier": "ram_graph",
+      "num_vectors_m": 10.0,
+      "recall_at_10_pct": 95.81,
+      "qps": 8342.97,
+      "p95_latency_ms": 4.17,
+      "ram_footprint_gb": 67.06,
+      "ssd_footprint_gb": 68.4,
+      "build_time_minutes": 83.95,
+      "build_time_hours": 1.4,
+      "ram_compression_ratio": 0.92
+    },
+    {
+      "index_family": "ivf_pq",
+      "name": "IVF-PQ (Compressed Partitions)",
+      "storage_tier": "ram_compressed",
+      "num_vectors_m": 10.0,
+      "recall_at_10_pct": 80.92,
+      "qps": 12515.2,
+      "p95_latency_ms": 2.86,
+      "ram_footprint_gb": 1.15,
+      "ssd_footprint_gb": 10.48,
+      "build_time_minutes": 31.24,
+      "build_time_hours": 0.52,
+      "ram_compression_ratio": 53.33
+    },
+    {
+      "index_family": "diskann",
+      "name": "DiskANN / Vamana (NVMe SSD)",
+      "storage_tier": "ssd_hybrid",
+      "num_vectors_m": 10.0,
+      "recall_at_10_pct": 93.37,
+      "qps": 3866.14,
+      "p95_latency_ms": 7.22,
+      "ram_footprint_gb": 1.21,
+      "ssd_footprint_gb": 69.47,
+      "build_time_minutes": 53.16,
+      "build_time_hours": 0.89,
+      "ram_compression_ratio": 50.79
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "all_four_index_families_simulated_valid",
+      "passed": true,
+      "detail": "4/4 index families verified at 10M 1536-d vectors with bounded metrics"
+    },
+    {
+      "id": "INV-02",
+      "name": "flat_exact_recall_100_and_slowest_qps",
+      "passed": true,
+      "detail": "Flat Recall@10=100.0%, QPS=7.81 < DiskANN (3866), HNSW (8343), IVF-PQ (12515)"
+    },
+    {
+      "id": "INV-03",
+      "name": "hnsw_ef_search_trades_qps_for_recall",
+      "passed": true,
+      "detail": "ef=32 (75.6% / 24448 QPS) -> ef=128 (95.8% / 8343 QPS) -> ef=512 (98.5% / 2295 QPS)"
+    },
+    {
+      "id": "INV-04",
+      "name": "ivf_pq_compresses_ram_over_10x_and_nprobe_raises_recall",
+      "passed": true,
+      "detail": "IVF-PQ RAM=1.15 GB vs HNSW=67.06 GB; nprobe 8->64->256 recall: 53.8%->80.9%->90.1%"
+    },
+    {
+      "id": "INV-05",
+      "name": "diskann_cuts_ram_over_10x_at_100m_with_high_recall",
+      "passed": true,
+      "detail": "100M vectors: DiskANN RAM=12.1 GB (Recall@10=92.0%) vs HNSW RAM=670.6 GB"
+    },
+    {
+      "id": "INV-06",
+      "name": "post_filter_collapses_recall_at_low_selectivity",
+      "passed": true,
+      "detail": "At 1% selectivity: Pre-Filter Recall@10=90.7% vs Post-Filter=4.7%"
+    },
+    {
+      "id": "INV-07",
+      "name": "scale_1m_to_100m_increases_footprint_and_build_time",
+      "passed": true,
+      "detail": "1M -> 100M vectors increases RAM, SSD, and build time across all 4 index families"
+    },
+    {
+      "id": "INV-08",
+      "name": "pareto_and_selectivity_sweeps_complete_and_monotonic",
+      "passed": true,
+      "detail": "Pareto covers 4/4 families (17 pts); post-filter recall rises 4.7% -> 95.8% across 1%..100% selectivity"
+    }
+  ],
+  "receipt_sha256": "8fc69ecaac6cce4e0408c40281946ea8bfb9cfad5edcd2c796e95f8137169678"
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "synthetic-data-dedup-distillation-collapse-lab",
+  "corpora_total": 4,
+  "dedup_methods_total": 3,
+  "distillation_pairs_total": 3,
+  "max_generations": 8,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "corpus": "web_crawl_common",
+      "dedup_method": "minhash_lsh",
+      "distillation_pair": "teacher_70b_to_8b",
+      "raw_tokens_t": 10.0,
+      "jaccard_threshold": 0.8,
+      "toxicity_strictness": 0.65,
+      "pii_strictness": 0.8,
+      "synthetic_ratio_pct": 30.0,
+      "distillation_temp": 1.6,
+      "student_token_budget_b": 500.0,
+      "generations": 8
+    },
+    "corpus": {
+      "id": "web_crawl_common",
+      "name": "Common Web Crawl",
+      "description": "Broad web snapshots with heavy boilerplate repetition, moderate toxicity, and scattered PII."
+    },
+    "dedup_method": {
+      "id": "minhash_lsh",
+      "name": "MinHash LSH (Jaccard)",
+      "description": "Shingle-based MinHash with LSH banding removing fuzzy near-duplicates across Jaccard thresholds."
+    },
+    "distillation_pair": {
+      "id": "teacher_70b_to_8b",
+      "name": "70B Teacher -> 8B Student",
+      "teacher_params_b": 70.0,
+      "student_params_b": 8.0,
+      "teacher_score": 84.5
+    },
+    "dedup": {
+      "raw_tokens_t": 10.0,
+      "after_dedup_tokens_t": 5.9706,
+      "exact_removed_pct": 24.0,
+      "near_dup_removed_pct": 15.93,
+      "total_dedup_removal_pct": 40.29,
+      "unique_info_density": 76.04
+    },
+    "filtering": {
+      "clean_real_tokens_t": 5.159,
+      "overall_clean_yield_pct": 51.59,
+      "false_positive_loss_pct": 3.21,
+      "residual_toxicity_pct": 0.71,
+      "residual_pii_pct": 0.15
+    },
+    "distillation": {
+      "real_budget_b": 350.0,
+      "synth_budget_b": 150.0,
+      "temp_quality_factor": 1.0,
+      "student_score": 74.95,
+      "teacher_retention_pct": 88.7,
+      "student_loss": 2.0125,
+      "dedup_cost_usd": 7800.0,
+      "filter_cost_usd": 1495.63,
+      "teacher_synth_cost_usd": 21750.0,
+      "student_train_cost_usd": 14000.0,
+      "total_pipeline_cost_usd": 45045.63
+    },
+    "collapse_summary": {
+      "generations": 8,
+      "gen1_base_ppl": 15.97,
+      "final_real_only_ppl": 16.42,
+      "final_mixed_ppl": 22.24,
+      "final_pure_synthetic_ppl": 149.6,
+      "final_real_tail_var_pct": 97.92,
+      "final_mixed_tail_var_pct": 74.99,
+      "final_pure_tail_var_pct": 13.99,
+      "mixed_collapse_ratio": 1.39,
+      "pure_collapse_ratio": 9.37,
+      "verdict": "STABLE_CURATED_MIX",
+      "verdict_label": "Stable Curated Mix"
+    },
+    "collapse_curve": [
+      {
+        "generation": 1,
+        "real_only_ppl": 15.97,
+        "mixed_ppl": 15.97,
+        "pure_synthetic_ppl": 15.97,
+        "real_only_tail_var_pct": 100.0,
+        "mixed_tail_var_pct": 100.0,
+        "pure_synthetic_tail_var_pct": 100.0
+      },
+      {
+        "generation": 2,
+        "real_only_ppl": 16.03,
+        "mixed_ppl": 16.53,
+        "pure_synthetic_ppl": 20.03,
+        "real_only_tail_var_pct": 99.7,
+        "mixed_tail_var_pct": 95.97,
+        "pure_synthetic_tail_var_pct": 75.51
+      },
+      {
+        "generation": 3,
+        "real_only_ppl": 16.1,
+        "mixed_ppl": 17.25,
+        "pure_synthetic_ppl": 26.64,
+        "real_only_tail_var_pct": 99.4,
+        "mixed_tail_var_pct": 92.1,
+        "pure_synthetic_tail_var_pct": 57.01
+      },
+      {
+        "generation": 4,
+        "real_only_ppl": 16.16,
+        "mixed_ppl": 18.07,
+        "pure_synthetic_ppl": 36.44,
+        "real_only_tail_var_pct": 99.1,
+        "mixed_tail_var_pct": 88.39,
+        "pure_synthetic_tail_var_pct": 43.05
+      },
+      {
+        "generation": 5,
+        "real_only_ppl": 16.23,
+        "mixed_ppl": 18.98,
+        "pure_synthetic_ppl": 50.82,
+        "real_only_tail_var_pct": 98.81,
+        "mixed_tail_var_pct": 84.83,
+        "pure_synthetic_tail_var_pct": 32.51
+      },
+      {
+        "generation": 6,
+        "real_only_ppl": 16.29,
+        "mixed_ppl": 19.98,
+        "pure_synthetic_ppl": 71.96,
+        "real_only_tail_var_pct": 98.51,
+        "mixed_tail_var_pct": 81.41,
+        "pure_synthetic_tail_var_pct": 24.55
+      },
+      {
+        "generation": 7,
+        "real_only_ppl": 16.36,
+        "mixed_ppl": 21.06,
+        "pure_synthetic_ppl": 103.19,
+        "real_only_tail_var_pct": 98.22,
+        "mixed_tail_var_pct": 78.13,
+        "pure_synthetic_tail_var_pct": 18.53
+      },
+      {
+        "generation": 8,
+        "real_only_ppl": 16.42,
+        "mixed_ppl": 22.24,
+        "pure_synthetic_ppl": 149.6,
+        "real_only_tail_var_pct": 97.92,
+        "mixed_tail_var_pct": 74.99,
+        "pure_synthetic_tail_var_pct": 13.99
+      }
+    ],
+    "funnel_stages": [
+      {
+        "id": "raw_corpus",
+        "label": "Raw Corpus",
+        "tokens_t": 10.0,
+        "pct_of_raw": 100.0,
+        "note": "Common Web Crawl ingest"
+      },
+      {
+        "id": "after_dedup",
+        "label": "After Dedup",
+        "tokens_t": 5.9706,
+        "pct_of_raw": 59.71,
+        "note": "MinHash LSH (Jaccard) (J=0.80)"
+      },
+      {
+        "id": "after_filters",
+        "label": "Toxicity & PII Clean",
+        "tokens_t": 5.159,
+        "pct_of_raw": 51.59,
+        "note": "Tox 0.71% / PII 0.15% residual"
+      },
+      {
+        "id": "curated_mix",
+        "label": "Curated Mix (+Synth)",
+        "tokens_t": 5.309,
+        "pct_of_raw": 53.09,
+        "note": "30% synthetic teacher blend"
+      },
+      {
+        "id": "student_budget",
+        "label": "Student Token Budget",
+        "tokens_t": 0.5,
+        "pct_of_raw": 5.0,
+        "note": "70B Teacher -> 8B Student (74.9 score)"
+      }
+    ],
+    "mode": "live_python_simulator"
+  },
+  "corpus_benchmarks": [
+    {
+      "corpus": "web_crawl_common",
+      "name": "Common Web Crawl",
+      "raw_tokens_t": 10.0,
+      "after_dedup_tokens_t": 5.9706,
+      "clean_real_tokens_t": 5.159,
+      "overall_clean_yield_pct": 51.59,
+      "unique_info_density": 76.04,
+      "student_score": 74.95,
+      "final_mixed_ppl": 22.24,
+      "final_pure_synthetic_ppl": 149.6,
+      "verdict_label": "Stable Curated Mix"
+    },
+    {
+      "corpus": "code_repositories",
+      "name": "Public Code Repositories",
+      "raw_tokens_t": 4.0,
+      "after_dedup_tokens_t": 2.1052,
+      "clean_real_tokens_t": 1.8863,
+      "overall_clean_yield_pct": 47.16,
+      "unique_info_density": 96.34,
+      "student_score": 76.35,
+      "final_mixed_ppl": 12.98,
+      "final_pure_synthetic_ppl": 80.58,
+      "verdict_label": "Stable Curated Mix"
+    },
+    {
+      "corpus": "scientific_papers",
+      "name": "Scientific & Technical Papers",
+      "raw_tokens_t": 1.8,
+      "after_dedup_tokens_t": 1.5039,
+      "clean_real_tokens_t": 1.4041,
+      "overall_clean_yield_pct": 78.01,
+      "unique_info_density": 98.27,
+      "student_score": 76.48,
+      "final_mixed_ppl": 15.37,
+      "final_pure_synthetic_ppl": 94.63,
+      "verdict_label": "Stable Curated Mix"
+    },
+    {
+      "corpus": "enterprise_mixed",
+      "name": "Enterprise Mixed (Web + Code + Docs)",
+      "raw_tokens_t": 6.0,
+      "after_dedup_tokens_t": 4.1063,
+      "clean_real_tokens_t": 3.5679,
+      "overall_clean_yield_pct": 59.46,
+      "unique_info_density": 87.19,
+      "student_score": 75.72,
+      "final_mixed_ppl": 17.76,
+      "final_pure_synthetic_ppl": 114.28,
+      "verdict_label": "Stable Curated Mix"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "minhash_removes_more_duplicates_than_exact_hash",
+      "passed": true,
+      "detail": "MinHash removal 40.3% (density 76.0) vs. Exact Hash 25.6% (density 67.5)"
+    },
+    {
+      "id": "INV-02",
+      "name": "lower_jaccard_threshold_increases_dedup_aggressiveness",
+      "passed": true,
+      "detail": "J=0.60 removes 46.0% (5.40T kept) vs. J=0.95 36.1% (6.39T kept)"
+    },
+    {
+      "id": "INV-03",
+      "name": "stricter_toxicity_and_pii_filters_reduce_residuals_and_yield",
+      "passed": true,
+      "detail": "Strict 0.95 -> tox 0.26%, PII 0.09%, yield 48.8% vs. Lax 0.10 -> tox 4.63%, yield 57.9%"
+    },
+    {
+      "id": "INV-04",
+      "name": "distillation_70b_to_8b_outperforms_70b_to_3b_student",
+      "passed": true,
+      "detail": "70B->8B score 75.0 (loss 2.013) vs. 70B->3B score 66.7 (loss 2.323)"
+    },
+    {
+      "id": "INV-05",
+      "name": "larger_student_token_budget_improves_distillation_score",
+      "passed": true,
+      "detail": "2000B budget score 76.9 (loss 1.943) vs. 100B budget 68.9 (loss 2.236)"
+    },
+    {
+      "id": "INV-06",
+      "name": "pure_synthetic_recursion_triggers_exponential_model_collapse",
+      "passed": true,
+      "detail": "Gen-8 pure-synthetic PPL 149.6 (9.37x Gen-1), tail variance 14.0%"
+    },
+    {
+      "id": "INV-07",
+      "name": "real_anchor_prevents_collapse_and_bounds_mixed_drift",
+      "passed": true,
+      "detail": "Gen-8 Real 16.42 (tail 97.9%) < Mixed 22.24 < Pure 149.60"
+    },
+    {
+      "id": "INV-08",
+      "name": "curation_funnel_conservation_and_determinism",
+      "passed": true,
+      "detail": "All 4 corpora obey raw >= dedup >= clean > 0 and deterministic replay is exact"
+    }
+  ],
+  "receipt_sha256": "161bbb0b292c93cb54e633cb6de7f5bc118143d47cb240a1aad12bada29e4d43"
+}

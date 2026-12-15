@@ -111,8 +111,8 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
         node_w = (avail_w - (n_nodes - 1) * node_gap) / n_nodes
         node_y = y + 10
         node_h = band_h - 20
-        title_max_chars = 20 if n_nodes >= 4 else 25
-        metric_max_chars = 26 if n_nodes >= 4 else 30
+        title_max_chars = 14 if n_nodes >= 5 else (20 if n_nodes >= 4 else 25)
+        metric_max_chars = 22 if n_nodes >= 5 else (26 if n_nodes >= 4 else 30)
 
         for n_idx, rid in enumerate(receipt_ids):
             rec = receipts_by_id.get(str(rid))

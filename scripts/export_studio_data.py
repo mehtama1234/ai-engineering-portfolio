@@ -200,8 +200,11 @@ def _load_control_plane() -> dict[str, Any]:
 
 def _load_simulators() -> dict[str, Any]:
     from ai_jobs import (
+        ann_index_lab,
         arena,
         cluster_lab,
+        data_curation_lab,
+        edge_quant_lab,
         finops_lab,
         memory_lab,
         posttrain_lab,
@@ -262,6 +265,21 @@ def _load_simulators() -> dict[str, Any]:
             "catalogs": finops_lab.list_finops_catalog(),
             "default": finops_lab.forecast_finops(dict(finops_lab.DEFAULT_CONFIG)),
             "receipt": _slim_receipt(_read_json("experiments/results/finops_receipt.json")),
+        },
+        "data_curation": {
+            "catalogs": data_curation_lab.list_data_curation_catalog(),
+            "default": data_curation_lab.simulate_data_curation(dict(data_curation_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/data_curation_receipt.json")),
+        },
+        "edge_quant": {
+            "catalogs": edge_quant_lab.list_edge_quant_catalog(),
+            "default": edge_quant_lab.simulate_edge_quant(dict(edge_quant_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/edge_quant_receipt.json")),
+        },
+        "ann_index": {
+            "catalogs": ann_index_lab.list_ann_index_catalog(),
+            "default": ann_index_lab.simulate_ann_index(dict(ann_index_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/ann_index_receipt.json")),
         },
         "arena": arena.load_or_run_arena(),
     }
@@ -377,8 +395,8 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
 
     # Count checks
     cc_summary = data.get("command_center", {}).get("payload", {}).get("summary", {})
-    if cc_summary.get("receipts_verified") != 18:
-        errors.append(f"Expected 18 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
+    if cc_summary.get("receipts_verified") != 21:
+        errors.append(f"Expected 21 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
     if len(data.get("chapters", [])) != 10:
         errors.append(f"Expected 10 chapters, got {len(data.get('chapters', []))}")
     if len(data.get("labs", [])) != 10:
@@ -393,7 +411,19 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
         errors.append("Expected 10 gameday scenarios")
     if len(data.get("agent_dags", [])) != 5:
         errors.append(f"Expected 5 agent_dags, got {len(data.get('agent_dags', []))}")
-    expected_sims = {"roofline", "cluster", "posttrain", "rag", "voice", "memory", "finops", "arena"}
+    expected_sims = {
+        "roofline",
+        "cluster",
+        "posttrain",
+        "rag",
+        "voice",
+        "memory",
+        "finops",
+        "data_curation",
+        "edge_quant",
+        "ann_index",
+        "arena",
+    }
     actual_sims = set(data.get("simulators", {}).keys())
     if actual_sims != expected_sims:
         errors.append(f"Simulator keys mismatch: expected {sorted(expected_sims)}, got {sorted(actual_sims)}")

@@ -1,0 +1,800 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "eval-flywheel-judge-ab-lab",
+  "pipelines_total": 5,
+  "surfaces_total": 4,
+  "bias_scenarios_total": 4,
+  "presets_total": 6,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "pipeline_id": "calibrated_pairwise_panel",
+      "surface_id": "code_copilot_pr",
+      "bias_scenario": "verbosity_position_bias",
+      "sample_size_n": 1500,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 10.0,
+      "significance_alpha": 0.05
+    },
+    "pipeline": {
+      "id": "calibrated_pairwise_panel",
+      "name": "Calibrated Pairwise Judge Panel",
+      "short_label": "Pairwise Panel",
+      "base_kappa": 0.76,
+      "kappa_anchor_gain": 0.0075,
+      "variance_mult": 0.22,
+      "bias_resistance": 0.74,
+      "verifier_bonus": 0.03,
+      "cost_per_sample_usd": 0.038,
+      "fixed_overhead_usd": 45.0,
+      "base_hours": 1.2,
+      "hours_per_1k_n": 1.45,
+      "uses_sprt": false,
+      "sprt_speedup_factor": 1.0,
+      "description": "Cross-family LLM jury with randomized A/B position swapping and isotonic calibration anchored to human expert labels."
+    },
+    "surface": {
+      "id": "code_copilot_pr",
+      "name": "Code Copilot & PR Review",
+      "short_label": "Code PR",
+      "baseline_pass_rate": 0.72,
+      "verifier_coverage": 0.85,
+      "domain_ambiguity": 0.14,
+      "human_gold_cost_per_sample_usd": 1.8,
+      "traffic_qps_mult": 1.0,
+      "description": "Automated pull-request generation and bug fixes verified with unit tests, static analysis, and maintainability rubrics."
+    },
+    "bias": {
+      "id": "verbosity_position_bias",
+      "name": "Verbosity & Position Bias",
+      "short_label": "Verbosity/Pos",
+      "raw_bias_pp": 9.5,
+      "kappa_penalty": 0.16,
+      "regression_hazard_pp": 4.5,
+      "description": "Candidate generates 40% longer responses or appears in slot A, inflating uncalibrated pointwise LLM judge scores without improving accuracy."
+    },
+    "calibration": {
+      "cohens_kappa": 0.7359,
+      "judge_bias_distortion_pp": 1.83,
+      "gold_anchor_samples": 150,
+      "uses_sprt": false
+    },
+    "power_stats": {
+      "statistical_power_pct": 81.72,
+      "z_critical": 1.96,
+      "z_statistic": 2.8646,
+      "standard_error_pct": 0.769,
+      "effective_mde_pct": 2.2029,
+      "required_n_for_80_power": 1435
+    },
+    "risk": {
+      "regression_escape_rate_pct": 3.51
+    },
+    "operations": {
+      "eval_cost_usd": 372.0,
+      "gold_anchor_cost_usd": 270.0,
+      "time_to_verdict_hours": 4.62
+    },
+    "verdict": {
+      "code": "SHIP_READY",
+      "label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+      "pass_all": true
+    },
+    "pipeline_comparison": [
+      {
+        "pipeline_id": "vibe_check_manual",
+        "pipeline_name": "Manual Vibe Check (Ad-Hoc)",
+        "pipeline_short": "Vibe Check",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.2592,
+        "statistical_power_pct": 15.76,
+        "z_critical": 1.96,
+        "z_statistic": 0.9479,
+        "standard_error_pct": 1.7582,
+        "effective_mde_pct": 1.6667,
+        "required_n_for_80_power": 13102,
+        "regression_escape_rate_pct": 10.64,
+        "judge_bias_distortion_pp": 5.84,
+        "eval_cost_usd": 1065.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 40.25,
+        "verdict_code": "BIASED",
+        "verdict_label": "BIASED \u2014 Judge Distortion or Low Human Agreement Blocks Release",
+        "pass_all": false
+      },
+      {
+        "pipeline_id": "single_llm_judge",
+        "pipeline_name": "Single LLM-as-Judge (Pointwise)",
+        "pipeline_short": "Single Judge",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.4055,
+        "statistical_power_pct": 32.52,
+        "z_critical": 1.96,
+        "z_statistic": 1.5061,
+        "standard_error_pct": 1.2159,
+        "effective_mde_pct": 1.8312,
+        "required_n_for_80_power": 5191,
+        "regression_escape_rate_pct": 9.66,
+        "judge_bias_distortion_pp": 6.62,
+        "eval_cost_usd": 303.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 3.12,
+        "verdict_code": "BIASED",
+        "verdict_label": "BIASED \u2014 Judge Distortion or Low Human Agreement Blocks Release",
+        "pass_all": false
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7359,
+        "statistical_power_pct": 81.72,
+        "z_critical": 1.96,
+        "z_statistic": 2.8646,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.2029,
+        "required_n_for_80_power": 1435,
+        "regression_escape_rate_pct": 3.51,
+        "judge_bias_distortion_pp": 1.83,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "golden_rubric_plus_verifiers",
+        "pipeline_name": "Golden Rubric + Deterministic Verifiers",
+        "pipeline_short": "Rubric + Verifiers",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.8546,
+        "statistical_power_pct": 94.55,
+        "z_critical": 1.96,
+        "z_statistic": 3.5626,
+        "standard_error_pct": 0.6558,
+        "effective_mde_pct": 2.3364,
+        "required_n_for_80_power": 928,
+        "regression_escape_rate_pct": 2.12,
+        "judge_bias_distortion_pp": 0.54,
+        "eval_cost_usd": 369.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 3.9,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "shadow_ab_sprt_autostop",
+        "pipeline_name": "Shadow-Traffic A/B + SPRT Auto-Stop",
+        "pipeline_short": "Shadow SPRT",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": true,
+        "cohens_kappa": 0.8118,
+        "statistical_power_pct": 87.72,
+        "z_critical": 1.96,
+        "z_statistic": 3.121,
+        "standard_error_pct": 0.7332,
+        "effective_mde_pct": 2.2883,
+        "required_n_for_80_power": 1209,
+        "regression_escape_rate_pct": 1.48,
+        "judge_bias_distortion_pp": 1.07,
+        "eval_cost_usd": 364.14,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 3.28,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      }
+    ],
+    "surface_comparison": [
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7359,
+        "statistical_power_pct": 81.72,
+        "z_critical": 1.96,
+        "z_statistic": 2.8646,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.2029,
+        "required_n_for_80_power": 1435,
+        "regression_escape_rate_pct": 3.51,
+        "judge_bias_distortion_pp": 1.83,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "support_rag_resolution",
+        "surface_name": "Support RAG Ticket Resolution",
+        "surface_short": "Support RAG",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.6913,
+        "statistical_power_pct": 85.86,
+        "z_critical": 1.96,
+        "z_statistic": 3.0342,
+        "standard_error_pct": 0.7095,
+        "effective_mde_pct": 2.1527,
+        "required_n_for_80_power": 1279,
+        "regression_escape_rate_pct": 3.42,
+        "judge_bias_distortion_pp": 1.9,
+        "eval_cost_usd": 267.0,
+        "gold_anchor_cost_usd": 165.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "clinical_triage_summary",
+        "surface_name": "Clinical Triage & Note Summary",
+        "surface_short": "Clinical Triage",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.6394,
+        "statistical_power_pct": 91.55,
+        "z_critical": 1.96,
+        "z_statistic": 3.3354,
+        "standard_error_pct": 0.6279,
+        "effective_mde_pct": 2.0943,
+        "required_n_for_80_power": 1059,
+        "regression_escape_rate_pct": 3.22,
+        "judge_bias_distortion_pp": 1.93,
+        "eval_cost_usd": 777.0,
+        "gold_anchor_cost_usd": 675.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "sql_bi_analyst",
+        "surface_name": "Text-to-SQL BI Analyst",
+        "surface_short": "SQL BI",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7492,
+        "statistical_power_pct": 84.86,
+        "z_critical": 1.96,
+        "z_statistic": 2.9906,
+        "standard_error_pct": 0.7416,
+        "effective_mde_pct": 2.2179,
+        "required_n_for_80_power": 1317,
+        "regression_escape_rate_pct": 3.37,
+        "judge_bias_distortion_pp": 1.82,
+        "eval_cost_usd": 312.0,
+        "gold_anchor_cost_usd": 210.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      }
+    ],
+    "bias_comparison": [
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "clean_baseline",
+        "bias_name": "Clean Baseline (No Drift)",
+        "bias_short": "Clean",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7775,
+        "statistical_power_pct": 83.28,
+        "z_critical": 1.96,
+        "z_statistic": 2.9254,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.2497,
+        "required_n_for_80_power": 1376,
+        "regression_escape_rate_pct": 0.96,
+        "judge_bias_distortion_pp": 0.15,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "verbosity_position_bias",
+        "bias_name": "Verbosity & Position Bias",
+        "bias_short": "Verbosity/Pos",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7359,
+        "statistical_power_pct": 81.72,
+        "z_critical": 1.96,
+        "z_statistic": 2.8646,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.2029,
+        "required_n_for_80_power": 1435,
+        "regression_escape_rate_pct": 3.51,
+        "judge_bias_distortion_pp": 1.83,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "model_self_preference",
+        "bias_name": "Model Self-Preference Bias",
+        "bias_short": "Self-Pref",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7281,
+        "statistical_power_pct": 81.41,
+        "z_critical": 1.96,
+        "z_statistic": 2.8532,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.1941,
+        "required_n_for_80_power": 1447,
+        "regression_escape_rate_pct": 4.19,
+        "judge_bias_distortion_pp": 2.12,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      },
+      {
+        "pipeline_id": "calibrated_pairwise_panel",
+        "pipeline_name": "Calibrated Pairwise Judge Panel",
+        "pipeline_short": "Pairwise Panel",
+        "surface_id": "code_copilot_pr",
+        "surface_name": "Code Copilot & PR Review",
+        "surface_short": "Code PR",
+        "bias_scenario": "silent_prompt_regression",
+        "bias_name": "Silent Prompt / Distribution Regression",
+        "bias_short": "Silent Drift",
+        "uses_sprt": false,
+        "cohens_kappa": 0.7411,
+        "statistical_power_pct": 81.92,
+        "z_critical": 1.96,
+        "z_statistic": 2.8722,
+        "standard_error_pct": 0.769,
+        "effective_mde_pct": 2.2087,
+        "required_n_for_80_power": 1428,
+        "regression_escape_rate_pct": 4.89,
+        "judge_bias_distortion_pp": 1.44,
+        "eval_cost_usd": 372.0,
+        "gold_anchor_cost_usd": 270.0,
+        "gold_anchor_samples": 150,
+        "time_to_verdict_hours": 4.62,
+        "verdict_code": "SHIP_READY",
+        "verdict_label": "SHIP_READY \u2014 Calibrated Judge, >=80% Power & Bounded Regression Risk",
+        "pass_all": true
+      }
+    ],
+    "power_curves": {
+      "1.0": [
+        {
+          "n": 100.0,
+          "power_pct": 6.01,
+          "escape_pct": 6.63
+        },
+        {
+          "n": 300.0,
+          "power_pct": 8.06,
+          "escape_pct": 6.54
+        },
+        {
+          "n": 600.0,
+          "power_pct": 11.2,
+          "escape_pct": 6.42
+        },
+        {
+          "n": 1000.0,
+          "power_pct": 15.47,
+          "escape_pct": 6.24
+        },
+        {
+          "n": 1500.0,
+          "power_pct": 20.87,
+          "escape_pct": 6.02
+        },
+        {
+          "n": 2500.0,
+          "power_pct": 31.57,
+          "escape_pct": 5.58
+        },
+        {
+          "n": 3500.0,
+          "power_pct": 41.71,
+          "escape_pct": 5.16
+        },
+        {
+          "n": 5000.0,
+          "power_pct": 55.25,
+          "escape_pct": 4.6
+        }
+      ],
+      "2.0": [
+        {
+          "n": 100.0,
+          "power_pct": 9.1,
+          "escape_pct": 6.5
+        },
+        {
+          "n": 300.0,
+          "power_pct": 17.63,
+          "escape_pct": 6.15
+        },
+        {
+          "n": 600.0,
+          "power_pct": 30.51,
+          "escape_pct": 5.62
+        },
+        {
+          "n": 1000.0,
+          "power_pct": 46.47,
+          "escape_pct": 4.96
+        },
+        {
+          "n": 1500.0,
+          "power_pct": 63.0,
+          "escape_pct": 4.28
+        },
+        {
+          "n": 2500.0,
+          "power_pct": 84.1,
+          "escape_pct": 3.42
+        },
+        {
+          "n": 3500.0,
+          "power_pct": 93.83,
+          "escape_pct": 3.02
+        },
+        {
+          "n": 5000.0,
+          "power_pct": 98.69,
+          "escape_pct": 2.82
+        }
+      ],
+      "3.0": [
+        {
+          "n": 100.0,
+          "power_pct": 14.4,
+          "escape_pct": 6.28
+        },
+        {
+          "n": 300.0,
+          "power_pct": 33.65,
+          "escape_pct": 5.49
+        },
+        {
+          "n": 600.0,
+          "power_pct": 58.48,
+          "escape_pct": 4.47
+        },
+        {
+          "n": 1000.0,
+          "power_pct": 80.14,
+          "escape_pct": 3.58
+        },
+        {
+          "n": 1500.0,
+          "power_pct": 93.02,
+          "escape_pct": 3.05
+        },
+        {
+          "n": 2500.0,
+          "power_pct": 99.34,
+          "escape_pct": 2.79
+        },
+        {
+          "n": 3500.0,
+          "power_pct": 99.95,
+          "escape_pct": 2.76
+        },
+        {
+          "n": 5000.0,
+          "power_pct": 100.0,
+          "escape_pct": 2.76
+        }
+      ],
+      "4.0": [
+        {
+          "n": 100.0,
+          "power_pct": 21.95,
+          "escape_pct": 5.97
+        },
+        {
+          "n": 300.0,
+          "power_pct": 53.58,
+          "escape_pct": 4.67
+        },
+        {
+          "n": 600.0,
+          "power_pct": 82.61,
+          "escape_pct": 3.48
+        },
+        {
+          "n": 1000.0,
+          "power_pct": 96.27,
+          "escape_pct": 2.92
+        },
+        {
+          "n": 1500.0,
+          "power_pct": 99.56,
+          "escape_pct": 2.78
+        },
+        {
+          "n": 2500.0,
+          "power_pct": 100.0,
+          "escape_pct": 2.76
+        },
+        {
+          "n": 3500.0,
+          "power_pct": 100.0,
+          "escape_pct": 2.76
+        },
+        {
+          "n": 5000.0,
+          "power_pct": 100.0,
+          "escape_pct": 2.76
+        }
+      ]
+    },
+    "mode": "live_python_simulator"
+  },
+  "benchmarks": [
+    {
+      "preset_id": "code_pairwise_verbosity",
+      "pipeline_id": "calibrated_pairwise_panel",
+      "pipeline_name": "Calibrated Pairwise Judge Panel",
+      "surface_id": "code_copilot_pr",
+      "surface_name": "Code Copilot & PR Review",
+      "bias_scenario": "verbosity_position_bias",
+      "bias_name": "Verbosity & Position Bias",
+      "sample_size_n": 1500,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 10.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.7359,
+      "statistical_power_pct": 81.72,
+      "regression_escape_rate_pct": 3.51,
+      "judge_bias_distortion_pp": 1.83,
+      "eval_cost_usd": 372.0,
+      "time_to_verdict_hours": 4.62,
+      "verdict": "SHIP_READY"
+    },
+    {
+      "preset_id": "code_single_judge_biased",
+      "pipeline_id": "single_llm_judge",
+      "pipeline_name": "Single LLM-as-Judge (Pointwise)",
+      "surface_id": "code_copilot_pr",
+      "surface_name": "Code Copilot & PR Review",
+      "bias_scenario": "model_self_preference",
+      "bias_name": "Model Self-Preference Bias",
+      "sample_size_n": 1500,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 5.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.335,
+      "statistical_power_pct": 30.22,
+      "regression_escape_rate_pct": 12.04,
+      "judge_bias_distortion_pp": 8.51,
+      "eval_cost_usd": 168.0,
+      "time_to_verdict_hours": 2.5,
+      "verdict": "BIASED"
+    },
+    {
+      "preset_id": "sql_rubric_verifiers",
+      "pipeline_id": "golden_rubric_plus_verifiers",
+      "pipeline_name": "Golden Rubric + Deterministic Verifiers",
+      "surface_id": "sql_bi_analyst",
+      "surface_name": "Text-to-SQL BI Analyst",
+      "bias_scenario": "verbosity_position_bias",
+      "bias_name": "Verbosity & Position Bias",
+      "sample_size_n": 1200,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 10.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.8679,
+      "statistical_power_pct": 91.39,
+      "regression_escape_rate_pct": 2.21,
+      "judge_bias_distortion_pp": 0.51,
+      "eval_cost_usd": 259.2,
+      "time_to_verdict_hours": 3.32,
+      "verdict": "SHIP_READY"
+    },
+    {
+      "preset_id": "support_shadow_sprt_drift",
+      "pipeline_id": "shadow_ab_sprt_autostop",
+      "pipeline_name": "Shadow-Traffic A/B + SPRT Auto-Stop",
+      "surface_id": "support_rag_resolution",
+      "surface_name": "Support RAG Ticket Resolution",
+      "bias_scenario": "silent_prompt_regression",
+      "bias_name": "Silent Prompt / Distribution Regression",
+      "sample_size_n": 1800,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 12.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.7805,
+      "statistical_power_pct": 95.44,
+      "regression_escape_rate_pct": 1.69,
+      "judge_bias_distortion_pp": 0.9,
+      "eval_cost_usd": 335.57,
+      "time_to_verdict_hours": 3.49,
+      "verdict": "SHIP_READY"
+    },
+    {
+      "preset_id": "clinical_underpowered_n250",
+      "pipeline_id": "calibrated_pairwise_panel",
+      "pipeline_name": "Calibrated Pairwise Judge Panel",
+      "surface_id": "clinical_triage_summary",
+      "surface_name": "Clinical Triage & Note Summary",
+      "bias_scenario": "clean_baseline",
+      "bias_name": "Clean Baseline (No Drift)",
+      "sample_size_n": 250,
+      "min_detectable_effect_pct": 2.0,
+      "human_gold_anchor_pct": 15.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.7185,
+      "statistical_power_pct": 20.59,
+      "regression_escape_rate_pct": 2.4,
+      "judge_bias_distortion_pp": 0.14,
+      "eval_cost_usd": 223.25,
+      "time_to_verdict_hours": 1.88,
+      "verdict": "UNDERPOWERED"
+    },
+    {
+      "preset_id": "support_vibe_check_manual",
+      "pipeline_id": "vibe_check_manual",
+      "pipeline_name": "Manual Vibe Check (Ad-Hoc)",
+      "surface_id": "support_rag_resolution",
+      "surface_name": "Support RAG Ticket Resolution",
+      "bias_scenario": "silent_prompt_regression",
+      "bias_name": "Silent Prompt / Distribution Regression",
+      "sample_size_n": 1200,
+      "min_detectable_effect_pct": 2.5,
+      "human_gold_anchor_pct": 5.0,
+      "significance_alpha": 0.05,
+      "cohens_kappa": 0.1825,
+      "statistical_power_pct": 14.05,
+      "regression_escape_rate_pct": 13.76,
+      "judge_bias_distortion_pp": 5.12,
+      "eval_cost_usd": 726.0,
+      "time_to_verdict_hours": 35.3,
+      "verdict": "BIASED"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "all_pipelines_surfaces_biases_valid",
+      "passed": true,
+      "detail": "20 pipeline x surface and 16 surface x bias points verified with bounded kappa, power, cost, latency, and verdicts"
+    },
+    {
+      "id": "INV-02",
+      "name": "statistical_power_strictly_monotonic_in_sample_size_n",
+      "passed": true,
+      "detail": "Power across N=[200,600,1500,3500] at MDE=2.0%: 13.7% < 31.6% < 64.8% < 94.7%"
+    },
+    {
+      "id": "INV-03",
+      "name": "statistical_power_strictly_monotonic_in_mde",
+      "passed": true,
+      "detail": "Power across MDE=[0.8,1.5,2.5,4.0]% at N=1000: 12.8% < 33.0% < 71.6% < 98.2%"
+    },
+    {
+      "id": "INV-04",
+      "name": "calibrated_panel_and_verifiers_reduce_judge_bias_vs_single_judge",
+      "passed": true,
+      "detail": "Verbosity bias distortion: Rubric=0.54pp < Panel=1.83pp < Single=6.62pp"
+    },
+    {
+      "id": "INV-05",
+      "name": "higher_human_gold_anchor_improves_kappa_and_cuts_bias",
+      "passed": true,
+      "detail": "Kappa across gold anchor [0,5,15,25]%: 0.564 < 0.602 < 0.677 < 0.752; bias 2.36pp -> 1.30pp"
+    },
+    {
+      "id": "INV-06",
+      "name": "sprt_shadow_ab_faster_and_safer_than_manual_vibe_check",
+      "passed": true,
+      "detail": "Silent drift (N=1500): SPRT 2.7h / 1.84% escape vs Manual 40.2h / 13.01% escape"
+    },
+    {
+      "id": "INV-07",
+      "name": "stricter_alpha_reduces_power_requiring_larger_n",
+      "passed": true,
+      "detail": "Power across alpha=[0.10,0.05,0.01] at N=1000 MDE=2.0%: 60.5% > 48.0% > 25.3%"
+    },
+    {
+      "id": "INV-08",
+      "name": "release_gate_verdicts_separate_ship_ready_underpowered_and_biased",
+      "passed": true,
+      "detail": "Gate emits SHIP_READY (power=81.7%), UNDERPOWERED (N=250 power=15.9%), and BIASED (distortion=8.51pp)"
+    }
+  ],
+  "signature": "b2c54e42875567bef71da68746bff70504a4db2be6b0370daecd8c0d2ff4d41d"
+}

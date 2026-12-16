@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuous Eval Flywheel, LLM-as-Judge Calibration &amp; Shadow-Traffic A/B Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .ef-wrap, .ef-wrap * { box-sizing:border-box; }
+    .ef-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .ef-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .ef-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .ef-btn:hover { border-color:var(--rust); }
+    .ef-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .ef-btn--primary:hover { opacity:0.92; }
+    .ef-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .ef-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .ef-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .ef-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .ef-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .ef-field--full { grid-column:1 / -1; }
+    .ef-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .ef-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ef-select { width:100%; max-width:100%; padding:7px 9px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:500 13px/1.25 var(--font-body); }
+    .ef-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .ef-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .ef-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .ef-banner--warn { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .ef-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .ef-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .ef-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .ef-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .ef-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .ef-charts { display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .ef-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .ef-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .ef-ladder { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
+    .ef-rung { background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--rust); border-radius:var(--radius-mark); padding:9px 12px; font-size:14px; line-height:1.45; }
+    .ef-rung strong { color:var(--ink); }
+    .ef-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:860px) {
+      .ef-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .ef-controls, .ef-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum is-on">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="specdecode-lab.html" class="sd-more__a">SpecDecode</a><a href="multiregion-lab.html" class="sd-more__a">Multi-Region</a><a href="toolbench-lab.html" class="sd-more__a">ToolBench</a><a href="kernel-fusion-lab.html" class="sd-more__a">Kernel Fusion</a><a href="privacy-guardrails-lab.html" class="sd-more__a">Privacy & Guardrails</a><a href="eval-flywheel-lab.html" class="sd-more__a is-on">Eval Flywheel</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="interview-sim.html" class="sd-more__a">Interview Sim</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Release Gating &amp; Judge Calibration</span>
+            <span class="ev-pill">5 Pipelines &middot; 4 Surfaces &middot; 4 Bias Scenarios</span>
+          </div>
+          <h1>Continuous Eval Flywheel, LLM-as-Judge Calibration &amp; Shadow-Traffic A/B Lab</h1>
+          <p class="sd-hero__ans">Compare Manual Vibe Checks, Single LLM-as-Judge, Calibrated Pairwise Panels, Golden Rubrics with Deterministic Verifiers, and Shadow-Traffic A/B with SPRT Auto-Stop across Code PR, Support RAG, Clinical Triage, and SQL BI surfaces. Quantify Cohen's kappa, statistical power (1 &minus; &beta;), judge bias distortion, regression escape risk, release cost, and time-to-verdict.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#eval-flywheel-lab">Launch Simulator</a>
+            <a class="sd-btn" href="index.html">Portfolio Home</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>5 Pipelines</strong><span>Vibe Check to Shadow SPRT</span></div>
+          <div class="sd-stat"><strong id="ef-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Statistical Invariants</span></div>
+          <div class="sd-stat"><strong><code>b2c54e4287</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap ef-wrap" id="eval-flywheel-lab">
+      <section class="sd-sec">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>Checking a Restaurant Kitchen With a Calibrated Thermometer Instead of One Hungry Taster</h3>
+          <p>Shipping a new model or prompt based on 20 manual prompts is like judging a 500-seat restaurant by tasting two spoons of soup. A single uncalibrated LLM judge is faster, but it behaves like a taster who always gives higher marks to bigger bowls (verbosity bias), whichever plate arrives first (position bias), or dishes cooked in its own style (self-preference). A reliable eval flywheel pairs objective kitchen thermometers (unit tests, SQL execution, citation checks) with a blind tasting panel calibrated against head-chef gold labels, then mirrors live dinner orders in shadow mode until a sequential stopping rule proves the dish is safe to serve.</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> Never trust a green release bar unless three numbers hold at once: human agreement (&kappa; &ge; 0.60), judge bias distortion (&lt; 3.0 pp), and statistical power (1 &minus; &beta; &ge; 80%).</p>
+        </div>
+
+        <div class="sd-card" style="margin-top:14px;">
+          <div class="ev-pills"><span class="ev-pill">5-Rung Why-Ladder</span></div>
+          <h3>From Ad-Hoc Vibe Checks to Statistically Powered Release Gates</h3>
+          <div class="ef-ladder">
+            <div class="ef-rung"><strong>Rung 1 &mdash; Why do manual vibe checks miss real production regressions?</strong> Reading 30 familiar prompts has high variance and low sample size N, leaving statistical power below 30% so 2&ndash;3% quality drops slip straight into production.</div>
+            <div class="ef-rung"><strong>Rung 2 &mdash; Why does a single pointwise LLM judge give false green lights?</strong> Pointwise 1&ndash;5 grading absorbs 6&ndash;11 percentage points of verbosity, position, and self-preference distortion, masking real accuracy losses behind longer phrasing.</div>
+            <div class="ef-rung"><strong>Rung 3 &mdash; Why do paired A/B panels and deterministic verifiers raise power at the same N?</strong> Comparing candidate and baseline on the exact same prompts cancels item-level variance, while programmatic verifiers (tests, SQL execution, citation checks) remove subjective scoring noise.</div>
+            <div class="ef-rung"><strong>Rung 4 &mdash; Why anchor automated judges to a 5&ndash;15% human gold slice?</strong> Expert-labeled gold anchors calibrate judge thresholds, raising Cohen's kappa monotonically and catching silent judge drift before it corrupts release decisions.</div>
+            <div class="ef-rung"><strong>Rung 5 &mdash; Why add shadow-traffic A/B with SPRT auto-stop on top of offline suites?</strong> Offline benchmarks miss live distribution shifts; Sequential Probability Ratio Testing monitors mirrored production traffic continuously and halts bad releases roughly 40% faster while keeping false-ship risk bounded.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Interactive Eval Flywheel, Judge Calibration &amp; Shadow A/B Workbench</h2>
+        <p class="sd-lead" id="ef-mode-note">Detecting runtime mode...</p>
+
+        <div class="ef-presets" role="group" aria-label="Eval flywheel presets">
+          <button type="button" class="ef-btn ef-btn--primary" data-pipeline="calibrated_pairwise_panel" data-surface="code_copilot_pr" data-bias="verbosity_position_bias" data-n="1500" data-mde="2.5" data-anchor="10.0" data-alpha="0.05">Code PR Pairwise Panel</button><button type="button" class="ef-btn" data-pipeline="single_llm_judge" data-surface="code_copilot_pr" data-bias="model_self_preference" data-n="1500" data-mde="2.5" data-anchor="5.0" data-alpha="0.05">Single Judge Self-Pref (Biased)</button><button type="button" class="ef-btn" data-pipeline="golden_rubric_plus_verifiers" data-surface="sql_bi_analyst" data-bias="verbosity_position_bias" data-n="1200" data-mde="2.5" data-anchor="10.0" data-alpha="0.05">SQL Rubric + Verifiers</button><button type="button" class="ef-btn" data-pipeline="shadow_ab_sprt_autostop" data-surface="support_rag_resolution" data-bias="silent_prompt_regression" data-n="1800" data-mde="2.5" data-anchor="12.0" data-alpha="0.05">Support Shadow SPRT</button><button type="button" class="ef-btn" data-pipeline="calibrated_pairwise_panel" data-surface="clinical_triage_summary" data-bias="clean_baseline" data-n="250" data-mde="2.0" data-anchor="15.0" data-alpha="0.05">Clinical N=250 (Underpowered)</button><button type="button" class="ef-btn" data-pipeline="vibe_check_manual" data-surface="support_rag_resolution" data-bias="silent_prompt_regression" data-n="1200" data-mde="2.5" data-anchor="5.0" data-alpha="0.05">Manual Vibe Check Baseline</button>
+        </div>
+
+        <div class="ef-workbench">
+          <div class="ef-panel">
+            <h3>Pipeline, Surface, Bias &amp; Power Controls</h3>
+            <div class="ef-controls">
+              <label class="ef-field ef-field--full">
+                <span class="ef-label">Eval &amp; Release Pipeline</span>
+                <select id="ef-pipeline" class="ef-select"><option value="vibe_check_manual">Manual Vibe Check (Ad-Hoc)</option><option value="single_llm_judge">Single LLM-as-Judge (Pointwise)</option><option value="calibrated_pairwise_panel" selected>Calibrated Pairwise Judge Panel</option><option value="golden_rubric_plus_verifiers">Golden Rubric + Deterministic Verifiers</option><option value="shadow_ab_sprt_autostop">Shadow-Traffic A/B + SPRT Auto-Stop</option></select>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Product Surface</span>
+                <select id="ef-surface" class="ef-select"><option value="code_copilot_pr" selected>Code Copilot &amp; PR Review</option><option value="support_rag_resolution">Support RAG Ticket Resolution</option><option value="clinical_triage_summary">Clinical Triage &amp; Note Summary</option><option value="sql_bi_analyst">Text-to-SQL BI Analyst</option></select>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Bias / Drift Scenario</span>
+                <select id="ef-bias" class="ef-select"><option value="clean_baseline">Clean Baseline (No Drift)</option><option value="verbosity_position_bias" selected>Verbosity &amp; Position Bias</option><option value="model_self_preference">Model Self-Preference Bias</option><option value="silent_prompt_regression">Silent Prompt / Distribution Regression</option></select>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Sample Size N <strong id="ef-n-val">1,500</strong></span>
+                <input id="ef-n" class="ef-range" type="range" min="100" max="5000" step="50" value="1500"/>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Min Detectable Effect <strong id="ef-mde-val">2.5%</strong></span>
+                <input id="ef-mde" class="ef-range" type="range" min="0.5" max="5.0" step="0.1" value="2.5"/>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Human Gold Anchor <strong id="ef-anchor-val">10.0%</strong></span>
+                <input id="ef-anchor" class="ef-range" type="range" min="0.0" max="25.0" step="1.0" value="10.0"/>
+              </label>
+              <label class="ef-field">
+                <span class="ef-label">Significance &alpha; <strong id="ef-alpha-val">0.05</strong></span>
+                <input id="ef-alpha" class="ef-range" type="range" min="0.01" max="0.10" step="0.01" value="0.05"/>
+              </label>
+            </div>
+          </div>
+
+          <div class="ef-panel">
+            <h3>Live Calibration, Statistical Power &amp; Release-Gate Verdict</h3>
+            <div id="ef-banner" class="ef-banner ef-banner--ok">
+              <strong>SHIP_READY — Calibrated Judge, &gt;=80% Power &amp; Bounded Regression Risk</strong> &mdash;
+              Calibrated Pairwise Judge Panel on Code PR achieves
+              81.7% power, &kappa;=0.736, and 3.51% escape risk.
+            </div>
+
+            <div class="ef-metrics">
+              <div class="ef-metric">
+                <div class="ef-metric__k">Statistical Power (1&minus;&beta;)</div>
+                <div class="ef-metric__v" id="ef-m-power">81.7%</div>
+                <div class="ef-metric__sub" id="ef-m-power-sub">z=2.86 vs z_crit=1.96 (Need N&ge;1,435)</div>
+              </div>
+              <div class="ef-metric">
+                <div class="ef-metric__k">Cohen's Kappa (&kappa;)</div>
+                <div class="ef-metric__v" id="ef-m-kappa">0.736</div>
+                <div class="ef-metric__sub" id="ef-m-kappa-sub">150 human gold anchors</div>
+              </div>
+              <div class="ef-metric">
+                <div class="ef-metric__k">Regression Escape Risk</div>
+                <div class="ef-metric__v" id="ef-m-escape">3.51%</div>
+                <div class="ef-metric__sub" id="ef-m-escape-sub">False-ship probability under drift</div>
+              </div>
+              <div class="ef-metric">
+                <div class="ef-metric__k">Judge Bias Distortion</div>
+                <div class="ef-metric__v" id="ef-m-bias">1.83 pp</div>
+                <div class="ef-metric__sub" id="ef-m-bias-sub">Gate threshold &lt; 3.00 pp</div>
+              </div>
+              <div class="ef-metric">
+                <div class="ef-metric__k">Eval Cost / Release</div>
+                <div class="ef-metric__v" id="ef-m-cost">$372.00</div>
+                <div class="ef-metric__sub" id="ef-m-cost-sub">Includes $270 gold labels</div>
+              </div>
+              <div class="ef-metric">
+                <div class="ef-metric__k">Time-to-Verdict</div>
+                <div class="ef-metric__v" id="ef-m-time">4.62 h</div>
+                <div class="ef-metric__sub" id="ef-m-time-sub">Fixed-horizon evaluation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ef-charts">
+          <div class="ef-chart-card">
+            <h3>Statistical Power (1 &minus; &beta;) vs. Sample Size (N) Across MDE Thresholds</h3>
+            <div id="ef-power-host"><svg class="sd-svg" id="ef-svg-power" viewBox="0 0 720 290" role="img" aria-label="Statistical power versus sample size N across minimum detectable effect thresholds"><rect x="0" y="0" width="720" height="290" rx="6" fill="var(--sand)" stroke="var(--line)"/><line x1="62" y1="242.0" x2="582" y2="242.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="245.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0%</text><line x1="62" y1="191.0" x2="582" y2="191.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="194.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">25%</text><line x1="62" y1="140.0" x2="582" y2="140.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="143.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">50%</text><line x1="62" y1="89.0" x2="582" y2="89.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="92.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">75%</text><line x1="62" y1="38.0" x2="582" y2="38.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="41.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">100%</text><line x1="62.0" y1="38" x2="62.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="62.0" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">100</text><line x1="157.5" y1="38" x2="157.5" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="157.5" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">1,000</text><line x1="263.6" y1="38" x2="263.6" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="263.6" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">2,000</text><line x1="369.8" y1="38" x2="369.8" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="369.8" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">3,000</text><line x1="475.9" y1="38" x2="475.9" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="475.9" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">4,000</text><line x1="582.0" y1="38" x2="582.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="582.0" y="258" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">5,000</text><line x1="62" y1="78.8" x2="582" y2="78.8" stroke="var(--hold)" stroke-width="1.4" stroke-dasharray="5 3"/><text x="578" y="73.8" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="10" font-weight="700">80% Release Power Floor</text><line x1="62" y1="38" x2="62" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="62" y1="242" x2="582" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><polyline fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="4 4" points="62.0,229.7 83.2,225.6 115.1,219.2 157.5,210.4 210.6,199.4 316.7,177.6 422.8,156.9 582.0,129.3"/><line x1="596" y1="56" x2="614" y2="56" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="4 4"/><text x="620" y="60" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">MDE 1.0%</text><polyline fill="none" stroke="var(--rust)" stroke-width="2.8" points="62.0,223.4 83.2,206.0 115.1,179.8 157.5,147.2 210.6,113.5 316.7,70.4 422.8,50.6 582.0,40.7"/><line x1="596" y1="84" x2="614" y2="84" stroke="var(--rust)" stroke-width="2.8"/><text x="620" y="88" fill="var(--rust)" font-family="var(--font-label)" font-size="10.5" font-weight="700">MDE 2.0%</text><polyline fill="none" stroke="var(--mark-1)" stroke-width="2.2" points="62.0,212.6 83.2,173.4 115.1,122.7 157.5,78.5 210.6,52.2 316.7,39.3 422.8,38.1 582.0,38.0"/><line x1="596" y1="112" x2="614" y2="112" stroke="var(--mark-1)" stroke-width="2.2"/><text x="620" y="116" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">MDE 3.0%</text><polyline fill="none" stroke="var(--rust-dark)" stroke-width="2.0" stroke-dasharray="2 2" points="62.0,197.2 83.2,132.7 115.1,73.5 157.5,45.6 210.6,38.9 316.7,38.0 422.8,38.0 582.0,38.0"/><line x1="596" y1="140" x2="614" y2="140" stroke="var(--rust-dark)" stroke-width="2.0" stroke-dasharray="2 2"/><text x="620" y="144" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">MDE 4.0%</text><circle cx="210.6" cy="75.3" r="10" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="210.6" cy="75.3" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><text x="222.6" y="65.3" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">81.7% (N=1,500, MDE=2.5%)</text><text x="322.0" y="280" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Evaluation Sample Size (N) at Two-Sided α = 0.05</text><text x="16" y="140.0" text-anchor="middle" transform="rotate(-90 16 140.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Statistical Power 1 − β (%)</text><text x="62" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Pairwise Panel &middot; Code PR &middot; Need N ≥ 1,435 for 80%</text></svg></div>
+          </div>
+          <div class="ef-chart-card">
+            <h3>Pipeline Agreement (Cohen's &kappa;) vs. Regression Escape Rate Across 5 Pipelines</h3>
+            <div id="ef-kappa-host"><svg class="sd-svg" id="ef-svg-kappa-escape" viewBox="0 0 720 270" role="img" aria-label="Pipeline agreement Cohens kappa versus regression escape rate across 5 evaluation pipelines"><rect x="0" y="0" width="720" height="270" rx="6" fill="var(--sand)" stroke="var(--line)"/><rect x="368.0" y="148.7" width="204.0" height="73.3" fill="var(--peach-soft)" stroke="var(--line)" stroke-dasharray="3 3"/><text x="566.0" y="214.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">Target Zone (κ ≥ 0.60, Escape ≤ 5%)</text><line x1="62" y1="222.0" x2="572" y2="222.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="225.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.0%</text><line x1="62" y1="176.0" x2="572" y2="176.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="179.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">3.1%</text><line x1="62" y1="130.0" x2="572" y2="130.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="133.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">6.3%</text><line x1="62" y1="84.0" x2="572" y2="84.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="87.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">9.4%</text><line x1="62" y1="38.0" x2="572" y2="38.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="54" y="41.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">12.6%</text><line x1="62.0" y1="38" x2="62.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="62.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.0</text><line x1="164.0" y1="38" x2="164.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="164.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.2</text><line x1="266.0" y1="38" x2="266.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="266.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.4</text><line x1="368.0" y1="38" x2="368.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="368.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.6</text><line x1="470.0" y1="38" x2="470.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="470.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.8</text><line x1="572.0" y1="38" x2="572.0" y2="222" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="572.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">1.0</text><line x1="368.0" y1="38" x2="368.0" y2="222" stroke="var(--hold)" stroke-width="1.3" stroke-dasharray="5 3"/><line x1="62" y1="38" x2="62" y2="222" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="62" y1="222" x2="572" y2="222" stroke="var(--line-strong)" stroke-width="1.5"/><circle cx="194.2" cy="66.1" r="5.5" fill="var(--muted)" stroke="var(--paper)" stroke-width="1.5"/><text x="204.2" y="58.1" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Vibe Check (0.26, 10.6%)</text><circle cx="592" cy="54" r="5" fill="var(--muted)" stroke="var(--paper)" stroke-width="1"/><text x="604" y="58" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Vibe Check</text><circle cx="268.8" cy="80.4" r="5.5" fill="var(--hold)" stroke="var(--paper)" stroke-width="1.5"/><text x="278.8" y="93.4" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Single Judge (0.41, 9.7%)</text><circle cx="592" cy="82" r="5" fill="var(--hold)" stroke="var(--paper)" stroke-width="1"/><text x="604" y="86" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Single Judge</text><circle cx="437.3" cy="170.6" r="11" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="437.3" cy="170.6" r="6.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><text x="447.3" y="162.6" text-anchor="start" fill="var(--rust)" font-family="var(--font-label)" font-size="10" font-weight="700">Pairwise Panel (0.74, 3.5%)</text><circle cx="592" cy="110" r="5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1"/><text x="604" y="114" fill="var(--rust)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Pairwise Panel</text><circle cx="497.8" cy="190.9" r="5.5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="487.8" y="203.9" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Rubric + Verifiers (0.85, 2.1%)</text><circle cx="592" cy="138" r="5" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1"/><text x="604" y="142" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Rubric + Verifiers</text><circle cx="476.0" cy="200.3" r="5.5" fill="var(--rust-dark)" stroke="var(--paper)" stroke-width="1.5"/><text x="486.0" y="192.3" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Shadow SPRT (0.81, 1.5%)</text><circle cx="592" cy="166" r="5" fill="var(--rust-dark)" stroke="var(--paper)" stroke-width="1"/><text x="604" y="170" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Shadow SPRT</text><text x="317.0" y="260" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Human Agreement — Cohen's Kappa (κ, Higher Is Better)</text><text x="16" y="130.0" text-anchor="middle" transform="rotate(-90 16 130.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Regression Escape Rate (%, Lower Is Better)</text><text x="62" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Verbosity &amp; Position Bias &middot; Gold Anchor=10% &middot; N=1,500</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Reference Release-Gating Benchmark Matrix</h2>
+        <p class="sd-lead">Verified evaluation profiles spanning calibrated pairwise panels, biased single LLM judges, deterministic SQL verifiers, SPRT shadow traffic, underpowered clinical sets, and manual vibe checks.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Pipeline</th>
+                <th>Surface</th>
+                <th>Bias Scenario</th>
+                <th>Sample / MDE</th>
+                <th>Kappa (&kappa;)</th>
+                <th>Power</th>
+                <th>Bias</th>
+                <th>Escape</th>
+                <th>Cost</th>
+                <th>Time</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Calibrated Pairwise Judge Panel</strong></td><td>Code Copilot &amp; PR Review</td><td><code>verbosity_position_bias</code></td><td>N=1,500, MDE=2.5%</td><td>0.736</td><td><strong>81.7%</strong></td><td>1.83 pp</td><td>3.51%</td><td>$372</td><td>4.6h</td><td><code>SHIP_READY</code></td></tr><tr><td><strong>Single LLM-as-Judge (Pointwise)</strong></td><td>Code Copilot &amp; PR Review</td><td><code>model_self_preference</code></td><td>N=1,500, MDE=2.5%</td><td>0.335</td><td><strong>30.2%</strong></td><td>8.51 pp</td><td>12.04%</td><td>$168</td><td>2.5h</td><td><code>BIASED</code></td></tr><tr><td><strong>Golden Rubric + Deterministic Verifiers</strong></td><td>Text-to-SQL BI Analyst</td><td><code>verbosity_position_bias</code></td><td>N=1,200, MDE=2.5%</td><td>0.868</td><td><strong>91.4%</strong></td><td>0.51 pp</td><td>2.21%</td><td>$259</td><td>3.3h</td><td><code>SHIP_READY</code></td></tr><tr><td><strong>Shadow-Traffic A/B + SPRT Auto-Stop</strong></td><td>Support RAG Ticket Resolution</td><td><code>silent_prompt_regression</code></td><td>N=1,800, MDE=2.5%</td><td>0.780</td><td><strong>95.4%</strong></td><td>0.90 pp</td><td>1.69%</td><td>$336</td><td>3.5h</td><td><code>SHIP_READY</code></td></tr><tr><td><strong>Calibrated Pairwise Judge Panel</strong></td><td>Clinical Triage &amp; Note Summary</td><td><code>clean_baseline</code></td><td>N=250, MDE=2.0%</td><td>0.719</td><td><strong>20.6%</strong></td><td>0.14 pp</td><td>2.40%</td><td>$223</td><td>1.9h</td><td><code>UNDERPOWERED</code></td></tr><tr><td><strong>Manual Vibe Check (Ad-Hoc)</strong></td><td>Support RAG Ticket Resolution</td><td><code>silent_prompt_regression</code></td><td>N=1,200, MDE=2.5%</td><td>0.182</td><td><strong>14.1%</strong></td><td>5.12 pp</td><td>13.76%</td><td>$726</td><td>35.3h</td><td><code>BIASED</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <p class="sd-lead">Canonical timestamp-free SHA-256 receipt verifying 8/8 deterministic evaluation invariants: <code>b2c54e42875567bef71da68746bff70504a4db2be6b0370daecd8c0d2ff4d41d</code></p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invariant</th>
+                <th>Status</th>
+                <th>Verified Observation</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><code>INV-01</code></td><td><code>all_pipelines_surfaces_biases_valid</code></td><td><strong>PASS</strong></td><td>20 pipeline x surface and 16 surface x bias points verified with bounded kappa, power, cost, latency, and verdicts</td></tr><tr><td><code>INV-02</code></td><td><code>statistical_power_strictly_monotonic_in_sample_size_n</code></td><td><strong>PASS</strong></td><td>Power across N=[200,600,1500,3500] at MDE=2.0%: 13.7% &lt; 31.6% &lt; 64.8% &lt; 94.7%</td></tr><tr><td><code>INV-03</code></td><td><code>statistical_power_strictly_monotonic_in_mde</code></td><td><strong>PASS</strong></td><td>Power across MDE=[0.8,1.5,2.5,4.0]% at N=1000: 12.8% &lt; 33.0% &lt; 71.6% &lt; 98.2%</td></tr><tr><td><code>INV-04</code></td><td><code>calibrated_panel_and_verifiers_reduce_judge_bias_vs_single_judge</code></td><td><strong>PASS</strong></td><td>Verbosity bias distortion: Rubric=0.54pp &lt; Panel=1.83pp &lt; Single=6.62pp</td></tr><tr><td><code>INV-05</code></td><td><code>higher_human_gold_anchor_improves_kappa_and_cuts_bias</code></td><td><strong>PASS</strong></td><td>Kappa across gold anchor [0,5,15,25]%: 0.564 &lt; 0.602 &lt; 0.677 &lt; 0.752; bias 2.36pp -&gt; 1.30pp</td></tr><tr><td><code>INV-06</code></td><td><code>sprt_shadow_ab_faster_and_safer_than_manual_vibe_check</code></td><td><strong>PASS</strong></td><td>Silent drift (N=1500): SPRT 2.7h / 1.84% escape vs Manual 40.2h / 13.01% escape</td></tr><tr><td><code>INV-07</code></td><td><code>stricter_alpha_reduces_power_requiring_larger_n</code></td><td><strong>PASS</strong></td><td>Power across alpha=[0.10,0.05,0.01] at N=1000 MDE=2.0%: 60.5% &gt; 48.0% &gt; 25.3%</td></tr><tr><td><code>INV-08</code></td><td><code>release_gate_verdicts_separate_ship_ready_underpowered_and_biased</code></td><td><strong>PASS</strong></td><td>Gate emits SHIP_READY (power=81.7%), UNDERPOWERED (N=250 power=15.9%), and BIASED (distortion=8.51pp)</td></tr></tbody>
+          </table>
+        </div>
+        <pre class="ef-pre">PYTHONPATH=src python3 -m ai_jobs.eval_flywheel_lab --write
+PYTHONPATH=src python3 -m ai_jobs.eval_flywheel_lab --verify</pre>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const PAYLOAD = {"pipelines": {"vibe_check_manual": {"id": "vibe_check_manual", "name": "Manual Vibe Check (Ad-Hoc)", "short_label": "Vibe Check", "base_kappa": 0.42, "kappa_anchor_gain": 0.008, "variance_mult": 1.15, "bias_resistance": 0.25, "verifier_bonus": 0.0, "cost_per_sample_usd": 0.45, "fixed_overhead_usd": 120.0, "base_hours": 18.0, "hours_per_1k_n": 14.0, "uses_sprt": false, "sprt_speedup_factor": 1.0, "description": "Ad-hoc engineer eyeball review over a small prompt set. Slow, high-variance, and prone to missing regressions outside familiar cases."}, "single_llm_judge": {"id": "single_llm_judge", "name": "Single LLM-as-Judge (Pointwise)", "short_label": "Single Judge", "base_kappa": 0.58, "kappa_anchor_gain": 0.009, "variance_mult": 0.55, "bias_resistance": 0.15, "verifier_bonus": 0.0, "cost_per_sample_usd": 0.012, "fixed_overhead_usd": 15.0, "base_hours": 0.6, "hours_per_1k_n": 0.85, "uses_sprt": false, "sprt_speedup_factor": 1.0, "description": "Single frontier model scoring outputs pointwise on a 1-5 scale. Fast and inexpensive, but heavily distorted by verbosity, position, and self-preference bias."}, "calibrated_pairwise_panel": {"id": "calibrated_pairwise_panel", "name": "Calibrated Pairwise Judge Panel", "short_label": "Pairwise Panel", "base_kappa": 0.76, "kappa_anchor_gain": 0.0075, "variance_mult": 0.22, "bias_resistance": 0.74, "verifier_bonus": 0.03, "cost_per_sample_usd": 0.038, "fixed_overhead_usd": 45.0, "base_hours": 1.2, "hours_per_1k_n": 1.45, "uses_sprt": false, "sprt_speedup_factor": 1.0, "description": "Cross-family LLM jury with randomized A/B position swapping and isotonic calibration anchored to human expert labels."}, "golden_rubric_plus_verifiers": {"id": "golden_rubric_plus_verifiers", "name": "Golden Rubric + Deterministic Verifiers", "short_label": "Rubric + Verifiers", "base_kappa": 0.84, "kappa_anchor_gain": 0.0055, "variance_mult": 0.16, "bias_resistance": 0.88, "verifier_bonus": 0.06, "cost_per_sample_usd": 0.026, "fixed_overhead_usd": 60.0, "base_hours": 1.0, "hours_per_1k_n": 1.1, "uses_sprt": false, "sprt_speedup_factor": 1.0, "description": "Combines programmatic checks (unit tests, SQL execution, citation grounding) with decomposed binary rubrics anchored to expert gold sets."}, "shadow_ab_sprt_autostop": {"id": "shadow_ab_sprt_autostop", "name": "Shadow-Traffic A/B + SPRT Auto-Stop", "short_label": "Shadow SPRT", "base_kappa": 0.81, "kappa_anchor_gain": 0.0065, "variance_mult": 0.2, "bias_resistance": 0.82, "verifier_bonus": 0.05, "cost_per_sample_usd": 0.022, "fixed_overhead_usd": 75.0, "base_hours": 0.8, "hours_per_1k_n": 1.8, "uses_sprt": true, "sprt_speedup_factor": 0.58, "description": "Mirrors live production traffic to candidate models with Sequential Probability Ratio Testing (SPRT) to halt regressions early and bound false-ship risk."}}, "surfaces": {"code_copilot_pr": {"id": "code_copilot_pr", "name": "Code Copilot & PR Review", "short_label": "Code PR", "baseline_pass_rate": 0.72, "verifier_coverage": 0.85, "domain_ambiguity": 0.14, "human_gold_cost_per_sample_usd": 1.8, "traffic_qps_mult": 1.0, "description": "Automated pull-request generation and bug fixes verified with unit tests, static analysis, and maintainability rubrics."}, "support_rag_resolution": {"id": "support_rag_resolution", "name": "Support RAG Ticket Resolution", "short_label": "Support RAG", "baseline_pass_rate": 0.78, "verifier_coverage": 0.55, "domain_ambiguity": 0.2, "human_gold_cost_per_sample_usd": 1.1, "traffic_qps_mult": 0.65, "description": "Customer support retrieval-augmented answers requiring grounded policy citations, accurate escalation, and tone calibration."}, "clinical_triage_summary": {"id": "clinical_triage_summary", "name": "Clinical Triage & Note Summary", "short_label": "Clinical Triage", "baseline_pass_rate": 0.84, "verifier_coverage": 0.4, "domain_ambiguity": 0.28, "human_gold_cost_per_sample_usd": 4.5, "traffic_qps_mult": 1.45, "description": "High-stakes clinical summarization where subtle omissions or unsupported medication claims carry serious patient safety risk."}, "sql_bi_analyst": {"id": "sql_bi_analyst", "name": "Text-to-SQL BI Analyst", "short_label": "SQL BI", "baseline_pass_rate": 0.75, "verifier_coverage": 0.9, "domain_ambiguity": 0.12, "human_gold_cost_per_sample_usd": 1.4, "traffic_qps_mult": 1.1, "description": "Natural-language analytics queries validated via sandbox SQL execution equivalence, schema checks, and row-count invariants."}}, "bias_scenarios": {"clean_baseline": {"id": "clean_baseline", "name": "Clean Baseline (No Drift)", "short_label": "Clean", "raw_bias_pp": 0.8, "kappa_penalty": 0.0, "regression_hazard_pp": 1.5, "description": "Well-matched offline and online prompt distributions with minimal judge distortion or distribution drift."}, "verbosity_position_bias": {"id": "verbosity_position_bias", "name": "Verbosity & Position Bias", "short_label": "Verbosity/Pos", "raw_bias_pp": 9.5, "kappa_penalty": 0.16, "regression_hazard_pp": 4.5, "description": "Candidate generates 40% longer responses or appears in slot A, inflating uncalibrated pointwise LLM judge scores without improving accuracy."}, "model_self_preference": {"id": "model_self_preference", "name": "Model Self-Preference Bias", "short_label": "Self-Pref", "raw_bias_pp": 11.0, "kappa_penalty": 0.19, "regression_hazard_pp": 5.5, "description": "Same-family LLM judge systematically favors its own token probabilities and phrasing style over stronger cross-family candidates."}, "silent_prompt_regression": {"id": "silent_prompt_regression", "name": "Silent Prompt / Distribution Regression", "short_label": "Silent Drift", "raw_bias_pp": 7.5, "kappa_penalty": 0.14, "regression_hazard_pp": 8.0, "description": "Upstream system-prompt or retrieval schema shift degrades tail-query quality while static offline benchmarks still appear green."}}, "pipeline_order": ["vibe_check_manual", "single_llm_judge", "calibrated_pairwise_panel", "golden_rubric_plus_verifiers", "shadow_ab_sprt_autostop"], "surface_order": ["code_copilot_pr", "support_rag_resolution", "clinical_triage_summary", "sql_bi_analyst"], "bias_order": ["clean_baseline", "verbosity_position_bias", "model_self_preference", "silent_prompt_regression"], "default_config": {"pipeline_id": "calibrated_pairwise_panel", "surface_id": "code_copilot_pr", "bias_scenario": "verbosity_position_bias", "sample_size_n": 1500, "min_detectable_effect_pct": 2.5, "human_gold_anchor_pct": 10.0, "significance_alpha": 0.05}};
+      const PIPELINE_CATALOG = PAYLOAD.pipelines;
+      const SURFACE_CATALOG = PAYLOAD.surfaces;
+      const BIAS_CATALOG = PAYLOAD.bias_scenarios;
+      const PIPELINE_ORDER = PAYLOAD.pipeline_order;
+      const SURFACE_ORDER = PAYLOAD.surface_order;
+      const BIAS_ORDER = PAYLOAD.bias_order;
+      const DEFAULT_CONFIG = PAYLOAD.default_config;
+
+      let liveMode = false;
+
+      function round2(v) {
+        return Math.round(Number(v) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round(Number(v) * 10000) / 10000;
+      }
+
+      function erfStatic(x) {
+        const sign = x < 0 ? -1 : 1;
+        const ax = Math.abs(x);
+        const t = 1.0 / (1.0 + 0.3275911 * ax);
+        const y = 1.0 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+        return sign * y;
+      }
+
+      function normCdfStatic(x) {
+        return 0.5 * (1.0 + erfStatic(x / Math.SQRT2));
+      }
+
+      function normPpfStatic(p) {
+        const a = [
+          -3.969683028665376e01,
+          2.209460984245205e02,
+          -2.759285104469687e02,
+          1.383577518672690e02,
+          -3.066479806614716e01,
+          2.506628277459239e00,
+        ];
+        const b = [
+          -5.447609879822406e01,
+          1.615858368580409e02,
+          -1.556989798598866e02,
+          6.680131188771972e01,
+          -1.328068155288572e01,
+        ];
+        const c = [
+          -7.784894002430293e-03,
+          -3.223964580411365e-01,
+          -2.400758277161838e00,
+          -2.549732539343734e00,
+          4.374664141464968e00,
+          2.938163982698783e00,
+        ];
+        const d = [
+          7.784695709041462e-03,
+          3.224671290700398e-01,
+          2.445134137142996e00,
+          3.754408661907416e00,
+        ];
+        const pLow = 0.02425;
+        const pHigh = 1.0 - pLow;
+        if (p < pLow) {
+          const q = Math.sqrt(-2.0 * Math.log(p));
+          return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1.0);
+        }
+        if (p <= pHigh) {
+          const q = p - 0.5;
+          const r = q * q;
+          return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+            (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1.0);
+        }
+        const q = Math.sqrt(-2.0 * Math.log(1.0 - p));
+        return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+          ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1.0);
+      }
+
+      function evaluateSingleStatic(pipeline, surface, bias, sampleSizeN, mdePct, goldAnchorPct, alpha) {
+        const anchorMitigation = 1.0 - (0.018 * goldAnchorPct);
+        const effectiveResistance = Math.min(
+          0.95,
+          Number(pipeline.bias_resistance) + Number(pipeline.verifier_bonus) * Number(surface.verifier_coverage)
+        );
+        const judgeBiasDistortionPp = Number(bias.raw_bias_pp) * (1.0 - effectiveResistance) * anchorMitigation;
+
+        const verifierLift = Number(pipeline.verifier_bonus) * Number(surface.verifier_coverage);
+        const ambiguityDrag = Number(surface.domain_ambiguity) * (1.0 - 0.55 * Number(pipeline.bias_resistance));
+        const biasDrag = Number(bias.kappa_penalty) * (1.0 - Number(pipeline.bias_resistance));
+        const anchorLift = Number(pipeline.kappa_anchor_gain) * goldAnchorPct;
+        const rawKappa = Number(pipeline.base_kappa) + verifierLift - ambiguityDrag - biasDrag + anchorLift;
+        const cohensKappa = Math.max(0.05, Math.min(0.98, rawKappa));
+
+        const p0 = Number(surface.baseline_pass_rate);
+        const delta = mdePct / 100.0;
+        const effectiveDelta = delta * (0.55 + 0.45 * cohensKappa);
+        const se = Math.sqrt((2.0 * p0 * (1.0 - p0) * Number(pipeline.variance_mult)) / Number(sampleSizeN));
+        const zCrit = normPpfStatic(1.0 - (alpha / 2.0));
+        const zStat = effectiveDelta / Math.max(se, 1e-9);
+        const rawPower = normCdfStatic(zStat - zCrit) + normCdfStatic(-zStat - zCrit);
+        const statisticalPowerPct = Math.max(0.0, Math.min(100.0, rawPower * 100.0));
+
+        const zBeta80 = normPpfStatic(0.80);
+        const reqNFloat = (2.0 * p0 * (1.0 - p0) * Number(pipeline.variance_mult) * Math.pow(zCrit + zBeta80, 2)) /
+          Math.max(effectiveDelta * effectiveDelta, 1e-9);
+        const requiredNFor80Power = Math.max(100, Math.ceil(reqNFloat));
+
+        const type2Miss = 1.0 - (statisticalPowerPct / 100.0);
+        const usesSprt = Boolean(pipeline.uses_sprt);
+        const driftExposure = usesSprt ? 0.35 : 1.0;
+        const baseHazard = Number(bias.regression_hazard_pp) * driftExposure;
+        const escapeRaw = (
+          baseHazard * (0.35 + 0.65 * type2Miss) +
+          0.65 * judgeBiasDistortionPp +
+          4.5 * (1.0 - cohensKappa) * type2Miss
+        );
+        const regressionEscapeRatePct = Math.max(0.2, Math.min(45.0, escapeRaw));
+
+        const sprtMult = usesSprt ? Number(pipeline.sprt_speedup_factor) : 1.0;
+        const goldSamples = Number(sampleSizeN) * (goldAnchorPct / 100.0);
+        const pipelineSampleCost = Number(sampleSizeN) * sprtMult * Number(pipeline.cost_per_sample_usd);
+        const goldAnchorCost = goldSamples * Number(surface.human_gold_cost_per_sample_usd);
+        const evalCostUsd = Number(pipeline.fixed_overhead_usd) + pipelineSampleCost + goldAnchorCost;
+
+        const trafficMult = usesSprt ? Number(surface.traffic_qps_mult) : 1.0;
+        const execHours = (
+          Number(pipeline.base_hours) +
+          (Number(sampleSizeN) / 1000.0) * Number(pipeline.hours_per_1k_n) * trafficMult
+        ) * sprtMult;
+        const anchorHours = goldSamples / 120.0;
+        const timeToVerdictHours = execHours + anchorHours;
+
+        let verdictCode = "SHIP_READY";
+        let verdictLabel = "SHIP_READY — Calibrated Judge, >=80% Power & Bounded Regression Risk";
+        let passAll = true;
+        if (judgeBiasDistortionPp >= 3.0 || cohensKappa < 0.60) {
+          verdictCode = "BIASED";
+          verdictLabel = "BIASED — Judge Distortion or Low Human Agreement Blocks Release";
+          passAll = false;
+        } else if (statisticalPowerPct < 80.0) {
+          verdictCode = "UNDERPOWERED";
+          verdictLabel = "UNDERPOWERED — Statistical Power Below 80% Release Threshold";
+          passAll = false;
+        }
+
+        return {
+          pipeline_id: pipeline.id,
+          pipeline_name: pipeline.name,
+          pipeline_short: pipeline.short_label,
+          surface_id: surface.id,
+          surface_name: surface.name,
+          surface_short: surface.short_label,
+          bias_scenario: bias.id,
+          bias_name: bias.name,
+          bias_short: bias.short_label,
+          uses_sprt: usesSprt,
+          cohens_kappa: round4(cohensKappa),
+          statistical_power_pct: round2(statisticalPowerPct),
+          z_critical: round4(zCrit),
+          z_statistic: round4(zStat),
+          standard_error_pct: round4(se * 100.0),
+          effective_mde_pct: round4(effectiveDelta * 100.0),
+          required_n_for_80_power: requiredNFor80Power,
+          regression_escape_rate_pct: round2(regressionEscapeRatePct),
+          judge_bias_distortion_pp: round2(judgeBiasDistortionPp),
+          eval_cost_usd: round2(evalCostUsd),
+          gold_anchor_cost_usd: round2(goldAnchorCost),
+          gold_anchor_samples: Math.round(goldSamples),
+          time_to_verdict_hours: round2(timeToVerdictHours),
+          verdict_code: verdictCode,
+          verdict_label: verdictLabel,
+          pass_all: passAll,
+        };
+      }
+
+      function simulateEvalFlywheelStatic(rawCfg) {
+        const cfg = Object.assign({}, DEFAULT_CONFIG, rawCfg || {});
+        const pipeline = PIPELINE_CATALOG[cfg.pipeline_id] || PIPELINE_CATALOG[DEFAULT_CONFIG.pipeline_id];
+        const surface = SURFACE_CATALOG[cfg.surface_id] || SURFACE_CATALOG[DEFAULT_CONFIG.surface_id];
+        const bias = BIAS_CATALOG[cfg.bias_scenario] || BIAS_CATALOG[DEFAULT_CONFIG.bias_scenario];
+        const sampleSizeN = Number(cfg.sample_size_n);
+        const mdePct = Number(cfg.min_detectable_effect_pct);
+        const goldAnchorPct = Number(cfg.human_gold_anchor_pct);
+        const alpha = Number(cfg.significance_alpha);
+
+        const primary = evaluateSingleStatic(pipeline, surface, bias, sampleSizeN, mdePct, goldAnchorPct, alpha);
+        const pipelineComparison = PIPELINE_ORDER.map((pid) =>
+          evaluateSingleStatic(PIPELINE_CATALOG[pid], surface, bias, sampleSizeN, mdePct, goldAnchorPct, alpha)
+        );
+        const surfaceComparison = SURFACE_ORDER.map((sid) =>
+          evaluateSingleStatic(pipeline, SURFACE_CATALOG[sid], bias, sampleSizeN, mdePct, goldAnchorPct, alpha)
+        );
+        const biasComparison = BIAS_ORDER.map((bid) =>
+          evaluateSingleStatic(pipeline, surface, BIAS_CATALOG[bid], sampleSizeN, mdePct, goldAnchorPct, alpha)
+        );
+
+        const nGrid = [100, 300, 600, 1000, 1500, 2500, 3500, 5000];
+        const mdeGrid = [1.0, 2.0, 3.0, 4.0];
+        const powerCurves = {};
+        mdeGrid.forEach((m) => {
+          const mKey = m.toFixed(1);
+          powerCurves[mKey] = nGrid.map((nv) => {
+            const pt = evaluateSingleStatic(pipeline, surface, bias, nv, m, goldAnchorPct, alpha);
+            return { n: nv, power_pct: pt.statistical_power_pct, escape_pct: pt.regression_escape_rate_pct };
+          });
+        });
+
+        return {
+          config: cfg,
+          pipeline: pipeline,
+          surface: surface,
+          bias: bias,
+          calibration: {
+            cohens_kappa: primary.cohens_kappa,
+            judge_bias_distortion_pp: primary.judge_bias_distortion_pp,
+            gold_anchor_samples: primary.gold_anchor_samples,
+            uses_sprt: primary.uses_sprt,
+          },
+          power_stats: {
+            statistical_power_pct: primary.statistical_power_pct,
+            z_critical: primary.z_critical,
+            z_statistic: primary.z_statistic,
+            standard_error_pct: primary.standard_error_pct,
+            effective_mde_pct: primary.effective_mde_pct,
+            required_n_for_80_power: primary.required_n_for_80_power,
+          },
+          risk: {
+            regression_escape_rate_pct: primary.regression_escape_rate_pct,
+          },
+          operations: {
+            eval_cost_usd: primary.eval_cost_usd,
+            gold_anchor_cost_usd: primary.gold_anchor_cost_usd,
+            time_to_verdict_hours: primary.time_to_verdict_hours,
+          },
+          verdict: {
+            code: primary.verdict_code,
+            label: primary.verdict_label,
+            pass_all: primary.pass_all,
+          },
+          pipeline_comparison: pipelineComparison,
+          surface_comparison: surfaceComparison,
+          bias_comparison: biasComparison,
+          power_curves: powerCurves,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderPowerSvg(sim) {
+        const w = 720, h = 290;
+        const padL = 62, padR = 138, padT = 38, padB = 48;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const curves = sim.power_curves;
+        const curN = Number(sim.config.sample_size_n);
+        const curMde = Number(sim.config.min_detectable_effect_pct);
+        const curAlpha = Number(sim.config.significance_alpha);
+        const curPower = Number(sim.power_stats.statistical_power_pct);
+
+        const minN = 100.0, maxN = 5000.0;
+        const sx = (nv) => padL + ((Math.max(minN, Math.min(maxN, nv)) - minN) / (maxN - minN)) * plotW;
+        const sy = (pwr) => padT + plotH - (Math.max(0.0, Math.min(100.0, pwr)) / 100.0) * plotH;
+
+        const mdeKeys = ["1.0", "2.0", "3.0", "4.0"];
+        const strokeMap = {
+          "1.0": ["var(--muted)", "4 4", 1.7],
+          "2.0": ["var(--mark-2)", "6 3", 2.0],
+          "3.0": ["var(--mark-1)", "", 2.2],
+          "4.0": ["var(--rust-dark)", "2 2", 2.0],
+        };
+
+        const out = [
+          `<svg class="sd-svg" id="ef-svg-power" viewBox="0 0 ${w} ${h}" role="img" aria-label="Statistical power versus sample size N across minimum detectable effect thresholds">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`
+        ];
+
+        [0, 25, 50, 75, 100].forEach((yv) => {
+          const yy = sy(yv);
+          out.push(`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + plotW}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${yv}%</text>`);
+        });
+        [100, 1000, 2000, 3000, 4000, 5000].forEach((nt) => {
+          const xx = sx(nt);
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${nt.toLocaleString()}</text>`);
+        });
+
+        const y80 = sy(80.0);
+        out.push(`<line x1="${padL}" y1="${y80.toFixed(1)}" x2="${padL + plotW}" y2="${y80.toFixed(1)}" stroke="var(--hold)" stroke-width="1.4" stroke-dasharray="5 3"/>`);
+        out.push(`<text x="${padL + plotW - 4}" y="${(y80 - 5).toFixed(1)}" text-anchor="end" fill="var(--hold)" font-family="var(--font-label)" font-size="10" font-weight="700">80% Release Power Floor</text>`);
+
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        let closestMdeKey = mdeKeys[0];
+        let bestDiff = Math.abs(Number(mdeKeys[0]) - curMde);
+        mdeKeys.forEach((mk) => {
+          const d = Math.abs(Number(mk) - curMde);
+          if (d < bestDiff) { bestDiff = d; closestMdeKey = mk; }
+        });
+
+        mdeKeys.forEach((mk, idx) => {
+          const pts = curves[mk];
+          const isNearest = mk === closestMdeKey;
+          const [baseStroke, dash, baseW] = strokeMap[mk];
+          const stroke = isNearest ? "var(--rust)" : baseStroke;
+          const sw = isNearest ? 2.8 : baseW;
+          const dashAttr = (dash && !isNearest) ? ` stroke-dasharray="${dash}"` : "";
+          const polyPts = pts.map((p) => `${sx(Number(p.n)).toFixed(1)},${sy(Number(p.power_pct)).toFixed(1)}`).join(" ");
+          out.push(`<polyline fill="none" stroke="${stroke}" stroke-width="${sw.toFixed(1)}"${dashAttr} points="${polyPts}"/>`);
+          const ly = padT + 18 + idx * 28;
+          const lx = padL + plotW + 14;
+          out.push(`<line x1="${lx}" y1="${ly}" x2="${lx + 18}" y2="${ly}" stroke="${stroke}" stroke-width="${sw.toFixed(1)}"${dashAttr}/>`);
+          out.push(`<text x="${lx + 24}" y="${ly + 4}" fill="${isNearest ? "var(--rust)" : "var(--ink)"}" font-family="var(--font-label)" font-size="10.5" font-weight="${isNearest ? "700" : "500"}">MDE ${mk}%</text>`);
+        });
+
+        const cx = sx(curN);
+        const cy = sy(curPower);
+        out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/>`);
+        out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>`);
+        const lblAnchor = cx > padL + plotW - 135 ? "end" : "start";
+        const lblDx = lblAnchor === "end" ? -12 : 12;
+        const lblY = Math.max(padT + 14, cy - 10);
+        out.push(`<text x="${(cx + lblDx).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${lblAnchor}" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">${curPower.toFixed(1)}% (N=${curN.toLocaleString()}, MDE=${curMde.toFixed(1)}%)</text>`);
+
+        out.push(`<text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Evaluation Sample Size (N) at Two-Sided α = ${curAlpha.toFixed(2)}</text>`);
+        out.push(`<text x="16" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(padT + plotH / 2).toFixed(1)})" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Statistical Power 1 − β (%)</text>`);
+        out.push(`<text x="${padL}" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">${escHtml(sim.pipeline.short_label)} · ${escHtml(sim.surface.short_label)} · Need N ≥ ${Number(sim.power_stats.required_n_for_80_power).toLocaleString()} for 80%</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function renderKappaEscapeSvg(sim) {
+        const w = 720, h = 270;
+        const padL = 62, padR = 148, padT = 38, padB = 48;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const rows = sim.pipeline_comparison;
+        const activePid = sim.pipeline.id;
+
+        const maxEscape = Math.max(12.0, ...rows.map((r) => Number(r.regression_escape_rate_pct) * 1.18));
+        const sx = (k) => padL + Math.max(0.0, Math.min(1.0, k)) * plotW;
+        const sy = (esc) => padT + plotH - (Math.max(0.0, Math.min(maxEscape, esc)) / maxEscape) * plotH;
+
+        const fillMap = {
+          vibe_check_manual: "var(--muted)",
+          single_llm_judge: "var(--hold)",
+          calibrated_pairwise_panel: "var(--mark-2)",
+          golden_rubric_plus_verifiers: "var(--mark-1)",
+          shadow_ab_sprt_autostop: "var(--rust-dark)",
+        };
+
+        const out = [
+          `<svg class="sd-svg" id="ef-svg-kappa-escape" viewBox="0 0 ${w} ${h}" role="img" aria-label="Pipeline agreement Cohens kappa versus regression escape rate across 5 evaluation pipelines">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`
+        ];
+
+        const tzX = sx(0.60);
+        const tzY = sy(Math.min(5.0, maxEscape));
+        const tzW = padL + plotW - tzX;
+        const tzH = (padT + plotH) - tzY;
+        out.push(`<rect x="${tzX.toFixed(1)}" y="${tzY.toFixed(1)}" width="${tzW.toFixed(1)}" height="${tzH.toFixed(1)}" fill="var(--peach-soft)" stroke="var(--line)" stroke-dasharray="3 3"/>`);
+        out.push(`<text x="${(padL + plotW - 6).toFixed(1)}" y="${(padT + plotH - 8).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">Target Zone (κ ≥ 0.60, Escape ≤ 5%)</text>`);
+
+        for (let step = 0; step < 5; step++) {
+          const yv = maxEscape * (step / 4.0);
+          const yy = sy(yv);
+          out.push(`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + plotW}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${yv.toFixed(1)}%</text>`);
+        }
+        [0.0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach((kt) => {
+          const xx = sx(kt);
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${kt.toFixed(1)}</text>`);
+        });
+
+        const xK60 = sx(0.60);
+        out.push(`<line x1="${xK60.toFixed(1)}" y1="${padT}" x2="${xK60.toFixed(1)}" y2="${padT + plotH}" stroke="var(--hold)" stroke-width="1.3" stroke-dasharray="5 3"/>`);
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        rows.forEach((r, idx) => {
+          const pid = r.pipeline_id;
+          const isActive = pid === activePid;
+          const kx = sx(Number(r.cohens_kappa));
+          const ey = sy(Number(r.regression_escape_rate_pct));
+          const fill = isActive ? "var(--rust)" : fillMap[pid];
+          if (isActive) {
+            out.push(`<circle cx="${kx.toFixed(1)}" cy="${ey.toFixed(1)}" r="11" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/>`);
+          }
+          out.push(`<circle cx="${kx.toFixed(1)}" cy="${ey.toFixed(1)}" r="${isActive ? "6.5" : "5.5"}" fill="${fill}" stroke="var(--paper)" stroke-width="1.5"/>`);
+          const lblAnchor = kx > padL + plotW - 95 ? "end" : "start";
+          const lblDx = lblAnchor === "end" ? -10 : 10;
+          const lblDy = idx % 2 === 0 ? -8 : 13;
+          const lblY = Math.max(padT + 12, Math.min(padT + plotH - 6, ey + lblDy));
+          out.push(`<text x="${(kx + lblDx).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${lblAnchor}" fill="${isActive ? "var(--rust)" : "var(--ink)"}" font-family="var(--font-label)" font-size="10" font-weight="${isActive ? "700" : "600"}">${escHtml(r.pipeline_short)} (${Number(r.cohens_kappa).toFixed(2)}, ${Number(r.regression_escape_rate_pct).toFixed(1)}%)</text>`);
+
+          const ly = padT + 16 + idx * 28;
+          const lx = padL + plotW + 14;
+          out.push(`<circle cx="${lx + 6}" cy="${ly}" r="5" fill="${fill}" stroke="var(--paper)" stroke-width="1"/>`);
+          out.push(`<text x="${lx + 18}" y="${ly + 4}" fill="${isActive ? "var(--rust)" : "var(--ink)"}" font-family="var(--font-label)" font-size="10.5" font-weight="${isActive ? "700" : "500"}">${escHtml(r.pipeline_short)}</text>`);
+        });
+
+        out.push(`<text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Human Agreement — Cohen's Kappa (κ, Higher Is Better)</text>`);
+        out.push(`<text x="16" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(padT + plotH / 2).toFixed(1)})" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Regression Escape Rate (%, Lower Is Better)</text>`);
+        out.push(`<text x="${padL}" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">${escHtml(sim.bias.name)} · Gold Anchor=${Number(sim.config.human_gold_anchor_pct).toFixed(0)}% · N=${Number(sim.config.sample_size_n).toLocaleString()}</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function readConfig() {
+        return {
+          pipeline_id: document.getElementById("ef-pipeline").value,
+          surface_id: document.getElementById("ef-surface").value,
+          bias_scenario: document.getElementById("ef-bias").value,
+          sample_size_n: Number(document.getElementById("ef-n").value),
+          min_detectable_effect_pct: Number(document.getElementById("ef-mde").value),
+          human_gold_anchor_pct: Number(document.getElementById("ef-anchor").value),
+          significance_alpha: Number(document.getElementById("ef-alpha").value),
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("ef-n-val").textContent = cfg.sample_size_n.toLocaleString();
+        document.getElementById("ef-mde-val").textContent = cfg.min_detectable_effect_pct.toFixed(1) + "%";
+        document.getElementById("ef-anchor-val").textContent = cfg.human_gold_anchor_pct.toFixed(1) + "%";
+        document.getElementById("ef-alpha-val").textContent = cfg.significance_alpha.toFixed(2);
+      }
+
+      function applyResult(res) {
+        const cal = res.calibration;
+        const pwr = res.power_stats;
+        const risk = res.risk;
+        const ops = res.operations;
+        const verd = res.verdict;
+
+        const banner = document.getElementById("ef-banner");
+        banner.className = verd.pass_all ? "ef-banner ef-banner--ok" : "ef-banner ef-banner--warn";
+        banner.innerHTML =
+          `<strong>${escHtml(verd.label)}</strong> — ` +
+          `${escHtml(res.pipeline.name)} on ${escHtml(res.surface.short_label)} achieves ` +
+          `${Number(pwr.statistical_power_pct).toFixed(1)}% power, κ=${Number(cal.cohens_kappa).toFixed(3)}, and ${Number(risk.regression_escape_rate_pct).toFixed(2)}% escape risk.`;
+
+        document.getElementById("ef-m-power").textContent = Number(pwr.statistical_power_pct).toFixed(1) + "%";
+        document.getElementById("ef-m-power-sub").textContent =
+          `z=${Number(pwr.z_statistic).toFixed(2)} vs z_crit=${Number(pwr.z_critical).toFixed(2)} (Need N≥${Number(pwr.required_n_for_80_power).toLocaleString()})`;
+        document.getElementById("ef-m-kappa").textContent = Number(cal.cohens_kappa).toFixed(3);
+        document.getElementById("ef-m-kappa-sub").textContent =
+          `${Number(cal.gold_anchor_samples).toLocaleString()} human gold anchors`;
+        document.getElementById("ef-m-escape").textContent = Number(risk.regression_escape_rate_pct).toFixed(2) + "%";
+        document.getElementById("ef-m-bias").textContent = Number(cal.judge_bias_distortion_pp).toFixed(2) + " pp";
+        document.getElementById("ef-m-cost").textContent = "$" + Number(ops.eval_cost_usd).toFixed(2);
+        document.getElementById("ef-m-cost-sub").textContent =
+          `Includes $${Number(ops.gold_anchor_cost_usd).toFixed(0)} gold labels`;
+        document.getElementById("ef-m-time").textContent = Number(ops.time_to_verdict_hours).toFixed(2) + " h";
+        document.getElementById("ef-m-time-sub").textContent =
+          cal.uses_sprt ? "SPRT early-stop active" : "Fixed-horizon evaluation";
+
+        document.getElementById("ef-power-host").innerHTML = renderPowerSvg(res);
+        document.getElementById("ef-kappa-host").innerHTML = renderKappaEscapeSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/eval-flywheel/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+            .then((data) => applyResult(data))
+            .catch(() => applyResult(simulateEvalFlywheelStatic(cfg)));
+        } else {
+          applyResult(simulateEvalFlywheelStatic(cfg));
+        }
+      }
+
+      ["ef-pipeline", "ef-surface", "ef-bias", "ef-n", "ef-mde", "ef-anchor", "ef-alpha"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll(".ef-presets .ef-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ef-presets .ef-btn").forEach((b) => b.classList.remove("ef-btn--primary"));
+          btn.classList.add("ef-btn--primary");
+          document.getElementById("ef-pipeline").value = btn.dataset.pipeline;
+          document.getElementById("ef-surface").value = btn.dataset.surface;
+          document.getElementById("ef-bias").value = btn.dataset.bias;
+          document.getElementById("ef-n").value = btn.dataset.n;
+          document.getElementById("ef-mde").value = btn.dataset.mde;
+          document.getElementById("ef-anchor").value = btn.dataset.anchor;
+          document.getElementById("ef-alpha").value = btn.dataset.alpha;
+          runSimulation();
+        });
+      });
+
+      fetch("runtime-mode.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          const badge = document.getElementById("ef-mode-badge");
+          const note = document.getElementById("ef-mode-note");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+          if (note) {
+            note.textContent = liveMode
+              ? "Connected to local Python backend (POST /api/eval-flywheel/simulate)."
+              : "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        })
+        .catch(() => {
+          liveMode = false;
+          const badge = document.getElementById("ef-mode-badge");
+          const note = document.getElementById("ef-mode-note");
+          if (badge) badge.textContent = "STATIC JS";
+          if (note) {
+            note.textContent = "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

@@ -440,6 +440,9 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                             "/api/specdecode/simulate",
                             "/api/multiregion/simulate",
                             "/api/toolbench/simulate",
+                            "/api/kernel-fusion/simulate",
+                            "/api/privacy-guardrails/simulate",
+                            "/api/eval-flywheel/simulate",
                             "/api/interview-sim/grade",
                         ],
                     },
@@ -1680,6 +1683,124 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                     {
                         "metrics": {"pass_at_1": 0.94, "pass_pow_k": 0.61, "duplicate_side_effect_risk_pct": 0.0},
                         "verdict": {"status": "PASS"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/kernel-fusion/simulate"): {
+            "operationId": "simulateKernelFusion",
+            "summary": "Simulate GPU Kernel Fusion, FlashAttention-3 FP8, and PagedAttention KV fragmentation",
+            "description": "Compares Naive SDPA, FlashAttention-2, FlashAttention-3 FP8 Async, PagedAttention, and RingAttention across H100, H200, B200, and L40S GPUs.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "engine_id": {"type": "string", "default": "flash_attention_3_fp8_async"},
+                        "gpu_id": {"type": "string", "default": "h100_sxm5"},
+                        "precision": {"type": "string", "default": "fp8_e4m3"},
+                        "seq_len": {"type": "integer", "default": 16384},
+                        "head_dim": {"type": "integer", "default": 128},
+                        "num_heads": {"type": "integer", "default": 64},
+                        "gqa_ratio": {"type": "integer", "default": 8},
+                        "block_size_tokens": {"type": "integer", "default": 16},
+                    },
+                },
+                {
+                    "engine_id": "flash_attention_3_fp8_async",
+                    "gpu_id": "h100_sxm5",
+                    "precision": "fp8_e4m3",
+                    "seq_len": 16384,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "HBM bytes transferred, arithmetic intensity, achieved TFLOPS/MFU, KV fragmentation waste, and OOM verdict.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"achieved_tflops": 740.0, "mfu_pct": 37.4, "oom": False},
+                        "verdict": {"status": "PASS"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/privacy-guardrails/simulate"): {
+            "operationId": "simulatePrivacyGuardrails",
+            "summary": "Simulate AI Safety Guardrails, Constitutional Classifiers, and DP-SGD Privacy Budget",
+            "description": "Compares regex filters, single judges, tiered fast-slow guards, constitutional dual-verifiers, and DP-SGD + TEE enclaves across 4 regulated domains and 4 threat profiles.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "stack_id": {"type": "string", "default": "constitutional_dual_verifier"},
+                        "domain_id": {"type": "string", "default": "healthcare_hipaa"},
+                        "threat_profile": {"type": "string", "default": "jailbreak_multiturn"},
+                        "epsilon_dp": {"type": "number", "default": 2.0},
+                        "false_positive_tolerance_pct": {"type": "number", "default": 1.5},
+                        "monthly_queries_m": {"type": "number", "default": 25.0},
+                        "latency_budget_ms": {"type": "number", "default": 120.0},
+                    },
+                },
+                {
+                    "stack_id": "constitutional_dual_verifier",
+                    "domain_id": "healthcare_hipaa",
+                    "threat_profile": "jailbreak_multiturn",
+                    "epsilon_dp": 2.0,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "Attack block rate, benign false-refusal rate, F1, p95 guardrail latency, DP-SGD perplexity delta, and compliance verdict.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"attack_block_rate_pct": 96.4, "false_refusal_rate_pct": 1.1},
+                        "verdict": {"status": "PASS"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/eval-flywheel/simulate"): {
+            "operationId": "simulateEvalFlywheel",
+            "summary": "Simulate Continuous Eval Flywheel, LLM-as-Judge Calibration, and Shadow A/B Statistical Power",
+            "description": "Compares manual vibe checks, single LLM judges, calibrated pairwise panels, golden rubrics + verifiers, and SPRT shadow A/B testing under judge bias and silent prompt drift.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "pipeline_id": {"type": "string", "default": "golden_rubric_plus_verifiers"},
+                        "surface_id": {"type": "string", "default": "code_copilot_pr"},
+                        "bias_scenario": {"type": "string", "default": "verbosity_position_bias"},
+                        "sample_size_n": {"type": "integer", "default": 1200},
+                        "min_detectable_effect_pct": {"type": "number", "default": 2.0},
+                        "human_gold_anchor_pct": {"type": "number", "default": 10.0},
+                        "significance_alpha": {"type": "number", "default": 0.05},
+                    },
+                },
+                {
+                    "pipeline_id": "golden_rubric_plus_verifiers",
+                    "surface_id": "code_copilot_pr",
+                    "bias_scenario": "verbosity_position_bias",
+                    "sample_size_n": 1200,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "Cohen's kappa, statistical power (1-beta), regression escape rate, judge bias distortion, and release-gate verdict.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"cohens_kappa": 0.87, "statistical_power_pct": 89.2},
+                        "verdict": {"status": "SHIP_READY"},
                     },
                 ),
                 **_standard_post_errors(),

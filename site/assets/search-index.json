@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 53,
-    "total": 151
+    "pages": 56,
+    "total": 154
   },
   "items": [
     {
@@ -993,6 +993,71 @@
         "rl"
       ],
       "keywords": "toolbench-lab Agentic Tool-Use Pass^k Reliability, Schema Fuzzing & Verifiable-Reward Lab pass@k vs pass^k · Schema Drift Fuzzing · Idempotency & Verifiable Rewards Deterministic agentic tool-use reliability simulator comparing zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL policies across 5 production workflows with pass@k vs pass^k divergence and duplicate side-effect risk. toolbench-lab.html tool-use pass-k tau-bench agents schema-fuzzing idempotency verifiable-rewards reliability rl"
+    },
+    {
+      "id": "page:kernel-fusion-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "GPU Kernel Fusion, FlashAttention-3 & PagedAttention Memory-Layout Lab",
+      "subtitle": "Naive SDPA vs FA2 · FA3 FP8 Async · PagedAttention KV Fragmentation · RingAttention",
+      "summary": "Deterministic GPU attention and memory-layout simulator modeling HBM bytes moved (O(N^2) vs O(N)), arithmetic intensity, TFLOPS/MFU, GQA KV reduction, and PagedAttention block fragmentation across H100, H200, B200, and L40S.",
+      "href": "kernel-fusion-lab.html",
+      "tags": [
+        "flash-attention",
+        "fa3",
+        "paged-attention",
+        "kernel-fusion",
+        "sram",
+        "hbm",
+        "mfu",
+        "gqa",
+        "ring-attention",
+        "fp8"
+      ],
+      "keywords": "kernel-fusion-lab GPU Kernel Fusion, FlashAttention-3 & PagedAttention Memory-Layout Lab Naive SDPA vs FA2 · FA3 FP8 Async · PagedAttention KV Fragmentation · RingAttention Deterministic GPU attention and memory-layout simulator modeling HBM bytes moved (O(N^2) vs O(N)), arithmetic intensity, TFLOPS/MFU, GQA KV reduction, and PagedAttention block fragmentation across H100, H200, B200, and L40S. kernel-fusion-lab.html flash-attention fa3 paged-attention kernel-fusion sram hbm mfu gqa ring-attention fp8"
+    },
+    {
+      "id": "page:privacy-guardrails-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "AI Safety Guardrails, Constitutional Classifiers & Privacy Budget (DP-SGD) Lab",
+      "subtitle": "Constitutional Dual-Verifier · Tiered Guard · DP-SGD Epsilon · HIPAA/PCI/GDPR/ITAR",
+      "summary": "Deterministic defense-in-depth safety and privacy simulator comparing regex filters, single judges, tiered fast-slow guards, constitutional dual-verifiers, and DP-SGD + TEE enclaves across 4 regulated domains and 4 threat profiles.",
+      "href": "privacy-guardrails-lab.html",
+      "tags": [
+        "guardrails",
+        "constitutional",
+        "dp-sgd",
+        "privacy",
+        "pii",
+        "hipaa",
+        "gdpr",
+        "jailbreak",
+        "tee",
+        "enclave"
+      ],
+      "keywords": "privacy-guardrails-lab AI Safety Guardrails, Constitutional Classifiers & Privacy Budget (DP-SGD) Lab Constitutional Dual-Verifier · Tiered Guard · DP-SGD Epsilon · HIPAA/PCI/GDPR/ITAR Deterministic defense-in-depth safety and privacy simulator comparing regex filters, single judges, tiered fast-slow guards, constitutional dual-verifiers, and DP-SGD + TEE enclaves across 4 regulated domains and 4 threat profiles. privacy-guardrails-lab.html guardrails constitutional dp-sgd privacy pii hipaa gdpr jailbreak tee enclave"
+    },
+    {
+      "id": "page:eval-flywheel-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Continuous Eval Flywheel, LLM-as-Judge Calibration & Shadow-Traffic A/B Lab",
+      "subtitle": "Cohen's Kappa · Statistical Power (1-beta) · Judge Bias · SPRT Auto-Stop",
+      "summary": "Deterministic evaluation and release-gating simulator modeling manual vibe checks, single LLM judges, calibrated pairwise panels, golden rubrics + verifiers, and SPRT shadow A/B testing under verbosity, self-preference, and prompt drift.",
+      "href": "eval-flywheel-lab.html",
+      "tags": [
+        "evals",
+        "llm-as-judge",
+        "cohen-kappa",
+        "statistical-power",
+        "ab-testing",
+        "sprt",
+        "bias",
+        "calibration",
+        "flywheel"
+      ],
+      "keywords": "eval-flywheel-lab Continuous Eval Flywheel, LLM-as-Judge Calibration & Shadow-Traffic A/B Lab Cohen's Kappa · Statistical Power (1-beta) · Judge Bias · SPRT Auto-Stop Deterministic evaluation and release-gating simulator modeling manual vibe checks, single LLM judges, calibrated pairwise panels, golden rubrics + verifiers, and SPRT shadow A/B testing under verbosity, self-preference, and prompt drift. eval-flywheel-lab.html evals llm-as-judge cohen-kappa statistical-power ab-testing sprt bias calibration flywheel"
     },
     {
       "id": "page:tour",
@@ -2720,5 +2785,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "f38d1e070a9b28c01486f46f1d7e2fd5242b6c32c741ac6c8997f7eadbb4ca4c"
+  "index_sha256": "99c3a4ef49ddba8ea9bf2484ead8059c3ffb42d5b02722e4359c0c8ab54a8615"
 }

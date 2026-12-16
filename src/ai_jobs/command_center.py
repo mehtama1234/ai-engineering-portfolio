@@ -108,6 +108,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "signature",
         "page_href": "specdecode-lab.html",
     },
+    {
+        "id": "kernel_fusion_receipt",
+        "title": "GPU Kernel Fusion & FlashAttention-3 Lab",
+        "rel_path": "experiments/results/kernel_fusion_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "signature",
+        "page_href": "kernel-fusion-lab.html",
+    },
     # Layer 2: Retrieval & Agents
     {
         "id": "rag_lab_receipt",
@@ -222,6 +230,22 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "security_eval",
         "scheme": "receipt_sha256",
         "page_href": "data-curation-lab.html",
+    },
+    {
+        "id": "privacy_guardrails_receipt",
+        "title": "AI Safety Guardrails & Privacy Budget Lab",
+        "rel_path": "experiments/results/privacy_guardrails_receipt.json",
+        "layer": "security_eval",
+        "scheme": "signature",
+        "page_href": "privacy-guardrails-lab.html",
+    },
+    {
+        "id": "eval_flywheel_receipt",
+        "title": "Continuous Eval Flywheel & Judge Calibration Lab",
+        "rel_path": "experiments/results/eval_flywheel_receipt.json",
+        "layer": "security_eval",
+        "scheme": "signature",
+        "page_href": "eval-flywheel-lab.html",
     },
     # Layer 5: Governance & Proof
     {
@@ -363,6 +387,9 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         "specdecode_receipt",
         "multiregion_receipt",
         "toolbench_receipt",
+        "kernel_fusion_receipt",
+        "privacy_guardrails_receipt",
+        "eval_flywheel_receipt",
     ):
         inv_ok = int(data.get("invariants_passed", 0))
         inv_tot = int(data.get("invariants_total", 0))

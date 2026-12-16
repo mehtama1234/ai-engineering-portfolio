@@ -205,10 +205,13 @@ def _load_simulators() -> dict[str, Any]:
         cluster_lab,
         data_curation_lab,
         edge_quant_lab,
+        eval_flywheel_lab,
         finops_lab,
+        kernel_fusion_lab,
         memory_lab,
         multiregion_lab,
         posttrain_lab,
+        privacy_guardrails_lab,
         rag_lab,
         roofline_sim,
         specdecode_lab,
@@ -298,6 +301,21 @@ def _load_simulators() -> dict[str, Any]:
             "catalogs": toolbench_lab.list_toolbench_catalog(),
             "default": toolbench_lab.simulate_toolbench(dict(toolbench_lab.DEFAULT_CONFIG)),
             "receipt": _slim_receipt(_read_json("experiments/results/toolbench_receipt.json")),
+        },
+        "kernel_fusion": {
+            "catalogs": kernel_fusion_lab.list_kernel_fusion_catalog(),
+            "default": kernel_fusion_lab.simulate_kernel_fusion(dict(kernel_fusion_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/kernel_fusion_receipt.json")),
+        },
+        "privacy_guardrails": {
+            "catalogs": privacy_guardrails_lab.list_privacy_guardrails_catalog(),
+            "default": privacy_guardrails_lab.simulate_privacy_guardrails(dict(privacy_guardrails_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/privacy_guardrails_receipt.json")),
+        },
+        "eval_flywheel": {
+            "catalogs": eval_flywheel_lab.list_eval_flywheel_catalog(),
+            "default": eval_flywheel_lab.simulate_eval_flywheel(dict(eval_flywheel_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/eval_flywheel_receipt.json")),
         },
         "arena": arena.load_or_run_arena(),
     }
@@ -413,8 +431,8 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
 
     # Count checks
     cc_summary = data.get("command_center", {}).get("payload", {}).get("summary", {})
-    if cc_summary.get("receipts_verified") != 25:
-        errors.append(f"Expected 25 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
+    if cc_summary.get("receipts_verified") != 28:
+        errors.append(f"Expected 28 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
     if len(data.get("chapters", [])) != 10:
         errors.append(f"Expected 10 chapters, got {len(data.get('chapters', []))}")
     if len(data.get("labs", [])) != 10:
@@ -443,6 +461,9 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
         "specdecode",
         "multiregion",
         "toolbench",
+        "kernel_fusion",
+        "privacy_guardrails",
+        "eval_flywheel",
         "arena",
     }
     actual_sims = set(data.get("simulators", {}).keys())

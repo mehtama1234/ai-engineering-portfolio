@@ -50,6 +50,15 @@ from ai_jobs.specdecode_lab import (
 from ai_jobs.toolbench_lab import (
     load_or_run_receipt as load_or_run_toolbench_receipt,
 )
+from ai_jobs.kernel_fusion_lab import (
+    load_or_run_receipt as load_or_run_kernel_fusion_receipt,
+)
+from ai_jobs.privacy_guardrails_lab import (
+    load_or_run_receipt as load_or_run_privacy_guardrails_receipt,
+)
+from ai_jobs.eval_flywheel_lab import (
+    load_or_run_receipt as load_or_run_eval_flywheel_receipt,
+)
 from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
@@ -70,6 +79,9 @@ from scripts.edge_quant_page import build_edge_quant_html
 from scripts.multiregion_page import build_multiregion_html
 from scripts.specdecode_page import build_specdecode_html
 from scripts.toolbench_page import build_toolbench_html
+from scripts.kernel_fusion_page import build_kernel_fusion_html
+from scripts.privacy_guardrails_page import build_privacy_guardrails_html
+from scripts.eval_flywheel_page import build_eval_flywheel_html
 from scripts.finops_lab_page import build_finops_lab_html
 from scripts.flagship_home import build_flagship_index_html
 from scripts.horizon_pages import (
@@ -134,6 +146,9 @@ ANN_INDEX_RECEIPT = REPO_ROOT / "experiments/results/ann_index_receipt.json"
 SPECDECODE_RECEIPT = REPO_ROOT / "experiments/results/specdecode_receipt.json"
 MULTIREGION_RECEIPT = REPO_ROOT / "experiments/results/multiregion_receipt.json"
 TOOLBENCH_RECEIPT = REPO_ROOT / "experiments/results/toolbench_receipt.json"
+KERNEL_FUSION_RECEIPT = REPO_ROOT / "experiments/results/kernel_fusion_receipt.json"
+PRIVACY_GUARDRAILS_RECEIPT = REPO_ROOT / "experiments/results/privacy_guardrails_receipt.json"
+EVAL_FLYWHEEL_RECEIPT = REPO_ROOT / "experiments/results/eval_flywheel_receipt.json"
 INTERVIEW_SIM_RECEIPT = REPO_ROOT / "experiments/results/interview_sim_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
@@ -212,6 +227,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
                 ("specdecode-lab.html", "SpecDecode", "specdecode-lab"),
                 ("multiregion-lab.html", "Multi-Region", "multiregion-lab"),
                 ("toolbench-lab.html", "ToolBench", "toolbench-lab"),
+                ("kernel-fusion-lab.html", "Kernel Fusion", "kernel-fusion-lab"),
+                ("privacy-guardrails-lab.html", "Privacy & Guardrails", "privacy-guardrails-lab"),
+                ("eval-flywheel-lab.html", "Eval Flywheel", "eval-flywheel-lab"),
                 ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
                 ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
                 ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -954,6 +972,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     toolbench_data = load_json(TOOLBENCH_RECEIPT, None) or load_or_run_toolbench_receipt()
     (SITE_DIR / "toolbench-lab.html").write_text(
         build_toolbench_html(page_shell, receipt=toolbench_data),
+        encoding="utf-8",
+    )
+    kernel_fusion_data = load_json(KERNEL_FUSION_RECEIPT, None) or load_or_run_kernel_fusion_receipt()
+    (SITE_DIR / "kernel-fusion-lab.html").write_text(
+        build_kernel_fusion_html(page_shell, receipt=kernel_fusion_data),
+        encoding="utf-8",
+    )
+    privacy_guardrails_data = load_json(PRIVACY_GUARDRAILS_RECEIPT, None) or load_or_run_privacy_guardrails_receipt()
+    (SITE_DIR / "privacy-guardrails-lab.html").write_text(
+        build_privacy_guardrails_html(page_shell, receipt=privacy_guardrails_data),
+        encoding="utf-8",
+    )
+    eval_flywheel_data = load_json(EVAL_FLYWHEEL_RECEIPT, None) or load_or_run_eval_flywheel_receipt()
+    (SITE_DIR / "eval-flywheel-lab.html").write_text(
+        build_eval_flywheel_html(page_shell, receipt=eval_flywheel_data),
         encoding="utf-8",
     )
     (SITE_DIR / "command-center.html").write_text(

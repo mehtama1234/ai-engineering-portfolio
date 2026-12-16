@@ -288,6 +288,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/specdecode/simulate",
                         "/api/multiregion/simulate",
                         "/api/toolbench/simulate",
+                        "/api/kernel-fusion/simulate",
+                        "/api/privacy-guardrails/simulate",
+                        "/api/eval-flywheel/simulate",
                         "/api/interview-sim/grade",
                     ],
                 },
@@ -645,6 +648,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 from ai_jobs.toolbench_lab import simulate_toolbench
 
                 res = simulate_toolbench(body)
+                self._send_json(200, res)
+            elif path == "/api/kernel-fusion/simulate":
+                from ai_jobs.kernel_fusion_lab import simulate_kernel_fusion
+
+                res = simulate_kernel_fusion(body)
+                self._send_json(200, res)
+            elif path == "/api/privacy-guardrails/simulate":
+                from ai_jobs.privacy_guardrails_lab import simulate_privacy_guardrails
+
+                res = simulate_privacy_guardrails(body)
+                self._send_json(200, res)
+            elif path == "/api/eval-flywheel/simulate":
+                from ai_jobs.eval_flywheel_lab import simulate_eval_flywheel
+
+                res = simulate_eval_flywheel(body)
                 self._send_json(200, res)
             elif path == "/api/cert/grade":
                 from ai_jobs.certification_exam import grade_exam

@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 53,
+    "pages": 56,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -480,6 +480,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic agentic tool-use reliability simulator comparing zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL policies across 5 production workflows with pass@k vs pass^k divergence and duplicate side-effect risk.",
         "href": "toolbench-lab.html",
         "tags": ["tool-use", "pass-k", "tau-bench", "agents", "schema-fuzzing", "idempotency", "verifiable-rewards", "reliability", "rl"],
+    },
+    # v10 Systems Frontier Labs (3)
+    {
+        "id": "kernel-fusion-lab",
+        "title": "GPU Kernel Fusion, FlashAttention-3 & PagedAttention Memory-Layout Lab",
+        "subtitle": "Naive SDPA vs FA2 · FA3 FP8 Async · PagedAttention KV Fragmentation · RingAttention",
+        "summary": "Deterministic GPU attention and memory-layout simulator modeling HBM bytes moved (O(N^2) vs O(N)), arithmetic intensity, TFLOPS/MFU, GQA KV reduction, and PagedAttention block fragmentation across H100, H200, B200, and L40S.",
+        "href": "kernel-fusion-lab.html",
+        "tags": ["flash-attention", "fa3", "paged-attention", "kernel-fusion", "sram", "hbm", "mfu", "gqa", "ring-attention", "fp8"],
+    },
+    {
+        "id": "privacy-guardrails-lab",
+        "title": "AI Safety Guardrails, Constitutional Classifiers & Privacy Budget (DP-SGD) Lab",
+        "subtitle": "Constitutional Dual-Verifier · Tiered Guard · DP-SGD Epsilon · HIPAA/PCI/GDPR/ITAR",
+        "summary": "Deterministic defense-in-depth safety and privacy simulator comparing regex filters, single judges, tiered fast-slow guards, constitutional dual-verifiers, and DP-SGD + TEE enclaves across 4 regulated domains and 4 threat profiles.",
+        "href": "privacy-guardrails-lab.html",
+        "tags": ["guardrails", "constitutional", "dp-sgd", "privacy", "pii", "hipaa", "gdpr", "jailbreak", "tee", "enclave"],
+    },
+    {
+        "id": "eval-flywheel-lab",
+        "title": "Continuous Eval Flywheel, LLM-as-Judge Calibration & Shadow-Traffic A/B Lab",
+        "subtitle": "Cohen's Kappa · Statistical Power (1-beta) · Judge Bias · SPRT Auto-Stop",
+        "summary": "Deterministic evaluation and release-gating simulator modeling manual vibe checks, single LLM judges, calibrated pairwise panels, golden rubrics + verifiers, and SPRT shadow A/B testing under verbosity, self-preference, and prompt drift.",
+        "href": "eval-flywheel-lab.html",
+        "tags": ["evals", "llm-as-judge", "cohen-kappa", "statistical-power", "ab-testing", "sprt", "bias", "calibration", "flywheel"],
     },
     {
         "id": "tour",

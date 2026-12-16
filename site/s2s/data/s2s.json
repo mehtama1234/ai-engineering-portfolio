@@ -12,29 +12,29 @@
     {
       "file": "scripts/build_site.py",
       "id": "ledger-literal-fallback",
-      "line": 979,
+      "line": 1012,
       "text": "<p>Canonical Store: <strong>{_canon(canon_sum.get(\"unique_postings\"), \"{:,}\")}</strong> unique postings across <strong>{_canon(canon_sum.get(\"unique_companies\"), \"{:,}\")}</strong> companies ({_canon(canon_sum.get(\"duplicate_rate_pct\"), \"{}\")}% duplicates colla",
       "title": "Corpus figures show \u201cnot measured\u201d instead of literal fallbacks"
     }
   ],
   "layers": [
     {
-      "healthy": 5,
+      "healthy": 6,
       "name": "Silicon & Serving",
       "status": "HEALTHY",
-      "total": 5
+      "total": 6
     },
     {
-      "healthy": 5,
+      "healthy": 6,
       "name": "Retrieval & Agents",
       "status": "HEALTHY",
-      "total": 5
+      "total": 6
     },
     {
-      "healthy": 3,
+      "healthy": 4,
       "name": "Runtime Control Plane",
       "status": "HEALTHY",
-      "total": 3
+      "total": 4
     },
     {
       "healthy": 4,
@@ -51,7 +51,7 @@
   ],
   "packages": [
     {
-      "bench_elapsed_ms": 151.4,
+      "bench_elapsed_ms": 152.2,
       "bench_name": "ablation-ledger-scale",
       "bench_passed": true,
       "chapter": 5,
@@ -72,7 +72,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 125.5,
+      "bench_elapsed_ms": 121.5,
       "bench_name": "accel-roofline-calc-hierarchy-suite",
       "bench_passed": true,
       "chapter": 9,
@@ -93,7 +93,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 181.9,
+      "bench_elapsed_ms": 187.8,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 7,
@@ -114,7 +114,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 237.2,
+      "bench_elapsed_ms": 249.8,
       "bench_name": "agent-policy-box",
       "bench_passed": true,
       "chapter": 3,
@@ -135,7 +135,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 249.3,
+      "bench_elapsed_ms": 245.9,
       "bench_name": "ai-prd-scorer",
       "bench_passed": true,
       "chapter": 7,
@@ -156,7 +156,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 306.6,
+      "bench_elapsed_ms": 299.5,
       "bench_name": "ats_skill_mapper_scale_stress",
       "bench_passed": true,
       "chapter": 10,
@@ -177,7 +177,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 217.7,
+      "bench_elapsed_ms": 212.3,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 4,
@@ -198,7 +198,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 202.0,
+      "bench_elapsed_ms": 187.1,
       "bench_name": "bio-assay-loop",
       "bench_passed": true,
       "chapter": 10,
@@ -219,7 +219,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 165.2,
+      "bench_elapsed_ms": 157.1,
       "bench_name": "chunk-provenance",
       "bench_passed": true,
       "chapter": 2,
@@ -240,7 +240,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 220.1,
+      "bench_elapsed_ms": 240.9,
       "bench_name": "citation-verifier",
       "bench_passed": true,
       "chapter": 2,
@@ -261,7 +261,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 229.1,
+      "bench_elapsed_ms": 233.4,
       "bench_name": "clinical-hitl-gate-scale",
       "bench_passed": true,
       "chapter": 8,
@@ -282,7 +282,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 166.8,
+      "bench_elapsed_ms": 169.0,
       "bench_name": "cascading_rtbf_propagation",
       "bench_passed": true,
       "chapter": 8,
@@ -303,7 +303,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 167.1,
+      "bench_elapsed_ms": 172.2,
       "bench_name": "context-budgeter-pq-eviction",
       "bench_passed": true,
       "chapter": 2,
@@ -324,7 +324,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 235.0,
+      "bench_elapsed_ms": 253.5,
       "bench_name": "dpo_vs_ipo_vs_simpo_vs_orpo",
       "bench_passed": true,
       "chapter": 5,
@@ -345,7 +345,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 169.4,
+      "bench_elapsed_ms": 157.8,
       "bench_name": "drift-sentinel",
       "bench_passed": true,
       "chapter": 1,
@@ -366,7 +366,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 173.9,
+      "bench_elapsed_ms": 157.2,
       "bench_name": "edge-thermal-budget-rc-network",
       "bench_passed": true,
       "chapter": 9,
@@ -387,7 +387,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 164.5,
+      "bench_elapsed_ms": 169.6,
       "bench_name": "eval_gate_scale_stress",
       "bench_passed": true,
       "chapter": 1,
@@ -408,7 +408,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 206.1,
+      "bench_elapsed_ms": 189.5,
       "bench_name": "fleet-telemetry-pack",
       "bench_passed": true,
       "chapter": 9,
@@ -429,7 +429,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 224.2,
+      "bench_elapsed_ms": 240.2,
       "bench_name": "multi_horizon_receding_battery_dispatch",
       "bench_passed": true,
       "chapter": 10,
@@ -450,7 +450,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 235.7,
+      "bench_elapsed_ms": 242.8,
       "bench_name": "hybrid_rag_eval_scale",
       "bench_passed": true,
       "chapter": 2,
@@ -471,7 +471,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 260.9,
+      "bench_elapsed_ms": 280.4,
       "bench_name": "idempotent-runner-wal-cb-dlq",
       "bench_passed": true,
       "chapter": 3,
@@ -492,7 +492,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 162.0,
+      "bench_elapsed_ms": 157.5,
       "bench_name": "incident_runbook_gen_stress",
       "bench_passed": true,
       "chapter": 6,
@@ -513,7 +513,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 159.4,
+      "bench_elapsed_ms": 170.3,
       "bench_name": true,
       "bench_passed": true,
       "chapter": 4,
@@ -534,7 +534,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 238.9,
+      "bench_elapsed_ms": 241.3,
       "bench_name": "minhash_13gram_contamination",
       "bench_passed": true,
       "chapter": 5,
@@ -555,7 +555,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 133.6,
+      "bench_elapsed_ms": 143.1,
       "bench_name": "lineage-guard-scale",
       "bench_passed": true,
       "chapter": 2,
@@ -576,7 +576,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 154.9,
+      "bench_elapsed_ms": 146.6,
       "bench_name": "llm-judge-calib",
       "bench_passed": true,
       "chapter": 1,
@@ -597,7 +597,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 208.8,
+      "bench_elapsed_ms": 216.2,
       "bench_name": "mcp-perm-proxy-jsonrpc-router",
       "bench_passed": true,
       "chapter": 3,
@@ -618,7 +618,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 155.7,
+      "bench_elapsed_ms": 144.4,
       "bench_name": "model-card-auditor",
       "bench_passed": true,
       "chapter": 6,
@@ -639,7 +639,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 223.7,
+      "bench_elapsed_ms": 230.6,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 6,
@@ -660,7 +660,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 232.7,
+      "bench_elapsed_ms": 210.2,
       "bench_name": "policy-as-tests",
       "bench_passed": true,
       "chapter": 6,
@@ -681,7 +681,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 222.2,
+      "bench_elapsed_ms": 214.2,
       "bench_name": "portfolio_proof_bundle_pipeline",
       "bench_passed": true,
       "chapter": 10,
@@ -702,7 +702,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 179.0,
+      "bench_elapsed_ms": 190.0,
       "bench_name": "pref_pair_auditor_stress",
       "bench_passed": true,
       "chapter": 5,
@@ -723,7 +723,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 212.4,
+      "bench_elapsed_ms": 221.0,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 6,
@@ -744,7 +744,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 223.8,
+      "bench_elapsed_ms": 219.7,
       "bench_name": "quant_tradeoff_lab_scale_bench",
       "bench_passed": true,
       "chapter": 4,
@@ -765,7 +765,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 168.4,
+      "bench_elapsed_ms": 158.8,
       "bench_name": "redteam-harness-scale",
       "bench_passed": true,
       "chapter": 1,
@@ -786,7 +786,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 200.7,
+      "bench_elapsed_ms": 198.3,
       "bench_name": "regulated-audit-pack",
       "bench_passed": true,
       "chapter": 8,
@@ -807,7 +807,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 208.8,
+      "bench_elapsed_ms": 181.5,
       "bench_name": "sprt_canary_engine",
       "bench_passed": true,
       "chapter": 7,
@@ -828,7 +828,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 178.2,
+      "bench_elapsed_ms": 172.4,
       "bench_name": "routing_fallback_sim",
       "bench_passed": true,
       "chapter": 4,
@@ -849,7 +849,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 145.8,
+      "bench_elapsed_ms": 152.5,
       "bench_name": "safety-case-builder",
       "bench_passed": true,
       "chapter": 8,
@@ -870,7 +870,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 213.7,
+      "bench_elapsed_ms": 224.1,
       "bench_name": "sensor_fault_abort_redundant_supervisor",
       "bench_passed": true,
       "chapter": 9,
@@ -891,7 +891,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 183.7,
+      "bench_elapsed_ms": 199.5,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 4,
@@ -912,7 +912,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 160.5,
+      "bench_elapsed_ms": 165.4,
       "bench_name": "sim2real-envelope-scale",
       "bench_passed": true,
       "chapter": 9,
@@ -933,7 +933,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 189.3,
+      "bench_elapsed_ms": 204.7,
       "bench_name": "synth-data-filter",
       "bench_passed": true,
       "chapter": 5,
@@ -954,7 +954,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 248.4,
+      "bench_elapsed_ms": 220.6,
       "bench_name": "tco_build_vs_buy_36m_engine",
       "bench_passed": true,
       "chapter": 7,
@@ -975,7 +975,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 162.1,
+      "bench_elapsed_ms": 164.8,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 3,
@@ -996,7 +996,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 229.1,
+      "bench_elapsed_ms": 212.5,
       "bench_name": "trace-replay-diff",
       "bench_passed": true,
       "chapter": 1,
@@ -1017,7 +1017,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 329.6,
+      "bench_elapsed_ms": 332.5,
       "bench_name": "trajectory-scorer",
       "bench_passed": true,
       "chapter": 3,
@@ -1038,7 +1038,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 228.7,
+      "bench_elapsed_ms": 230.4,
       "bench_name": null,
       "bench_passed": true,
       "chapter": 8,
@@ -1059,7 +1059,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 170.9,
+      "bench_elapsed_ms": 167.9,
       "bench_name": "voice-turn-latency",
       "bench_passed": true,
       "chapter": 10,
@@ -1080,7 +1080,7 @@
       "version": "0.1.0"
     },
     {
-      "bench_elapsed_ms": 156.4,
+      "bench_elapsed_ms": 153.8,
       "bench_name": "workflow_roi_calc_monte_carlo",
       "bench_passed": true,
       "chapter": 7,
@@ -1143,6 +1143,14 @@
       "verified": true
     },
     {
+      "bytes": 35794,
+      "layer": "Silicon & Serving",
+      "page": "specdecode-lab.html",
+      "path": "experiments/results/specdecode_receipt.json",
+      "title": "Speculative Decoding & Grammar Lab",
+      "verified": true
+    },
+    {
       "bytes": 8428,
       "layer": "Retrieval & Agents",
       "page": "rag-lab.html",
@@ -1183,6 +1191,14 @@
       "verified": true
     },
     {
+      "bytes": 15390,
+      "layer": "Retrieval & Agents",
+      "page": "toolbench-lab.html",
+      "path": "experiments/results/toolbench_receipt.json",
+      "title": "Agentic Tool-Use Pass^k Lab",
+      "verified": true
+    },
+    {
       "bytes": 2531,
       "layer": "Runtime Control Plane",
       "page": "control-plane.html",
@@ -1191,7 +1207,7 @@
       "verified": true
     },
     {
-      "bytes": 33910,
+      "bytes": 33909,
       "layer": "Runtime Control Plane",
       "page": "control-plane.html",
       "path": "experiments/results/gameday_report.json",
@@ -1207,6 +1223,14 @@
       "verified": true
     },
     {
+      "bytes": 17560,
+      "layer": "Runtime Control Plane",
+      "page": "multiregion-lab.html",
+      "path": "experiments/results/multiregion_receipt.json",
+      "title": "Multi-Region Routing & Fairness Lab",
+      "verified": true
+    },
+    {
       "bytes": 51450,
       "layer": "Security & Evaluation",
       "page": "redteam.html",
@@ -1215,7 +1239,7 @@
       "verified": true
     },
     {
-      "bytes": 30078,
+      "bytes": 30077,
       "layer": "Security & Evaluation",
       "page": "arena.html",
       "path": "experiments/results/arena_report.json",
@@ -1239,7 +1263,7 @@
       "verified": true
     },
     {
-      "bytes": 18005,
+      "bytes": 18004,
       "layer": "Governance & Proof",
       "page": "compliance.html",
       "path": "reports/COMPLIANCE_PACK.json",
@@ -1263,7 +1287,7 @@
       "verified": true
     },
     {
-      "bytes": 50020,
+      "bytes": 50019,
       "layer": "Governance & Proof",
       "page": "briefings.html",
       "path": "reports/hiring_proof_pack.json",
@@ -1280,7 +1304,7 @@
     }
   ],
   "summary": {
-    "bench_collected_at": "2026-12-15T23:36:05.126414+00:00",
+    "bench_collected_at": "2026-12-16T00:02:22.445809+00:00",
     "chapters": 10,
     "companies": 389,
     "hops": 6,
@@ -1288,7 +1312,7 @@
     "layers_healthy": 5,
     "layers_total": 5,
     "live_api": null,
-    "merkle_root": "7f0d979e9c7d5e4a7bb8605e68ed12466ccc6d4f3d8e9a9ee28c7a3d3a9418a2",
+    "merkle_root": "19b5108917fa835028bf321857d4a7cb6504ba10d56fa4002f0566b582e8bef5",
     "package_src_loc": 79779,
     "package_test_functions": 501,
     "packages": 50,
@@ -1297,9 +1321,9 @@
     "postings": 3341,
     "products": 9,
     "raw_captures": 11741,
-    "receipts_total": 22,
-    "receipts_verified": 22,
-    "repo_test_functions": 367,
+    "receipts_total": 25,
+    "receipts_verified": 25,
+    "repo_test_functions": 389,
     "runtime_mode": "static_browser"
   }
 }

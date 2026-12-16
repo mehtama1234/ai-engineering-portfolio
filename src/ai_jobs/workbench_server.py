@@ -285,6 +285,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/data-curation/simulate",
                         "/api/edge-quant/simulate",
                         "/api/ann-index/simulate",
+                        "/api/specdecode/simulate",
+                        "/api/multiregion/simulate",
+                        "/api/toolbench/simulate",
                         "/api/interview-sim/grade",
                     ],
                 },
@@ -627,6 +630,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 from ai_jobs.ann_index_lab import simulate_ann_index
 
                 res = simulate_ann_index(body)
+                self._send_json(200, res)
+            elif path == "/api/specdecode/simulate":
+                from ai_jobs.specdecode_lab import simulate_specdecode
+
+                res = simulate_specdecode(body)
+                self._send_json(200, res)
+            elif path == "/api/multiregion/simulate":
+                from ai_jobs.multiregion_lab import simulate_multiregion
+
+                res = simulate_multiregion(body)
+                self._send_json(200, res)
+            elif path == "/api/toolbench/simulate":
+                from ai_jobs.toolbench_lab import simulate_toolbench
+
+                res = simulate_toolbench(body)
                 self._send_json(200, res)
             elif path == "/api/cert/grade":
                 from ai_jobs.certification_exam import grade_exam

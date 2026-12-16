@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Region Active-Active AI Routing, Prefix-Cache Affinity &amp; Fairness Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .mr-wrap, .mr-wrap * { box-sizing:border-box; }
+    .mr-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .mr-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .mr-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .mr-btn:hover { border-color:var(--rust); }
+    .mr-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .mr-btn--primary:hover { opacity:0.92; }
+    .mr-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .mr-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .mr-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .mr-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .mr-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .mr-field--wide { grid-column:1 / -1; }
+    .mr-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .mr-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .mr-select { width:100%; max-width:100%; padding:7px 9px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:500 13px/1.25 var(--font-body); }
+    .mr-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .mr-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .mr-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .mr-banner--warn { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .mr-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .mr-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .mr-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .mr-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .mr-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .mr-charts { display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .mr-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .mr-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .mr-ladder { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:10px; }
+    .mr-rung { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px; }
+    .mr-rung__n { font:700 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--rust); }
+    .mr-rung p { margin:5px 0 0; font-size:13px; line-height:1.45; color:var(--ink); }
+    .mr-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:960px) {
+      .mr-ladder { grid-template-columns:1fr; }
+    }
+    @media (max-width:860px) {
+      .mr-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .mr-controls, .mr-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum is-on">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="specdecode-lab.html" class="sd-more__a">SpecDecode</a><a href="multiregion-lab.html" class="sd-more__a is-on">Multi-Region</a><a href="toolbench-lab.html" class="sd-more__a">ToolBench</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="interview-sim.html" class="sd-more__a">Interview Sim</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Multi-Region Active-Active AI Routing</span>
+            <span class="ev-pill">5 Policies &middot; 5 GPU Regions &middot; 4 Failure Scenarios</span>
+          </div>
+          <h1>Multi-Region Active-Active AI Routing, Prefix-Cache Affinity &amp; Fairness Lab</h1>
+          <p class="sd-hero__ans">Compare Nearest-Geo DNS, Global Round-Robin, Prefix-Cache Affinity, Latency-SLO Hedged, and DRF Tenant-Fair Affinity across Virginia, Oregon, Frankfurt, Tokyo, and Mumbai. Measure p50/p95/p99 TTFT, prefix-cache hit rates, Jain's fairness under whale bursts, EU GDPR residency compliance, brownout 429 shedding, and $/1M-token serving cost.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#multiregion-lab">Launch Simulator</a>
+            <a class="sd-btn" href="roofline.html">Serving Roofline</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>5 Regions</strong><span>US-E, US-W, EU, TYO, MUM</span></div>
+          <div class="sd-stat"><strong id="mr-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Physics Invariants</span></div>
+          <div class="sd-stat"><strong><code>a58072015d</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap mr-wrap" id="multiregion-lab">
+      <section class="sd-sec">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>Five Kitchens, Warm Prep Stations, and One Loud Catering Order</h3>
+          <p>Running a global AI service across five GPU regions is like operating five city kitchens. Sending every diner to a random kitchen (Round-Robin) forces cooks to re-chop the same base ingredients from scratch on every ticket (cold prefix caches) and accidentally ships European orders across the ocean (breaking EU residency rules). Prefix-cache affinity keeps repeat menus at the kitchen whose prep station is already warm, while Dominant Resource Fairness (DRF) puts one huge catering order (a whale tenant burst) in its own quota lane so regular tables still get served on time. When Virginia loses power (a regional brownout), headroom-aware failover shifts overflow to Oregon without spilling Frankfurt's regulated orders.</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> Route by prefix hash inside each sovereign region first, reserve failover headroom for brownouts, and enforce per-tenant DRF quotas so one noisy customer cannot starve the fleet.</p>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <div class="sd-card">
+          <div class="ev-pills"><span class="ev-pill">5-Rung Why-Ladder</span></div>
+          <h3>Why Naive Global Load Balancing Fails on LLM Inference</h3>
+          <div class="mr-ladder">
+            <div class="mr-rung">
+              <div class="mr-rung__n">Rung 1 &middot; Symptom</div>
+              <p>Why did p99 TTFT and GPU spend double after switching to global Round-Robin? Because requests stopped hitting warm KV prefix caches and paid trans-oceanic fiber RTT.</p>
+            </div>
+            <div class="mr-rung">
+              <div class="mr-rung__n">Rung 2 &middot; Mechanism</div>
+              <p>Why does spraying requests across 5 regions destroy cache hits? Because KV prefix blocks live in local HBM/DRAM; splitting the same system prompt across 5 clusters cuts hit rate by ~5x.</p>
+            </div>
+            <div class="mr-rung">
+              <div class="mr-rung__n">Rung 3 &middot; Contention</div>
+              <p>Why do standard users still stall during a whale burst even with sticky affinity? Because FIFO queues let a single high-RPS tenant monopolize prefill slots, collapsing Jain's fairness index.</p>
+            </div>
+            <div class="mr-rung">
+              <div class="mr-rung__n">Rung 4 &middot; Policy Boundary</div>
+              <p>Why can't brownout failover simply dump overflow into any idle region? Because EU GDPR sovereignty locks European prompts inside Frankfurt; cross-border spillover is a hard compliance failure.</p>
+            </div>
+            <div class="mr-rung">
+              <div class="mr-rung__n">Rung 5 &middot; First Principles</div>
+              <p>Speed-of-light fiber RTT, HBM KV-cache locality, queueing convexity near 100% saturation, and legal residency fences force a coupled design: sovereign prefix affinity + headroom failover + DRF quotas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Interactive Multi-Region Routing &amp; Fairness Workbench</h2>
+        <p class="sd-lead" id="mr-mode-note">Detecting runtime mode...</p>
+
+        <div class="mr-presets" role="group" aria-label="Multi-region routing presets">
+          <button type="button" class="mr-btn mr-btn--primary" data-policy="drf_tenant_fair_affinity" data-scenario="steady_global" data-rps="1200" data-prefix="0.65" data-whale="0.25">Steady / DRF-Fair Affinity</button><button type="button" class="mr-btn" data-policy="prefix_cache_affinity" data-scenario="steady_global" data-rps="1200" data-prefix="0.75" data-whale="0.25">High Prefix / Affinity</button><button type="button" class="mr-btn" data-policy="drf_tenant_fair_affinity" data-scenario="us_east_brownout" data-rps="1200" data-prefix="0.65" data-whale="0.25">US-East Brownout / DRF</button><button type="button" class="mr-btn" data-policy="nearest_geo" data-scenario="us_east_brownout" data-rps="1200" data-prefix="0.65" data-whale="0.25">US-East Brownout / Nearest-Geo</button><button type="button" class="mr-btn" data-policy="drf_tenant_fair_affinity" data-scenario="eu_sovereignty_lock" data-rps="1200" data-prefix="0.65" data-whale="0.25">EU Lock / DRF (100% GDPR)</button><button type="button" class="mr-btn" data-policy="round_robin_active" data-scenario="eu_sovereignty_lock" data-rps="1200" data-prefix="0.65" data-whale="0.25">EU Lock / Round-Robin (FAIL)</button><button type="button" class="mr-btn" data-policy="drf_tenant_fair_affinity" data-scenario="whale_tenant_burst" data-rps="1200" data-prefix="0.65" data-whale="0.50">Whale Burst / DRF Fair</button>
+        </div>
+
+        <div class="mr-workbench">
+          <div class="mr-panel">
+            <h3>Routing Policy, Scenario &amp; Load Controls</h3>
+            <div class="mr-controls">
+              <label class="mr-field mr-field--wide">
+                <span class="mr-label">Routing Policy</span>
+                <select id="mr-policy" class="mr-select"><option value="nearest_geo">Nearest-Geo DNS</option><option value="round_robin_active">Global Active-Active Round Robin</option><option value="prefix_cache_affinity">Prefix-Cache Consistent-Hash Affinity</option><option value="latency_slo_hedged">Latency-SLO Hedged Routing</option><option value="drf_tenant_fair_affinity" selected>DRF Tenant-Fair Prefix Affinity</option></select>
+              </label>
+              <label class="mr-field mr-field--wide">
+                <span class="mr-label">Failure / Load Scenario</span>
+                <select id="mr-scenario" class="mr-select"><option value="steady_global" selected>Steady Global Traffic</option><option value="us_east_brownout">US-East GPU Brownout (60% Loss)</option><option value="eu_sovereignty_lock">EU GDPR Sovereignty Lock + Surge</option><option value="whale_tenant_burst">Whale Tenant 2.2x Burst</option></select>
+              </label>
+              <label class="mr-field">
+                <span class="mr-label">Global Traffic <strong id="mr-rps-val">1,200 RPS</strong></span>
+                <input id="mr-rps" class="mr-range" type="range" min="50" max="4000" step="50" value="1200"/>
+              </label>
+              <label class="mr-field">
+                <span class="mr-label">Shared Prefix Ratio <strong id="mr-prefix-val">65%</strong></span>
+                <input id="mr-prefix" class="mr-range" type="range" min="0.00" max="0.95" step="0.05" value="0.65"/>
+              </label>
+              <label class="mr-field">
+                <span class="mr-label">Whale Traffic Share <strong id="mr-whale-val">25%</strong></span>
+                <input id="mr-whale" class="mr-range" type="range" min="0.05" max="0.85" step="0.05" value="0.25"/>
+              </label>
+              <label class="mr-field">
+                <span class="mr-label">TTFT SLO Target <strong id="mr-slo-val">500 ms</strong></span>
+                <input id="mr-slo" class="mr-range" type="range" min="150" max="1500" step="25" value="500"/>
+              </label>
+              <label class="mr-field mr-field--wide">
+                <span class="mr-label">Failover Headroom Reserve <strong id="mr-headroom-val">25%</strong></span>
+                <input id="mr-headroom" class="mr-range" type="range" min="10" max="50" step="5" value="25"/>
+              </label>
+            </div>
+          </div>
+
+          <div class="mr-panel">
+            <h3>Live Global TTFT, Fairness, GDPR &amp; Cost Verdict</h3>
+            <div id="mr-banner" class="mr-banner mr-banner--ok">
+              <strong>PASS — SLO, Fairness &amp; Sovereignty Met</strong> &mdash;
+              DRF Tenant-Fair Prefix Affinity under Steady Global Traffic:
+              p95 TTFT 215.0 ms (SLO 500 ms), Jain's 0.9999, EU GDPR 100.0%.
+            </div>
+
+            <div class="mr-metrics">
+              <div class="mr-metric">
+                <div class="mr-metric__k">Global TTFT (p50 / p95 / p99)</div>
+                <div class="mr-metric__v" id="mr-m-ttft">215.0 ms</div>
+                <div class="mr-metric__sub" id="mr-m-ttft-sub">p50 154.7 &middot; p99 276.5 ms (RTT 14.0 ms)</div>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-metric__k">Prefix-Cache Hit Rate</div>
+                <div class="mr-metric__v" id="mr-m-cache">51.4%</div>
+                <div class="mr-metric__sub" id="mr-m-cache-sub">Prefill saved 42.1% &middot; X-region 0.0%</div>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-metric__k">Jain's Fairness Index</div>
+                <div class="mr-metric__v" id="mr-m-jain">0.9999</div>
+                <div class="mr-metric__sub" id="mr-m-jain-sub">Whale 1.01x vs Std 0.99x</div>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-metric__k">EU GDPR Residency</div>
+                <div class="mr-metric__v" id="mr-m-gdpr">100.0%</div>
+                <div class="mr-metric__sub" id="mr-m-gdpr-sub">0 RPS violations</div>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-metric__k">429 Shed / Max Sat</div>
+                <div class="mr-metric__v" id="mr-m-shed">0.00%</div>
+                <div class="mr-metric__sub" id="mr-m-shed-sub">Peak GPU sat 66.2% &middot; Served 1200 RPS</div>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-metric__k">Effective Cost / 1M Tok</div>
+                <div class="mr-metric__v" id="mr-m-cost">$1.470</div>
+                <div class="mr-metric__sub" id="mr-m-cost-sub">Prefill 112.8 ms avg</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mr-charts">
+          <div class="mr-chart-card">
+            <h3>Regional GPU Saturation, Prefix-Cache Hit Rate &amp; Failover Flow (5 Regions)</h3>
+            <div id="mr-regions-host"><svg class="sd-svg" id="mr-svg-regions" viewBox="0 0 720 290" role="img" aria-label="Regional GPU saturation, prefix-cache hit rate, and failover flow across 5 regions"><rect x="0" y="0" width="720" height="290" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="118" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">5-Region GPU Saturation (Top Bar) &amp; Prefix-Cache Hit Rate (Bottom Bar) &middot; DRF-Fair Affinity / Steady Global</text><line x1="118.0" y1="42" x2="118.0" y2="256" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="118.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0%</text><line x1="236.5" y1="42" x2="236.5" y2="256" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="236.5" y="272" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">25%</text><line x1="355.0" y1="42" x2="355.0" y2="256" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="355.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">50%</text><line x1="473.5" y1="42" x2="473.5" y2="256" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="473.5" y="272" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">75%</text><line x1="592.0" y1="42" x2="592.0" y2="256" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="592.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">100%</text><line x1="118" y1="42" x2="118" y2="256" stroke="var(--line-strong)" stroke-width="1.5"/><text x="108" y="62.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">US-East</text><rect x="118" y="48.0" width="313.8" height="12.8" rx="2.5" fill="var(--rust)"/><rect x="118" y="63.8" width="238.8" height="12.8" rx="2.5" fill="var(--mark-2)"/><text x="600" y="59.3" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat 66% &middot; Hit 50%</text><text x="600" y="75.2" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">LOCAL</text><text x="108" y="105.6" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">US-West</text><rect x="118" y="90.8" width="276.9" height="12.8" rx="2.5" fill="var(--rust)"/><rect x="118" y="106.6" width="242.6" height="12.8" rx="2.5" fill="var(--mark-2)"/><text x="600" y="102.1" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat 58% &middot; Hit 51%</text><text x="600" y="118.0" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">LOCAL</text><text x="108" y="148.4" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">EU-Central [EU]</text><rect x="118" y="133.6" width="297.3" height="12.8" rx="2.5" fill="var(--rust)"/><rect x="118" y="149.4" width="240.5" height="12.8" rx="2.5" fill="var(--mark-2)"/><text x="600" y="144.9" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat 63% &middot; Hit 51%</text><text x="600" y="160.8" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">LOCAL</text><text x="108" y="191.2" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">AP-Tokyo</text><rect x="118" y="176.4" width="235.4" height="12.8" rx="2.5" fill="var(--rust)"/><rect x="118" y="192.2" width="246.9" height="12.8" rx="2.5" fill="var(--mark-2)"/><text x="600" y="187.7" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat 50% &middot; Hit 52%</text><text x="600" y="203.6" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">LOCAL</text><text x="108" y="234.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">AP-Mumbai</text><rect x="118" y="219.2" width="214.0" height="12.8" rx="2.5" fill="var(--rust)"/><rect x="118" y="235.0" width="249.1" height="12.8" rx="2.5" fill="var(--mark-2)"/><text x="600" y="230.5" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat 45% &middot; Hit 53%</text><text x="600" y="246.4" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5" font-weight="700">LOCAL</text><rect x="118" y="276" width="10" height="8" rx="2" fill="var(--rust)"/><text x="132" y="283.5" fill="var(--muted)" font-family="var(--font-label)" font-size="10">GPU Saturation %</text><rect x="234" y="276" width="10" height="8" rx="2" fill="var(--mark-2)"/><text x="248" y="283.5" fill="var(--muted)" font-family="var(--font-label)" font-size="10">Prefix-Cache Hit %</text><rect x="360" y="276" width="10" height="8" rx="2" fill="var(--hold)"/><text x="374" y="283.5" fill="var(--muted)" font-family="var(--font-label)" font-size="10">Saturated / 429 Shed</text></svg></div>
+          </div>
+          <div class="mr-chart-card">
+            <h3>Policy Comparison: p99 TTFT (ms) vs. Jain's Fairness Index (All 5 Policies)</h3>
+            <div id="mr-policies-host"><svg class="sd-svg" id="mr-svg-policies" viewBox="0 0 720 280" role="img" aria-label="Policy comparison of p99 TTFT latency versus Jains fairness index"><rect x="0" y="0" width="720" height="280" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="68" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Policy Tradeoff Frontier: p99 TTFT (ms) vs. Jain's Fairness Index &middot; Upper-Left = Fastest &amp; Fairest</text><line x1="68" y1="232.0" x2="686" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="235.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.65</text><line x1="68.0" y1="38" x2="68.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="68.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0 ms</text><line x1="68" y1="183.5" x2="686" y2="183.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="187.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.74</text><line x1="222.5" y1="38" x2="222.5" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="222.5" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">177 ms</text><line x1="68" y1="135.0" x2="686" y2="135.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="138.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.83</text><line x1="377.0" y1="38" x2="377.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="377.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">354 ms</text><line x1="68" y1="86.5" x2="686" y2="86.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="90.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">0.93</text><line x1="531.5" y1="38" x2="531.5" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="531.5" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">531 ms</text><line x1="68" y1="38.0" x2="686" y2="38.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="60" y="41.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">1.02</text><line x1="686.0" y1="38" x2="686.0" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="686.0" y="248" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">708 ms</text><line x1="504.7" y1="38" x2="504.7" y2="232" stroke="var(--hold)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="510.7" y="52" text-anchor="start" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">TTFT SLO: 500 ms</text><line x1="68" y1="38" x2="68" y2="232" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="68" y1="232" x2="686" y2="232" stroke="var(--line-strong)" stroke-width="1.5"/><circle cx="309.5" cy="48.5" r="13" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="309.5" cy="48.5" r="8.0" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><text x="319.5" y="52.0" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">DRF-Fair Affinity</text><circle cx="321.6" cy="51.6" r="6.0" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="331.6" y="69.6" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">SLO-Hedged</text><circle cx="322.3" cy="52.3" r="6.0" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="332.3" y="52.0" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Prefix-Affinity</text><circle cx="417.0" cy="56.8" r="6.0" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="427.0" y="74.8" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Nearest-Geo</text><circle cx="619.8" cy="55.7" r="6.0" fill="var(--mark-1)" stroke="var(--paper)" stroke-width="1.5"/><text x="609.8" y="52.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Round-Robin</text><text x="377.0" y="270" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Global p99 TTFT (ms) — Lower is Faster</text><text x="16" y="135.0" text-anchor="middle" transform="rotate(-90 16 135.0)" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Jain's Fairness Index (0..1)</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Reference Multi-Region Routing Benchmark Matrix</h2>
+        <p class="sd-lead">Verified baseline profiles across steady global load, US-East 60% GPU brownout, EU GDPR sovereignty lock, and whale tenant bursts.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th>Scenario</th>
+                <th>TTFT (p50 / p95 / p99)</th>
+                <th>Cache Hit</th>
+                <th>Jain's Index</th>
+                <th>EU GDPR</th>
+                <th>429 Shed</th>
+                <th>$/1M Tok</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>DRF Tenant-Fair Prefix Affinity</strong></td><td>Steady Global Traffic</td><td>154.7 / 215.0 / <strong>276.5 ms</strong></td><td>51.4%</td><td>0.9999</td><td>100.0%</td><td>0.00%</td><td>$1.470</td><td><code>PASS</code></td></tr><tr><td><strong>Prefix-Cache Consistent-Hash Affinity</strong></td><td>Steady Global Traffic</td><td>137.9 / 208.6 / <strong>278.4 ms</strong></td><td>59.5%</td><td>0.9929</td><td>100.0%</td><td>0.00%</td><td>$1.359</td><td><code>PASS</code></td></tr><tr><td><strong>Global Active-Active Round Robin</strong></td><td>Steady Global Traffic</td><td>335.6 / 490.2 / <strong>629.5 ms</strong></td><td>5.5%</td><td>0.9863</td><td>22.4%</td><td>0.00%</td><td>$1.947</td><td><code>PASS</code></td></tr><tr><td><strong>DRF Tenant-Fair Prefix Affinity</strong></td><td>US-East GPU Brownout (60% Loss)</td><td>326.4 / 630.9 / <strong>968.0 ms</strong></td><td>45.0%</td><td>0.9999</td><td>100.0%</td><td>0.00%</td><td>$1.548</td><td><code>WARN_SLO</code></td></tr><tr><td><strong>Nearest-Geo DNS</strong></td><td>US-East GPU Brownout (60% Loss)</td><td>315.6 / 704.0 / <strong>1098.4 ms</strong></td><td>29.3%</td><td>0.9802</td><td>100.0%</td><td>11.63%</td><td>$1.619</td><td><code>FAIL_SHEDDING</code></td></tr><tr><td><strong>DRF Tenant-Fair Prefix Affinity</strong></td><td>EU GDPR Sovereignty Lock + Surge</td><td>203.8 / 344.5 / <strong>498.3 ms</strong></td><td>50.8%</td><td>0.9999</td><td>100.0%</td><td>0.00%</td><td>$1.488</td><td><code>PASS</code></td></tr><tr><td><strong>Global Active-Active Round Robin</strong></td><td>EU GDPR Sovereignty Lock + Surge</td><td>352.5 / 529.3 / <strong>690.2 ms</strong></td><td>5.0%</td><td>0.9845</td><td>22.4%</td><td>0.00%</td><td>$1.951</td><td><code>FAIL_GDPR</code></td></tr><tr><td><strong>DRF Tenant-Fair Prefix Affinity</strong></td><td>Whale Tenant 2.2x Burst</td><td>174.4 / 258.7 / <strong>346.1 ms</strong></td><td>49.8%</td><td>0.9991</td><td>100.0%</td><td>0.00%</td><td>$1.484</td><td><code>PASS</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <p class="sd-lead">Canonical timestamp-free SHA-256 signature verifying 8/8 deterministic multi-region routing invariants: <code>a58072015deabb3f0f2ce23b39a073fd9fe49be32295fbd5f261576bf7eff8ab</code></p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invariant</th>
+                <th>Status</th>
+                <th>Verified Observation</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><code>INV-01</code></td><td><code>all_five_policies_and_four_scenarios_valid</code></td><td><strong>PASS</strong></td><td>20/20 policy x scenario runs produced valid latency, fairness, GDPR, cost, and 5-region telemetry</td></tr><tr><td><code>INV-02</code></td><td><code>percentile_ordering_p99_ge_p95_ge_p50</code></td><td><strong>PASS</strong></td><td>All 20 runs satisfy p99 &gt;= p95 &gt;= p50 (default DRF: p50=154.7ms &lt;= p95=215.0ms &lt;= p99=276.5ms)</td></tr><tr><td><code>INV-03</code></td><td><code>prefix_affinity_beats_round_robin_on_cache_and_ttft</code></td><td><strong>PASS</strong></td><td>At 70% shared prefix: Prefix-Affinity hit=59.5% (p95=208.6ms, $1.359/1M) vs Round-Robin hit=5.5% (p95=490.2ms, $1.947/1M)</td></tr><tr><td><code>INV-04</code></td><td><code>drf_beats_unguarded_on_jains_fairness_under_whale_burst</code></td><td><strong>PASS</strong></td><td>Whale burst Jain&#x27;s index: DRF=0.9991 &gt; Prefix-Affinity=0.8724 &gt; Nearest-Geo=0.7252</td></tr><tr><td><code>INV-05</code></td><td><code>eu_sovereignty_lock_blocks_gdpr_violations_for_sovereign_policies</code></td><td><strong>PASS</strong></td><td>EU Lock: DRF &amp; Prefix-Affinity=100.0% (0 violations) vs Round-Robin=22.4% (324 RPS violations, FAIL_GDPR)</td></tr><tr><td><code>INV-06</code></td><td><code>us_east_brownout_failover_cuts_shedding_without_eu_violations</code></td><td><strong>PASS</strong></td><td>US-East brownout shed rate: DRF=0.00%, SLO-Hedged=0.00% &lt; Nearest-Geo=11.63% (EU violations=0)</td></tr><tr><td><code>INV-07</code></td><td><code>hedged_routing_reduces_p99_tail_at_compute_cost_tradeoff</code></td><td><strong>PASS</strong></td><td>1400 RPS p99 TTFT: SLO-Hedged=376.9ms &lt; Nearest-Geo=504.6ms &amp; Round-Robin=738.6ms; cost $1.653 &gt; Prefix-Affinity $1.404/1M</td></tr><tr><td><code>INV-08</code></td><td><code>higher_shared_prefix_ratio_monotonically_improves_savings_and_cost</code></td><td><strong>PASS</strong></td><td>Prefix ratio 0%-&gt;45%-&gt;90%: hit 0.0% -&gt; 37.9% -&gt; 77.0%; cost $1.860 -&gt; $1.540 -&gt; $1.213/1M</td></tr></tbody>
+          </table>
+        </div>
+        <pre class="mr-pre">PYTHONPATH=src python3 -m ai_jobs.multiregion_lab --write
+PYTHONPATH=src python3 -m ai_jobs.multiregion_lab --verify</pre>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const PAYLOAD = {"policies": {"nearest_geo": {"id": "nearest_geo", "name": "Nearest-Geo DNS", "short_label": "Nearest-Geo", "prefix_locality_factor": 0.52, "respects_eu_sovereignty": true, "fairness_protection": 0.1, "hedging_overhead": 0.0, "tail_dampening": 1.0, "failover_spill_efficiency": 0.15, "description": "Pins users to the closest region with minimal overflow spillover and FIFO queues."}, "round_robin_active": {"id": "round_robin_active", "name": "Global Active-Active Round Robin", "short_label": "Round-Robin", "prefix_locality_factor": 0.18, "respects_eu_sovereignty": false, "fairness_protection": 0.2, "hedging_overhead": 0.0, "tail_dampening": 0.96, "failover_spill_efficiency": 0.85, "description": "Spreads global requests across all 5 GPU regions by capacity, breaking prefix locality and EU residency."}, "prefix_cache_affinity": {"id": "prefix_cache_affinity", "name": "Prefix-Cache Consistent-Hash Affinity", "short_label": "Prefix-Affinity", "prefix_locality_factor": 0.94, "respects_eu_sovereignty": true, "fairness_protection": 0.35, "hedging_overhead": 0.0, "tail_dampening": 0.9, "failover_spill_efficiency": 0.82, "description": "Hashes prompt prefixes to warm regional KV-cache pools with headroom-aware failover and EU fencing."}, "latency_slo_hedged": {"id": "latency_slo_hedged", "name": "Latency-SLO Hedged Routing", "short_label": "SLO-Hedged", "prefix_locality_factor": 0.72, "respects_eu_sovereignty": true, "fairness_protection": 0.45, "hedging_overhead": 0.08, "tail_dampening": 0.52, "failover_spill_efficiency": 0.92, "description": "Dispatches speculative backup requests for slow tails to compress p99 TTFT at an 8% compute premium."}, "drf_tenant_fair_affinity": {"id": "drf_tenant_fair_affinity", "name": "DRF Tenant-Fair Prefix Affinity", "short_label": "DRF-Fair Affinity", "prefix_locality_factor": 0.88, "respects_eu_sovereignty": true, "fairness_protection": 0.94, "hedging_overhead": 0.03, "tail_dampening": 0.82, "failover_spill_efficiency": 0.88, "description": "Combines Dominant Resource Fairness tenant isolation with prefix-cache affinity, EU fencing, and brownout spillover."}}, "regions": {"us_east_va": {"id": "us_east_va", "name": "US-East (Virginia)", "short_label": "US-East", "is_eu": false, "capacity_rps": 480.0, "demand_share": 0.32, "gpu_cost_per_hr": 3.2, "kv_cache_gb": 2560, "description": "Primary North America hub with largest H100/B200 pool and highest baseline demand."}, "us_west_or": {"id": "us_west_or", "name": "US-West (Oregon)", "short_label": "US-West", "is_eu": false, "capacity_rps": 340.0, "demand_share": 0.2, "gpu_cost_per_hr": 3.1, "kv_cache_gb": 1920, "description": "Hydro-powered US failover peer with low fiber RTT to US-East and Trans-Pacific routes."}, "eu_central_fra": {"id": "eu_central_fra", "name": "EU-Central (Frankfurt)", "short_label": "EU-Central", "is_eu": true, "capacity_rps": 380.0, "demand_share": 0.24, "gpu_cost_per_hr": 3.55, "kv_cache_gb": 2048, "description": "GDPR-fenced European GPU region anchoring regulated EU prompt and KV-cache residency."}, "ap_northeast_tyo": {"id": "ap_northeast_tyo", "name": "AP-Northeast (Tokyo)", "short_label": "AP-Tokyo", "is_eu": false, "capacity_rps": 280.0, "demand_share": 0.14, "gpu_cost_per_hr": 3.45, "kv_cache_gb": 1536, "description": "East Asia GPU cluster serving low-latency Pacific traffic and US-West overflow."}, "ap_south_mum": {"id": "ap_south_mum", "name": "AP-South (Mumbai)", "short_label": "AP-Mumbai", "is_eu": false, "capacity_rps": 220.0, "demand_share": 0.1, "gpu_cost_per_hr": 2.85, "kv_cache_gb": 1280, "description": "Cost-efficient South Asia cluster with strong connectivity to Europe and East Asia."}}, "scenarios": {"steady_global": {"id": "steady_global", "name": "Steady Global Traffic", "short_label": "Steady Global", "capacity_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "demand_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "eu_sovereignty_enforced": false, "whale_burst_mult": 1.0, "description": "Nominal 5-region GPU availability with balanced diurnal demand across Americas, Europe, and APAC."}, "us_east_brownout": {"id": "us_east_brownout", "name": "US-East GPU Brownout (60% Loss)", "short_label": "US-East Brownout", "capacity_mults": {"us_east_va": 0.4, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "demand_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "eu_sovereignty_enforced": true, "whale_burst_mult": 1.0, "description": "US-East loses 60% of GPU capacity while EU GDPR residency remains locked; tests clean brownout failover."}, "eu_sovereignty_lock": {"id": "eu_sovereignty_lock", "name": "EU GDPR Sovereignty Lock + Surge", "short_label": "EU Sovereignty Lock", "capacity_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "demand_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.45, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "eu_sovereignty_enforced": true, "whale_burst_mult": 1.0, "description": "Strict GDPR data-residency fencing during a 1.45x European traffic surge; zero EU prompts may exit Frankfurt."}, "whale_tenant_burst": {"id": "whale_tenant_burst", "name": "Whale Tenant 2.2x Burst", "short_label": "Whale Burst", "capacity_mults": {"us_east_va": 1.0, "us_west_or": 1.0, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "demand_mults": {"us_east_va": 1.25, "us_west_or": 1.15, "eu_central_fra": 1.0, "ap_northeast_tyo": 1.0, "ap_south_mum": 1.0}, "eu_sovereignty_enforced": false, "whale_burst_mult": 2.2, "description": "Single enterprise tenant launches a batch backfill burst, threatening to starve standard tenants without DRF."}}, "rtt_ms": {"us_east_va": {"us_east_va": 14.0, "us_west_or": 68.0, "eu_central_fra": 92.0, "ap_northeast_tyo": 168.0, "ap_south_mum": 212.0}, "us_west_or": {"us_east_va": 68.0, "us_west_or": 14.0, "eu_central_fra": 144.0, "ap_northeast_tyo": 108.0, "ap_south_mum": 236.0}, "eu_central_fra": {"us_east_va": 92.0, "us_west_or": 144.0, "eu_central_fra": 14.0, "ap_northeast_tyo": 224.0, "ap_south_mum": 128.0}, "ap_northeast_tyo": {"us_east_va": 168.0, "us_west_or": 108.0, "eu_central_fra": 224.0, "ap_northeast_tyo": 14.0, "ap_south_mum": 134.0}, "ap_south_mum": {"us_east_va": 212.0, "us_west_or": 236.0, "eu_central_fra": 128.0, "ap_northeast_tyo": 134.0, "ap_south_mum": 14.0}}, "policy_order": ["nearest_geo", "round_robin_active", "prefix_cache_affinity", "latency_slo_hedged", "drf_tenant_fair_affinity"], "region_order": ["us_east_va", "us_west_or", "eu_central_fra", "ap_northeast_tyo", "ap_south_mum"], "scenario_order": ["steady_global", "us_east_brownout", "eu_sovereignty_lock", "whale_tenant_burst"], "default_config": {"policy_id": "drf_tenant_fair_affinity", "scenario_id": "steady_global", "total_rps": 1200, "shared_prefix_ratio": 0.65, "whale_traffic_share": 0.25, "ttft_slo_ms": 500, "failover_headroom_pct": 25}};
+      const POLICY_CATALOG = PAYLOAD.policies;
+      const REGION_CATALOG = PAYLOAD.regions;
+      const SCENARIO_CATALOG = PAYLOAD.scenarios;
+      const RTT_MS = PAYLOAD.rtt_ms;
+      const POLICY_ORDER = PAYLOAD.policy_order;
+      const REGION_ORDER = PAYLOAD.region_order;
+      const DEFAULT_CONFIG = PAYLOAD.default_config;
+
+      let liveMode = false;
+
+      function round2(v) {
+        return Math.round(Number(v) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round(Number(v) * 10000) / 10000;
+      }
+
+      function evaluatePolicyStatic(policy, scenario, totalRps, sharedPrefixRatio, whaleTrafficShare, ttftSloMs, failoverHeadroomPct) {
+        const rawDemand = {};
+        let effectiveTotalRps = 0.0;
+        REGION_ORDER.forEach((rid) => {
+          const d = totalRps * REGION_CATALOG[rid].demand_share * scenario.demand_mults[rid];
+          rawDemand[rid] = d;
+          effectiveTotalRps += d;
+        });
+
+        const prelimHit = Math.min(0.95, sharedPrefixRatio * policy.prefix_locality_factor * 0.95);
+        const capGain = 1.0 + 0.45 * prelimHit;
+        const hedgeDiv = 1.0 + policy.hedging_overhead;
+
+        const effCap = {};
+        const softCap = {};
+        const softMult = Math.max(0.50, Math.min(0.90, 1.0 - failoverHeadroomPct / 100.0));
+        let totalEffCap = 0.0;
+        REGION_ORDER.forEach((rid) => {
+          effCap[rid] = REGION_CATALOG[rid].capacity_rps * scenario.capacity_mults[rid] * capGain / hedgeDiv;
+          softCap[rid] = effCap[rid] * softMult;
+          totalEffCap += effCap[rid];
+        });
+
+        const flow = {};
+        REGION_ORDER.forEach((src) => {
+          flow[src] = {};
+          REGION_ORDER.forEach((dst) => { flow[src][dst] = 0.0; });
+        });
+
+        const euLocked = Boolean(scenario.eu_sovereignty_enforced);
+        const respectsEu = Boolean(policy.respects_eu_sovereignty);
+
+        if (policy.id === "round_robin_active") {
+          const denom = Math.max(1e-6, totalEffCap);
+          REGION_ORDER.forEach((src) => {
+            const dem = rawDemand[src];
+            REGION_ORDER.forEach((dst) => {
+              flow[src][dst] = dem * (effCap[dst] / denom);
+            });
+          });
+        } else {
+          const regionLoad = {};
+          const overflow = {};
+          REGION_ORDER.forEach((rid) => { regionLoad[rid] = 0.0; overflow[rid] = 0.0; });
+
+          REGION_ORDER.forEach((src) => {
+            const dem = rawDemand[src];
+            const isEuSrc = Boolean(REGION_CATALOG[src].is_eu);
+            if (isEuSrc && euLocked && respectsEu) {
+              flow[src][src] = dem;
+              regionLoad[src] += dem;
+              overflow[src] = 0.0;
+            } else {
+              const localLimit = policy.id === "nearest_geo" ? effCap[src] : softCap[src];
+              const placed = Math.min(dem, localLimit);
+              flow[src][src] = placed;
+              regionLoad[src] += placed;
+              overflow[src] = Math.max(0.0, dem - placed);
+            }
+          });
+
+          const spillEff = Number(policy.failover_spill_efficiency);
+          REGION_ORDER.forEach((src) => {
+            const remTotal = overflow[src];
+            if (remTotal <= 0.0) return;
+            let spillable = remTotal * spillEff;
+            const unspillable = remTotal - spillable;
+
+            const peers = REGION_ORDER.filter((d) => d !== src).sort((a, b) => RTT_MS[src][a] - RTT_MS[src][b]);
+            for (let i = 0; i < peers.length; i++) {
+              const dst = peers[i];
+              if (spillable <= 0.0) break;
+              if (euLocked && respectsEu && REGION_CATALOG[dst].is_eu && !REGION_CATALOG[src].is_eu) {
+                continue;
+              }
+              const avail = Math.max(0.0, effCap[dst] - regionLoad[dst]);
+              if (avail <= 0.0) continue;
+              const moved = Math.min(spillable, avail);
+              flow[src][dst] += moved;
+              regionLoad[dst] += moved;
+              spillable -= moved;
+            }
+
+            const leftover = spillable + unspillable;
+            if (leftover > 0.0) {
+              flow[src][src] += leftover;
+              regionLoad[src] += leftover;
+            }
+          });
+        }
+
+        const routedIn = {};
+        const servedRps = {};
+        const shedRps = {};
+        const rawUtil = {};
+        const qMs = {};
+        let totalServedRps = 0.0;
+        let totalShedRps = 0.0;
+        let sumSatFrac = 0.0;
+
+        REGION_ORDER.forEach((dst) => {
+          let rin = 0.0;
+          REGION_ORDER.forEach((src) => { rin += flow[src][dst]; });
+          routedIn[dst] = rin;
+          const cap = Math.max(1e-6, effCap[dst]);
+          const uRaw = rin / cap;
+          rawUtil[dst] = uRaw;
+          servedRps[dst] = Math.min(rin, cap);
+          shedRps[dst] = Math.max(0.0, rin - cap);
+          totalServedRps += servedRps[dst];
+          totalShedRps += shedRps[dst];
+          sumSatFrac += Math.min(1.0, uRaw);
+          const uQ = Math.min(0.96, uRaw);
+          qMs[dst] = 28.0 * (uQ / (1.0 - uQ));
+        });
+
+        const shed429RatePct = (totalShedRps / Math.max(1e-6, effectiveTotalRps)) * 100.0;
+
+        let localRps = 0.0;
+        let weightedRtt = 0.0;
+        REGION_ORDER.forEach((s) => {
+          localRps += flow[s][s];
+          REGION_ORDER.forEach((d) => { weightedRtt += flow[s][d] * RTT_MS[s][d]; });
+        });
+        const localFrac = localRps / Math.max(1e-6, effectiveTotalRps);
+        const crossFrac = Math.max(0.0, 1.0 - localFrac);
+        const avgRttMs = weightedRtt / Math.max(1e-6, effectiveTotalRps);
+
+        const euOriginRps = rawDemand["eu_central_fra"];
+        let euOutsideRps = 0.0;
+        REGION_ORDER.forEach((dst) => {
+          if (!REGION_CATALOG[dst].is_eu) euOutsideRps += flow["eu_central_fra"][dst];
+        });
+        const euGdprViolations = Math.round(euOutsideRps);
+        const euGdprCompliancePct = Math.max(0.0, Math.min(100.0, 100.0 * (1.0 - euOutsideRps / Math.max(1e-6, euOriginRps))));
+
+        const avgSatFrac = sumSatFrac / REGION_ORDER.length;
+        const evictionFactor = Math.max(0.72, 1.0 - 0.18 * avgSatFrac);
+        const cacheHitRate = Math.min(
+          0.95,
+          Math.max(0.0, sharedPrefixRatio * policy.prefix_locality_factor * (0.35 + 0.65 * localFrac) * evictionFactor)
+        );
+        const prefixCacheHitRatePct = cacheHitRate * 100.0;
+        const prefillComputeSavingsPct = cacheHitRate * 82.0;
+
+        const prefillMs = 195.0 * (1.0 - prefillComputeSavingsPct / 100.0);
+        let weightedQ = 0.0;
+        let maxQMs = 0.0;
+        REGION_ORDER.forEach((rid) => {
+          weightedQ += routedIn[rid] * qMs[rid];
+          if (qMs[rid] > maxQMs) maxQMs = qMs[rid];
+        });
+        const avgQMs = weightedQ / Math.max(1e-6, effectiveTotalRps);
+
+        const effWhale = Math.min(0.92, whaleTrafficShare * scenario.whale_burst_mult);
+        const holJitterMs = 140.0 * effWhale * (1.0 - policy.fairness_protection);
+
+        const rttP50 = avgRttMs;
+        const rttP95 = avgRttMs + crossFrac * 58.0 + 8.0;
+        const rttP99 = avgRttMs + crossFrac * 105.0 + 18.0;
+
+        const p50TtftMs = rttP50 + prefillMs + avgQMs * 0.65;
+        const p95TtftMs = Math.max(
+          p50TtftMs + 15.0,
+          rttP95 + prefillMs * 1.18 + (avgQMs * 1.35 + maxQMs * 0.25 + holJitterMs * 0.65) * policy.tail_dampening
+        );
+        const p99TtftMs = Math.max(
+          p95TtftMs + 20.0,
+          rttP99 + prefillMs * 1.32 + (avgQMs * 1.95 + maxQMs * 0.55 + holJitterMs * 1.30) * policy.tail_dampening
+        );
+
+        const globalUtil = Math.min(1.2, effectiveTotalRps / Math.max(1e-6, totalEffCap));
+        const contention = Math.min(1.0, 0.35 + 0.65 * globalUtil);
+        const unfairSkew = effWhale * contention * (1.0 - policy.fairness_protection);
+        const xWhale = 1.0 + 0.85 * unfairSkew;
+        const xStd = Math.max(0.12, 1.0 - 0.78 * unfairSkew);
+        const cohorts = [xWhale, xStd, xStd, xStd];
+        const sumX = cohorts.reduce((a, b) => a + b, 0.0);
+        const sumX2 = cohorts.reduce((a, b) => a + b * b, 0.0);
+        const jainsFairnessIndex = (sumX * sumX) / (cohorts.length * sumX2);
+
+        let weightedGpuHrNum = 0.0;
+        REGION_ORDER.forEach((rid) => {
+          weightedGpuHrNum += servedRps[rid] * REGION_CATALOG[rid].gpu_cost_per_hr;
+        });
+        const weightedGpuHr = weightedGpuHrNum / Math.max(1e-6, totalServedRps);
+        const gpuCostMult = weightedGpuHr / 3.25;
+        const computeMult = 1.0 - 0.55 * (prefillComputeSavingsPct / 100.0);
+        const costPer1mTokensUsd = 1.85 * gpuCostMult * computeMult * (1.0 + policy.hedging_overhead) + 0.18 * crossFrac;
+
+        const regionMetrics = REGION_ORDER.map((rid) => {
+          const reg = REGION_CATALOG[rid];
+          const rLocalFrac = routedIn[rid] > 0.0 ? flow[rid][rid] / Math.max(1e-6, routedIn[rid]) : 1.0;
+          const rHitPct = Math.min(
+            95.0,
+            sharedPrefixRatio * policy.prefix_locality_factor * (0.35 + 0.65 * rLocalFrac) *
+            Math.max(0.72, 1.0 - 0.18 * Math.min(1.0, rawUtil[rid])) * 100.0
+          );
+          let failoverOut = 0.0;
+          let failoverIn = 0.0;
+          REGION_ORDER.forEach((other) => {
+            if (other !== rid) {
+              failoverOut += flow[rid][other];
+              failoverIn += flow[other][rid];
+            }
+          });
+          return {
+            region_id: rid,
+            region_name: reg.name,
+            region_short: reg.short_label,
+            is_eu: reg.is_eu,
+            origin_demand_rps: round2(rawDemand[rid]),
+            routed_in_rps: round2(routedIn[rid]),
+            served_rps: round2(servedRps[rid]),
+            shed_rps: round2(shedRps[rid]),
+            effective_capacity_rps: round2(effCap[rid]),
+            saturation_pct: round2(Math.min(100.0, rawUtil[rid] * 100.0)),
+            offered_load_pct: round2(rawUtil[rid] * 100.0),
+            prefix_hit_rate_pct: round2(rHitPct),
+            failover_out_rps: round2(failoverOut),
+            failover_in_rps: round2(failoverIn),
+            queue_delay_ms: round2(qMs[rid]),
+          };
+        });
+
+        let verdictCode = "PASS";
+        let verdictLabel = "PASS — SLO, Fairness & Sovereignty Met";
+        let passAll = true;
+        if (euGdprViolations > 0 && euLocked) {
+          verdictCode = "FAIL_GDPR";
+          verdictLabel = "FAIL — EU Data Sovereignty Violation";
+          passAll = false;
+        } else if (shed429RatePct > 5.0) {
+          verdictCode = "FAIL_SHEDDING";
+          verdictLabel = "FAIL — Regional Overload & 429 Shedding";
+          passAll = false;
+        } else if (jainsFairnessIndex < 0.85) {
+          verdictCode = "WARN_FAIRNESS";
+          verdictLabel = "WARN — Whale Tenant Starvation";
+          passAll = false;
+        } else if (p95TtftMs > ttftSloMs) {
+          verdictCode = "WARN_SLO";
+          verdictLabel = "WARN — p95 TTFT Exceeds SLO";
+          passAll = false;
+        }
+
+        const maxSatPct = Math.max(...regionMetrics.map((rm) => rm.saturation_pct));
+        const avgSatPct = regionMetrics.reduce((acc, rm) => acc + rm.saturation_pct, 0.0) / regionMetrics.length;
+
+        return {
+          policy_id: policy.id,
+          policy_name: policy.name,
+          policy_short: policy.short_label,
+          scenario_id: scenario.id,
+          scenario_name: scenario.name,
+          effective_total_rps: round2(effectiveTotalRps),
+          served_total_rps: round2(totalServedRps),
+          p50_ttft_ms: round2(p50TtftMs),
+          p95_ttft_ms: round2(p95TtftMs),
+          p99_ttft_ms: round2(p99TtftMs),
+          avg_rtt_ms: round2(avgRttMs),
+          prefill_ms: round2(prefillMs),
+          prefix_cache_hit_rate_pct: round2(prefixCacheHitRatePct),
+          prefill_compute_savings_pct: round2(prefillComputeSavingsPct),
+          jains_fairness_index: round4(jainsFairnessIndex),
+          whale_service_ratio: round2(xWhale),
+          standard_service_ratio: round2(xStd),
+          eu_gdpr_compliance_pct: round2(euGdprCompliancePct),
+          eu_gdpr_violations: euGdprViolations,
+          max_region_saturation_pct: round2(maxSatPct),
+          avg_region_saturation_pct: round2(avgSatPct),
+          shed_429_rate_pct: round2(shed429RatePct),
+          cross_region_traffic_pct: round2(crossFrac * 100.0),
+          cost_per_1m_tokens_usd: round4(costPer1mTokensUsd),
+          slo_met: p95TtftMs <= ttftSloMs,
+          verdict_code: verdictCode,
+          verdict_label: verdictLabel,
+          pass_all: passAll,
+          regions: regionMetrics,
+        };
+      }
+
+      function simulateMultiregionStatic(rawCfg) {
+        const cfg = Object.assign({}, DEFAULT_CONFIG, rawCfg || {});
+        const policy = POLICY_CATALOG[cfg.policy_id] || POLICY_CATALOG[DEFAULT_CONFIG.policy_id];
+        const scenario = SCENARIO_CATALOG[cfg.scenario_id] || SCENARIO_CATALOG[DEFAULT_CONFIG.scenario_id];
+        const totalRps = Number(cfg.total_rps);
+        const sharedPrefixRatio = Number(cfg.shared_prefix_ratio);
+        const whaleTrafficShare = Number(cfg.whale_traffic_share);
+        const ttftSloMs = Number(cfg.ttft_slo_ms);
+        const failoverHeadroomPct = Number(cfg.failover_headroom_pct);
+
+        const primary = evaluatePolicyStatic(
+          policy, scenario, totalRps, sharedPrefixRatio, whaleTrafficShare, ttftSloMs, failoverHeadroomPct
+        );
+        const policyComparison = POLICY_ORDER.map((pid) => {
+          const row = evaluatePolicyStatic(
+            POLICY_CATALOG[pid], scenario, totalRps, sharedPrefixRatio, whaleTrafficShare, ttftSloMs, failoverHeadroomPct
+          );
+          delete row.regions;
+          return row;
+        });
+
+        return {
+          config: cfg,
+          policy: policy,
+          scenario: scenario,
+          latency: {
+            p50_ttft_ms: primary.p50_ttft_ms,
+            p95_ttft_ms: primary.p95_ttft_ms,
+            p99_ttft_ms: primary.p99_ttft_ms,
+            avg_rtt_ms: primary.avg_rtt_ms,
+            prefill_ms: primary.prefill_ms,
+            ttft_slo_ms: ttftSloMs,
+            slo_met: primary.slo_met,
+          },
+          cache: {
+            prefix_cache_hit_rate_pct: primary.prefix_cache_hit_rate_pct,
+            prefill_compute_savings_pct: primary.prefill_compute_savings_pct,
+            cross_region_traffic_pct: primary.cross_region_traffic_pct,
+          },
+          fairness: {
+            jains_fairness_index: primary.jains_fairness_index,
+            whale_service_ratio: primary.whale_service_ratio,
+            standard_service_ratio: primary.standard_service_ratio,
+          },
+          sovereignty: {
+            eu_gdpr_compliance_pct: primary.eu_gdpr_compliance_pct,
+            eu_gdpr_violations: primary.eu_gdpr_violations,
+            eu_sovereignty_enforced: Boolean(scenario.eu_sovereignty_enforced),
+          },
+          capacity_cost: {
+            effective_total_rps: primary.effective_total_rps,
+            served_total_rps: primary.served_total_rps,
+            max_region_saturation_pct: primary.max_region_saturation_pct,
+            avg_region_saturation_pct: primary.avg_region_saturation_pct,
+            shed_429_rate_pct: primary.shed_429_rate_pct,
+            cost_per_1m_tokens_usd: primary.cost_per_1m_tokens_usd,
+          },
+          verdict: {
+            code: primary.verdict_code,
+            label: primary.verdict_label,
+            pass_all: primary.pass_all,
+          },
+          regions: primary.regions,
+          policy_comparison: policyComparison,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderRegionsSvg(sim) {
+        const w = 720, h = 290;
+        const padL = 118, padR = 128, padT = 42, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const regions = sim.regions;
+        const rowH = plotH / Math.max(1, regions.length);
+        const barH = Math.min(13.0, rowH * 0.30);
+
+        const out = [
+          `<svg class="sd-svg" id="mr-svg-regions" viewBox="0 0 ${w} ${h}" role="img" aria-label="Regional GPU saturation, prefix-cache hit rate, and failover flow across 5 regions">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`,
+          `<text x="${padL}" y="22" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">5-Region GPU Saturation (Top Bar) &amp; Prefix-Cache Hit Rate (Bottom Bar) · ${escHtml(sim.policy.short_label)} / ${escHtml(sim.scenario.short_label)}</text>`
+        ];
+
+        for (let step = 0; step < 5; step++) {
+          const pct = step * 25;
+          const xx = padL + (pct / 100.0) * plotW;
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${pct}%</text>`);
+        }
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        regions.forEach((reg, idx) => {
+          const yTop = padT + idx * rowH + 6.0;
+          const sat = Number(reg.saturation_pct);
+          const hit = Number(reg.prefix_hit_rate_pct);
+          const shed = Number(reg.shed_rps);
+          const fout = Number(reg.failover_out_rps);
+          const fin = Number(reg.failover_in_rps);
+          const satW = Math.max(2.0, (Math.min(100.0, sat) / 100.0) * plotW);
+          const hitW = Math.max(2.0, (Math.min(100.0, hit) / 100.0) * plotW);
+          const satFill = (sat >= 95.0 || shed > 0.0) ? "var(--hold)" : "var(--rust)";
+          const euTag = reg.is_eu ? " [EU]" : "";
+
+          out.push(`<text x="${padL - 10}" y="${(yTop + barH + 2).toFixed(1)}" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">${escHtml(reg.region_short)}${euTag}</text>`);
+          out.push(`<rect x="${padL}" y="${yTop.toFixed(1)}" width="${satW.toFixed(1)}" height="${barH.toFixed(1)}" rx="2.5" fill="${satFill}"/>`);
+          out.push(`<rect x="${padL}" y="${(yTop + barH + 3.0).toFixed(1)}" width="${hitW.toFixed(1)}" height="${barH.toFixed(1)}" rx="2.5" fill="var(--mark-2)"/>`);
+
+          let flowNote = "LOCAL";
+          let noteFill = "var(--muted)";
+          if (shed > 0.5) { flowNote = "SHED " + shed.toFixed(0) + " RPS"; noteFill = "var(--hold)"; }
+          else if (fout > 1.0) { flowNote = "OUT -" + fout.toFixed(0) + " RPS"; noteFill = "var(--rust)"; }
+          else if (fin > 1.0) { flowNote = "IN +" + fin.toFixed(0) + " RPS"; noteFill = "var(--mark-1)"; }
+
+          out.push(`<text x="${padL + plotW + 8}" y="${(yTop + barH - 1.5).toFixed(1)}" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="600">Sat ${sat.toFixed(0)}% · Hit ${hit.toFixed(0)}%</text>`);
+          out.push(`<text x="${padL + plotW + 8}" y="${(yTop + barH * 2 + 1.5).toFixed(1)}" fill="${noteFill}" font-family="var(--font-label)" font-size="9.5" font-weight="700">${escHtml(flowNote)}</text>`);
+        });
+
+        out.push(`<rect x="${padL}" y="${h - 14}" width="10" height="8" rx="2" fill="var(--rust)"/><text x="${padL + 14}" y="${h - 6.5}" fill="var(--muted)" font-family="var(--font-label)" font-size="10">GPU Saturation %</text>`);
+        out.push(`<rect x="${padL + 116}" y="${h - 14}" width="10" height="8" rx="2" fill="var(--mark-2)"/><text x="${padL + 130}" y="${h - 6.5}" fill="var(--muted)" font-family="var(--font-label)" font-size="10">Prefix-Cache Hit %</text>`);
+        out.push(`<rect x="${padL + 242}" y="${h - 14}" width="10" height="8" rx="2" fill="var(--hold)"/><text x="${padL + 256}" y="${h - 6.5}" fill="var(--muted)" font-family="var(--font-label)" font-size="10">Saturated / 429 Shed</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function renderPoliciesSvg(sim) {
+        const w = 720, h = 280;
+        const padL = 68, padR = 34, padT = 38, padB = 48;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const rows = sim.policy_comparison;
+        const activePid = sim.policy.id;
+        const sloMs = Number(sim.latency.ttft_slo_ms);
+
+        const maxP99 = Math.max(sloMs * 1.15, 450.0, ...rows.map((r) => Number(r.p99_ttft_ms) * 1.12));
+        const minJ = Math.min(0.65, ...rows.map((r) => Math.max(0.45, Number(r.jains_fairness_index) - 0.05)));
+        const maxJ = 1.02;
+        const sx = (p99) => padL + (p99 / maxP99) * plotW;
+        const sy = (j) => padT + plotH - ((j - minJ) / Math.max(1e-6, maxJ - minJ)) * plotH;
+
+        const out = [
+          `<svg class="sd-svg" id="mr-svg-policies" viewBox="0 0 ${w} ${h}" role="img" aria-label="Policy comparison of p99 TTFT latency versus Jains fairness index">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`,
+          `<text x="${padL}" y="21" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="600">Policy Tradeoff Frontier: p99 TTFT (ms) vs. Jain's Fairness Index · Upper-Left = Fastest &amp; Fairest</text>`
+        ];
+
+        for (let step = 0; step < 5; step++) {
+          const frac = step / 4.0;
+          const yv = minJ + (maxJ - minJ) * frac;
+          const yy = sy(yv);
+          out.push(`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${w - padR}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${yv.toFixed(2)}</text>`);
+          const xv = maxP99 * frac;
+          const xx = sx(xv);
+          out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">${xv.toFixed(0)} ms</text>`);
+        }
+
+        const sloX = sx(sloMs);
+        if (sloX > padL && sloX < w - padR) {
+          out.push(`<line x1="${sloX.toFixed(1)}" y1="${padT}" x2="${sloX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--hold)" stroke-width="1.8" stroke-dasharray="5 4"/>`);
+          const sloAnchor = sloX > w - padR - 110 ? "end" : "start";
+          const sloDx = sloAnchor === "end" ? -6 : 6;
+          out.push(`<text x="${(sloX + sloDx).toFixed(1)}" y="${padT + 14}" text-anchor="${sloAnchor}" fill="var(--hold)" font-family="var(--font-label)" font-size="10.5" font-weight="700">TTFT SLO: ${sloMs.toFixed(0)} ms</text>`);
+        }
+
+        out.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        const ordered = rows.slice().sort((a, b) => Number(a.p99_ttft_ms) - Number(b.p99_ttft_ms));
+        ordered.forEach((r, idx) => {
+          const cx = sx(Number(r.p99_ttft_ms));
+          const cy = sy(Number(r.jains_fairness_index));
+          const isActive = r.policy_id === activePid;
+          const isFail = String(r.verdict_code).startsWith("FAIL");
+          const fill = isFail ? "var(--hold)" : (isActive ? "var(--rust)" : "var(--mark-1)");
+          const radius = isActive ? 8.0 : 6.0;
+          if (isActive) {
+            out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="13" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="3 2"/>`);
+          }
+          out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${radius}" fill="${fill}" stroke="var(--paper)" stroke-width="1.5"/>`);
+          const rawLy = idx % 2 === 0 ? cy - 12 : cy + 18;
+          const ly = Math.max(padT + 14, Math.min(padT + plotH - 6, rawLy));
+          const anchor = cx > w - padR - 115 ? "end" : "start";
+          const lx = anchor === "end" ? cx - 10 : cx + 10;
+          const suffix = isFail ? " (" + r.verdict_code + ")" : "";
+          out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="${isActive ? "700" : "500"}">${escHtml(r.policy_short)}${escHtml(suffix)}</text>`);
+        });
+
+        out.push(`<text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Global p99 TTFT (ms) — Lower is Faster</text>`);
+        out.push(`<text x="16" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(padT + plotH / 2).toFixed(1)})" fill="var(--muted)" font-family="var(--font-label)" font-size="11" font-weight="600">Jain's Fairness Index (0..1)</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function readConfig() {
+        return {
+          policy_id: document.getElementById("mr-policy").value,
+          scenario_id: document.getElementById("mr-scenario").value,
+          total_rps: Number(document.getElementById("mr-rps").value),
+          shared_prefix_ratio: Number(document.getElementById("mr-prefix").value),
+          whale_traffic_share: Number(document.getElementById("mr-whale").value),
+          ttft_slo_ms: Number(document.getElementById("mr-slo").value),
+          failover_headroom_pct: Number(document.getElementById("mr-headroom").value),
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("mr-rps-val").textContent = cfg.total_rps.toLocaleString() + " RPS";
+        document.getElementById("mr-prefix-val").textContent = Math.round(cfg.shared_prefix_ratio * 100) + "%";
+        document.getElementById("mr-whale-val").textContent = Math.round(cfg.whale_traffic_share * 100) + "%";
+        document.getElementById("mr-slo-val").textContent = cfg.ttft_slo_ms + " ms";
+        document.getElementById("mr-headroom-val").textContent = cfg.failover_headroom_pct + "%";
+      }
+
+      function applyResult(res) {
+        const lat = res.latency;
+        const cache = res.cache;
+        const fair = res.fairness;
+        const sov = res.sovereignty;
+        const cap = res.capacity_cost;
+        const verd = res.verdict;
+
+        const banner = document.getElementById("mr-banner");
+        banner.className = verd.pass_all ? "mr-banner mr-banner--ok" : "mr-banner mr-banner--warn";
+        banner.innerHTML =
+          `<strong>${escHtml(verd.label)}</strong> — ` +
+          `${escHtml(res.policy.name)} under ${escHtml(res.scenario.name)}: ` +
+          `p95 TTFT ${Number(lat.p95_ttft_ms).toFixed(1)} ms (SLO ${Number(lat.ttft_slo_ms).toFixed(0)} ms), ` +
+          `Jain's ${Number(fair.jains_fairness_index).toFixed(4)}, EU GDPR ${Number(sov.eu_gdpr_compliance_pct).toFixed(1)}%.`;
+
+        document.getElementById("mr-m-ttft").textContent = Number(lat.p95_ttft_ms).toFixed(1) + " ms";
+        document.getElementById("mr-m-ttft-sub").textContent =
+          `p50 ${Number(lat.p50_ttft_ms).toFixed(1)} · p99 ${Number(lat.p99_ttft_ms).toFixed(1)} ms (RTT ${Number(lat.avg_rtt_ms).toFixed(1)} ms)`;
+        document.getElementById("mr-m-cache").textContent = Number(cache.prefix_cache_hit_rate_pct).toFixed(1) + "%";
+        document.getElementById("mr-m-cache-sub").textContent =
+          `Prefill saved ${Number(cache.prefill_compute_savings_pct).toFixed(1)}% · X-region ${Number(cache.cross_region_traffic_pct).toFixed(1)}%`;
+        document.getElementById("mr-m-jain").textContent = Number(fair.jains_fairness_index).toFixed(4);
+        document.getElementById("mr-m-jain-sub").textContent =
+          `Whale ${Number(fair.whale_service_ratio).toFixed(2)}x vs Std ${Number(fair.standard_service_ratio).toFixed(2)}x`;
+        document.getElementById("mr-m-gdpr").textContent = Number(sov.eu_gdpr_compliance_pct).toFixed(1) + "%";
+        document.getElementById("mr-m-gdpr-sub").textContent = `${sov.eu_gdpr_violations} RPS violations`;
+        document.getElementById("mr-m-shed").textContent = Number(cap.shed_429_rate_pct).toFixed(2) + "%";
+        document.getElementById("mr-m-shed-sub").textContent =
+          `Peak GPU sat ${Number(cap.max_region_saturation_pct).toFixed(1)}% · Served ${Number(cap.served_total_rps).toFixed(0)} RPS`;
+        document.getElementById("mr-m-cost").textContent = "$" + Number(cap.cost_per_1m_tokens_usd).toFixed(3);
+        document.getElementById("mr-m-cost-sub").textContent = `Prefill ${Number(lat.prefill_ms).toFixed(1)} ms avg`;
+
+        document.getElementById("mr-regions-host").innerHTML = renderRegionsSvg(res);
+        document.getElementById("mr-policies-host").innerHTML = renderPoliciesSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/multiregion/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+            .then((data) => applyResult(data))
+            .catch(() => applyResult(simulateMultiregionStatic(cfg)));
+        } else {
+          applyResult(simulateMultiregionStatic(cfg));
+        }
+      }
+
+      ["mr-policy", "mr-scenario", "mr-rps", "mr-prefix", "mr-whale", "mr-slo", "mr-headroom"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll(".mr-presets .mr-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mr-presets .mr-btn").forEach((b) => b.classList.remove("mr-btn--primary"));
+          btn.classList.add("mr-btn--primary");
+          document.getElementById("mr-policy").value = btn.dataset.policy;
+          document.getElementById("mr-scenario").value = btn.dataset.scenario;
+          document.getElementById("mr-rps").value = btn.dataset.rps;
+          document.getElementById("mr-prefix").value = btn.dataset.prefix;
+          document.getElementById("mr-whale").value = btn.dataset.whale;
+          runSimulation();
+        });
+      });
+
+      fetch("runtime-mode.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          const badge = document.getElementById("mr-mode-badge");
+          const note = document.getElementById("mr-mode-note");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+          if (note) {
+            note.textContent = liveMode
+              ? "Connected to local Python backend (POST /api/multiregion/simulate)."
+              : "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        })
+        .catch(() => {
+          liveMode = false;
+          const badge = document.getElementById("mr-mode-badge");
+          const note = document.getElementById("mr-mode-note");
+          if (badge) badge.textContent = "STATIC JS";
+          if (note) {
+            note.textContent = "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

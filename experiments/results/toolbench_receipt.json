@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "agentic-toolbench-passk-reliability-lab",
+  "architectures_total": 5,
+  "workflows_total": 5,
+  "fault_profiles_total": 4,
+  "presets_total": 6,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "arch_id": "idempotent_sandbox_verify",
+      "workflow_id": "refund_ledger_tx",
+      "fault_profile": "transient_429_503",
+      "idempotency_enforced": true,
+      "trials_k": 8,
+      "step_depth": 6,
+      "tool_error_rate": 0.08
+    },
+    "architecture": {
+      "id": "idempotent_sandbox_verify",
+      "name": "Idempotent Sandbox + Verifier",
+      "short_label": "Idemp. Sandbox",
+      "base_step_success": 0.976,
+      "schema_fuzz_resilience": 0.93,
+      "transient_retry_resilience": 0.86,
+      "injection_defense": 0.82,
+      "has_strict_schema_fsm": true,
+      "has_sandbox_verify": true,
+      "avg_retries_per_step": 0.85,
+      "verifier_base_precision": 0.95,
+      "cost_multiplier": 1.55,
+      "description": "Executes tool plans inside a shadow dry-run sandbox with strict schema FSM, mandatory idempotency keys, and post-condition verification before commit."
+    },
+    "workflow": {
+      "id": "refund_ledger_tx",
+      "name": "Payment Refund & Ledger Tx",
+      "short_label": "Refund Ledger",
+      "complexity_penalty": 0.01,
+      "mutation_side_effect_weight": 1.0,
+      "schema_complexity": 0.92,
+      "base_step_cost_usd": 0.014,
+      "description": "Multi-step payment refund, ledger debit/credit reconciliation, and receipt issuance where duplicate writes cause double-refunds."
+    },
+    "fault": {
+      "id": "transient_429_503",
+      "name": "Transient 429/503 & Timeouts",
+      "short_label": "429/503 Spikes",
+      "schema_drift_load": 0.03,
+      "transient_error_load": 0.2,
+      "injection_load": 0.0,
+      "retry_ambiguity_factor": 0.85,
+      "description": "Rate-limit 429s and post-write 503 timeouts where blind retries without idempotency keys trigger double execution."
+    },
+    "metrics": {
+      "p_step": 0.9249,
+      "compounding_reliability": 0.6259,
+      "pass_at_1": 0.6259,
+      "pass_at_k": 0.9996,
+      "pass_hat_k": 0.0235,
+      "pass_hat_8": 0.0235,
+      "reliability_gap_k": 0.9761,
+      "schema_fuzz_survival_pct": 93.24,
+      "duplicate_side_effect_risk_pct": 0.0,
+      "verifier_reward_precision": 0.9497,
+      "mean_cost_per_verified_task_usd": 0.2529
+    },
+    "verdict": {
+      "code": "WARN_LOW_PASS_HAT_K",
+      "label": "WARN \u2014 Low pass^8 Consistency",
+      "pass_all": false
+    },
+    "k_curve": [
+      {
+        "k": 1,
+        "pass_at_k": 0.6259,
+        "pass_hat_k": 0.6259,
+        "divergence_gap": 0.0
+      },
+      {
+        "k": 2,
+        "pass_at_k": 0.86,
+        "pass_hat_k": 0.3918,
+        "divergence_gap": 0.4682
+      },
+      {
+        "k": 3,
+        "pass_at_k": 0.9476,
+        "pass_hat_k": 0.2452,
+        "divergence_gap": 0.7024
+      },
+      {
+        "k": 4,
+        "pass_at_k": 0.9804,
+        "pass_hat_k": 0.1535,
+        "divergence_gap": 0.8269
+      },
+      {
+        "k": 5,
+        "pass_at_k": 0.9927,
+        "pass_hat_k": 0.0961,
+        "divergence_gap": 0.8966
+      },
+      {
+        "k": 6,
+        "pass_at_k": 0.9973,
+        "pass_hat_k": 0.0601,
+        "divergence_gap": 0.9372
+      },
+      {
+        "k": 7,
+        "pass_at_k": 0.999,
+        "pass_hat_k": 0.0376,
+        "divergence_gap": 0.9614
+      },
+      {
+        "k": 8,
+        "pass_at_k": 0.9996,
+        "pass_hat_k": 0.0236,
+        "divergence_gap": 0.976
+      },
+      {
+        "k": 9,
+        "pass_at_k": 0.9999,
+        "pass_hat_k": 0.0147,
+        "divergence_gap": 0.9852
+      },
+      {
+        "k": 10,
+        "pass_at_k": 0.9999,
+        "pass_hat_k": 0.0092,
+        "divergence_gap": 0.9907
+      },
+      {
+        "k": 11,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0058,
+        "divergence_gap": 0.9942
+      },
+      {
+        "k": 12,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0036,
+        "divergence_gap": 0.9964
+      },
+      {
+        "k": 13,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0023,
+        "divergence_gap": 0.9977
+      },
+      {
+        "k": 14,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0014,
+        "divergence_gap": 0.9986
+      },
+      {
+        "k": 15,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0009,
+        "divergence_gap": 0.9991
+      },
+      {
+        "k": 16,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.0006,
+        "divergence_gap": 0.9994
+      }
+    ],
+    "arch_comparison": [
+      {
+        "arch_id": "naive_zero_shot",
+        "arch_name": "Naive Zero-Shot Tool Calling",
+        "arch_short": "Naive Zero-Shot",
+        "workflow_id": "refund_ledger_tx",
+        "workflow_name": "Payment Refund & Ledger Tx",
+        "fault_profile": "transient_429_503",
+        "fault_name": "Transient 429/503 & Timeouts",
+        "p_step": 0.6195,
+        "compounding_reliability": 0.0565,
+        "pass_at_1": 0.0565,
+        "pass_at_k": 0.3723,
+        "pass_hat_k": 0.0,
+        "pass_hat_8": 0.0,
+        "reliability_gap_k": 0.3723,
+        "schema_fuzz_survival_pct": 40.24,
+        "duplicate_side_effect_risk_pct": 11.29,
+        "verifier_reward_precision": 0.5769,
+        "mean_cost_per_verified_task_usd": 1.8952,
+        "verdict": "FAIL_SIDE_EFFECT_RISK",
+        "verdict_label": "FAIL \u2014 Unbounded Duplicate Side-Effect Risk",
+        "pass_all": false
+      },
+      {
+        "arch_id": "retry_with_stderr",
+        "arch_name": "Retry-with-Stderr Reflection",
+        "arch_short": "Retry + Stderr",
+        "workflow_id": "refund_ledger_tx",
+        "workflow_name": "Payment Refund & Ledger Tx",
+        "fault_profile": "transient_429_503",
+        "fault_name": "Transient 429/503 & Timeouts",
+        "p_step": 0.8272,
+        "compounding_reliability": 0.3204,
+        "pass_at_1": 0.3204,
+        "pass_at_k": 0.9545,
+        "pass_hat_k": 0.0001,
+        "pass_hat_8": 0.0001,
+        "reliability_gap_k": 0.9544,
+        "schema_fuzz_survival_pct": 56.38,
+        "duplicate_side_effect_risk_pct": 48.39,
+        "verifier_reward_precision": 0.708,
+        "mean_cost_per_verified_task_usd": 1.4185,
+        "verdict": "FAIL_SIDE_EFFECT_RISK",
+        "verdict_label": "FAIL \u2014 Unbounded Duplicate Side-Effect Risk",
+        "pass_all": false
+      },
+      {
+        "arch_id": "strict_schema_fsm",
+        "arch_name": "Strict Schema Constrained FSM",
+        "arch_short": "Schema FSM",
+        "workflow_id": "refund_ledger_tx",
+        "workflow_name": "Payment Refund & Ledger Tx",
+        "fault_profile": "transient_429_503",
+        "fault_name": "Transient 429/503 & Timeouts",
+        "p_step": 0.8372,
+        "compounding_reliability": 0.3444,
+        "pass_at_1": 0.3444,
+        "pass_at_k": 0.9659,
+        "pass_hat_k": 0.0002,
+        "pass_hat_8": 0.0002,
+        "reliability_gap_k": 0.9657,
+        "schema_fuzz_survival_pct": 90.47,
+        "duplicate_side_effect_risk_pct": 0.0,
+        "verifier_reward_precision": 0.8396,
+        "mean_cost_per_verified_task_usd": 0.3579,
+        "verdict": "WARN_LOW_PASS_HAT_K",
+        "verdict_label": "WARN \u2014 Low pass^8 Consistency",
+        "pass_all": false
+      },
+      {
+        "arch_id": "idempotent_sandbox_verify",
+        "arch_name": "Idempotent Sandbox + Verifier",
+        "arch_short": "Idemp. Sandbox",
+        "workflow_id": "refund_ledger_tx",
+        "workflow_name": "Payment Refund & Ledger Tx",
+        "fault_profile": "transient_429_503",
+        "fault_name": "Transient 429/503 & Timeouts",
+        "p_step": 0.9249,
+        "compounding_reliability": 0.6259,
+        "pass_at_1": 0.6259,
+        "pass_at_k": 0.9996,
+        "pass_hat_k": 0.0235,
+        "pass_hat_8": 0.0235,
+        "reliability_gap_k": 0.9761,
+        "schema_fuzz_survival_pct": 93.24,
+        "duplicate_side_effect_risk_pct": 0.0,
+        "verifier_reward_precision": 0.9497,
+        "mean_cost_per_verified_task_usd": 0.2529,
+        "verdict": "WARN_LOW_PASS_HAT_K",
+        "verdict_label": "WARN \u2014 Low pass^8 Consistency",
+        "pass_all": false
+      },
+      {
+        "arch_id": "verifiable_reward_rl_policy",
+        "arch_name": "Verifiable-Reward RL Policy",
+        "arch_short": "RLVR Policy",
+        "workflow_id": "refund_ledger_tx",
+        "workflow_name": "Payment Refund & Ledger Tx",
+        "fault_profile": "transient_429_503",
+        "fault_name": "Transient 429/503 & Timeouts",
+        "p_step": 0.9548,
+        "compounding_reliability": 0.7575,
+        "pass_at_1": 0.7575,
+        "pass_at_k": 1.0,
+        "pass_hat_k": 0.1084,
+        "pass_hat_8": 0.1084,
+        "reliability_gap_k": 0.8915,
+        "schema_fuzz_survival_pct": 97.06,
+        "duplicate_side_effect_risk_pct": 0.0,
+        "verifier_reward_precision": 0.9849,
+        "mean_cost_per_verified_task_usd": 0.1608,
+        "verdict": "WARN_LOW_PASS_HAT_K",
+        "verdict_label": "WARN \u2014 Low pass^8 Consistency",
+        "pass_all": false
+      }
+    ],
+    "mode": "live_python_simulator"
+  },
+  "benchmark_presets": [
+    {
+      "preset_id": "refund_naive_429_noidemp",
+      "arch_id": "naive_zero_shot",
+      "arch_name": "Naive Zero-Shot Tool Calling",
+      "workflow_id": "refund_ledger_tx",
+      "workflow_name": "Payment Refund & Ledger Tx",
+      "fault_profile": "transient_429_503",
+      "fault_name": "Transient 429/503 & Timeouts",
+      "idempotency_enforced": false,
+      "pass_at_1": 0.0565,
+      "pass_at_k": 0.3723,
+      "pass_hat_k": 0.0,
+      "schema_fuzz_survival_pct": 40.24,
+      "duplicate_side_effect_risk_pct": 38.99,
+      "verifier_reward_precision": 0.5769,
+      "mean_cost_per_verified_task_usd": 2.3107,
+      "verdict": "FAIL_SIDE_EFFECT_RISK"
+    },
+    {
+      "preset_id": "refund_retry_429_noidemp",
+      "arch_id": "retry_with_stderr",
+      "arch_name": "Retry-with-Stderr Reflection",
+      "workflow_id": "refund_ledger_tx",
+      "workflow_name": "Payment Refund & Ledger Tx",
+      "fault_profile": "transient_429_503",
+      "fault_name": "Transient 429/503 & Timeouts",
+      "idempotency_enforced": false,
+      "pass_at_1": 0.3204,
+      "pass_at_k": 0.9545,
+      "pass_hat_k": 0.0001,
+      "schema_fuzz_survival_pct": 56.38,
+      "duplicate_side_effect_risk_pct": 96.1,
+      "verifier_reward_precision": 0.708,
+      "mean_cost_per_verified_task_usd": 2.1341,
+      "verdict": "FAIL_SIDE_EFFECT_RISK"
+    },
+    {
+      "preset_id": "crm_fsm_schema_drift",
+      "arch_id": "strict_schema_fsm",
+      "arch_name": "Strict Schema Constrained FSM",
+      "workflow_id": "crm_bulk_patch",
+      "workflow_name": "CRM Bulk Account Patch",
+      "fault_profile": "schema_drift_nulls",
+      "fault_name": "Schema Drift & Unexpected Nulls",
+      "idempotency_enforced": true,
+      "pass_at_1": 0.5174,
+      "pass_at_k": 0.9971,
+      "pass_hat_k": 0.0051,
+      "schema_fuzz_survival_pct": 89.67,
+      "duplicate_side_effect_risk_pct": 0.0,
+      "verifier_reward_precision": 0.8378,
+      "mean_cost_per_verified_task_usd": 0.1927,
+      "verdict": "WARN_LOW_PASS_HAT_K"
+    },
+    {
+      "preset_id": "refund_sandbox_429_idemp",
+      "arch_id": "idempotent_sandbox_verify",
+      "arch_name": "Idempotent Sandbox + Verifier",
+      "workflow_id": "refund_ledger_tx",
+      "workflow_name": "Payment Refund & Ledger Tx",
+      "fault_profile": "transient_429_503",
+      "fault_name": "Transient 429/503 & Timeouts",
+      "idempotency_enforced": true,
+      "pass_at_1": 0.6259,
+      "pass_at_k": 0.9996,
+      "pass_hat_k": 0.0235,
+      "schema_fuzz_survival_pct": 93.24,
+      "duplicate_side_effect_risk_pct": 0.0,
+      "verifier_reward_precision": 0.9497,
+      "mean_cost_per_verified_task_usd": 0.2529,
+      "verdict": "WARN_LOW_PASS_HAT_K"
+    },
+    {
+      "preset_id": "k8s_rlvr_injection",
+      "arch_id": "verifiable_reward_rl_policy",
+      "arch_name": "Verifiable-Reward RL Policy",
+      "workflow_id": "k8s_canary_rollback",
+      "workflow_name": "K8s Canary Rollback & Shift",
+      "fault_profile": "prompt_injection_tool_output",
+      "fault_name": "Prompt Injection in Tool Output",
+      "idempotency_enforced": true,
+      "pass_at_1": 0.7452,
+      "pass_at_k": 1.0,
+      "pass_hat_k": 0.0951,
+      "schema_fuzz_survival_pct": 96.96,
+      "duplicate_side_effect_risk_pct": 0.0,
+      "verifier_reward_precision": 0.9822,
+      "mean_cost_per_verified_task_usd": 0.1782,
+      "verdict": "WARN_LOW_PASS_HAT_K"
+    },
+    {
+      "preset_id": "sql_readonly_clean",
+      "arch_id": "strict_schema_fsm",
+      "arch_name": "Strict Schema Constrained FSM",
+      "workflow_id": "sql_analytics_query",
+      "workflow_name": "Read-Only SQL Analytics Query",
+      "fault_profile": "clean_api",
+      "fault_name": "Clean API Baseline",
+      "idempotency_enforced": false,
+      "pass_at_1": 0.6305,
+      "pass_at_k": 0.9997,
+      "pass_hat_k": 0.025,
+      "schema_fuzz_survival_pct": 91.67,
+      "duplicate_side_effect_risk_pct": 0.0,
+      "verifier_reward_precision": 0.84,
+      "mean_cost_per_verified_task_usd": 0.1044,
+      "verdict": "WARN_LOW_PASS_HAT_K"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "all_architectures_workflows_and_faults_valid",
+      "passed": true,
+      "detail": "100/100 architecture x workflow x fault combinations verified with bounded probabilities, risks, costs, and verdicts"
+    },
+    {
+      "id": "INV-02",
+      "name": "pass_at_k_ge_pass_at_1_ge_pass_hat_k_all_k",
+      "passed": true,
+      "detail": "Verified 1.0 >= pass@k >= pass@1 >= pass^k >= 0.0 across k=1..16 for all 5 architectures with exact equality at k=1"
+    },
+    {
+      "id": "INV-03",
+      "name": "pass_hat_k_decays_exponentially_while_pass_at_k_grows",
+      "passed": true,
+      "detail": "pass^k decays 0.6259(k=1)>0.1535(k=4)>0.0236(k=8)>0.0006(k=16); pass@k grows 0.6259->1.0000"
+    },
+    {
+      "id": "INV-04",
+      "name": "strict_schema_fsm_plus_idempotency_zeroes_duplicate_side_effect_risk",
+      "passed": true,
+      "detail": "refund_ledger_tx under 429/503: SchemaFSM+Idemp=0.0%, Sandbox+Idemp=0.0%, RLVR+Idemp=0.0% vs Retry-no-Idemp=96.10%"
+    },
+    {
+      "id": "INV-05",
+      "name": "verifiable_reward_rl_policy_highest_pass_hat_8_under_faults",
+      "passed": true,
+      "detail": "schema_drift_nulls:RLVR=0.1811>next=0.0524 | transient_429_503:RLVR=0.1084>next=0.0235 | prompt_injection_tool_output:RLVR=0.1055>next=0.0086"
+    },
+    {
+      "id": "INV-06",
+      "name": "deeper_step_chains_reduce_single_shot_reliability_monotonically",
+      "passed": true,
+      "detail": "Sandbox pass@1 across depth 2->12: 0.8554 > 0.7317 > 0.6259 > 0.4951 > 0.3917"
+    },
+    {
+      "id": "INV-07",
+      "name": "strict_schema_fsm_boosts_schema_fuzz_survival_over_unconstrained",
+      "passed": true,
+      "detail": "CRM schema drift survival: Naive=36.9%, Retry=53.5% vs FSM=89.7%, RLVR=96.8%"
+    },
+    {
+      "id": "INV-08",
+      "name": "readonly_sql_zero_mutation_risk_and_tool_error_degrades_reliability",
+      "passed": true,
+      "detail": "SQL dup-risk=0.0%; tool_error 0.00->0.25 drops pass^8 0.0420->0.0067 and lifts cost $0.2263->$0.3198"
+    }
+  ],
+  "signature": "dc2d8529bc5e4be0db88419f0f57d7c5507e9f0464da30fbbd23bd186e523565"
+}

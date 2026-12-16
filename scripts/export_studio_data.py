@@ -207,9 +207,12 @@ def _load_simulators() -> dict[str, Any]:
         edge_quant_lab,
         finops_lab,
         memory_lab,
+        multiregion_lab,
         posttrain_lab,
         rag_lab,
         roofline_sim,
+        specdecode_lab,
+        toolbench_lab,
         voice_lab,
     )
 
@@ -280,6 +283,21 @@ def _load_simulators() -> dict[str, Any]:
             "catalogs": ann_index_lab.list_ann_index_catalog(),
             "default": ann_index_lab.simulate_ann_index(dict(ann_index_lab.DEFAULT_CONFIG)),
             "receipt": _slim_receipt(_read_json("experiments/results/ann_index_receipt.json")),
+        },
+        "specdecode": {
+            "catalogs": specdecode_lab.list_specdecode_catalog(),
+            "default": specdecode_lab.simulate_specdecode(dict(specdecode_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/specdecode_receipt.json")),
+        },
+        "multiregion": {
+            "catalogs": multiregion_lab.list_multiregion_catalog(),
+            "default": multiregion_lab.simulate_multiregion(dict(multiregion_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/multiregion_receipt.json")),
+        },
+        "toolbench": {
+            "catalogs": toolbench_lab.list_toolbench_catalog(),
+            "default": toolbench_lab.simulate_toolbench(dict(toolbench_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/toolbench_receipt.json")),
         },
         "arena": arena.load_or_run_arena(),
     }
@@ -395,8 +413,8 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
 
     # Count checks
     cc_summary = data.get("command_center", {}).get("payload", {}).get("summary", {})
-    if cc_summary.get("receipts_verified") != 22:
-        errors.append(f"Expected 22 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
+    if cc_summary.get("receipts_verified") != 25:
+        errors.append(f"Expected 25 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
     if len(data.get("chapters", [])) != 10:
         errors.append(f"Expected 10 chapters, got {len(data.get('chapters', []))}")
     if len(data.get("labs", [])) != 10:
@@ -422,6 +440,9 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
         "data_curation",
         "edge_quant",
         "ann_index",
+        "specdecode",
+        "multiregion",
+        "toolbench",
         "arena",
     }
     actual_sims = set(data.get("simulators", {}).keys())

@@ -1,6 +1,6 @@
 # AI Engineering Portfolio · Sense to Silicon
 
-An evidence-backed AI engineering, systems verification, and portfolio platform turning **3,341 deduplicated AI job postings across 389 companies** into **50 standalone zero-dependency Python packages**, **9 deployable products**, a **6-hop live control plane**, **22 cryptographically verified SHA-256 + Merkle receipts**, **10 lifecycle chapters**, and **10 broken-system debugging labs**.
+An evidence-backed AI engineering, systems verification, and portfolio platform turning **3,341 deduplicated AI job postings across 389 companies** into **50 standalone zero-dependency Python packages**, **9 deployable products**, a **6-hop live control plane**, **25 cryptographically verified SHA-256 + Merkle receipts**, **10 lifecycle chapters**, and **10 broken-system debugging labs**.
 
 <p align="center">
   <a href="https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html">
@@ -19,7 +19,7 @@ An evidence-backed AI engineering, systems verification, and portfolio platform 
 - **1-Page Executive & Hiring Tear-Sheet:** https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html · [US-Letter PDF](docs/EXECUTIVE_ONE_PAGER.pdf)
 - **Flagship Home & Role Selector:** https://mehtama1234.github.io/ai-engineering-portfolio/
 - **3-Minute Guided Tour:** https://mehtama1234.github.io/ai-engineering-portfolio/tour.html
-- **Live Telemetry Command Center (22/22 Receipts):** https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html
+- **Live Telemetry Command Center (25/25 Receipts):** https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html
 - **6-Hop Control Plane & Chaos Game-Day:** https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html
 - **P1 Incident War-Room (8/8 Drills):** https://mehtama1234.github.io/ai-engineering-portfolio/war-room.html
 - **GPU Roofline & 3D Cluster Lab:** https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html · https://mehtama1234.github.io/ai-engineering-portfolio/cluster-lab.html
@@ -71,7 +71,7 @@ ai-portfolio serve --port 8080
 PYTHONPATH=src python3 -m ai_jobs.cli serve --port 8080
 
 # 3. Run the full verification gate (experiments, chaos game-day, war-room drills,
-#    50 package test suites, 22-receipt Command Center rollup, OpenAPI 3.1, site build,
+#    50 package test suites, 25-receipt Command Center rollup, OpenAPI 3.1, site build,
 #    Playwright desktop/mobile light/dark checks, and full pytest suite)
 ./go
 ```
@@ -153,7 +153,7 @@ Every flagship product wraps 5–10 standalone packages from `packages/` with a 
 ## Core Pipelines & Verification
 
 - **Canonical Deduplicated Store:** `data/canonical/expansion.sqlite` + `reports/canonical-expansion-index.json` (11,741 raw captures → 3,341 unique postings, 71.54% duplicates collapsed, 15 controlled themes).
-- **22-Receipt Command Center Rollup:** `experiments/results/command_center_snapshot.json` verifies all 22 signed platform receipts under a single SHA-256 Merkle root.
+- **25-Receipt Command Center Rollup:** `experiments/results/command_center_snapshot.json` verifies all 25 signed platform receipts under a single SHA-256 Merkle root.
 - **17+ Repo / 26+ Concept Governance Observatory & Phase 3 Drift Sentinel:** [`semantic-trust-plane`](https://github.com/mehtama1234/semantic-trust-plane) continuously audits **17+ repos / 26+ verified OKF <-> Ossie concepts** (`GET /v1/workspace/observatory`, including `ai-hardware-analysis`, `invention-os`, `continual-rl-os`, `doe-pia-buildings`, `industry-SOTA`, and `startups-landscape`) with zero-drift SHA-256 attestation and Phase 3 Drift Sentinel governance (`trustplane sentinel` / `/v1/sentinel/*`) emitting Ed25519 + Cosign Merkle incident receipts on drift.
 - **Parameterized ATS Cycle Runner:** `python3 scripts/run_cycle.py --config config/matched-panel.json --dry-run` (automated weekly via `.github/workflows/weekly-pulse.yml`).
 - **Live HTTP OpenAI-Compatible Lab:** `python3 experiments/live_benchmark_lab.py --mode local-server` (or `--mode live-api` with `OPENAI_BASE_URL` / `OPENAI_API_KEY`).

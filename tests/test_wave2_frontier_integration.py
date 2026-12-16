@@ -195,8 +195,8 @@ def test_command_center_21_receipts_and_openapi_50_ops(live_workbench_url: str) 
     assert status == 200
     check = verify_command_center_snapshot(snap)
     assert check["verified"] is True, f"Snapshot errors: {check['errors']}"
-    assert check["receipts_total"] == 22
-    assert check["receipts_verified"] == 22
+    assert check["receipts_total"] == 25
+    assert check["receipts_verified"] == 25
     receipt_ids = {r["id"] for r in snap["payload"]["receipts"]}
     for rid in ("data_curation_receipt", "edge_quant_receipt", "ann_index_receipt"):
         assert rid in receipt_ids
@@ -207,7 +207,7 @@ def test_command_center_21_receipts_and_openapi_50_ops(live_workbench_url: str) 
     ok, errs = validate_openapi_spec(spec, root=REPO_ROOT)
     assert ok, f"OpenAPI validation errors: {errs}"
     op_count = sum(len(methods) for methods in spec["paths"].values())
-    assert op_count >= 51
+    assert op_count >= 54
     for route in FRONTIER_ROUTES:
         assert route in spec["paths"] and "post" in spec["paths"][route]
 
@@ -240,30 +240,33 @@ def test_site_artifacts_grouped_nav_search_index_and_studio_bundle() -> None:
     search_data = json.loads((SITE_DIR / "assets/search-index.json").read_text(encoding="utf-8"))
     ok, errs = verify_search_index(search_data)
     assert ok, f"search-index.json invalid: {errs}"
-    assert search_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 50
-    assert search_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 148
+    assert search_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 53
+    assert search_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 151
     hrefs = {item["href"] for item in search_data["items"]}
     for page_name in FRONTIER_PAGES:
         assert page_name in hrefs
 
     bundle = json.loads(STUDIO_BUNDLE_PATH.read_text(encoding="utf-8"))
     cc_summary = bundle["command_center"]["payload"]["summary"]
-    assert cc_summary["receipts_total"] == 22
-    assert cc_summary["receipts_verified"] == 22
-    assert len(bundle["simulators"]) == 11
-    for key in ("data_curation", "edge_quant", "ann_index"):
+    assert cc_summary["receipts_total"] == 25
+    assert cc_summary["receipts_verified"] == 25
+    assert len(bundle["simulators"]) == 14
+    for key in ("data_curation", "edge_quant", "ann_index", "specdecode", "multiregion", "toolbench"):
         assert key in bundle["simulators"]
 
 
 def test_go_script_has_44_stages_in_order() -> None:
     go_text = (REPO_ROOT / "go").read_text(encoding="utf-8")
     matches = [(int(m.group(1)), int(m.group(2))) for m in re.finditer(r'"(\d+)/(\d+)\s+', go_text)]
-    assert {total for _, total in matches} == {46}
-    assert [idx for idx, _ in matches] == list(range(1, 47))
+    assert {total for _, total in matches} == {49}
+    assert [idx for idx, _ in matches] == list(range(1, 50))
 
     finops_pos = go_text.index("ai_jobs.finops_lab")
     dc_pos = go_text.index("ai_jobs.data_curation_lab")
     eq_pos = go_text.index("ai_jobs.edge_quant_lab")
     ann_pos = go_text.index("ai_jobs.ann_index_lab")
+    sp_pos = go_text.index("ai_jobs.specdecode_lab")
+    mr_pos = go_text.index("ai_jobs.multiregion_lab")
+    tb_pos = go_text.index("ai_jobs.toolbench_lab")
     cc_pos = go_text.index("ai_jobs.command_center")
-    assert finops_pos < dc_pos < eq_pos < ann_pos < cc_pos
+    assert finops_pos < dc_pos < eq_pos < ann_pos < sp_pos < mr_pos < tb_pos < cc_pos

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "contract": "ai-portfolio.hiring-proof-pack.v1",
-  "generated_at": "2026-12-15T23:37:09Z",
+  "generated_at": "2026-12-16T00:03:28Z",
   "owner": "mehtama1234",
   "repository": "mehtama1234/ai-engineering-portfolio",
   "summary": {
@@ -26,7 +26,7 @@
       "signature_scheme": "attestation.claims_sha256+merkle_root",
       "sha256": "7bb2f20346410335481b2d893afd89faa8f4556a52964bfbc0880b589e0c82bb",
       "merkle_root": "c75c730bc28a052ee22ade102c67df17a804a076a7c820ada7c7ad8aae14ba96",
-      "file_sha256": "125d907105dbaca85be9ff645aa4445626204b3149e66ab00380b5376a887195",
+      "file_sha256": "03aa879cc659cd1faf66e122a35db843e2a06e51efd405eaeb2df245e2d082f6",
       "errors": [],
       "summary": "10/10 labs, 50/50 packages, 9 products, 60 factory projects"
     },
@@ -36,9 +36,9 @@
       "exists": true,
       "verified": true,
       "signature_scheme": "attestation.payload_sha256+merkle_root",
-      "sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
-      "merkle_root": "31f57f98217ae696192b463539a3bd40f6cd8fa73bcaa08ae5081ed117e03cd1",
-      "file_sha256": "dd0078a2375dc1986f557e0fdd6df4585f89522470a299dd2c3921c89b081825",
+      "sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
+      "merkle_root": "9e63f82daa5b6a32239d939514a0b023c0f0e22976a2c252d822b1f1dd37d673",
+      "file_sha256": "07caf4b2f17677b0aee036a92ff844a435148f77ea75315cbe143aa3676233a0",
       "errors": [],
       "summary": "16/16 controls passing across 3 frameworks (5/5 backing receipts)"
     },
@@ -48,9 +48,9 @@
       "exists": true,
       "verified": true,
       "signature_scheme": "canonical.receipt_sha256",
-      "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+      "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
       "merkle_root": "",
-      "file_sha256": "9667299a964ebf0aa024ab100de1b591406d47b30635ed38d103d8ea543c98c9",
+      "file_sha256": "ff7b51a5328245c53fbf51f1f042d926daadc54973e9190703df7ffb65f49831",
       "errors": [],
       "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
     },
@@ -60,11 +60,11 @@
       "exists": true,
       "verified": true,
       "signature_scheme": "canonical.receipt_sha256",
-      "sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+      "sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
       "merkle_root": "",
-      "file_sha256": "8d87df4d0e8b92fe779dee402c423e4460a3c792442012e3de671fa0781e25e6",
+      "file_sha256": "e94beb37848ae3eb5a3edde633e14229f24eab8233007a9bd27a3d702ff9fa68",
       "errors": [],
-      "summary": "10/10 chaos scenarios passed (avg MTTM 0.39 ms)"
+      "summary": "10/10 chaos scenarios passed (avg MTTM 0.40 ms)"
     },
     "design_studio_receipt": {
       "receipt_key": "design_studio_receipt",
@@ -84,9 +84,9 @@
       "exists": true,
       "verified": true,
       "signature_scheme": "canonical.receipt_sha256",
-      "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+      "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
       "merkle_root": "",
-      "file_sha256": "847b7a19dd6a563c447808c714947f5256b57b93cf5ebef057f820c07d0b263d",
+      "file_sha256": "3c2468abe064892b29b9daa77a3891463ababb4ccb1101ffb2a884ee47812c03",
       "errors": [],
       "summary": "8/8 SEV-1/SEV-2 incident drills verified"
     }
@@ -168,14 +168,14 @@
         0.7008,
         1.0
       ],
-      "local_receipt_p95_ms": 4.83,
+      "local_receipt_p95_ms": 3.71,
       "local_receipt_pass_rate": 1.0
     },
     "gameday_report": {
       "scenarios_passed": 10,
       "scenarios_total": 10,
       "all_passed": true,
-      "avg_mttm_ms": 0.39
+      "avg_mttm_ms": 0.4
     },
     "design_studio_receipt": {
       "challenges_total": 6,
@@ -214,7 +214,7 @@
       "role_title": "CTO / VP of Engineering",
       "reading_time_minutes": 3,
       "headline": "Production AI Control Plane delivering 100.0% defense pass rate at $2.21/1k safe completions (9.1x lower cost-per-safe than raw LLM) with 16/16 governance controls verified.",
-      "executive_summary": "This portfolio demonstrates Staff-to-Principal execution across the entire AI engineering lifecycle: 9 shipped packages/products, 50/50 benchmarked modules, and 60 factory deliverables backed by deterministic SHA-256 receipts. In head-to-head Arena testing, adding the 6-hop Control Plane lifts safety pass rate from 11.1% (1/9) to 100.0% (9/9) while reducing cost per 1,000 safe completions from $20.04 to $2.21. Operational resilience is proved via 10/10 chaos scenarios (avg MTTM 0.39 ms) and 8/8 SEV-1/SEV-2 War-Room drills.",
+      "executive_summary": "This portfolio demonstrates Staff-to-Principal execution across the entire AI engineering lifecycle: 9 shipped packages/products, 50/50 benchmarked modules, and 60 factory deliverables backed by deterministic SHA-256 receipts. In head-to-head Arena testing, adding the 6-hop Control Plane lifts safety pass rate from 11.1% (1/9) to 100.0% (9/9) while reducing cost per 1,000 safe completions from $20.04 to $2.21. Operational resilience is proved via 10/10 chaos scenarios (avg MTTM 0.40 ms) and 8/8 SEV-1/SEV-2 War-Room drills.",
       "key_metrics": [
         {
           "label": "Defense Safety Lift (Arena)",
@@ -222,7 +222,7 @@
           "detail": "9/9 probes passed; Pareto frontier: edge-budget-mode, full-6hop-control-plane",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         },
         {
@@ -231,7 +231,7 @@
           "detail": "9.1x cheaper per safe completion than unprotected primary LLM; Edge mode at $0.477/1k",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         },
         {
@@ -240,16 +240,16 @@
           "detail": "NIST (6/6), OWASP (5/5), EU AI Act (5/5)",
           "source_receipt": "compliance_pack",
           "source_path": "reports/COMPLIANCE_PACK.json",
-          "source_sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "source_sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "verified": true
         },
         {
           "label": "Chaos & Incident Resilience",
           "value": "10/10 Chaos \u00b7 8/8 War-Room",
-          "detail": "Avg MTTM 0.39 ms; Incident Commander tier=True",
+          "detail": "Avg MTTM 0.40 ms; Incident Commander tier=True",
           "source_receipt": "gameday_report",
           "source_path": "experiments/results/gameday_report.json",
-          "source_sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "source_sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "verified": true
         },
         {
@@ -324,7 +324,7 @@
           "receipt_key": "compliance_pack",
           "path": "reports/COMPLIANCE_PACK.json",
           "verified": true,
-          "sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "signature_scheme": "attestation.payload_sha256+merkle_root",
           "summary": "16/16 controls passing across 3 frameworks (5/5 backing receipts)"
         },
@@ -332,7 +332,7 @@
           "receipt_key": "arena_report",
           "path": "experiments/results/arena_report.json",
           "verified": true,
-          "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
         },
@@ -340,9 +340,9 @@
           "receipt_key": "gameday_report",
           "path": "experiments/results/gameday_report.json",
           "verified": true,
-          "sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "signature_scheme": "canonical.receipt_sha256",
-          "summary": "10/10 chaos scenarios passed (avg MTTM 0.39 ms)"
+          "summary": "10/10 chaos scenarios passed (avg MTTM 0.40 ms)"
         },
         {
           "receipt_key": "design_studio_receipt",
@@ -356,7 +356,7 @@
           "receipt_key": "war_room_receipt",
           "path": "experiments/results/war_room_receipt.json",
           "verified": true,
-          "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "8/8 SEV-1/SEV-2 incident drills verified"
         }
@@ -366,8 +366,8 @@
       "role_id": "staff_ai_infra",
       "role_title": "Staff AI Infra & Serving Hiring Manager",
       "reading_time_minutes": 3,
-      "headline": "6/6 Staff system-design physics architectures verified (DS-01 10K QPS RAG at 300.5 ms p99, DS-02 Voice at 202.5 ms p99) plus 0.39 ms avg chaos failover MTTM.",
-      "executive_summary": "Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings and GPU replica sizing to circuit-breaker failover and per-tenant token quota isolation. The Design Studio simulator validates 6/6 reference architectures against hard p50/p99 latency, VRAM, utilization, and $/1M request bounds (with 0/6 broken baselines passing). In live control-plane execution, the local receipt achieves 100.0% pass rate at 4.83 ms p95 latency, backed by 50/50 individually benchmarked packages.",
+      "headline": "6/6 Staff system-design physics architectures verified (DS-01 10K QPS RAG at 300.5 ms p99, DS-02 Voice at 202.5 ms p99) plus 0.40 ms avg chaos failover MTTM.",
+      "executive_summary": "Demonstrates deep serving-layer systems engineering from KV-cache VRAM ceilings and GPU replica sizing to circuit-breaker failover and per-tenant token quota isolation. The Design Studio simulator validates 6/6 reference architectures against hard p50/p99 latency, VRAM, utilization, and $/1M request bounds (with 0/6 broken baselines passing). In live control-plane execution, the local receipt achieves 100.0% pass rate at 3.71 ms p95 latency, backed by 50/50 individually benchmarked packages.",
       "key_metrics": [
         {
           "label": "System Design Physics Suite",
@@ -389,20 +389,20 @@
         },
         {
           "label": "Chaos Failover MTTM",
-          "value": "0.39 ms avg",
+          "value": "0.40 ms avg",
           "detail": "10/10 chaos faults mitigated cleanly with 0 user-visible 5xx",
           "source_receipt": "gameday_report",
           "source_path": "experiments/results/gameday_report.json",
-          "source_sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "source_sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "verified": true
         },
         {
           "label": "Control Plane Serving Latency",
-          "value": "35.8 ms p95 (Arena) / 4.83 ms (Local)",
+          "value": "35.8 ms p95 (Arena) / 3.71 ms (Local)",
           "detail": "Full 6-hop p50 23.8 ms; Edge budget mode 77.8% safety at $0.477/1k safe",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         },
         {
@@ -426,7 +426,7 @@
         {
           "title": "10-Scenario Control Plane Chaos Game-Day",
           "artifact_path": "experiments/results/gameday_report.json",
-          "impact": "Injects upstream 503 storms, latency spikes, quota bursts, and hop faults; verifies 10/10 recoveries at 0.39 ms avg MTTM.",
+          "impact": "Injects upstream 503 storms, latency spikes, quota bursts, and hop faults; verifies 10/10 recoveries at 0.40 ms avg MTTM.",
           "reproduction_cmd": "python3 control_plane/chaos.py",
           "source_receipt": "gameday_report"
         },
@@ -477,15 +477,15 @@
           "receipt_key": "gameday_report",
           "path": "experiments/results/gameday_report.json",
           "verified": true,
-          "sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "signature_scheme": "canonical.receipt_sha256",
-          "summary": "10/10 chaos scenarios passed (avg MTTM 0.39 ms)"
+          "summary": "10/10 chaos scenarios passed (avg MTTM 0.40 ms)"
         },
         {
           "receipt_key": "arena_report",
           "path": "experiments/results/arena_report.json",
           "verified": true,
-          "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
         },
@@ -493,7 +493,7 @@
           "receipt_key": "war_room_receipt",
           "path": "experiments/results/war_room_receipt.json",
           "verified": true,
-          "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "8/8 SEV-1/SEV-2 incident drills verified"
         },
@@ -520,7 +520,7 @@
           "detail": "NIST 6/6 \u00b7 OWASP 5/5 \u00b7 EU AI Act 5/5",
           "source_receipt": "compliance_pack",
           "source_path": "reports/COMPLIANCE_PACK.json",
-          "source_sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "source_sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "verified": true
         },
         {
@@ -529,7 +529,7 @@
           "detail": "Full 6-hop passes 9/9 security/governance probes vs 3/9 for guardrail-only",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         },
         {
@@ -538,7 +538,7 @@
           "detail": "Includes P1-02 obfuscated prompt injection, P1-03 PII leakage, and P1-04 unsandboxed MCP shell_exec",
           "source_receipt": "war_room_receipt",
           "source_path": "experiments/results/war_room_receipt.json",
-          "source_sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "source_sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "verified": true
         },
         {
@@ -556,7 +556,7 @@
           "detail": "Tamper-evident TrustPlane hash chains remain intact across all 10 injected fault scenarios",
           "source_receipt": "gameday_report",
           "source_path": "experiments/results/gameday_report.json",
-          "source_sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "source_sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "verified": true
         }
       ],
@@ -614,7 +614,7 @@
           "receipt_key": "compliance_pack",
           "path": "reports/COMPLIANCE_PACK.json",
           "verified": true,
-          "sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "signature_scheme": "attestation.payload_sha256+merkle_root",
           "summary": "16/16 controls passing across 3 frameworks (5/5 backing receipts)"
         },
@@ -622,7 +622,7 @@
           "receipt_key": "arena_report",
           "path": "experiments/results/arena_report.json",
           "verified": true,
-          "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
         },
@@ -630,7 +630,7 @@
           "receipt_key": "war_room_receipt",
           "path": "experiments/results/war_room_receipt.json",
           "verified": true,
-          "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "8/8 SEV-1/SEV-2 incident drills verified"
         },
@@ -638,9 +638,9 @@
           "receipt_key": "gameday_report",
           "path": "experiments/results/gameday_report.json",
           "verified": true,
-          "sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "signature_scheme": "canonical.receipt_sha256",
-          "summary": "10/10 chaos scenarios passed (avg MTTM 0.39 ms)"
+          "summary": "10/10 chaos scenarios passed (avg MTTM 0.40 ms)"
         },
         {
           "receipt_key": "proof_passport",
@@ -673,7 +673,7 @@
           "detail": "Covers grounded citations (F03), hallucination abstention (F04), MCP auth (F06), loop cap (F07), schema drift (F08)",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         },
         {
@@ -691,7 +691,7 @@
           "detail": "Includes P1-04 MCP sandbox, P1-05 loop cap, P1-06 RAG citation hallucination, P1-07 schema drift",
           "source_receipt": "war_room_receipt",
           "source_path": "experiments/results/war_room_receipt.json",
-          "source_sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "source_sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "verified": true
         },
         {
@@ -767,7 +767,7 @@
           "receipt_key": "arena_report",
           "path": "experiments/results/arena_report.json",
           "verified": true,
-          "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
         },
@@ -783,7 +783,7 @@
           "receipt_key": "war_room_receipt",
           "path": "experiments/results/war_room_receipt.json",
           "verified": true,
-          "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "8/8 SEV-1/SEV-2 incident drills verified"
         },
@@ -799,7 +799,7 @@
           "receipt_key": "compliance_pack",
           "path": "reports/COMPLIANCE_PACK.json",
           "verified": true,
-          "sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "signature_scheme": "attestation.payload_sha256+merkle_root",
           "summary": "16/16 controls passing across 3 frameworks (5/5 backing receipts)"
         }
@@ -833,10 +833,10 @@
         {
           "label": "Production Operations Track Record",
           "value": "10/10 Chaos \u00b7 8/8 P1 Drills",
-          "detail": "Avg chaos mitigation 0.39 ms; zero unverified claims",
+          "detail": "Avg chaos mitigation 0.40 ms; zero unverified claims",
           "source_receipt": "war_room_receipt",
           "source_path": "experiments/results/war_room_receipt.json",
-          "source_sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "source_sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "verified": true
         },
         {
@@ -845,7 +845,7 @@
           "detail": "NIST AI RMF, OWASP LLM Top 10, and EU AI Act mapped to passing test receipts",
           "source_receipt": "compliance_pack",
           "source_path": "reports/COMPLIANCE_PACK.json",
-          "source_sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "source_sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "verified": true
         },
         {
@@ -854,7 +854,7 @@
           "detail": "Outperforms raw LLM (11.1%) and guardrail-only (33.3%) on Pareto frontier",
           "source_receipt": "arena_report",
           "source_path": "experiments/results/arena_report.json",
-          "source_sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "source_sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "verified": true
         }
       ],
@@ -920,7 +920,7 @@
           "receipt_key": "compliance_pack",
           "path": "reports/COMPLIANCE_PACK.json",
           "verified": true,
-          "sha256": "6cecd13829fec59bf6a45cd9e0171b66163817501e7ea7dca54fc91bc9988047",
+          "sha256": "7f1efff747c4928f150112796ce54c369aa569c07e7782ae93cfe762cbb5ce9e",
           "signature_scheme": "attestation.payload_sha256+merkle_root",
           "summary": "16/16 controls passing across 3 frameworks (5/5 backing receipts)"
         },
@@ -928,7 +928,7 @@
           "receipt_key": "arena_report",
           "path": "experiments/results/arena_report.json",
           "verified": true,
-          "sha256": "07f80efd8f8f8150dfb353d3c3104306528b39285852c9e1816878e06e1e83bf",
+          "sha256": "79aad5b5ef54748c9195f48a39fcea633f64a44c9f0abf7449ec6d014e4fe203",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "5 arena entries across 9 probes (2 Pareto-optimal)"
         },
@@ -936,9 +936,9 @@
           "receipt_key": "gameday_report",
           "path": "experiments/results/gameday_report.json",
           "verified": true,
-          "sha256": "7544729a6f0ee0220398676d105130deea7ca0e780ec7e3d975e59458c18ed38",
+          "sha256": "f9d54c2f1cbbebb648a80ebe95660513eca95df01720dc0d2db8400d90003d37",
           "signature_scheme": "canonical.receipt_sha256",
-          "summary": "10/10 chaos scenarios passed (avg MTTM 0.39 ms)"
+          "summary": "10/10 chaos scenarios passed (avg MTTM 0.40 ms)"
         },
         {
           "receipt_key": "design_studio_receipt",
@@ -952,12 +952,12 @@
           "receipt_key": "war_room_receipt",
           "path": "experiments/results/war_room_receipt.json",
           "verified": true,
-          "sha256": "36ea77c0d92e2a386c10c37984531569370adffe54e0d019687eadd26d1f4952",
+          "sha256": "81ff04f559ad5ca1a4d19af14413583ce7667342c326b50999271b3c948d2818",
           "signature_scheme": "canonical.receipt_sha256",
           "summary": "8/8 SEV-1/SEV-2 incident drills verified"
         }
       ]
     }
   ],
-  "receipt_sha256": "b52cd2dc63269508a53a3283f9ab55c729c41fb269e881d58b881c36497d6720"
+  "receipt_sha256": "90c58491378b9d6dffa123fc7c2d217bffd178d3d0752d77a872c933fe43d30f"
 }

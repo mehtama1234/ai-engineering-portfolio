@@ -64,6 +64,9 @@ EXPECTED_15_PATHS = {
     "experiments/results/data_curation_receipt.json",
     "experiments/results/edge_quant_receipt.json",
     "experiments/results/ann_index_receipt.json",
+    "experiments/results/specdecode_receipt.json",
+    "experiments/results/multiregion_receipt.json",
+    "experiments/results/toolbench_receipt.json",
     "experiments/results/interview_sim_receipt.json",
     "reports/hiring_proof_pack.json",
     "experiments/runs/local_control_plane_receipt.json",
@@ -112,7 +115,7 @@ def _copy_all_receipts_to(dest_root: Path) -> None:
 
 
 def test_registry_covers_all_15_required_receipts() -> None:
-    assert len(RECEIPT_REGISTRY) == 22
+    assert len(RECEIPT_REGISTRY) == 25
     assert len(STACK_LAYERS) == 5
     registered_paths = {spec["rel_path"] for spec in RECEIPT_REGISTRY}
     assert registered_paths == EXPECTED_15_PATHS
@@ -128,11 +131,11 @@ def test_build_and_verify_snapshot_passes_all_15_deterministically() -> None:
     assert snap1["receipt_sha256"] == snap2["receipt_sha256"]
     assert snap1["merkle_root"] == snap2["merkle_root"]
     assert snap1["attestation"]["payload_sha256"] == snap2["attestation"]["payload_sha256"]
-    assert snap1["attestation"]["leaf_count"] == 22
+    assert snap1["attestation"]["leaf_count"] == 25
 
     summary = snap1["payload"]["summary"]
-    assert summary["receipts_total"] == 22
-    assert summary["receipts_verified"] == 22
+    assert summary["receipts_total"] == 25
+    assert summary["receipts_verified"] == 25
     assert summary["receipts_degraded"] == 0
     assert summary["receipts_missing"] == 0
     assert summary["layers_total"] == 5
@@ -147,8 +150,8 @@ def test_build_and_verify_snapshot_passes_all_15_deterministically() -> None:
     assert check["payload_sha256_valid"] is True
     assert check["merkle_root_valid"] is True
     assert check["all_receipts_verified"] is True
-    assert check["receipts_verified"] == 22
-    assert check["receipts_total"] == 22
+    assert check["receipts_verified"] == 25
+    assert check["receipts_total"] == 25
 
 
 @pytest.mark.parametrize("spec", RECEIPT_REGISTRY, ids=[s["id"] for s in RECEIPT_REGISTRY])
@@ -178,7 +181,7 @@ def test_tampering_any_of_15_receipts_on_disk_flips_verification_to_fail(
     assert single["errors"], "Expected non-empty signature errors on tampered receipt"
 
     snap = build_command_center_snapshot(root=tmp_path)
-    assert snap["payload"]["summary"]["receipts_verified"] == 21
+    assert snap["payload"]["summary"]["receipts_verified"] == 24
     assert snap["payload"]["summary"]["all_verified"] is False
     assert snap["payload"]["summary"]["overall_status"] == "DEGRADED"
 
@@ -212,7 +215,7 @@ def test_missing_and_malformed_receipts_handled_cleanly(tmp_path: Path) -> None:
     snap = build_command_center_snapshot(root=tmp_path)
     assert snap["payload"]["summary"]["receipts_missing"] == 1
     assert snap["payload"]["summary"]["receipts_degraded"] == 1
-    assert snap["payload"]["summary"]["receipts_verified"] == 20
+    assert snap["payload"]["summary"]["receipts_verified"] == 23
     assert verify_command_center_snapshot(snap)["verified"] is False
 
 
@@ -265,7 +268,7 @@ def test_write_load_and_cli_roundtrip(tmp_path: Path, capsys: pytest.CaptureFixt
     assert command_center_main(["--verify", str(cli_out), "--json"]) == 0
     verify_out = json.loads(capsys.readouterr().out)
     assert verify_out["verified"] is True
-    assert verify_out["receipts_verified"] == 22
+    assert verify_out["receipts_verified"] == 25
 
     # CLI verify FAIL on tampered snapshot
     tampered = json.loads(cli_out.read_text(encoding="utf-8"))
@@ -343,7 +346,7 @@ def test_type_corrupted_domain_fields_mark_degraded_without_crash(tmp_path: Path
         assert res["headline_metric"] == "malformed domain metrics"
 
     snap = build_command_center_snapshot(root=tmp_path)
-    assert snap["payload"]["summary"]["receipts_verified"] == 18
+    assert snap["payload"]["summary"]["receipts_verified"] == 21
     assert snap["payload"]["summary"]["overall_status"] == "DEGRADED"
 
 

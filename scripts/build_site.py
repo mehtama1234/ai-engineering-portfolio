@@ -35,12 +35,21 @@ from ai_jobs.edge_quant_lab import load_or_run_receipt as load_or_run_edge_quant
 from ai_jobs.finops_lab import load_or_run_receipt as load_or_run_finops_receipt
 from ai_jobs.interview_sim import load_or_run_receipt as load_or_run_interview_sim_receipt
 from ai_jobs.memory_lab import load_or_run_receipt as load_or_run_memory_lab_receipt
+from ai_jobs.multiregion_lab import (
+    load_or_run_receipt as load_or_run_multiregion_receipt,
+)
 from ai_jobs.openapi_gen import build_openapi_spec, write_openapi_and_cards
 from ai_jobs.posttrain_lab import load_or_run_receipt as load_or_run_posttrain_receipt
 from ai_jobs.rag_lab import load_or_run_receipt as load_or_run_rag_lab_receipt
 from ai_jobs.rollout_lab import load_or_run_ledger
 from ai_jobs.roofline_sim import load_or_run_receipt as load_or_run_roofline_receipt
 from ai_jobs.search_index import write_search_index
+from ai_jobs.specdecode_lab import (
+    load_or_run_receipt as load_or_run_specdecode_receipt,
+)
+from ai_jobs.toolbench_lab import (
+    load_or_run_receipt as load_or_run_toolbench_receipt,
+)
 from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
@@ -58,6 +67,9 @@ from scripts.control_plane_page import build_control_plane_html
 from scripts.data_curation_page import build_data_curation_html
 from scripts.design_studio_page import build_design_studio_html
 from scripts.edge_quant_page import build_edge_quant_html
+from scripts.multiregion_page import build_multiregion_html
+from scripts.specdecode_page import build_specdecode_html
+from scripts.toolbench_page import build_toolbench_html
 from scripts.finops_lab_page import build_finops_lab_html
 from scripts.flagship_home import build_flagship_index_html
 from scripts.horizon_pages import (
@@ -119,6 +131,9 @@ FINOPS_RECEIPT = REPO_ROOT / "experiments/results/finops_receipt.json"
 DATA_CURATION_RECEIPT = REPO_ROOT / "experiments/results/data_curation_receipt.json"
 EDGE_QUANT_RECEIPT = REPO_ROOT / "experiments/results/edge_quant_receipt.json"
 ANN_INDEX_RECEIPT = REPO_ROOT / "experiments/results/ann_index_receipt.json"
+SPECDECODE_RECEIPT = REPO_ROOT / "experiments/results/specdecode_receipt.json"
+MULTIREGION_RECEIPT = REPO_ROOT / "experiments/results/multiregion_receipt.json"
+TOOLBENCH_RECEIPT = REPO_ROOT / "experiments/results/toolbench_receipt.json"
 INTERVIEW_SIM_RECEIPT = REPO_ROOT / "experiments/results/interview_sim_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
@@ -194,6 +209,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
                 ("data-curation-lab.html", "Data Curation", "data-curation-lab"),
                 ("edge-quant-lab.html", "Edge Quant", "edge-quant-lab"),
                 ("ann-index-lab.html", "ANN Index", "ann-index-lab"),
+                ("specdecode-lab.html", "SpecDecode", "specdecode-lab"),
+                ("multiregion-lab.html", "Multi-Region", "multiregion-lab"),
+                ("toolbench-lab.html", "ToolBench", "toolbench-lab"),
                 ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
                 ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
                 ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -921,6 +939,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     ann_index_data = load_json(ANN_INDEX_RECEIPT, None) or load_or_run_ann_index_receipt()
     (SITE_DIR / "ann-index-lab.html").write_text(
         build_ann_index_html(page_shell, receipt=ann_index_data),
+        encoding="utf-8",
+    )
+    specdecode_data = load_json(SPECDECODE_RECEIPT, None) or load_or_run_specdecode_receipt()
+    (SITE_DIR / "specdecode-lab.html").write_text(
+        build_specdecode_html(page_shell, receipt=specdecode_data),
+        encoding="utf-8",
+    )
+    multiregion_data = load_json(MULTIREGION_RECEIPT, None) or load_or_run_multiregion_receipt()
+    (SITE_DIR / "multiregion-lab.html").write_text(
+        build_multiregion_html(page_shell, receipt=multiregion_data),
+        encoding="utf-8",
+    )
+    toolbench_data = load_json(TOOLBENCH_RECEIPT, None) or load_or_run_toolbench_receipt()
+    (SITE_DIR / "toolbench-lab.html").write_text(
+        build_toolbench_html(page_shell, receipt=toolbench_data),
         encoding="utf-8",
     )
     (SITE_DIR / "command-center.html").write_text(

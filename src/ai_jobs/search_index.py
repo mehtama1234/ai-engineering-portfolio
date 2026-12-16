@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 50,
+    "pages": 53,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -455,6 +455,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic ANN index internals simulator comparing Flat Brute-Force, HNSW, IVF-PQ, and DiskANN/Vamana across 1M..100M 1536-d vectors with Recall@10, QPS, p95 latency, RAM/SSD footprint, and pre-filter vs post-filter selectivity collapse.",
         "href": "ann-index-lab.html",
         "tags": ["vector-db", "ann", "hnsw", "ivf-pq", "diskann", "vamana", "recall", "qps", "selectivity", "filtering", "embeddings"],
+    },
+    # v9 Systems Frontier Labs (3)
+    {
+        "id": "specdecode-lab",
+        "title": "Speculative Decoding, KV-Cache Compression & Constrained Grammar Lab",
+        "subtitle": "Draft-Target · Medusa · EAGLE · H2O KV Eviction · JSON/CFG FSM Masks",
+        "summary": "Deterministic speculative decoding and constrained grammar simulator comparing autoregressive baseline, draft-target, Medusa, EAGLE, and H2O KV eviction across 8B..405B models with exact acceptance-rate speedup, batch crossover, KV HBM savings, and zero-violation FSM bitmask overhead.",
+        "href": "specdecode-lab.html",
+        "tags": ["speculative-decoding", "medusa", "eagle", "kv-cache", "h2o", "grammar", "fsm", "json-schema", "latency", "throughput"],
+    },
+    {
+        "id": "multiregion-lab",
+        "title": "Multi-Region Active-Active AI Routing, Prefix-Cache Affinity & Fairness Lab",
+        "subtitle": "5 Global GPU Regions · Prefix-Cache Hit Rate · DRF Fairness · EU Sovereignty",
+        "summary": "Deterministic global AI traffic router comparing Nearest-Geo, Round-Robin, Prefix-Cache Affinity, Latency-SLO Hedged, and DRF Tenant-Fair Affinity across 5 GPU regions under brownouts, EU GDPR residency locks, and whale bursts.",
+        "href": "multiregion-lab.html",
+        "tags": ["multi-region", "routing", "prefix-cache", "affinity", "fairness", "drf", "jain", "gdpr", "sovereignty", "failover", "ttft"],
+    },
+    {
+        "id": "toolbench-lab",
+        "title": "Agentic Tool-Use Pass^k Reliability, Schema Fuzzing & Verifiable-Reward Lab",
+        "subtitle": "pass@k vs pass^k · Schema Drift Fuzzing · Idempotency & Verifiable Rewards",
+        "summary": "Deterministic agentic tool-use reliability simulator comparing zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL policies across 5 production workflows with pass@k vs pass^k divergence and duplicate side-effect risk.",
+        "href": "toolbench-lab.html",
+        "tags": ["tool-use", "pass-k", "tau-bench", "agents", "schema-fuzzing", "idempotency", "verifiable-rewards", "reliability", "rl"],
     },
     {
         "id": "tour",

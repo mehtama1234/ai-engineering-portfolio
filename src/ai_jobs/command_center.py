@@ -100,6 +100,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "receipt_sha256",
         "page_href": "edge-quant-lab.html",
     },
+    {
+        "id": "specdecode_receipt",
+        "title": "Speculative Decoding & Grammar Lab",
+        "rel_path": "experiments/results/specdecode_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "signature",
+        "page_href": "specdecode-lab.html",
+    },
     # Layer 2: Retrieval & Agents
     {
         "id": "rag_lab_receipt",
@@ -141,6 +149,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "receipt_sha256",
         "page_href": "design-studio.html",
     },
+    {
+        "id": "toolbench_receipt",
+        "title": "Agentic Tool-Use Pass^k Lab",
+        "rel_path": "experiments/results/toolbench_receipt.json",
+        "layer": "retrieval_agents",
+        "scheme": "signature",
+        "page_href": "toolbench-lab.html",
+    },
     # Layer 3: Runtime Control Plane
     {
         "id": "local_control_plane_receipt",
@@ -165,6 +181,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "control_plane",
         "scheme": "receipt_sha256",
         "page_href": "war-room.html",
+    },
+    {
+        "id": "multiregion_receipt",
+        "title": "Multi-Region Routing & Fairness Lab",
+        "rel_path": "experiments/results/multiregion_receipt.json",
+        "layer": "control_plane",
+        "scheme": "signature",
+        "page_href": "multiregion-lab.html",
     },
     # Layer 4: Security & Evaluation
     {
@@ -336,6 +360,9 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         "data_curation_receipt",
         "edge_quant_receipt",
         "ann_index_receipt",
+        "specdecode_receipt",
+        "multiregion_receipt",
+        "toolbench_receipt",
     ):
         inv_ok = int(data.get("invariants_passed", 0))
         inv_tot = int(data.get("invariants_total", 0))
@@ -463,6 +490,20 @@ def verify_single_receipt(spec: dict[str, str], root: Path | None = None) -> dic
                 signature_ok = True
             else:
                 sig_errors.append("receipt_sha256_mismatch")
+
+    elif scheme == "signature":
+        claimed = data.get("signature")
+        body = {k: v for k, v in data.items() if k != "signature"}
+        computed_sha = canonical_sha256(body)
+        if not _is_hex_sha256(claimed):
+            sig_errors.append("missing_or_malformed_signature")
+            digest_sha = str(claimed or "")
+        else:
+            digest_sha = claimed
+            if claimed == computed_sha:
+                signature_ok = True
+            else:
+                sig_errors.append("signature_mismatch")
 
     elif scheme == "proof_passport":
         ok, errs = verify_passport(data)

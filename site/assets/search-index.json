@@ -9,8 +9,8 @@
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 50,
-    "total": 148
+    "pages": 53,
+    "total": 151
   },
   "items": [
     {
@@ -927,6 +927,72 @@
         "embeddings"
       ],
       "keywords": "ann-index-lab Vector DB & ANN Index Internals Lab Flat · HNSW · IVF-PQ · DiskANN · 1M..100M Vectors & Filter Selectivity Deterministic ANN index internals simulator comparing Flat Brute-Force, HNSW, IVF-PQ, and DiskANN/Vamana across 1M..100M 1536-d vectors with Recall@10, QPS, p95 latency, RAM/SSD footprint, and pre-filter vs post-filter selectivity collapse. ann-index-lab.html vector-db ann hnsw ivf-pq diskann vamana recall qps selectivity filtering embeddings"
+    },
+    {
+      "id": "page:specdecode-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Speculative Decoding, KV-Cache Compression & Constrained Grammar Lab",
+      "subtitle": "Draft-Target · Medusa · EAGLE · H2O KV Eviction · JSON/CFG FSM Masks",
+      "summary": "Deterministic speculative decoding and constrained grammar simulator comparing autoregressive baseline, draft-target, Medusa, EAGLE, and H2O KV eviction across 8B..405B models with exact acceptance-rate speedup, batch crossover, KV HBM savings, and zero-violation FSM bitmask overhead.",
+      "href": "specdecode-lab.html",
+      "tags": [
+        "speculative-decoding",
+        "medusa",
+        "eagle",
+        "kv-cache",
+        "h2o",
+        "grammar",
+        "fsm",
+        "json-schema",
+        "latency",
+        "throughput"
+      ],
+      "keywords": "specdecode-lab Speculative Decoding, KV-Cache Compression & Constrained Grammar Lab Draft-Target · Medusa · EAGLE · H2O KV Eviction · JSON/CFG FSM Masks Deterministic speculative decoding and constrained grammar simulator comparing autoregressive baseline, draft-target, Medusa, EAGLE, and H2O KV eviction across 8B..405B models with exact acceptance-rate speedup, batch crossover, KV HBM savings, and zero-violation FSM bitmask overhead. specdecode-lab.html speculative-decoding medusa eagle kv-cache h2o grammar fsm json-schema latency throughput"
+    },
+    {
+      "id": "page:multiregion-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Multi-Region Active-Active AI Routing, Prefix-Cache Affinity & Fairness Lab",
+      "subtitle": "5 Global GPU Regions · Prefix-Cache Hit Rate · DRF Fairness · EU Sovereignty",
+      "summary": "Deterministic global AI traffic router comparing Nearest-Geo, Round-Robin, Prefix-Cache Affinity, Latency-SLO Hedged, and DRF Tenant-Fair Affinity across 5 GPU regions under brownouts, EU GDPR residency locks, and whale bursts.",
+      "href": "multiregion-lab.html",
+      "tags": [
+        "multi-region",
+        "routing",
+        "prefix-cache",
+        "affinity",
+        "fairness",
+        "drf",
+        "jain",
+        "gdpr",
+        "sovereignty",
+        "failover",
+        "ttft"
+      ],
+      "keywords": "multiregion-lab Multi-Region Active-Active AI Routing, Prefix-Cache Affinity & Fairness Lab 5 Global GPU Regions · Prefix-Cache Hit Rate · DRF Fairness · EU Sovereignty Deterministic global AI traffic router comparing Nearest-Geo, Round-Robin, Prefix-Cache Affinity, Latency-SLO Hedged, and DRF Tenant-Fair Affinity across 5 GPU regions under brownouts, EU GDPR residency locks, and whale bursts. multiregion-lab.html multi-region routing prefix-cache affinity fairness drf jain gdpr sovereignty failover ttft"
+    },
+    {
+      "id": "page:toolbench-lab",
+      "category": "page",
+      "category_label": "Hub Page",
+      "title": "Agentic Tool-Use Pass^k Reliability, Schema Fuzzing & Verifiable-Reward Lab",
+      "subtitle": "pass@k vs pass^k · Schema Drift Fuzzing · Idempotency & Verifiable Rewards",
+      "summary": "Deterministic agentic tool-use reliability simulator comparing zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL policies across 5 production workflows with pass@k vs pass^k divergence and duplicate side-effect risk.",
+      "href": "toolbench-lab.html",
+      "tags": [
+        "tool-use",
+        "pass-k",
+        "tau-bench",
+        "agents",
+        "schema-fuzzing",
+        "idempotency",
+        "verifiable-rewards",
+        "reliability",
+        "rl"
+      ],
+      "keywords": "toolbench-lab Agentic Tool-Use Pass^k Reliability, Schema Fuzzing & Verifiable-Reward Lab pass@k vs pass^k · Schema Drift Fuzzing · Idempotency & Verifiable Rewards Deterministic agentic tool-use reliability simulator comparing zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL policies across 5 production workflows with pass@k vs pass^k divergence and duplicate side-effect risk. toolbench-lab.html tool-use pass-k tau-bench agents schema-fuzzing idempotency verifiable-rewards reliability rl"
     },
     {
       "id": "page:tour",
@@ -2654,5 +2720,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "a4ae90d3061c6c84de63106c8bf87d58bcc5869f9f666823d8cfac5f5562a511"
+  "index_sha256": "f38d1e070a9b28c01486f46f1d7e2fd5242b6c32c741ac6c8997f7eadbb4ca4c"
 }

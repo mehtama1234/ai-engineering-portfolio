@@ -83,6 +83,9 @@
                     "/api/data-curation/simulate",
                     "/api/edge-quant/simulate",
                     "/api/ann-index/simulate",
+                    "/api/specdecode/simulate",
+                    "/api/multiregion/simulate",
+                    "/api/toolbench/simulate",
                     "/api/interview-sim/grade"
                   ]
                 }
@@ -3791,6 +3794,387 @@
                   },
                   "verdict": {
                     "status": "HEALTHY"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/specdecode/simulate": {
+      "post": {
+        "operationId": "simulateSpecDecode",
+        "summary": "Simulate Speculative Decoding speedup, KV-cache compression, and constrained grammar FSM overhead",
+        "description": "Compares vanilla autoregressive, draft-target, Medusa, EAGLE, and H2O KV-eviction speculative decoding across 8B..405B models, 4 KV compression modes, and 4 grammar FSM modes.",
+        "tags": [
+          "Labs & Simulators"
+        ],
+        "x-server": "workbench",
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "strategy_id": {
+                    "type": "string",
+                    "default": "eagle_feature_draft"
+                  },
+                  "target_model_id": {
+                    "type": "string",
+                    "default": "70b"
+                  },
+                  "kv_mode": {
+                    "type": "string",
+                    "default": "fp8_kv"
+                  },
+                  "grammar_mode": {
+                    "type": "string",
+                    "default": "json_schema_fsm"
+                  },
+                  "draft_k": {
+                    "type": "integer",
+                    "default": 5
+                  },
+                  "acceptance_rate": {
+                    "type": "number",
+                    "default": 0.8
+                  },
+                  "batch_size": {
+                    "type": "integer",
+                    "default": 4
+                  },
+                  "context_tokens": {
+                    "type": "integer",
+                    "default": 8192
+                  }
+                }
+              },
+              "example": {
+                "strategy_id": "eagle_feature_draft",
+                "target_model_id": "70b",
+                "kv_mode": "fp8_kv",
+                "grammar_mode": "json_schema_fsm",
+                "draft_k": 5,
+                "acceptance_rate": 0.8,
+                "batch_size": 4,
+                "context_tokens": 8192
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Speculative decoding speedup, KV-cache HBM footprint, grammar FSM overhead, and strategy comparison.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "metrics": {
+                    "speedup_vs_baseline": 2.45,
+                    "schema_violation_rate_pct": 0.0
+                  },
+                  "verdict": {
+                    "status": "PASS"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/multiregion/simulate": {
+      "post": {
+        "operationId": "simulateMultiRegion",
+        "summary": "Simulate Multi-Region Active-Active AI routing, prefix-cache affinity, and DRF tenant fairness",
+        "description": "Compares Nearest-Geo, Round-Robin, Prefix-Cache Affinity, Latency-SLO Hedged, and DRF Tenant-Fair Affinity across 5 global GPU regions under brownouts, EU GDPR locks, and whale bursts.",
+        "tags": [
+          "Labs & Simulators"
+        ],
+        "x-server": "workbench",
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "policy_id": {
+                    "type": "string",
+                    "default": "drf_tenant_fair_affinity"
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "default": "steady_global"
+                  },
+                  "total_rps": {
+                    "type": "number",
+                    "default": 1200
+                  },
+                  "shared_prefix_ratio": {
+                    "type": "number",
+                    "default": 0.7
+                  },
+                  "whale_traffic_share": {
+                    "type": "number",
+                    "default": 0.3
+                  },
+                  "ttft_slo_ms": {
+                    "type": "number",
+                    "default": 450
+                  },
+                  "failover_headroom_pct": {
+                    "type": "number",
+                    "default": 25
+                  }
+                }
+              },
+              "example": {
+                "policy_id": "drf_tenant_fair_affinity",
+                "scenario_id": "steady_global",
+                "total_rps": 1200,
+                "shared_prefix_ratio": 0.7
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Multi-region p50/p95/p99 TTFT, prefix-cache hit rate, Jain's fairness index, GDPR compliance, and regional saturation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "metrics": {
+                    "p99_ttft_ms": 382.4,
+                    "jain_fairness_index": 0.96,
+                    "eu_gdpr_compliant": true
+                  },
+                  "verdict": {
+                    "status": "PASS"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload, malformed Content-Length, or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "invalid_request",
+                  "detail": "Missing or invalid request parameter."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds MAX_POST_BODY_BYTES (1 MiB).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "payload_too_large",
+                  "max_bytes": 1048576
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "internal_server_error",
+                  "detail": "Unexpected backend error."
+                }
+              }
+            }
+          }
+        },
+        "x-source": "workbench_server.py"
+      }
+    },
+    "/api/toolbench/simulate": {
+      "post": {
+        "operationId": "simulateToolBench",
+        "summary": "Simulate Agentic Tool-Use pass@k vs pass^k reliability, schema fuzzing, and idempotency risk",
+        "description": "Compares zero-shot, stderr-retry, strict-schema FSM, idempotent sandbox verification, and verifiable-reward RL across 5 production workflows and 4 adversarial fault profiles.",
+        "tags": [
+          "Labs & Simulators"
+        ],
+        "x-server": "workbench",
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "arch_id": {
+                    "type": "string",
+                    "default": "verifiable_reward_rl_policy"
+                  },
+                  "workflow_id": {
+                    "type": "string",
+                    "default": "refund_ledger_tx"
+                  },
+                  "fault_profile": {
+                    "type": "string",
+                    "default": "schema_drift_nulls"
+                  },
+                  "trials_k": {
+                    "type": "integer",
+                    "default": 8
+                  },
+                  "step_depth": {
+                    "type": "integer",
+                    "default": 6
+                  },
+                  "tool_error_rate": {
+                    "type": "number",
+                    "default": 0.08
+                  },
+                  "idempotency_enforced": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              },
+              "example": {
+                "arch_id": "verifiable_reward_rl_policy",
+                "workflow_id": "refund_ledger_tx",
+                "fault_profile": "schema_drift_nulls",
+                "trials_k": 8,
+                "step_depth": 6,
+                "idempotency_enforced": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agentic pass@1, pass@k, pass^k consistency curve, schema fuzzing survival, and duplicate side-effect risk.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "metrics": {
+                    "pass_at_1": 0.94,
+                    "pass_pow_k": 0.61,
+                    "duplicate_side_effect_risk_pct": 0.0
+                  },
+                  "verdict": {
+                    "status": "PASS"
                   }
                 }
               }

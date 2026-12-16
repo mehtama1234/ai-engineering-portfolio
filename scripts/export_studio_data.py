@@ -209,12 +209,15 @@ def _load_simulators() -> dict[str, Any]:
         finops_lab,
         kernel_fusion_lab,
         memory_lab,
+        moe_routing_lab,
+        multimodal_vlm_lab,
         multiregion_lab,
         posttrain_lab,
         privacy_guardrails_lab,
         rag_lab,
         roofline_sim,
         specdecode_lab,
+        testtime_scaling_lab,
         toolbench_lab,
         voice_lab,
     )
@@ -316,6 +319,21 @@ def _load_simulators() -> dict[str, Any]:
             "catalogs": eval_flywheel_lab.list_eval_flywheel_catalog(),
             "default": eval_flywheel_lab.simulate_eval_flywheel(dict(eval_flywheel_lab.DEFAULT_CONFIG)),
             "receipt": _slim_receipt(_read_json("experiments/results/eval_flywheel_receipt.json")),
+        },
+        "moe_routing": {
+            "catalogs": moe_routing_lab.list_moe_routing_catalog(),
+            "default": moe_routing_lab.simulate_moe_routing(dict(moe_routing_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/moe_routing_receipt.json")),
+        },
+        "testtime_scaling": {
+            "catalogs": testtime_scaling_lab.list_testtime_scaling_catalog(),
+            "default": testtime_scaling_lab.simulate_testtime_scaling(dict(testtime_scaling_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/testtime_scaling_receipt.json")),
+        },
+        "multimodal_vlm": {
+            "catalogs": multimodal_vlm_lab.list_multimodal_vlm_catalog(),
+            "default": multimodal_vlm_lab.simulate_multimodal_vlm(dict(multimodal_vlm_lab.DEFAULT_CONFIG)),
+            "receipt": _slim_receipt(_read_json("experiments/results/multimodal_vlm_receipt.json")),
         },
         "arena": arena.load_or_run_arena(),
     }
@@ -431,8 +449,8 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
 
     # Count checks
     cc_summary = data.get("command_center", {}).get("payload", {}).get("summary", {})
-    if cc_summary.get("receipts_verified") != 28:
-        errors.append(f"Expected 28 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
+    if cc_summary.get("receipts_verified") != 31:
+        errors.append(f"Expected 31 verified command_center receipts, got {cc_summary.get('receipts_verified')}")
     if len(data.get("chapters", [])) != 10:
         errors.append(f"Expected 10 chapters, got {len(data.get('chapters', []))}")
     if len(data.get("labs", [])) != 10:
@@ -464,6 +482,9 @@ def verify_bundle(path: Path = OUTPUT_PATH) -> tuple[bool, list[str]]:
         "kernel_fusion",
         "privacy_guardrails",
         "eval_flywheel",
+        "moe_routing",
+        "testtime_scaling",
+        "multimodal_vlm",
         "arena",
     }
     actual_sims = set(data.get("simulators", {}).keys())

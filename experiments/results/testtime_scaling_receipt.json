@@ -1,0 +1,801 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "testtime-compute-verification-lab",
+  "strategies_total": 5,
+  "benchmarks_total": 4,
+  "verifiers_total": 4,
+  "presets_total": 6,
+  "invariants_passed": 8,
+  "invariants_total": 8,
+  "all_verified": true,
+  "default_simulation": {
+    "config": {
+      "strategy_id": "prm_beam_tree_search",
+      "benchmark_id": "math_olympiad_aime",
+      "verifier_tier": "calibrated_prm_32b",
+      "thinking_budget_tokens": 4096,
+      "samples_n": 16,
+      "base_pass1_pct": 32.0,
+      "cost_per_1m_tokens_usd": 3.0
+    },
+    "strategy": {
+      "id": "prm_beam_tree_search",
+      "name": "PRM Beam & Verification Tree Search",
+      "short_label": "PRM Tree Search",
+      "uses_samples": true,
+      "uses_verifier": true,
+      "uses_majority_vote": false,
+      "uses_tree_pruning": true,
+      "uses_budget_forcing": false,
+      "budget_sensitivity": 0.22,
+      "thinking_budget_mult": 0.52,
+      "description": "Scores intermediate reasoning steps with a Process Reward Model or oracle to prune dead branches early and expand promising subtrees."
+    },
+    "benchmark": {
+      "id": "math_olympiad_aime",
+      "name": "Math Olympiad (AIME / FrontierMath)",
+      "short_label": "Math AIME",
+      "difficulty_factor": 1.0,
+      "prompt_tokens": 450,
+      "base_output_tokens": 900,
+      "step_branching_gain": 1.15,
+      "consensus_coherence": 0.92,
+      "large_10x_1shot_gain_pp": 18.0,
+      "description": "Competition-level integer-answer math problems where scalar consensus is sharp and step-level PRMs catch algebra slips early."
+    },
+    "verifier": {
+      "id": "calibrated_prm_32b",
+      "name": "Calibrated Process RM (32B Step-Level)",
+      "short_label": "Calibrated PRM 32B",
+      "selection_precision": 0.86,
+      "reward_hack_rate": 0.015,
+      "verifier_cost_overhead": 0.22,
+      "verifier_latency_ms_per_sample": 95.0,
+      "step_level": true,
+      "description": "Calibrated 32B step-level Process Reward Model enabling beam pruning with minimal reward-hacking drift up to N=64."
+    },
+    "accuracy_metrics": {
+      "greedy_baseline_acc_pct": 34.68,
+      "oracle_ceiling_pct": 98.5,
+      "scaled_accuracy_pct": 92.89,
+      "accuracy_gain_over_greedy_pp": 58.21,
+      "saturation_gap_pp": 5.61
+    },
+    "compute_economics": {
+      "effective_n_spent": 16.0,
+      "total_reasoning_tokens": 61282,
+      "wall_clock_latency_sec": 84.4,
+      "cost_per_problem_usd": 0.1838,
+      "cost_per_solved_problem_usd": 0.1979,
+      "large_10x_1shot_acc_pct": 50.0,
+      "large_10x_cost_per_solved_usd": 0.1179,
+      "iso_flop_budget_ratio": 3.12,
+      "iso_flop_small_beats_10x": false
+    },
+    "verdict": {
+      "status": "PASS",
+      "code": "PASS",
+      "label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+      "pass_all": true
+    },
+    "strategy_comparison": [
+      {
+        "strategy_id": "greedy_single_pass",
+        "strategy_name": "Greedy Single Pass (1-Shot Baseline)",
+        "strategy_short": "Greedy 1-Shot",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 1.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 34.68,
+        "scaled_accuracy_pct": 34.68,
+        "accuracy_gain_over_greedy_pp": 0.0,
+        "saturation_gap_pp": 0.0,
+        "total_reasoning_tokens": 1964,
+        "wall_clock_latency_sec": 17.93,
+        "cost_per_problem_usd": 0.0059,
+        "cost_per_solved_problem_usd": 0.017,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 0.1,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "WARN",
+        "verdict_code": "WARN_GREEDY_BASELINE_ONLY",
+        "verdict_label": "WARN \u2014 Greedy 1-Shot Baseline (No Test-Time Compute Scaling Applied)",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "best_of_n_orm",
+        "strategy_name": "Best-of-N + Outcome Reward Model",
+        "strategy_short": "Best-of-N",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 89.5,
+        "accuracy_gain_over_greedy_pp": 54.82,
+        "saturation_gap_pp": 9.0,
+        "total_reasoning_tokens": 67678,
+        "wall_clock_latency_sec": 93.35,
+        "cost_per_problem_usd": 0.203,
+        "cost_per_solved_problem_usd": 0.2269,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 3.45,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "PASS",
+        "verdict_code": "PASS",
+        "verdict_label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "majority_vote_sc",
+        "strategy_name": "Self-Consistency Majority Vote",
+        "strategy_short": "Majority Vote",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 81.15,
+        "accuracy_gain_over_greedy_pp": 46.47,
+        "saturation_gap_pp": 17.35,
+        "total_reasoning_tokens": 67678,
+        "wall_clock_latency_sec": 93.35,
+        "cost_per_problem_usd": 0.203,
+        "cost_per_solved_problem_usd": 0.2502,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 3.45,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "WARN",
+        "verdict_code": "WARN_REWARD_HACKING_SATURATION",
+        "verdict_label": "WARN \u2014 Verifier Reward-Hacking Saturation Gap >= 15 pp (Upgrade Verifier or Cap N)",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "prm_beam_tree_search",
+        "strategy_name": "PRM Beam & Verification Tree Search",
+        "strategy_short": "PRM Tree Search",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 92.89,
+        "accuracy_gain_over_greedy_pp": 58.21,
+        "saturation_gap_pp": 5.61,
+        "total_reasoning_tokens": 61282,
+        "wall_clock_latency_sec": 84.4,
+        "cost_per_problem_usd": 0.1838,
+        "cost_per_solved_problem_usd": 0.1979,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 3.12,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "PASS",
+        "verdict_code": "PASS",
+        "verdict_label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "adaptive_budget_forcing_r1",
+        "strategy_name": "Adaptive Budget Forcing (R1 / s1 Style)",
+        "strategy_short": "Budget Force R1",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 10.94,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 91.62,
+        "accuracy_gain_over_greedy_pp": 56.93,
+        "saturation_gap_pp": 6.88,
+        "total_reasoning_tokens": 65501,
+        "wall_clock_latency_sec": 104.28,
+        "cost_per_problem_usd": 0.1965,
+        "cost_per_solved_problem_usd": 0.2145,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 3.33,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "PASS",
+        "verdict_code": "PASS",
+        "verdict_label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+        "pass_all": true
+      }
+    ],
+    "verifier_comparison": [
+      {
+        "strategy_id": "prm_beam_tree_search",
+        "strategy_name": "PRM Beam & Verification Tree Search",
+        "strategy_short": "PRM Tree Search",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "no_verifier",
+        "verifier_short": "No Verifier",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 45.27,
+        "accuracy_gain_over_greedy_pp": 10.58,
+        "saturation_gap_pp": 53.23,
+        "total_reasoning_tokens": 50616,
+        "wall_clock_latency_sec": 82.88,
+        "cost_per_problem_usd": 0.1518,
+        "cost_per_solved_problem_usd": 0.3355,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 2.58,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "FAIL",
+        "verdict_code": "FAIL_UNVERIFIED_SEARCH_WASTE",
+        "verdict_label": "FAIL \u2014 Unverified Search Waste (Sampling N>=4 Without a Verifier or Majority Vote)",
+        "pass_all": false
+      },
+      {
+        "strategy_id": "prm_beam_tree_search",
+        "strategy_name": "PRM Beam & Verification Tree Search",
+        "strategy_short": "PRM Tree Search",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "weak_orm_7b",
+        "verifier_short": "Weak ORM 7B",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 69.03,
+        "accuracy_gain_over_greedy_pp": 34.34,
+        "saturation_gap_pp": 29.47,
+        "total_reasoning_tokens": 54495,
+        "wall_clock_latency_sec": 83.44,
+        "cost_per_problem_usd": 0.1635,
+        "cost_per_solved_problem_usd": 0.2368,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 2.77,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "WARN",
+        "verdict_code": "WARN_REWARD_HACKING_SATURATION",
+        "verdict_label": "WARN \u2014 Verifier Reward-Hacking Saturation Gap >= 15 pp (Upgrade Verifier or Cap N)",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "prm_beam_tree_search",
+        "strategy_name": "PRM Beam & Verification Tree Search",
+        "strategy_short": "PRM Tree Search",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "calibrated_prm_32b",
+        "verifier_short": "Calibrated PRM 32B",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 92.89,
+        "accuracy_gain_over_greedy_pp": 58.21,
+        "saturation_gap_pp": 5.61,
+        "total_reasoning_tokens": 61282,
+        "wall_clock_latency_sec": 84.4,
+        "cost_per_problem_usd": 0.1838,
+        "cost_per_solved_problem_usd": 0.1979,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 3.12,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "PASS",
+        "verdict_code": "PASS",
+        "verdict_label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+        "pass_all": true
+      },
+      {
+        "strategy_id": "prm_beam_tree_search",
+        "strategy_name": "PRM Beam & Verification Tree Search",
+        "strategy_short": "PRM Tree Search",
+        "benchmark_id": "math_olympiad_aime",
+        "benchmark_short": "Math AIME",
+        "verifier_tier": "executable_unit_test_oracle",
+        "verifier_short": "Exec Oracle",
+        "effective_n_spent": 16.0,
+        "greedy_baseline_acc_pct": 34.68,
+        "oracle_ceiling_pct": 98.5,
+        "scaled_accuracy_pct": 98.5,
+        "accuracy_gain_over_greedy_pp": 63.82,
+        "saturation_gap_pp": 0.0,
+        "total_reasoning_tokens": 53040,
+        "wall_clock_latency_sec": 85.12,
+        "cost_per_problem_usd": 0.1591,
+        "cost_per_solved_problem_usd": 0.1615,
+        "large_10x_1shot_acc_pct": 50.0,
+        "large_10x_cost_per_solved_usd": 0.1179,
+        "iso_flop_budget_ratio": 2.7,
+        "iso_flop_small_beats_10x": false,
+        "verdict_status": "PASS",
+        "verdict_code": "PASS",
+        "verdict_label": "PASS \u2014 High-Leverage Test-Time Compute Scaling Within Budget",
+        "pass_all": true
+      }
+    ],
+    "sample_curves": {
+      "greedy_single_pass": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 34.68,
+          "cost_per_solved_problem_usd": 0.017,
+          "saturation_gap_pp": 0.0
+        }
+      ],
+      "best_of_n_orm": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 38.26,
+          "cost_per_solved_problem_usd": 0.0356,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 58.53,
+          "cost_per_solved_problem_usd": 0.0449,
+          "saturation_gap_pp": 3.35
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 74.98,
+          "cost_per_solved_problem_usd": 0.0687,
+          "saturation_gap_pp": 6.19
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 86.06,
+          "cost_per_solved_problem_usd": 0.1186,
+          "saturation_gap_pp": 8.22
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 89.5,
+          "cost_per_solved_problem_usd": 0.2269,
+          "saturation_gap_pp": 9.0
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 89.33,
+          "cost_per_solved_problem_usd": 0.4534,
+          "saturation_gap_pp": 9.17
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 89.16,
+          "cost_per_solved_problem_usd": 0.9074,
+          "saturation_gap_pp": 9.34
+        }
+      ],
+      "majority_vote_sc": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 38.71,
+          "cost_per_solved_problem_usd": 0.0352,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 55.23,
+          "cost_per_solved_problem_usd": 0.0476,
+          "saturation_gap_pp": 7.21
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 68.87,
+          "cost_per_solved_problem_usd": 0.0748,
+          "saturation_gap_pp": 12.76
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 78.17,
+          "cost_per_solved_problem_usd": 0.1305,
+          "saturation_gap_pp": 16.35
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 81.15,
+          "cost_per_solved_problem_usd": 0.2502,
+          "saturation_gap_pp": 17.35
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 81.25,
+          "cost_per_solved_problem_usd": 0.4985,
+          "saturation_gap_pp": 17.25
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 81.31,
+          "cost_per_solved_problem_usd": 0.9951,
+          "saturation_gap_pp": 17.19
+        }
+      ],
+      "prm_beam_tree_search": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 41.84,
+          "cost_per_solved_problem_usd": 0.0297,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 65.85,
+          "cost_per_solved_problem_usd": 0.0362,
+          "saturation_gap_pp": 2.97
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 81.68,
+          "cost_per_solved_problem_usd": 0.0572,
+          "saturation_gap_pp": 4.92
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 90.59,
+          "cost_per_solved_problem_usd": 0.102,
+          "saturation_gap_pp": 6.03
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 92.89,
+          "cost_per_solved_problem_usd": 0.1979,
+          "saturation_gap_pp": 5.61
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 92.89,
+          "cost_per_solved_problem_usd": 0.3947,
+          "saturation_gap_pp": 5.61
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 92.89,
+          "cost_per_solved_problem_usd": 0.7884,
+          "saturation_gap_pp": 5.61
+        }
+      ],
+      "adaptive_budget_forcing_r1": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 50.78,
+          "cost_per_solved_problem_usd": 0.0372,
+          "saturation_gap_pp": 0.0
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 72.26,
+          "cost_per_solved_problem_usd": 0.0476,
+          "saturation_gap_pp": 3.52
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 85.64,
+          "cost_per_solved_problem_usd": 0.0706,
+          "saturation_gap_pp": 5.76
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 91.67,
+          "cost_per_solved_problem_usd": 0.1174,
+          "saturation_gap_pp": 6.83
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 91.62,
+          "cost_per_solved_problem_usd": 0.2145,
+          "saturation_gap_pp": 6.88
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 91.56,
+          "cost_per_solved_problem_usd": 0.4016,
+          "saturation_gap_pp": 6.94
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 91.5,
+          "cost_per_solved_problem_usd": 0.7667,
+          "saturation_gap_pp": 7.0
+        }
+      ]
+    },
+    "reference_curves": {
+      "weak_orm_7b_bon": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 38.26,
+          "cost_per_solved_problem_usd": 0.032
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 51.18,
+          "cost_per_solved_problem_usd": 0.0458
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 59.99,
+          "cost_per_solved_problem_usd": 0.0765
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 64.19,
+          "cost_per_solved_problem_usd": 0.1414
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 63.37,
+          "cost_per_solved_problem_usd": 0.2848
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 60.5,
+          "cost_per_solved_problem_usd": 0.5949
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 57.54,
+          "cost_per_solved_problem_usd": 1.2493
+        }
+      ],
+      "executable_oracle_bon": [
+        {
+          "samples_n": 1,
+          "scaled_accuracy_pct": 38.26,
+          "cost_per_solved_problem_usd": 0.0312
+        },
+        {
+          "samples_n": 2,
+          "scaled_accuracy_pct": 61.65,
+          "cost_per_solved_problem_usd": 0.037
+        },
+        {
+          "samples_n": 4,
+          "scaled_accuracy_pct": 80.74,
+          "cost_per_solved_problem_usd": 0.0553
+        },
+        {
+          "samples_n": 8,
+          "scaled_accuracy_pct": 93.72,
+          "cost_per_solved_problem_usd": 0.0942
+        },
+        {
+          "samples_n": 16,
+          "scaled_accuracy_pct": 97.9,
+          "cost_per_solved_problem_usd": 0.1794
+        },
+        {
+          "samples_n": 32,
+          "scaled_accuracy_pct": 97.9,
+          "cost_per_solved_problem_usd": 0.3578
+        },
+        {
+          "samples_n": 64,
+          "scaled_accuracy_pct": 97.9,
+          "cost_per_solved_problem_usd": 0.7145
+        }
+      ]
+    },
+    "mode": "live_python_simulator"
+  },
+  "benchmarks": [
+    {
+      "preset_id": "aime_prm_tree_n16",
+      "strategy_id": "prm_beam_tree_search",
+      "strategy_name": "PRM Beam & Verification Tree Search",
+      "benchmark_id": "math_olympiad_aime",
+      "benchmark_name": "Math AIME",
+      "verifier_tier": "calibrated_prm_32b",
+      "verifier_name": "Calibrated PRM 32B",
+      "thinking_budget_tokens": 4096,
+      "samples_n": 16,
+      "scaled_accuracy_pct": 92.89,
+      "accuracy_gain_over_greedy_pp": 58.21,
+      "saturation_gap_pp": 5.61,
+      "total_reasoning_tokens": 61282,
+      "wall_clock_latency_sec": 84.4,
+      "cost_per_solved_problem_usd": 0.1979,
+      "iso_flop_small_beats_10x": false,
+      "verdict_status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "preset_id": "aime_weak_orm_n64_hack",
+      "strategy_id": "best_of_n_orm",
+      "strategy_name": "Best-of-N + Outcome Reward Model",
+      "benchmark_id": "math_olympiad_aime",
+      "benchmark_name": "Math AIME",
+      "verifier_tier": "weak_orm_7b",
+      "verifier_name": "Weak ORM 7B",
+      "thinking_budget_tokens": 4096,
+      "samples_n": 64,
+      "scaled_accuracy_pct": 57.54,
+      "accuracy_gain_over_greedy_pp": 22.85,
+      "saturation_gap_pp": 40.96,
+      "total_reasoning_tokens": 239615,
+      "wall_clock_latency_sec": 285.81,
+      "cost_per_solved_problem_usd": 1.2493,
+      "iso_flop_small_beats_10x": false,
+      "verdict_status": "WARN",
+      "verdict": "WARN_REWARD_HACKING_SATURATION"
+    },
+    {
+      "preset_id": "swe_exec_oracle_n16",
+      "strategy_id": "best_of_n_orm",
+      "strategy_name": "Best-of-N + Outcome Reward Model",
+      "benchmark_id": "swe_repo_patch",
+      "benchmark_name": "SWE Patch",
+      "verifier_tier": "executable_unit_test_oracle",
+      "verifier_name": "Exec Oracle",
+      "thinking_budget_tokens": 4096,
+      "samples_n": 16,
+      "scaled_accuracy_pct": 97.86,
+      "accuracy_gain_over_greedy_pp": 67.23,
+      "saturation_gap_pp": 0.64,
+      "total_reasoning_tokens": 95683,
+      "wall_clock_latency_sec": 109.25,
+      "cost_per_solved_problem_usd": 0.2933,
+      "iso_flop_small_beats_10x": true,
+      "verdict_status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "preset_id": "lean_prm_oracle_n32",
+      "strategy_id": "prm_beam_tree_search",
+      "strategy_name": "PRM Beam & Verification Tree Search",
+      "benchmark_id": "formal_proof_lean",
+      "benchmark_name": "Lean 4 Proof",
+      "verifier_tier": "executable_unit_test_oracle",
+      "verifier_name": "Exec Oracle",
+      "thinking_budget_tokens": 8192,
+      "samples_n": 32,
+      "scaled_accuracy_pct": 98.5,
+      "accuracy_gain_over_greedy_pp": 73.49,
+      "saturation_gap_pp": 0.0,
+      "total_reasoning_tokens": 195841,
+      "wall_clock_latency_sec": 250.54,
+      "cost_per_solved_problem_usd": 0.5965,
+      "iso_flop_small_beats_10x": false,
+      "verdict_status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "preset_id": "aime_r1_budget_16k_n8",
+      "strategy_id": "adaptive_budget_forcing_r1",
+      "strategy_name": "Adaptive Budget Forcing (R1 / s1 Style)",
+      "benchmark_id": "math_olympiad_aime",
+      "benchmark_name": "Math AIME",
+      "verifier_tier": "calibrated_prm_32b",
+      "verifier_name": "Calibrated PRM 32B",
+      "thinking_budget_tokens": 16384,
+      "samples_n": 8,
+      "scaled_accuracy_pct": 92.31,
+      "accuracy_gain_over_greedy_pp": 56.99,
+      "saturation_gap_pp": 6.19,
+      "total_reasoning_tokens": 120801,
+      "wall_clock_latency_sec": 284.21,
+      "cost_per_solved_problem_usd": 0.3926,
+      "iso_flop_small_beats_10x": false,
+      "verdict_status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "preset_id": "arc_majority_vote_n16",
+      "strategy_id": "majority_vote_sc",
+      "strategy_name": "Self-Consistency Majority Vote",
+      "benchmark_id": "arc_grid_synthesis",
+      "benchmark_name": "ARC Grid",
+      "verifier_tier": "no_verifier",
+      "verifier_name": "No Verifier",
+      "thinking_budget_tokens": 4096,
+      "samples_n": 16,
+      "scaled_accuracy_pct": 65.0,
+      "accuracy_gain_over_greedy_pp": 32.56,
+      "saturation_gap_pp": 33.5,
+      "total_reasoning_tokens": 62572,
+      "wall_clock_latency_sec": 89.54,
+      "cost_per_solved_problem_usd": 0.2407,
+      "iso_flop_small_beats_10x": false,
+      "verdict_status": "WARN",
+      "verdict": "WARN_REWARD_HACKING_SATURATION"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "all_strategies_benchmarks_verifiers_valid",
+      "passed": true,
+      "detail": "20 strategy x benchmark and 20 strategy x verifier points verified with bounded accuracy, positive tokens/latency/cost, and valid verdicts"
+    },
+    {
+      "id": "INV-02",
+      "name": "verifier_tier_ordering_on_best_of_n",
+      "passed": true,
+      "detail": "Best-of-N (N=16) accuracy by verifier tier: no_verifier (36.5%) < weak_orm_7b (62.3%) < calibrated_prm_32b (89.2%) < executable_oracle (97.9%)"
+    },
+    {
+      "id": "INV-03",
+      "name": "weak_orm_reward_hacking_saturation_vs_oracle",
+      "passed": true,
+      "detail": "At N=64: weak_orm_7b saturation gap=41.0 pp (verdict=WARN_REWARD_HACKING_SATURATION) vs executable_oracle gap=0.60 pp"
+    },
+    {
+      "id": "INV-04",
+      "name": "oracle_and_prm_sample_scaling_monotonic",
+      "passed": true,
+      "detail": "Oracle Best-of-N across N=1..64: 31.9% < 73.2% < 97.4% < 97.8%; PRM Tree Search: 31.7% < 70.8% < 90.9% < 91.8%"
+    },
+    {
+      "id": "INV-05",
+      "name": "adaptive_budget_forcing_monotonic_in_thinking_tokens",
+      "passed": true,
+      "detail": "Adaptive Budget Forcing R1 across 512..32768 thinking tokens: 62.3% < 80.3% < 85.7% < 87.6%"
+    },
+    {
+      "id": "INV-06",
+      "name": "iso_flop_small_plus_search_beats_10x_1shot",
+      "passed": true,
+      "detail": "AIME PRM N=4 (79.8%, $0.0390) beats 10x 1-shot (50.0%, $0.0994); SWE Oracle N=8 also wins iso-FLOP"
+    },
+    {
+      "id": "INV-07",
+      "name": "majority_vote_outperforms_unverified_best_of_n",
+      "passed": true,
+      "detail": "At N=16 with no_verifier: majority_vote_sc=70.6% vs best_of_n_orm=38.3% (FAIL_UNVERIFIED_SEARCH_WASTE)"
+    },
+    {
+      "id": "INV-08",
+      "name": "cost_per_solved_problem_and_latency_physics",
+      "passed": true,
+      "detail": "Tokens and wall-clock latency strictly increase from N=1 to N=64; 3x token price increase yields 3.00x cost per solved problem"
+    }
+  ],
+  "signature": "5141376c75e66e20865677422d008948eae3939856cc6b3fcd0fd58e4a7dfa5d"
+}

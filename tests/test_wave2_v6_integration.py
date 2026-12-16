@@ -91,8 +91,8 @@ def test_live_get_command_center_snapshot(live_workbench_url: str) -> None:
     assert status == 200
     check = verify_command_center_snapshot(snap)
     assert check["verified"] is True, f"Snapshot verification failed: {check['errors']}"
-    assert check["receipts_total"] == 28
-    assert check["receipts_verified"] == 28
+    assert check["receipts_total"] == 31
+    assert check["receipts_verified"] == 31
 
 
 def test_live_get_cert_exam(live_workbench_url: str) -> None:
@@ -241,8 +241,8 @@ def test_grouped_navigation_and_v6_site_artifacts() -> None:
     search_index_data = json.loads((SITE_DIR / "assets/search-index.json").read_text(encoding="utf-8"))
     ok, errs = verify_search_index(search_index_data)
     assert ok, f"search-index.json failed verification: {errs}"
-    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 56
-    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 154
+    assert search_index_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 59
+    assert search_index_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 157
     indexed_hrefs = {item["href"] for item in search_index_data["items"]}
     for page_name in v6_pages:
         assert page_name in indexed_hrefs, f"{page_name} missing from search-index.json"
@@ -329,9 +329,9 @@ def test_go_script_has_34_stages() -> None:
     totals = {total for _, total in matches}
     assert len(totals) == 1, f"Inconsistent stage totals in ./go: {totals}"
     total = next(iter(totals))
-    assert total == 52, f"Expected exactly 52 stages in ./go, got {total}"
+    assert total == 55, f"Expected exactly 55 stages in ./go, got {total}"
     stages = [idx for idx, _ in matches]
-    assert stages == list(range(1, 53)), f"Expected contiguous stages 1..52 in ./go, got {stages}"
+    assert stages == list(range(1, 56)), f"Expected contiguous stages 1..55 in ./go, got {stages}"
 
     voice_pos = go_text.index("ai_jobs.voice_lab")
     cc_pos = go_text.index("ai_jobs.command_center")

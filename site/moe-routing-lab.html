@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixture-of-Experts (MoE) Routing, All-to-All Dispatch &amp; Load-Balancing Lab — AI Jobs · Sense to Silicon</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/boards.css">
+  <link rel="stylesheet" href="kit/course.css">
+  <link rel="stylesheet" href="kit/site.css">
+  <link rel="stylesheet" href="reader.css">
+  <style>
+    .sd-bar { position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line); }
+    .sd-bar__in { position:relative; max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .sd-brand { font:600 15px/1.2 var(--font-display); color:var(--ink); text-decoration:none; letter-spacing:-0.01em; }
+    .sd-nav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .sd-nav__a { font:500 13.5px/1.2 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .sd-nav__a:hover, .sd-nav__a.is-on { color:var(--ink); border-bottom-color:var(--rust); }
+    .sd-more { position:relative; }
+    .sd-more__sum { list-style:none; cursor:pointer; font:500 13.5px/1.2 var(--font-label); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; padding:4px 2px; border-bottom:2px solid transparent; user-select:none; white-space:nowrap; }
+    .sd-more__sum::-webkit-details-marker { display:none; }
+    .sd-more__sum:hover, .sd-more__sum:focus-visible, .sd-more__sum.is-on, .sd-more[open] > .sd-more__sum { color:var(--ink); border-bottom-color:var(--rust); outline:none; }
+    .sd-more__menu { position:absolute; left:0; right:auto; top:calc(100% + 8px); min-width:210px; max-width:min(260px, calc(100vw - 24px)); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius-research); padding:8px; display:grid; grid-template-columns:1fr; gap:2px; box-shadow:0 10px 28px rgba(0,0,0,0.16); z-index:60; }
+    .sd-more[data-align="right"] > .sd-more__menu { right:0; left:auto; }
+    .sd-more__a { display:block; padding:6px 10px; border-radius:var(--radius-mark); font:500 13px/1.25 var(--font-label); color:var(--muted); text-decoration:none; letter-spacing:0.04em; text-transform:uppercase; }
+    .sd-more__a:hover, .sd-more__a:focus-visible, .sd-more__a.is-on { background:var(--sand); color:var(--ink); outline:none; }
+    .sd-more__a.is-on { border-left:3px solid var(--rust); padding-left:7px; }
+    .sd-search-btn { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--sand); color:var(--ink); font:600 12px/1.1 var(--font-label); letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+    .sd-search-btn:hover, .sd-search-btn:focus-visible { background:var(--rust); border-color:var(--rust); color:var(--on-rust); outline:none; }
+    .sd-search-btn kbd { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; padding:1px 4px; border:1px solid currentColor; border-radius:3px; opacity:0.9; }
+    .sd-bar .ck-theme { color:var(--ink); border-color:var(--line-strong); background:transparent; }
+    .sd-bar .ck-theme:hover, .sd-bar .ck-theme:focus-visible { background:var(--sand); border-color:var(--rust); color:var(--ink); }
+    .sd-wrap { max-width:1160px; margin:0 auto; padding:28px 20px 56px; }
+    .sd-hero { background:var(--espresso); color:var(--on-espresso); padding:44px 20px; }
+    .sd-hero__in { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:28px; align-items:center; }
+    .sd-hero h1 { margin:0 0 12px; font:500 clamp(28px,4vw,44px)/1.12 var(--font-display); color:var(--on-espresso); }
+    .sd-hero__ans { font:italic 19px/1.45 var(--font-body); opacity:0.92; margin:0 0 22px; }
+    .sd-btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .sd-btn { display:inline-block; padding:10px 16px; border-radius:var(--radius-mark); font:600 13px/1 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:1px solid var(--on-espresso); color:var(--on-espresso); }
+    .sd-btn--rust { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .sd-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .sd-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-research); padding:14px 16px; }
+    .sd-stat strong { display:block; font:600 26px/1.15 var(--font-display); color:var(--on-espresso); }
+    .sd-stat span { font:500 12px/1.35 var(--font-label); letter-spacing:0.06em; text-transform:uppercase; opacity:0.82; }
+    .sd-sec { margin:36px 0; }
+    .sd-sec h2 { font:500 26px/1.2 var(--font-display); margin:0 0 12px; color:var(--ink); }
+    .sd-lead { font:400 17px/1.55 var(--font-body); color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .sd-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .sd-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-card h3 { margin:0; font:500 19px/1.25 var(--font-display); color:var(--ink); }
+    .sd-card p { margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
+    .sd-code { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; color:var(--ink); }
+    .sd-svg { width:100%; height:auto; display:block; }
+    .sd-strip { background:var(--sand); border-top:2px solid var(--rust); padding:12px 16px; font-size:14.5px; color:var(--ink); margin-top:8px; border-radius:0 0 var(--radius-research) var(--radius-research); }
+    .sd-table-wrap { width:100%; overflow-x:auto; }
+    .sd-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    .sd-table th, .sd-table td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .sd-table th { font:600 12px/1.3 var(--font-label); text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .sd-close { background:var(--espresso); color:var(--on-espresso); padding:32px 20px; margin-top:44px; }
+    .sd-close__in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .sd-filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .sd-filter input, .sd-filter select { padding:9px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-mark); background:var(--paper); color:var(--ink); font:400 14px/1.2 var(--font-body); min-width:200px; max-width:100%; }
+    .sd-ch-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    @media (max-width:820px) {
+      .sd-hero__in { grid-template-columns:1fr; }
+      .vs-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .sd-more { position:static; }
+      .sd-more__menu, .sd-more[data-align="right"] > .sd-more__menu { left:12px; right:12px; top:calc(100% + 4px); width:auto; min-width:0; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    
+    .sd-btn--rust { color:var(--on-rust); }
+    .moe-wrap, .moe-wrap * { box-sizing:border-box; }
+    .moe-wrap code { word-break:break-word; overflow-wrap:anywhere; }
+    .moe-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .moe-btn { display:inline-block; padding:9px 13px; border-radius:var(--radius-mark); font:600 12px/1.15 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer; }
+    .moe-btn:hover { border-color:var(--rust); }
+    .moe-btn--primary { background:var(--rust); border-color:var(--rust); color:var(--on-rust); }
+    .moe-btn--primary:hover { opacity:0.92; }
+    .moe-workbench { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+    .moe-panel { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-research); padding:14px; min-width:0; }
+    .moe-panel h3 { margin:0 0 10px; font:600 15px/1.3 var(--font-display); color:var(--ink); }
+    .moe-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .moe-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .moe-label { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .moe-label strong { color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .moe-select { width:100%; max-width:100%; padding:7px 9px; border-radius:var(--radius-mark); border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:500 13px/1.25 var(--font-body); }
+    .moe-range { width:100%; max-width:100%; accent-color:var(--rust); cursor:pointer; }
+    .moe-banner { padding:10px 12px; border-radius:var(--radius-mark); border:1px solid var(--line); font-size:14px; line-height:1.45; color:var(--ink); margin-bottom:12px; }
+    .moe-banner--ok { border-left:4px solid var(--rust); background:var(--peach-soft); }
+    .moe-banner--warn { border-left:4px solid var(--hold); background:var(--hold-wash); }
+    .moe-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .moe-metric { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-mark); padding:9px 11px; min-width:0; }
+    .moe-metric__k { font:600 11px/1.2 var(--font-label); text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .moe-metric__v { font:700 15.5px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
+    .moe-metric__sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .moe-charts { display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .moe-chart-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:12px; min-width:0; }
+    .moe-chart-card h3 { margin:0 0 8px; font:600 14.5px/1.3 var(--font-display); color:var(--ink); }
+    .moe-ladder { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
+    .moe-rung { background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--rust); border-radius:var(--radius-mark); padding:9px 12px; font-size:14px; line-height:1.45; }
+    .moe-rung strong { color:var(--ink); }
+    .moe-pre { background:var(--sand); border:1px solid var(--line); border-radius:var(--radius-mark); padding:10px 12px; font:400 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; overflow-x:auto; max-width:100%; margin:8px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    @media (max-width:860px) {
+      .moe-workbench { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .moe-controls, .moe-metrics { grid-template-columns:1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="sd-bar">
+    <div class="sd-bar__in">
+      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <nav class="sd-nav" aria-label="Primary"><details class="sd-more" name="sd-nav-group" data-nav-group="start"><summary class="sd-more__sum">Start &#9662;</summary><div class="sd-more__menu" role="menu"><a href="index.html" class="sd-more__a">Home</a><a href="flagships.html" class="sd-more__a">Flagships</a><a href="deck.html" class="sd-more__a">12-Slide Deck</a><a href="one-pager.html" class="sd-more__a">1-Page Brief</a><a href="studio/index.html" class="sd-more__a">Signal Desk Studio</a><a href="tour.html" class="sd-more__a">3-Min Tour</a><a href="command-center.html" class="sd-more__a">Command Center</a><a href="quickstart.html" class="sd-more__a">Quickstart</a><a href="showcase.html" class="sd-more__a">Showcase</a><a href="chapter-01.html" class="sd-more__a">Chapters</a><a href="deep-reads.html" class="sd-more__a">Deep Reads</a><a href="bridge.html" class="sd-more__a">Market Bridge</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="systems"><summary class="sd-more__sum">Systems &#9662;</summary><div class="sd-more__menu" role="menu"><a href="control-plane.html" class="sd-more__a">Control Plane</a><a href="architecture.html" class="sd-more__a">Architecture</a><a href="products.html" class="sd-more__a">Products</a><a href="packages.html" class="sd-more__a">Packages</a><a href="workbench.html" class="sd-more__a">Workbench</a><a href="api-docs.html" class="sd-more__a">API Explorer</a><a href="themes.html" class="sd-more__a">Themes</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="labs"><summary class="sd-more__sum is-on">Labs &#9662;</summary><div class="sd-more__menu" role="menu"><a href="roofline.html" class="sd-more__a">Roofline</a><a href="cluster-lab.html" class="sd-more__a">Cluster Lab</a><a href="posttrain-lab.html" class="sd-more__a">Post-Train</a><a href="rag-lab.html" class="sd-more__a">RAG Lab</a><a href="memory-lab.html" class="sd-more__a">Memory Lab</a><a href="voice-lab.html" class="sd-more__a">Voice Lab</a><a href="finops-lab.html" class="sd-more__a">FinOps Lab</a><a href="data-curation-lab.html" class="sd-more__a">Data Curation</a><a href="edge-quant-lab.html" class="sd-more__a">Edge Quant</a><a href="ann-index-lab.html" class="sd-more__a">ANN Index</a><a href="specdecode-lab.html" class="sd-more__a">SpecDecode</a><a href="multiregion-lab.html" class="sd-more__a">Multi-Region</a><a href="toolbench-lab.html" class="sd-more__a">ToolBench</a><a href="kernel-fusion-lab.html" class="sd-more__a">Kernel Fusion</a><a href="privacy-guardrails-lab.html" class="sd-more__a">Privacy & Guardrails</a><a href="eval-flywheel-lab.html" class="sd-more__a">Eval Flywheel</a><a href="moe-routing-lab.html" class="sd-more__a is-on">MoE Routing</a><a href="testtime-scaling-lab.html" class="sd-more__a">Test-Time Scaling</a><a href="multimodal-vlm-lab.html" class="sd-more__a">Multimodal VLM</a><a href="rollout-lab.html" class="sd-more__a">Rollout Lab</a><a href="agent-debugger.html" class="sd-more__a">Agent Debugger</a><a href="lab-studio.html" class="sd-more__a">Lab Studio</a><a href="sandbox.html" class="sd-more__a">Sandbox</a><a href="design-studio.html" class="sd-more__a">Design Studio</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="security" data-align="right"><summary class="sd-more__sum">Security &#9662;</summary><div class="sd-more__menu" role="menu"><a href="redteam.html" class="sd-more__a">Red-Team</a><a href="war-room.html" class="sd-more__a">War Room</a><a href="arena.html" class="sd-more__a">Arena</a><a href="compliance.html" class="sd-more__a">Compliance</a><a href="leaderboard.html" class="sd-more__a">Leaderboard</a><a href="ledger.html" class="sd-more__a">Ledger</a></div></details><details class="sd-more" name="sd-nav-group" data-nav-group="career" data-align="right"><summary class="sd-more__sum">Career &#9662;</summary><div class="sd-more__menu" role="menu"><a href="certification.html" class="sd-more__a">Capstone Exam</a><a href="interview-sim.html" class="sd-more__a">Interview Sim</a><a href="briefings.html" class="sd-more__a">Briefings</a><a href="career-os.html" class="sd-more__a">Career OS</a><a href="passport.html" class="sd-more__a">Passport</a><a href="interview.html" class="sd-more__a">Interview</a><a href="pulse.html" class="sd-more__a">Pulse</a></div></details>
+        <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
+        <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+  
+    <section class="sd-hero">
+      <div class="sd-hero__in">
+        <div>
+          <div class="ev-pills" style="margin-bottom:10px;">
+            <span class="ev-pill ev-pill--rust">Sparse Frontier Systems &amp; Expert Parallelism</span>
+            <span class="ev-pill">5 Routing Strategies &middot; 4 Interconnects &middot; 4 Skew Profiles</span>
+          </div>
+          <h1>Mixture-of-Experts (MoE) Routing, All-to-All Dispatch &amp; Load-Balancing Lab</h1>
+          <p class="sd-hero__ans">Compare Dense FFN baselines, Top-2 Auxiliary-Loss EP, Aux-Loss-Free Dynamic Bias EP, Expert-Choice Routing, and Shared+Routed DualPipe EP across NVLink 5.0 NVL72, NVLink 4.0 H100, InfiniBand NDR 400G, and RoCEv2 200G fabrics. Quantify active FLOPs sparsity, All-to-All dispatch latency, straggler load imbalance, dropped-token rates, overlap efficiency, and effective MFU.</p>
+          <div class="sd-btns">
+            <a class="sd-btn sd-btn--rust" href="#moe-routing-lab">Launch Simulator</a>
+            <a class="sd-btn" href="kernel-fusion-lab.html">Kernel Fusion Lab</a>
+          </div>
+        </div>
+        <div class="sd-stats">
+          <div class="sd-stat"><strong>5 Strategies</strong><span>Dense to DualPipe EP</span></div>
+          <div class="sd-stat"><strong id="moe-mode-badge">CHECKING</strong><span>Execution Runtime</span></div>
+          <div class="sd-stat"><strong>8/8 Pass</strong><span>CI Physics Invariants</span></div>
+          <div class="sd-stat"><strong><code>b2d3332f93</code></strong><span>Receipt SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sd-wrap moe-wrap" id="moe-routing-lab">
+      <section class="sd-sec">
+        <div class="sd-card" style="border-left:4px solid var(--rust);">
+          <div class="ev-pills"><span class="ev-pill ev-pill--rust">Everyday Mental Model</span></div>
+          <h3>A Hospital Triage Desk Routing Patients Across Specialist Clinics Connected by Hallways</h3>
+          <p>A dense Transformer sends every single token through every weight in the building&mdash;like making every patient visit all 64 hospital departments even for a sprained ankle. A Mixture-of-Experts model puts a fast triage nurse (the router) at the front door to send each token to just 2 specialists. That slashes compute per token by more than 10x, but introduces two real-world bottlenecks. First, if the 64 clinics sit in different buildings across a narrow hallway (All-to-All network dispatch over InfiniBand or Ethernet), shuttling patients back and forth takes longer than the exam itself. Second, if a sudden flu wave sends 3x as many patients to one popular clinic (hot-expert skew), every other doctor waits idle while the overloaded waiting room turns patients away (dropped tokens). Aux-loss-free bias nudges triage queues smoothly, Expert-Choice lets each doctor pull an equal caseload, and Shared+DualPipe keeps general practitioners on every floor while overlapping hallway walks with exams.</p>
+          <p class="sd-strip" style="margin-top:6px;"><strong>Plain Rule:</strong> Sparse MoE trades dense FLOPs for All-to-All network traffic and load-balance risk. Keep hot experts damped, stay inside NVLink domains when possible, and overlap dispatch with compute.</p>
+        </div>
+
+        <div class="sd-card" style="margin-top:14px;">
+          <div class="ev-pills"><span class="ev-pill">5-Rung Why-Ladder</span></div>
+          <h3>From Sparse Compute Gains to Rack-Scale NVLink All-to-All &amp; Aux-Loss-Free Balancing</h3>
+          <div class="moe-ladder">
+            <div class="moe-rung"><strong>Rung 1 &mdash; Why do frontier models replace dense FFNs with sparse MoE layers?</strong> Activating <code>k=2</code> out of <code>E=64</code> experts cuts active FFN FLOPs per token to ~3&ndash;6% of total capacity, multiplying token throughput per GPU by over 10x at constant parameter count.</div>
+            <div class="moe-rung"><strong>Rung 2 &mdash; Why does Expert Parallelism slow down as EP degree grows from 1 to 64?</strong> Every MoE layer runs two All-to-All collectives (dispatch and combine) moving <code>2 &middot; T &middot; k &middot; d &middot; b &middot; (EP-1)/EP</code> bytes across GPUs; crossing out of an 8-GPU NVLink4 domain into 50 GB/s InfiniBand or 25 GB/s RoCEv2 exposes massive wire and congestion latency.</div>
+            <div class="moe-rung"><strong>Rung 3 &mdash; Why does classic Top-2 auxiliary loss fail under domain skew or hot-expert collapse?</strong> Strong auxiliary loss penalties fight the language-modeling gradient, while weak penalties let hot experts hit &gt;3x mean load, stalling all peer GPUs and overflowing fixed <code>capacity_factor</code> buffers so 10&ndash;45% of tokens get dropped.</div>
+            <div class="moe-rung"><strong>Rung 4 &mdash; Why do Aux-Loss-Free Dynamic Bias and Expert-Choice prevent routing collapse?</strong> Aux-loss-free balancing adjusts per-expert bias terms outside gradient descent to damp load imbalance without hurting model quality, while Expert-Choice lets each expert pick exactly <code>C</code> tokens to hold imbalance near <code>1.0x</code>.</div>
+            <div class="moe-rung"><strong>Rung 5 &mdash; Why combine Shared + Fine-Grained Routed Experts with DualPipe on NVLink5 NVL72?</strong> Local shared experts absorb common tokens with zero network hops, node-limited routing trims cross-rank payload, DualPipe overlaps up to 88% of All-to-All latency with GEMM compute, and a 72-GPU NVLink5 switch keeps EP=64 inside a single 900 GB/s fabric.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Interactive MoE Routing &amp; All-to-All Dispatch Workbench</h2>
+        <p class="sd-lead" id="moe-mode-note">Detecting runtime mode...</p>
+
+        <div class="moe-presets" role="group" aria-label="MoE routing presets">
+          <button type="button" class="moe-btn moe-btn--primary" data-strategy="shared_plus_routed_deepseek_ep" data-interconnect="nvlink5_b200_72" data-skew="domain_skew_code_math" data-experts="64" data-k="2" data-cf="1.25" data-ep="8" data-toks="32768">NVL72 Shared+DualPipe</button><button type="button" class="moe-btn" data-strategy="dense_baseline" data-interconnect="nvlink5_b200_72" data-skew="balanced_pretrain" data-experts="64" data-k="2" data-cf="1.25" data-ep="8" data-toks="32768">NVL72 Dense Baseline</button><button type="button" class="moe-btn" data-strategy="top2_aux_loss_ep" data-interconnect="nvlink4_h100_8" data-skew="domain_skew_code_math" data-experts="64" data-k="2" data-cf="1.25" data-ep="8" data-toks="32768">H100 Top-2 AuxLoss</button><button type="button" class="moe-btn" data-strategy="aux_loss_free_bias_ep" data-interconnect="infiniband_ndr_400g" data-skew="multilingual_tail_burst" data-experts="64" data-k="2" data-cf="1.25" data-ep="16" data-toks="32768">IB NDR Aux-Free EP=16</button><button type="button" class="moe-btn" data-strategy="expert_choice_routing" data-interconnect="nvlink5_b200_72" data-skew="hot_expert_collapse" data-experts="128" data-k="4" data-cf="1.25" data-ep="32" data-toks="32768">Expert-Choice Collapse</button><button type="button" class="moe-btn" data-strategy="top2_aux_loss_ep" data-interconnect="roce_v2_200g" data-skew="hot_expert_collapse" data-experts="64" data-k="2" data-cf="1.25" data-ep="32" data-toks="32768">RoCEv2 Collapse FAIL</button>
+        </div>
+
+        <div class="moe-workbench">
+          <div class="moe-panel">
+            <h3>Routing, Fabric, Skew &amp; Parallelism Controls</h3>
+            <div class="moe-controls">
+              <label class="moe-field">
+                <span class="moe-label">Routing Strategy</span>
+                <select id="moe-strategy" class="moe-select"><option value="dense_baseline">Dense FFN Baseline (All Params Active)</option><option value="top2_aux_loss_ep">Top-2 Gating + Aux Loss (Classic EP)</option><option value="aux_loss_free_bias_ep">Aux-Loss-Free Dynamic Bias EP</option><option value="expert_choice_routing">Expert-Choice Routing (Top-C Tokens/Expert)</option><option value="shared_plus_routed_deepseek_ep" selected>Shared + Routed Experts + DualPipe EP</option></select>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Cluster Interconnect</span>
+                <select id="moe-interconnect" class="moe-select"><option value="nvlink5_b200_72" selected>NVLink 5.0 GB200 NVL72 (900 GB/s Unidir)</option><option value="nvlink4_h100_8">NVLink 4.0 H100 8-GPU Node (450 GB/s + IB)</option><option value="infiniband_ndr_400g">InfiniBand NDR 400G RDMA (50 GB/s)</option><option value="roce_v2_200g">RoCEv2 200G Ethernet (25 GB/s)</option></select>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Workload Skew Profile</span>
+                <select id="moe-skew" class="moe-select"><option value="balanced_pretrain">Balanced Pretrain Corpus</option><option value="domain_skew_code_math" selected>Domain Skew (Code &amp; Math Heavy)</option><option value="multilingual_tail_burst">Multilingual Long-Tail Burst</option><option value="hot_expert_collapse">Hot-Expert Routing Collapse</option></select>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Total Experts (E) <strong id="moe-experts-val">64</strong></span>
+                <input id="moe-experts" class="moe-range" type="range" min="8" max="256" step="8" value="64"/>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Active Experts (k) <strong id="moe-k-val">2</strong></span>
+                <input id="moe-k" class="moe-range" type="range" min="1" max="8" step="1" value="2"/>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Capacity Factor <strong id="moe-cf-val">1.25</strong></span>
+                <input id="moe-cf" class="moe-range" type="range" min="1.0" max="2.0" step="0.05" value="1.25"/>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">EP Degree (GPUs) <strong id="moe-ep-val">8</strong></span>
+                <input id="moe-ep" class="moe-range" type="range" min="1" max="64" step="1" value="8"/>
+              </label>
+              <label class="moe-field">
+                <span class="moe-label">Tokens / Batch <strong id="moe-toks-val">32,768</strong></span>
+                <input id="moe-toks" class="moe-range" type="range" min="4096" max="131072" step="4096" value="32768"/>
+              </label>
+            </div>
+          </div>
+
+          <div class="moe-panel">
+            <h3>Live All-to-All, Load Balance &amp; MFU Verdict</h3>
+            <div id="moe-banner" class="moe-banner moe-banner--ok">
+              <strong>PASS — Balanced Routing, Low Token Drops &amp; High Effective MFU</strong> &mdash;
+              Shared + Routed Experts + DualPipe EP on NVLink5 NVL72
+              (8x EP, Code/Math Skew) incurs
+              0.92 ms All-to-All, 1.11x imbalance,
+              0.16% drops, and 48.9% effective MFU.
+            </div>
+
+            <div class="moe-metrics">
+              <div class="moe-metric">
+                <div class="moe-metric__k">Active FLOPs Ratio</div>
+                <div class="moe-metric__v" id="moe-m-active">6.06%</div>
+                <div class="moe-metric__sub" id="moe-m-active-sub">Ratio 0.0606 of total FFN</div>
+              </div>
+              <div class="moe-metric">
+                <div class="moe-metric__k">All-to-All Latency</div>
+                <div class="moe-metric__v" id="moe-m-a2a">0.92 ms</div>
+                <div class="moe-metric__sub" id="moe-m-a2a-sub">733 MB @ 900 GB/s</div>
+              </div>
+              <div class="moe-metric">
+                <div class="moe-metric__k">Load Imbalance</div>
+                <div class="moe-metric__v" id="moe-m-imb">1.11x</div>
+                <div class="moe-metric__sub" id="moe-m-imb-sub">Max / Mean expert tokens</div>
+              </div>
+              <div class="moe-metric">
+                <div class="moe-metric__k">Dropped Tokens</div>
+                <div class="moe-metric__v" id="moe-m-drop">0.16%</div>
+                <div class="moe-metric__sub" id="moe-m-drop-sub">Buffer CF=1.25</div>
+              </div>
+              <div class="moe-metric">
+                <div class="moe-metric__k">Comm Overlap &amp; MFU</div>
+                <div class="moe-metric__v" id="moe-m-mfu">48.9%</div>
+                <div class="moe-metric__sub" id="moe-m-mfu-sub">Overlap 88.0% &middot; 1100 TF</div>
+              </div>
+              <div class="moe-metric">
+                <div class="moe-metric__k">Token Throughput</div>
+                <div class="moe-metric__v" id="moe-m-tps">170,684</div>
+                <div class="moe-metric__sub" id="moe-m-tps-sub">tok/s/GPU (32-layer stack)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="moe-charts">
+          <div class="moe-chart-card">
+            <h3>All-to-All Dispatch Latency (ms) &amp; Effective MFU (%) Across EP Degree 1&ndash;64</h3>
+            <div id="moe-ep-host"><svg class="sd-svg" id="moe-svg-ep" viewBox="0 0 720 290" role="img" aria-label="All-to-All network latency in milliseconds and Effective MFU percentage across Expert Parallelism degrees 1 to 64"><rect x="0" y="0" width="720" height="290" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="58" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">All-to-All Dispatch+Combine (ms)</text><text x="396" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Effective MFU (% of Peak)</text><line x1="58" y1="242.0" x2="318" y2="242.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="51" y="245.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">0.0</text><line x1="396" y1="242.0" x2="596" y2="242.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="389" y="245.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">0%</text><line x1="58" y1="192.5" x2="318" y2="192.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="51" y="196.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">19.3</text><line x1="396" y1="192.5" x2="596" y2="192.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="389" y="196.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">25%</text><line x1="58" y1="143.0" x2="318" y2="143.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="51" y="146.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">38.6</text><line x1="396" y1="143.0" x2="596" y2="143.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="389" y="146.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">50%</text><line x1="58" y1="93.5" x2="318" y2="93.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="51" y="97.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">57.9</text><line x1="396" y1="93.5" x2="596" y2="93.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="389" y="97.0" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">75%</text><line x1="58" y1="44.0" x2="318" y2="44.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="51" y="47.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">77.2</text><line x1="396" y1="44.0" x2="596" y2="44.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="389" y="47.5" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">100%</text><line x1="58.0" y1="44" x2="58.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="58.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">1</text><line x1="396.0" y1="44" x2="396.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="396.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">1</text><line x1="101.3" y1="44" x2="101.3" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="101.3" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">2</text><line x1="429.3" y1="44" x2="429.3" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="429.3" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">2</text><line x1="144.7" y1="44" x2="144.7" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="144.7" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">4</text><line x1="462.7" y1="44" x2="462.7" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="462.7" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">4</text><line x1="188.0" y1="44" x2="188.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="188.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">8</text><line x1="496.0" y1="44" x2="496.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="496.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">8</text><line x1="231.3" y1="44" x2="231.3" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="231.3" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">16</text><line x1="529.3" y1="44" x2="529.3" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="529.3" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">16</text><line x1="274.7" y1="44" x2="274.7" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="274.7" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">32</text><line x1="562.7" y1="44" x2="562.7" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="562.7" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">32</text><line x1="318.0" y1="44" x2="318.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="318.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">64</text><line x1="596.0" y1="44" x2="596.0" y2="242" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="596.0" y="257" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">64</text><line x1="58" y1="44" x2="58" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="58" y1="242" x2="318" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="396" y1="44" x2="396" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="396" y1="242" x2="596" y2="242" stroke="var(--line-strong)" stroke-width="1.5"/><polyline fill="none" stroke="var(--rust)" stroke-width="3.0" points="58.0,242.0 101.3,240.7 144.7,240.0 188.0,239.6 231.3,239.4 274.7,239.2 318.0,239.1"/><polyline fill="none" stroke="var(--rust)" stroke-width="3.0" points="396.0,143.4 429.3,144.4 462.7,144.9 496.0,145.2 529.3,145.4 562.7,145.5 596.0,145.6"/><line x1="610" y1="62" x2="624" y2="62" stroke="var(--rust)" stroke-width="3.0"/><text x="629" y="66" fill="var(--rust)" font-family="var(--font-label)" font-size="9.5" font-weight="700">NVLink5 NVL72</text><polyline fill="none" stroke="var(--mark-2)" stroke-width="2.0" stroke-dasharray="6 3" points="58.0,242.0 101.3,239.4 144.7,237.8 188.0,236.9 231.3,211.7 274.7,197.1 318.0,188.2"/><polyline fill="none" stroke="var(--mark-2)" stroke-width="2.0" stroke-dasharray="6 3" points="396.0,142.7 429.3,143.6 462.7,144.2 496.0,144.5 529.3,152.3 562.7,173.2 596.0,183.8"/><line x1="610" y1="96" x2="624" y2="96" stroke="var(--mark-2)" stroke-width="2.0" stroke-dasharray="6 3"/><text x="629" y="100" fill="var(--ink)" font-family="var(--font-label)" font-size="9.5" font-weight="500">NVLink4 8xH100</text><polyline fill="none" stroke="var(--mark-3)" stroke-width="2.0" stroke-dasharray="4 3" points="58.0,242.0 101.3,217.5 144.7,201.8 188.0,191.3 231.3,183.4 274.7,177.2 318.0,171.7"/><polyline fill="none" stroke="var(--mark-3)" stroke-width="2.0" stroke-dasharray="4 3" points="396.0,142.7 429.3,150.6 462.7,165.9 496.0,180.5 529.3,188.2 562.7,193.1 596.0,196.6"/><line x1="610" y1="130" x2="624" y2="130" stroke="var(--mark-3)" stroke-width="2.0" stroke-dasharray="4 3"/><text x="629" y="134" fill="var(--ink)" font-family="var(--font-label)" font-size="9.5" font-weight="500">IB NDR 400G</text><polyline fill="none" stroke="var(--hold)" stroke-width="2.2" stroke-dasharray="2 2" points="58.0,242.0 101.3,190.2 144.7,153.6 188.0,126.4 231.3,104.8 274.7,86.4 318.0,69.8"/><polyline fill="none" stroke="var(--hold)" stroke-width="2.2" stroke-dasharray="2 2" points="396.0,142.7 429.3,181.6 462.7,205.5 496.0,213.8 529.3,218.1 562.7,220.9 596.0,222.8"/><line x1="610" y1="164" x2="624" y2="164" stroke="var(--hold)" stroke-width="2.2" stroke-dasharray="2 2"/><text x="629" y="168" fill="var(--ink)" font-family="var(--font-label)" font-size="9.5" font-weight="500">RoCEv2 200G</text><circle cx="188.0" cy="239.6" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><circle cx="496.0" cy="145.2" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/><text x="197.0" y="231.6" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">0.92 ms @ EP=8</text><text x="505.0" y="137.2" text-anchor="start" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">48.9% MFU</text><text x="188.0" y="280" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5" font-weight="600">EP Degree (Log2 Scale: 1..64 GPUs)</text><text x="496.0" y="280" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5" font-weight="600">EP Degree (Strategy: Shared+DualPipe)</text></svg></div>
+          </div>
+          <div class="moe-chart-card">
+            <h3>Expert Load Imbalance Ratio vs. Dropped-Token Rate (%) Across 5 Routing Strategies</h3>
+            <div id="moe-balance-host"><svg class="sd-svg" id="moe-svg-balance" viewBox="0 0 720 260" role="img" aria-label="Max to mean expert load imbalance ratio and dropped token rate percentage across 5 MoE strategies"><rect x="0" y="0" width="720" height="260" rx="6" fill="var(--sand)" stroke="var(--line)"/><text x="114" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Max / Mean Expert Load Imbalance (1.0x = Ideal)</text><text x="414" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Dropped-Token Rate (%)</text><line x1="114" y1="44" x2="114" y2="226" stroke="var(--line-strong)" stroke-width="1.5"/><line x1="214.0" y1="44" x2="214.0" y2="226" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 2"/><text x="106" y="66.2" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Dense FFN</text><rect x="114" y="51.6" width="100.0" height="21.1" rx="3" fill="var(--mark-2)"/><text x="220.0" y="66.2" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">1.00x</text><text x="106" y="102.6" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Top-2 AuxLoss</text><rect x="114" y="88.0" width="158.0" height="21.1" rx="3" fill="var(--mark-2)"/><text x="278.0" y="102.6" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">1.58x</text><text x="106" y="139.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Aux-Free Bias</text><rect x="114" y="124.4" width="115.0" height="21.1" rx="3" fill="var(--mark-2)"/><text x="235.0" y="139.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">1.15x</text><text x="106" y="175.4" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="500">Expert-Choice</text><rect x="114" y="160.8" width="101.4" height="21.1" rx="3" fill="var(--mark-2)"/><text x="221.4" y="175.4" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">1.01x</text><text x="106" y="211.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Shared+DualPipe</text><rect x="114" y="197.2" width="110.9" height="21.1" rx="3" fill="var(--rust)"/><text x="230.9" y="211.8" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">1.11x</text><line x1="350" y1="34" x2="350" y2="236" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><line x1="414" y1="44" x2="414" y2="226" stroke="var(--line-strong)" stroke-width="1.5"/><text x="406" y="66.2" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">64.0% MFU</text><rect x="414" y="51.6" width="2.0" height="21.1" rx="3" fill="var(--mark-1)"/><text x="422.0" y="66.2" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">0.00%</text><text x="406" y="102.6" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">26.2% MFU</text><rect x="414" y="88.0" width="165.3" height="21.1" rx="3" fill="var(--hold)"/><text x="585.3" y="102.6" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">17.10%</text><text x="406" y="139.0" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">40.0% MFU</text><rect x="414" y="124.4" width="2.0" height="21.1" rx="3" fill="var(--mark-1)"/><text x="422.0" y="139.0" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">0.21%</text><text x="406" y="175.4" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">38.0% MFU</text><rect x="414" y="160.8" width="2.2" height="21.1" rx="3" fill="var(--mark-1)"/><text x="422.2" y="175.4" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="500">0.23%</text><text x="406" y="211.8" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">48.9% MFU</text><rect x="414" y="197.2" width="2.0" height="21.1" rx="3" fill="var(--rust)"/><text x="422.0" y="211.8" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">0.16%</text><text x="214.0" y="250" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Skew: Code/Math Skew &middot; CF=1.25</text><text x="511.5" y="250" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Lower Drop % = Higher Token Fidelity</text></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Reference MoE Routing Benchmark Matrix</h2>
+        <p class="sd-lead">Verified cluster profiles spanning Dense FFN, Top-2 AuxLoss, Aux-Loss-Free Bias, Expert-Choice, and Shared+Routed DualPipe EP.</p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Interconnect</th>
+                <th>Skew</th>
+                <th>Experts</th>
+                <th>EP</th>
+                <th>Active %</th>
+                <th>All-to-All</th>
+                <th>Imbalance</th>
+                <th>Drops</th>
+                <th>MFU</th>
+                <th>Tok/s/GPU</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Shared + Routed Experts + DualPipe EP</strong></td><td>NVLink5 NVL72</td><td>Code/Math Skew</td><td>E=64 / k=2</td><td>EP=8</td><td>6.06%</td><td><strong>0.92 ms</strong></td><td>1.11x</td><td>0.16%</td><td><strong>48.9%</strong></td><td>170,684</td><td><code>PASS</code></td></tr><tr><td><strong>Dense FFN Baseline (All Params Active)</strong></td><td>NVLink5 NVL72</td><td>Balanced</td><td>E=64 / k=2</td><td>EP=8</td><td>100.00%</td><td><strong>0.00 ms</strong></td><td>1.00x</td><td>0.00%</td><td><strong>64.0%</strong></td><td>13,970</td><td><code>PASS</code></td></tr><tr><td><strong>Top-2 Gating + Aux Loss (Classic EP)</strong></td><td>NVLink4 8xH100</td><td>Code/Math Skew</td><td>E=64 / k=2</td><td>EP=8</td><td>3.12%</td><td><strong>2.97 ms</strong></td><td>1.58x</td><td>17.10%</td><td><strong>26.6%</strong></td><td>81,697</td><td><code>FAIL</code></td></tr><tr><td><strong>Aux-Loss-Free Dynamic Bias EP</strong></td><td>IB NDR 400G</td><td>Multilingual Burst</td><td>E=64 / k=2</td><td>EP=16</td><td>3.12%</td><td><strong>29.17 ms</strong></td><td>1.29x</td><td>1.56%</td><td><strong>10.4%</strong></td><td>31,853</td><td><code>FAIL</code></td></tr><tr><td><strong>Expert-Choice Routing (Top-C Tokens/Expert)</strong></td><td>NVLink5 NVL72</td><td>Hot Collapse</td><td>E=128 / k=4</td><td>EP=32</td><td>3.12%</td><td><strong>2.61 ms</strong></td><td>1.06x</td><td>0.72%</td><td><strong>37.3%</strong></td><td>130,274</td><td><code>PASS</code></td></tr><tr><td><strong>Top-2 Gating + Aux Loss (Classic EP)</strong></td><td>RoCEv2 200G</td><td>Hot Collapse</td><td>E=64 / k=2</td><td>EP=32</td><td>3.12%</td><td><strong>135.73 ms</strong></td><td>3.32x</td><td>51.24%</td><td><strong>1.2%</strong></td><td>3,552</td><td><code>FAIL</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sd-sec">
+        <h2>Signed CI Verification Receipt</h2>
+        <p class="sd-lead">Canonical timestamp-free SHA-256 receipt verifying 8/8 deterministic MoE routing invariants: <code>b2d3332f93ca7ecd95c1737a46dea17902df0101eef2f7f24d55932f23992e0a</code></p>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invariant</th>
+                <th>Status</th>
+                <th>Verified Observation</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><code>INV-01</code></td><td><code>all_strategies_interconnects_skews_valid</code></td><td><strong>PASS</strong></td><td>20 strategy x interconnect and 20 strategy x skew points verified with valid ratios, latency, MFU, throughput, and verdicts</td></tr><tr><td><code>INV-02</code></td><td><code>sparse_moe_slashes_active_flops_and_boosts_throughput</code></td><td><strong>PASS</strong></td><td>Dense active FLOPs=100% (13970 tok/s/GPU) vs sparse MoE &lt;= 6.06% active FLOPs (min speedup 12.2x)</td></tr><tr><td><code>INV-03</code></td><td><code>all_to_all_latency_monotonic_in_ep_degree</code></td><td><strong>PASS</strong></td><td>All-to-All latency is 0.0 ms at EP=1 and strictly increasing across EP=1, 4, 8, 16, 32, 64 on all 4 interconnects</td></tr><tr><td><code>INV-04</code></td><td><code>interconnect_bandwidth_ordering_at_ep64</code></td><td><strong>PASS</strong></td><td>EP=64 All-to-All ms: NVLink5 1.38 &lt; NVLink4 25.64 &lt; IB NDR 33.48 &lt; RoCEv2 82.04</td></tr><tr><td><code>INV-05</code></td><td><code>capacity_factor_reduces_dropped_tokens_monotonically</code></td><td><strong>PASS</strong></td><td>Increasing capacity_factor from 1.0 to 2.0 monotonically reduces dropped-token rate under hot-expert collapse across all token-choice strategies</td></tr><tr><td><code>INV-06</code></td><td><code>modern_balancing_beats_top2_under_collapse</code></td><td><strong>PASS</strong></td><td>Collapse imbalance: Expert-Choice 1.05x &lt; Shared+DualPipe 1.44x &lt; Aux-Free 1.60x &lt; Top-2 3.32x</td></tr><tr><td><code>INV-07</code></td><td><code>dualpipe_shared_routed_maximizes_overlap_and_mfu</code></td><td><strong>PASS</strong></td><td>IB NDR EP=16: Shared+DualPipe overlap=50.9% (27.2% MFU) vs Top-2 overlap=11.5% (7.1% MFU)</td></tr><tr><td><code>INV-08</code></td><td><code>collapse_triggers_fail_and_balanced_deepseek_passes</code></td><td><strong>PASS</strong></td><td>RoCEv2 EP=32 Top-2 collapse -&gt; FAIL_TOKEN_DROP_COLLAPSE (drop=51.2%, MFU=1.2%) vs NVLink5 EP=8 Shared+DualPipe balanced -&gt; PASS (MFU=53.3%)</td></tr></tbody>
+          </table>
+        </div>
+        <pre class="moe-pre">PYTHONPATH=src python3 -m ai_jobs.moe_routing_lab --write
+PYTHONPATH=src python3 -m ai_jobs.moe_routing_lab --verify</pre>
+      </section>
+    </main>
+
+    <script>
+    (function() {
+      const PAYLOAD = {"strategies": {"dense_baseline": {"id": "dense_baseline", "name": "Dense FFN Baseline (All Params Active)", "short_label": "Dense FFN", "is_dense": true, "is_expert_choice": false, "has_shared_experts": false, "imbalance_damping": 0.0, "drop_sensitivity": 0.0, "comm_traffic_mult": 0.0, "max_overlap_cap": 0.0, "gemm_eff": 0.64, "description": "Dense SwiGLU baseline activating 100% of total FFN parameters on every token. Zero routing skew, zero token drops, and zero All-to-All network overhead, at the cost of full dense FLOPs per token."}, "top2_aux_loss_ep": {"id": "top2_aux_loss_ep", "name": "Top-2 Gating + Aux Loss (Classic EP)", "short_label": "Top-2 AuxLoss", "is_dense": false, "is_expert_choice": false, "has_shared_experts": false, "imbalance_damping": 0.85, "drop_sensitivity": 0.78, "comm_traffic_mult": 1.0, "max_overlap_cap": 0.45, "gemm_eff": 0.48, "description": "Standard GShard/Mixtral-style token-choice Top-K routing regularized by an auxiliary load-balancing loss. Prone to straggler skew and buffer overflow drops under sharp domain skew or routing collapse."}, "aux_loss_free_bias_ep": {"id": "aux_loss_free_bias_ep", "name": "Aux-Loss-Free Dynamic Bias EP", "short_label": "Aux-Free Bias", "is_dense": false, "is_expert_choice": false, "has_shared_experts": false, "imbalance_damping": 0.22, "drop_sensitivity": 0.42, "comm_traffic_mult": 0.94, "max_overlap_cap": 0.7, "gemm_eff": 0.52, "description": "Per-expert dynamic routing bias updated outside gradient descent to keep expert loads balanced without interfering with language-modeling gradients. Slashes load imbalance and token drops."}, "expert_choice_routing": {"id": "expert_choice_routing", "name": "Expert-Choice Routing (Top-C Tokens/Expert)", "short_label": "Expert-Choice", "is_dense": false, "is_expert_choice": true, "has_shared_experts": false, "imbalance_damping": 0.02, "drop_sensitivity": 0.12, "comm_traffic_mult": 0.96, "max_overlap_cap": 0.65, "gemm_eff": 0.54, "description": "Inverts dispatch so each expert selects its top-C highest-affinity tokens. Guarantees near-1.0x load balance across EP ranks while trading a small unchosen-token tail at tight capacity factors."}, "shared_plus_routed_deepseek_ep": {"id": "shared_plus_routed_deepseek_ep", "name": "Shared + Routed Experts + DualPipe EP", "short_label": "Shared+DualPipe", "is_dense": false, "is_expert_choice": false, "has_shared_experts": true, "imbalance_damping": 0.16, "drop_sensitivity": 0.34, "comm_traffic_mult": 0.78, "max_overlap_cap": 0.88, "gemm_eff": 0.56, "description": "Always-on local shared experts absorb common syntax while aux-loss-free node-limited routing dispatches fine-grained experts and overlaps All-to-All communication with DualPipe compute."}}, "interconnects": {"nvlink5_b200_72": {"id": "nvlink5_b200_72", "name": "NVLink 5.0 GB200 NVL72 (900 GB/s Unidir)", "short_label": "NVLink5 NVL72", "intra_bw_gb_s": 900.0, "inter_bw_gb_s": 100.0, "nvlink_domain_gpus": 72, "base_latency_us": 0.8, "congestion_alpha": 0.03, "gpu_peak_tflops_bf16": 2250.0, "description": "Rack-scale 72-GPU NVLink 5.0 switch fabric (900 GB/s per-direction per GPU) keeping EP up to 64 inside a single low-latency NVLink domain."}, "nvlink4_h100_8": {"id": "nvlink4_h100_8", "name": "NVLink 4.0 H100 8-GPU Node (450 GB/s + IB)", "short_label": "NVLink4 8xH100", "intra_bw_gb_s": 450.0, "inter_bw_gb_s": 50.0, "nvlink_domain_gpus": 8, "base_latency_us": 1.2, "congestion_alpha": 0.06, "gpu_peak_tflops_bf16": 989.0, "description": "8-GPU Hopper NVLink 4.0 node (450 GB/s intra-node) that spills across 400G InfiniBand (50 GB/s) when EP degree exceeds 8 GPUs."}, "infiniband_ndr_400g": {"id": "infiniband_ndr_400g", "name": "InfiniBand NDR 400G RDMA (50 GB/s)", "short_label": "IB NDR 400G", "intra_bw_gb_s": 50.0, "inter_bw_gb_s": 50.0, "nvlink_domain_gpus": 1, "base_latency_us": 3.5, "congestion_alpha": 0.1, "gpu_peak_tflops_bf16": 989.0, "description": "Cluster-wide 400 Gb/s InfiniBand NDR RDMA fabric with hardware adaptive routing, 50 GB/s unidirectional NIC bandwidth per GPU."}, "roce_v2_200g": {"id": "roce_v2_200g", "name": "RoCEv2 200G Ethernet (25 GB/s)", "short_label": "RoCEv2 200G", "intra_bw_gb_s": 25.0, "inter_bw_gb_s": 25.0, "nvlink_domain_gpus": 1, "base_latency_us": 9.0, "congestion_alpha": 0.16, "gpu_peak_tflops_bf16": 989.0, "description": "Lossless 200 Gb/s RoCEv2 Ethernet fabric (25 GB/s per GPU) where PFC pauses and incast congestion amplify All-to-All tail latency at high EP degree."}}, "skew_profiles": {"balanced_pretrain": {"id": "balanced_pretrain", "name": "Balanced Pretrain Corpus", "short_label": "Balanced", "base_imbalance": 1.08, "tail_drop_factor": 0.4, "description": "Well-shuffled web and book pretraining batches with mild natural Zipf variation across experts."}, "domain_skew_code_math": {"id": "domain_skew_code_math", "name": "Domain Skew (Code & Math Heavy)", "short_label": "Code/Math Skew", "base_imbalance": 1.55, "tail_drop_factor": 1.2, "description": "STEM-heavy batches where syntax, symbolic math, and code experts receive ~1.5x average routing demand."}, "multilingual_tail_burst": {"id": "multilingual_tail_burst", "name": "Multilingual Long-Tail Burst", "short_label": "Multilingual Burst", "base_imbalance": 2.05, "tail_drop_factor": 2.1, "description": "Bursty non-English script batches spiking localized language experts while leaving other ranks lightly loaded."}, "hot_expert_collapse": {"id": "hot_expert_collapse", "name": "Hot-Expert Routing Collapse", "short_label": "Hot Collapse", "base_imbalance": 3.2, "tail_drop_factor": 3.8, "description": "Pathological rich-get-richer router collapse where a handful of hot experts attract >3x mean tokens, causing severe straggler stalls and token drops."}}, "strategy_order": ["dense_baseline", "top2_aux_loss_ep", "aux_loss_free_bias_ep", "expert_choice_routing", "shared_plus_routed_deepseek_ep"], "interconnect_order": ["nvlink5_b200_72", "nvlink4_h100_8", "infiniband_ndr_400g", "roce_v2_200g"], "skew_order": ["balanced_pretrain", "domain_skew_code_math", "multilingual_tail_burst", "hot_expert_collapse"], "default_config": {"strategy_id": "shared_plus_routed_deepseek_ep", "interconnect_id": "nvlink5_b200_72", "skew_profile": "domain_skew_code_math", "num_experts": 64, "active_experts_k": 2, "capacity_factor": 1.25, "ep_degree": 8, "tokens_per_batch": 32768}};
+      const STRATEGY_CATALOG = PAYLOAD.strategies;
+      const INTERCONNECT_CATALOG = PAYLOAD.interconnects;
+      const SKEW_CATALOG = PAYLOAD.skew_profiles;
+      const STRATEGY_ORDER = PAYLOAD.strategy_order;
+      const INTERCONNECT_ORDER = PAYLOAD.interconnect_order;
+      const SKEW_ORDER = PAYLOAD.skew_order;
+      const DEFAULT_CONFIG = PAYLOAD.default_config;
+
+      const HIDDEN_DIM = 4096;
+      const EXPERT_D_FF = 2048;
+      const BYTES_PER_ACTIVATION = 2.0;
+      const SHARED_EXPERTS_COUNT = 2;
+      const REF_MOE_LAYERS = 32;
+
+      let liveMode = false;
+
+      function round2(v) {
+        return Math.round(Number(v) * 100) / 100;
+      }
+
+      function round4(v) {
+        return Math.round(Number(v) * 10000) / 10000;
+      }
+
+      function evaluateSingleStatic(strategy, interconnect, skew, numExperts, activeExpertsK, capacityFactor, epDegree, tokensPerBatch) {
+        const e = Number(numExperts);
+        const k = Number(activeExpertsK);
+        const cf = Number(capacityFactor);
+        const ep = Number(epDegree);
+        const toks = Number(tokensPerBatch);
+        const isDense = Boolean(strategy.is_dense);
+        const isExpertChoice = Boolean(strategy.is_expert_choice);
+        const hasShared = Boolean(strategy.has_shared_experts);
+
+        let activeFlopsRatio = 1.0;
+        let activeExpertsEquiv = e;
+        if (isDense) {
+          activeFlopsRatio = 1.0;
+          activeExpertsEquiv = e;
+        } else if (hasShared) {
+          activeFlopsRatio = (k + SHARED_EXPERTS_COUNT) / (e + SHARED_EXPERTS_COUNT);
+          activeExpertsEquiv = k + SHARED_EXPERTS_COUNT;
+        } else {
+          activeFlopsRatio = k / e;
+          activeExpertsEquiv = k;
+        }
+
+        const activeFfnFlopsPerToken = 6.0 * HIDDEN_DIM * EXPERT_D_FF * activeExpertsEquiv;
+
+        let loadImbalanceRatio = 1.0;
+        if (!isDense) {
+          const expertScale = 1.0 + 0.08 * Math.log2(Math.max(e / 8.0, 1.0));
+          const excess = (Number(skew.base_imbalance) - 1.0) * Number(strategy.imbalance_damping) * expertScale;
+          loadImbalanceRatio = Math.max(1.0, 1.0 + excess);
+        }
+
+        let droppedTokenPct = 0.0;
+        if (isDense) {
+          droppedTokenPct = 0.0;
+        } else if (isExpertChoice) {
+          droppedTokenPct = Math.min(25.0, Number(skew.tail_drop_factor) * 0.42 * Math.exp(-3.2 * (cf - 1.0)));
+        } else {
+          const overflowPct =
+            Math.max(0.0, (loadImbalanceRatio - cf) / Math.max(loadImbalanceRatio, 1e-9)) *
+            100.0 *
+            Number(strategy.drop_sensitivity);
+          const tailPct =
+            Number(skew.tail_drop_factor) *
+            Number(strategy.imbalance_damping) *
+            2.2 *
+            Math.exp(-4.0 * (cf - 1.0));
+          droppedTokenPct = Math.min(65.0, overflowPct + tailPct);
+        }
+
+        let allToAllBytesMb = 0.0;
+        let effBwGbS = Number(interconnect.intra_bw_gb_s);
+        let allToAllMs = 0.0;
+        if (!isDense && epDegree > 1) {
+          const remoteFrac = (ep - 1.0) / ep;
+          const payloadBytes =
+            2.0 *
+            toks *
+            k *
+            HIDDEN_DIM *
+            BYTES_PER_ACTIVATION *
+            remoteFrac *
+            Number(strategy.comm_traffic_mult);
+          allToAllBytesMb = payloadBytes / 1e6;
+
+          const domainGpus = Number(interconnect.nvlink_domain_gpus);
+          let intraFrac = 0.0;
+          if (ep <= domainGpus) {
+            intraFrac = 1.0;
+          } else if (domainGpus <= 1.0) {
+            intraFrac = 0.0;
+          } else {
+            intraFrac = (domainGpus - 1.0) / (ep - 1.0);
+          }
+          const interFrac = 1.0 - intraFrac;
+          effBwGbS = 1.0 / ((intraFrac / Number(interconnect.intra_bw_gb_s)) + (interFrac / Number(interconnect.inter_bw_gb_s)));
+
+          const congestionMult = 1.0 + Number(interconnect.congestion_alpha) * Math.log2(ep);
+          const imbalanceNetMult = 0.65 + 0.35 * loadImbalanceRatio;
+          const bwTimeMs = (payloadBytes / (effBwGbS * 1e9)) * 1000.0 * congestionMult * imbalanceNetMult;
+          const startupMs = 2.0 * (Number(interconnect.base_latency_us) / 1000.0) * (1.0 + 0.35 * Math.log2(ep));
+          allToAllMs = bwTimeMs + startupMs;
+        }
+
+        const peakTflops = Number(interconnect.gpu_peak_tflops_bf16);
+        let stragglerMult = 1.0;
+        let routerMs = 0.0;
+        if (isDense) {
+          stragglerMult = 1.0;
+          routerMs = 0.0;
+        } else if (isExpertChoice) {
+          stragglerMult = cf;
+          routerMs = 0.04 + 0.0005 * e;
+        } else {
+          stragglerMult = Math.min(cf, loadImbalanceRatio);
+          routerMs = 0.04 + 0.0005 * e;
+        }
+
+        const totalActiveFlops = toks * activeFfnFlopsPerToken;
+        const rawComputeMs = ((totalActiveFlops * stragglerMult) / (peakTflops * Number(strategy.gemm_eff) * 1e12)) * 1000.0;
+
+        let overlappedMs = 0.0;
+        let commOverlapPct = 0.0;
+        if (allToAllMs > 0.0) {
+          const maxCap = Number(strategy.max_overlap_cap);
+          overlappedMs = Math.min(allToAllMs * maxCap, rawComputeMs * maxCap);
+          commOverlapPct = Math.min(100.0, (overlappedMs / allToAllMs) * 100.0);
+        }
+
+        const exposedCommMs = Math.max(0.0, allToAllMs - overlappedMs);
+        const stepLatencyMs = rawComputeMs + exposedCommMs + routerMs;
+
+        const usefulFrac = Math.max(0.01, 1.0 - droppedTokenPct / 100.0);
+        const usefulFlops = totalActiveFlops * usefulFrac;
+        const achievedTflops = (usefulFlops / (stepLatencyMs / 1000.0)) / 1e12;
+        const effectiveMfuPct = Math.min(100.0, (achievedTflops / peakTflops) * 100.0);
+
+        const usefulTokens = toks * usefulFrac;
+        const tokenThroughputTpsGpu = usefulTokens / ((stepLatencyMs * REF_MOE_LAYERS) / 1000.0);
+
+        let verdict = "PASS";
+        let verdictCode = "PASS";
+        let verdictLabel = "PASS — Balanced Routing, Low Token Drops & High Effective MFU";
+        let passAll = true;
+        if (droppedTokenPct >= 10.0) {
+          verdict = "FAIL";
+          verdictCode = "FAIL_TOKEN_DROP_COLLAPSE";
+          verdictLabel = "FAIL — Severe Token Drop Collapse (Switch to Aux-Loss-Free / Expert-Choice or Raise Capacity Factor)";
+          passAll = false;
+        } else if (effectiveMfuPct < 15.0) {
+          verdict = "FAIL";
+          verdictCode = "FAIL_COMM_BOTTLENECK";
+          verdictLabel = "FAIL — All-to-All Network Bottleneck Crushing MFU (Reduce EP Degree or Use NVLink/DualPipe)";
+          passAll = false;
+        } else if (loadImbalanceRatio >= 2.5) {
+          verdict = "FAIL";
+          verdictCode = "FAIL_EXPERT_COLLAPSE";
+          verdictLabel = "FAIL — Hot-Expert Load Collapse (Enable Aux-Loss-Free Bias or Expert-Choice Routing)";
+          passAll = false;
+        } else if (droppedTokenPct >= 2.0) {
+          verdict = "WARN";
+          verdictCode = "WARN_ELEVATED_TOKEN_DROP";
+          verdictLabel = "WARN — Elevated Token Drop Rate (Raise Capacity Factor or Improve Load Balancing)";
+          passAll = true;
+        } else if (loadImbalanceRatio >= 1.5) {
+          verdict = "WARN";
+          verdictCode = "WARN_LOAD_IMBALANCE";
+          verdictLabel = "WARN — Moderate Expert Load Imbalance Causing Straggler Stalls";
+          passAll = true;
+        } else if (effectiveMfuPct < 30.0) {
+          verdict = "WARN";
+          verdictCode = "WARN_LOW_MFU_COMM_TAX";
+          verdictLabel = "WARN — High All-to-All Communication Tax Lowering Effective MFU";
+          passAll = true;
+        }
+
+        return {
+          strategy_id: strategy.id,
+          strategy_name: strategy.name,
+          strategy_short: strategy.short_label,
+          interconnect_id: interconnect.id,
+          interconnect_short: interconnect.short_label,
+          skew_profile: skew.id,
+          skew_short: skew.short_label,
+          active_flops_ratio: round4(activeFlopsRatio),
+          active_flops_pct: round2(activeFlopsRatio * 100.0),
+          all_to_all_ms: round4(allToAllMs),
+          all_to_all_bytes_mb: round2(allToAllBytesMb),
+          eff_bw_gb_s: round2(effBwGbS),
+          load_imbalance_ratio: round4(loadImbalanceRatio),
+          dropped_token_pct: round2(droppedTokenPct),
+          comm_overlap_pct: round2(commOverlapPct),
+          raw_compute_ms: round4(rawComputeMs),
+          exposed_comm_ms: round4(exposedCommMs),
+          step_latency_ms: round4(stepLatencyMs),
+          peak_tflops: round2(peakTflops),
+          achieved_tflops: round2(achievedTflops),
+          effective_mfu_pct: round2(effectiveMfuPct),
+          token_throughput_tps_gpu: round2(tokenThroughputTpsGpu),
+          verdict: verdict,
+          verdict_code: verdictCode,
+          verdict_label: verdictLabel,
+          pass_all: passAll,
+        };
+      }
+
+      function simulateMoeRoutingStatic(rawCfg) {
+        const cfg = Object.assign({}, DEFAULT_CONFIG, rawCfg || {});
+        const strategy = STRATEGY_CATALOG[cfg.strategy_id] || STRATEGY_CATALOG[DEFAULT_CONFIG.strategy_id];
+        const interconnect = INTERCONNECT_CATALOG[cfg.interconnect_id] || INTERCONNECT_CATALOG[DEFAULT_CONFIG.interconnect_id];
+        const skew = SKEW_CATALOG[cfg.skew_profile] || SKEW_CATALOG[DEFAULT_CONFIG.skew_profile];
+        const numExperts = Number(cfg.num_experts);
+        const activeExpertsK = Number(cfg.active_experts_k);
+        const capacityFactor = Number(cfg.capacity_factor);
+        const epDegree = Number(cfg.ep_degree);
+        const tokensPerBatch = Number(cfg.tokens_per_batch);
+
+        const primary = evaluateSingleStatic(strategy, interconnect, skew, numExperts, activeExpertsK, capacityFactor, epDegree, tokensPerBatch);
+        const strategyComparison = STRATEGY_ORDER.map((sid) =>
+          evaluateSingleStatic(STRATEGY_CATALOG[sid], interconnect, skew, numExperts, activeExpertsK, capacityFactor, epDegree, tokensPerBatch)
+        );
+        const interconnectComparison = INTERCONNECT_ORDER.map((iid) =>
+          evaluateSingleStatic(strategy, INTERCONNECT_CATALOG[iid], skew, numExperts, activeExpertsK, capacityFactor, epDegree, tokensPerBatch)
+        );
+        const skewComparison = SKEW_ORDER.map((skid) =>
+          evaluateSingleStatic(strategy, interconnect, SKEW_CATALOG[skid], numExperts, activeExpertsK, capacityFactor, epDegree, tokensPerBatch)
+        );
+
+        const epGrid = [1, 2, 4, 8, 16, 32, 64];
+        const epCurves = {};
+        INTERCONNECT_ORDER.forEach((iid) => {
+          epCurves[iid] = epGrid.map((epD) => {
+            const pt = evaluateSingleStatic(strategy, INTERCONNECT_CATALOG[iid], skew, numExperts, activeExpertsK, capacityFactor, epD, tokensPerBatch);
+            return {
+              ep_degree: epD,
+              all_to_all_ms: pt.all_to_all_ms,
+              effective_mfu_pct: pt.effective_mfu_pct,
+              token_throughput_tps_gpu: pt.token_throughput_tps_gpu,
+            };
+          });
+        });
+
+        return {
+          config: cfg,
+          strategy: strategy,
+          interconnect: interconnect,
+          skew: skew,
+          routing_metrics: {
+            active_flops_ratio: primary.active_flops_ratio,
+            active_flops_pct: primary.active_flops_pct,
+            load_imbalance_ratio: primary.load_imbalance_ratio,
+            dropped_token_pct: primary.dropped_token_pct,
+            comm_overlap_pct: primary.comm_overlap_pct,
+          },
+          perf_metrics: {
+            all_to_all_ms: primary.all_to_all_ms,
+            all_to_all_bytes_mb: primary.all_to_all_bytes_mb,
+            eff_bw_gb_s: primary.eff_bw_gb_s,
+            raw_compute_ms: primary.raw_compute_ms,
+            exposed_comm_ms: primary.exposed_comm_ms,
+            step_latency_ms: primary.step_latency_ms,
+            peak_tflops: primary.peak_tflops,
+            achieved_tflops: primary.achieved_tflops,
+            effective_mfu_pct: primary.effective_mfu_pct,
+            token_throughput_tps_gpu: primary.token_throughput_tps_gpu,
+          },
+          verdict: {
+            status: primary.verdict,
+            code: primary.verdict_code,
+            label: primary.verdict_label,
+            pass_all: primary.pass_all,
+          },
+          strategy_comparison: strategyComparison,
+          interconnect_comparison: interconnectComparison,
+          skew_comparison: skewComparison,
+          ep_curves: epCurves,
+          mode: "static_browser_simulator",
+        };
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderEpScalingSvg(sim) {
+        const w = 720, h = 290;
+        const padT = 44, padB = 48;
+        const plotH = h - padT - padB;
+        const leftX0 = 58, leftW = 260;
+        const rightX0 = 396, rightW = 200;
+        const legX = rightX0 + rightW + 14;
+
+        const curves = sim.ep_curves;
+        const activeIid = sim.interconnect.id;
+        const curEp = Number(sim.config.ep_degree);
+        const curLat = Number(sim.perf_metrics.all_to_all_ms);
+        const curMfu = Number(sim.perf_metrics.effective_mfu_pct);
+
+        let maxLat = 2.0;
+        INTERCONNECT_ORDER.forEach((iid) => {
+          curves[iid].forEach((p) => {
+            const v = Number(p.all_to_all_ms) * 1.15;
+            if (v > maxLat) maxLat = v;
+          });
+        });
+
+        const epTicks = [1, 2, 4, 8, 16, 32, 64];
+        const maxLogEp = Math.log2(64.0);
+        const sxLeft = (ev) => leftX0 + (Math.log2(Math.max(1.0, Math.min(64.0, ev))) / maxLogEp) * leftW;
+        const syLat = (lv) => padT + plotH - Math.max(0.0, Math.min(1.0, lv / maxLat)) * plotH;
+        const sxRight = (ev) => rightX0 + (Math.log2(Math.max(1.0, Math.min(64.0, ev))) / maxLogEp) * rightW;
+        const syMfu = (mv) => padT + plotH - Math.max(0.0, Math.min(1.0, mv / 100.0)) * plotH;
+
+        const strokeMap = {
+          nvlink5_b200_72: ["var(--mark-1)", "", 2.2],
+          nvlink4_h100_8: ["var(--mark-2)", "6 3", 2.0],
+          infiniband_ndr_400g: ["var(--mark-3)", "4 3", 2.0],
+          roce_v2_200g: ["var(--hold)", "2 2", 2.2],
+        };
+
+        const out = [
+          `<svg class="sd-svg" id="moe-svg-ep" viewBox="0 0 ${w} ${h}" role="img" aria-label="All-to-All network latency in milliseconds and Effective MFU percentage across Expert Parallelism degrees 1 to 64">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`,
+          `<text x="${leftX0}" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">All-to-All Dispatch+Combine (ms)</text>`,
+          `<text x="${rightX0}" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Effective MFU (% of Peak)</text>`
+        ];
+
+        [0.0, 0.25, 0.5, 0.75, 1.0].forEach((frac) => {
+          const yy = padT + plotH - frac * plotH;
+          out.push(`<line x1="${leftX0}" y1="${yy.toFixed(1)}" x2="${leftX0 + leftW}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${leftX0 - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">${(maxLat * frac).toFixed(1)}</text>`);
+          out.push(`<line x1="${rightX0}" y1="${yy.toFixed(1)}" x2="${rightX0 + rightW}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${rightX0 - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--font-label)" font-size="9.5">${Math.round(100 * frac)}%</text>`);
+        });
+
+        epTicks.forEach((et) => {
+          const xl = sxLeft(et), xr = sxRight(et);
+          out.push(`<line x1="${xl.toFixed(1)}" y1="${padT}" x2="${xl.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xl.toFixed(1)}" y="${padT + plotH + 15}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">${et}</text>`);
+          out.push(`<line x1="${xr.toFixed(1)}" y1="${padT}" x2="${xr.toFixed(1)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`);
+          out.push(`<text x="${xr.toFixed(1)}" y="${padT + plotH + 15}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10">${et}</text>`);
+        });
+
+        out.push(`<line x1="${leftX0}" y1="${padT}" x2="${leftX0}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${leftX0}" y1="${padT + plotH}" x2="${leftX0 + leftW}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${rightX0}" y1="${padT}" x2="${rightX0}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        out.push(`<line x1="${rightX0}" y1="${padT + plotH}" x2="${rightX0 + rightW}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+
+        INTERCONNECT_ORDER.forEach((iid, idx) => {
+          const pts = curves[iid];
+          const isActive = iid === activeIid;
+          const [baseStroke, dash, baseW] = strokeMap[iid];
+          const stroke = isActive ? "var(--rust)" : baseStroke;
+          const sw = isActive ? 3.0 : baseW;
+          const dashAttr = (dash && !isActive) ? ` stroke-dasharray="${dash}"` : "";
+          const latPts = pts.map((p) => `${sxLeft(Number(p.ep_degree)).toFixed(1)},${syLat(Number(p.all_to_all_ms)).toFixed(1)}`).join(" ");
+          const mfuPts = pts.map((p) => `${sxRight(Number(p.ep_degree)).toFixed(1)},${syMfu(Number(p.effective_mfu_pct)).toFixed(1)}`).join(" ");
+          out.push(`<polyline fill="none" stroke="${stroke}" stroke-width="${sw.toFixed(1)}"${dashAttr} points="${latPts}"/>`);
+          out.push(`<polyline fill="none" stroke="${stroke}" stroke-width="${sw.toFixed(1)}"${dashAttr} points="${mfuPts}"/>`);
+          const ly = padT + 18 + idx * 34;
+          out.push(`<line x1="${legX}" y1="${ly}" x2="${legX + 14}" y2="${ly}" stroke="${stroke}" stroke-width="${sw.toFixed(1)}"${dashAttr}/>`);
+          out.push(`<text x="${legX + 19}" y="${ly + 4}" fill="${isActive ? "var(--rust)" : "var(--ink)"}" font-family="var(--font-label)" font-size="9.5" font-weight="${isActive ? "700" : "500"}">${escHtml(INTERCONNECT_CATALOG[iid].short_label)}</text>`);
+        });
+
+        const cxl = sxLeft(curEp), cyl = syLat(curLat);
+        const cxr = sxRight(curEp), cyr = syMfu(curMfu);
+        out.push(`<circle cx="${cxl.toFixed(1)}" cy="${cyl.toFixed(1)}" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>`);
+        out.push(`<circle cx="${cxr.toFixed(1)}" cy="${cyr.toFixed(1)}" r="5.5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>`);
+
+        const lblLAnchor = cxl > leftX0 + leftW - 80 ? "end" : "start";
+        const lblLDx = lblLAnchor === "end" ? -9 : 9;
+        out.push(`<text x="${(cxl + lblLDx).toFixed(1)}" y="${Math.max(padT + 12, cyl - 8).toFixed(1)}" text-anchor="${lblLAnchor}" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">${curLat.toFixed(2)} ms @ EP=${curEp}</text>`);
+
+        const lblRAnchor = cxr > rightX0 + rightW - 70 ? "end" : "start";
+        const lblRDx = lblRAnchor === "end" ? -9 : 9;
+        out.push(`<text x="${(cxr + lblRDx).toFixed(1)}" y="${Math.max(padT + 12, cyr - 8).toFixed(1)}" text-anchor="${lblRAnchor}" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="700">${curMfu.toFixed(1)}% MFU</text>`);
+
+        out.push(`<text x="${(leftX0 + leftW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5" font-weight="600">EP Degree (Log2 Scale: 1..64 GPUs)</text>`);
+        out.push(`<text x="${(rightX0 + rightW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5" font-weight="600">EP Degree (Strategy: ${escHtml(sim.strategy.short_label)})</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function renderImbalanceDropSvg(sim) {
+        const w = 720, h = 260;
+        const panelGap = 26;
+        const leftX0 = 114, leftW = 200;
+        const rightX0 = leftX0 + leftW + panelGap + 74, rightW = 195;
+        const padT = 44, padB = 34;
+        const plotH = h - padT - padB;
+        const rows = sim.strategy_comparison;
+        const activeSid = sim.strategy.id;
+        const maxImb = Math.max(2.0, ...rows.map((r) => Number(r.load_imbalance_ratio) * 1.15));
+        const maxDrop = Math.max(12.0, ...rows.map((r) => Number(r.dropped_token_pct) * 1.18));
+
+        const out = [
+          `<svg class="sd-svg" id="moe-svg-balance" viewBox="0 0 ${w} ${h}" role="img" aria-label="Max to mean expert load imbalance ratio and dropped token rate percentage across 5 MoE strategies">`,
+          `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--sand)" stroke="var(--line)"/>`,
+          `<text x="${leftX0}" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Max / Mean Expert Load Imbalance (1.0x = Ideal)</text>`,
+          `<text x="${rightX0}" y="24" fill="var(--ink)" font-family="var(--font-label)" font-size="11" font-weight="700">Dropped-Token Rate (%)</text>`
+        ];
+
+        const rowH = plotH / Math.max(1, rows.length);
+        const barH = Math.min(22.0, rowH * 0.58);
+
+        out.push(`<line x1="${leftX0}" y1="${padT}" x2="${leftX0}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        const refX = leftX0 + (1.0 / maxImb) * leftW;
+        out.push(`<line x1="${refX.toFixed(1)}" y1="${padT}" x2="${refX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 2"/>`);
+
+        rows.forEach((r, idx) => {
+          const cy = padT + idx * rowH + rowH / 2.0;
+          const y0 = cy - barH / 2.0;
+          const imb = Number(r.load_imbalance_ratio);
+          const isActive = r.strategy_id === activeSid;
+          const bw = (imb / maxImb) * leftW;
+          const fill = isActive ? "var(--rust)" : (imb >= 2.0 ? "var(--hold)" : "var(--mark-2)");
+          out.push(`<text x="${leftX0 - 8}" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10.5" font-weight="${isActive ? "700" : "500"}">${escHtml(r.strategy_short)}</text>`);
+          out.push(`<rect x="${leftX0}" y="${y0.toFixed(1)}" width="${Math.max(3.0, bw).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${fill}"/>`);
+          out.push(`<text x="${(leftX0 + bw + 6).toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="${isActive ? "700" : "500"}">${imb.toFixed(2)}x</text>`);
+        });
+
+        const divX = leftX0 + leftW + panelGap + 10;
+        out.push(`<line x1="${divX}" y1="${padT - 10}" x2="${divX}" y2="${padT + plotH + 10}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>`);
+
+        out.push(`<line x1="${rightX0}" y1="${padT}" x2="${rightX0}" y2="${padT + plotH}" stroke="var(--line-strong)" stroke-width="1.5"/>`);
+        rows.forEach((r, idx) => {
+          const cy = padT + idx * rowH + rowH / 2.0;
+          const y0 = cy - barH / 2.0;
+          const drop = Number(r.dropped_token_pct);
+          const isActive = r.strategy_id === activeSid;
+          const bw = (drop / maxDrop) * rightW;
+          const fill = isActive ? "var(--rust)" : (drop >= 5.0 ? "var(--hold)" : "var(--mark-1)");
+          out.push(`<text x="${rightX0 - 8}" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="${isActive ? "700" : "500"}">${Number(r.effective_mfu_pct).toFixed(1)}% MFU</text>`);
+          out.push(`<rect x="${rightX0}" y="${y0.toFixed(1)}" width="${Math.max(2.0, bw).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${fill}"/>`);
+          out.push(`<text x="${(rightX0 + Math.max(2.0, bw) + 6).toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="var(--ink)" font-family="var(--font-label)" font-size="10" font-weight="${isActive ? "700" : "500"}">${drop.toFixed(2)}%</text>`);
+        });
+
+        out.push(`<text x="${(leftX0 + leftW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Skew: ${escHtml(sim.skew.short_label)} · CF=${Number(sim.config.capacity_factor).toFixed(2)}</text>`);
+        out.push(`<text x="${(rightX0 + rightW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-label)" font-size="10.5">Lower Drop % = Higher Token Fidelity</text>`);
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      function readConfig() {
+        return {
+          strategy_id: document.getElementById("moe-strategy").value,
+          interconnect_id: document.getElementById("moe-interconnect").value,
+          skew_profile: document.getElementById("moe-skew").value,
+          num_experts: Number(document.getElementById("moe-experts").value),
+          active_experts_k: Number(document.getElementById("moe-k").value),
+          capacity_factor: Number(document.getElementById("moe-cf").value),
+          ep_degree: Number(document.getElementById("moe-ep").value),
+          tokens_per_batch: Number(document.getElementById("moe-toks").value),
+        };
+      }
+
+      function syncLabels(cfg) {
+        document.getElementById("moe-experts-val").textContent = String(cfg.num_experts);
+        document.getElementById("moe-k-val").textContent = String(cfg.active_experts_k);
+        document.getElementById("moe-cf-val").textContent = Number(cfg.capacity_factor).toFixed(2);
+        document.getElementById("moe-ep-val").textContent = String(cfg.ep_degree);
+        document.getElementById("moe-toks-val").textContent = cfg.tokens_per_batch.toLocaleString();
+      }
+
+      function applyResult(res) {
+        const rm = res.routing_metrics;
+        const pm = res.perf_metrics;
+        const verd = res.verdict;
+
+        const banner = document.getElementById("moe-banner");
+        banner.className = verd.pass_all ? "moe-banner moe-banner--ok" : "moe-banner moe-banner--warn";
+        banner.innerHTML =
+          `<strong>${escHtml(verd.label)}</strong> — ` +
+          `${escHtml(res.strategy.name)} on ${escHtml(res.interconnect.short_label)} ` +
+          `(${res.config.ep_degree}x EP, ${escHtml(res.skew.short_label)}) incurs ` +
+          `${Number(pm.all_to_all_ms).toFixed(2)} ms All-to-All, ${Number(rm.load_imbalance_ratio).toFixed(2)}x imbalance, ` +
+          `${Number(rm.dropped_token_pct).toFixed(2)}% drops, and ${Number(pm.effective_mfu_pct).toFixed(1)}% effective MFU.`;
+
+        document.getElementById("moe-m-active").textContent = Number(rm.active_flops_pct).toFixed(2) + "%";
+        document.getElementById("moe-m-active-sub").textContent = `Ratio ${Number(rm.active_flops_ratio).toFixed(4)} of total FFN`;
+        document.getElementById("moe-m-a2a").textContent = Number(pm.all_to_all_ms).toFixed(2) + " ms";
+        document.getElementById("moe-m-a2a-sub").textContent = `${Number(pm.all_to_all_bytes_mb).toFixed(0)} MB @ ${Number(pm.eff_bw_gb_s).toFixed(0)} GB/s`;
+        document.getElementById("moe-m-imb").textContent = Number(rm.load_imbalance_ratio).toFixed(2) + "x";
+        document.getElementById("moe-m-imb-sub").textContent = "Max / Mean expert tokens";
+        document.getElementById("moe-m-drop").textContent = Number(rm.dropped_token_pct).toFixed(2) + "%";
+        document.getElementById("moe-m-drop-sub").textContent = `Buffer CF=${Number(res.config.capacity_factor).toFixed(2)}`;
+        document.getElementById("moe-m-mfu").textContent = Number(pm.effective_mfu_pct).toFixed(1) + "%";
+        document.getElementById("moe-m-mfu-sub").textContent = `Overlap ${Number(rm.comm_overlap_pct).toFixed(1)}% · ${Number(pm.achieved_tflops).toFixed(0)} TF`;
+        document.getElementById("moe-m-tps").textContent = Math.round(Number(pm.token_throughput_tps_gpu)).toLocaleString();
+        document.getElementById("moe-m-tps-sub").textContent = "tok/s/GPU (32-layer stack)";
+
+        document.getElementById("moe-ep-host").innerHTML = renderEpScalingSvg(res);
+        document.getElementById("moe-balance-host").innerHTML = renderImbalanceDropSvg(res);
+      }
+
+      function runSimulation() {
+        const cfg = readConfig();
+        syncLabels(cfg);
+        if (liveMode) {
+          fetch("/api/moe-routing/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cfg),
+          })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+            .then((data) => applyResult(data))
+            .catch(() => applyResult(simulateMoeRoutingStatic(cfg)));
+        } else {
+          applyResult(simulateMoeRoutingStatic(cfg));
+        }
+      }
+
+      ["moe-strategy", "moe-interconnect", "moe-skew", "moe-experts", "moe-k", "moe-cf", "moe-ep", "moe-toks"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", runSimulation);
+          el.addEventListener("change", runSimulation);
+        }
+      });
+
+      document.querySelectorAll(".moe-presets .moe-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".moe-presets .moe-btn").forEach((b) => b.classList.remove("moe-btn--primary"));
+          btn.classList.add("moe-btn--primary");
+          document.getElementById("moe-strategy").value = btn.dataset.strategy;
+          document.getElementById("moe-interconnect").value = btn.dataset.interconnect;
+          document.getElementById("moe-skew").value = btn.dataset.skew;
+          document.getElementById("moe-experts").value = btn.dataset.experts;
+          document.getElementById("moe-k").value = btn.dataset.k;
+          document.getElementById("moe-cf").value = btn.dataset.cf;
+          document.getElementById("moe-ep").value = btn.dataset.ep;
+          document.getElementById("moe-toks").value = btn.dataset.toks;
+          runSimulation();
+        });
+      });
+
+      fetch("runtime-mode.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          liveMode = Boolean(d && d.mode === "live_python_backend");
+          const badge = document.getElementById("moe-mode-badge");
+          const note = document.getElementById("moe-mode-note");
+          if (badge) badge.textContent = liveMode ? "LIVE API" : "STATIC JS";
+          if (note) {
+            note.textContent = liveMode
+              ? "Connected to local Python backend (POST /api/moe-routing/simulate)."
+              : "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        })
+        .catch(() => {
+          liveMode = false;
+          const badge = document.getElementById("moe-mode-badge");
+          const note = document.getElementById("moe-mode-note");
+          if (badge) badge.textContent = "STATIC JS";
+          if (note) {
+            note.textContent = "Running deterministic Python-parity simulator directly in your browser (zero server dependency).";
+          }
+        });
+    })();
+    </script>
+    
+  <footer class="sd-close">
+    <div class="sd-close__in">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:20px;">AI Jobs Two-Stream Engineering Platform</strong>
+        <p style="margin:6px 0 0;opacity:0.85;font-size:14px;">50 zero-dependency Python packages · 10 full-lifecycle plain-language chapters · 3,341 deduplicated postings across 389 companies.</p>
+      </div>
+      <div class="sd-btns">
+        <a class="sd-btn sd-btn--rust" href="products.html">Explore 9 Products</a>
+        <a class="sd-btn" href="packages.html">Browse 50 Packages</a>
+        <a class="sd-btn" href="ledger.html">Audit Ledger</a>
+      </div>
+    </div>
+  </footer>
+  <script src="kit/charts.js"></script>
+  <script src="kit/course.js"></script>
+  <script src="kit/site.js"></script>
+  <script src="kit/search.js"></script>
+</body>
+</html>

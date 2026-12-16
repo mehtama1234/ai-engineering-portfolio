@@ -59,6 +59,15 @@ from ai_jobs.privacy_guardrails_lab import (
 from ai_jobs.eval_flywheel_lab import (
     load_or_run_receipt as load_or_run_eval_flywheel_receipt,
 )
+from ai_jobs.moe_routing_lab import (
+    load_or_run_receipt as load_or_run_moe_routing_receipt,
+)
+from ai_jobs.testtime_scaling_lab import (
+    load_or_run_receipt as load_or_run_testtime_scaling_receipt,
+)
+from ai_jobs.multimodal_vlm_lab import (
+    load_or_run_receipt as load_or_run_multimodal_vlm_receipt,
+)
 from ai_jobs.voice_lab import load_or_run_receipt as load_or_run_voice_lab_receipt
 from ai_jobs.war_room import INCIDENTS as WAR_ROOM_INCIDENTS
 from scripts.agent_debugger_page import build_agent_debugger_html
@@ -82,6 +91,9 @@ from scripts.toolbench_page import build_toolbench_html
 from scripts.kernel_fusion_page import build_kernel_fusion_html
 from scripts.privacy_guardrails_page import build_privacy_guardrails_html
 from scripts.eval_flywheel_page import build_eval_flywheel_html
+from scripts.moe_routing_page import build_moe_routing_html
+from scripts.testtime_scaling_page import build_testtime_scaling_html
+from scripts.multimodal_vlm_page import build_multimodal_vlm_html
 from scripts.finops_lab_page import build_finops_lab_html
 from scripts.flagship_home import build_flagship_index_html
 from scripts.horizon_pages import (
@@ -149,6 +161,9 @@ TOOLBENCH_RECEIPT = REPO_ROOT / "experiments/results/toolbench_receipt.json"
 KERNEL_FUSION_RECEIPT = REPO_ROOT / "experiments/results/kernel_fusion_receipt.json"
 PRIVACY_GUARDRAILS_RECEIPT = REPO_ROOT / "experiments/results/privacy_guardrails_receipt.json"
 EVAL_FLYWHEEL_RECEIPT = REPO_ROOT / "experiments/results/eval_flywheel_receipt.json"
+MOE_ROUTING_RECEIPT = REPO_ROOT / "experiments/results/moe_routing_receipt.json"
+TESTTIME_SCALING_RECEIPT = REPO_ROOT / "experiments/results/testtime_scaling_receipt.json"
+MULTIMODAL_VLM_RECEIPT = REPO_ROOT / "experiments/results/multimodal_vlm_receipt.json"
 INTERVIEW_SIM_RECEIPT = REPO_ROOT / "experiments/results/interview_sim_receipt.json"
 COMMAND_CENTER_SNAPSHOT = REPO_ROOT / "experiments/results/command_center_snapshot.json"
 CERTIFICATION_RECEIPT = REPO_ROOT / "experiments/results/certification_receipt.json"
@@ -230,6 +245,9 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
                 ("kernel-fusion-lab.html", "Kernel Fusion", "kernel-fusion-lab"),
                 ("privacy-guardrails-lab.html", "Privacy & Guardrails", "privacy-guardrails-lab"),
                 ("eval-flywheel-lab.html", "Eval Flywheel", "eval-flywheel-lab"),
+                ("moe-routing-lab.html", "MoE Routing", "moe-routing-lab"),
+                ("testtime-scaling-lab.html", "Test-Time Scaling", "testtime-scaling-lab"),
+                ("multimodal-vlm-lab.html", "Multimodal VLM", "multimodal-vlm-lab"),
                 ("rollout-lab.html", "Rollout Lab", "rollout-lab"),
                 ("agent-debugger.html", "Agent Debugger", "agent-debugger"),
                 ("lab-studio.html", "Lab Studio", "lab-studio"),
@@ -987,6 +1005,21 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     eval_flywheel_data = load_json(EVAL_FLYWHEEL_RECEIPT, None) or load_or_run_eval_flywheel_receipt()
     (SITE_DIR / "eval-flywheel-lab.html").write_text(
         build_eval_flywheel_html(page_shell, receipt=eval_flywheel_data),
+        encoding="utf-8",
+    )
+    moe_routing_data = load_json(MOE_ROUTING_RECEIPT, None) or load_or_run_moe_routing_receipt()
+    (SITE_DIR / "moe-routing-lab.html").write_text(
+        build_moe_routing_html(page_shell, receipt=moe_routing_data),
+        encoding="utf-8",
+    )
+    testtime_scaling_data = load_json(TESTTIME_SCALING_RECEIPT, None) or load_or_run_testtime_scaling_receipt()
+    (SITE_DIR / "testtime-scaling-lab.html").write_text(
+        build_testtime_scaling_html(page_shell, receipt=testtime_scaling_data),
+        encoding="utf-8",
+    )
+    multimodal_vlm_data = load_json(MULTIMODAL_VLM_RECEIPT, None) or load_or_run_multimodal_vlm_receipt()
+    (SITE_DIR / "multimodal-vlm-lab.html").write_text(
+        build_multimodal_vlm_html(page_shell, receipt=multimodal_vlm_data),
         encoding="utf-8",
     )
     (SITE_DIR / "command-center.html").write_text(

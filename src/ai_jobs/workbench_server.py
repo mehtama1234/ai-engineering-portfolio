@@ -291,6 +291,9 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                         "/api/kernel-fusion/simulate",
                         "/api/privacy-guardrails/simulate",
                         "/api/eval-flywheel/simulate",
+                        "/api/moe-routing/simulate",
+                        "/api/testtime-scaling/simulate",
+                        "/api/multimodal-vlm/simulate",
                         "/api/interview-sim/grade",
                     ],
                 },
@@ -663,6 +666,21 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
                 from ai_jobs.eval_flywheel_lab import simulate_eval_flywheel
 
                 res = simulate_eval_flywheel(body)
+                self._send_json(200, res)
+            elif path == "/api/moe-routing/simulate":
+                from ai_jobs.moe_routing_lab import simulate_moe_routing
+
+                res = simulate_moe_routing(body)
+                self._send_json(200, res)
+            elif path == "/api/testtime-scaling/simulate":
+                from ai_jobs.testtime_scaling_lab import simulate_testtime_scaling
+
+                res = simulate_testtime_scaling(body)
+                self._send_json(200, res)
+            elif path == "/api/multimodal-vlm/simulate":
+                from ai_jobs.multimodal_vlm_lab import simulate_multimodal_vlm
+
+                res = simulate_multimodal_vlm(body)
                 self._send_json(200, res)
             elif path == "/api/cert/grade":
                 from ai_jobs.certification_exam import grade_exam

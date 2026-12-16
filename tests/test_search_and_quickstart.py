@@ -89,9 +89,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert counts["war_room"] == 8
     assert counts["design_studio"] == 6
     assert counts["agent_dags"] == 5
-    assert counts["pages"] == 56
-    assert counts["total"] == 154
-    assert len(index["items"]) == 154
+    assert counts["pages"] == 59
+    assert counts["total"] == 157
+    assert len(index["items"]) == 157
 
     hrefs = {item["href"] for item in index["items"]}
     assert "flagships.html" in hrefs
@@ -115,6 +115,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert "kernel-fusion-lab.html" in hrefs
     assert "privacy-guardrails-lab.html" in hrefs
     assert "eval-flywheel-lab.html" in hrefs
+    assert "moe-routing-lab.html" in hrefs
+    assert "testtime-scaling-lab.html" in hrefs
+    assert "multimodal-vlm-lab.html" in hrefs
     assert "tour.html" in hrefs
 
 

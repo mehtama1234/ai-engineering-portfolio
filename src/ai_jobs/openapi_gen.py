@@ -443,6 +443,9 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                             "/api/kernel-fusion/simulate",
                             "/api/privacy-guardrails/simulate",
                             "/api/eval-flywheel/simulate",
+                            "/api/moe-routing/simulate",
+                            "/api/testtime-scaling/simulate",
+                            "/api/multimodal-vlm/simulate",
                             "/api/interview-sim/grade",
                         ],
                     },
@@ -1801,6 +1804,124 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                     {
                         "metrics": {"cohens_kappa": 0.87, "statistical_power_pct": 89.2},
                         "verdict": {"status": "SHIP_READY"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/moe-routing/simulate"): {
+            "operationId": "simulateMoeRouting",
+            "summary": "Simulate Mixture-of-Experts routing, All-to-All dispatch latency, and expert load imbalance",
+            "description": "Compares dense baseline, Top-2 aux-loss EP, aux-loss-free bias EP, Expert Choice, and DeepSeek shared+routed EP across NVLink5, NVLink4, IB-NDR, and RoCE.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "strategy_id": {"type": "string", "default": "shared_plus_routed_deepseek_ep"},
+                        "interconnect_id": {"type": "string", "default": "nvlink5_b200_72"},
+                        "skew_profile": {"type": "string", "default": "domain_skew_code_math"},
+                        "num_experts": {"type": "integer", "default": 64},
+                        "active_experts_k": {"type": "integer", "default": 4},
+                        "capacity_factor": {"type": "number", "default": 1.25},
+                        "ep_degree": {"type": "integer", "default": 8},
+                        "tokens_per_batch": {"type": "integer", "default": 32768},
+                    },
+                },
+                {
+                    "strategy_id": "shared_plus_routed_deepseek_ep",
+                    "interconnect_id": "nvlink5_b200_72",
+                    "ep_degree": 8,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "All-to-All latency, expert load imbalance, dropped-token rate, effective MFU, and throughput.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"effective_mfu_pct": 46.2, "dropped_token_rate_pct": 0.0},
+                        "verdict": {"status": "PASS"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/testtime-scaling/simulate"): {
+            "operationId": "simulateTesttimeScaling",
+            "summary": "Simulate Test-Time Compute scaling, PRM beam search, and verifier reward-hacking saturation",
+            "description": "Compares greedy single-pass, Best-of-N ORM, majority vote, PRM beam tree search, and adaptive budget forcing across AIME, SWE-bench, Lean, and ARC.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "strategy_id": {"type": "string", "default": "prm_beam_tree_search"},
+                        "benchmark_id": {"type": "string", "default": "math_olympiad_aime"},
+                        "verifier_tier": {"type": "string", "default": "calibrated_prm_32b"},
+                        "thinking_budget_tokens": {"type": "integer", "default": 8192},
+                        "samples_n": {"type": "integer", "default": 16},
+                        "base_pass1_pct": {"type": "number", "default": 28.0},
+                        "cost_per_1m_tokens_usd": {"type": "number", "default": 3.0},
+                    },
+                },
+                {
+                    "strategy_id": "prm_beam_tree_search",
+                    "benchmark_id": "math_olympiad_aime",
+                    "samples_n": 16,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "Scaled solve accuracy, reward-hacking gap, cost per solved problem, and iso-FLOP frontier.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"scaled_accuracy_pct": 68.4, "cost_per_solved_usd": 0.42},
+                        "verdict": {"status": "PASS"},
+                    },
+                ),
+                **_standard_post_errors(),
+            },
+        },
+        ("POST", "/api/multimodal-vlm/simulate"): {
+            "operationId": "simulateMultimodalVlm",
+            "summary": "Simulate Multimodal VLM tokenization, dynamic resolution, and 30fps video-stream serving",
+            "description": "Compares Fixed ViT, AnyRes Tiled, Dynamic RoPE (Qwen2-VL), Perceiver Resampler, and Temporal Video Pooling across OCR, UI agents, 4K radiology, and 30fps video.",
+            "tags": ["Labs & Simulators"],
+            "x-server": "workbench",
+            "requestBody": _json_req(
+                {
+                    "type": "object",
+                    "properties": {
+                        "pipeline_id": {"type": "string", "default": "native_dynamic_rope_qwen2vl"},
+                        "workload_id": {"type": "string", "default": "dense_ocr_document"},
+                        "gpu_profile": {"type": "string", "default": "h100_80gb_vllm"},
+                        "image_width": {"type": "integer", "default": 1920},
+                        "image_height": {"type": "integer", "default": 1080},
+                        "video_fps": {"type": "integer", "default": 0},
+                        "clip_duration_sec": {"type": "integer", "default": 0},
+                        "patch_size": {"type": "integer", "default": 14},
+                        "token_merge_ratio": {"type": "number", "default": 2.0},
+                    },
+                },
+                {
+                    "pipeline_id": "native_dynamic_rope_qwen2vl",
+                    "workload_id": "dense_ocr_document",
+                    "image_width": 1920,
+                    "image_height": 1080,
+                },
+                required=False,
+            ),
+            "responses": {
+                "200": _json_resp(
+                    "Visual token count, ViT/prefill TTFT, visual KV-cache HBM footprint, OCR retention, and throughput.",
+                    {"type": "object", "additionalProperties": True},
+                    {
+                        "metrics": {"compressed_visual_tokens": 1368, "ocr_detail_retention_pct": 95.4},
+                        "verdict": {"status": "PASS"},
                     },
                 ),
                 **_standard_post_errors(),

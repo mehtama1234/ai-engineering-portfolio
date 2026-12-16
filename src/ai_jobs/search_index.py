@@ -42,7 +42,7 @@ EXPECTED_COUNTS: dict[str, int] = {
     "war_room": 8,
     "design_studio": 6,
     "agent_dags": 5,
-    "pages": 56,
+    "pages": 59,
 }
 
 CATEGORY_TO_COUNT_KEY: dict[str, str] = {
@@ -505,6 +505,31 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
         "summary": "Deterministic evaluation and release-gating simulator modeling manual vibe checks, single LLM judges, calibrated pairwise panels, golden rubrics + verifiers, and SPRT shadow A/B testing under verbosity, self-preference, and prompt drift.",
         "href": "eval-flywheel-lab.html",
         "tags": ["evals", "llm-as-judge", "cohen-kappa", "statistical-power", "ab-testing", "sprt", "bias", "calibration", "flywheel"],
+    },
+    # v11 Systems Frontier Labs (3)
+    {
+        "id": "moe-routing-lab",
+        "title": "Mixture-of-Experts (MoE) Routing, All-to-All Dispatch & Expert Load-Balancing Lab",
+        "subtitle": "Top-2 Aux-Loss · Aux-Loss-Free Bias · Expert Choice · DeepSeek Shared+Routed EP",
+        "summary": "Deterministic MoE parallelism simulator modeling active/total FLOPs, All-to-All dispatch latency across NVLink5/NVLink4/IB-NDR/RoCE, expert load imbalance, dropped-token rate, and effective MFU across EP 1..64.",
+        "href": "moe-routing-lab.html",
+        "tags": ["moe", "mixture-of-experts", "all-to-all", "expert-parallel", "load-balancing", "nvlink", "deepseek", "mfu"],
+    },
+    {
+        "id": "testtime-scaling-lab",
+        "title": "Test-Time Compute Scaling, Verification Trees & Reasoning Budget Lab",
+        "subtitle": "Best-of-N ORM · Majority Vote · PRM Beam Search · Adaptive Budget Forcing (R1)",
+        "summary": "Deterministic test-time compute simulator comparing greedy 1-shot, Best-of-N, self-consistency, PRM tree search, and adaptive budget forcing across AIME, SWE-bench, Lean, and ARC with verifier reward-hacking saturation and iso-FLOP frontiers.",
+        "href": "testtime-scaling-lab.html",
+        "tags": ["test-time-compute", "reasoning", "prm", "orm", "best-of-n", "beam-search", "budget-forcing", "r1", "o1"],
+    },
+    {
+        "id": "multimodal-vlm-lab",
+        "title": "Multimodal Vision-Language Tokenization, Dynamic Resolution & Video-Stream Serving Lab",
+        "subtitle": "Fixed ViT · AnyRes Tiled · Dynamic RoPE (Qwen2-VL) · Perceiver · Temporal Video Pooling",
+        "summary": "Deterministic multimodal VLM serving simulator modeling visual patch counts, token merging, ViT encoder vs LLM prefill TTFT, visual KV-cache HBM footprint, OCR/detail retention, and 30fps video throughput across H100/L40S/A100/Orin.",
+        "href": "multimodal-vlm-lab.html",
+        "tags": ["multimodal", "vlm", "vision", "ocr", "video", "vit", "anyres", "qwen2-vl", "perceiver", "kv-cache"],
     },
     {
         "id": "tour",

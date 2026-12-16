@@ -116,6 +116,22 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "scheme": "signature",
         "page_href": "kernel-fusion-lab.html",
     },
+    {
+        "id": "moe_routing_receipt",
+        "title": "MoE Routing & Expert Load-Balancing Lab",
+        "rel_path": "experiments/results/moe_routing_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "signature",
+        "page_href": "moe-routing-lab.html",
+    },
+    {
+        "id": "multimodal_vlm_receipt",
+        "title": "Multimodal VLM & Video-Stream Lab",
+        "rel_path": "experiments/results/multimodal_vlm_receipt.json",
+        "layer": "silicon_serving",
+        "scheme": "signature",
+        "page_href": "multimodal-vlm-lab.html",
+    },
     # Layer 2: Retrieval & Agents
     {
         "id": "rag_lab_receipt",
@@ -164,6 +180,14 @@ RECEIPT_REGISTRY: tuple[dict[str, str], ...] = (
         "layer": "retrieval_agents",
         "scheme": "signature",
         "page_href": "toolbench-lab.html",
+    },
+    {
+        "id": "testtime_scaling_receipt",
+        "title": "Test-Time Compute & Verification Trees Lab",
+        "rel_path": "experiments/results/testtime_scaling_receipt.json",
+        "layer": "retrieval_agents",
+        "scheme": "signature",
+        "page_href": "testtime-scaling-lab.html",
     },
     # Layer 3: Runtime Control Plane
     {
@@ -390,6 +414,9 @@ def _extract_domain_health_inner(receipt_id: str, data: dict[str, Any]) -> tuple
         "kernel_fusion_receipt",
         "privacy_guardrails_receipt",
         "eval_flywheel_receipt",
+        "moe_routing_receipt",
+        "testtime_scaling_receipt",
+        "multimodal_vlm_receipt",
     ):
         inv_ok = int(data.get("invariants_passed", 0))
         inv_tot = int(data.get("invariants_total", 0))

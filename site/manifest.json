@@ -30,7 +30,7 @@
     },
     "assets/bundle-manifest.json": {
       "bytes": 347,
-      "sha256": "6fe7d52757ba4dacfa9bd0f232e9acdf3c2a18e3243d7774137f710c2c5d0d33"
+      "sha256": "c7c774c72a5f088e041a182daf12d451fc4c77ddaa4573307d2b0794877308ec"
     },
     "assets/mesh-screenshots/step1-dark-1440.png": {
       "bytes": 579684,
@@ -85,8 +85,8 @@
       "sha256": "abea9e0510cd5ed54211dc97352ae8749d4950eb3eab7fa223bc89a9dbeab1d5"
     },
     "career-os.html": {
-      "bytes": 64653,
-      "sha256": "cde2b53bc5d48b4483fb03b0e1f16a38a49fa25afcf927c0d08f3c387c46543c"
+      "bytes": 64707,
+      "sha256": "75db728a09142a2164ffbc37bde129ec6b4041d028c91ea136eae71c06d71d07"
     },
     "certification.html": {
       "bytes": 95376,
@@ -165,8 +165,8 @@
       "sha256": "9e97a9a9518767e0eb8dc5b0681ea424bbbaf744e49953e2c9aabc945a1615bf"
     },
     "deep-live-http-lab.html": {
-      "bytes": 17566,
-      "sha256": "b9f42faad2470f3b0e103d15dfa92eadc30519630617bd7fc31707645216cdd8"
+      "bytes": 17561,
+      "sha256": "b1125f397ef5ae1ce24547f98eff39f8e57197571726a250f9f97155bb9df2ba"
     },
     "deep-reads.html": {
       "bytes": 15489,
@@ -462,7 +462,7 @@
     },
     "passport.html": {
       "bytes": 24075,
-      "sha256": "3034aa1aa20bde03f7646ef51a788be330b4ae9442244a780d12ec7bde82ba7b"
+      "sha256": "f567d15a959b65935273f3af8d32c0ee697d191eeaf35ba0b66b325e3374fbe6"
     },
     "posttrain-lab.html": {
       "bytes": 74789,
@@ -477,8 +477,8 @@
       "sha256": "33add137ba9887f191259fa8c9ed623cc4bff27d921f6f27e3df8d051d872758"
     },
     "pulse.html": {
-      "bytes": 18377,
-      "sha256": "caa0938e24ea24a5ad41de445c10f0dedafbe95efdcd979db95a3e612a849ba6"
+      "bytes": 18416,
+      "sha256": "28ae5ec349409c0d2e2070c97ef63688f35b25958378ad28ce5d46537269fa24"
     },
     "quickstart.html": {
       "bytes": 35775,

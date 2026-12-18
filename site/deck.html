@@ -110,11 +110,11 @@
   </header>
   <main class="dk-stage" id="dk-stage">
     <section class="dk-slide is-active" data-slide="1" aria-label="Slide 1 of 12"><div class="dk-slide__top"><span class="dk-kicker">AI ENGINEERING PORTFOLIO · PLAYBOOK EDITION</span><span class="dk-num">01 / 12</span></div><h1 class="dk-title">From 3,341 real AI job postings to a live, verified six-service platform.</h1><div class="dk-body">
-              <p class="dk-lead">Most AI portfolios stop at a single notebook calling an API. This system solves the five failures enterprises actually hire for—security, grounded truth, overload resilience, human audit sign-off, and clean training data—verified end-to-end with 672+ automated tests.</p>
+              <p class="dk-lead">Most AI portfolios stop at a single notebook calling an API. This system solves the five failures enterprises actually hire for—security, grounded truth, overload resilience, human audit sign-off, and clean training data—plus single-container Embedded Mode, BYOK live LLMs, policy replay, and FinOps caps across 7/7 passing CI repos.</p>
               <div class="dk-kpi-row">
-                <div class="dk-kpi dk-kpi--rust"><strong>6 Services</strong><span>Live Five-Gate Platform Mesh</span></div>
-                <div class="dk-kpi"><strong>3,341 Postings</strong><span>389 Companies · 15 Themes</span></div>
-                <div class="dk-kpi"><strong>672+ Tests</strong><span>540+ Hub + 132 Standalone</span></div>
+                <div class="dk-kpi dk-kpi--rust"><strong>7 / 7 CI</strong><span>Passing Across 7 Public Repos</span></div>
+                <div class="dk-kpi"><strong>740+ Tests</strong><span>540+ Hub · 93+ Mesh · 108 Services</span></div>
+                <div class="dk-kpi"><strong>PASS_RELEASE 24/24</strong><span>0 PHI Leaks · p95 ~41 ms Gate</span></div>
                 <div class="dk-kpi"><strong>10 / 10 Areas</strong><span>Standalone GitHub Repos</span></div>
               </div>
               <div class="dk-foot-strip">Press <strong>&rarr;</strong> or <strong>Space</strong> to advance · Press <strong>N</strong> for speaker notes · Use <strong>Print / PDF</strong> for 12-page 16:9 vector export.</div>
@@ -222,11 +222,12 @@
                       <tr><td>Prompt Injection</td><td>100% ASR</td><td><strong>2.38% ASR</strong></td></tr>
                       <tr><td>Unsupported Query</td><td>Hallucinates</td><td><strong>100% Abstain</strong></td></tr>
                       <tr><td>Primary 503 Fault</td><td>Request drops</td><td><strong>0 Dropped</strong></td></tr>
-                      <tr><td>Clinical Release</td><td>No sign-off</td><td><strong>3/3 + Merkle</strong></td></tr>
-                      <tr><td>Preference Data</td><td>Raw / leaked</td><td><strong>100% DPO Win</strong></td></tr>
+                      <tr><td>Red-Team CI Gate</td><td>Ad-hoc checks</td><td><strong>PASS_RELEASE 24/24</strong></td></tr>
+                      <tr><td>Clinical Release</td><td>No sign-off</td><td><strong>3/3 + Merkle · 0 PHI</strong></td></tr>
+                      <tr><td>Deploy &amp; Audit</td><td>Manual scripts</td><td><strong>Embedded · SHA-256</strong></td></tr>
                     </tbody>
                   </table>
-                  <p class="dk-note">Scored <strong>9.5 / 10</strong> across 3 Cold Readers with 0 green, 0 small-text, and 0 overflow Playbook guards.</p>
+                  <p class="dk-note">Scored <strong>9.5 / 10</strong> across 3 Cold Readers · <strong>p95 ~41 ms</strong> release gate · <strong>7/7</strong> passing GitHub Actions CI.</p>
                 </div>
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 4):</strong> Point to the real DPR-2 screenshot from ai-platform-mesh Step 1. Highlight how a non-specialist reader can verify the difference in 20 seconds.</aside></section><section class="dk-slide" data-slide="5" aria-label="Slide 5 of 12"><div class="dk-slide__top"><span class="dk-kicker">GATE 1 · SECURITY &amp; GOVERNANCE (trustplane-firewall)</span><span class="dk-num">05 / 12</span></div><h1 class="dk-title">Stopping prompt injection and PII leakage with 0.00% false positives.</h1><div class="dk-body">
@@ -242,8 +243,8 @@
                   <p>Decodes Base64 and zero-width obfuscation before running deterministic policy rules, blocking override attempts, secret extraction, and role-hijack payloads.</p>
                 </div>
                 <div class="dk-card">
-                  <h3>Tamper-Evident Audit Receipts</h3>
-                  <p>Every allow, redact, or block decision is hashed into a SHA-256 chain so security teams can prove exactly why a prompt was stopped.</p>
+                  <h3>Versioned Policy Registry &amp; Trace Replay Diff</h3>
+                  <p>Every policy revision is stored in <code>policy_versions</code> with 1-click rollback and live Historical Trace Replay Diff (<code>replay_runs</code>), gated by the 24-probe CI suite (<code>PASS_RELEASE 24/24</code>, <code>0</code> PHI leaks, <code>p95 ~41 ms</code>).</p>
                 </div>
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 5):</strong> Highlight the 74-probe adversarial suite in trustplane-firewall: ASR drops from 100% to 2.38%, FPR stays at 0.00%, and PII recall hits 100% across 24 passing tests.</aside></section><section class="dk-slide" data-slide="6" aria-label="Slide 6 of 12"><div class="dk-slide__top"><span class="dk-kicker">GATE 3 · GROUNDED KNOWLEDGE &amp; ABSTENTION (vericite-rag)</span><span class="dk-num">06 / 12</span></div><h1 class="dk-title">Hybrid retrieval that refuses to guess when evidence is missing.</h1><div class="dk-body">
@@ -259,8 +260,8 @@
                   <p>Combines exact lexical token matching with dense semantic projection via Reciprocal Rank Fusion—zero external vector DB required to reproduce locally.</p>
                 </div>
                 <div class="dk-card">
-                  <h3>Verbatim Span Verification</h3>
-                  <p>Every sentence in the response must bind to a retrieved chunk span. Below threshold, the gate abstains cleanly rather than fabricating citations.</p>
+                  <h3>Upload Your Own Doc &amp; SHA-256 Proof Receipts</h3>
+                  <p>Ingest custom documents live via <code>POST /v1/mesh/ingest</code>, bind every claim to verbatim retrieved spans, abstain when evidence is absent, and export downloadable SHA-256 Proof Receipts (JSON/HTML).</p>
                 </div>
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 6):</strong> Explain why SQLite FTS5 + SVD dense embeddings fused via Reciprocal Rank Fusion achieves 97.2% Recall@5, 1.000 MRR, and 100% abstention on unanswerable queries.</aside></section><section class="dk-slide" data-slide="7" aria-label="Slide 7 of 12"><div class="dk-slide__top"><span class="dk-kicker">GATE 2 · INFERENCE &amp; 0-DROP FAILOVER (inferlens-bench)</span><span class="dk-num">07 / 12</span></div><h1 class="dk-title">Surviving a live HTTP 503 outage with zero dropped requests.</h1><div class="dk-body">
@@ -272,10 +273,10 @@
                 <div class="dk-col">
                   <div class="dk-kpi dk-kpi--rust" style="margin-bottom:12px;"><strong>10 / 10 Served · 0 Dropped</strong><span>Live Mid-Burst HTTP 503 Failover</span></div>
                   <div class="dk-card" style="margin-bottom:12px;">
-                    <h3>Async SSE TTFT &amp; ITL Profiler</h3>
-                    <p>Measures true streaming Time-to-First-Token (TTFT) and Inter-Token Latency (ITL) under concurrency instead of blocking HTTP averages.</p>
+                    <h3>Zero-Leak BYOK Live LLM &amp; FinOps Guardrails</h3>
+                    <p>Tracks streaming TTFT/ITL, supports opt-in memory-only BYOK routing (<code>openai</code> / <code>anthropic</code> / <code>gemini</code> / <code>ollama</code>), and enforces per-tenant token caps with CSV/JSON ledger export.</p>
                   </div>
-                  <p class="dk-note">Backed by <strong>20 / 20</strong> automated tests in <code>inferlens-bench</code> plus KV-cache roofline modeling in the hub.</p>
+                  <p class="dk-note">Backed by <strong>20 / 20</strong> tests in <code>inferlens-bench</code> + <strong>93+</strong> tests in <code>ai-platform-mesh</code>.</p>
                 </div>
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 7):</strong> Show Step 3 stress capture: while primary upstream returns HTTP 503 mid-load, InferLens shifts streaming SSE traffic cleanly to secondary fallback—10/10 served, 0 dropped.</aside></section><section class="dk-slide" data-slide="8" aria-label="Slide 8 of 12"><div class="dk-slide__top"><span class="dk-kicker">GATE 4 · REGULATED SIGN-OFF &amp; 21 CFR PART 11 (clinical-audit-workbench)</span><span class="dk-num">08 / 12</span></div><h1 class="dk-title">Multi-role human approval sealed in a Merkle audit vault.</h1><div class="dk-body">
@@ -312,7 +313,7 @@
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 9):</strong> Walk through the DataForge hygiene funnel: MinHash/LSH deduplication and 8/13-gram benchmark leakage quarantine reduce 49 raw pairs to 30 clean pairs and lift DPO holdout win-rate from 81.25% to 100.0%.</aside></section><section class="dk-slide" data-slide="10" aria-label="Slide 10 of 12"><div class="dk-slide__top"><span class="dk-kicker">COMPLETE COVERAGE · 10-FOR-10 STANDALONE ECOSYSTEM</span><span class="dk-num">10 / 12</span></div><h1 class="dk-title">Every hiring-market domain backed by a real repository.</h1><div class="dk-body">
               <div class="dk-eco-10">
-                <div class="dk-mini dk-mini--rust"><strong>01 · Platform Mesh</strong><span>ai-platform-mesh · 24 tests · 0-drop</span></div>
+                <div class="dk-mini dk-mini--rust"><strong>01 · Platform Mesh</strong><span>ai-platform-mesh · 93+ tests · Embedded · 7/7 CI</span></div>
                 <div class="dk-mini"><strong>02 · Eval &amp; Gates</strong><span>meridian + portfolio hub · 540+ tests</span></div>
                 <div class="dk-mini"><strong>03 · Grounded RAG</strong><span>vericite-rag · 22 tests · 97.2% R@5</span></div>
                 <div class="dk-mini"><strong>04 · Bounded Agents</strong><span>atlas-mep + agentic-enterprise-platform</span></div>
@@ -328,10 +329,10 @@
                 <div class="dk-card dk-card--rust">
                   <h3>Verified Locally (Reproducible Offline)</h3>
                   <ul class="dk-list">
-                    <li><strong>540+</strong> hub pytest tests + <strong>132</strong> standalone repo tests passing.</li>
-                    <li><strong>18 / 18</strong> SHA-256 &amp; Merkle-chained cryptographic receipts.</li>
-                    <li><strong>Zero CDN</strong> assets, zero banned clichés, Python 3.10+ stdlib core.</li>
-                    <li>Live local HTTP 503 failover, 74 security probes, and Playwright layout checks.</li>
+                    <li><strong>740+</strong> tests passing (<strong>540+</strong> hub + <strong>93+</strong> mesh + <strong>108</strong> standalone) across <strong>7/7</strong> GitHub Actions CI repos.</li>
+                    <li><strong>PASS_RELEASE 24/24</strong> live red-team &amp; groundedness gate (<strong>0</strong> PHI leaks, <strong>p95 ~41 ms</strong>).</li>
+                    <li><strong>31</strong> SHA-256 &amp; Merkle receipts, downloadable JSON/HTML Proof Receipts, zero CDN, stdlib core.</li>
+                    <li>Single-container <code>PLATFORM_MESH_MODE=embedded</code>, policy rollback/replay diff, and FinOps ledger export.</li>
                   </ul>
                 </div>
                 <div class="dk-card">
@@ -339,17 +340,18 @@
                   <ul class="dk-list">
                     <li><strong>Not a live 1,024-GPU run:</strong> Roofline &amp; cluster scaling are analytical physics models, not billed H100/B200 reservations.</li>
                     <li><strong>Not live patient PHI:</strong> Clinical audit tests use synthetic zero-PHI records, not hospital EHR integrations.</li>
-                    <li><strong>Not vendor API uptime:</strong> Deterministic local workers guarantee repeatable offline CI without paid API key drift.</li>
+                    <li><strong>Deterministic CI vs. opt-in BYOK:</strong> CI uses deterministic offline workers; live <code>openai</code>/<code>anthropic</code>/<code>gemini</code>/<code>ollama</code> keys stay memory-only per request.</li>
                   </ul>
                 </div>
               </div>
             </div><aside class="dk-notes" hidden><strong>Speaker Notes (Slide 11):</strong> Credibility comes from stating boundaries upfront. Show the exact verification tally alongside what requires live cloud APIs, multi-GPU clusters, or clinical validation.</aside></section><section class="dk-slide" data-slide="12" aria-label="Slide 12 of 12"><div class="dk-slide__top"><span class="dk-kicker">QUICKSTART, LIVE LINKS &amp; NEXT STEPS</span><span class="dk-num">12 / 12</span></div><h1 class="dk-title">Inspect live on GitHub Pages or run locally in 60 seconds.</h1><div class="dk-body">
               <div class="dk-grid-2">
                 <div class="dk-card">
-                  <h3>3-Command Local Verification</h3>
+                  <h3>3-Command Local Verification &amp; Embedded Deploy</h3>
                   <pre class="dk-pre">git clone https://github.com/mehtama1234/ai-platform-mesh.git
-cd ai-platform-mesh &amp;&amp; pytest -q
-# Hub full gate (540+ tests + 18 receipts):
+cd ai-platform-mesh &amp;&amp; pytest -q   # 93+ tests · PASS_RELEASE 24/24
+PLATFORM_MESH_MODE=embedded uvicorn mesh_gateway.app:app --port 8080
+# Hub full gate (540+ tests + 31 receipts · 7/7 CI):
 git clone https://github.com/mehtama1234/ai-engineering-portfolio.git
 cd ai-engineering-portfolio &amp;&amp; ./go</pre>
                 </div>

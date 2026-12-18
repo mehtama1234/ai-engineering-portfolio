@@ -42,7 +42,7 @@
     }
 
     @media print {
-      @page { size: letter portrait; margin: 0.35in; }
+      @page { size: letter portrait; margin: 0.30in 0.35in; }
       :root, :root[data-theme="dark"] {
         --page:#fbf7f0; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
         --line-strong:#8f7d69; --ink:#2b2622; --muted:#5a5047;
@@ -50,7 +50,13 @@
       }
       html, body { background:#fbf7f0 !important; color:#2b2622 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .op-bar { display:none !important; }
-      .op-sheet { max-width:none; margin:0; border:none; border-top:3.5px solid #9a4a22; padding:0.12in 0 0; }
+      .op-sheet { max-width:none; margin:0; border:none; border-top:3.5px solid #9a4a22; padding:0.08in 0 0; }
+      .op-head { padding-bottom:7px; margin-bottom:8px; }
+      .op-pitch { margin:0 0 8px; font-size:12.5px; line-height:1.38; }
+      .op-sec-title { margin:9px 0 5px; }
+      .op-table th, .op-table td { padding:4px 6px; font-size:11.5px; }
+      .op-boundary { margin-top:8px; padding:6px 9px; font-size:11px; line-height:1.35; }
+      .op-foot { margin-top:8px; padding-top:5px; }
       .op-gates { grid-template-columns:repeat(5,minmax(0,1fr)); }
       .op-eco { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
@@ -79,7 +85,7 @@
       </div>
     </header>
 
-    <p class="op-pitch"><strong>30-Second Summary:</strong> Enterprise AI pilots stall on five concrete failure modes—prompt injection, hallucinated citations, overload drops, missing human audit trails, and contaminated training data. This portfolio turns real employer demand into a runnable five-gate platform mesh, 50 zero-dependency Python packages, 18 SHA-256/Merkle receipts, and 10 standalone domain repositories backed by <strong>672+ automated tests</strong>.</p>
+    <p class="op-pitch"><strong>30-Second Summary:</strong> Enterprise AI pilots stall on five failure modes—prompt injection, hallucinated citations, overload drops, missing audit trails, and tainted training data. This portfolio delivers a runnable five-gate mesh—with single-container <code>PLATFORM_MESH_MODE=embedded</code> deploy, <code>POST /v1/mesh/ingest</code> doc upload + SHA-256 Proof Receipts, zero-leak memory-only BYOK LLMs, <code>PASS_RELEASE 24/24</code> red-team CI gate, policy rollback/replay diff, and FinOps caps—backed by <strong>740+ tests</strong> and <strong>7/7 passing CI</strong>.</p>
 
     <div class="op-sec-title">5-Gate Production Architecture Strip</div>
     <div class="op-gates">
@@ -90,15 +96,15 @@
       <div class="op-gate"><strong>5. Learning Loop</strong><span>DataForge · DPO 81.25%&rarr;100%</span></div>
     </div>
 
-    <div class="op-sec-title">Verified Metrics Across All 7 Core Repositories</div>
+    <div class="op-sec-title">Verified Metrics Across All 7 Public Repositories (7/7 Passing GitHub Actions CI)</div>
     <div class="op-table-wrap">
       <table class="op-table">
         <thead>
           <tr><th>Repository</th><th>Role in Platform</th><th>Verified Tests</th><th>Headline Measured Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>ai-engineering-portfolio</code></td><td>Central Hub, 50 Stdlib Pkgs, Signal Desk Studio</td><td><strong>540+</strong></td><td>3,341 postings · 18/18 SHA-256 receipts · 0 CDN</td></tr>
-          <tr><td><code>ai-platform-mesh</code></td><td>Live 6-Service Integrated Platform Mesh</td><td><strong>24 / 24</strong></td><td>10/10 served (0 dropped) on 503 · 9.5/10 Cold Readers</td></tr>
+          <tr><td><code>ai-engineering-portfolio</code></td><td>Central Hub, 50 Stdlib Pkgs, Signal Desk Studio</td><td><strong>540+</strong></td><td>3,341 postings · 31 SHA-256 receipts · 7/7 CI · 0 CDN</td></tr>
+          <tr><td><code>ai-platform-mesh</code></td><td>Live 6-Service + Embedded Control-Plane Mesh</td><td><strong>93+</strong></td><td>PASS_RELEASE 24/24 · 0 PHI · p95 ~41 ms · BYOK · Policy Replay · FinOps</td></tr>
           <tr><td><code>trustplane-firewall</code></td><td>Gate 1 · Policy-as-Code Ingress Firewall</td><td><strong>24 / 24</strong></td><td>74 probes · ASR 100%&rarr;2.38% · FPR 0.00% · PII 100%</td></tr>
           <tr><td><code>vericite-rag</code></td><td>Gate 3 · SQLite FTS5 + SVD Dense Hybrid RAG</td><td><strong>22 / 22</strong></td><td>Recall@5 97.2% · MRR 1.000 · Abstention 100%</td></tr>
           <tr><td><code>inferlens-bench</code></td><td>Gate 2 · Async SSE Profiler &amp; 503 Router</td><td><strong>20 / 20</strong></td><td>Streaming TTFT/ITL · 0 dropped on live 503 failover</td></tr>
@@ -110,7 +116,7 @@
 
     <div class="op-sec-title">10-for-10 Hiring-Market Ecosystem Summary</div>
     <ul class="op-eco">
-      <li><strong>01 Platform Mesh:</strong> <code>ai-platform-mesh</code> (live 6-service stack)</li>
+      <li><strong>01 Platform Mesh:</strong> <code>ai-platform-mesh</code> (Embedded + 93+ tests)</li>
       <li><strong>02 Eval &amp; Gates:</strong> <code>meridian</code> + <code>ai-engineering-portfolio</code></li>
       <li><strong>03 Grounded RAG:</strong> <code>vericite-rag</code> (hybrid RRF + abstention)</li>
       <li><strong>04 Bounded Agents:</strong> <code>atlas-mep</code> + <code>agentic-enterprise-platform</code></li>
@@ -123,7 +129,7 @@
     </ul>
 
     <div class="op-boundary">
-      <strong>What this does not show (Honest Scope Boundaries):</strong> All 672+ tests run deterministically offline on CPU/local HTTP workers using synthetic zero-PHI fixtures—not on a live 1,024-GPU cluster, paid third-party APIs, or production hospital EHRs. Roofline and cluster goodput figures are analytical physics models; live interactive failover runs locally via <code>ai-platform-mesh</code>.
+      <strong>What this does not show (Honest Scope Boundaries):</strong> All 740+ tests across 7/7 CI repos (540+ hub, 93+ mesh, 108 standalone) run deterministically offline on CPU/local HTTP workers using synthetic zero-PHI fixtures—not on a live 1,024-GPU cluster or production hospital EHRs. Opt-in BYOK external LLM mode (<code>openai</code>/<code>anthropic</code>/<code>gemini</code>/<code>ollama</code>) holds keys in memory only per request; single-container <code>PLATFORM_MESH_MODE=embedded</code> deploys to Fly.io, Render, or Cloud Run.
     </div>
 
     <footer class="op-foot">

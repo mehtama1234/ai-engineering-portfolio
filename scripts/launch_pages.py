@@ -24,8 +24,8 @@ ECOSYSTEM_AREAS: list[dict[str, Any]] = [
         "num": "01",
         "area": "End-to-End Platform Mesh",
         "repos": [("ai-platform-mesh", "https://github.com/mehtama1234/ai-platform-mesh")],
-        "metrics": "24/24 tests · 0 dropped on 503 failover · 9.5/10 Cold Readers",
-        "plain": "Live six-service platform wiring safety firewall, failover router, grounded retrieval, 3-role sign-off vault, and alignment flywheel behind one auditable walkthrough.",
+        "metrics": "93+ tests · 7/7 CI · PASS_RELEASE 24/24 · Embedded Mode",
+        "plain": "Live six-service platform (plus single-container Embedded Mode) wiring safety firewall, BYOK live LLM failover router, upload-your-own-doc RAG, 3-role sign-off vault, versioned policy rollback/replay, FinOps caps, and alignment flywheel.",
     },
     {
         "num": "02",
@@ -106,31 +106,31 @@ ECOSYSTEM_AREAS: list[dict[str, Any]] = [
 MESH_STEPS: list[dict[str, str]] = [
     {
         "step": "Step 01",
-        "title": "Platform Overview & Before/After Proof",
+        "title": "Platform Overview, Embedded Mode & Before/After Proof",
         "img": "assets/mesh-screenshots/step1-overview-1440.png",
         "alt": "AI Platform Mesh Step 1 overview showing unguarded versus 5-gate architecture proof",
-        "caption": "Plain-English architectural map contrasting an unguarded model endpoint against the five live production gates—no jargon required to see what each gate stops.",
+        "caption": "Plain-English architectural map contrasting an unguarded endpoint against the five live gates—runnable as 6 services or single-container Embedded Mode (PLATFORM_MESH_MODE=embedded) for 1-command Fly.io, Render, or Cloud Run deploy.",
     },
     {
         "step": "Step 02",
-        "title": "Try Live Across All 5 Safety & Grounding Gates",
+        "title": "Try Live, Upload Your Own Doc, BYOK LLM & SHA-256 Receipts",
         "img": "assets/mesh-screenshots/step2-trylive-1440.png",
         "alt": "AI Platform Mesh Step 2 live request runner inspecting firewall, retrieval, and citation verdicts",
-        "caption": "Run benign, adversarial, or unsupported prompts through the live six-service mesh and inspect exact firewall verdicts, retrieved source spans, and abstention decisions.",
+        "caption": "Ingest your own document via POST /v1/mesh/ingest, optionally toggle zero-leak memory-only BYOK mode (openai / anthropic / gemini / ollama), and download SHA-256 Proof Receipts (JSON/HTML) for every verdict.",
     },
     {
         "step": "Step 03",
-        "title": "Mid-Load 503 Overload Failover (0 Dropped)",
+        "title": "0-Drop 503 Failover, 24-Probe Release Gate & FinOps Caps",
         "img": "assets/mesh-screenshots/step3-stress-1440.png",
         "alt": "AI Platform Mesh Step 3 stress test showing 10 of 10 requests served with 0 dropped during primary 503 outage",
-        "caption": "Inject a real HTTP 503 fault into the primary inference worker mid-burst: InferLens trips its circuit breaker and serves 10/10 requests with 0 drops.",
+        "caption": "Survives mid-burst HTTP 503 faults with 10/10 served and 0 drops, enforces the 24-probe red-team & groundedness CI gate (PASS_RELEASE 24/24, 0 PHI leaks, p95 ~41 ms), and meters per-tenant FinOps budgets with CSV/JSON ledger export.",
     },
     {
         "step": "Step 04",
-        "title": "3-Role Clinical Sign-Off & Merkle Audit Vault",
+        "title": "3-Role Sign-Off, Policy Registry Rollback & Trace Replay Diff",
         "img": "assets/mesh-screenshots/step4-signoff-1440.png",
         "alt": "AI Platform Mesh Step 4 clinical sign-off workflow advancing from 0 of 3 to 3 of 3 roles with Merkle root",
-        "caption": "High-stakes outputs stay locked until Attending, Pharmacist, and Safety Officer record explicit 21 CFR Part 11 sign-offs sealed in a SHA-256 Merkle chain.",
+        "caption": "Locks regulated outputs until Attending, Pharmacist, and Safety Officer record 21 CFR Part 11 sign-offs in a Merkle chain, paired with a versioned Policy Registry (policy_versions), 1-click rollback, and live Historical Trace Replay Diff (replay_runs).",
     },
 ]
 
@@ -224,6 +224,11 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
     .fl-shot-body h3 { margin:0; font:600 18px/1.25 var(--font-display); color:var(--ink); }
     .fl-shot-body p { margin:0; font:400 15px/1.5 var(--font-body); color:var(--muted); }
     .fl-eco-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .fl-cap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .fl-cap-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
+    .fl-cap-tag { font:600 11.5px/1.2 var(--font-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+    .fl-cap-card h3 { margin:0; font:600 17px/1.25 var(--font-display); color:var(--ink); }
+    .fl-cap-card p { margin:0; font:400 14px/1.5 var(--font-body); color:var(--muted); }
     .fl-eco-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-research); padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
     .fl-eco-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .fl-eco-num { font:600 12px/1 var(--font-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
@@ -238,7 +243,7 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
     .fl-boundary ul { margin:10px 0 0; padding-left:20px; display:grid; gap:8px; font:400 15px/1.5 var(--font-body); color:var(--ink); }
     @media (max-width:860px) {
       .fl-receipts-bar { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .fl-mesh-grid, .fl-eco-grid { grid-template-columns:1fr; }
+      .fl-mesh-grid, .fl-eco-grid, .fl-cap-grid { grid-template-columns:1fr; }
     }
     @media (max-width:520px) {
       .fl-receipts-bar { grid-template-columns:1fr; }
@@ -289,9 +294,9 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
           </div>
         </div>
         <div class="sd-stats">
-          <div class="sd-stat"><strong>24/24</strong><span>Live Mesh Tests</span></div>
-          <div class="sd-stat"><strong>0 Dropped</strong><span>Mid-Load 503 Failover</span></div>
-          <div class="sd-stat"><strong>10 / 10</strong><span>Hiring Areas Shipped</span></div>
+          <div class="sd-stat"><strong>93+ Tests</strong><span>Live Platform Mesh</span></div>
+          <div class="sd-stat"><strong>7 / 7 CI</strong><span>Passing Across 7 Repos</span></div>
+          <div class="sd-stat"><strong>24 / 24</strong><span>Red-Team Release Gate</span></div>
           <div class="sd-stat"><strong>9.5 / 10</strong><span>3 Cold Readers Score</span></div>
         </div>
       </div>
@@ -299,16 +304,53 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
 
     <main class="sd-wrap">
       <section class="fl-receipts-bar" aria-label="Verified Playbook receipts">
-        <div class="fl-receipt"><strong>24 / 24 Passed</strong><span>Platform Mesh Integration Suite</span></div>
+        <div class="fl-receipt"><strong>740+ Tests</strong><span>540+ Hub · 93+ Mesh · 108 Services</span></div>
+        <div class="fl-receipt"><strong>PASS_RELEASE 24/24</strong><span>0 PHI Leaks · p95 ~41 ms Gate</span></div>
         <div class="fl-receipt"><strong>10 / 10 Served</strong><span>0 Dropped on Live 503 Outage</span></div>
-        <div class="fl-receipt"><strong>0 / 0 / 0 Guards</strong><span>Zero Green · Zero Small-Text · Zero Overflow</span></div>
-        <div class="fl-receipt"><strong>672+ Tests</strong><span>540+ Hub + 132 Standalone + 18 Receipts</span></div>
+        <div class="fl-receipt"><strong>7 / 7 Passing CI</strong><span>GitHub Actions · 0 CDN · 0 Overflow</span></div>
       </section>
 
       <section class="sd-sec" id="mesh-walkthrough">
         <h2>4-Step Live Platform Mesh Showcase</h2>
-        <p class="sd-lead">Real DPR-2 captures from the running <code>ai-platform-mesh</code> six-service stack—showing what breaks without guardrails, how requests traverse all five gates, how live 503 faults fail over with zero drops, and how regulated outputs require 3-of-3 named human sign-off.</p>
+        <p class="sd-lead">Real DPR-2 captures from the running <code>ai-platform-mesh</code> six-service stack (and single-container Embedded Mode)—showing what breaks without guardrails, how uploaded documents and BYOK models traverse all five gates, how live 503 faults fail over with zero drops, and how regulated outputs require 3-of-3 human sign-off.</p>
         <div class="fl-mesh-grid">{mesh_cards}</div>
+      </section>
+
+      <section class="sd-sec" id="production-capabilities">
+        <h2>Verified Production Capabilities in <code>ai-platform-mesh</code></h2>
+        <p class="sd-lead">Beyond the five core gates, the latest release adds single-container deployment, user document ingestion, memory-only external LLM routing, continuous red-team gating, versioned policy replay, and per-tenant FinOps controls.</p>
+        <div class="fl-cap-grid">
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Single-Container Deploy</span>
+            <h3>Embedded Mode</h3>
+            <p>Set <code>PLATFORM_MESH_MODE=embedded</code> to run all services in one container—ready for 1-command deployment on Fly.io, Render, or Google Cloud Run.</p>
+          </article>
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Grounded Ingestion &amp; Audit</span>
+            <h3>Upload Your Own Doc + Proof Receipts</h3>
+            <p>Submit custom text via <code>POST /v1/mesh/ingest</code> for immediate VeriCite indexing and export downloadable SHA-256 Proof Receipts in JSON or HTML.</p>
+          </article>
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Zero-Leak External Routing</span>
+            <h3>BYOK Live External LLM Mode</h3>
+            <p>Route live requests through <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, or <code>ollama</code> with keys held strictly in memory per request—never persisted to disk or logs.</p>
+          </article>
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Continuous Release Gate</span>
+            <h3>24-Probe Red-Team &amp; Groundedness CI</h3>
+            <p>Automated release gate verified at <code>PASS_RELEASE 24/24</code> with <code>0</code> PHI leaks and <code>p95 ~41 ms</code> end-to-end latency across all five gates.</p>
+          </article>
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Governance &amp; Replay</span>
+            <h3>Policy Registry, Rollback &amp; Replay Diff</h3>
+            <p>Immutable <code>policy_versions</code> table with 1-click rollback and live Historical Trace Replay Diff (<code>replay_runs</code>) to compare policy changes before rollout.</p>
+          </article>
+          <article class="fl-cap-card">
+            <span class="fl-cap-tag">Cost &amp; Tenant Controls</span>
+            <h3>Per-Tenant FinOps &amp; Budget Guardrails</h3>
+            <p>Real-time token metering, hard per-tenant spend caps, and downloadable CSV/JSON FinOps ledger exports for chargeback and SLO reviews.</p>
+          </article>
+        </div>
       </section>
 
       <section class="sd-sec" id="ecosystem-10-for-10">
@@ -324,8 +366,8 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
           <ul>
             <li><strong>Local deterministic benchmarks vs. multi-node GPU clusters:</strong> Roofline, TTFT/ITL, and failover tests run reproducibly on a single CPU/local HTTP stack; multi-node H100/B200 InfiniBand training throughput is modeled analytically, not executed on a live 1,024-GPU cluster.</li>
             <li><strong>Synthetic zero-PHI fixtures vs. live hospital EHRs:</strong> The 21 CFR Part 11 clinical audit vault and 30 PHI redaction cases use synthetic, non-patient test records—not production Protected Health Information or an FDA-cleared medical device.</li>
-            <li><strong>Deterministic local upstreams vs. paid frontier API volatility:</strong> Security probes, RAG abstention, and 503 failover are verified against local deterministic workers so every test is repeatable offline without third-party API keys or billing drift.</li>
-            <li><strong>Static GitHub Pages snapshot vs. live six-service runtime:</strong> These pages display verified receipts and captured UI states; to trigger live HTTP 503 failover or submit custom prompts interactively, run <code>ai-platform-mesh</code> locally.</li>
+            <li><strong>Deterministic CI workers vs. opt-in BYOK live models:</strong> All 7/7 GitHub Actions CI suites (740+ tests) run deterministically offline without paid keys; zero-leak BYOK external LLM mode (<code>openai</code> / <code>anthropic</code> / <code>gemini</code> / <code>ollama</code>) is opt-in and holds credentials in memory only per request.</li>
+            <li><strong>Static GitHub Pages snapshot vs. live runtime:</strong> These pages display verified receipts and captured UI states; to upload custom docs, trigger live 503 failover, or run policy replay diffs, launch <code>ai-platform-mesh</code> locally or deploy single-container <code>PLATFORM_MESH_MODE=embedded</code> on Fly.io, Render, or Cloud Run.</li>
           </ul>
         </div>
       </section>
@@ -343,11 +385,11 @@ def build_deck_html() -> str:
             "title": "From 3,341 real AI job postings to a live, verified six-service platform.",
             "notes": "Open with the 30-second plain-English pitch: instead of isolated prompt demos, this portfolio turns 3,341 real employer postings across 389 companies into a runnable five-gate platform mesh and 10-for-10 standalone repository ecosystem.",
             "body": """
-              <p class="dk-lead">Most AI portfolios stop at a single notebook calling an API. This system solves the five failures enterprises actually hire for—security, grounded truth, overload resilience, human audit sign-off, and clean training data—verified end-to-end with 672+ automated tests.</p>
+              <p class="dk-lead">Most AI portfolios stop at a single notebook calling an API. This system solves the five failures enterprises actually hire for—security, grounded truth, overload resilience, human audit sign-off, and clean training data—plus single-container Embedded Mode, BYOK live LLMs, policy replay, and FinOps caps across 7/7 passing CI repos.</p>
               <div class="dk-kpi-row">
-                <div class="dk-kpi dk-kpi--rust"><strong>6 Services</strong><span>Live Five-Gate Platform Mesh</span></div>
-                <div class="dk-kpi"><strong>3,341 Postings</strong><span>389 Companies · 15 Themes</span></div>
-                <div class="dk-kpi"><strong>672+ Tests</strong><span>540+ Hub + 132 Standalone</span></div>
+                <div class="dk-kpi dk-kpi--rust"><strong>7 / 7 CI</strong><span>Passing Across 7 Public Repos</span></div>
+                <div class="dk-kpi"><strong>740+ Tests</strong><span>540+ Hub · 93+ Mesh · 108 Services</span></div>
+                <div class="dk-kpi"><strong>PASS_RELEASE 24/24</strong><span>0 PHI Leaks · p95 ~41 ms Gate</span></div>
                 <div class="dk-kpi"><strong>10 / 10 Areas</strong><span>Standalone GitHub Repos</span></div>
               </div>
               <div class="dk-foot-strip">Press <strong>&rarr;</strong> or <strong>Space</strong> to advance · Press <strong>N</strong> for speaker notes · Use <strong>Print / PDF</strong> for 12-page 16:9 vector export.</div>
@@ -408,11 +450,12 @@ def build_deck_html() -> str:
                       <tr><td>Prompt Injection</td><td>100% ASR</td><td><strong>2.38% ASR</strong></td></tr>
                       <tr><td>Unsupported Query</td><td>Hallucinates</td><td><strong>100% Abstain</strong></td></tr>
                       <tr><td>Primary 503 Fault</td><td>Request drops</td><td><strong>0 Dropped</strong></td></tr>
-                      <tr><td>Clinical Release</td><td>No sign-off</td><td><strong>3/3 + Merkle</strong></td></tr>
-                      <tr><td>Preference Data</td><td>Raw / leaked</td><td><strong>100% DPO Win</strong></td></tr>
+                      <tr><td>Red-Team CI Gate</td><td>Ad-hoc checks</td><td><strong>PASS_RELEASE 24/24</strong></td></tr>
+                      <tr><td>Clinical Release</td><td>No sign-off</td><td><strong>3/3 + Merkle · 0 PHI</strong></td></tr>
+                      <tr><td>Deploy &amp; Audit</td><td>Manual scripts</td><td><strong>Embedded · SHA-256</strong></td></tr>
                     </tbody>
                   </table>
-                  <p class="dk-note">Scored <strong>9.5 / 10</strong> across 3 Cold Readers with 0 green, 0 small-text, and 0 overflow Playbook guards.</p>
+                  <p class="dk-note">Scored <strong>9.5 / 10</strong> across 3 Cold Readers · <strong>p95 ~41 ms</strong> release gate · <strong>7/7</strong> passing GitHub Actions CI.</p>
                 </div>
               </div>
             """,
@@ -435,8 +478,8 @@ def build_deck_html() -> str:
                   <p>Decodes Base64 and zero-width obfuscation before running deterministic policy rules, blocking override attempts, secret extraction, and role-hijack payloads.</p>
                 </div>
                 <div class="dk-card">
-                  <h3>Tamper-Evident Audit Receipts</h3>
-                  <p>Every allow, redact, or block decision is hashed into a SHA-256 chain so security teams can prove exactly why a prompt was stopped.</p>
+                  <h3>Versioned Policy Registry &amp; Trace Replay Diff</h3>
+                  <p>Every policy revision is stored in <code>policy_versions</code> with 1-click rollback and live Historical Trace Replay Diff (<code>replay_runs</code>), gated by the 24-probe CI suite (<code>PASS_RELEASE 24/24</code>, <code>0</code> PHI leaks, <code>p95 ~41 ms</code>).</p>
                 </div>
               </div>
             """,
@@ -459,8 +502,8 @@ def build_deck_html() -> str:
                   <p>Combines exact lexical token matching with dense semantic projection via Reciprocal Rank Fusion—zero external vector DB required to reproduce locally.</p>
                 </div>
                 <div class="dk-card">
-                  <h3>Verbatim Span Verification</h3>
-                  <p>Every sentence in the response must bind to a retrieved chunk span. Below threshold, the gate abstains cleanly rather than fabricating citations.</p>
+                  <h3>Upload Your Own Doc &amp; SHA-256 Proof Receipts</h3>
+                  <p>Ingest custom documents live via <code>POST /v1/mesh/ingest</code>, bind every claim to verbatim retrieved spans, abstain when evidence is absent, and export downloadable SHA-256 Proof Receipts (JSON/HTML).</p>
                 </div>
               </div>
             """,
@@ -479,10 +522,10 @@ def build_deck_html() -> str:
                 <div class="dk-col">
                   <div class="dk-kpi dk-kpi--rust" style="margin-bottom:12px;"><strong>10 / 10 Served · 0 Dropped</strong><span>Live Mid-Burst HTTP 503 Failover</span></div>
                   <div class="dk-card" style="margin-bottom:12px;">
-                    <h3>Async SSE TTFT &amp; ITL Profiler</h3>
-                    <p>Measures true streaming Time-to-First-Token (TTFT) and Inter-Token Latency (ITL) under concurrency instead of blocking HTTP averages.</p>
+                    <h3>Zero-Leak BYOK Live LLM &amp; FinOps Guardrails</h3>
+                    <p>Tracks streaming TTFT/ITL, supports opt-in memory-only BYOK routing (<code>openai</code> / <code>anthropic</code> / <code>gemini</code> / <code>ollama</code>), and enforces per-tenant token caps with CSV/JSON ledger export.</p>
                   </div>
-                  <p class="dk-note">Backed by <strong>20 / 20</strong> automated tests in <code>inferlens-bench</code> plus KV-cache roofline modeling in the hub.</p>
+                  <p class="dk-note">Backed by <strong>20 / 20</strong> tests in <code>inferlens-bench</code> + <strong>93+</strong> tests in <code>ai-platform-mesh</code>.</p>
                 </div>
               </div>
             """,
@@ -540,7 +583,7 @@ def build_deck_html() -> str:
             "notes": "Summarize the 10-for-10 map: all ten domains from the 3,341-posting analysis have dedicated standalone repositories plus the integrated hub.",
             "body": """
               <div class="dk-eco-10">
-                <div class="dk-mini dk-mini--rust"><strong>01 · Platform Mesh</strong><span>ai-platform-mesh · 24 tests · 0-drop</span></div>
+                <div class="dk-mini dk-mini--rust"><strong>01 · Platform Mesh</strong><span>ai-platform-mesh · 93+ tests · Embedded · 7/7 CI</span></div>
                 <div class="dk-mini"><strong>02 · Eval &amp; Gates</strong><span>meridian + portfolio hub · 540+ tests</span></div>
                 <div class="dk-mini"><strong>03 · Grounded RAG</strong><span>vericite-rag · 22 tests · 97.2% R@5</span></div>
                 <div class="dk-mini"><strong>04 · Bounded Agents</strong><span>atlas-mep + agentic-enterprise-platform</span></div>
@@ -563,10 +606,10 @@ def build_deck_html() -> str:
                 <div class="dk-card dk-card--rust">
                   <h3>Verified Locally (Reproducible Offline)</h3>
                   <ul class="dk-list">
-                    <li><strong>540+</strong> hub pytest tests + <strong>132</strong> standalone repo tests passing.</li>
-                    <li><strong>18 / 18</strong> SHA-256 &amp; Merkle-chained cryptographic receipts.</li>
-                    <li><strong>Zero CDN</strong> assets, zero banned clichés, Python 3.10+ stdlib core.</li>
-                    <li>Live local HTTP 503 failover, 74 security probes, and Playwright layout checks.</li>
+                    <li><strong>740+</strong> tests passing (<strong>540+</strong> hub + <strong>93+</strong> mesh + <strong>108</strong> standalone) across <strong>7/7</strong> GitHub Actions CI repos.</li>
+                    <li><strong>PASS_RELEASE 24/24</strong> live red-team &amp; groundedness gate (<strong>0</strong> PHI leaks, <strong>p95 ~41 ms</strong>).</li>
+                    <li><strong>31</strong> SHA-256 &amp; Merkle receipts, downloadable JSON/HTML Proof Receipts, zero CDN, stdlib core.</li>
+                    <li>Single-container <code>PLATFORM_MESH_MODE=embedded</code>, policy rollback/replay diff, and FinOps ledger export.</li>
                   </ul>
                 </div>
                 <div class="dk-card">
@@ -574,7 +617,7 @@ def build_deck_html() -> str:
                   <ul class="dk-list">
                     <li><strong>Not a live 1,024-GPU run:</strong> Roofline &amp; cluster scaling are analytical physics models, not billed H100/B200 reservations.</li>
                     <li><strong>Not live patient PHI:</strong> Clinical audit tests use synthetic zero-PHI records, not hospital EHR integrations.</li>
-                    <li><strong>Not vendor API uptime:</strong> Deterministic local workers guarantee repeatable offline CI without paid API key drift.</li>
+                    <li><strong>Deterministic CI vs. opt-in BYOK:</strong> CI uses deterministic offline workers; live <code>openai</code>/<code>anthropic</code>/<code>gemini</code>/<code>ollama</code> keys stay memory-only per request.</li>
                   </ul>
                 </div>
               </div>
@@ -588,10 +631,11 @@ def build_deck_html() -> str:
             "body": """
               <div class="dk-grid-2">
                 <div class="dk-card">
-                  <h3>3-Command Local Verification</h3>
+                  <h3>3-Command Local Verification &amp; Embedded Deploy</h3>
                   <pre class="dk-pre">git clone https://github.com/mehtama1234/ai-platform-mesh.git
-cd ai-platform-mesh &amp;&amp; pytest -q
-# Hub full gate (540+ tests + 18 receipts):
+cd ai-platform-mesh &amp;&amp; pytest -q   # 93+ tests · PASS_RELEASE 24/24
+PLATFORM_MESH_MODE=embedded uvicorn mesh_gateway.app:app --port 8080
+# Hub full gate (540+ tests + 31 receipts · 7/7 CI):
 git clone https://github.com/mehtama1234/ai-engineering-portfolio.git
 cd ai-engineering-portfolio &amp;&amp; ./go</pre>
                 </div>
@@ -860,7 +904,7 @@ def build_one_pager_html() -> str:
     }
 
     @media print {
-      @page { size: letter portrait; margin: 0.35in; }
+      @page { size: letter portrait; margin: 0.30in 0.35in; }
       :root, :root[data-theme="dark"] {
         --page:#fbf7f0; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
         --line-strong:#8f7d69; --ink:#2b2622; --muted:#5a5047;
@@ -868,7 +912,13 @@ def build_one_pager_html() -> str:
       }
       html, body { background:#fbf7f0 !important; color:#2b2622 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .op-bar { display:none !important; }
-      .op-sheet { max-width:none; margin:0; border:none; border-top:3.5px solid #9a4a22; padding:0.12in 0 0; }
+      .op-sheet { max-width:none; margin:0; border:none; border-top:3.5px solid #9a4a22; padding:0.08in 0 0; }
+      .op-head { padding-bottom:7px; margin-bottom:8px; }
+      .op-pitch { margin:0 0 8px; font-size:12.5px; line-height:1.38; }
+      .op-sec-title { margin:9px 0 5px; }
+      .op-table th, .op-table td { padding:4px 6px; font-size:11.5px; }
+      .op-boundary { margin-top:8px; padding:6px 9px; font-size:11px; line-height:1.35; }
+      .op-foot { margin-top:8px; padding-top:5px; }
       .op-gates { grid-template-columns:repeat(5,minmax(0,1fr)); }
       .op-eco { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
@@ -897,7 +947,7 @@ def build_one_pager_html() -> str:
       </div>
     </header>
 
-    <p class="op-pitch"><strong>30-Second Summary:</strong> Enterprise AI pilots stall on five concrete failure modes—prompt injection, hallucinated citations, overload drops, missing human audit trails, and contaminated training data. This portfolio turns real employer demand into a runnable five-gate platform mesh, 50 zero-dependency Python packages, 18 SHA-256/Merkle receipts, and 10 standalone domain repositories backed by <strong>672+ automated tests</strong>.</p>
+    <p class="op-pitch"><strong>30-Second Summary:</strong> Enterprise AI pilots stall on five failure modes—prompt injection, hallucinated citations, overload drops, missing audit trails, and tainted training data. This portfolio delivers a runnable five-gate mesh—with single-container <code>PLATFORM_MESH_MODE=embedded</code> deploy, <code>POST /v1/mesh/ingest</code> doc upload + SHA-256 Proof Receipts, zero-leak memory-only BYOK LLMs, <code>PASS_RELEASE 24/24</code> red-team CI gate, policy rollback/replay diff, and FinOps caps—backed by <strong>740+ tests</strong> and <strong>7/7 passing CI</strong>.</p>
 
     <div class="op-sec-title">5-Gate Production Architecture Strip</div>
     <div class="op-gates">
@@ -908,15 +958,15 @@ def build_one_pager_html() -> str:
       <div class="op-gate"><strong>5. Learning Loop</strong><span>DataForge · DPO 81.25%&rarr;100%</span></div>
     </div>
 
-    <div class="op-sec-title">Verified Metrics Across All 7 Core Repositories</div>
+    <div class="op-sec-title">Verified Metrics Across All 7 Public Repositories (7/7 Passing GitHub Actions CI)</div>
     <div class="op-table-wrap">
       <table class="op-table">
         <thead>
           <tr><th>Repository</th><th>Role in Platform</th><th>Verified Tests</th><th>Headline Measured Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>ai-engineering-portfolio</code></td><td>Central Hub, 50 Stdlib Pkgs, Signal Desk Studio</td><td><strong>540+</strong></td><td>3,341 postings · 18/18 SHA-256 receipts · 0 CDN</td></tr>
-          <tr><td><code>ai-platform-mesh</code></td><td>Live 6-Service Integrated Platform Mesh</td><td><strong>24 / 24</strong></td><td>10/10 served (0 dropped) on 503 · 9.5/10 Cold Readers</td></tr>
+          <tr><td><code>ai-engineering-portfolio</code></td><td>Central Hub, 50 Stdlib Pkgs, Signal Desk Studio</td><td><strong>540+</strong></td><td>3,341 postings · 31 SHA-256 receipts · 7/7 CI · 0 CDN</td></tr>
+          <tr><td><code>ai-platform-mesh</code></td><td>Live 6-Service + Embedded Control-Plane Mesh</td><td><strong>93+</strong></td><td>PASS_RELEASE 24/24 · 0 PHI · p95 ~41 ms · BYOK · Policy Replay · FinOps</td></tr>
           <tr><td><code>trustplane-firewall</code></td><td>Gate 1 · Policy-as-Code Ingress Firewall</td><td><strong>24 / 24</strong></td><td>74 probes · ASR 100%&rarr;2.38% · FPR 0.00% · PII 100%</td></tr>
           <tr><td><code>vericite-rag</code></td><td>Gate 3 · SQLite FTS5 + SVD Dense Hybrid RAG</td><td><strong>22 / 22</strong></td><td>Recall@5 97.2% · MRR 1.000 · Abstention 100%</td></tr>
           <tr><td><code>inferlens-bench</code></td><td>Gate 2 · Async SSE Profiler &amp; 503 Router</td><td><strong>20 / 20</strong></td><td>Streaming TTFT/ITL · 0 dropped on live 503 failover</td></tr>
@@ -928,7 +978,7 @@ def build_one_pager_html() -> str:
 
     <div class="op-sec-title">10-for-10 Hiring-Market Ecosystem Summary</div>
     <ul class="op-eco">
-      <li><strong>01 Platform Mesh:</strong> <code>ai-platform-mesh</code> (live 6-service stack)</li>
+      <li><strong>01 Platform Mesh:</strong> <code>ai-platform-mesh</code> (Embedded + 93+ tests)</li>
       <li><strong>02 Eval &amp; Gates:</strong> <code>meridian</code> + <code>ai-engineering-portfolio</code></li>
       <li><strong>03 Grounded RAG:</strong> <code>vericite-rag</code> (hybrid RRF + abstention)</li>
       <li><strong>04 Bounded Agents:</strong> <code>atlas-mep</code> + <code>agentic-enterprise-platform</code></li>
@@ -941,7 +991,7 @@ def build_one_pager_html() -> str:
     </ul>
 
     <div class="op-boundary">
-      <strong>What this does not show (Honest Scope Boundaries):</strong> All 672+ tests run deterministically offline on CPU/local HTTP workers using synthetic zero-PHI fixtures—not on a live 1,024-GPU cluster, paid third-party APIs, or production hospital EHRs. Roofline and cluster goodput figures are analytical physics models; live interactive failover runs locally via <code>ai-platform-mesh</code>.
+      <strong>What this does not show (Honest Scope Boundaries):</strong> All 740+ tests across 7/7 CI repos (540+ hub, 93+ mesh, 108 standalone) run deterministically offline on CPU/local HTTP workers using synthetic zero-PHI fixtures—not on a live 1,024-GPU cluster or production hospital EHRs. Opt-in BYOK external LLM mode (<code>openai</code>/<code>anthropic</code>/<code>gemini</code>/<code>ollama</code>) holds keys in memory only per request; single-container <code>PLATFORM_MESH_MODE=embedded</code> deploys to Fly.io, Render, or Cloud Run.
     </div>
 
     <footer class="op-foot">

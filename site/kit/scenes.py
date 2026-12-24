@@ -324,7 +324,8 @@ def tree_search(tree=None, uid="tree", title="Searching a tree, one branch at a 
         for c in n.get("children", []):
             st = c.get("state", ""); col = RUST if st == "path" else INK; wd = max(3, 12 - depth * 4) if st != "cut" else 3
             d = f'M{f1(n["_x"])} {f1(n["_y"])}C{f1(n["_x"])} {f1(n["_y"] - 60)} {f1(c["_x"])} {f1(c["_y"] + 70)} {f1(c["_x"])} {f1(c["_y"])}'
-            s.add(f'<path d="{d}" fill="none" stroke="{col if st != "cut" else MUTE}" stroke-width="{wd}" stroke-linecap="round"{" stroke-dasharray=\"3 9\"" if st == "cut" else ""}/>')
+            dash = ' stroke-dasharray="3 9"' if st == "cut" else ""   # outside the f-string: Python 3.11 allows no backslash inside one
+            s.add(f'<path d="{d}" fill="none" stroke="{col if st != "cut" else MUTE}" stroke-width="{wd}" stroke-linecap="round"{dash}/>')
             if st == "cut":
                 mx, my = (n["_x"] + c["_x"]) / 2, (n["_y"] + c["_y"]) / 2 + 5
                 s.add(f'<path d="M{f1(mx - 16)} {f1(my - 10)}l8 6-4 6 8 6-4 6 8 6" fill="none" stroke="{HOLD}" stroke-width="2.5"/>')
@@ -336,7 +337,8 @@ def tree_search(tree=None, uid="tree", title="Searching a tree, one branch at a 
         if n.get("value") is not None:
             r = 24; hw = max(24, len(str(n["value"])) * 6.5 + 14)
             fill = RUST if st == "path" else PAPER if st != "cut" else SAND
-            s.add(f'<rect x="{f1(x - hw)}" y="{f1(y - r)}" width="{f1(2 * hw)}" height="{2 * r}" rx="{r}" fill="{fill}" stroke="{RUST if st == "path" else INK}" stroke-width="2"{" stroke-dasharray=\"4 4\"" if st == "cut" else ""}/>')
+            dash = ' stroke-dasharray="4 4"' if st == "cut" else ""   # outside the f-string, for Python 3.11
+            s.add(f'<rect x="{f1(x - hw)}" y="{f1(y - r)}" width="{f1(2 * hw)}" height="{2 * r}" rx="{r}" fill="{fill}" stroke="{RUST if st == "path" else INK}" stroke-width="2"{dash}/>')
             s.text(x, y + 7, n["value"], "num", size=20, anchor="middle", fill=PAPER if st == "path" else INK, key=f"v-{len(leaves)}"); leaves.append(n)
         if n.get("label"): s.text(x + max(24, len(str(n.get("value") or "")) * 6.5 + 14) + 10, y + 6, n["label"].upper(), "cap", size=14, fill=MUTE)
         for c in n.get("children", []): marks(c, depth + 1)

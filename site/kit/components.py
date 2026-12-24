@@ -8,13 +8,13 @@ Where a part is a drawing, its geometry is the board's own (noted on each functi
     ladder(rungs, at=1)                        evidence ladder: rungs from the ground up, the one we stand on marked
     steps_svg(steps, enter=4)                  numbered step boxes joined by arrows (PrSlide02 · the seven steps)
     trail_svg(nodes, above=..., marks=...)     record trail: discs joined by arrows, dashed = not there yet (As0Map)
-    role_cards(roles)                          one card per kind of reader (Atom to Answer · Main)
-    before_after(before, after)                two panels and an arrow (L&T · FmtBeforeAfter)
-    storyboard(frames)                         a strip of 16:9 frames with number, title, note (Sense to Silicon · VdStoryboard)
+    role_cards(roles)                          one card per kind of reader (house boards B · Main)
+    before_after(before, after)                two panels and an arrow (house boards C · FmtBeforeAfter)
+    storyboard(frames)                         a strip of 16:9 frames with number, title, note (house boards A · VdStoryboard)
     big_number(value, label, text, chip)       one number set large
     timeline_band(items)                       dated stops on one line; roadmap(lanes, cols) for bars in lanes
     tile_map(tiles, legend)                    a map of small squares by kind (Control Point Lens · Main)
-    meaning_strip(pairs)                       "part of the picture -> what it stands for", under a metaphor scene (L&T Meta boards)
+    meaning_strip(pairs)                       "part of the picture -> what it stands for", under a metaphor scene (house boards C, Meta boards)
     quote(text, who)                           a pulled quote
     slide(kind, ...)                           1920 x 1080 slides in the boards' slide stylesheet: title, number, compare, diagram, quote
     jump_bar(ideas)                            the sticky ideas bar for long pages on phones

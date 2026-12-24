@@ -217,20 +217,20 @@
       "sha256": "4d7b2f594ee21887a9d92ba838b2aaad67dccb5d06d5557e2abb0349f55d2048"
     },
     "kit/boards.css": {
-      "bytes": 31006,
-      "sha256": "e8307bd15c65be719a1d12455b72f36e77709b2a7eb1cf513721b22fc82f0814"
+      "bytes": 31014,
+      "sha256": "24e9e2f0922166d02023f3f2bfffa04585fea35a81c5d91492d2a470e78294da"
     },
     "kit/charts.js": {
-      "bytes": 41845,
-      "sha256": "dd563f92e0ef08758e8ebc0daa58c66d2b131614e9d7530f8ec02d587c610580"
+      "bytes": 42480,
+      "sha256": "e04b44ea55ce808964baf8605bef3b62b4b6e55d552a74fecb561273822baea6"
     },
     "kit/components.py": {
       "bytes": 18433,
       "sha256": "d143189dc1ba691bde62ef81e45fbf9726710c2e69ed607b961fffb96078d0c0"
     },
     "kit/course.css": {
-      "bytes": 49182,
-      "sha256": "bb8e80de3bbadcc90ca79da6f5b5c60f5b77cf4cb61a3c1595fee570903570a1"
+      "bytes": 51970,
+      "sha256": "e6acaf48b59dcefb3498d888a1914ce0d47ee8c1da3fef91e55f9fbdcc4851bd"
     },
     "kit/course.js": {
       "bytes": 2899,

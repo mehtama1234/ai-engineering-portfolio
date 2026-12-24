@@ -198,7 +198,7 @@ FLAGSHIP_LABS: list[dict[str, str]] = [
         "href": "command-center.html",
         "category": "Live Telemetry",
         "metric": "22/22 Verified Receipts",
-        "summary": "Sense-to-Silicon system map verifying all 22 SHA-256 receipts and the Merkle attestation root across 5 layers.",
+        "summary": "drawing-set system map verifying all 22 SHA-256 receipts and the Merkle attestation root across 5 layers.",
         "svg": (
             '<svg class="fh-badge-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">'
             '<rect x="3" y="3" width="30" height="30" rx="6" fill="var(--peach-soft)" stroke="var(--rust)" stroke-width="1.5"/>'
@@ -564,7 +564,7 @@ def build_flagship_index_html(
     <section class="sd-hero">
       <div class="sd-hero__in">
         <div>
-          <p class="fh-eyebrow">SENSE TO SILICON · VERIFIED AI ENGINEERING PLATFORM</p>
+          <p class="fh-eyebrow">DRAWING SET · VERIFIED AI ENGINEERING PLATFORM</p>
           <h1>Production AI systems from GPU roofline physics to cryptographic proof.</h1>
           <p class="sd-hero__ans">Built from {unique_postings:,} deduplicated AI job postings across {unique_companies:,} companies: {done_pkgs} standalone zero-dependency Python packages, 9 deployable products, a 6-hop live control plane, and {snap_sum["receipts_total"]} SHA-256 verified receipts.</p>
           <div class="sd-btns">
@@ -574,7 +574,7 @@ def build_flagship_index_html(
           </div>
           <p style="margin:14px 0 0;font:500 13px/1.5 var(--font-label);letter-spacing:0.04em;opacity:0.86;">
             Quick links:
-            <a href="s2s/index.html" style="color:var(--on-espresso);text-decoration:underline;margin-left:6px;">Scale Model</a> ·
+            <a href="guide/index.html" style="color:var(--on-espresso);text-decoration:underline;margin-left:6px;">Scale Model</a> ·
             <a href="deck.html" style="color:var(--on-espresso);text-decoration:underline;">12-Slide Deck</a> ·
             <a href="one-pager.html" style="color:var(--on-espresso);text-decoration:underline;">1-Page Brief</a> ·
             <a href="command-center.html" style="color:var(--on-espresso);text-decoration:underline;">Command Center</a> ·

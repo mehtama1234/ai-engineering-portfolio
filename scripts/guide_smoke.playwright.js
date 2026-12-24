@@ -1,6 +1,6 @@
-// Playwright smoke test for the Sense-to-Silicon pages in site/s2s/.
+// Playwright smoke test for the drawing-set pages in site/guide/.
 // Run from the repo root after `python3 scripts/build_site.py`:
-//   node scripts/s2s_smoke.playwright.js            (screenshots: S2S_SHOTS=<dir>)
+//   node scripts/guide_smoke.playwright.js            (screenshots: GUIDE_SHOTS=<dir>)
 // Needs Node with the `playwright` package and a Chromium it can launch. Serves site/ with python3 -m http.server.
 'use strict';
 const { chromium } = require('playwright');
@@ -9,12 +9,12 @@ const path = require('path');
 
 const SITE = path.resolve(__dirname, '..', 'site');
 const PORT = 8797;
-const BASE = `http://127.0.0.1:${PORT}/s2s/`;
+const BASE = `http://127.0.0.1:${PORT}/guide/`;
 const PAGES = ['index.html', 'packages.html', 'evidence.html'];
 const SIZES = [[1440, 900], [390, 844]];
 const EXTRA_WIDTHS = [360, 1920];
-const DATA = '**/s2s/data/s2s.json';
-const SHOTS = process.env.S2S_SHOTS;
+const DATA = '**/guide/data/guide.json';
+const SHOTS = process.env.GUIDE_SHOTS;
 let failures = 0;
 const check = (ok, msg) => { if (!ok) failures++; console.log((ok ? 'ok   ' : 'FAIL ') + msg); };
 
@@ -106,7 +106,7 @@ const noGradients = () => Array.from(document.querySelectorAll('*')).filter((el)
       await p2.close();
       // empty: a data file with no packages
       const p3 = await browser.newPage();
-      await p3.route(DATA, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ contract: 'ai-jobs.s2s-pages.v1', summary: {}, packages: [] }) }));
+      await p3.route(DATA, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ contract: 'ai-jobs.guide-pages.v1', summary: {}, packages: [] }) }));
       await p3.goto(BASE + u);
       await p3.waitForSelector('[data-state=empty]', { timeout: 5000 });
       check(true, `${u} empty state shown for a data file without packages`);
@@ -114,6 +114,6 @@ const noGradients = () => Array.from(document.querySelectorAll('*')).filter((el)
     }
   } catch (e) { failures++; console.log('FAIL ' + e.message); }
   await browser.close(); server.kill();
-  console.log(failures ? `${failures} failed` : 'all S2S smoke checks passed');
+  console.log(failures ? `${failures} failed` : 'all Guide smoke checks passed');
   process.exit(failures ? 1 : 0);
 })();

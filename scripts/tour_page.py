@@ -26,7 +26,7 @@ TOUR_STEPS: tuple[dict[str, Any], ...] = (
         "eyebrow": "Step 1 · Telemetry & Attestation",
         "title": "Live Telemetry Command Center",
         "summary": (
-            "Start with the unified 5-layer Sense-to-Silicon System Map. Every "
+            "Start with the unified 5-layer Drawing Set System Map. Every "
             "subsystem emits a deterministic, SHA-256 signed receipt rolled into a "
             "single Merkle root so you can audit platform health in seconds."
         ),
@@ -340,7 +340,7 @@ def build_tour_html(
 <section class="tour-hero">
   <div class="tour-hero__in">
     <div>
-      <p class="tour-hero__eyebrow">Interactive 3-Minute Walkthrough · Sense to Silicon</p>
+      <p class="tour-hero__eyebrow">Interactive 3-Minute Walkthrough · Drawing Set</p>
       <h1>3-Minute Guided Tour</h1>
       <p class="tour-hero__lead">
         Inspect the entire AI engineering platform in five focused stops: live cryptographic

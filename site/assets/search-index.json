@@ -17,7 +17,7 @@
       "id": "page:index",
       "category": "page",
       "category_label": "Hub Page",
-      "title": "Start — AI Jobs · Sense to Silicon",
+      "title": "Start — AI Jobs · Drawing Set",
       "subtitle": "Portfolio Home & Executive Overview",
       "summary": "Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts.",
       "href": "index.html",
@@ -26,9 +26,9 @@
         "start",
         "overview",
         "portfolio",
-        "sense to silicon"
+        "Drawing Set"
       ],
-      "keywords": "index Start — AI Jobs · Sense to Silicon Portfolio Home & Executive Overview Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts. index.html home start overview portfolio sense to silicon"
+      "keywords": "index Start — AI Jobs · Drawing Set Portfolio Home & Executive Overview Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts. index.html home start overview portfolio Drawing Set"
     },
     {
       "id": "page:studio",
@@ -432,7 +432,7 @@
       "category": "page",
       "category_label": "Hub Page",
       "title": "Platform System Architecture",
-      "subtitle": "Two-Stream Sense-to-Silicon Topology & Contracts",
+      "subtitle": "Two-Stream Drawing Set Topology & Contracts",
       "summary": "Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together.",
       "href": "architecture.html",
       "tags": [
@@ -442,7 +442,7 @@
         "diagram",
         "contracts"
       ],
-      "keywords": "architecture Platform System Architecture Two-Stream Sense-to-Silicon Topology & Contracts Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together. architecture.html architecture topology system diagram contracts"
+      "keywords": "architecture Platform System Architecture Two-Stream Drawing Set Topology & Contracts Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together. architecture.html architecture topology system diagram contracts"
     },
     {
       "id": "page:ledger",
@@ -722,8 +722,8 @@
       "category": "page",
       "category_label": "Hub Page",
       "title": "Live Telemetry Command Center",
-      "subtitle": "22 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-      "summary": "Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+      "subtitle": "22 Signed Receipts · Merkle Root · Drawing Set System Map",
+      "summary": "Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Drawing Set System Map SVG.",
       "href": "command-center.html",
       "tags": [
         "command-center",
@@ -734,7 +734,7 @@
         "system-map",
         "health"
       ],
-      "keywords": "command-center Live Telemetry Command Center 22 Signed Receipts · Merkle Root · Sense-to-Silicon System Map Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG. command-center.html command-center telemetry merkle receipts verification system-map health"
+      "keywords": "command-center Live Telemetry Command Center 22 Signed Receipts · Merkle Root · Drawing Set System Map Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Drawing Set System Map SVG. command-center.html command-center telemetry merkle receipts verification system-map health"
     },
     {
       "id": "page:certification",
@@ -2848,5 +2848,5 @@
       "keywords": "portfolio-proof-cli portfolio_proof_cli T09 Domain AI Specialist & Career Portfolio Builder Aggregate test receipts, benchmarks, and architecture summaries into a verifiable hiring-ready portfolio packet. packages/portfolio-proof-cli"
     }
   ],
-  "index_sha256": "e5817d9d04e2f0f3c6c17bda1834fb04219014c2745eee128fd019f2cebcc44c"
+  "index_sha256": "83ae736a18273e4c776d2f852e21791462347630a37a3e25cb22bd7ef3e73d98"
 }

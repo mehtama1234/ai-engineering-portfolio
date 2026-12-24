@@ -720,7 +720,7 @@ class CombinedWorkbenchHandler(SimpleHTTPRequestHandler):
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Serve Sense-to-Silicon site/ and live /api/* workbench routes.")
+    ap = argparse.ArgumentParser(description="Serve drawing-set site/ and live /api/* workbench routes.")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8080)
     args = ap.parse_args(argv)

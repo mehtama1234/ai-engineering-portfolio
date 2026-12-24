@@ -369,7 +369,7 @@ def build_interview_sim_html(
 
       <section class="sd-sec" id="isim-remediation-sec">
         <h2>Adaptive Weak-Area Remediation Plan</h2>
-        <p>When any scenario fails, this panel ranks your weakest rounds first and links directly to the exact Sense-to-Silicon chapters and interactive labs that cover the missed trade-offs.</p>
+        <p>When any scenario fails, this panel ranks your weakest rounds first and links directly to the exact drawing-set chapters and interactive labs that cover the missed trade-offs.</p>
         <div class="sd-card" id="isim-remediation-panel" aria-live="polite">
           <p style="margin:0;color:var(--muted);">Grade any scenario or run <strong>Grade Full 4-Round Loop</strong> to generate your prioritized study and lab remediation plan.</p>
         </div>

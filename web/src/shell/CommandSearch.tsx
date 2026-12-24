@@ -44,7 +44,7 @@ export function CommandSearch({ bundle, onNavigate }: CommandSearchProps) {
     const simCount = Object.keys(bundle.simulators ?? {}).length || SIMULATOR_LABELS.length;
     const entries: SearchEntry[] = [
       { id: 'view-atlas', group: 'Views', title: 'North Star Evidence Atlas', subtitle: `${receiptsVerified}/${receiptsTotal} verified cryptographic receipts across ${layersTotal} layers`, route: 'atlas', keywords: 'home atlas receipts merkle command center' },
-      { id: 'view-course', group: 'Views', title: 'Sense-to-Silicon Course Reader', subtitle: '10 interactive chapters + 5 live toys + lab drawer', route: 'course', keywords: 'chapters book course cnunit toys reading' },
+      { id: 'view-course', group: 'Views', title: 'Drawing Set Course Reader', subtitle: '10 interactive chapters + 5 live toys + lab drawer', route: 'course', keywords: 'chapters book course cnunit toys reading' },
       { id: 'view-flow', group: 'Views', title: 'Control Plane & Multi-Agent Flow', subtitle: '6-hop control plane, 10 chaos scenarios, 5 agent DAGs', route: 'flow', keywords: 'control plane chaos gameday dag flow graph' },
       { id: 'view-labs', group: 'Views', title: `Systems Lab Bench (${simCount} Simulators)`, subtitle: 'Roofline, Cluster 3D, Post-Train, RAG, Voice, Memory, FinOps, Data Curation, Edge Quant, Vector ANN, Arena', route: 'labs', keywords: 'simulators charts roofline cluster rag voice memory finops data curation edge quant ann index arena' },
       { id: 'view-portfolio', group: 'Views', title: 'Portfolio Bento Gallery', subtitle: '50 packages & 9 flagship products with benchmark sparklines', route: 'portfolio', keywords: 'packages products bento benchmarks sandbox' },

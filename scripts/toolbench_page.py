@@ -1065,7 +1065,7 @@ def render_toolbench_page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agentic Tool-Use Pass^k Reliability, Schema Fuzzing &amp; Verifiable-Reward Lab — AI Jobs · Sense to Silicon</title>
+  <title>Agentic Tool-Use Pass^k Reliability, Schema Fuzzing &amp; Verifiable-Reward Lab — AI Jobs · Drawing Set</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="kit/boards.css">
   <link rel="stylesheet" href="kit/course.css">

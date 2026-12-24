@@ -69,9 +69,9 @@
       "http_errors": 0
     },
     {
-      "slug": "s2s",
-      "page": "s2s/index.html",
-      "filename": "s2s.png",
+      "slug": "guide",
+      "page": "guide/index.html",
+      "filename": "guide.png",
       "width": 1280,
       "height": 800,
       "bytes": 186830,

@@ -40,7 +40,7 @@ FLAGSHIP_PAGES: tuple[tuple[str, str], ...] = (
     ("control-plane", "control-plane.html"),
     ("roofline", "roofline.html"),
     ("studio", "studio/index.html"),
-    ("s2s", "s2s/index.html"),
+    ("guide", "guide/index.html"),
 )
 
 CONTAINER_SAFE_CHROMIUM_ARGS: tuple[str, ...] = (

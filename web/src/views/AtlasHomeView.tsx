@@ -153,7 +153,7 @@ export function AtlasHomeView({ bundle, runtimeMode, onNavigate }: StudioViewPro
       {
         route: 'course',
         kicker: 'CnUnit Editorial Reader',
-        title: 'Sense-to-Silicon Course',
+        title: 'Drawing Set Course',
         metric: `${bundle.chapters.length} chapters · 5 live toys · ${bundle.labs.length} labs`,
         body: 'Read all 10 engineering chapters with mental-model callouts, embedded interactive toys, and an inline broken-lab debugger.',
         action: 'Open Course Reader',
@@ -231,7 +231,7 @@ export function AtlasHomeView({ bundle, runtimeMode, onNavigate }: StudioViewPro
             {
               label: 'Chapters & Labs',
               value: `${bundle.chapters.length} / ${bundle.labs.length}`,
-              tag: <StatusTag kind="reading">Sense-to-Silicon</StatusTag>,
+              tag: <StatusTag kind="reading">Drawing Set</StatusTag>,
             },
             {
               label: 'Packages Passing',

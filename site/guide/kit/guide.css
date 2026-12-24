@@ -1,4 +1,4 @@
-/* AI engineering portfolio: S2S page additions on top of s2s-tokens.css + site.css.
+/* AI engineering portfolio: Guide page additions on top of guide-tokens.css + site.css.
    Fonts are self-hosted (SIL OFL 1.1, see ../fonts). Light paper only; dark bands are espresso. */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-italic.woff2) format('woff2')}
@@ -25,7 +25,7 @@ html{color-scheme:light}
 .figfoot{margin-top:8px}
 #legend{margin-top:12px}
 /* SVG text that would render under 13px is hidden; the legend carries the same labels. */
-.s2s-floor.lo-res .s2s-tag text,.s2s-floor.lo-res .s2s-leaders{display:none}
+.guide-floor.lo-res .guide-tag text,.guide-floor.lo-res .guide-leaders{display:none}
 .state{margin:24px 0}
 .ghost-val{font:500 13px 'JetBrains Mono',monospace;color:#54493f;border:1.5px dashed #8f7d69;border-radius:6px;padding:2px 8px;display:inline-block;background-color:#f4ede1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 10L10 -2M6 10L10 6M-2 2L2 -2' stroke='%238f7d69' stroke-opacity='.5'/%3E%3C/svg%3E")}
 .kv{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
@@ -50,7 +50,7 @@ td.n{font-size:17px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0 16px}
 .filters label{display:grid;gap:4px;font:500 13px 'JetBrains Mono',monospace;color:#54493f}
 .filters input,.filters select{min-height:44px;font:400 16px 'Inter Tight',sans-serif;color:#211a16;background:#fbf8f2;border:1.5px solid #8f7d69;border-radius:6px;padding:0 10px;max-width:100%}
-.sheet .s2s-floor{min-width:0}
+.sheet .guide-floor{min-width:0}
 .legend li{min-width:0}
 .lead{overflow-wrap:anywhere}
 .dk-band{overflow-wrap:anywhere;min-width:0;background:#3a2e26;color:#fbf8f2;border-radius:6px;padding:24px}

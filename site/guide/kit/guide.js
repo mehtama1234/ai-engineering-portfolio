@@ -1,9 +1,9 @@
-/* AI engineering portfolio S2S pages. Read-only: every value comes from data/s2s.json, which
-   scripts/s2s_pages.py generates from the repository. States: loading (skeleton), error (+retry),
+/* AI engineering portfolio Guide pages. Read-only: every value comes from data/guide.json, which
+   scripts/guide_pages.py generates from the repository. States: loading (skeleton), error (+retry),
    empty (no packages in the data file), populated. Nothing is ever sent anywhere. */
 (function () {
   'use strict';
-  var DATA = 'data/s2s.json';
+  var DATA = 'data/guide.json';
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var GHOST = '<span class="ghost-val">— · not wired</span>';
@@ -46,7 +46,7 @@
     $('#live').textContent = title;
   }
   function isEmpty(d) { return !d || !d.packages || !d.packages.length; }
-  var EMPTY_BODY = '<code>data/s2s.json</code> lists no packages. Run <code>python3 scripts/build_site.py</code> from the repository root to regenerate it.';
+  var EMPTY_BODY = '<code>data/guide.json</code> lists no packages. Run <code>python3 scripts/build_site.py</code> from the repository root to regenerate it.';
 
   function legend(items) {
     return '<ul class="legend">' + items.map(function (s) {
@@ -81,7 +81,7 @@
       { tag: '07', variant: 'gate', name: 'Signed receipts', value: txt(s.receipts_verified) + '/' + txt(s.receipts_total) + ' verified', ghost: !known(s.receipts_total), href: 'evidence.html#receipts' },
       { tag: '08', variant: 'dish', name: 'Live API', value: known(s.live_api) ? s.live_api : '', ghost: !known(s.live_api), href: '../api-docs.html' }
     ];
-    var floor = S2S.floor({
+    var floor = Guide.floor({
       cols: 4, rows: [st.slice(0, 4), st.slice(4)], G: 96, padTop: 24, padR: 16, extraR: 210,
       alt: 'Scale model of the repository: eight stations from the posting corpus to the live API. The packages station is drawn in rust; the live API is a dashed ghost because the static build has no server.',
       leaders: [
@@ -90,7 +90,7 @@
       ]
     });
     var tbw = Math.max(280, Math.min(440, ($('#tb').getBoundingClientRect().width || 440)));
-    var tb = S2S.svg('titleblock', { dwg: 'AIJ-S2S-01', rev: 'A', scale: 'NTS', status: s.receipts_total ? s.receipts_verified + '/' + s.receipts_total + ' RCPT' : '—', w: tbw }).replace(/font-size="12"/g, 'font-size="13"');
+    var tb = Guide.svg('titleblock', { dwg: 'AIJ-Guide-01', rev: 'A', scale: 'NTS', status: s.receipts_total ? s.receipts_verified + '/' + s.receipts_total + ' RCPT' : '—', w: tbw }).replace(/font-size="12"/g, 'font-size="13"');
     return { svg: floor, tb: tb, legend: legend(st), s: s };
   }
 
@@ -104,7 +104,7 @@
         $('#tb').innerHTML = h.tb;
         $('#legend').innerHTML = h.legend;
         guardLabels();
-        $('#cap').textContent = 'FIG. 1 — The repository as a scale model, read from data/s2s.json. Dashed hatched stations are not wired in this static build. Rust: the ' + txt(s.packages) + ' packages, ' + txt(s.packages_bench_passed) + ' passing their benchmark.';
+        $('#cap').textContent = 'FIG. 1 — The repository as a scale model, read from data/guide.json. Dashed hatched stations are not wired in this static build. Rust: the ' + txt(s.packages) + ' packages, ' + txt(s.packages_bench_passed) + ' passing their benchmark.';
         $('#herostat').innerHTML = '<span class="pill">' + val(s.receipts_verified) + '/' + val(s.receipts_total) + ' receipts verified</span> <span class="pill focus">' + val(s.packages) + ' packages</span>';
         var layers = (d.layers || []).map(function (l) { return '<tr><td>' + val(l.name) + '</td><td class="n">' + val(l.healthy) + '/' + val(l.total) + '</td><td><span class="pill">' + val(l.status) + '</span></td></tr>'; });
         done('<section class="sec" style="padding-top:24px" aria-labelledby="sh"><p class="eyebrow">Counts · read from the tree</p><h2 id="sh">What the floor <em>is made of</em></h2><div style="margin-top:24px">' +

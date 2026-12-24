@@ -50,7 +50,8 @@ def ladder(rungs, at=None):
     li = []
     for i, r in enumerate(rungs):
         c = "at" if i == at else "todo" if at is not None and i > at else ""
-        li.append(f'<li class="{c}"{" aria-current=\"step\"" if i == at else ""}><b>{inline(r["title"])}</b>{chip(r.get("chip", ""))}<span>{inline(r.get("text", ""))}</span></li>')
+        cur = ' aria-current="step"' if i == at else ""   # outside the f-string, for Python 3.11
+        li.append(f'<li class="{c}"{cur}><b>{inline(r["title"])}</b>{chip(r.get("chip", ""))}<span>{inline(r.get("text", ""))}</span></li>')
     return f'<ol class="ck-ladder">{"".join(li)}</ol>'
 
 

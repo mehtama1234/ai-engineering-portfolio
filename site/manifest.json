@@ -297,12 +297,12 @@
       "sha256": "e04b44ea55ce808964baf8605bef3b62b4b6e55d552a74fecb561273822baea6"
     },
     "kit/components.py": {
-      "bytes": 18433,
-      "sha256": "d143189dc1ba691bde62ef81e45fbf9726710c2e69ed607b961fffb96078d0c0"
+      "bytes": 18491,
+      "sha256": "c31206e5c62f0d521b91d44d4e9aa29001b65ac4e957d8df1855dda41c60736f"
     },
     "kit/course.css": {
-      "bytes": 51970,
-      "sha256": "e6acaf48b59dcefb3498d888a1914ce0d47ee8c1da3fef91e55f9fbdcc4851bd"
+      "bytes": 52635,
+      "sha256": "ae62868bd303fe92038a235dbf59806a07d0c96967db5ee1edc85f461c6d8b57"
     },
     "kit/course.js": {
       "bytes": 2899,
@@ -473,8 +473,8 @@
       "sha256": "e50b54d5cecb32756de3853df522ac998a6fa685b0052091112833420a0c2e6b"
     },
     "kit/scenes.py": {
-      "bytes": 45548,
-      "sha256": "6ccdc8ee4636e36029c5438919ecd464a72e289d3b2a392f0b8d39b5e9649186"
+      "bytes": 45703,
+      "sha256": "4777821275b45ec536e4fd15e6872a9968b12243845f5840a0842c412f1a3422"
     },
     "kit/search.js": {
       "bytes": 23707,

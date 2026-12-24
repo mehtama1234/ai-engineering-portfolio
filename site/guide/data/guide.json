@@ -1,6 +1,6 @@
 {
   "catches": [],
-  "contract": "ai-jobs.s2s-pages.v1",
+  "contract": "ai-jobs.guide-pages.v1",
   "corrected": [
     {
       "file": "HANDOFF.md",

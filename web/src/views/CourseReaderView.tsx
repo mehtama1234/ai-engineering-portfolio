@@ -698,7 +698,7 @@ export function CourseReaderView({
   if (!activeChapter) {
     return (
       <Banner kind="warning" title="No chapters loaded">
-        Studio bundle did not include Sense-to-Silicon chapters.
+        Studio bundle did not include drawing-set chapters.
       </Banner>
     );
   }
@@ -780,7 +780,7 @@ export function CourseReaderView({
       {/* Chapter Switcher Pills (ch01..ch10) */}
       <nav
         className="sd-cr-switcher"
-        aria-label="Sense-to-Silicon chapters"
+        aria-label="drawing-set chapters"
       >
         {chapters.map((ch) => {
           const isCurrent = ch.slug === activeChapter.slug;

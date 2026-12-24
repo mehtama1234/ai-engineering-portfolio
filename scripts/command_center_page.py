@@ -36,7 +36,7 @@ def _truncate(text: str, limit: int) -> str:
 
 
 def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
-    """Render the interactive 5-layer Sense-to-Silicon System Map SVG."""
+    """Render the interactive 5-layer Drawing Set System Map SVG."""
     payload = snapshot.get("payload") or {}
     layers = payload.get("layers") or []
     receipts_by_id = {
@@ -55,7 +55,7 @@ def _render_system_map_svg(snapshot: dict[str, Any]) -> str:
     parts: list[str] = [
         (
             f'<svg id="cc-system-map" class="sd-svg cc-map-svg" viewBox="0 0 {svg_w} {svg_h}" '
-            f'role="img" aria-label="Sense-to-Silicon System Map displaying {len(layers)} architecture layers and {total_receipts} verified receipts">'
+            f'role="img" aria-label="Drawing Set System Map displaying {len(layers)} architecture layers and {total_receipts} verified receipts">'
         ),
         "<defs>",
         '  <marker id="cc-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">',
@@ -324,7 +324,7 @@ def build_command_center_html(
 
     <main class="sd-wrap">
       <section class="sd-sec" id="system-map">
-        <h2>Sense-to-Silicon System Map</h2>
+        <h2>Drawing Set System Map</h2>
         <p class="cc-mode-note" id="cc-mode-note">
           Static mode: displaying embedded cryptographically signed snapshot verified locally in your browser with zero external requests.
         </p>

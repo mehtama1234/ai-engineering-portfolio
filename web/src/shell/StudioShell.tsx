@@ -26,7 +26,7 @@ export const STUDIO_NAV_ITEMS: readonly NavItemConfig[] = [
     label: 'Course Reader',
     shortLabel: 'Course',
     badge: '10',
-    description: 'Sense-to-Silicon chapters, toys & labs',
+    description: 'drawing-set chapters, toys & labs',
   },
   {
     route: 'flow',

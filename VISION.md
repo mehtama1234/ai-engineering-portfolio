@@ -7,7 +7,7 @@ Most AI learning resources and job portals are disconnected and passive:
 - Courses teach toy prompt notebooks that collapse under production latency, memory, permission, or rework constraints.
 - Portfolios showcase unverified repos with no measurable link to what hiring teams actually test for.
 
-**AI Jobs · Sense to Silicon** closes the entire loop in one open, auditable product:
+**AI Jobs · Drawing Set** closes the entire loop in one open, auditable product:
 
 > **Turn live industry hiring signals into first-principles engineering mastery, 50 production-grade zero-dependency Python packages, 10 hands-on debugging labs, and cryptographically verifiable recruiter proof.**
 

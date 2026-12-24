@@ -70,7 +70,7 @@ run_if_exists "46/55 Track 3: OpenAPI 3.1 Spec & Embeddable Profile Cards" "src/
 run_if_exists "47/55 Track 3: Site-Wide Search Index & Verification" "src/ai_jobs/search_index.py" bash -c "env PYTHONPATH='$PY_BOTH' python3 -m ai_jobs.search_index && env PYTHONPATH='$PY_BOTH' python3 -m ai_jobs.search_index --verify site/assets/search-index.json"
 run_if_exists "48/55 Release Wheel Builder & Isolated-Import Verification" "scripts/build_release_wheels.py" bash -c "python3 scripts/build_release_wheels.py && python3 scripts/build_release_wheels.py --verify-only"
 run_if_exists "49/55 Studio data bundle export & verify" "scripts/export_studio_data.py" bash -c "python3 scripts/export_studio_data.py && python3 scripts/export_studio_data.py --verify"
-run_if_exists "50/55 Build Sense-to-Silicon editorial site & hub" "scripts/build_site.py" python3 scripts/build_site.py
+run_if_exists "50/55 Build editorial site & hub" "scripts/build_site.py" python3 scripts/build_site.py
 run_if_exists "51/55 Verify links, hashes & Playwright layout" "scripts/verify_site.py" python3 scripts/verify_site.py
 run_if_exists "52/55 Signal Desk v0.5 Studio & Playwright multi-view audit" "scripts/verify_studio.py" python3 scripts/verify_studio.py
 run_if_exists "53/55 Verify Flagship Visual Snapshots & Manifest" "scripts/visual_snapshots.py" python3 scripts/visual_snapshots.py --verify-only

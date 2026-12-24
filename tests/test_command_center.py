@@ -294,7 +294,7 @@ def test_command_center_html_hygiene_svg_and_dual_mode() -> None:
     snap = build_command_center_snapshot(root=REPO_ROOT)
     html_out = build_command_center_html(page_shell, snapshot=snap)
 
-    # Interactive Sense-to-Silicon SVG and all 15 receipt nodes
+    # Interactive Drawing Set SVG and all 15 receipt nodes
     assert 'id="cc-system-map"' in html_out
     for spec in RECEIPT_REGISTRY:
         assert f'data-receipt-id="{spec["id"]}"' in html_out

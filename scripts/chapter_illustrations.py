@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bespoke conceptual SVG illustrations, Everyday Mental Models, and 5-Rung Why-Ladders
-for all 10 Sense-to-Silicon chapters (ch01..ch10).
+for all 10 drawing-set chapters (ch01..ch10).
 
 Zero external dependencies, zero CDN assets, automatic light/dark theming via
 Signal Desk CSS variables (--paper, --sand, --ink, --muted, --rust, --espresso, --line).

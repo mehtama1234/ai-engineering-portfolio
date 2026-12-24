@@ -1,4 +1,4 @@
-"""Build the Sense-to-Silicon Signal Desk editorial site in site/.
+"""Build the Drawing Set Signal Desk editorial site in site/.
 
 Uses only local vendored assets under site/kit/ + site/reader.css (zero CDN,
 automatic light/dark theming) and emits site/manifest.json with SHA-256 hashes.
@@ -115,7 +115,7 @@ from scripts.quickstart_page import build_quickstart_html
 from scripts.rag_lab_page import build_rag_lab_html
 from scripts.redteam_page import build_redteam_html
 from scripts.rollout_page import build_rollout_html
-from scripts.s2s_pages import build_s2s_pages
+from scripts.guide_pages import build_guide_pages
 from scripts.roofline_page import build_roofline_html
 from scripts.tour_page import build_tour_html
 from scripts.voice_lab_page import build_voice_lab_html
@@ -303,7 +303,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)} — AI Jobs · Sense to Silicon</title>
+  <title>{esc(title)} — AI Jobs · Drawing Set</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="kit/boards.css">
   <link rel="stylesheet" href="kit/course.css">
@@ -375,7 +375,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
 <body>
   <header class="sd-bar">
     <div class="sd-bar__in">
-      <a class="sd-brand" href="index.html">AI Jobs · Sense to Silicon</a>
+      <a class="sd-brand" href="index.html">AI Jobs · Drawing Set</a>
       <nav class="sd-nav" aria-label="Primary">{nav_html}
         <button type="button" class="sd-search-btn" id="cmdk-trigger" data-search-trigger aria-label="Search site (Cmd+K)">Search <kbd>⌘K</kbd></button>
         <button class="ck-theme" type="button" id="sd-theme-toggle" aria-label="Toggle colour theme">Theme</button>
@@ -406,7 +406,7 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
 
 
 def pipeline_svg() -> str:
-    return """<svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Sense to Silicon Pipeline">
+    return """<svg class="sd-svg" viewBox="0 0 1160 360" role="img" aria-label="AI Jobs Drawing Set Pipeline">
   <rect x="8" y="8" width="1144" height="344" rx="10" fill="var(--sand)" stroke="var(--line-strong)" stroke-width="1.5"/>
   <text x="36" y="46" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--muted)" letter-spacing="1.4">END-TO-END PORTFOLIO PIPELINE · ONE RUST ACCENT ON THE PROOF GATE</text>
   <g transform="translate(36,80)">
@@ -1090,8 +1090,8 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     # 7b. Refresh site/assets/search-index.json before Step 8 manifest hashing
     write_search_index()
 
-    # 7c. Sense-to-Silicon scale-model pages (site/s2s/), read from repository metadata
-    build_s2s_pages(SITE_DIR, REPO_ROOT)
+    # 7c. scale-model pages (site/guide/), read from repository metadata
+    build_guide_pages(SITE_DIR, REPO_ROOT)
 
     # 8. Emit site/manifest.json with SHA-256 hashes
     files_meta: dict[str, dict[str, Any]] = {}
@@ -1103,7 +1103,7 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
         files_meta[rel] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
     site_manifest = {
-        "contract": "ai-jobs.sense-to-silicon-site.v1",
+        "contract": "ai-jobs.drawing-set-site.v1",
         "file_count": len(files_meta),
         "packages_done": done_pkgs,
         "chapters_done": done_chs,

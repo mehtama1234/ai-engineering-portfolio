@@ -60,11 +60,11 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     # Primary & Interactive Studios (23)
     {
         "id": "index",
-        "title": "Start — AI Jobs · Sense to Silicon",
+        "title": "Start — AI Jobs · Drawing Set",
         "subtitle": "Portfolio Home & Executive Overview",
         "summary": "Two-stream AI engineering platform: 50 zero-dependency packages, 10 plain-language chapters, 9 flagship products, and verified live receipts.",
         "href": "index.html",
-        "tags": ["home", "start", "overview", "portfolio", "sense to silicon"],
+        "tags": ["home", "start", "overview", "portfolio", "Drawing Set"],
     },
     {
         "id": "studio",
@@ -245,7 +245,7 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "architecture",
         "title": "Platform System Architecture",
-        "subtitle": "Two-Stream Sense-to-Silicon Topology & Contracts",
+        "subtitle": "Two-Stream Drawing Set Topology & Contracts",
         "summary": "Architectural blueprint showing how the 50 packages, 9 products, 6-hop control plane, and deterministic CI gates compose together.",
         "href": "architecture.html",
         "tags": ["architecture", "topology", "system", "diagram", "contracts"],
@@ -377,8 +377,8 @@ HUB_PAGES: tuple[dict[str, Any], ...] = (
     {
         "id": "command-center",
         "title": "Live Telemetry Command Center",
-        "subtitle": "22 Signed Receipts · Merkle Root · Sense-to-Silicon System Map",
-        "summary": "Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Sense-to-Silicon System Map SVG.",
+        "subtitle": "22 Signed Receipts · Merkle Root · Drawing Set System Map",
+        "summary": "Aggregates and cryptographically verifies all 22 signed platform receipts into a SHA-256 Merkle-rooted snapshot with an interactive 5-layer Drawing Set System Map SVG.",
         "href": "command-center.html",
         "tags": ["command-center", "telemetry", "merkle", "receipts", "verification", "system-map", "health"],
     },

@@ -1,4 +1,4 @@
-# AI Engineering Portfolio · Sense to Silicon
+# AI Engineering Portfolio · Drawing Set
 
 An evidence-backed AI engineering, systems verification, and portfolio platform turning **3,341 deduplicated AI job postings across 389 companies** into **50 standalone zero-dependency Python packages**, **9 deployable products**, a **6-hop live control plane**, **31 cryptographically verified SHA-256 + Merkle receipts**, **10 lifecycle chapters**, and **10 broken-system debugging labs**.
 
@@ -146,7 +146,7 @@ Every flagship product wraps 5–10 standalone packages from `packages/` with a 
 | **06 · Security & Governance** | [`trustplane-firewall`](https://github.com/mehtama1234/trustplane-firewall) | OpenAI-compatible reverse proxy, obfuscation-aware injection detector, Luhn PII/secret redactor, HMAC MCP tool firewall, `74`-probe benchmark (`ASR 100% -> 2.38%`, `FPR 0.00%`, `24` tests) |
 | **07 · Product, FinOps & Deployment** | `auralis-voice-os` · `agentic-enterprise-platform` | Multi-tenant SaaS architectures with Postgres worker leases, RS256 OIDC RBAC, per-tenant metering, and `@mehtama1234/signal-desk-ui` |
 | **08 · Clinical & Regulated AI** | [`clinical-audit-workbench`](https://github.com/mehtama1234/clinical-audit-workbench) | HIPAA Safe Harbor PHI de-identifier, risk-stratified clinical abstention, durable SQLite HITL sign-off queue, immutable Merkle vault & 21 CFR Part 11 / EU AI Act ZIP exporter (`21` tests) |
-| **09 · Robotics & Hardware** | `ai-hardware-analysis` · `atlas-mep` | Pre-silicon AI hardware co-design & mixed-signal compiler (Sense-to-Silicon) and OpenUSD / MuJoCo robotics digital twins |
+| **09 · Robotics & Hardware** | `ai-hardware-analysis` · `atlas-mep` | Pre-silicon AI hardware co-design & mixed-signal compiler (Drawing Set) and OpenUSD / MuJoCo robotics digital twins |
 | **10 · Frontiers (Voice / Science / Neuro)** | `auralis-voice-os` · `ai-for-sciences` (`SDL-OS`) · `neuro-foundation-platform` | Live duplex Voice OS, safety-gated scientific workbenches, and TD-fNIRS + EEG brain foundation model on OpenNeuro Kernel Flow 2 |
 
 ---

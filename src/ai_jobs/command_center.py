@@ -1,7 +1,7 @@
 """Live Telemetry Command Center — Cryptographic Verification & Aggregation Engine.
 
 Aggregates and cryptographically verifies all 22 live signed receipts across the
-Sense-to-Silicon platform (20 canonical ``receipt_sha256`` receipts plus
+platform (20 canonical ``receipt_sha256`` receipts plus
 ``PROOF_PASSPORT.json`` and ``reports/COMPLIANCE_PACK.json`` Merkle-rooted
 attestations). Recomputes SHA-256 digests and Merkle roots directly from the
 files on disk, detects tampering on any byte or field mutation, computes an

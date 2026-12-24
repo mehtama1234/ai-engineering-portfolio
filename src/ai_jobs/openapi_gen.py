@@ -813,7 +813,7 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
         ("POST", "/api/match-jd"): {
             "operationId": "matchJobDescription",
             "summary": "Match a job description to portfolio themes and packages",
-            "description": "Scores a job description against the 10-theme Sense-to-Silicon taxonomy and returns the highest-signal packages.",
+            "description": "Scores a job description against the 10-theme drawing-set taxonomy and returns the highest-signal packages.",
             "tags": ["Career & Hiring"],
             "x-server": "workbench",
             "requestBody": _json_req(
@@ -2229,7 +2229,7 @@ def _route_registry() -> dict[tuple[str, str], dict[str, Any]]:
                     },
                     {
                         "openapi": "3.1.0",
-                        "info": {"title": "AI Engineering Portfolio — Sense-to-Silicon API", "version": "6.0.0"},
+                        "info": {"title": "AI Engineering Portfolio — Drawing Set API", "version": "6.0.0"},
                         "paths": {"/api/health": {"get": {"operationId": "getWorkbenchHealth"}}},
                     },
                 )
@@ -2522,7 +2522,7 @@ def build_openapi_spec(root: Path | None = None) -> dict[str, Any]:
         "openapi": "3.1.0",
         "jsonSchemaDialect": "https://spec.openapis.org/oas/3.1/dialect/base",
         "info": {
-            "title": "AI Engineering Portfolio — Sense-to-Silicon API",
+            "title": "AI Engineering Portfolio — Drawing Set API",
             "version": "6.0.0",
             "summary": "Unified HTTP specification for the Workbench Server (:8080) and 6-Hop AI Control Plane (:8090).",
             "description": (
@@ -2716,7 +2716,7 @@ def render_profile_card_svg(theme: str = "light", root: Path | None = None) -> s
         f'  <title>{esc(m["repository"])} — Verified AI Engineering Proof Card ({esc(theme)})</title>\n'
         f'  <rect x="0.5" y="0.5" width="719" height="243" rx="10" fill="{pal["paper"]}" stroke="{pal["line_strong"]}" stroke-width="1"/>\n'
         f'  <rect x="1" y="1" width="718" height="5" rx="2" fill="{pal["rust"]}"/>\n'
-        f'  <text x="24" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{pal["rust"]}">SENSE-TO-SILICON · CRYPTOGRAPHIC PROOF PASSPORT</text>\n'
+        f'  <text x="24" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{pal["rust"]}">DRAWING SET · CRYPTOGRAPHIC PROOF PASSPORT</text>\n'
         f'  <text x="24" y="61" font-family="Georgia, \'Times New Roman\', serif" font-size="21" font-weight="700" fill="{pal["ink"]}">{esc(m["repository"])}</text>\n'
         f'  <rect x="488" y="22" width="208" height="26" rx="13" fill="{pal["rust"]}"/>\n'
         f'  <text x="592" y="39" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="{pal["on_rust"]}">{esc(badge_text)}</text>\n'

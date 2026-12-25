@@ -57,18 +57,6 @@
       "http_errors": 0
     },
     {
-      "slug": "studio",
-      "page": "studio/index.html",
-      "filename": "studio.png",
-      "width": 1280,
-      "height": 800,
-      "bytes": 134902,
-      "sha256": "11b8daecbcbd014ce07c325eba1a86fd79875db4668cf7d8031315f920e7a2ab",
-      "console_errors": 0,
-      "external_requests": 0,
-      "http_errors": 0
-    },
-    {
       "slug": "guide",
       "page": "guide/index.html",
       "filename": "guide.png",

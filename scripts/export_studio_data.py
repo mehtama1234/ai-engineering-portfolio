@@ -6,7 +6,7 @@ Aggregates live verified receipts, chapters, labs, 50 packages, 9 products,
 8 P1 war-room drills, 12 certification challenges, Career OS, briefings,
 16-control compliance pack, and Skill Passport into:
 
-    site/studio/data/studio-bundle.json  (schema_version: "studio-bundle.v1")
+    web/public/data/studio-bundle.json  (schema_version: "studio-bundle.v1")
 
 Never mutates data/canonical/expansion.sqlite.
 """
@@ -28,7 +28,7 @@ for p in (str(REPO_ROOT), str(SRC_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-OUTPUT_PATH = REPO_ROOT / "site" / "studio" / "data" / "studio-bundle.json"
+OUTPUT_PATH = REPO_ROOT / "web" / "public" / "data" / "studio-bundle.json"
 SCHEMA_VERSION = "studio-bundle.v1"
 
 BANNED_CLICHES = (

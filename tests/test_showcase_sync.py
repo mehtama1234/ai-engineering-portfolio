@@ -27,7 +27,7 @@ def _copy_repo_fixture(tmp_path: Path, *, include_studio_bundle: bool = True) ->
         "factory/manifest.json",
     ]
     if include_studio_bundle:
-        files_to_copy.append("site/studio/data/studio-bundle.json")
+        files_to_copy.append("web/public/data/studio-bundle.json")
 
     for rel in files_to_copy:
         src = REPO_ROOT / rel

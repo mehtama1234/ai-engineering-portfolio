@@ -24,7 +24,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "src"
 SITE_DIR = REPO_ROOT / "site"
-STUDIO_BUNDLE_PATH = SITE_DIR / "studio" / "data" / "studio-bundle.json"
+STUDIO_BUNDLE_PATH = REPO_ROOT / "web" / "public" / "data" / "studio-bundle.json"
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -240,8 +240,8 @@ def test_site_artifacts_grouped_nav_search_index_and_studio_bundle() -> None:
     search_data = json.loads((SITE_DIR / "assets/search-index.json").read_text(encoding="utf-8"))
     ok, errs = verify_search_index(search_data)
     assert ok, f"search-index.json invalid: {errs}"
-    assert search_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 59
-    assert search_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 157
+    assert search_data["counts"]["pages"] == EXPECTED_COUNTS["pages"] == 58
+    assert search_data["counts"]["total"] == sum(EXPECTED_COUNTS.values()) == 156
     hrefs = {item["href"] for item in search_data["items"]}
     for page_name in FRONTIER_PAGES:
         assert page_name in hrefs

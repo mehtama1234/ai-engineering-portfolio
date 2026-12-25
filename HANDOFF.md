@@ -7,7 +7,7 @@ This document lets any new engineering thread clone this repository and resume i
 ## 1. Repositories & Live URLs
 - **Primary Repo:** `https://github.com/mehtama1234/ai-engineering-portfolio.git` (branch: `main`)
 - **Live GitHub Pages:** `https://mehtama1234.github.io/ai-engineering-portfolio/`
-- **Signal Desk v0.4.0 Studio (New):** `https://mehtama1234.github.io/ai-engineering-portfolio/studio/`
+- **Signal Desk Studio:** available on request. It is not published here, because its compiled bundle carries a private design kit.
 - **Upstream Design System:** private house design kit (`@house/design-kit` v0.4.0, pinned to commit `215df7d`)
 
 ---
@@ -22,15 +22,15 @@ This document lets any new engineering thread clone this repository and resume i
 
 ## 3. Current State of the Signal Desk v0.4.0 Studio Rebase (Just Merged to `main`)
 All 4 parallel tracks of the **Signal Desk UI v0.4.0 (`215df7d`) React + TypeScript + Vite Studio** have been built and committed cleanly to `main`:
-- **Data Exporter:** `scripts/export_studio_data.py` → emits `site/studio/data/studio-bundle.json` (`413.6 KB`, `schema_version: "studio-bundle.v1"`, 31 receipts, 10 chapters, 10 labs, 50 packages, 9 products, 6-hop Control Plane, 10 Game-Day scenarios, 5 Agent DAGs, 20 simulators, 8 War-Room drills, 12 Certification challenges).
+- **Data Exporter:** `scripts/export_studio_data.py` → emits `web/public/data/studio-bundle.json` (`413.6 KB`, `schema_version: "studio-bundle.v1"`, 31 receipts, 10 chapters, 10 labs, 50 packages, 9 products, 6-hop Control Plane, 10 Game-Day scenarios, 5 Agent DAGs, 20 simulators, 8 War-Room drills, 12 Certification challenges).
 - **React + TypeScript App (`web/`):**
   - Shell & Atlas Home: `web/src/shell/*`, `web/src/views/AtlasHomeView.tsx`
   - `CnUnit` Course Reader + Embedded Live Toys: `web/src/views/CourseReaderView.tsx`, `web/src/components/ChapterToys.tsx`
   - Interactive `./flow` Control Plane & `./charts` Systems Lab Bench: `web/src/views/FlowControlPlaneView.tsx`, `web/src/views/SystemsLabBenchView.tsx`
   - Portfolio Bento, P1 War-Room/Cert & Career/Proof Studio: `web/src/views/PortfolioBentoView.tsx`, `web/src/views/WarRoomCertView.tsx`, `web/src/views/ProofCareerView.tsx`
-- **Zero-CDN Compiled Output (`site/studio/`):** Compiled Vite bundle (`index.html`, 8 local `.woff2` fonts, 4 CSS files, 54 JS chunks, 0 external CDN requests).
+- **Compiled Output (`web/dist/`, gitignored, private use only):** `npm run build` in `web/` writes the Vite bundle there. `scripts/check_no_studio.py` fails if a compiled studio ever appears in `site/`.
 - **Already Verified Passing:**
-  - `python3 scripts/verify_studio.py --static-only` → **PASS** (`bundle=413.6 KB, woff2=8, css=4, js=54`)
+  - `python3 scripts/check_no_studio.py` → **PASS** (no compiled studio in `site/`)
   - `pytest -q tests/test_studio_upgrade.py` → **7/7 passed**
   - `python3 scripts/build_site.py` → **PASS** (`197` files hashed into `site/manifest.json`)
 
@@ -46,7 +46,7 @@ Run these steps in order to complete final verification and polish of the Signal
    ```
 2. **Run full Playwright verification on the Signal Desk v0.4.0 Studio** (desktop `1280x800` + mobile `390x844`, light & dark themes, across all 6 Studio views: Atlas Home, Course Reader + Live Toys, Flow Control Plane, Systems Lab Bench, Portfolio Bento, War Room/Cert, Career/Proof):
    ```bash
-   python3 scripts/verify_studio.py
+   npm --prefix web run build   # writes web/dist; never site/
    ```
    Fix any layout overflow, console error, contrast issue, or broken interaction found in `web/src/` and rebuild (`cd web && npm install && npm run build`) if you touch `web/src/`.
    *(Note: `@house/design-kit` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `DESIGN_KIT_PATH`, falling back to the repo-relative `web/vendor/design-kit` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.mjs` first, which clones the kit from `DESIGN_KIT_REPO` @ `215df7d` there when it is missing and runs the kit's `scripts/gen.mjs` to create its gitignored generated files. Set `DESIGN_KIT_PATH` to use your own checkout instead.)*
@@ -55,7 +55,7 @@ Run these steps in order to complete final verification and polish of the Signal
    ./go
    ```
    Fix any stage-count or search-index assertion if needed so `./go` exits `0` (`ALL GREEN`).
-4. **Refresh visual screenshots** (optionally adding a `studio.png` preview to `docs/screenshots/` and `README.md`):
+4. **Refresh visual screenshots**:
    ```bash
    python3 scripts/visual_snapshots.py
    ```
@@ -65,7 +65,7 @@ Run these steps in order to complete final verification and polish of the Signal
 
 ## 5. Non-Negotiable Guardrails
 - **Python 3.10+ stdlib only** for all Python runtime code (zero external Python dependencies in `pyproject.toml`).
-- **Zero external CDN requests** anywhere in `site/` or `site/studio/` (all fonts, CSS, and JS bundled locally).
+- **Zero external CDN requests** anywhere in `site/` (all fonts, CSS, and JS bundled locally).
 - **Zero banned clichés** in visible text (`revolutionary`, `paradigm shift`, `state-of-the-art`, `holistic`, `unlocks`, `seamless`).
 - **Do not modify `data/canonical/expansion.sqlite`.**
 - **Do not commit** `node_modules/`, `.agents/`, `dist/`, or SQLite `-wal`/`-shm` files.

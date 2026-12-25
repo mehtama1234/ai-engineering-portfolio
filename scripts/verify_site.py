@@ -69,10 +69,10 @@ def check_static_integrity() -> list[str]:
     if themes_path.exists() and themes_path.stat().st_size >= 300 * 1024:
         errors.append(f"themes.html exceeds 300 KB ({themes_path.stat().st_size} bytes)")
 
+    if (SITE_DIR / "studio").exists():
+        errors.append("site/studio must not be published (see scripts/check_no_studio.py)")
+
     html_files = list(sorted(SITE_DIR.glob("*.html")))
-    studio_html = SITE_DIR / "studio" / "index.html"
-    if studio_html.is_file():
-        html_files.append(studio_html)
 
     for hfile in html_files:
         content = hfile.read_text(encoding="utf-8")
@@ -102,15 +102,12 @@ def run_browser_checks() -> tuple[list[str], dict]:
     errors: list[str] = []
     stats = {"checks": 0, "overflows": 0, "console_errors": 0, "external_reqs": 0}
     all_html = sorted(p.name for p in SITE_DIR.glob("*.html"))
-    if (SITE_DIR / "studio" / "index.html").is_file():
-        all_html.append("studio/index.html")
     priority_pages = [
         "products.html",
         "index.html",
         "flagships.html",
         "deck.html",
         "one-pager.html",
-        "studio/index.html",
         "tour.html",
         "command-center.html",
         "certification.html",

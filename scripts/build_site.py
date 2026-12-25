@@ -200,7 +200,6 @@ def page_shell(title: str, active: str, body: str, *, extra_style: str = "") -> 
                 ("flagships.html", "Flagships", "flagships"),
                 ("deck.html", "12-Slide Deck", "deck"),
                 ("one-pager.html", "1-Page Brief", "one-pager"),
-                ("studio/index.html", "Signal Desk Studio", "studio"),
                 ("tour.html", "3-Min Tour", "tour"),
                 ("command-center.html", "Command Center", "command-center"),
                 ("quickstart.html", "Quickstart", "quickstart"),

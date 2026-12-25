@@ -89,9 +89,9 @@ def test_build_search_index_exact_counts_and_v4_pages() -> None:
     assert counts["war_room"] == 8
     assert counts["design_studio"] == 6
     assert counts["agent_dags"] == 5
-    assert counts["pages"] == 59
-    assert counts["total"] == 157
-    assert len(index["items"]) == 157
+    assert counts["pages"] == 58
+    assert counts["total"] == 156
+    assert len(index["items"]) == 156
 
     hrefs = {item["href"] for item in index["items"]}
     assert "flagships.html" in hrefs

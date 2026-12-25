@@ -193,7 +193,7 @@ def collect_live_metrics(
 
     # 6. Studio bundle (optional) -> simulators_count
     simulators_count: int | None = None
-    studio_bundle_path = root / "site" / "studio" / "data" / "studio-bundle.json"
+    studio_bundle_path = root / "web" / "public" / "data" / "studio-bundle.json"
     if studio_bundle_path.is_file():
         bundle_data = _load_json(studio_bundle_path)
         simulators = bundle_data.get("simulators") if isinstance(bundle_data, dict) else None

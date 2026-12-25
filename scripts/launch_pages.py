@@ -290,7 +290,7 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
           <div class="sd-btns">
             <a class="sd-btn sd-btn--rust" href="deck.html">Open 12-Slide Deck</a>
             <a class="sd-btn" href="one-pager.html">1-Page Executive Brief</a>
-            <a class="sd-btn" href="studio/index.html">Signal Desk Studio</a>
+            <span class="sd-btn" aria-disabled="true">The studio is available on request.</span>
             <a class="sd-btn" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">Live Mesh Repo &#8599;</a>
           </div>
         </div>
@@ -645,7 +645,7 @@ cd ai-engineering-portfolio &amp;&amp; ./go</pre>
                   <ul class="dk-list">
                     <li><strong>Flagships Explorer:</strong> <code>flagships.html</code></li>
                     <li><strong>1-Page Executive Brief:</strong> <code>one-pager.html</code></li>
-                    <li><strong>Signal Desk v0.4 Studio:</strong> <code>studio/index.html</code></li>
+                    <li><strong>Signal Desk Studio:</strong> available on request</li>
                     <li><strong>Hub Repo:</strong> <code>github.com/mehtama1234/ai-engineering-portfolio</code></li>
                     <li><strong>Mesh Repo:</strong> <code>github.com/mehtama1234/ai-platform-mesh</code></li>
                   </ul>
@@ -997,7 +997,7 @@ def build_one_pager_html() -> str:
 
     <footer class="op-foot">
       <span>Quickstart: <code>git clone https://github.com/mehtama1234/ai-platform-mesh &amp;&amp; pytest -q</code></span>
-      <span>12-Slide Deck: <code>deck.html</code> · Studio: <code>studio/index.html</code></span>
+      <span>12-Slide Deck: <code>deck.html</code> · Studio: available on request</span>
     </footer>
   </article>
 </body>

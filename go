@@ -72,7 +72,7 @@ run_if_exists "48/55 Release Wheel Builder & Isolated-Import Verification" "scri
 run_if_exists "49/55 Studio data bundle export & verify" "scripts/export_studio_data.py" bash -c "python3 scripts/export_studio_data.py && python3 scripts/export_studio_data.py --verify"
 run_if_exists "50/55 Build editorial site & hub" "scripts/build_site.py" python3 scripts/build_site.py
 run_if_exists "51/55 Verify links, hashes & Playwright layout" "scripts/verify_site.py" python3 scripts/verify_site.py
-run_if_exists "52/55 Signal Desk v0.5 Studio & Playwright multi-view audit" "scripts/verify_studio.py" python3 scripts/verify_studio.py
+run_if_exists "52/55 Public site guard: no compiled studio in site/" "scripts/check_no_studio.py" python3 scripts/check_no_studio.py
 run_if_exists "53/55 Verify Flagship Visual Snapshots & Manifest" "scripts/visual_snapshots.py" python3 scripts/visual_snapshots.py --verify-only
 run_if_exists "54/55 Verify Showcase Docs Zero-Drift Sync (README & HANDOFF)" "scripts/sync_showcase_docs.py" python3 scripts/sync_showcase_docs.py --verify-only
 run_if_exists "55/55 Full pytest suite (unit, products, control-plane, war-room, E2E)" "pyproject.toml" pytest -q

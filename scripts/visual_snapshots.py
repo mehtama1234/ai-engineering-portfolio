@@ -39,7 +39,6 @@ FLAGSHIP_PAGES: tuple[tuple[str, str], ...] = (
     ("command-center", "command-center.html"),
     ("control-plane", "control-plane.html"),
     ("roofline", "roofline.html"),
-    ("studio", "studio/index.html"),
     ("guide", "guide/index.html"),
 )
 
@@ -152,8 +151,6 @@ def _capture_single_attempt(
             "(t) => document.documentElement.setAttribute('data-theme', t)",
             theme,
         )
-        if page_name == "studio/index.html":
-            page.wait_for_selector("#root h1, #root h2", timeout=15_000)
         page.wait_for_timeout(200)
         page.screenshot(path=str(out_png), full_page=full_page)
 

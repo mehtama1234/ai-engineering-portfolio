@@ -73,8 +73,9 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../site/studio',
-    emptyOutDir: false,
+    // Built only for private use: never into site/, which is published (scripts/check_no_studio.py).
+    outDir: 'dist',
+    emptyOutDir: true,
     sourcemap: false,
     target: 'es2022',
   },

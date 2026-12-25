@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { EaxCard as BaseEaxCard } from '@mehtama1234/signal-desk-ui/boards/reexports/AtBrief';
+import { EaxCard as BaseEaxCard } from '@house/design-kit/boards/reexports/AtBrief';
 
 type BaseProps = Parameters<typeof BaseEaxCard>[0];
 

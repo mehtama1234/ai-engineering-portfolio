@@ -181,8 +181,8 @@ def collect_catches(root: Path) -> list[dict[str, Any]]:
     hit = _find_line(root / "HANDOFF.md", "referenced as a local file dependency")
     pkg = _json(root / "web/package.json") or {}
     deps = {**pkg.get("dependencies", {}), **pkg.get("devDependencies", {})}
-    vite = _find_line(root / "web/vite.config.ts", "signal-desk-ui-")
-    if hit and "@mehtama1234/signal-desk-ui" not in deps:
+    vite = _find_line(root / "web/vite.config.ts", "design-kit-")
+    if hit and "@house/design-kit" not in deps:
         catches.append(
             {
                 "id": "studio-kit-dependency",
@@ -191,11 +191,11 @@ def collect_catches(root: Path) -> list[dict[str, Any]]:
                 "title": "The studio's design kit is not declared anywhere it can be installed from",
                 "claim": {"file": "HANDOFF.md", "line": hit[0], "value": "local file dependency", "text": hit[1][:260]},
                 "code": {
-                    "value": f"{sum(1 for d in deps if 'signal-desk' in d)} entries",
+                    "value": f"{sum(1 for d in deps if 'design-kit' in d)} entries",
                     "unit": "web/package.json dependencies + devDependencies"
                     + (f"; fallback path at web/vite.config.ts:{vite[0]}" if vite else ""),
                     "how": "web/package.json declares only react, react-dom and build tools. web/vite.config.ts resolves "
-                    "the kit from SIGNAL_DESK_UI_PATH or an absolute path outside this repository, so a clean clone "
+                    "the kit from DESIGN_KIT_PATH or an absolute path outside this repository, so a clean clone "
                     "cannot typecheck or rebuild web/: after npm install, npm run typecheck stops with TS2307 "
                     "(cannot find module) for every kit import.",
                 },

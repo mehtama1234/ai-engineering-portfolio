@@ -153,8 +153,8 @@
       "sha256": "92ec45f57764fd3d871df750cd66090c320a8451780c5c16169a0538e52f07c7"
     },
     "deck.html": {
-      "bytes": 39780,
-      "sha256": "9fda0850dde9ee9ef7603c6e0e347852d75cb8df926803153d4c4cf8040a415c"
+      "bytes": 39828,
+      "sha256": "0410db4fedd9d68b8c398b0d0f5e88d3105e165242b9d98403e7f33a27cfa3e3"
     },
     "deep-eval-gates.html": {
       "bytes": 14712,
@@ -193,12 +193,12 @@
       "sha256": "78c561ec2fd7b9c0c76a045240d4a41a3121fac5858542c32480b19eeb92b6fe"
     },
     "flagships.html": {
-      "bytes": 33651,
-      "sha256": "3c469e1e5867d2b11a50af9181acd8d905fdf20544ed311abc8335643400006d"
+      "bytes": 33197,
+      "sha256": "15ea2512a272e9fa8567f6bd5119ac650d2ed5586ceabea6e240188b983b8977"
     },
     "guide/data/guide.json": {
       "bytes": 42902,
-      "sha256": "1f7c42c69b4cfdaf81bef908ced71565ce2ec852b67fe6ca3d3e272fd23b5a3e"
+      "sha256": "1563c1c3598e714dcba1fded54d9dba19d78d00d55001604e35e00de837e3784"
     },
     "guide/evidence.html": {
       "bytes": 2449,
@@ -525,8 +525,8 @@
       "sha256": "dba10c2e40187a34c551ee848cd201cba071cd4a6b0c74246fd13f6cd22dcca4"
     },
     "one-pager.html": {
-      "bytes": 11429,
-      "sha256": "d7efeaf5899164399b5c803e9984eb55af6919d52466b07448b83fff6acc1484"
+      "bytes": 11412,
+      "sha256": "0074f4751c5e48be04ceb2cd126be8341a1de98e526390c9e988d299178dd960"
     },
     "packages.html": {
       "bytes": 57236,

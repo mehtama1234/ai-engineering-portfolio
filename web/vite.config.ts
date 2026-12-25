@@ -2,10 +2,10 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Design kit checkout: set SIGNAL_DESK_UI_PATH, or check it out at web/vendor/signal-desk-ui (gitignored).
-const SD_PATH = process.env.SIGNAL_DESK_UI_PATH || resolve(__dirname, 'vendor/signal-desk-ui');
+// Design kit checkout: set DESIGN_KIT_PATH, or check it out at web/vendor/design-kit (gitignored).
+const SD_PATH = process.env.DESIGN_KIT_PATH || resolve(__dirname, 'vendor/design-kit');
 
-const PKG = '@mehtama1234/signal-desk-ui';
+const PKG = '@house/design-kit';
 
 export default defineConfig({
   base: './',

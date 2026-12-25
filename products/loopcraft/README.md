@@ -28,7 +28,7 @@ Scenario / JSON Payload
 
 ## Quickstart
 
-Run from the repository root (`/home/antigravity/mehtama1234/ai-engineering-portfolio`):
+Run from the repository root:
 
 ```bash
 # Run default production-pass scenario

@@ -210,7 +210,7 @@ def build_manifest() -> dict[str, Any]:
 
     return {
         "schema_version": "2.0",
-        "repo": "mehtama1234/ai-jobs",
+        "repo": "ai-engineering-portfolio",
         "batch_size": 10,
         "project_count": len(projects),
         "tracks": {

@@ -20,38 +20,38 @@
       "react/jsx-dev-runtime": ["./node_modules/@types/react/jsx-dev-runtime.d.ts"],
       "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
       "react-dom/client": ["./node_modules/@types/react-dom/client.d.ts"],
-      "@mehtama1234/signal-desk-ui": [
-        "./vendor/signal-desk-ui/src/core.ts"
+      "@house/design-kit": [
+        "./vendor/design-kit/src/core.ts"
       ],
-      "@mehtama1234/signal-desk-ui/charts": [
-        "./vendor/signal-desk-ui/src/charts/index.ts"
+      "@house/design-kit/charts": [
+        "./vendor/design-kit/src/charts/index.ts"
       ],
-      "@mehtama1234/signal-desk-ui/flow": [
-        "./vendor/signal-desk-ui/src/flow/index.ts"
+      "@house/design-kit/flow": [
+        "./vendor/design-kit/src/flow/index.ts"
       ],
-      "@mehtama1234/signal-desk-ui/flow/*": [
-        "./vendor/signal-desk-ui/src/flow/*"
+      "@house/design-kit/flow/*": [
+        "./vendor/design-kit/src/flow/*"
       ],
-      "@mehtama1234/signal-desk-ui/boards": [
-        "./vendor/signal-desk-ui/src/boards/index.ts"
+      "@house/design-kit/boards": [
+        "./vendor/design-kit/src/boards/index.ts"
       ],
-      "@mehtama1234/signal-desk-ui/boards/CnUnit": [
-        "./vendor/signal-desk-ui/src/boards/CnUnit.tsx"
+      "@house/design-kit/boards/CnUnit": [
+        "./vendor/design-kit/src/boards/CnUnit.tsx"
       ],
-      "@mehtama1234/signal-desk-ui/boards/reexports/*": [
-        "./vendor/signal-desk-ui/src/boards/reexports/*"
+      "@house/design-kit/boards/reexports/*": [
+        "./vendor/design-kit/src/boards/reexports/*"
       ],
-      "@mehtama1234/signal-desk-ui/boards/*": [
-        "./vendor/signal-desk-ui/src/boards/*"
+      "@house/design-kit/boards/*": [
+        "./vendor/design-kit/src/boards/*"
       ],
-      "@mehtama1234/signal-desk-ui/story": [
-        "./vendor/signal-desk-ui/src/story/index.ts"
+      "@house/design-kit/story": [
+        "./vendor/design-kit/src/story/index.ts"
       ],
-      "@mehtama1234/signal-desk-ui/agent": [
-        "./vendor/signal-desk-ui/src/agent/index.ts"
+      "@house/design-kit/agent": [
+        "./vendor/design-kit/src/agent/index.ts"
       ],
-      "@mehtama1234/signal-desk-ui/words": [
-        "./vendor/signal-desk-ui/src/words.ts"
+      "@house/design-kit/words": [
+        "./vendor/design-kit/src/words.ts"
       ]
     }
   },

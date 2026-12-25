@@ -6,12 +6,12 @@ import {
   StatusTag,
   Table,
   Tabs,
-} from '@mehtama1234/signal-desk-ui';
-import type { TableColumn } from '@mehtama1234/signal-desk-ui';
-import { FlowCanvas } from '@mehtama1234/signal-desk-ui/flow';
-import type { FlowEdgeData, FlowNodeData, NodeState } from '@mehtama1234/signal-desk-ui/flow';
-import { LatencyWaterfallBar } from '@mehtama1234/signal-desk-ui/charts';
-import type { LatencyStage } from '@mehtama1234/signal-desk-ui/charts';
+} from '@house/design-kit';
+import type { TableColumn } from '@house/design-kit';
+import { FlowCanvas } from '@house/design-kit/flow';
+import type { FlowEdgeData, FlowNodeData, NodeState } from '@house/design-kit/flow';
+import { LatencyWaterfallBar } from '@house/design-kit/charts';
+import type { LatencyStage } from '@house/design-kit/charts';
 import { callApiOrFallback } from '../lib/runtime';
 import type {
   AgentDagNode,

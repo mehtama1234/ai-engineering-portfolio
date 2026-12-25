@@ -6,15 +6,21 @@
   'use strict';
   var root = document.documentElement, KEY = 'course-kit-theme';
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function apply(t) {
-    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+  function label(t) {
     [].forEach.call(document.querySelectorAll('.ck-theme'), function (b) {
       b.textContent = 'Theme: ' + (t === 'light' ? 'light' : t === 'dark' ? 'dark' : 'auto');
     });
   }
-  apply(stored());
+  function apply(t) {
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    label(t);
+  }
+  /* On load, only a choice the reader made with this kit's button changes the page. With none stored, a
+     data-theme the page set itself (or its own theme switch set) is left alone; the button just shows it. */
+  function start() { var t = stored(); if (t) apply(t); else label(root.getAttribute('data-theme')); }
+  start();
   function ready() {
-    apply(stored());
+    start();
     [].forEach.call(document.querySelectorAll('.ck-theme'), function (b) {
       b.addEventListener('click', function () {
         var cur = root.getAttribute('data-theme'), next = cur === 'light' ? 'dark' : cur === 'dark' ? null : 'light';

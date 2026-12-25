@@ -1,0 +1,5 @@
+Vendored from the house kit (kit/ folder of the private house kit repository), branch main, commit 3e4d55f.
+Trimmed for this public repository: scenes/, gallery.html, tools/, demo/ and tests/ are left out (they carry other projects' text).
+scenes.py builders still work; scenes.board(name) needs scenes/ and is not available here.
+The kit README still mentions the left-out folders; they are not part of this copy.
+Local changes: see LOCAL-CHANGES.md.

@@ -12,7 +12,7 @@
     {
       "file": "scripts/build_site.py",
       "id": "ledger-literal-fallback",
-      "line": 1077,
+      "line": 1079,
       "text": "<p>Canonical Store: <strong>{_canon(canon_sum.get(\"unique_postings\"), \"{:,}\")}</strong> unique postings across <strong>{_canon(canon_sum.get(\"unique_companies\"), \"{:,}\")}</strong> companies ({_canon(canon_sum.get(\"duplicate_rate_pct\"), \"{}\")}% duplicates colla",
       "title": "Corpus figures show \u201cnot measured\u201d instead of literal fallbacks"
     }

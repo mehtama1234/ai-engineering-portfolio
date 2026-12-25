@@ -1,0 +1,826 @@
+[
+ {
+  "name": "atoms-packed",
+  "kind": "line",
+  "file": "line/atoms-packed.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Rows of close-packed atoms with one picked out.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "thermoelectric",
+  "kind": "line",
+  "file": "line/thermoelectric.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A slab with a flame on its hot side and a snowflake on its cold side, driving a current round a loop.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "crystals",
+  "kind": "line",
+  "file": "line/crystals.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A cluster of standing crystals.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "ingot",
+  "kind": "line",
+  "file": "line/ingot.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A shiny metal ingot.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "band-gap",
+  "kind": "line",
+  "file": "line/band-gap.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Two energy bands with a gap and an arrow jumping it.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "dissolve-beaker",
+  "kind": "line",
+  "file": "line/dissolve-beaker.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A cube dissolving in a beaker of water.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "flask-to-tube",
+  "kind": "line",
+  "file": "line/flask-to-tube.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A round flask, an arrow and a tube part filled with product.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "membrane",
+  "kind": "line",
+  "file": "line/membrane.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Small molecules passing through a folded wall.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "cell-ring",
+  "kind": "line",
+  "file": "line/cell-ring.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A tight ring of wall cells with one molecule let through.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "flask-caution",
+  "kind": "line",
+  "file": "line/flask-caution.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A flask beside a caution triangle.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "capsules",
+  "kind": "line",
+  "file": "line/capsules.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Two capsules overlapping.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "thermometer-peak",
+  "kind": "line",
+  "file": "line/thermometer-peak.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A thermometer and a winter peak.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "haze-skyline",
+  "kind": "line",
+  "file": "line/haze-skyline.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A skyline and a factory under a layer of haze.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "mosquito",
+  "kind": "line",
+  "file": "line/mosquito.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A mosquito.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "bead-chain",
+  "kind": "line",
+  "file": "line/bead-chain.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A folded chain of beads with one bead changed.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "cells-lens",
+  "kind": "line",
+  "file": "line/cells-lens.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Round cells seen through a lens ring.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "dna",
+  "kind": "line",
+  "file": "line/dna.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A DNA double helix with one rung marked.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "spike-traces",
+  "kind": "line",
+  "file": "line/spike-traces.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Three spike traces, one above the other.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "warm-sea",
+  "kind": "line",
+  "file": "line/warm-sea.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A warm patch of sea with a fish and heat rising.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "quake-ripples",
+  "kind": "line",
+  "file": "line/quake-ripples.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Ground ripples from a quake and a smaller one beside it.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "river-gauge",
+  "kind": "line",
+  "file": "line/river-gauge.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A river gauge post with a rising water line.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "wildfire",
+  "kind": "line",
+  "file": "line/wildfire.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A flame moving towards two pine trees.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "gas-plume",
+  "kind": "line",
+  "file": "line/gas-plume.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A vent pipe and tank with a gas plume drifting away.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "buoy",
+  "kind": "line",
+  "file": "line/buoy.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A buoy riding a swell.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "snowmelt",
+  "kind": "line",
+  "file": "line/snowmelt.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A snowflake melting into drops and a stream.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "volcano",
+  "kind": "line",
+  "file": "line/volcano.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A volcano throwing out lava.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "sea-ice",
+  "kind": "line",
+  "file": "line/sea-ice.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Ice floes on water with a low sun.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "glacier",
+  "kind": "line",
+  "file": "line/glacier.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A glacier flowing down between two peaks, shorter than its old outline, with meltwater running from it.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "range-map",
+  "kind": "line",
+  "file": "line/range-map.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A map outline with a marked range and a pin.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "coral",
+  "kind": "line",
+  "file": "line/coral.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A coloured coral beside a pale, bleached one.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "wheat",
+  "kind": "line",
+  "file": "line/wheat.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Three ears of wheat in a field.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "frost-seedling",
+  "kind": "line",
+  "file": "line/frost-seedling.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A seedling with frost crystals above it.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "batteries",
+  "kind": "line",
+  "file": "line/batteries.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Three battery cells, each holding less charge.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "solar-panel",
+  "kind": "line",
+  "file": "line/solar-panel.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A tilted solar panel under the sun.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "heat-sink",
+  "kind": "line",
+  "file": "line/heat-sink.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A chip under a finned heat sink with heat rising.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "detector-tracks",
+  "kind": "line",
+  "file": "line/detector-tracks.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Curved tracks spraying from the centre of a detector ring.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "sunspots",
+  "kind": "line",
+  "file": "line/sunspots.svg",
+  "viewBox": "0 0 240 150",
+  "label": "The sun's disc with dark spots.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "solar-wind",
+  "kind": "line",
+  "file": "line/solar-wind.svg",
+  "viewBox": "0 0 240 150",
+  "label": "Wind from the sun bending a planet's magnetic field lines into a tail.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "observatory",
+  "kind": "line",
+  "file": "line/observatory.svg",
+  "viewBox": "0 0 240 150",
+  "label": "An observatory dome under a sudden bright flare.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "variable-star",
+  "kind": "line",
+  "file": "line/variable-star.svg",
+  "viewBox": "0 0 240 150",
+  "label": "One star drawn dim, bright and dim again.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "transit",
+  "kind": "line",
+  "file": "line/transit.svg",
+  "viewBox": "0 0 240 150",
+  "label": "A star with a small planet crossing it.",
+  "source": "house boards B \u00b7 As33Gallery"
+ },
+ {
+  "name": "battery",
+  "kind": "filled",
+  "file": "filled/battery.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A battery with most of its charge for other parts and one rust share for AI",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "converter",
+  "kind": "filled",
+  "file": "filled/converter.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A converter: numbers in as steps, a signal out, arrows both ways",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "scale",
+  "kind": "filled",
+  "file": "filled/scale.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A balance: the analog chip against the all-digital device",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "documents",
+  "kind": "filled",
+  "file": "filled/documents.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A stack of research papers, some read in full and some by abstract only",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "tag",
+  "kind": "filled",
+  "file": "filled/tag.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A tag with a question: what must this number beat?",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "shield",
+  "kind": "filled",
+  "file": "filled/shield.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A shield with a tick: the safety check that sends work back to digital",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "finger",
+  "kind": "filled",
+  "file": "filled/finger.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A robot finger in parts, joints marked, touching",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "network",
+  "kind": "filled",
+  "file": "filled/network.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A trained model: layers of nodes joined by lines, the first layer in rust",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "split",
+  "kind": "filled",
+  "file": "filled/split.svg",
+  "viewBox": "0 0 380 190",
+  "label": "Work splitting into two paths: analog on top, digital below, a converter at each crossing",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "chip",
+  "kind": "filled",
+  "file": "filled/chip.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A chip seen from above; a rust corner of its grid holds the weights",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "rerun-check",
+  "kind": "spot",
+  "file": "spot/rerun-check.svg",
+  "viewBox": "0 0 230 150",
+  "label": "Two copper atoms with push arrows; a calculator reruns them; the result 0.043 sits left of the 0.05 line.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "curve-check",
+  "kind": "spot",
+  "file": "spot/curve-check.svg",
+  "viewBox": "0 0 230 150",
+  "label": "A known exact curve and submitted points close to it; the checker measures the gaps. Schematic.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "held-back",
+  "kind": "spot",
+  "file": "spot/held-back.svg",
+  "viewBox": "0 0 230 150",
+  "label": "Capacity falling over charging cycles for several cells; one held-back cell is the reference. Schematic.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "locked-answer",
+  "kind": "spot",
+  "file": "spot/locked-answer.svg",
+  "viewBox": "0 0 230 150",
+  "label": "An answer is locked on day 0; observations arrive later; the two are compared.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "limit-box",
+  "kind": "spot",
+  "file": "spot/limit-box.svg",
+  "viewBox": "0 0 230 150",
+  "label": "A box with a movement limit; one atom inside is fine, one outside is refused.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "atoms-scale",
+  "kind": "filled",
+  "file": "filled/atoms-scale.svg",
+  "viewBox": "0 0 380 190",
+  "label": "Two copper atoms 2.55 angstrom apart, drawn to scale at 40 pixels per angstrom, with the 0.5 angstrom movement limit around each.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "battery-layers",
+  "kind": "filled",
+  "file": "filled/battery-layers.svg",
+  "viewBox": "0 0 380 190",
+  "label": "A battery cell drawn as layers, and a schematic capacity curve falling over charging cycles toward an end-of-life line. Schematic, not data.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "cold-plate",
+  "kind": "filled",
+  "file": "filled/cold-plate.svg",
+  "viewBox": "0 0 380 190",
+  "label": "Side view of a chip on a cold plate with a coolant channel; heat flows down from the chip into the coolant; a thermometer marks the 85 degree junction limit. Schematic.",
+  "source": "house boards B \u00b7 As20Domains"
+ },
+ {
+  "name": "check",
+  "kind": "icons",
+  "file": "icons/check.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As19Insights"
+ },
+ {
+  "name": "lines",
+  "kind": "icons",
+  "file": "icons/lines.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As19Insights"
+ },
+ {
+  "name": "question",
+  "kind": "icons",
+  "file": "icons/question.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As19Insights"
+ },
+ {
+  "name": "lock",
+  "kind": "icons",
+  "file": "icons/lock.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As19Insights"
+ },
+ {
+  "name": "pencil",
+  "kind": "icons",
+  "file": "icons/pencil.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "bars",
+  "kind": "icons",
+  "file": "icons/bars.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "open-circle",
+  "kind": "icons",
+  "file": "icons/open-circle.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "signpost",
+  "kind": "filled",
+  "file": "filled/signpost.svg",
+  "viewBox": "0 0 280 130",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "stamp",
+  "kind": "filled",
+  "file": "filled/stamp.svg",
+  "viewBox": "0 0 280 130",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "bars-compare",
+  "kind": "filled",
+  "file": "filled/bars-compare.svg",
+  "viewBox": "0 0 280 130",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "cross",
+  "kind": "icons",
+  "file": "icons/cross.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "stamp",
+  "kind": "icons",
+  "file": "icons/stamp.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "database",
+  "kind": "icons",
+  "file": "icons/database.svg",
+  "viewBox": "0 0 24 24",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "atoms-push",
+  "kind": "filled",
+  "file": "filled/atoms-push.svg",
+  "viewBox": "0 0 280 130",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "window",
+  "kind": "filled",
+  "file": "filled/window.svg",
+  "viewBox": "0 0 280 130",
+  "label": "",
+  "source": "house boards B \u00b7 As2Landing"
+ },
+ {
+  "name": "grid-corner",
+  "kind": "filled",
+  "file": "filled/grid-corner.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhConcept"
+ },
+ {
+  "name": "gauge",
+  "kind": "filled",
+  "file": "filled/gauge.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhConcept"
+ },
+ {
+  "name": "flask",
+  "kind": "filled",
+  "file": "filled/flask.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhLanding"
+ },
+ {
+  "name": "blocks",
+  "kind": "filled",
+  "file": "filled/blocks.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhLanding"
+ },
+ {
+  "name": "tag-dashed",
+  "kind": "filled",
+  "file": "filled/tag-dashed.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhLanding"
+ },
+ {
+  "name": "crossbar",
+  "kind": "filled",
+  "file": "filled/crossbar.svg",
+  "viewBox": "0 0 380 190",
+  "label": "",
+  "source": "house boards A \u00b7 AhLanding"
+ },
+ {
+  "name": "pixels",
+  "kind": "mini",
+  "file": "mini/pixels.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "image",
+  "kind": "mini",
+  "file": "mini/image.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "graph",
+  "kind": "mini",
+  "file": "mini/graph.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "play",
+  "kind": "mini",
+  "file": "mini/play.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "plug",
+  "kind": "mini",
+  "file": "mini/plug.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "cluster",
+  "kind": "mini",
+  "file": "mini/cluster.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "heat",
+  "kind": "mini",
+  "file": "mini/heat.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "sensor",
+  "kind": "mini",
+  "file": "mini/sensor.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "wave",
+  "kind": "mini",
+  "file": "mini/wave.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "staircase",
+  "kind": "mini",
+  "file": "mini/staircase.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "flag",
+  "kind": "mini",
+  "file": "mini/flag.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "pixels-to-chip",
+  "kind": "filled",
+  "file": "filled/pixels-to-chip.svg",
+  "viewBox": "0 0 240 116",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "chip-link",
+  "kind": "filled",
+  "file": "filled/chip-link.svg",
+  "viewBox": "0 0 240 116",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "report",
+  "kind": "filled",
+  "file": "filled/report.svg",
+  "viewBox": "0 0 240 116",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "sliders",
+  "kind": "mini",
+  "file": "mini/sliders.svg",
+  "viewBox": "0 0 52 52",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "cost",
+  "kind": "mini",
+  "file": "mini/cost.svg",
+  "viewBox": "0 0 52 52",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "meter",
+  "kind": "mini",
+  "file": "mini/meter.svg",
+  "viewBox": "0 0 52 52",
+  "label": "",
+  "source": "house boards A \u00b7 Ch1CameraChallenge"
+ },
+ {
+  "name": "badge",
+  "kind": "icons",
+  "file": "icons/badge.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "shield-check",
+  "kind": "icons",
+  "file": "icons/shield-check.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "shield",
+  "kind": "icons",
+  "file": "icons/shield.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "nodes",
+  "kind": "icons",
+  "file": "icons/nodes.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "pulse",
+  "kind": "icons",
+  "file": "icons/pulse.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ },
+ {
+  "name": "chip",
+  "kind": "icons",
+  "file": "icons/chip.svg",
+  "viewBox": "0 0 40 40",
+  "label": "",
+  "source": "house boards A \u00b7 WsHome"
+ }
+]

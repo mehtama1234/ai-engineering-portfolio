@@ -24,6 +24,12 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Phone fit: a long pill wraps inside the screen instead of pushing the page sideways. */
+@media (max-width: 600px) {
+  .ev-pill { white-space: normal; overflow-wrap: anywhere; }
 }
 
 .ev-pill--rust {

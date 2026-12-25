@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Banner, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { Sparkline } from '@mehtama1234/signal-desk-ui/charts';
+import { Banner, StatStrip, StatusTag } from '@house/design-kit';
+import { Sparkline } from '@house/design-kit/charts';
 import {
   EaxHero,
   EaxPage,
   EaxSection,
   EaxTag,
   EaxTags,
-} from '@mehtama1234/signal-desk-ui/boards/reexports/AtBrief';
+} from '@house/design-kit/boards/reexports/AtBrief';
 import { EaxCard } from '../components/StyledCard';
 import { callApiOrFallback } from '../lib/runtime';
 import type { FlagshipProduct, StudioPackage, StudioViewProps } from '../types/studio';

@@ -1,6 +1,6 @@
-import '@mehtama1234/signal-desk-ui/tokens.css';
-import '@mehtama1234/signal-desk-ui/fonts.css';
-import '@mehtama1234/signal-desk-ui/style.css';
+import '@house/design-kit/tokens.css';
+import '@house/design-kit/fonts.css';
+import '@house/design-kit/style.css';
 import './styles/studio.css';
 
 import { StrictMode } from 'react';

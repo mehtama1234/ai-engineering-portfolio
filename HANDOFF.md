@@ -8,7 +8,7 @@ This document lets any new engineering thread clone this repository and resume i
 - **Primary Repo:** `https://github.com/mehtama1234/ai-engineering-portfolio.git` (branch: `main`)
 - **Live GitHub Pages:** `https://mehtama1234.github.io/ai-engineering-portfolio/`
 - **Signal Desk v0.4.0 Studio (New):** `https://mehtama1234.github.io/ai-engineering-portfolio/studio/`
-- **Upstream Design System:** `https://github.com/mehtama1234/signal-desk-ui` (`@mehtama1234/signal-desk-ui` v0.4.0, pinned to commit `215df7d`)
+- **Upstream Design System:** private house design kit (`@house/design-kit` v0.4.0, pinned to commit `215df7d`)
 
 ---
 
@@ -49,7 +49,7 @@ Run these steps in order to complete final verification and polish of the Signal
    python3 scripts/verify_studio.py
    ```
    Fix any layout overflow, console error, contrast issue, or broken interaction found in `web/src/` and rebuild (`cd web && npm install && npm run build`) if you touch `web/src/`.
-   *(Note: `@mehtama1234/signal-desk-ui` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `SIGNAL_DESK_UI_PATH`, falling back to the repo-relative `web/vendor/signal-desk-ui` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.mjs` first, which clones `https://github.com/mehtama1234/signal-desk-ui.git` @ `215df7d` there when it is missing and runs the kit's `scripts/gen.mjs` to create its gitignored generated files. Set `SIGNAL_DESK_UI_PATH` to use your own checkout instead.)*
+   *(Note: `@house/design-kit` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `DESIGN_KIT_PATH`, falling back to the repo-relative `web/vendor/design-kit` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.mjs` first, which clones the kit from `DESIGN_KIT_REPO` @ `215df7d` there when it is missing and runs the kit's `scripts/gen.mjs` to create its gitignored generated files. Set `DESIGN_KIT_PATH` to use your own checkout instead.)*
 3. **Run the full `./go` verification gate end-to-end** (all stages including `scripts/verify_site.py` and the full `670+` test `pytest -q` suite):
    ```bash
    ./go

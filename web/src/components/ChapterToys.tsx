@@ -1,21 +1,21 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Badge, Banner, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { Badge, Banner, StatusTag } from '@house/design-kit';
 import {
   BarChart,
   LatencyWaterfallBar,
   LineChart,
-} from '@mehtama1234/signal-desk-ui/charts';
+} from '@house/design-kit/charts';
 import type {
   BarDatum,
   LatencyStage,
   LineSeries,
-} from '@mehtama1234/signal-desk-ui/charts';
+} from '@house/design-kit/charts';
 import {
   RangeControl,
   ToyFrame,
-} from '@mehtama1234/signal-desk-ui/boards/reexports/CnUnit';
-import type { ReadoutCard } from '@mehtama1234/signal-desk-ui/boards/reexports/CnUnit';
+} from '@house/design-kit/boards/reexports/CnUnit';
+import type { ReadoutCard } from '@house/design-kit/boards/reexports/CnUnit';
 
 /* ============================================================================
  * Shared Helpers & Styling (Signal Desk CSS custom properties only)

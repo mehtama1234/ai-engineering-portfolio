@@ -7,12 +7,12 @@ import {
   CodeBlock,
   Drawer,
   StatusTag,
-} from '@mehtama1234/signal-desk-ui';
+} from '@house/design-kit';
 import {
   CourseGlyph,
   ReadoutCards,
-} from '@mehtama1234/signal-desk-ui/boards/reexports/CnUnit';
-import type { ReadoutCard } from '@mehtama1234/signal-desk-ui/boards/reexports/CnUnit';
+} from '@house/design-kit/boards/reexports/CnUnit';
+import type { ReadoutCard } from '@house/design-kit/boards/reexports/CnUnit';
 import { ChapterToyEmbed } from '../components/ChapterToys';
 import { callApiOrFallback } from '../lib/runtime';
 import type {

@@ -7,16 +7,16 @@ import {
   StatusTag,
   Table,
   Tabs,
-} from '@mehtama1234/signal-desk-ui';
-import type { TableColumn } from '@mehtama1234/signal-desk-ui';
+} from '@house/design-kit';
+import type { TableColumn } from '@house/design-kit';
 import {
   BarChart,
   ChartSyncProvider,
   LatencyWaterfallBar,
   LineChart,
   ScoreRadar,
-} from '@mehtama1234/signal-desk-ui/charts';
-import type { LatencyStage } from '@mehtama1234/signal-desk-ui/charts';
+} from '@house/design-kit/charts';
+import type { LatencyStage } from '@house/design-kit/charts';
 import { callApiOrFallback } from '../lib/runtime';
 import type { StudioViewProps } from '../types/studio';
 

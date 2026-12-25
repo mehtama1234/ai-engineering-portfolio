@@ -48,8 +48,8 @@ ECOSYSTEM_AREAS: list[dict[str, Any]] = [
         "num": "04",
         "area": "Bounded Agents & Enterprise Orchestration",
         "repos": [
-            ("atlas-mep", "https://github.com/mehtama1234/atlas-mep"),
-            ("agentic-enterprise-platform", "https://github.com/mehtama1234/agentic-enterprise-platform"),
+            ("engineering-agents OS (private)", None),
+            ("enterprise agent platform (private)", None),
         ],
         "metrics": "Default-deny MCP allowlists · HMAC-SHA256 tool tokens · DAG replay",
         "plain": "Explicit tool capability contracts, bounded execution budgets, checkpointed state snapshots, and runaway loop breakers.",
@@ -78,7 +78,7 @@ ECOSYSTEM_AREAS: list[dict[str, Any]] = [
     {
         "num": "08",
         "area": "Real-Time Voice & Multimodal Audio",
-        "repos": [("auralis-voice-os", "https://github.com/mehtama1234/auralis-voice-os")],
+        "repos": [("voice OS (private)", None)],
         "metrics": "Sub-500ms turn-budget modeling · Barge-in & streaming telemetry",
         "plain": "End-to-end voice turn-latency decomposition across VAD, ASR, LLM prefill, and TTS synthesis with explicit jitter budgets.",
     },
@@ -93,8 +93,8 @@ ECOSYSTEM_AREAS: list[dict[str, Any]] = [
         "num": "10",
         "area": "Silicon, Hardware & Scientific / Neuro AI",
         "repos": [
-            ("ai-hardware-analysis", "https://github.com/mehtama1234/ai-hardware-analysis"),
-            ("ai-for-sciences", "https://github.com/mehtama1234/ai-for-sciences"),
+            ("AI hardware study (private)", None),
+            ("science lab OS (private)", None),
             ("neuro-foundation-platform", "https://github.com/mehtama1234/neuro-foundation-platform"),
         ],
         "metrics": "Roofline physics · Scientific discovery loops · Neural foundation benchmarks",
@@ -264,7 +264,8 @@ def build_flagships_html(page_shell: Callable[..., str]) -> str:
     eco_cards = []
     for item in ECOSYSTEM_AREAS:
         links_html = "".join(
-            f'<a class="fl-repo-a" href="{_esc(url)}" target="_blank" rel="noopener noreferrer">{_esc(name)} &#8599;</a>'
+            (f'<a class="fl-repo-a" href="{_esc(url)}" target="_blank" rel="noopener noreferrer">{_esc(name)} &#8599;</a>'
+             if url else f'<span class="fl-repo-a">{_esc(name)}</span>')
             for name, url in item["repos"]
         )
         eco_cards.append(
@@ -586,13 +587,13 @@ def build_deck_html() -> str:
                 <div class="dk-mini dk-mini--rust"><strong>01 · Platform Mesh</strong><span>ai-platform-mesh · 93+ tests · Embedded · 7/7 CI</span></div>
                 <div class="dk-mini"><strong>02 · Eval &amp; Gates</strong><span>meridian + portfolio hub · 540+ tests</span></div>
                 <div class="dk-mini"><strong>03 · Grounded RAG</strong><span>vericite-rag · 22 tests · 97.2% R@5</span></div>
-                <div class="dk-mini"><strong>04 · Bounded Agents</strong><span>atlas-mep + agentic-enterprise-platform</span></div>
+                <div class="dk-mini"><strong>04 · Bounded Agents</strong><span>engineering-agents OS (private) + enterprise agent platform (private)</span></div>
                 <div class="dk-mini"><strong>05 · Inference &amp; SSE</strong><span>inferlens-bench · 20 tests · 0-drop</span></div>
                 <div class="dk-mini"><strong>06 · Post-Training</strong><span>dataforge-align · 21 tests · 100% DPO</span></div>
                 <div class="dk-mini"><strong>07 · AI Security</strong><span>trustplane-firewall · 24 tests · 0% FPR</span></div>
-                <div class="dk-mini"><strong>08 · Real-Time Voice</strong><span>auralis-voice-os · Turn-budget telemetry</span></div>
+                <div class="dk-mini"><strong>08 · Real-Time Voice</strong><span>voice OS (private) · Turn-budget telemetry</span></div>
                 <div class="dk-mini"><strong>09 · Clinical Audit</strong><span>clinical-audit-workbench · 21 tests · Merkle</span></div>
-                <div class="dk-mini"><strong>10 · Silicon &amp; Science</strong><span>ai-hardware-analysis · ai-for-sciences · neuro-foundation-platform</span></div>
+                <div class="dk-mini"><strong>10 · Silicon &amp; Science</strong><span>AI hardware study (private) · science lab OS (private) · neuro-foundation-platform</span></div>
               </div>
             """,
         },
@@ -981,13 +982,13 @@ def build_one_pager_html() -> str:
       <li><strong>01 Platform Mesh:</strong> <code>ai-platform-mesh</code> (Embedded + 93+ tests)</li>
       <li><strong>02 Eval &amp; Gates:</strong> <code>meridian</code> + <code>ai-engineering-portfolio</code></li>
       <li><strong>03 Grounded RAG:</strong> <code>vericite-rag</code> (hybrid RRF + abstention)</li>
-      <li><strong>04 Bounded Agents:</strong> <code>atlas-mep</code> + <code>agentic-enterprise-platform</code></li>
+      <li><strong>04 Bounded Agents:</strong> engineering-agents OS (private) + enterprise agent platform (private)</li>
       <li><strong>05 Inference &amp; Failover:</strong> <code>inferlens-bench</code> (SSE + 503 router)</li>
       <li><strong>06 Post-Training:</strong> <code>dataforge-align</code> (MinHash + DPO)</li>
       <li><strong>07 AI Security:</strong> <code>trustplane-firewall</code> (74 probes, 0% FPR)</li>
-      <li><strong>08 Real-Time Voice:</strong> <code>auralis-voice-os</code> (turn-budget audio)</li>
+      <li><strong>08 Real-Time Voice:</strong> voice OS (private) (turn-budget audio)</li>
       <li><strong>09 Clinical Audit:</strong> <code>clinical-audit-workbench</code> (Part 11 + Merkle)</li>
-      <li><strong>10 Silicon &amp; Science:</strong> <code>ai-hardware-analysis</code> · <code>ai-for-sciences</code> · <code>neuro-foundation-platform</code></li>
+      <li><strong>10 Silicon &amp; Science:</strong> AI hardware study (private) · science lab OS (private) · <code>neuro-foundation-platform</code></li>
     </ul>
 
     <div class="op-boundary">

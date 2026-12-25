@@ -1,4 +1,4 @@
-"""Antigravity run_workflow entrypoint for the 56-project llm-training-inference factory.
+"""Antigravity run_workflow entrypoint for the 56-project training-and-inference factory.
 
 Implements all 6 guardrails:
   1. Bounded concurrency (BATCH_SIZE = 8)

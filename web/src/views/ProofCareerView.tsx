@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Banner, StatStrip, StatusTag, Tabs } from '@mehtama1234/signal-desk-ui';
+import { Banner, StatStrip, StatusTag, Tabs } from '@house/design-kit';
 import {
   EaxHero,
   EaxPage,
   EaxSection,
   EaxTag,
   EaxTags,
-} from '@mehtama1234/signal-desk-ui/boards/reexports/AtBrief';
+} from '@house/design-kit/boards/reexports/AtBrief';
 import { EaxCard } from '../components/StyledCard';
 import { callApiOrFallback } from '../lib/runtime';
 import type { StudioViewProps } from '../types/studio';

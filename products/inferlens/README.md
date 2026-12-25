@@ -26,7 +26,7 @@ Scenario / Override Payload (JSON)
 
 ## Quickstart
 
-Run all commands from the repository root (`/home/antigravity/mehtama1234/ai-engineering-portfolio`):
+Run all commands from the repository root:
 
 ```bash
 # Run default scenario demo (JSON output)

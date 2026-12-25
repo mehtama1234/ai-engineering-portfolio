@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatStrip, StatusTag } from '@house/design-kit';
 import {
   EaxCard,
   EaxCols,
@@ -8,10 +8,10 @@ import {
   EaxSection,
   EaxTag,
   EaxTags,
-} from '@mehtama1234/signal-desk-ui/boards/reexports/AtBrief';
-import type { EaxIconName } from '@mehtama1234/signal-desk-ui/boards/reexports/AtBrief';
-import { AtlasVerdicts } from '@mehtama1234/signal-desk-ui/boards/reexports/AtDecide';
-import type { AtlasVerdictProps } from '@mehtama1234/signal-desk-ui/boards/reexports/AtDecide';
+} from '@house/design-kit/boards/reexports/AtBrief';
+import type { EaxIconName } from '@house/design-kit/boards/reexports/AtBrief';
+import { AtlasVerdicts } from '@house/design-kit/boards/reexports/AtDecide';
+import type { AtlasVerdictProps } from '@house/design-kit/boards/reexports/AtDecide';
 import type { CommandCenterReceipt, StudioRoute, StudioViewProps } from '../types/studio';
 
 const LAYER_ORDER = [

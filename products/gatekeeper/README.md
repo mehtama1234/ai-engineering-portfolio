@@ -40,7 +40,7 @@ Defined in `data/sample_scenarios.json` (deterministic, zero-PII):
 
 ## Quickstart Commands
 
-Run from repository root (`/home/antigravity/mehtama1234/ai-engineering-portfolio`):
+Run from repository root:
 
 ```bash
 # Run default demo scenario (JSON stdout)

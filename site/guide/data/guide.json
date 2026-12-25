@@ -6,7 +6,7 @@
       "file": "HANDOFF.md",
       "id": "studio-kit-dependency",
       "line": 52,
-      "text": "*(Note: `@<owner>/signal-desk-ui` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `SIGNAL_DESK_UI_PATH`, falling back to the repo-relative `web/vendor/signal-desk-ui` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.m",
+      "text": "*(Note: `@<owner>/design-kit` is not listed in `web/package.json`; `web/vite.config.ts` resolves it from `DESIGN_KIT_PATH`, falling back to the repo-relative `web/vendor/design-kit` (gitignored). `npm run build` runs `web/scripts/fetch-design-kit.mjs` first, w",
       "title": "Design kit dependency is described as it is resolved"
     },
     {

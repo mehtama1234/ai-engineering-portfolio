@@ -29,7 +29,7 @@ Unified Decision (pass | warn | block) + Stage Telemetry + JSON Report
 
 ## Quickstart
 
-Run all commands from the repository root (`/home/antigravity/mehtama1234/ai-engineering-portfolio`):
+Run all commands from the repository root:
 
 ```bash
 # 1. Run default deterministic demo scenario (tenant_grounded_pass)

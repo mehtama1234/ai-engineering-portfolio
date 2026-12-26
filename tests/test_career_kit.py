@@ -1,4 +1,4 @@
-"""Verification suite for the 8-track Target-Role Conversion Kit and Career Command Center."""
+"""Verification suite for the 12-track Target-Role Conversion Kit and Career Command Center."""
 
 from __future__ import annotations
 
@@ -11,14 +11,18 @@ INDEX_HTML = CAREER_KIT_DIR / "index.html"
 README_MD = CAREER_KIT_DIR / "README.md"
 
 EXPECTED_PLAYBOOKS = {
+    "JF01": "jf01_frontier_research_pretraining_playbook.md",
     "JF02": "jf02_post_training_rl_evals_playbook.md",
     "JF03": "jf03_applied_ai_grounded_rag_playbook.md",
     "JF04": "jf04_agentic_harness_engineer_playbook.md",
     "JF05": "jf05_ai_platform_inference_playbook.md",
+    "JF06": "jf06_gpu_kernels_compilers_playbook.md",
+    "JF07": "jf07_ai_hardware_silicon_playbook.md",
     "JF08": "jf08_robotics_physical_ai_playbook.md",
     "JF09": "jf09_ai_security_safety_playbook.md",
     "JF10": "jf10_clinical_regulated_ai_playbook.md",
     "JF11": "jf11_forward_deployed_ai_architect_playbook.md",
+    "JF12": "jf12_ai_product_design_governance_playbook.md",
 }
 
 BANNED_CLICHES = [
@@ -48,7 +52,8 @@ LIVE_ATLAS_URLS = [
 ]
 
 
-def test_all_eight_playbooks_exist_and_are_structured() -> None:
+def test_all_twelve_playbooks_exist_and_are_structured() -> None:
+    assert len(EXPECTED_PLAYBOOKS) == 12
     for track_id, filename in EXPECTED_PLAYBOOKS.items():
         path = CAREER_KIT_DIR / filename
         assert path.exists(), f"Missing playbook for {track_id}: {path}"
@@ -61,7 +66,7 @@ def test_all_eight_playbooks_exist_and_are_structured() -> None:
         assert content.count("### Drill ") == 3, f"{filename} must have exactly 3 timed drills"
 
 
-def test_readme_indexes_all_eight_tracks() -> None:
+def test_readme_indexes_all_twelve_tracks() -> None:
     assert README_MD.exists(), "Missing docs/career-kit/README.md"
     readme = README_MD.read_text(encoding="utf-8")
     for track_id, filename in EXPECTED_PLAYBOOKS.items():
@@ -89,14 +94,18 @@ def test_career_kit_html_zero_cdn_and_all_tracks_and_features() -> None:
             f"External CDN/asset pattern '{pattern}' found in {INDEX_HTML}"
         )
 
-    # All 8 track IDs present
+    # All 12 track IDs (JF01-JF12) present
     for track_id in EXPECTED_PLAYBOOKS:
         assert f'"{track_id}"' in html_text, f"Track ID {track_id} missing from {INDEX_HTML}"
 
-    # Interactive studio features present
+    # Interactive studio & 60-Second Role Matcher features present
     assert "Copy Resume Blueprint" in html_text
     assert "localStorage" in html_text
     assert "themeToggle" in html_text
+    assert "roleMatcher" in html_text
+    assert "Which Track Fits Me? (60-Second Role Matcher)" in html_text
+    assert "matcherResults" in html_text
+    assert "data-jump-track" in html_text
 
     # All 3 live GitHub Pages market atlas links present
     for url in LIVE_ATLAS_URLS:

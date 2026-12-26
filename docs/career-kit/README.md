@@ -1,6 +1,8 @@
 # Target-Role Conversion Kit (`docs/career-kit/`)
 
-A practical, evidence-grounded conversion kit built directly from our live **3-Way AI Job Market Intelligence Suite** (Startup ATS + Fortune 1000 Audit + All-Market Open Census). Instead of generic interview advice, each playbook targets one of the four highest-leverage technical AI job families in the 2026 market and maps its exact requirements to our verified flagship repositories.
+A practical, evidence-grounded conversion kit built directly from our live **3-Way AI Job Market Intelligence Suite** (Startup ATS + Fortune 1000 Audit + All-Market Open Census). Instead of generic interview advice, each playbook targets one of the **8 highest-leverage technical AI job families** in the 2026 market and maps its exact requirements to our verified flagship repositories.
+
+> **Interactive Web Studio:** Open [`docs/career-kit/index.html`](index.html) (compiled zero-CDN via `python scripts/build_career_kit_web.py`) for the interactive **Career Command Center** featuring a track switcher across all 8 roles, salary/demand badges, 1-click Resume Blueprint copy, and a `localStorage`-persisted self-scoring interview drill checklist.
 
 ## Empirical Grounding (December 26, 2026)
 
@@ -12,13 +14,17 @@ A practical, evidence-grounded conversion kit built directly from our live **3-W
 
 ---
 
-## The 4 Target-Role Conversion Playbooks
+## The 8 Target-Role Conversion Playbooks
 
 | Playbook | Job Family | Market Signal | Observed USD Base | Primary Flagship Proof |
 |---|---|---|---|---|
-| **[JF05 · AI Platform & Inference](jf05_ai_platform_inference_playbook.md)** | Inference, Serving & AI Platform | **#1 highest-paid in Fortune 1000** (`9.3%` F1000, `5.9%` open market) | `$246,150` F1000 median (`$200k–$300k` senior/staff) | `inferlens-bench`, `ai-platform-mesh`, `dataforge-align` |
-| **[JF09 · AI Security & Safety](jf09_ai_security_safety_playbook.md)** | Security, Safety & Model Risk | **#1 highest-paid in Open Market** (`8.4%` open market) | `$247,500` open-market median (`$180k–$375k` senior-to-VP) | `trustplane-firewall`, `clinical-audit-workbench`, `ai-platform-mesh` |
+| **[JF02 · Post-Training, RL & Evals](jf02_post_training_rl_evals_playbook.md)** | Post-Training, RLHF/DPO & Evaluation Systems | Specialist enterprise & frontier lab track (Varian RL/Sim, Salesforce Agent RL) | `$201,751` F1000 median (`$185k–$295k` senior/staff) | `dataforge-align`, `inferlens-bench` |
+| **[JF03 · Applied AI & Grounded RAG](jf03_applied_ai_grounded_rag_playbook.md)** | Applied AI, Grounded RAG & Retrieval Systems | **#1 volume across all markets** (`66.7%` F1000, `38.9%` open market) | `$209,125` F1000 median · `$195,000` open market | `vericite-rag`, `ai-platform-mesh`, `clinical-audit-workbench` |
 | **[JF04 · Agentic & Harness Engineer](jf04_agentic_harness_engineer_playbook.md)** | Agents & Autonomous Coding | **#2 fastest-growing in Open Market** (`15.1%` open market, `9.3%` F1000) | `$175k–$275k` senior harness tier (`$133,750` blended w/ low-code) | `ai-platform-mesh`, `vericite-rag`, `trustplane-firewall` |
+| **[JF05 · AI Platform & Inference](jf05_ai_platform_inference_playbook.md)** | Inference, Serving & AI Platform | **#1 highest-paid in Fortune 1000** (`9.3%` F1000, `5.9%` open market) | `$246,150` F1000 median (`$200k–$300k` senior/staff) | `inferlens-bench`, `ai-platform-mesh`, `dataforge-align` |
+| **[JF08 · Robotics & Physical AI](jf08_robotics_physical_ai_playbook.md)** | Robotics, Sim-to-Real & Physical AI | High-barrier physical autonomy (`7.3%` open market; Varian, Isar, Agile, Batch) | `$202,323` F1000 median (`$170k–$265k` senior/staff) | MuJoCo/ROS 2 sim-to-real & perception benchmarks, `inferlens-bench` |
+| **[JF09 · AI Security & Safety](jf09_ai_security_safety_playbook.md)** | Security, Safety & Model Risk | **#1 highest-paid in Open Market** (`8.4%` open market) | `$247,500` open-market median (`$180k–$375k` senior-to-VP) | `trustplane-firewall`, `clinical-audit-workbench`, `ai-platform-mesh` |
+| **[JF10 · Clinical & Regulated AI](jf10_clinical_regulated_ai_playbook.md)** | Clinical, Healthcare & Regulated AI | High-compliance healthcare vertical (Varian/Siemens, McKesson, Doctolib) | `$175k–$255k` senior-to-principal base | `clinical-audit-workbench`, `vericite-rag`, `trustplane-firewall` |
 | **[JF11 · Forward-Deployed AI Architect](jf11_forward_deployed_ai_architect_playbook.md)** | Forward-Deployed & AI Solutions / GTM | **#3 family in Open Market** (`14.0%` open market, `3.9%` F1000) | `$204,487` F1000 median · `$161,875` open market (+15–25% OTE) | `ai-platform-mesh`, `vericite-rag`, `clinical-audit-workbench` |
 
 ---
@@ -27,17 +33,21 @@ A practical, evidence-grounded conversion kit built directly from our live **3-W
 
 Use this 30-second filter before customizing a resume or booking a loop:
 
-1. **You enjoy latency math, GPU economics, Kubernetes, and incident response** → Start with **[JF05 · AI Platform & Inference](jf05_ai_platform_inference_playbook.md)**. Lead with `inferlens-bench` (TTFT/ITL + KV-cache planning) and `ai-platform-mesh` (0-drop 503 failover + per-tenant FinOps caps).
-2. **You enjoy adversarial thinking, AppSec/CloudSec, zero-trust proxies, and regulated compliance** → Start with **[JF09 · AI Security & Safety](jf09_ai_security_safety_playbook.md)**. Lead with `trustplane-firewall` (`ASR 100% -> 2.38%`, `FPR 0.00%`) and `clinical-audit-workbench` (HIPAA Safe Harbor + Merkle audit vault).
-3. **You enjoy building bounded tool loops, MCP permissions, eval harnesses, and deterministic replay** → Start with **[JF04 · Agentic & Harness Engineer](jf04_agentic_harness_engineer_playbook.md)**. Lead with `ai-platform-mesh` (policy versioning + `replay_runs` trace diff) and `vericite-rag` (`Recall@5=0.9722`, calibrated abstention).
-4. **You thrive in executive discovery, rapid 30-day customer proofs, and wiring AI into messy CRM/ERP/VPC stacks** → Start with **[JF11 · Forward-Deployed AI Architect](jf11_forward_deployed_ai_architect_playbook.md)**. Lead with `ai-platform-mesh` Embedded Mode (`POST /v1/mesh/ingest` + downloadable SHA-256 Proof Receipts + zero-leak BYOK).
+1. **You want the widest funnel across Fortune 1000 & startups (hybrid RAG, retrieval, grounding)** → Start with **[JF03 · Applied AI & Grounded RAG](jf03_applied_ai_grounded_rag_playbook.md)**. Lead with `vericite-rag` (`Recall@5=0.9722`, `MRR=1.0000`, calibrated abstention) and `ai-platform-mesh`.
+2. **You enjoy latency math, GPU economics, Kubernetes, and incident response** → Start with **[JF05 · AI Platform & Inference](jf05_ai_platform_inference_playbook.md)**. Lead with `inferlens-bench` (TTFT/ITL + KV-cache planning) and `ai-platform-mesh` (0-drop 503 failover + per-tenant FinOps caps).
+3. **You enjoy adversarial thinking, AppSec/CloudSec, zero-trust proxies, and regulated compliance** → Start with **[JF09 · AI Security & Safety](jf09_ai_security_safety_playbook.md)**. Lead with `trustplane-firewall` (`ASR 100% -> 2.38%`, `FPR 0.00%`) and `clinical-audit-workbench` (HIPAA Safe Harbor + Merkle audit vault).
+4. **You enjoy building bounded tool loops, MCP permissions, eval harnesses, and deterministic replay** → Start with **[JF04 · Agentic & Harness Engineer](jf04_agentic_harness_engineer_playbook.md)**. Lead with `ai-platform-mesh` (policy versioning + `replay_runs` trace diff) and `vericite-rag`.
+5. **You enjoy DPO/RLVR post-training, data curation, leakage quarantine, and verifier design** → Start with **[JF02 · Post-Training, RL & Evals](jf02_post_training_rl_evals_playbook.md)**. Lead with `dataforge-align` (`81.25% -> 100.0%` DPO sweep, 8/13-gram quarantine) and `inferlens-bench`.
+6. **You enjoy MuJoCo physics, ROS 2 control loops, 3D perception, and sim-to-real verification** → Start with **[JF08 · Robotics & Physical AI](jf08_robotics_physical_ai_playbook.md)**. Lead with MuJoCo/ROS 2 perturbation gauntlets, ChArUco/PnP calibration, and edge latency budgeting.
+7. **You target healthcare, medtech, or regulated enterprise workflows (HIPAA, FDA 21 CFR Part 11, EU AI Act)** → Start with **[JF10 · Clinical & Regulated AI](jf10_clinical_regulated_ai_playbook.md)**. Lead with `clinical-audit-workbench`, `vericite-rag`, and `trustplane-firewall`.
+8. **You thrive in executive discovery, rapid 30-day customer proofs, and wiring AI into messy CRM/ERP/VPC stacks** → Start with **[JF11 · Forward-Deployed AI Architect](jf11_forward_deployed_ai_architect_playbook.md)**. Lead with `ai-platform-mesh` Embedded Mode (`POST /v1/mesh/ingest` + downloadable SHA-256 Proof Receipts + zero-leak BYOK).
 
 ---
 
 ## 7-Day Conversion Sprint Protocol
 
-- **Day 1 — Resume & Signal Alignment:** Pick one playbook, rebuild your 1-page resume using its exact section order and bullet blueprints, and verify every linked repo has a green CI badge and reproducible 1-command local demo.
+- **Day 1 — Resume & Signal Alignment:** Pick one playbook (or open [`docs/career-kit/index.html`](index.html) and copy its Resume Blueprint), rebuild your 1-page resume using its exact section order and bullet blueprints, and verify every linked repo has a green CI badge and reproducible 1-command local demo.
 - **Day 2 — Live Demo Dry Run:** Boot `ai-platform-mesh` in Embedded Mode (`PLATFORM_MESH_MODE=embedded`) or your target standalone repo (`inferlens-bench`, `trustplane-firewall`, `vericite-rag`, `clinical-audit-workbench`, `dataforge-align`) and rehearse a 90-second screen-share walkthrough showing real telemetry, not slides.
-- **Days 3–5 — War-Room & System-Design Drills:** Run all three timed 45-minute drills in your target playbook out loud (whiteboard + back-of-the-envelope numbers). Grade yourself strictly against the rubric; rewrite any weak answer until it hits every Strong-Hire signal.
+- **Days 3–5 — War-Room & System-Design Drills:** Run all three timed 45-minute drills in your target playbook out loud (whiteboard + back-of-the-envelope numbers). Grade yourself strictly against the rubric in the interactive Command Center; rewrite any weak answer until it hits every Strong-Hire signal.
 - **Day 6 — Red-Flag Audit:** Walk through the playbook's failure-modes checklist against your resume bullets and verbal stories. Cut buzzwords, add concrete p95/cost/error numbers, and prepare crisp tradeoff explanations.
-- **Day 7 — Targeted Outreach:** Send a 4-sentence note to hiring managers referencing their exact live role problem (e.g., KV-cache saturation, agent tool-permission leaks, or 30-day enterprise VPC deployment) with a direct link to one live proof artifact.
+- **Day 7 — Targeted Outreach:** Send a 4-sentence note to hiring managers referencing their exact live role problem (e.g., KV-cache saturation, agent tool-permission leaks, PHI audit trails, or 30-day enterprise VPC deployment) with a direct link to one live proof artifact.

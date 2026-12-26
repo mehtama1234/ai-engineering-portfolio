@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Command Center — 8-Track AI Role Conversion Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #111827;
+      --bg-card: #151e2e;
+      --bg-subtle: #1c2638;
+      --border: #263348;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f7;
+      --border: #d5dfec;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.10);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.1em 0.38em;
+      border-radius: 5px;
+    }
+
+    /* Top Signal Desk Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-soft);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand .sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .atlas-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .atlas-link:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131f;
+    }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.76rem; }
+
+    /* Layout Shell */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar Track Selector */
+    .sidebar {
+      position: sticky;
+      top: 4.7rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .track-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .track-btn:hover { border-color: var(--accent); }
+    .track-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .track-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .track-id {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+
+    .track-readiness {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .track-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.18rem;
+    }
+
+    .track-meta-line {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      min-width: 0;
+    }
+
+    .hero-card, .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .hero-title {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-mandate {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 82ch;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.95rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .badge-salary {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .badge-demand {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .badge-repo {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Comp Comparison Strip */
+    .comp-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .comp-cell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .comp-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-value {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    /* Section Tabs */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .subtab {
+      padding: 0.45rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .prose h4 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.96rem;
+      color: var(--accent);
+    }
+
+    .prose ul, .prose ol {
+      margin: 0.4rem 0 0.85rem;
+      padding-left: 1.3rem;
+    }
+
+    .prose li { margin-bottom: 0.38rem; font-size: 0.92rem; }
+    .prose li.sub-item { margin-left: 1.1rem; list-style-type: circle; }
+    .prose p { margin: 0.45rem 0; font-size: 0.92rem; }
+
+    /* Drills */
+    .drill-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .drill-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .drill-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .drill-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .score-low { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+    .score-mid { color: var(--amber); border-color: var(--amber); background: var(--amber-soft); }
+    .score-high { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+
+    .drill-prompt {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .checklist-group-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0.7rem 0 0.4rem;
+      font-weight: 700;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .check-item:hover { background: var(--bg-card); }
+    .check-item input {
+      margin-top: 0.28rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table th {
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* Market Comp Matrix */
+    .bar-bg {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 90px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .comp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Career Command Center · 8-Track AI Conversion Studio</h1>
+        <div class="sub">Zero-CDN Signal Desk · Grounded in Dec 26, 2026 3-Corpus Live Audit</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="atlas-link" href="https://mehtama1234.github.io/ai-market-intelligence-atlas/" target="_blank" rel="noopener noreferrer">Startup ATS Atlas ↗</a>
+      <a class="atlas-link" href="https://mehtama1234.github.io/fortune-1000-ai-jobs/" target="_blank" rel="noopener noreferrer">Fortune 1000 AI Jobs ↗</a>
+      <a class="atlas-link" href="https://mehtama1234.github.io/all-market-ai-jobs/" target="_blank" rel="noopener noreferrer">All-Market AI Jobs ↗</a>
+      <button id="themeToggle" class="btn" type="button" aria-label="Toggle light and dark theme">Light Mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="AI Job Family Tracks">
+      <div class="sidebar-header">
+        <h2>8 Target Tracks</h2>
+        <span id="overallReadiness" class="track-readiness">0% ready</span>
+      </div>
+      <div id="trackList" class="track-list"></div>
+    </aside>
+
+    <main class="main">
+      <section class="hero-card" id="heroCard"></section>
+
+      <nav class="subtabs" aria-label="Playbook Sections">
+        <button class="subtab active" data-tab="all" type="button">Full Playbook</button>
+        <button class="subtab" data-tab="market" type="button">1. Market & Comp</button>
+        <button class="subtab" data-tab="resume" type="button">2. Resume Blueprint</button>
+        <button class="subtab" data-tab="drills" type="button">3. War-Room Drills</button>
+        <button class="subtab" data-tab="redflags" type="button">4. Red Flags</button>
+        <button class="subtab" data-tab="compare" type="button">All 8 Tracks Matrix</button>
+      </nav>
+
+      <div id="contentArea"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="tracks-data" type="application/json">[{"id": "JF02", "file": "jf02_post_training_rl_evals_playbook.md", "short_title": "Post-Training, RL & Evals", "full_title": "JF02 Conversion Playbook: Post-Training, RL & Evals Engineer", "mandate": "Turn raw interaction logs and domain verifiers into measurable model capability gains—curating leak-free preference/SFT datasets, running DPO/GRPO/RLVR post-training sweeps, diagnosing reward hacking, and gating checkpoint promotion with contamination-audited eval suites.", "mandate_html": "Turn raw interaction logs and domain verifiers into measurable model capability gains—curating leak-free preference/SFT datasets, running DPO/GRPO/RLVR post-training sweeps, diagnosing reward hacking, and gating checkpoint promotion with contamination-audited eval suites.", "salary_badge": "$201,751 F1000 med", "salary_range": "$185k–$295k", "salary_k": 202, "demand_badge": "Specialist Lab & Enterprise", "share_label": "Varian · Salesforce RL", "repos": ["dataforge-align", "inferlens-bench"], "accent": "#a78bfa", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>fortune-1000-ai-jobs<\/code>, <code>all-market-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> Concentrated, high-leverage specialist track across frontier labs, enterprise AI clouds, and simulation-driven industrial/medical leaders (Varian RL/Simulation, Salesforce Agent Optimization &amp; RL).<\/li>\n<li><strong>Observed USD Base:<\/strong> <strong><code>$201,751<\/code> Fortune 1000 median USD base midpoint<\/strong> (<code>$185k–$295k<\/code> typical senior/staff base range at enterprise labs and frontier startups, excluding equity/bonus).<\/li>\n<li><strong>Why Enterprises Pay a Premium:<\/strong> Prompt engineering hits a ceiling fast on specialized tool use, structured outputs, clinical/financial reasoning, and low-latency distilled models. Organizations need engineers who can close the <strong>data → RL/DPO training → contamination-free eval → serving promotion<\/strong> loop without overfitting or introducing silent regressions.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Varian / Siemens Healthineers<\/strong> — <em>Senior/Staff RL &amp; Simulation AI Engineer<\/em> (<code>$185,000–$245,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Salesforce<\/strong> — <em>SMTS / Principal, Agent Optimization &amp; RL<\/em> (<code>$195,000–$285,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Scale AI / Snorkel / Mercor<\/strong> — <em>Post-Training &amp; RLHF Evaluation Engineer<\/em> (<code>$190,000–$275,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Cohere / Mistral / Databricks<\/strong> — <em>Applied Post-Training &amp; Alignment Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Adobe<\/strong> · <strong>Capital One<\/strong> · <strong>ServiceNow<\/strong> (Domain-Adapted Model &amp; Eval Teams)<\/li>\n<li><strong>Core Stack Required:<\/strong> PyTorch, Hugging Face TRL, PEFT/LoRA/QLoRA, DPO/IPO/KTO/GRPO/RLVR, MinHash/LSH deduplication, n-gram benchmark contamination quarantine, synthetic trajectory generation, verifier-based rewards, vLLM/SGLang rollout engines, Weights &amp; Biases/MLflow, and statistical significance testing (<code>bootstrap CI<\/code>, <code>McNemar<\/code>).<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior Post-Training, RL &amp; Evals Engineer<\/code>), GitHub, Live Post-Training &amp; Eval Lab URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/posttrain.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Lead with data hygiene (MinHash/LSH dedup, n-gram leakage quarantine), verifiable preference/RL tuning (DPO beta sweeps, reward-hacking mitigation), and serving-ready checkpoint promotion.<\/li>\n<li><strong>Post-Training &amp; Evaluation Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Alignment &amp; RL:<\/em> PyTorch, TRL, PEFT/LoRA, DPO/ORPO/GRPO/RLVR, KL-divergence regularization, verifiable reward harnesses, synthetic rejection sampling.<\/li>\n<li class=\"sub-item\"><em>Data Hygiene &amp; Contamination:<\/em> Exact + MinHash/LSH deduplication, 8/13-gram benchmark leakage quarantine, preference-pair quality filtering, judge-bias calibration.<\/li>\n<li class=\"sub-item\"><em>Serving &amp; Evaluation:<\/em> vLLM/SGLang rollout profiling, <code>pass@k<\/code>/<code>pass^k<\/code> trajectory benchmarks, paired bootstrap significance tests, CI checkpoint release gates.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Alignment &amp; Eval Systems (60% of page):<\/strong> Lead with <code>dataforge-align<\/code> and <code>inferlens-bench<\/code>, backed by <code>ai-platform-mesh<\/code> (<code>replay_runs<\/code> shadow evaluation) and <code>vericite-rag<\/code> (groundedness verifier).<\/li>\n<li><strong>Education &amp; Verification Artifacts (10% of page):<\/strong> Degree + link to 31-receipt Command Center, Post-Training Lab, and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>dataforge-align<\/code> (Primary Proof — Data Hygiene, Leakage Quarantine &amp; DPO Sweeps):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>dataforge-align<\/code> (<code>21<\/code> automated tests), an end-to-end post-training curation and alignment pipeline implementing exact + MinHash/LSH near-deduplication, 8/13-gram benchmark contamination quarantine, and reproducible DPO beta sweeps lifting holdout win-rate from <code>81.25%<\/code> to <code>100.0%<\/code> alongside TRL/PEFT GPU training manifests.&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Directly addresses the #1 failure mode in enterprise post-training—inflated eval scores caused by train/test leakage and duplicate preference pairs.<\/li>\n<li><strong><code>inferlens-bench<\/code> (Primary Proof — Rollout Throughput &amp; Quantized Checkpoint Parity):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered <code>inferlens-bench<\/code> (<code>20<\/code> tests), an async SSE TTFT/ITL profiler and KV-cache roofline planner used to benchmark post-trained LoRA/FP8/INT8 checkpoints before promotion, catching decode latency regressions and KV-cache bloat under high-concurrency RL rollout workloads.&quot;<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Secondary Proof — Online Shadow Replay &amp; Release Gating):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Wired candidate model checkpoints into <code>ai-platform-mesh<\/code> (<code>93+<\/code> tests, <code>PASS_RELEASE 24/24<\/code>) using <code>replay_runs<\/code> historical traffic diffing and <code>policy_versions<\/code> 1-click rollback so post-trained models prove zero safety or latency regressions before serving live traffic.&quot;<\/li>\n<li><strong><code>vericite-rag<\/code> (Secondary Proof — Verifiable Groundedness Reward Signal):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Used <code>vericite-rag<\/code> span-level citation verification (<code>Recall@5=0.9722<\/code>, <code>MRR=1.0000<\/code>, <code>22<\/code> tests) as a deterministic outcome verifier to score groundedness without relying solely on noisy LLM-as-a-judge rewards.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF02 Conversion Playbook: Post-Training, RL & Evals Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior Post-Training, RL & Evals Engineer`), GitHub, Live Post-Training & Eval Lab URL (`https://mehtama1234.github.io/ai-engineering-portfolio/posttrain.html`), Email.\n2. **Summary (2 lines max):** Lead with data hygiene (MinHash/LSH dedup, n-gram leakage quarantine), verifiable preference/RL tuning (DPO beta sweeps, reward-hacking mitigation), and serving-ready checkpoint promotion.\n3. **Post-Training & Evaluation Stack (3 compact lines):**\n   - *Alignment & RL:* PyTorch, TRL, PEFT/LoRA, DPO/ORPO/GRPO/RLVR, KL-divergence regularization, verifiable reward harnesses, synthetic rejection sampling.\n   - *Data Hygiene & Contamination:* Exact + MinHash/LSH deduplication, 8/13-gram benchmark leakage quarantine, preference-pair quality filtering, judge-bias calibration.\n   - *Serving & Evaluation:* vLLM/SGLang rollout profiling, `pass@k`/`pass^k` trajectory benchmarks, paired bootstrap significance tests, CI checkpoint release gates.\n4. **Selected Alignment & Eval Systems (60% of page):** Lead with `dataforge-align` and `inferlens-bench`, backed by `ai-platform-mesh` (`replay_runs` shadow evaluation) and `vericite-rag` (groundedness verifier).\n5. **Education & Verification Artifacts (10% of page):** Degree + link to 31-receipt Command Center, Post-Training Lab, and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`dataforge-align` (Primary Proof — Data Hygiene, Leakage Quarantine & DPO Sweeps):**\n  - *Blueprint:* \"Built `dataforge-align` (`21` automated tests), an end-to-end post-training curation and alignment pipeline implementing exact + MinHash/LSH near-deduplication, 8/13-gram benchmark contamination quarantine, and reproducible DPO beta sweeps lifting holdout win-rate from `81.25%` to `100.0%` alongside TRL/PEFT GPU training manifests.\"\n  - *Why it converts:* Directly addresses the #1 failure mode in enterprise post-training—inflated eval scores caused by train/test leakage and duplicate preference pairs.\n- **`inferlens-bench` (Primary Proof — Rollout Throughput & Quantized Checkpoint Parity):**\n  - *Blueprint:* \"Engineered `inferlens-bench` (`20` tests), an async SSE TTFT/ITL profiler and KV-cache roofline planner used to benchmark post-trained LoRA/FP8/INT8 checkpoints before promotion, catching decode latency regressions and KV-cache bloat under high-concurrency RL rollout workloads.\"\n- **`ai-platform-mesh` (Secondary Proof — Online Shadow Replay & Release Gating):**\n  - *Blueprint:* \"Wired candidate model checkpoints into `ai-platform-mesh` (`93+` tests, `PASS_RELEASE 24/24`) using `replay_runs` historical traffic diffing and `policy_versions` 1-click rollback so post-trained models prove zero safety or latency regressions before serving live traffic.\"\n- **`vericite-rag` (Secondary Proof — Verifiable Groundedness Reward Signal):**\n  - *Blueprint:* \"Used `vericite-rag` span-level citation verification (`Recall@5=0.9722`, `MRR=1.0000`, `22` tests) as a deterministic outcome verifier to score groundedness without relying solely on noisy LLM-as-a-judge rewards.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing an End-to-End Post-Training Pipeline for a Distilled 8B Enterprise Tool-Calling Model (45 min)", "prompt_html": "&quot;Your company spends $4M/year calling frontier APIs for structured CRM/SQL agent trajectories. Design a post-training pipeline to distill and RL-optimize an open-weight 8B model that matches 98% of frontier tool-calling accuracy at 1/6th the inference cost, with zero benchmark contamination.&quot;", "rubric": [{"id": "JF02_d1_r1", "weight": 30, "html": "<em>Data Curation &amp; Hygiene (30%):<\/em> Filters production/synthetic traces by <strong>verifiable execution outcomes<\/strong> (SQL executes + matches expected schema/row assertions, JSON validates against strict tool schema), runs exact + MinHash/LSH dedup, and enforces 8/13-gram quarantine against all holdout eval tasks (<code>dataforge-align<\/code> pattern)."}, {"id": "JF02_d1_r2", "weight": 25, "html": "<em>Training Recipe (25%):<\/em> Sequences SFT warm-start (teaching format + multi-step tool grammar) followed by DPO or GRPO/RLVR using execution-verified rewards (chosen = passing trajectory with minimal steps; rejected = schema error, loop, or wrong tool); explicitly tunes KL/beta penalty to prevent policy collapse."}, {"id": "JF02_d1_r3", "weight": 25, "html": "<em>Evaluation &amp; Statistical Rigor (25%):<\/em> Separates in-distribution holdout, out-of-distribution unseen tool schemas, and safety/refusal regressions; reports <code>pass@1<\/code>, <code>pass^3<\/code>, and paired bootstrap confidence intervals rather than single-run averages."}, {"id": "JF02_d1_r4", "weight": 20, "html": "<em>Serving &amp; Quantization Parity (20%):<\/em> Benchmarks the resulting checkpoint under FP8/AWQ in vLLM (<code>inferlens-bench<\/code>) and explicitly re-tests JSON schema validity post-quantization before canary rollout."}], "signals": [{"id": "JF02_d1_s1", "html": "Emphasizes <strong>data quality and verifiable rewards over exotic loss functions<\/strong>—fixing 10% noisy/contradictory labels yields larger gains than switching optimizers."}, {"id": "JF02_d1_s2", "html": "Warns about <strong>capability regression (&quot;alignment tax&quot;)<\/strong> and includes general instruction-following + refusal retention checks in the promotion gate."}]}, {"index": 2, "title": "Drill 2: War-Room — DPO Checkpoint Won 92% on Judge Eval, Yet Production Task Success Dropped 11% (45 min)", "prompt_html": "&quot;Your latest DPO checkpoint jumped from 76% to 92% win-rate on your automated GPT-4o judge benchmark and passed smoke tests. Within 48 hours of canary rollout, real user task completion dropped 11% and average response length doubled. Diagnose what happened and fix the pipeline.&quot;", "rubric": [{"id": "JF02_d2_r1", "weight": 30, "html": "<em>Reward-Hacking Diagnosis (30%):<\/em> Immediately suspects <strong>verbosity bias / sycophancy / formatting exploitation<\/strong> in the LLM judge—the policy learned to write longer, bulleted, confident-sounding answers that fool the pairwise judge while skipping or botching actual tool execution."}, {"id": "JF02_d2_r2", "weight": 25, "html": "<em>Contamination &amp; Distribution Audit (25%):<\/em> Checks for n-gram overlap between training pairs and the judge eval set, and compares production prompt length/topic distribution against training data."}, {"id": "JF02_d2_r3", "weight": 25, "html": "<em>Judge &amp; Reward Redesign (25%):<\/em> Replaces pure LLM-as-a-judge with <strong>length-controlled pairwise evaluation<\/strong>, position-swap debiasing (A/B + B/A), and <strong>deterministic outcome verifiers<\/strong> (unit tests, schema validators, citation span checks) wherever ground truth exists."}, {"id": "JF02_d2_r4", "weight": 20, "html": "<em>Hyperparameter &amp; Rollback Fix (20%):<\/em> Rolls back via <code>policy_versions<\/code>, checks KL divergence from the SFT reference (<code>beta<\/code> too low allows runaway length/style drift), and adds a length-ratio + execution-success guardrail to CI."}], "signals": [{"id": "JF02_d2_s1", "html": "Immediately inspects <strong>average token length, KL divergence, and judge position-swap agreement rate<\/strong> as the first three diagnostics."}, {"id": "JF02_d2_s2", "html": "Explains <strong>Goodhart&#x27;s Law in RLHF/DPO<\/strong>: once a proxy reward model becomes the optimization target, any systematic judge bias (length, markdown polish, tone) gets amplified exponentially."}]}, {"index": 3, "title": "Drill 3: Scaling RLVR / GRPO Rollouts Without Starving the GPU Cluster (45 min)", "prompt_html": "&quot;You are running online GRPO on a 32B reasoning model across 64xH100 GPUs with 8 rollouts per prompt and a 16k max generation length. Rollout generation is consuming 78% of wall-clock step time, and 4% of long &#x27;thinking&#x27; trajectories stall the entire synchronous batch. Optimize the training/rollout architecture.&quot;", "rubric": [{"id": "JF02_d3_r1", "weight": 25, "html": "<em>Bottleneck Profiling (25%):<\/em> Recognizes the <strong>straggler problem<\/strong> in synchronous on-policy RL—one 16k-token generation holds 63 other GPUs idle waiting for the gradient step."}, {"id": "JF02_d3_r2", "weight": 30, "html": "<em>Rollout Acceleration (30%):<\/em> Separates inference rollout workers (vLLM/SGLang with prefix caching across the 8 group rollouts sharing the same prompt, FP8 KV-cache, and continuous batching) from training workers, with fast weight sync (NCCL broadcast / ZeRO-to-vLLM)."}, {"id": "JF02_d3_r3", "weight": 25, "html": "<em>Algorithmic &amp; Systems Mitigations (25%):<\/em> Proposes dynamic length caps / curriculum max-tokens, asynchronous or bounded-staleness off-policy buffers (with importance-sampling clipping), and early termination on invalid/looping generations."}, {"id": "JF02_d3_r4", "weight": 20, "html": "<em>Stability Verification (20%):<\/em> Monitors KL drift, entropy collapse (all 8 rollouts becoming identical -&gt; zero advantage variance), and FP8-rollout vs. BF16-trainer numeric mismatch."}], "signals": [{"id": "JF02_d3_s1", "html": "Calls out <strong>prefix-cache sharing across the <code>G<\/code> group rollouts<\/strong> of the same prompt (paying prefill once instead of <code>G<\/code> times) and <strong>entropy collapse monitoring<\/strong> as first-class RL telemetry."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Train/eval contamination blindness<\/strong><\/td>\n<td>Candidate celebrates a +15% benchmark jump without checking n-gram or near-duplicate overlap.<\/td>\n<td>Run exact + MinHash/LSH dedup and 8/13-gram leakage quarantine automatically before every training run (<code>dataforge-align<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Unchecked LLM-as-a-judge bias<\/strong><\/td>\n<td>Candidate uses a single uncalibrated LLM judge with no position-swapping, length control, or human calibration.<\/td>\n<td>Pair deterministic verifiers (tests, schemas, citation spans) with position-swapped, length-controlled judges calibrated against human labels.<\/td>\n<\/tr>\n<tr>\n<td><strong>Tuning <code>beta<\/code> / KL blindly<\/strong><\/td>\n<td>Candidate cannot explain what happens when DPO <code>beta<\/code> is too small (reward hacking, verbosity, gibberish) vs. too large (no learning).<\/td>\n<td>Show concrete DPO beta sweep curves (<code>dataforge-align<\/code>: <code>81.25% -&gt; 100.0%<\/code> holdout win-rate) alongside KL-divergence and length diagnostics.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring inference/quantization parity<\/strong><\/td>\n<td>Candidate ships a BF16 checkpoint that breaks tool-calling accuracy once quantized to FP8/INT4 in production.<\/td>\n<td>Gate every checkpoint through <code>inferlens-bench<\/code> under the exact production quantization and serving engine config.<\/td>\n<\/tr>\n<tr>\n<td><strong>Fine-tuning when RAG or prompting would win<\/strong><\/td>\n<td>Candidate immediately pitches RLHF for a fast-changing knowledge base problem.<\/td>\n<td>State clearly: use RAG (<code>vericite-rag<\/code>) for dynamic facts; use SFT/DPO/RL (<code>dataforge-align<\/code>) for behavior, reasoning style, tool reliability, and latency/cost distillation.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF03", "file": "jf03_applied_ai_grounded_rag_playbook.md", "short_title": "Applied AI & Grounded RAG", "full_title": "JF03 Conversion Playbook: Applied AI & Grounded RAG Engineer", "mandate": "Ship production LLM features anchored in verifiable enterprise data—hybrid retrieval (BM25 + dense + reranking), document ingestion pipelines, span-level citation verification, calibrated abstention, and automated groundedness evals—so enterprise answers stay accurate, fast, and auditable at scale.", "mandate_html": "Ship production LLM features anchored in verifiable enterprise data—hybrid retrieval (BM25 + dense + reranking), document ingestion pipelines, span-level citation verification, calibrated abstention, and automated groundedness evals—so enterprise answers stay accurate, fast, and auditable at scale.", "salary_badge": "$209,125 F1000 / $195k Open", "salary_range": "$165k–$260k", "salary_k": 209, "demand_badge": "#1 Volume (66.7% F1000 · 38.9% Open)", "share_label": "66.7% F1000 · 38.9% Open", "repos": ["vericite-rag", "ai-platform-mesh", "clinical-audit-workbench"], "accent": "#38bdf8", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>fortune-1000-ai-jobs<\/code>, <code>all-market-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <strong><code>66.7%<\/code> of Fortune 1000 AI roles and <code>38.9%<\/code> of All-Market open AI roles (#1 highest-volume AI job family across every market corpus!).<\/strong><\/li>\n<li><strong>Observed USD Base:<\/strong> <strong><code>$209,125<\/code> Fortune 1000 median USD base midpoint<\/strong> and <strong><code>$195,000<\/code> Open Market median USD base midpoint<\/strong> (<code>$165k–$260k<\/code> typical senior/staff range, excluding equity/bonus).<\/li>\n<li><strong>Why Enterprises Hire at Peak Volume Here:<\/strong> Every enterprise has thousands of internal PDFs, SOPs, SQL tables, and knowledge bases that standard base models cannot see. Hiring managers are tired of naive &quot;chunk + cosine similarity&quot; demos that hallucinate citations; they pay top-of-band for engineers who treat retrieval, abstention, and evals as deterministic software systems.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Capital One<\/strong> — <em>Principal / Lead Applied AI Engineer<\/em> (<code>$195,000–$250,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Salesforce<\/strong> — <em>SMTS, Applied AI &amp; Enterprise Search<\/em> (<code>$178,000–$265,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Intuit<\/strong> — <em>Staff Applied AI Engineer (RAG &amp; Knowledge)<\/em> (<code>$198,000–$268,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>JPMorgan Chase<\/strong> — <em>VP, Applied AI &amp; Document Intelligence<\/em><\/li>\n<li class=\"sub-item\"><strong>Atlassian<\/strong> — <em>Sr. Applied AI Engineer, Search &amp; Grounding<\/em><\/li>\n<li class=\"sub-item\"><strong>McKesson<\/strong> · <strong>Honeywell<\/strong> · <strong>ServiceNow<\/strong> · <strong>Bloomberg<\/strong><\/li>\n<li><strong>Core Stack Required:<\/strong> Python, FastAPI, PostgreSQL/pgvector, SQLite FTS5, OpenSearch/Elasticsearch, BM25 + dense embeddings + Reciprocal Rank Fusion (RRF), cross-encoder rerankers, layout-aware PDF/table parsing, span-level citation verification, calibrated abstention, OpenTelemetry, and CI groundedness regression suites.<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior / Staff Applied AI &amp; Grounded RAG Engineer<\/code>), GitHub, Live RAG &amp; Retrieval Lab URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/rag.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Anchor on measurable retrieval quality (<code>Recall@5<\/code>, <code>MRR<\/code>), span-level citation verification, calibrated abstention, and sub-50 ms control-plane overhead across production document pipelines.<\/li>\n<li><strong>Applied AI &amp; Retrieval Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Retrieval &amp; Indexing:<\/em> Hybrid BM25 (FTS5/OpenSearch) + dense vector search (pgvector/FAISS/SVD), Reciprocal Rank Fusion (RRF), cross-encoder reranking, layout-aware chunking, metadata/ACL filtering.<\/li>\n<li class=\"sub-item\"><em>Grounding &amp; Evals:<\/em> Span-level citation verification, calibrated abstention thresholds, faithfulness/groundedness CI gates, golden Q&amp;A datasets, deterministic trace replay diffs.<\/li>\n<li class=\"sub-item\"><em>Backend &amp; Ops:<\/em> Python, FastAPI, SQLite/PostgreSQL, Docker, async SSE streaming, per-tenant token FinOps, zero-leak BYOK routing, GitHub Actions CI.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Production Systems / Experience (60% of page):<\/strong> Lead with <code>vericite-rag<\/code> and <code>ai-platform-mesh<\/code>, backed by <code>clinical-audit-workbench<\/code> for regulated high-stakes abstention and <code>trustplane-firewall<\/code> for indirect-injection defense on retrieved chunks.<\/li>\n<li><strong>Education &amp; Verification Artifacts (10% of page):<\/strong> Degree + link to 31-receipt Command Center and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>vericite-rag<\/code> (Primary Proof — Hybrid Retrieval, Citation Verification &amp; Abstention):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>vericite-rag<\/code>, a grounded RAG service combining SQLite FTS5 BM25 lexical search with SVD dense embeddings via Reciprocal Rank Fusion (RRF), span-level citation verification, and calibrated abstention; achieved <code>Recall@5=0.9722<\/code> and <code>MRR=1.0000<\/code> across <code>22<\/code> automated test suites.&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Directly separates you from naive vector-only wrappers by proving lexical+dense fusion, exact span verification, and explicit abstention when evidence is missing.<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Primary Proof — Production Ingestion, Replay &amp; CI Groundedness Gate):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered <code>ai-platform-mesh<\/code> (<code>93+<\/code> tests, 7/7 Green CI), a 6-service AI control plane with live <code>POST /v1/mesh/ingest<\/code> document ingestion, <code>policy_versions<\/code> 1-click rollback, <code>replay_runs<\/code> trace diffing, and a 24-probe groundedness + safety CI gate (<code>PASS_RELEASE 24/24<\/code>, <code>p95 ~41 ms<\/code> gateway overhead, <code>0<\/code> dropped requests under HTTP <code>503<\/code> failover).&quot;<\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Implemented per-tenant token FinOps caps, CSV/JSON usage ledgers, and downloadable SHA-256 Proof Receipts (JSON/HTML) linking every generated claim back to exact ingested chunk hashes.&quot;<\/li>\n<li><strong><code>clinical-audit-workbench<\/code> (Secondary Proof — High-Stakes Regulated Grounding):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>clinical-audit-workbench<\/code> (<code>21<\/code> tests) pairing HIPAA Safe Harbor PHI de-identification with risk-stratified clinical abstention, a durable SQLite human-in-the-loop sign-off queue, and SHA-256 Merkle audit trails for high-liability document workflows.&quot;<\/li>\n<li><strong><code>trustplane-firewall<\/code> (Secondary Proof — Poisoned-Chunk Defense):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Integrated <code>trustplane-firewall<\/code> (<code>24<\/code> tests, <code>ASR 100% -&gt; 2.38%<\/code>, <code>FPR 0.00%<\/code>) to screen retrieved RAG chunks for obfuscated indirect prompt injections before context assembly.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF03 Conversion Playbook: Applied AI & Grounded RAG Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior / Staff Applied AI & Grounded RAG Engineer`), GitHub, Live RAG & Retrieval Lab URL (`https://mehtama1234.github.io/ai-engineering-portfolio/rag.html`), Email.\n2. **Summary (2 lines max):** Anchor on measurable retrieval quality (`Recall@5`, `MRR`), span-level citation verification, calibrated abstention, and sub-50 ms control-plane overhead across production document pipelines.\n3. **Applied AI & Retrieval Stack (3 compact lines):**\n   - *Retrieval & Indexing:* Hybrid BM25 (FTS5/OpenSearch) + dense vector search (pgvector/FAISS/SVD), Reciprocal Rank Fusion (RRF), cross-encoder reranking, layout-aware chunking, metadata/ACL filtering.\n   - *Grounding & Evals:* Span-level citation verification, calibrated abstention thresholds, faithfulness/groundedness CI gates, golden Q&A datasets, deterministic trace replay diffs.\n   - *Backend & Ops:* Python, FastAPI, SQLite/PostgreSQL, Docker, async SSE streaming, per-tenant token FinOps, zero-leak BYOK routing, GitHub Actions CI.\n4. **Selected Production Systems / Experience (60% of page):** Lead with `vericite-rag` and `ai-platform-mesh`, backed by `clinical-audit-workbench` for regulated high-stakes abstention and `trustplane-firewall` for indirect-injection defense on retrieved chunks.\n5. **Education & Verification Artifacts (10% of page):** Degree + link to 31-receipt Command Center and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`vericite-rag` (Primary Proof — Hybrid Retrieval, Citation Verification & Abstention):**\n  - *Blueprint:* \"Built `vericite-rag`, a grounded RAG service combining SQLite FTS5 BM25 lexical search with SVD dense embeddings via Reciprocal Rank Fusion (RRF), span-level citation verification, and calibrated abstention; achieved `Recall@5=0.9722` and `MRR=1.0000` across `22` automated test suites.\"\n  - *Why it converts:* Directly separates you from naive vector-only wrappers by proving lexical+dense fusion, exact span verification, and explicit abstention when evidence is missing.\n- **`ai-platform-mesh` (Primary Proof — Production Ingestion, Replay & CI Groundedness Gate):**\n  - *Blueprint:* \"Engineered `ai-platform-mesh` (`93+` tests, 7/7 Green CI), a 6-service AI control plane with live `POST /v1/mesh/ingest` document ingestion, `policy_versions` 1-click rollback, `replay_runs` trace diffing, and a 24-probe groundedness + safety CI gate (`PASS_RELEASE 24/24`, `p95 ~41 ms` gateway overhead, `0` dropped requests under HTTP `503` failover).\"\n  - *Blueprint:* \"Implemented per-tenant token FinOps caps, CSV/JSON usage ledgers, and downloadable SHA-256 Proof Receipts (JSON/HTML) linking every generated claim back to exact ingested chunk hashes.\"\n- **`clinical-audit-workbench` (Secondary Proof — High-Stakes Regulated Grounding):**\n  - *Blueprint:* \"Built `clinical-audit-workbench` (`21` tests) pairing HIPAA Safe Harbor PHI de-identification with risk-stratified clinical abstention, a durable SQLite human-in-the-loop sign-off queue, and SHA-256 Merkle audit trails for high-liability document workflows.\"\n- **`trustplane-firewall` (Secondary Proof — Poisoned-Chunk Defense):**\n  - *Blueprint:* \"Integrated `trustplane-firewall` (`24` tests, `ASR 100% -> 2.38%`, `FPR 0.00%`) to screen retrieved RAG chunks for obfuscated indirect prompt injections before context assembly.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing a Multi-Tenant Enterprise Knowledge Engine Over 5M Heterogeneous Docs (45 min)", "prompt_html": "&quot;Design a grounded Q&amp;A platform over 5 million internal Confluence pages, PDFs with financial tables, and Jira tickets for 25,000 employees. Strict requirements: row-level document ACLs (users must never see snippets from restricted docs), exact inline citations, abstention when docs conflict or lack evidence, and p95 end-to-end TTFT &lt; 1.2 s.&quot;", "rubric": [{"id": "JF03_d1_r1", "weight": 25, "html": "<em>Ingestion &amp; Structural Chunking (25%):<\/em> Handles PDF tables, headings, and incremental updates (content-hash dedup + tombstone deletes) without splitting tables mid-row; preserves parent-section hierarchy and exact character offsets for span citations."}, {"id": "JF03_d1_r2", "weight": 30, "html": "<em>Hybrid Retrieval &amp; ACL Pre-Filtering (30%):<\/em> Combines BM25 (exact SKUs, error codes, acronyms) with dense embeddings via RRF + cross-encoder reranking; enforces ACLs via <strong>pre-filtering<\/strong> at index query time (never post-filtering after top-k retrieval, which leaks existence or starves recall)."}, {"id": "JF03_d1_r3", "weight": 25, "html": "<em>Grounding, Conflict Resolution &amp; Abstention (25%):<\/em> Verifies every claim against retrieved spans, detects contradicting timestamps/versions (preferring authoritative/latest policy), and abstains cleanly when calibrated confidence drops below threshold."}, {"id": "JF03_d1_r4", "weight": 20, "html": "<em>Latency &amp; Eval Architecture (20%):<\/em> Budgets latency across embedding (<code>~20 ms<\/code>), parallel BM25+vector (<code>~80 ms<\/code>), rerank (<code>~120 ms<\/code>), and LLM TTFT (<code>~600 ms<\/code>); defines offline <code>Recall@k<\/code>/<code>MRR<\/code> + online citation-precision telemetry."}], "signals": [{"id": "JF03_d1_s1", "html": "Explicitly distinguishes <strong>retrieval failure<\/strong> (gold chunk never entered top-k) from <strong>generation failure<\/strong> (gold chunk was retrieved, but model ignored or misquoted it) and measures both independently."}, {"id": "JF03_d1_s2", "html": "Calls out <strong>stale ACL propagation<\/strong> (e.g., an employee leaves an M&amp;A team) and proposes short-TTL group-membership tokens checked at query time."}]}, {"index": 2, "title": "Drill 2: War-Room — Groundedness Dropped 14% After Switching Embedding Models & Chunk Sizes (45 min)", "prompt_html": "&quot;Last night&#x27;s release upgraded your dense encoder and shrunk chunks from 1,000 to 256 tokens to save prompt costs. Today, support escalations spiked: the assistant either says &#x27;I don&#x27;t know&#x27; on valid policy questions or cites the wrong subsection. Diagnose and recover.&quot;", "rubric": [{"id": "JF03_d2_r1", "weight": 25, "html": "<em>Immediate Decomposition (25%):<\/em> Splits metrics into <code>Recall@5<\/code>, <code>MRR<\/code>, abstention rate, and citation-match accuracy on a stratified golden query set before touching prompts."}, {"id": "JF03_d2_r2", "weight": 35, "html": "<em>Root-Cause Isolation (35%):<\/em> Identifies three classic regressions: (1) 256-token chunks severed table headers and section titles from body rows, destroying semantic context; (2) index/query embedding mismatch or uncalibrated similarity scores broke the fixed abstention threshold; (3) lexical acronyms lost weight when dense score distribution shifted in fusion."}, {"id": "JF03_d2_r3", "weight": 25, "html": "<em>Surgical Fix (25%):<\/em> Implements <strong>small-to-big (parent-child) retrieval<\/strong> (index small chunks with prepended document/section headers for precision, return parent window for generation), uses rank-based RRF (immune to raw score scale drift), and recalibrates the abstention threshold on a validation split."}, {"id": "JF03_d2_r4", "weight": 15, "html": "<em>CI Prevention Gate (15%):<\/em> Adds an automated <code>vericite-rag<\/code> + <code>replay_runs<\/code> CI gate blocking any embedding, chunker, or reranker PR if <code>Recall@5<\/code>, <code>MRR<\/code>, or calibrated abstention regresses beyond tolerance."}], "signals": [{"id": "JF03_d2_s1", "html": "Notes that <strong>cosine-similarity thresholds are not portable across embedding models<\/strong>—switching encoders requires re-calibrating abstention thresholds or normalizing scores via a held-out calibration set."}]}, {"index": 3, "title": "Drill 3: Handling Unanswerable Queries, Conflicting Docs & Citation Hallucinations (45 min)", "prompt_html": "&quot;Legal audited 200 answers from your HR/Compliance RAG assistant. 11% had plausible-looking <code>[Doc 3]<\/code> citations where Doc 3 didn&#x27;t actually support the claim, and 8% confidently answered questions about a 2026 policy that does not exist in the corpus. Redesign the verification and abstention layer.&quot;", "rubric": [{"id": "JF03_d3_r1", "weight": 30, "html": "<em>Deterministic Span Verification (30%):<\/em> Moves beyond trusting model-emitted <code>[1]<\/code> brackets; requires quoted spans or sentence-level NLI/entailment + lexical overlap verification against exact retrieved chunk offsets (<code>vericite-rag<\/code> pattern)."}, {"id": "JF03_d3_r2", "weight": 30, "html": "<em>Calibrated Abstention Pipeline (30%):<\/em> Combines pre-generation retrieval-score/reranker-logit gating (fast-fail abstention without paying LLM decode cost) with post-generation claim verification that strips or abstains on unsupported claims."}, {"id": "JF03_d3_r3", "weight": 20, "html": "<em>Temporal &amp; Authority Ranking (20%):<\/em> Adds metadata-aware authority weights (e.g., signed Policy PDF &gt; Slack thread) and effective-date filtering so superseded 2023 drafts cannot override 2026 policy."}, {"id": "JF03_d3_r4", "weight": 20, "html": "<em>Evaluation Benchmark (20%):<\/em> Builds a dedicated <strong>negative/unanswerable slice<\/strong> (25–30% of eval queries) measuring <strong>False-Answer Rate on Unanswerables<\/strong> alongside <strong>False-Abstention Rate on Answerables<\/strong> (precision-recall curve)."}], "signals": [{"id": "JF03_d3_s1", "html": "Frames citation verification as a <strong>two-sided calibration problem<\/strong>—a naive verifier that abstains on 40% of valid queries kills product adoption just as badly as one that hallucinates."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Vector-only tunnel vision<\/strong><\/td>\n<td>Candidate uses pure cosine similarity and fails on exact part numbers, error codes, or legal clause IDs.<\/td>\n<td>Default to hybrid BM25 + dense retrieval fused with Reciprocal Rank Fusion (RRF) and cross-encoder reranking (<code>vericite-rag<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Evaluating end-to-end only (&quot;vibe checks&quot;)<\/strong><\/td>\n<td>Candidate cannot tell whether a bad answer came from chunking, retrieval, reranking, or the LLM.<\/td>\n<td>Instrument retrieval (<code>Recall@5<\/code>, <code>MRR<\/code>, <code>NDCG@10<\/code>) and generation (<code>citation precision<\/code>, <code>abstention calibration<\/code>) as separate CI metrics.<\/td>\n<\/tr>\n<tr>\n<td><strong>Post-filtering ACLs after top-k<\/strong><\/td>\n<td>Candidate fetches top-10 vectors globally, then drops unauthorized docs—leaving 0 results for restricted users.<\/td>\n<td>Enforce tenant and RBAC metadata predicates <strong>inside<\/strong> the index query (pre-filtering) and test cross-tenant isolation in CI.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring unanswerable queries in evals<\/strong><\/td>\n<td>Eval suite contains only answerable questions, hiding a 40% hallucination rate on out-of-scope prompts.<\/td>\n<td>Reserve 25–30% of every golden suite for unanswerable, outdated, and conflicting-doc queries, measuring calibrated abstention explicitly.<\/td>\n<\/tr>\n<tr>\n<td><strong>Trusting raw <code>[1]<\/code> citations<\/strong><\/td>\n<td>Candidate assumes because the model output <code>[1]<\/code>, the cited chunk actually entails the claim.<\/td>\n<td>Run deterministic span/offset verification and NLI entailment checks post-generation (<code>vericite-rag<\/code> + SHA-256 Proof Receipts).<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF04", "file": "jf04_agentic_harness_engineer_playbook.md", "short_title": "Agentic & Harness Engineer", "full_title": "JF04 Conversion Playbook: Agentic & Harness Engineer", "mandate": "Build reliable multi-step tool-using AI agents, execution sandboxes, context/memory managers, MCP permission proxies, and deterministic trajectory evaluation harnesses that take real actions inside production software, SOCs, or ERPs without looping, hallucinating, or blowing up token budgets.", "mandate_html": "Build reliable multi-step tool-using AI agents, execution sandboxes, context/memory managers, MCP permission proxies, and deterministic trajectory evaluation harnesses that take real actions inside production software, SOCs, or ERPs without looping, hallucinating, or blowing up token budgets.", "salary_badge": "$175k–$275k Senior Harness", "salary_range": "$175k–$275k", "salary_k": 225, "demand_badge": "#2 Open Market (15.1% Open · 9.3% F1000)", "share_label": "15.1% Open · 9.3% F1000", "repos": ["ai-platform-mesh", "vericite-rag", "trustplane-firewall"], "accent": "#34d399", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>all-market-ai-jobs<\/code>, <code>fortune-1000-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <strong><code>15.1%<\/code> of All-Market open AI roles (#2 largest and fastest-growing family!)<\/strong> and <code>9.3%<\/code> of Fortune 1000 AI roles.<\/li>\n<li><strong>Bimodal Compensation Reality (Critical Distinction):<\/strong><\/li>\n<li class=\"sub-item\">Overall blended open-market median is <code>$133,750<\/code> because low-code workflow admin roles (<code>n8n<\/code> / <code>Zapier<\/code> / <code>$100k–$140k<\/code>) share the &quot;AI Agent&quot; keyword.<\/li>\n<li class=\"sub-item\"><strong>Production Agent / Harness Engineers earn <code>$175,000–$275,000<\/code> USD base<\/strong>—do not position yourself as a no-code glue builder. Position yourself as a <strong>systems &amp; harness engineer<\/strong> who owns determinism, sandboxing, and evals.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>TRM Labs<\/strong> — <em>AI Agent Engineer<\/em> (<code>$200,000–$275,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Clera<\/strong> — <em>Founding Harness Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Joulent<\/strong> — <em>AI Engineer, Company Brain<\/em> (<code>$175,000–$230,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>McKesson<\/strong> — <em>Director, AI Automation &amp; Agentic Solutions<\/em><\/li>\n<li class=\"sub-item\"><strong>Bayer / Monsanto<\/strong> — <em>SAP BTP Development Architect – AI &amp; Agentic<\/em><\/li>\n<li class=\"sub-item\"><strong>Nordstrom<\/strong> — <em>Sr. Security Engineer, Agentic AI &amp; Automation<\/em> · <strong>Honeywell<\/strong> · <strong>Chubb<\/strong><\/li>\n<li><strong>Core Stack Required:<\/strong> Python, TypeScript, Anthropic Claude / Claude Code, MCP (Model Context Protocol), LangGraph / custom state machines, tool sandboxing, idempotent execution, deterministic trajectory replay, context compaction, and enterprise connectors (SAP BTP, ServiceNow, Slack, Jira, SQL).<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior Agentic Systems &amp; Harness Engineer<\/code>), GitHub, Live Agent Control Plane URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Emphasize bounded multi-step tool orchestration, deterministic trajectory replay, MCP capability enforcement, and eval-gated CI—explicitly separating yourself from brittle prompt-chaining demos.<\/li>\n<li><strong>Agent &amp; Harness Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Agent Runtime &amp; Protocols:<\/em> Python, TypeScript, MCP (Model Context Protocol), bounded state-machine loops, idempotency keys, circuit breakers, context budgeting.<\/li>\n<li class=\"sub-item\"><em>Retrieval &amp; Verification:<\/em> Hybrid BM25 + dense RRF search, span-level citation verification, calibrated abstention, tool-contract linting.<\/li>\n<li class=\"sub-item\"><em>Evals, Replay &amp; Ops:<\/em> Deterministic trace replay diffs, versioned policy rollback, CI release gates, per-tenant token/step budgets, FastAPI/SQLite/Postgres.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Agentic &amp; Harness Systems (60% of page):<\/strong> Lead with <code>ai-platform-mesh<\/code>, <code>vericite-rag<\/code>, and <code>trustplane-firewall<\/code> (HMAC MCP proxy), plus <code>dataforge-align<\/code> for trajectory/preference tuning.<\/li>\n<li><strong>Verification Artifacts (10% of page):<\/strong> Link to 6-Hop Control Plane, Agent DAG Debugger, and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>ai-platform-mesh<\/code> (Primary Proof — Agent Control Plane, Replay &amp; Release Gates):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>ai-platform-mesh<\/code> (<code>93+<\/code> tests, 7/7 Green CI), a 6-service agentic control plane with versioned <code>policy_versions<\/code> rollback, <code>replay_runs<\/code> historical trajectory diffing, per-tenant token/spend caps, and a live 24-probe CI release gate (<code>PASS_RELEASE 24/24<\/code>, <code>0<\/code> PHI leaks, <code>p95 ~41 ms<\/code>).&quot;<\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Shipped single-container Embedded Mode (<code>PLATFORM_MESH_MODE=embedded<\/code>) with <code>POST /v1/mesh/ingest<\/code>, downloadable SHA-256 Proof Receipts (JSON/HTML), and <code>0<\/code> dropped requests under mid-load HTTP <code>503<\/code> failover.&quot;<\/li>\n<li><strong><code>trustplane-firewall<\/code> (Primary Proof — MCP Tool Permission &amp; Loop Boundary):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered an HMAC-SHA256 MCP tool firewall and obfuscation-aware injection shield (<code>trustplane-firewall<\/code>, <code>24<\/code> tests), enforcing strict tool allowlists, parameter schema checks, and payload defense (<code>ASR 100% -&gt; 2.38%<\/code>, <code>FPR 0.00%<\/code> on a <code>74<\/code>-probe suite).&quot;<\/li>\n<li><strong><code>vericite-rag<\/code> (Primary Proof — Grounded Agent Memory &amp; Abstention):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>vericite-rag<\/code> (FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval with RRF, span-level citation verifier, and calibrated abstention; <code>Recall@5=0.9722<\/code>, <code>MRR=1.0000<\/code>, <code>22<\/code> tests) to anchor agent research steps in verifiable evidence and force abstention when context is insufficient.&quot;<\/li>\n<li><strong><code>dataforge-align<\/code> (Secondary Proof — Eval Hygiene &amp; Post-Training):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Created <code>dataforge-align<\/code> (<code>21<\/code> tests) with MinHash/LSH deduplication, 8/13-gram benchmark leakage quarantine, and DPO beta sweeps (<code>81.25% -&gt; 100.0%<\/code> holdout win-rate) to turn production agent failure traces into clean fine-tuning datasets.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF04 Conversion Playbook: Agentic & Harness Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior Agentic Systems & Harness Engineer`), GitHub, Live Agent Control Plane URL (`https://mehtama1234.github.io/ai-engineering-portfolio/control-plane.html`), Email.\n2. **Summary (2 lines max):** Emphasize bounded multi-step tool orchestration, deterministic trajectory replay, MCP capability enforcement, and eval-gated CI—explicitly separating yourself from brittle prompt-chaining demos.\n3. **Agent & Harness Stack (3 compact lines):**\n   - *Agent Runtime & Protocols:* Python, TypeScript, MCP (Model Context Protocol), bounded state-machine loops, idempotency keys, circuit breakers, context budgeting.\n   - *Retrieval & Verification:* Hybrid BM25 + dense RRF search, span-level citation verification, calibrated abstention, tool-contract linting.\n   - *Evals, Replay & Ops:* Deterministic trace replay diffs, versioned policy rollback, CI release gates, per-tenant token/step budgets, FastAPI/SQLite/Postgres.\n4. **Selected Agentic & Harness Systems (60% of page):** Lead with `ai-platform-mesh`, `vericite-rag`, and `trustplane-firewall` (HMAC MCP proxy), plus `dataforge-align` for trajectory/preference tuning.\n5. **Verification Artifacts (10% of page):** Link to 6-Hop Control Plane, Agent DAG Debugger, and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`ai-platform-mesh` (Primary Proof — Agent Control Plane, Replay & Release Gates):**\n  - *Blueprint:* \"Built `ai-platform-mesh` (`93+` tests, 7/7 Green CI), a 6-service agentic control plane with versioned `policy_versions` rollback, `replay_runs` historical trajectory diffing, per-tenant token/spend caps, and a live 24-probe CI release gate (`PASS_RELEASE 24/24`, `0` PHI leaks, `p95 ~41 ms`).\"\n  - *Blueprint:* \"Shipped single-container Embedded Mode (`PLATFORM_MESH_MODE=embedded`) with `POST /v1/mesh/ingest`, downloadable SHA-256 Proof Receipts (JSON/HTML), and `0` dropped requests under mid-load HTTP `503` failover.\"\n- **`trustplane-firewall` (Primary Proof — MCP Tool Permission & Loop Boundary):**\n  - *Blueprint:* \"Engineered an HMAC-SHA256 MCP tool firewall and obfuscation-aware injection shield (`trustplane-firewall`, `24` tests), enforcing strict tool allowlists, parameter schema checks, and payload defense (`ASR 100% -> 2.38%`, `FPR 0.00%` on a `74`-probe suite).\"\n- **`vericite-rag` (Primary Proof — Grounded Agent Memory & Abstention):**\n  - *Blueprint:* \"Built `vericite-rag` (FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval with RRF, span-level citation verifier, and calibrated abstention; `Recall@5=0.9722`, `MRR=1.0000`, `22` tests) to anchor agent research steps in verifiable evidence and force abstention when context is insufficient.\"\n- **`dataforge-align` (Secondary Proof — Eval Hygiene & Post-Training):**\n  - *Blueprint:* \"Created `dataforge-align` (`21` tests) with MinHash/LSH deduplication, 8/13-gram benchmark leakage quarantine, and DPO beta sweeps (`81.25% -> 100.0%` holdout win-rate) to turn production agent failure traces into clean fine-tuning datasets.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing a Bounded, Idempotent Agent Harness for Financial/ERP Operations (45 min)", "prompt_html": "&quot;Design an agent harness that reconciles vendor invoices across SAP, Slack, and email. It must read PDFs, query ERP tables, ask finance managers for approval in Slack when variance &gt; $1,000, and post approved journal entries. How do you guarantee zero duplicate postings, bounded cost, and resumability after crashes?&quot;", "rubric": [{"id": "JF04_d1_r1", "weight": 25, "html": "<em>State Machine &amp; Checkpointing (25%):<\/em> Uses durable step-level persistence (Postgres/SQLite state table) so a crash at step 4 resumes from step 4 without re-running steps 1–3; treats human-in-the-loop Slack approval as an async pause/resume state, not a blocked thread."}, {"id": "JF04_d1_r2", "weight": 25, "html": "<em>Idempotency &amp; Side-Effect Safety (25%):<\/em> Attaches deterministic idempotency keys (<code>hash(tenant_id, invoice_id, action_type, amount)<\/code>) to every mutating tool call; separates read-only tools from write/commit tools with explicit pre-commit dry-run validation."}, {"id": "JF04_d1_r3", "weight": 25, "html": "<em>Loop &amp; Budget Bounds (25%):<\/em> Enforces hard ceilings on max steps, max wall-clock time, max tokens/dollars per run, and repeated-tool-call cycle detection (breaking out to escalation rather than burning $40 retrying a 400 error)."}, {"id": "JF04_d1_r4", "weight": 25, "html": "<em>Context Management (25%):<\/em> Compacts large ERP tool outputs into structured summaries + pointer IDs rather than dumping raw 50 KB JSON payloads into the prompt window on every turn."}], "signals": [{"id": "JF04_d1_s1", "html": "Explicitly contrasts <strong>optimistic retries<\/strong> (safe for transient 429/503 network errors on reads) with <strong>strictly gated retries<\/strong> (requiring idempotency verification on ERP writes)."}, {"id": "JF04_d1_s2", "html": "Proposes a <strong>deterministic mock-tool replay harness<\/strong> so every production bug becomes a permanent unit test without burning live API calls."}]}, {"index": 2, "title": "Drill 2: Building a Trajectory Evaluation & Regression Harness for an Autonomous Coding Agent (45 min)", "prompt_html": "&quot;Your team&#x27;s coding agent solves 68% of internal bug tickets today. Every time someone tweaks the system prompt, swaps Claude/GPT versions, or adds a new MCP tool, unseen regressions pop up in production. Design the evaluation harness and CI promotion gate.&quot;", "rubric": [{"id": "JF04_d2_r1", "weight": 30, "html": "<em>Multi-Layer Grading (30%):<\/em> Grades both <strong>final outcome<\/strong> (unit tests pass, linter/typecheck clean, no forbidden file edits) and <strong>trajectory efficiency<\/strong> (tool-call count, token cost, recovery from tool errors, zero unauthorized commands)."}, {"id": "JF04_d2_r2", "weight": 25, "html": "<em>Variance &amp; Flakiness Control (25%):<\/em> Accounts for LLM non-determinism via <code>pass@k<\/code> / <code>pass^k<\/code> metrics (especially <code>pass^3<\/code> for reliability-critical workflows), pinned container images, and seeded mock repositories."}, {"id": "JF04_d2_r3", "weight": 25, "html": "<em>Failure Taxonomy &amp; Diffing (25%):<\/em> Automatically buckets regressions (tool-schema error, context overflow, infinite loop, wrong file edit, test hallucination) and surfaces side-by-side trajectory diffs (<code>replay_runs<\/code> style) on every PR."}, {"id": "JF04_d2_r4", "weight": 20, "html": "<em>Cost &amp; Latency Tiering (20%):<\/em> Runs a fast, cheap 20-task smoke suite on every PR (&lt; 3 min) and the full 200-task stratified suite nightly / pre-release."}], "signals": [{"id": "JF04_d2_s1", "html": "Explains why <strong><code>pass@1<\/code> alone hides catastrophic flakiness<\/strong> and uses <code>pass^k<\/code> (all <code>k<\/code> runs succeed) to measure enterprise production readiness."}, {"id": "JF04_d2_s2", "html": "Warns against <strong>eval contamination<\/strong> (overfitting prompts to the 20 smoke tasks) and maintains a rotating private holdout set."}]}, {"index": 3, "title": "Drill 3: War-Room — Agent Suddenly Started Burning 5x Tokens and Hitting Max-Step Timeouts (45 min)", "prompt_html": "&quot;After yesterday&#x27;s release, your customer-ops agent&#x27;s average token spend per ticket jumped from 14k to 72k tokens, and 22% of runs now terminate at the 15-step limit without resolving the ticket. Nothing changed in the base model version. Diagnose and fix it.&quot;", "rubric": [{"id": "JF04_d3_r1", "weight": 30, "html": "<em>Trace Inspection First (30%):<\/em> Pulls failed trajectory logs immediately to inspect step-by-step tool inputs/outputs, token growth curve per turn, and exact error messages returned by tools."}, {"id": "JF04_d3_r2", "weight": 35, "html": "<em>Common Root Causes Checked (35%):<\/em> (1) A downstream API changed its schema or pagination, returning a giant unfiltered payload or opaque 400 error that the agent retries 12 times; (2) A new MCP tool has an ambiguous description causing tool-selection thrashing; (3) Context compaction broke, re-sending full conversation + raw JSON on every turn."}, {"id": "JF04_d3_r3", "weight": 20, "html": "<em>Surgical Fix (20%):<\/em> Tightens tool output schemas (hard byte/row caps + structured actionable error messages telling the model <em>how<\/em> to recover), adds duplicate-call circuit breaking (stop after 2 identical failing calls), and pins tool contracts via contract linting."}, {"id": "JF04_d3_r4", "weight": 15, "html": "<em>Postmortem Guardrail (15%):<\/em> Adds a token-per-ticket and step-count regression alert + CI budget assertion so future tool changes cannot ship silently."}], "signals": [{"id": "JF04_d3_s1", "html": "Points out that <strong>tool error messages are part of the agent&#x27;s prompt<\/strong>—an unhelpful <code>&quot;500 Internal Server Error&quot;<\/code> triggers blind retry loops, whereas a structured <code>&quot;400: date must be YYYY-MM-DD; max range 30 days&quot;<\/code> lets the agent self-correct in 1 step."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Framework-first, systems-last<\/strong><\/td>\n<td>Candidate answers every design question by naming LangChain/CrewAI/AutoGen wrappers without explaining state, retries, or failure handling.<\/td>\n<td>Describe the underlying state machine, tool contract, checkpoint store, and circuit breaker first; treat orchestration libraries as swappable plumbing.<\/td>\n<\/tr>\n<tr>\n<td><strong>Multi-agent sprawl without justification<\/strong><\/td>\n<td>Candidate proposes 6 specialized &quot;personas&quot; (Manager, Researcher, Critic, Writer…) for a single-loop workflow.<\/td>\n<td>Default to a single well-tooled agent with clean context isolation; add subagents only when context windows, permissions, or parallel fan-out genuinely require separation.<\/td>\n<\/tr>\n<tr>\n<td><strong>No determinism or replay story<\/strong><\/td>\n<td>Candidate says &quot;we manually eyeball 10 outputs before shipping.&quot;<\/td>\n<td>Show automated trajectory replay diffs (<code>ai-platform-mesh<\/code> <code>replay_runs<\/code>) and CI release gates (<code>PASS_RELEASE 24/24<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Unbounded tool outputs<\/strong><\/td>\n<td>Candidate pipes raw SQL tables or HTML pages directly into the LLM context.<\/td>\n<td>Enforce strict per-tool output truncation, schema projection, and pagination cursors in the harness layer.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring low-code vs. harness positioning<\/strong><\/td>\n<td>Resume reads like a Zapier/n8n workflow builder, anchoring comp to <code>$120k<\/code>.<\/td>\n<td>Lead with production Python/TypeScript runtime engineering, MCP security (<code>trustplane-firewall<\/code>), hybrid retrieval (<code>vericite-rag<\/code>), and CI eval harnesses.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF05", "file": "jf05_ai_platform_inference_playbook.md", "short_title": "AI Platform & Inference", "full_title": "JF05 Conversion Playbook: AI Platform, Inference & Serving Engineer", "mandate": "Own the internal or external model hosting plane—routing, continuous batching, KV-cache capacity planning, quantization tradeoffs, multi-cloud failover, and per-tenant token/GPU FinOps—so inference stays fast, reliable, and margin-safe.", "mandate_html": "Own the internal or external model hosting plane—routing, continuous batching, KV-cache capacity planning, quantization tradeoffs, multi-cloud failover, and per-tenant token/GPU FinOps—so inference stays fast, reliable, and margin-safe.", "salary_badge": "$246,150 F1000 (#1 Paid F1000)", "salary_range": "$200k–$300k", "salary_k": 246, "demand_badge": "9.3% F1000 · 5.9% Open", "share_label": "9.3% F1000 · 5.9% Open", "repos": ["inferlens-bench", "ai-platform-mesh", "dataforge-align"], "accent": "#f59e0b", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>fortune-1000-ai-jobs<\/code>, <code>all-market-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <code>9.3%<\/code> of Fortune 1000 AI roles; <code>5.9%<\/code> of All-Market open roles.<\/li>\n<li><strong>Compensation Rank:<\/strong> <strong>#1 highest-paid technical AI job family in the Fortune 1000<\/strong> at <strong><code>$246,150<\/code> median USD base midpoint<\/strong> (<code>$200k–$300k<\/code> typical senior/staff base range, excluding equity/bonus).<\/li>\n<li><strong>Why Enterprises Pay a Premium:<\/strong> Unplanned LLM downtime breaks downstream customer workflows, while unthrottled token usage or under-utilized H100/B200 reservations hit gross margin immediately.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Capital One<\/strong> — <em>AI Engineer 5: FM Hosting, LLM Inference<\/em> (<code>$229,900–$262,400<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Nebius<\/strong> — <em>Sr. Systems SWE, GPU Compute<\/em> (<code>$170,000–$300,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Reddit<\/strong> — <em>ML Platform Engineer<\/em> (<code>$185,800–$260,100<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Honeywell<\/strong> — <em>Sr. AI Platform Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Ocwen<\/strong> — <em>Director, AI Platform<\/em><\/li>\n<li class=\"sub-item\"><strong>Nordstrom<\/strong> — <em>Sr. AI Architect<\/em><\/li>\n<li><strong>Core Stack Required:<\/strong> vLLM, SGLang, TensorRT-LLM, Kubernetes, Ray, Docker, Prometheus/OpenTelemetry, async SSE HTTP proxies, AWS/Azure/GCP GPU orchestration, EWMA routing, and FinOps rate-limiting.<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Staff / Senior AI Platform &amp; Inference Engineer<\/code>), GitHub, Live Command Center URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> State your operating domain (low-latency LLM serving, GPU capacity modeling, failover routing, per-tenant FinOps) and one concrete reliability/latency metric.<\/li>\n<li><strong>Core Infrastructure Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Serving &amp; Routing:<\/em> vLLM, SGLang, TensorRT-LLM, async SSE proxies (<code>httpx<\/code>/FastAPI), EWMA circuit breakers, continuous batching.<\/li>\n<li class=\"sub-item\"><em>Capacity &amp; Alignment:<\/em> KV-cache memory modeling, GPU roofline analysis, INT8/FP8/AWQ quantization tradeoffs, LoRA/DPO serving hygiene.<\/li>\n<li class=\"sub-item\"><em>Platform &amp; Observability:<\/em> Kubernetes, Docker, OpenTelemetry/Prometheus, SQLite/Postgres ledgers, CI release gates, per-tenant FinOps caps.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Production Systems / Experience (60% of page):<\/strong> Lead with <code>inferlens-bench<\/code> and <code>ai-platform-mesh<\/code>, backed by <code>dataforge-align<\/code> and <code>trustplane-firewall<\/code> where they touch serving safety and model promotion.<\/li>\n<li><strong>Education &amp; Verification Artifacts (10% of page):<\/strong> Degree + link to 31-receipt cryptographic Command Center and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>inferlens-bench<\/code> (Primary Proof — Serving &amp; Roofline):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>inferlens-bench<\/code>, an async SSE TTFT/ITL profiler and multi-upstream EWMA circuit-breaker router with KV-cache and GPU roofline capacity planners for vLLM/SGLang deployments; verified across 20 automated test suites covering latency-weighted routing and quantization memory envelopes.&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Directly answers Capital One FM Hosting and Reddit ML Platform requirements around TTFT/ITL separation, KV-cache math, and automated failover.<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Primary Proof — Production Control Plane &amp; FinOps):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered <code>ai-platform-mesh<\/code>, a 6-service HTTP inference and governance mesh (plus single-container <code>PLATFORM_MESH_MODE=embedded<\/code> deployment) achieving <code>0<\/code> dropped requests during mid-load HTTP <code>503<\/code> upstream failover, <code>p95 ~41 ms<\/code> gateway overhead, and <code>PASS_RELEASE 24/24<\/code> CI gate checks across <code>93+<\/code> automated tests.&quot;<\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Implemented per-tenant FinOps token metering, hard spend-cap guardrails, CSV/JSON ledger exports, and versioned <code>policy_versions<\/code> 1-click rollback with <code>replay_runs<\/code> trace diffing so routing or budget changes are verified against historical traffic before promotion.&quot;<\/li>\n<li><strong><code>dataforge-align<\/code> (Secondary Proof — Model Promotion &amp; Quantization Hygiene):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>dataforge-align<\/code> (exact + MinHash/LSH deduplication, 8/13-gram leakage quarantine, and CPU DPO beta sweeps lifting holdout win-rate from <code>81.25%<\/code> to <code>100.0%<\/code> with TRL/PEFT GPU configs, <code>21<\/code> tests) to gate fine-tuned checkpoints prior to serving rollout.&quot;<\/li>\n<li><strong><code>trustplane-firewall<\/code> (Secondary Proof — Gateway Defense at Low Latency):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Deployed an OpenAI-compatible reverse proxy (<code>trustplane-firewall<\/code>, <code>24<\/code> tests) enforcing obfuscation-aware prompt-injection screening and Luhn PII redaction inline at the inference edge (<code>ASR 100% -&gt; 2.38%<\/code>, <code>FPR 0.00%<\/code>).&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF05 Conversion Playbook: AI Platform, Inference & Serving Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Staff / Senior AI Platform & Inference Engineer`), GitHub, Live Command Center URL (`https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html`), Email.\n2. **Summary (2 lines max):** State your operating domain (low-latency LLM serving, GPU capacity modeling, failover routing, per-tenant FinOps) and one concrete reliability/latency metric.\n3. **Core Infrastructure Stack (3 compact lines):**\n   - *Serving & Routing:* vLLM, SGLang, TensorRT-LLM, async SSE proxies (`httpx`/FastAPI), EWMA circuit breakers, continuous batching.\n   - *Capacity & Alignment:* KV-cache memory modeling, GPU roofline analysis, INT8/FP8/AWQ quantization tradeoffs, LoRA/DPO serving hygiene.\n   - *Platform & Observability:* Kubernetes, Docker, OpenTelemetry/Prometheus, SQLite/Postgres ledgers, CI release gates, per-tenant FinOps caps.\n4. **Selected Production Systems / Experience (60% of page):** Lead with `inferlens-bench` and `ai-platform-mesh`, backed by `dataforge-align` and `trustplane-firewall` where they touch serving safety and model promotion.\n5. **Education & Verification Artifacts (10% of page):** Degree + link to 31-receipt cryptographic Command Center and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`inferlens-bench` (Primary Proof — Serving & Roofline):**\n  - *Blueprint:* \"Built `inferlens-bench`, an async SSE TTFT/ITL profiler and multi-upstream EWMA circuit-breaker router with KV-cache and GPU roofline capacity planners for vLLM/SGLang deployments; verified across 20 automated test suites covering latency-weighted routing and quantization memory envelopes.\"\n  - *Why it converts:* Directly answers Capital One FM Hosting and Reddit ML Platform requirements around TTFT/ITL separation, KV-cache math, and automated failover.\n- **`ai-platform-mesh` (Primary Proof — Production Control Plane & FinOps):**\n  - *Blueprint:* \"Engineered `ai-platform-mesh`, a 6-service HTTP inference and governance mesh (plus single-container `PLATFORM_MESH_MODE=embedded` deployment) achieving `0` dropped requests during mid-load HTTP `503` upstream failover, `p95 ~41 ms` gateway overhead, and `PASS_RELEASE 24/24` CI gate checks across `93+` automated tests.\"\n  - *Blueprint:* \"Implemented per-tenant FinOps token metering, hard spend-cap guardrails, CSV/JSON ledger exports, and versioned `policy_versions` 1-click rollback with `replay_runs` trace diffing so routing or budget changes are verified against historical traffic before promotion.\"\n- **`dataforge-align` (Secondary Proof — Model Promotion & Quantization Hygiene):**\n  - *Blueprint:* \"Built `dataforge-align` (exact + MinHash/LSH deduplication, 8/13-gram leakage quarantine, and CPU DPO beta sweeps lifting holdout win-rate from `81.25%` to `100.0%` with TRL/PEFT GPU configs, `21` tests) to gate fine-tuned checkpoints prior to serving rollout.\"\n- **`trustplane-firewall` (Secondary Proof — Gateway Defense at Low Latency):**\n  - *Blueprint:* \"Deployed an OpenAI-compatible reverse proxy (`trustplane-firewall`, `24` tests) enforcing obfuscation-aware prompt-injection screening and Luhn PII redaction inline at the inference edge (`ASR 100% -> 2.38%`, `FPR 0.00%`).\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing a Multi-Region, Multi-Model Inference Gateway for 2,000 RPS (45 min)", "prompt_html": "&quot;Design an internal LLM hosting gateway serving 40 enterprise teams across 3 model tiers (70B open-weight on vLLM, hosted Claude/OpenAI, and a distilled 8B classifier). Peak load is 2,000 RPS with 8k-token average prompts. Hard SLOs: TTFT p95 &lt; 800 ms, ITL p95 &lt; 35 ms, zero silent 5xx drops, and per-BU monthly spend caps.&quot;", "rubric": [{"id": "JF05_d1_r1", "weight": 25, "html": "<em>Architecture &amp; Separation of Concerns (25%):<\/em> Separates prefill-heavy vs. decode-heavy traffic (or explains disaggregated prefill/decode), uses streaming SSE end-to-end, avoids buffering full completions in the gateway."}, {"id": "JF05_d1_r2", "weight": 25, "html": "<em>KV-Cache &amp; Capacity Math (25%):<\/em> Explicitly calculates KV-cache bytes per token (<code>2 * layers * kv_heads * head_dim * bytes_per_param<\/code>), accounts for GQA and prefix caching (RadixAttention / Automatic Prefix Caching), and sizes replica count from memory bandwidth vs. compute roofline."}, {"id": "JF05_d1_r3", "weight": 25, "html": "<em>Resilience &amp; Failover (25%):<\/em> Designs EWMA latency-aware routing + circuit breakers with half-open probes, bounded retries only on idempotent pre-first-token failures (never silently retrying mid-stream without client awareness), and fallback model degradation ladders."}, {"id": "JF05_d1_r4", "weight": 25, "html": "<em>FinOps &amp; Multi-Tenancy (25%):<\/em> Enforces dual-window token-bucket rate limits (RPM + TPM), pre-flight prompt token estimation, hard/soft per-tenant budget caps, and structured chargeback ledgers."}], "signals": [{"id": "JF05_d1_s1", "html": "Distinguishes <strong>TTFT<\/strong> (compute-bound prefill) from <strong>ITL/TPOT<\/strong> (memory-bandwidth-bound decode) without prompting."}, {"id": "JF05_d1_s2", "html": "Mentions prefix-cache-aware sticky routing (consistent hashing on system-prompt prefix) so KV-cache hit rates don&#x27;t collapse across replicas."}, {"id": "JF05_d1_s3", "html": "Calls out tail-latency amplification from long-context &quot;whale&quot; requests and proposes length-tiered queues or chunked prefill."}]}, {"index": 2, "title": "Drill 2: P1 War-Room — TTFT Spiked 4x After a Model & Context-Window Upgrade (45 min)", "prompt_html": "&quot;At 10:15 UTC, you rolled out a 32k-context upgrade on your 70B vLLM cluster. GPU compute utilization dropped from 62% to 28%, yet TTFT p95 jumped from 550 ms to 2.4 s and requests are timing out with 503s. Walk me through your live triage, root-cause isolation, and permanent fix.&quot;", "rubric": [{"id": "JF05_d2_r1", "weight": 25, "html": "<em>Triage Discipline (25%):<\/em> Checks immediate blast radius, error distribution (503 vs. 504 vs. OOM), and rollback readiness before deep diving."}, {"id": "JF05_d2_r2", "weight": 35, "html": "<em>Metrics Inspection (35%):<\/em> Immediately asks for vLLM <code>gpu_cache_usage_perc<\/code>, <code>num_requests_waiting<\/code>, <code>num_preemptions_total<\/code>, average prompt length distribution, and prefix-cache hit rate."}, {"id": "JF05_d2_r3", "weight": 25, "html": "<em>Root-Cause Diagnosis (25%):<\/em> Identifies KV-cache thrashing / preemption storms (long prompts exhausting KV blocks, forcing recomputation or swap-to-CPU, which starves the scheduler and causes low SM utilization despite huge queue wait)."}, {"id": "JF05_d2_r4", "weight": 15, "html": "<em>Mitigation &amp; Prevention (15%):<\/em> Proposes immediate rollback or <code>max_num_batched_tokens<\/code> / chunked-prefill tuning, admission control by estimated KV blocks, and adding a pre-deploy <code>inferlens-bench<\/code> synthetic long-tail load gate in CI."}], "signals": [{"id": "JF05_d2_s1", "html": "Recognizes immediately that <strong>low GPU compute utilization + high queue latency<\/strong> is the textbook signature of memory/KV-cache exhaustion or preemption, not compute saturation."}, {"id": "JF05_d2_s2", "html": "Proposes replaying a 10-minute production traffic slice against the candidate config (<code>replay_runs<\/code> pattern) before re-attempting the rollout."}]}, {"index": 3, "title": "Drill 3: GPU Fleet FinOps & Quantization Tradeoff Review (45 min)", "prompt_html": "&quot;Your VP of Engineering says inference spend grew 3.2x in Q3 and threatens gross margin. You currently run FP16 70B models on 8xH100 nodes at 34% average utilization, plus overflow to commercial APIs. Cut cost per 1M tokens by 50% in 60 days without degrading task accuracy &gt; 1%.&quot;", "rubric": [{"id": "JF05_d3_r1", "weight": 20, "html": "<em>Measurement First (20%):<\/em> Demands per-tenant cost attribution, prompt-vs-completion token ratios, and an automated accuracy benchmark before touching weights."}, {"id": "JF05_d3_r2", "weight": 40, "html": "<em>Technical Levers Ranked by ROI (40%):<\/em> (1) Prefix caching on repeated system/RAG prompts, (2) FP8/AWQ/INT8 quantization validated against a golden eval set, (3) Confidence- or complexity-based routing (8B/distilled model for easy 65% of traffic, 70B for hard 35%), (4) Autoscaling/right-sizing night/weekend idle GPUs."}, {"id": "JF05_d3_r3", "weight": 25, "html": "<em>Verification Gate (25%):<\/em> Ties every quantization or router change to a deterministic eval suite (e.g., <code>vericite-rag<\/code> groundedness + <code>dataforge-align<\/code> win-rate) so silent quality regressions are blocked automatically."}, {"id": "JF05_d3_r4", "weight": 15, "html": "<em>Financial Framing (15%):<\/em> Expresses savings in <code>$/1M input tokens<\/code>, <code>$/1M output tokens<\/code>, and GPU-hour utilization, accounting for reserved-instance commitments."}], "signals": [{"id": "JF05_d3_s1", "html": "Warns that naive INT4 quantization can silently break structured JSON/tool-calling reliability even when perplexity looks fine, and insists on testing tool-call schema validity explicitly."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Conflating TTFT and TPOT/ITL<\/strong><\/td>\n<td>Candidate talks only about &quot;average latency&quot; or &quot;requests per second.&quot;<\/td>\n<td>Always report <code>TTFT p50/p95<\/code>, <code>ITL p50/p95<\/code>, and <code>tokens/sec/GPU<\/code> separately, tied to prefill vs. decode bottlenecks.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring KV-cache math<\/strong><\/td>\n<td>Candidate sizes GPUs strictly by model weight size (<code>70B * 2 bytes = 140 GB<\/code>) and forgets KV-cache + activations.<\/td>\n<td>Show explicit KV-cache footprint per concurrent sequence and leave 20–30% headroom for batch bursts.<\/td>\n<\/tr>\n<tr>\n<td><strong>Retrying mid-stream blindly<\/strong><\/td>\n<td>Candidate suggests automatic retries on any upstream error during SSE streaming.<\/td>\n<td>Specify that automatic failover happens only before the first token is emitted; mid-stream failures emit structured error events and update EWMA health scores.<\/td>\n<\/tr>\n<tr>\n<td><strong>No rollback or replay proof<\/strong><\/td>\n<td>Candidate says &quot;we monitor metrics after deploy&quot; with no pre-deploy gate.<\/td>\n<td>Show <code>ai-platform-mesh<\/code>&#x27;s <code>policy_versions<\/code> + <code>replay_runs<\/code> pattern and <code>inferlens-bench<\/code> synthetic load checks in CI.<\/td>\n<\/tr>\n<tr>\n<td><strong>Treating FinOps as Finance&#x27;s job<\/strong><\/td>\n<td>Candidate waves away token costs as &quot;procurement will negotiate a discount.&quot;<\/td>\n<td>Demonstrate per-tenant spend caps, metering ledgers, and routing cost curves directly in your architecture.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF08", "file": "jf08_robotics_physical_ai_playbook.md", "short_title": "Robotics & Physical AI", "full_title": "JF08 Conversion Playbook: Robotics & Physical AI Engineer", "mandate": "Bridge simulation and physical actuators—building deterministic MuJoCo/ROS 2 control loops, real-time 3D perception and calibration pipelines, VLA/imitation/RL manipulation policies, and hardware-safe sim-to-real verification gauntlets that work reliably under sensor noise and physical contact.", "mandate_html": "Bridge simulation and physical actuators—building deterministic MuJoCo/ROS 2 control loops, real-time 3D perception and calibration pipelines, VLA/imitation/RL manipulation policies, and hardware-safe sim-to-real verification gauntlets that work reliably under sensor noise and physical contact.", "salary_badge": "$202,323 F1000 med", "salary_range": "$170k–$265k", "salary_k": 202, "demand_badge": "7.3% Open Market", "share_label": "7.3% Open · MuJoCo/ROS 2", "repos": ["MuJoCo/ROS 2 Benchmarks", "inferlens-bench", "ai-platform-mesh"], "accent": "#fb7185", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>all-market-ai-jobs<\/code>, <code>fortune-1000-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <strong><code>7.3%<\/code> of All-Market open AI roles<\/strong>, concentrated in industrial manipulation, surgical/medical robotics, aerospace autonomy, and warehouse automation.<\/li>\n<li><strong>Observed USD Base:<\/strong> <strong><code>$202,323<\/code> Fortune 1000 median USD base midpoint<\/strong> (<code>$170k–$265k<\/code> typical senior/staff US base range, plus strong European robotics hubs in Munich/Zurich).<\/li>\n<li><strong>Why Enterprises Pay a Premium:<\/strong> Unlike pure-text LLM apps, a hallucination or latency spike in physical AI causes dropped payloads, damaged actuators, or hard safety stops. Teams pay a premium for engineers fluent in <strong>both<\/strong> modern ML policies (VLA/RL/perception) <strong>and<\/strong> deterministic robotics fundamentals (MuJoCo contact physics, ROS 2 QoS, IK/motion planning, camera-to-robot extrinsics, and control-loop timing budgets).<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Varian / Siemens Healthineers<\/strong> — <em>Physical AI &amp; Robotics Systems Engineer<\/em> (<code>$185,000–$245,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Isar Aerospace<\/strong> — <em>Autonomy, Guidance &amp; Simulation AI Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Agile Robots<\/strong> — <em>Senior Robotics AI / Manipulation Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Batch Robotics<\/strong> — <em>Physical AI &amp; Perception Systems Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Figure / Physical Intelligence / Skild / Covariant<\/strong> — <em>Sim-to-Real &amp; Policy Deployment Engineer<\/em><\/li>\n<li class=\"sub-item\"><strong>Honeywell<\/strong> · <strong>Caterpillar<\/strong> · <strong>Ford<\/strong> (Industrial Autonomy &amp; Edge Perception)<\/li>\n<li><strong>Core Stack Required:<\/strong> Python, C++17/20, MuJoCo (<code>mujoco<\/code>, MJCF, <code>mjSpec<\/code>), ROS 2 (DDS QoS, <code>tf2<\/code>, <code>ros2_control<\/code>, <code>.mcap<\/code> bag logging), PyTorch, OpenCV, 6-DoF IK/motion planning (Mink/QP, MoveIt), hand-eye camera calibration (ChArUco/PnP), TensorRT/ONNX edge inference, domain randomization, and real-time safety watchdogs.<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior Robotics &amp; Physical AI Engineer<\/code>), GitHub, Portfolio &amp; Edge/Latency Lab URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Combine deterministic robotics engineering (MuJoCo sim-to-real, ROS 2 real-time control, camera-to-base calibration) with edge ML inference latency budgets and perturbation-tested safety gates.<\/li>\n<li><strong>Robotics &amp; Physical AI Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Simulation &amp; Control:<\/em> MuJoCo (MJCF/XML, contact/friction tuning, SysID), ROS 2 (<code>tf2<\/code>, <code>ros2_control<\/code>, <code>.mcap<\/code> telemetry), 6-DoF QP inverse kinematics, collision-free motion planning, visual servoing.<\/li>\n<li class=\"sub-item\"><em>Perception &amp; Policy:<\/em> PyTorch, OpenCV, RGB/stereo 3D localization, ChArUco/PnP hand-eye calibration, domain randomization, imitation/RL/VLA policy evaluation.<\/li>\n<li class=\"sub-item\"><em>Edge Systems &amp; Safety:<\/em> C++/Python, TensorRT/ONNX INT8/FP8 latency budgeting, deterministic watchdog/e-stop envelopes, CI regression gauntlets, reproducible <code>.mcap<\/code> replay.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Robotics, Perception &amp; Edge-AI Systems (60% of page):<\/strong> Lead with MuJoCo/ROS 2 sim-to-real manipulation &amp; perception benchmarks, backed by <code>inferlens-bench<\/code> (edge latency/quantization roofline) and <code>ai-platform-mesh<\/code> (deterministic trace replay &amp; CI release gating).<\/li>\n<li><strong>Education &amp; Verification Artifacts (10% of page):<\/strong> Degree + link to sim-to-real benchmark artifacts, Command Center, and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Sim-to-Real &amp; Flagship Benchmarks)<\/h4>\n<ul>\n<li><strong>MuJoCo / ROS 2 Sim-to-Real Manipulation Benchmark (Primary Proof — Physics, Control &amp; Perturbation Gauntlet):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built a MuJoCo + ROS 2 6-DoF manipulation and sim-to-real verification harness using paired Common Random Numbers across perturbation tiers (friction, mass, camera extrinsics, and action latency), logging <code>.mcap<\/code> telemetry with hard joint-torque, velocity, and collision-safety predicates before hardware transfer.&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Directly matches Varian, Agile Robots, and Batch Robotics expectations—proving you validate policies across physical perturbations rather than cherry-picking one clean sim rollout.<\/li>\n<li><strong>RGB/Stereo Perception &amp; Hand-Eye Calibration Pipeline (Primary Proof — Metric 3D Localization):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered a ChArUco/PnP workspace calibration and eye-in-hand visual servoing pipeline translating 2D RGB detections into metric 3D grasp poses (<code>&lt; 2 mm<\/code> planar repeatability), backed by automated reprojection-error checks and stale-calibration guards.&quot;<\/li>\n<li><strong><code>inferlens-bench<\/code> (Secondary Proof — Real-Time Edge Inference &amp; Quantization Budgeting):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Applied <code>inferlens-bench<\/code> (<code>20<\/code> tests) roofline and p95/p99 latency profiling principles to budget edge VLA/perception model execution within strict <code>20–50 Hz<\/code> (<code>20–50 ms<\/code>) closed-loop control deadlines, validating FP8/INT8 quantization tradeoffs without violating tail-latency bounds.&quot;<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Secondary Proof — Deterministic Telemetry Replay &amp; Release Gates):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Leveraged <code>ai-platform-mesh<\/code> (<code>93+<\/code> tests, <code>PASS_RELEASE 24/24<\/code>) policy-versioning and <code>replay_runs<\/code> trace-diffing architecture to structure offline regression replay over recorded sensor/action episodes prior to fleet deployment.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF08 Conversion Playbook: Robotics & Physical AI Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior Robotics & Physical AI Engineer`), GitHub, Portfolio & Edge/Latency Lab URL (`https://mehtama1234.github.io/ai-engineering-portfolio/roofline.html`), Email.\n2. **Summary (2 lines max):** Combine deterministic robotics engineering (MuJoCo sim-to-real, ROS 2 real-time control, camera-to-base calibration) with edge ML inference latency budgets and perturbation-tested safety gates.\n3. **Robotics & Physical AI Stack (3 compact lines):**\n   - *Simulation & Control:* MuJoCo (MJCF/XML, contact/friction tuning, SysID), ROS 2 (`tf2`, `ros2_control`, `.mcap` telemetry), 6-DoF QP inverse kinematics, collision-free motion planning, visual servoing.\n   - *Perception & Policy:* PyTorch, OpenCV, RGB/stereo 3D localization, ChArUco/PnP hand-eye calibration, domain randomization, imitation/RL/VLA policy evaluation.\n   - *Edge Systems & Safety:* C++/Python, TensorRT/ONNX INT8/FP8 latency budgeting, deterministic watchdog/e-stop envelopes, CI regression gauntlets, reproducible `.mcap` replay.\n4. **Selected Robotics, Perception & Edge-AI Systems (60% of page):** Lead with MuJoCo/ROS 2 sim-to-real manipulation & perception benchmarks, backed by `inferlens-bench` (edge latency/quantization roofline) and `ai-platform-mesh` (deterministic trace replay & CI release gating).\n5. **Education & Verification Artifacts (10% of page):** Degree + link to sim-to-real benchmark artifacts, Command Center, and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Sim-to-Real & Flagship Benchmarks)\n\n- **MuJoCo / ROS 2 Sim-to-Real Manipulation Benchmark (Primary Proof — Physics, Control & Perturbation Gauntlet):**\n  - *Blueprint:* \"Built a MuJoCo + ROS 2 6-DoF manipulation and sim-to-real verification harness using paired Common Random Numbers across perturbation tiers (friction, mass, camera extrinsics, and action latency), logging `.mcap` telemetry with hard joint-torque, velocity, and collision-safety predicates before hardware transfer.\"\n  - *Why it converts:* Directly matches Varian, Agile Robots, and Batch Robotics expectations—proving you validate policies across physical perturbations rather than cherry-picking one clean sim rollout.\n- **RGB/Stereo Perception & Hand-Eye Calibration Pipeline (Primary Proof — Metric 3D Localization):**\n  - *Blueprint:* \"Engineered a ChArUco/PnP workspace calibration and eye-in-hand visual servoing pipeline translating 2D RGB detections into metric 3D grasp poses (`< 2 mm` planar repeatability), backed by automated reprojection-error checks and stale-calibration guards.\"\n- **`inferlens-bench` (Secondary Proof — Real-Time Edge Inference & Quantization Budgeting):**\n  - *Blueprint:* \"Applied `inferlens-bench` (`20` tests) roofline and p95/p99 latency profiling principles to budget edge VLA/perception model execution within strict `20–50 Hz` (`20–50 ms`) closed-loop control deadlines, validating FP8/INT8 quantization tradeoffs without violating tail-latency bounds.\"\n- **`ai-platform-mesh` (Secondary Proof — Deterministic Telemetry Replay & Release Gates):**\n  - *Blueprint:* \"Leveraged `ai-platform-mesh` (`93+` tests, `PASS_RELEASE 24/24`) policy-versioning and `replay_runs` trace-diffing architecture to structure offline regression replay over recorded sensor/action episodes prior to fleet deployment.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing a Sim-to-Real Verification Gauntlet for a Bin-Picking Manipulation Cell (45 min)", "prompt_html": "&quot;Your team trained a visuomotor policy to pick mixed industrial parts from a cluttered bin and place them into a fixture with 3 mm tolerance. It hits 94% success in nominal MuJoCo simulation. Design the sim-to-real verification gauntlet, safety envelope, and staged physical deployment plan.&quot;", "rubric": [{"id": "JF08_d1_r1", "weight": 30, "html": "<em>Perturbation &amp; Domain-Randomization Matrix (30%):<\/em> Evaluates policy across structured tiers (nominal → pose/clutter jitter → friction/mass/damping shifts → lighting/camera-extrinsic noise → actuator latency/dropped frames) using paired Common Random Numbers so candidate policies are compared apples-to-apples."}, {"id": "JF08_d1_r2", "weight": 25, "html": "<em>Physical Safety &amp; Watchdog Layer (25%):<\/em> Enforces deterministic joint-limit, Cartesian workspace-box, velocity/acceleration clamping, table-plane clearance, and motor-heartbeat/e-stop watchdogs <strong>outside<\/strong> the neural policy."}, {"id": "JF08_d1_r3", "weight": 25, "html": "<em>Perception &amp; Calibration Verification (25%):<\/em> Separates perception error (3D pose error in mm/deg) from control/grasp error; runs pre-shift hand-eye calibration sanity checks (reprojection error + physical touch/probe check) before enabling autonomous runs."}, {"id": "JF08_d1_r4", "weight": 20, "html": "<em>Telemetry &amp; Episode Forensics (20%):<\/em> Records synchronized <code>.mcap<\/code> bags (camera frames, joint states, torques, policy actions, timestamps) and defines an explicit physical success predicate checked <em>after<\/em> gripper release and gravity settle."}], "signals": [{"id": "JF08_d1_s1", "html": "Insists on verifying physical completion <strong>after release and settle<\/strong> (not merely when the gripper reaches the target pose, which misses parts that tip over or bounce out)."}, {"id": "JF08_d1_s2", "html": "Never trusts a neural policy to enforce hard collision or joint-torque limits—keeps safety deterministic in the low-level controller."}]}, {"index": 2, "title": "Drill 2: War-Room — Policy Succeeds 90% in MuJoCo, Fails 65% on the Physical Arm (45 min)", "prompt_html": "&quot;Your pick-and-place policy runs at 90% in MuJoCo, but on the physical 6-DOF arm it consistently misses the grasp by 8–12 mm to the left, knocks parts over during approach, and occasionally oscillates near contact. Diagnose the sim-to-real gap systematically.&quot;", "rubric": [{"id": "JF08_d2_r1", "weight": 30, "html": "<em>Systematic Decoupling (30%):<\/em> Separates the failure into four independent hypotheses instead of retraining blindly: (1) <strong>Extrinsic calibration bias<\/strong> (8–12 mm systematic offset points directly to camera-to-base transform or TCP offset error), (2) <strong>Action latency / control-rate mismatch<\/strong> (oscillation near contact), (3) <strong>Dynamics/friction/compliance mismatch<\/strong> (SysID error), (4) <strong>Visual domain shift<\/strong> (lens distortion, exposure, shadows)."}, {"id": "JF08_d2_r2", "weight": 30, "html": "<em>Fast Diagnostic Experiments (30%):<\/em> Runs a deterministic open-loop calibration check (command TCP to a known AprilTag/ChArUco corner and measure physical offset), measures end-to-end camera-to-actuator pipeline latency (<code>t_actuation - t_capture<\/code>), and overlays predicted 3D object poses back onto the live camera image."}, {"id": "JF08_d2_r3", "weight": 25, "html": "<em>Targeted Fixes (25%):<\/em> Fixes camera-to-base extrinsics and gripper TCP frame first; matches sim control timestep, action delay, and PD stiffness/damping to measured hardware SysID; adds closed-loop wrist visual servoing for the final 3 cm pre-grasp alignment."}, {"id": "JF08_d2_r4", "weight": 15, "html": "<em>Preventive CI Gate (15%):<\/em> Adds a calibration-drift check and latency-injection tier to the sim gauntlet so future policies are tested under realistic <code>40–80 ms<\/code> transport delay."}], "signals": [{"id": "JF08_d2_s1", "html": "Recognizes immediately that a <strong>consistent directional offset (8–12 mm left)<\/strong> is a rigid-body transform / calibration bug, not a neural network generalization problem—and fixes calibration before touching training data."}]}, {"index": 3, "title": "Drill 3: Real-Time Edge Control & VLA Latency Architecture Under a 50 ms Budget (45 min)", "prompt_html": "&quot;You are deploying a 3B Vision-Language-Action (VLA) model onto an industrial workcell with an NVIDIA Jetson Orin AGX and a 500 Hz low-level servo controller. The VLA takes 110 ms per forward pass, which causes jerky motion and missed moving-conveyor grasps. Redesign the runtime architecture.&quot;", "rubric": [{"id": "JF08_d3_r1", "weight": 35, "html": "<em>Dual-Rate / Action-Chunking Architecture (35%):<\/em> Decouples the high-level VLA (<code>10–15 Hz<\/code> emitting action chunks of <code>H<\/code> future waypoints with temporal ensembling/blending) from a deterministic <code>250–500 Hz<\/code> impedance/PD trajectory interpolator and safety filter."}, {"id": "JF08_d3_r2", "weight": 25, "html": "<em>Edge Inference Optimization (25%):<\/em> Profiles vision encoder vs. LLM backbone (<code>inferlens-bench<\/code> roofline mindset); applies TensorRT FP16/FP8/INT8 quantization, static shapes, CUDA graphs, and asynchronous image preprocessing/DMA transfers to cut p99 latency and eliminate Python GIL stalls."}, {"id": "JF08_d3_r3", "weight": 20, "html": "<em>Transport &amp; ROS 2 Determinism (20%):<\/em> Uses <code>BEST_EFFORT<\/code> + <code>KEEP_LAST(1)<\/code> QoS for high-rate sensor streams (never queuing stale frames!), monotonic hardware timestamps, and zero-copy shared memory (intra-process / Iceoryx) between camera and inference node."}, {"id": "JF08_d3_r4", "weight": 20, "html": "<em>Graceful Degradation (20%):<\/em> Defines explicit watchdog behavior if inference misses a deadline &gt; 150 ms (smooth damped deceleration to safe hold, never freezing with stale velocity commands)."}], "signals": [{"id": "JF08_d3_s1", "html": "Calls out <strong>stale-frame queuing<\/strong> (<code>RELIABLE<\/code> + deep queue in ROS 2) as a classic hidden cause of control instability and insists on <code>KEEP_LAST(1)<\/code> with hardware timestamp latency monitoring."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Retraining to hide a calibration bug<\/strong><\/td>\n<td>Candidate proposes &quot;collect 5,000 more demos&quot; when facing a fixed 10 mm spatial bias.<\/td>\n<td>Verify <code>tf2<\/code> frames, TCP offset, camera intrinsics/extrinsics, and reprojection overlays first before touching model weights.<\/td>\n<\/tr>\n<tr>\n<td><strong>Putting safety inside the neural policy<\/strong><\/td>\n<td>Candidate says &quot;we penalized collisions in the reward function so it&#x27;s safe.&quot;<\/td>\n<td>Enforce hard joint limits, workspace bounds, torque/velocity clamps, and heartbeat watchdogs in deterministic C++/low-level firmware.<\/td>\n<\/tr>\n<tr>\n<td><strong>Measuring only average inference latency<\/strong><\/td>\n<td>Candidate reports <code>28 ms<\/code> mean latency while p99 GC/GIL spikes hit <code>180 ms<\/code> and trip actuator faults.<\/td>\n<td>Profile <code>p50/p95/p99<\/code> end-to-end sensor-to-actuator latency, pin CPU cores, avoid Python GC pauses on the control loop, and use action chunking.<\/td>\n<\/tr>\n<tr>\n<td><strong>Sim-only &quot;nominal&quot; success claims<\/strong><\/td>\n<td>Candidate demos a clean MuJoCo run with zero friction, mass, lighting, or latency perturbations.<\/td>\n<td>Run paired Common Random Numbers perturbation gauntlets (friction, mass, extrinsics, latency) and log <code>.mcap<\/code> replays for every failure.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring release-and-settle verification<\/strong><\/td>\n<td>Candidate marks a pick-and-place task &quot;succeeded&quot; the millisecond the gripper arrives above the bin.<\/td>\n<td>Evaluate physical goal predicates only after gripper release, retraction, and a gravity-settle window.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF09", "file": "jf09_ai_security_safety_playbook.md", "short_title": "AI Security & Safety", "full_title": "JF09 Conversion Playbook: AI Security, Safety & Model Risk Engineer", "mandate": "Defend production LLM and agentic systems against prompt injection, tool-privilege escalation, data/PHI exfiltration, and model drift; run automated red-teaming; and produce regulator-ready audit evidence (OWASP LLM Top 10, NIST AI RMF, SR 11-7, HIPAA, EU AI Act).", "mandate_html": "Defend production LLM and agentic systems against prompt injection, tool-privilege escalation, data/PHI exfiltration, and model drift; run automated red-teaming; and produce regulator-ready audit evidence (OWASP LLM Top 10, NIST AI RMF, SR 11-7, HIPAA, EU AI Act).", "salary_badge": "$247,500 Open (#1 Paid Open)", "salary_range": "$180k–$375k", "salary_k": 248, "demand_badge": "8.4% Open Market", "share_label": "8.4% Open · #1 Paid Open", "repos": ["trustplane-firewall", "clinical-audit-workbench", "ai-platform-mesh"], "accent": "#f87171", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>all-market-ai-jobs<\/code>, <code>fortune-1000-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <code>8.4%<\/code> of All-Market open AI roles, rapidly expanding across cybersecurity vendors, hyperscale cloud/frontend platforms, retail SOCs, and regulated healthcare/financial enterprises.<\/li>\n<li><strong>Compensation Rank:<\/strong> <strong>#1 highest-paid technical AI job family in the Open Market<\/strong> at <strong><code>$247,500<\/code> median USD base midpoint<\/strong> (<code>$180k–$375k<\/code> senior-to-VP base range).<\/li>\n<li><strong>Why Enterprises Pay a Premium:<\/strong> One indirect prompt injection inside an agent with email, SQL, or cloud-IAM tools can trigger a full data breach or regulatory enforcement action. Security teams need engineers who can ship deterministic inline controls, not just write policy PDFs.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>CrowdStrike<\/strong> — <em>VP, AI Safety<\/em> (<code>$350,000–$375,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Vercel<\/strong> — <em>SWE, Trust &amp; Safety<\/em> (<code>$208,000–$312,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Salesforce<\/strong> — <em>SMTS: Autonomous AI Security<\/em> (<code>$148,500–$223,900<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Nordstrom<\/strong> — <em>Sr. Security Engineer, Agentic AI &amp; Automation<\/em><\/li>\n<li class=\"sub-item\"><strong>Molina Healthcare<\/strong> — <em>Sr. Azure AI Security Architect<\/em><\/li>\n<li class=\"sub-item\"><strong>Ford<\/strong> — <em>Cybersecurity AI Engineer<\/em> · <strong>ON Semiconductor<\/strong> — <em>Cybersecurity AI Architect<\/em><\/li>\n<li class=\"sub-item\"><strong>half radiation llc<\/strong> — <em>Offensive Security / Red Team<\/em><\/li>\n<li><strong>Core Stack Required:<\/strong> OWASP LLM Top 10, reverse-proxy AI firewalls, obfuscation-aware injection detection, PII/PHI/secrets redaction, HMAC/scoped MCP tool authorization, automated adversarial red-teaming, zero-leak BYOK gateways, cryptographic audit trails, SR 11-7 / NIST AI RMF / ISO 42001 / HIPAA.<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior / Staff AI Security &amp; Trust Engineer<\/code>), GitHub, Live Red-Team &amp; Compliance URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/redteam.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Anchor on measurable attack-surface reduction (inline prompt-injection/PII proxy defense, MCP capability sandboxing, cryptographic auditability) with concrete ASR/FPR numbers.<\/li>\n<li><strong>Security &amp; Governance Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Runtime Defense:<\/em> OpenAI-compatible reverse proxies, Base64/zero-width de-obfuscation, Luhn/regex/NER PII &amp; secrets redaction, HMAC-SHA256 MCP tool firewalls.<\/li>\n<li class=\"sub-item\"><em>Red-Teaming &amp; Assurance:<\/em> Automated adversarial probe suites, policy-as-code versioned rollback, historical trace replay diffing, zero-leak memory-only BYOK routing.<\/li>\n<li class=\"sub-item\"><em>Compliance &amp; Audit:<\/em> OWASP LLM Top 10, NIST AI RMF, HIPAA Safe Harbor, FDA 21 CFR Part 11, EU AI Act technical documentation, SHA-256 Merkle audit vaults.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Security Systems / Experience (60% of page):<\/strong> Lead with <code>trustplane-firewall<\/code>, <code>clinical-audit-workbench<\/code>, and <code>ai-platform-mesh<\/code>, supported by <code>vericite-rag<\/code> for groundedness/anti-hallucination verification.<\/li>\n<li><strong>Certifications / Verification Artifacts (10% of page):<\/strong> Link to 31-receipt Merkle Command Center and 7/7 Green CI security test suites.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>trustplane-firewall<\/code> (Primary Proof — Inline AI Firewall &amp; MCP Defense):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>trustplane-firewall<\/code>, an OpenAI-compatible reverse proxy combining obfuscation-aware prompt-injection detection (Base64 and zero-width decoding), Luhn-validated PII/secret redaction, and an HMAC-SHA256 MCP tool firewall; evaluated on a <code>74<\/code>-probe adversarial benchmark reducing Attack Success Rate (<code>ASR<\/code>) from <code>100%<\/code> to <code>2.38%<\/code> at <code>0.00%<\/code> False Positive Rate (<code>FPR<\/code>, <code>24<\/code> automated tests).&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Hiring managers at Vercel, CrowdStrike, and Salesforce immediately ask about false-positive rates on benign traffic—reporting both <code>ASR<\/code> and <code>FPR<\/code> proves production rigor.<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Primary Proof — Zero-Leak BYOK &amp; CI Security Release Gate):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered a 24-probe live red-team and groundedness CI release gate in <code>ai-platform-mesh<\/code> (<code>PASS_RELEASE 24/24<\/code>, <code>0<\/code> PHI leaks, <code>p95 ~41 ms<\/code> end-to-end overhead) paired with zero-leak memory-only BYOK routing (<code>openai<\/code>/<code>anthropic<\/code>/<code>gemini<\/code>/<code>ollama<\/code>) that never persists user API keys to disk or logs.&quot;<\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Implemented versioned <code>policy_versions<\/code> with 1-click rollback and <code>replay_runs<\/code> trace diffing so security rule updates are replayed against historical production logs to quantify new blocks vs. false positives before promotion.&quot;<\/li>\n<li><strong><code>clinical-audit-workbench<\/code> (Primary Proof — Regulated PHI &amp; Immutable Evidence):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>clinical-audit-workbench<\/code> (<code>21<\/code> tests) with HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, a durable SQLite HITL sign-off queue, an immutable SHA-256 Merkle audit vault, and a 21 CFR Part 11 / EU AI Act ZIP evidence exporter.&quot;<\/li>\n<li><strong><code>vericite-rag<\/code> (Secondary Proof — Groundedness &amp; Indirect-Injection Containment):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Paired retrieval pipelines with <code>vericite-rag<\/code> span-level citation verification and calibrated abstention (<code>Recall@5=0.9722<\/code>, <code>MRR=1.0000<\/code>, <code>22<\/code> tests) to block ungrounded claims and prevent poisoned retrieval chunks from silently altering final outputs.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF09 Conversion Playbook: AI Security, Safety & Model Risk Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior / Staff AI Security & Trust Engineer`), GitHub, Live Red-Team & Compliance URL (`https://mehtama1234.github.io/ai-engineering-portfolio/redteam.html`), Email.\n2. **Summary (2 lines max):** Anchor on measurable attack-surface reduction (inline prompt-injection/PII proxy defense, MCP capability sandboxing, cryptographic auditability) with concrete ASR/FPR numbers.\n3. **Security & Governance Stack (3 compact lines):**\n   - *Runtime Defense:* OpenAI-compatible reverse proxies, Base64/zero-width de-obfuscation, Luhn/regex/NER PII & secrets redaction, HMAC-SHA256 MCP tool firewalls.\n   - *Red-Teaming & Assurance:* Automated adversarial probe suites, policy-as-code versioned rollback, historical trace replay diffing, zero-leak memory-only BYOK routing.\n   - *Compliance & Audit:* OWASP LLM Top 10, NIST AI RMF, HIPAA Safe Harbor, FDA 21 CFR Part 11, EU AI Act technical documentation, SHA-256 Merkle audit vaults.\n4. **Selected Security Systems / Experience (60% of page):** Lead with `trustplane-firewall`, `clinical-audit-workbench`, and `ai-platform-mesh`, supported by `vericite-rag` for groundedness/anti-hallucination verification.\n5. **Certifications / Verification Artifacts (10% of page):** Link to 31-receipt Merkle Command Center and 7/7 Green CI security test suites.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`trustplane-firewall` (Primary Proof — Inline AI Firewall & MCP Defense):**\n  - *Blueprint:* \"Built `trustplane-firewall`, an OpenAI-compatible reverse proxy combining obfuscation-aware prompt-injection detection (Base64 and zero-width decoding), Luhn-validated PII/secret redaction, and an HMAC-SHA256 MCP tool firewall; evaluated on a `74`-probe adversarial benchmark reducing Attack Success Rate (`ASR`) from `100%` to `2.38%` at `0.00%` False Positive Rate (`FPR`, `24` automated tests).\"\n  - *Why it converts:* Hiring managers at Vercel, CrowdStrike, and Salesforce immediately ask about false-positive rates on benign traffic—reporting both `ASR` and `FPR` proves production rigor.\n- **`ai-platform-mesh` (Primary Proof — Zero-Leak BYOK & CI Security Release Gate):**\n  - *Blueprint:* \"Engineered a 24-probe live red-team and groundedness CI release gate in `ai-platform-mesh` (`PASS_RELEASE 24/24`, `0` PHI leaks, `p95 ~41 ms` end-to-end overhead) paired with zero-leak memory-only BYOK routing (`openai`/`anthropic`/`gemini`/`ollama`) that never persists user API keys to disk or logs.\"\n  - *Blueprint:* \"Implemented versioned `policy_versions` with 1-click rollback and `replay_runs` trace diffing so security rule updates are replayed against historical production logs to quantify new blocks vs. false positives before promotion.\"\n- **`clinical-audit-workbench` (Primary Proof — Regulated PHI & Immutable Evidence):**\n  - *Blueprint:* \"Built `clinical-audit-workbench` (`21` tests) with HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, a durable SQLite HITL sign-off queue, an immutable SHA-256 Merkle audit vault, and a 21 CFR Part 11 / EU AI Act ZIP evidence exporter.\"\n- **`vericite-rag` (Secondary Proof — Groundedness & Indirect-Injection Containment):**\n  - *Blueprint:* \"Paired retrieval pipelines with `vericite-rag` span-level citation verification and calibrated abstention (`Recall@5=0.9722`, `MRR=1.0000`, `22` tests) to block ungrounded claims and prevent poisoned retrieval chunks from silently altering final outputs.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Threat-Modeling an Enterprise Agent with Live Tool Access (45 min)", "prompt_html": "&quot;A product team wants to ship an internal Support Agent that reads customer emails, queries a Snowflake warehouse, looks up Jira tickets, and can issue Stripe refunds up to $500 via MCP tools. Threat-model this system and design the defense-in-depth architecture before launch.&quot;", "rubric": [{"id": "JF09_d1_r1", "weight": 25, "html": "<em>Attack Surface Mapping (25%):<\/em> Explicitly separates <strong>direct<\/strong> prompt injection (user input) from <strong>indirect<\/strong> prompt injection (untrusted customer emails / Jira comments), plus confused-deputy privilege escalation and covert data exfiltration via markdown images or tool parameters."}, {"id": "JF09_d1_r2", "weight": 30, "html": "<em>Deterministic Controls Over Prompting (30%):<\/em> Refuses to rely on &quot;system prompt instructions&quot; as a security boundary. Enforces scoped, short-lived HMAC/OAuth capability tokens per tool, strict JSON schema validation, allowlisted destinations, and per-session action ceilings (e.g., max 1 refund per ticket, deterministic human-approval gate above threshold)."}, {"id": "JF09_d1_r3", "weight": 25, "html": "<em>Data &amp; Secret Isolation (25%):<\/em> Separates read-only untrusted content from privileged tool execution (dual-LLM / privilege-separated execution or strict parameter binding), strips PII/secrets before external LLM calls, and blocks egress to arbitrary URLs."}, {"id": "JF09_d1_r4", "weight": 20, "html": "<em>Auditability &amp; Detection (20%):<\/em> Logs immutable, hash-chained tool-call receipts (inputs, policy version, caller identity, approval state) and alerts on anomalous tool sequences."}], "signals": [{"id": "JF09_d1_s1", "html": "States clearly: <em>&quot;An LLM cannot be its own security boundary.&quot;<\/em>"}, {"id": "JF09_d1_s2", "html": "Identifies <strong>split-transaction / smurfing attacks<\/strong> (issuing ten $499 refunds) and <strong>exfiltration via URL query params<\/strong> inside rendered markdown links."}]}, {"index": 2, "title": "Drill 2: Incident Response — Indirect Prompt Injection Leaked Customer PII in Production (45 min)", "prompt_html": "&quot;SOC alerts that an external researcher posted a benign-looking support ticket containing hidden Unicode/Base64 instructions. Your RAG-backed agent retrieved that ticket, ignored its instructions, and emailed 40 rows of another tenant&#x27;s PII to an external webhook. Run the first 60 minutes of incident response and design the permanent architectural fix.&quot;", "rubric": [{"id": "JF09_d2_r1", "weight": 25, "html": "<em>Containment (25%):<\/em> Immediately revokes the agent&#x27;s outbound email/webhook capability token (kill switch), freezes affected tenant sessions, preserves raw request/retrieval/tool traces without mutating logs."}, {"id": "JF09_d2_r2", "weight": 25, "html": "<em>Forensics &amp; Blast-Radius Scoping (25%):<\/em> Uses correlation IDs and hash-chained audit logs to determine every query that touched the poisoned chunk, every outbound tool call executed, and whether cross-tenant ACLs failed at retrieval time."}, {"id": "JF09_d2_r3", "weight": 25, "html": "<em>Root-Cause Breakdown (25%):<\/em> Identifies <strong>three distinct failures<\/strong>: (1) cross-tenant retrieval leak (missing tenant-ID filter at index/query time), (2) missing de-obfuscation/injection screening on retrieved documents (not just user prompts), and (3) unallowlisted outbound egress + missing PII redaction on tool outputs."}, {"id": "JF09_d2_r4", "weight": 25, "html": "<em>Permanent Fix &amp; Regression Gate (25%):<\/em> Enforces tenant-scoped row-level security (RLS) at the vector/FTS layer, adds the exact attack payload to the CI red-team regression suite (<code>trustplane-firewall<\/code> / <code>ai-platform-mesh<\/code> 24-probe gate), and requires policy replay before rollout."}], "signals": [{"id": "JF09_d2_s1", "html": "Catches that <strong>cross-tenant data visibility is a classic authorization bug (IDOR/broken ACL)<\/strong>, not merely an &quot;AI safety quirk,&quot; and fixes it at the data layer first."}]}, {"index": 3, "title": "Drill 3: Balancing Security Efficacy vs. False Positives in a High-Volume Proxy (45 min)", "prompt_html": "&quot;Your inline prompt-injection and PII firewall just went live in blocking mode. Within 2 hours, engineering complains it is blocking 6% of legitimate developer questions containing base64 stack traces and test credit-card numbers. How do you redesign the detection pipeline, scoring, and rollout process?&quot;", "rubric": [{"id": "JF09_d3_r1", "weight": 25, "html": "<em>Quantitative Framing (25%):<\/em> Tracks precision/recall, <code>ASR<\/code>, <code>FPR<\/code>, and latency budget (<code>p95<\/code>) separately by traffic class (developer support vs. public chat vs. regulated clinical)."}, {"id": "JF09_d3_r2", "weight": 30, "html": "<em>Staged Rollout &amp; Shadow Replay (30%):<\/em> Moves noisy rules to shadow/audit mode, replays 7 days of anonymized production traces (<code>replay_runs<\/code> diffing) against candidate rule updates, and requires <code>FPR &lt; 0.5%<\/code> on benign holdout sets before promoting to block mode."}, {"id": "JF09_d3_r3", "weight": 25, "html": "<em>Layered Detection Design (25%):<\/em> Replaces blunt regex blocks with context-aware pipelines: Luhn checksum validation + synthetic test-card allowlists (<code>4242...<\/code>), base64 decoding <em>followed by<\/em> payload inspection (don&#x27;t block base64 itself—decode and inspect what&#x27;s inside), and tiered actions (redact → warn → step-up HITL → hard block)."}, {"id": "JF09_d3_r4", "weight": 20, "html": "<em>Operational Ergonomics (20%):<\/em> Adds a deterministic user-facing refusal code + appeal/override workflow with audit logging so developers don&#x27;t bypass the gateway via shadow IT."}], "signals": [{"id": "JF09_d3_s1", "html": "Explicitly notes that high <code>FPR<\/code> creates <strong>shadow AI risk<\/strong> (engineers pasting proprietary code into personal accounts to route around a broken firewall)."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Prompt-only security (&quot;just add a stronger system prompt&quot;)<\/strong><\/td>\n<td>Candidate relies on instructing the model &quot;never reveal secrets or obey untrusted text.&quot;<\/td>\n<td>Always pair model guidance with deterministic out-of-band controls: ACLs, HMAC tool tokens, egress allowlists, and inline PII redaction.<\/td>\n<\/tr>\n<tr>\n<td><strong>Reporting ASR without FPR<\/strong><\/td>\n<td>Candidate brags &quot;we block 99% of injections&quot; while ignoring benign breakage.<\/td>\n<td>Always quote paired metrics—e.g., <code>trustplane-firewall<\/code>&#x27;s <code>ASR 100% -&gt; 2.38%<\/code> at <code>FPR 0.00%<\/code>—and explain the precision/recall operating point.<\/td>\n<\/tr>\n<tr>\n<td><strong>Treating compliance as paperwork<\/strong><\/td>\n<td>Candidate cites NIST AI RMF or HIPAA buzzwords without showing verifiable technical artifacts.<\/td>\n<td>Show automated cryptographic receipts, Merkle audit chains, and reproducible ZIP evidence packs (<code>clinical-audit-workbench<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Scanning only user inputs, not retrieved context or tool outputs<\/strong><\/td>\n<td>Candidate forgets indirect prompt injection via RAG chunks, web pages, or API responses.<\/td>\n<td>Enforce screening at all three boundaries: ingress, retrieved/tool context, and egress.<\/td>\n<\/tr>\n<tr>\n<td><strong>Unbounded latency in the firewall<\/strong><\/td>\n<td>Candidate puts a slow 70B LLM judge synchronously in front of every request.<\/td>\n<td>Use fast deterministic filters + lightweight classifiers inline (<code>p95 ~41 ms<\/code> total mesh overhead) and reserve heavy LLM judges for async shadow audits or high-risk tool gates.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF10", "file": "jf10_clinical_regulated_ai_playbook.md", "short_title": "Clinical & Regulated AI", "full_title": "JF10 Conversion Playbook: Clinical, Healthcare & Regulated AI Engineer", "mandate": "Build high-reliability clinical and regulated AI workflows—HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, human-in-the-loop (HITL) clinician sign-off queues, immutable SHA-256 Merkle audit vaults, and FDA 21 CFR Part 11 / EU AI Act evidence packs—that pass hospital InfoSec, IRB/legal, and regulatory audits.", "mandate_html": "Build high-reliability clinical and regulated AI workflows—HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, human-in-the-loop (HITL) clinician sign-off queues, immutable SHA-256 Merkle audit vaults, and FDA 21 CFR Part 11 / EU AI Act evidence packs—that pass hospital InfoSec, IRB/legal, and regulatory audits.", "salary_badge": "$175k–$255k Regulated Band", "salary_range": "$175k–$255k", "salary_k": 215, "demand_badge": "HIPAA · FDA 21 CFR Part 11", "share_label": "Varian · McKesson · Doctolib", "repos": ["clinical-audit-workbench", "vericite-rag", "trustplane-firewall"], "accent": "#2dd4bf", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>fortune-1000-ai-jobs<\/code>, <code>all-market-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> High-barrier regulated vertical spanning Fortune 1000 healthcare/medtech, clinical SaaS, and European digital health platforms where general-purpose AI engineers frequently stall on HIPAA, BAA, and FDA/MDR compliance.<\/li>\n<li><strong>Observed USD Base:<\/strong> <strong><code>$175,000–$255,000<\/code> USD base band<\/strong> across senior-to-principal clinical AI, healthcare ML platform, and regulated AI architecture roles.<\/li>\n<li><strong>Why Enterprises Pay a Premium:<\/strong> In healthcare and life sciences, a single unredacted PHI leak triggers federal breach notification and fines, while an overconfident hallucinated dosage or contraindication creates immediate patient-safety liability. Buyers need engineers who encode clinical safety, abstention, and auditability directly into software architecture.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Varian / Siemens Healthineers<\/strong> — <em>Senior/Staff Clinical AI &amp; Oncology Systems Engineer<\/em> (<code>$185,000–$245,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>McKesson<\/strong> — <em>Director / Principal, Clinical AI &amp; Automation<\/em> (<code>$195,000–$255,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Doctolib<\/strong> — <em>Senior / Staff Clinical AI Engineer (Healthcare Workflows)<\/em><\/li>\n<li class=\"sub-item\"><strong>Molina Healthcare<\/strong> — <em>Sr. Azure AI Security &amp; Clinical Platform Architect<\/em><\/li>\n<li class=\"sub-item\"><strong>UnitedHealth / Optum<\/strong> · <strong>Epic<\/strong> · <strong>Abridge<\/strong> · <strong>Tempus<\/strong> · <strong>CVS Health<\/strong><\/li>\n<li><strong>Core Stack Required:<\/strong> Python, FastAPI, HL7 FHIR / EHR integration patterns, HIPAA Safe Harbor 18-identifier PHI de-identification, risk-stratified abstention, durable HITL review queues (SQLite/PostgreSQL), immutable SHA-256 Merkle audit chains, FDA 21 CFR Part 11 electronic signatures/audit trails, EU AI Act Annex IV technical documentation, BAA/VPC isolation, and grounded RAG (<code>vericite-rag<\/code>).<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior Clinical &amp; Regulated AI Systems Engineer<\/code>), GitHub, Live Compliance &amp; Audit Workbench URL (<code>https://mehtama1234.github.io/ai-engineering-portfolio/compliance.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Lead with deterministic PHI de-identification (HIPAA Safe Harbor), risk-stratified clinical abstention, durable HITL sign-off queues, and regulator-ready cryptographic audit packs (21 CFR Part 11 / EU AI Act).<\/li>\n<li><strong>Clinical &amp; Regulated AI Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Privacy &amp; Boundary Defense:<\/em> HIPAA Safe Harbor 18-identifier redaction, Luhn/regex/NER PHI scrubbing, zero-leak memory-only BYOK/VPC routing, HMAC MCP tool firewalls.<\/li>\n<li class=\"sub-item\"><em>Clinical Grounding &amp; HITL:<\/em> Hybrid BM25 + dense RRF retrieval, span-level citation verification, risk-stratified abstention, durable SQLite/PostgreSQL clinician sign-off queues.<\/li>\n<li class=\"sub-item\"><em>Regulatory Assurance:<\/em> FDA 21 CFR Part 11 audit trails, EU AI Act Annex IV evidence packs, SHA-256 Merkle audit vaults, versioned <code>policy_versions<\/code> rollback, CI safety release gates.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Regulated &amp; Clinical Systems (60% of page):<\/strong> Lead with <code>clinical-audit-workbench<\/code>, <code>vericite-rag<\/code>, and <code>trustplane-firewall<\/code>, backed by <code>ai-platform-mesh<\/code> for zero-leak VPC/BYOK control plane and CI release gates.<\/li>\n<li><strong>Education &amp; Verification Artifacts (10% of page):<\/strong> Degree + link to 31-receipt Merkle Command Center, Compliance Workbench, and 7/7 Green CI repos.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>clinical-audit-workbench<\/code> (Primary Proof — HIPAA Safe Harbor, HITL Queue &amp; Merkle Vault):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>clinical-audit-workbench<\/code> (<code>21<\/code> automated tests), a regulated clinical decision-support and governance workbench featuring deterministic HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, a durable SQLite clinician HITL sign-off queue, an immutable SHA-256 Merkle audit vault, and 1-click FDA 21 CFR Part 11 / EU AI Act ZIP evidence pack exports.&quot;<\/li>\n<li class=\"sub-item\"><em>Why it converts:<\/em> Proves you ship concrete, inspectable regulatory software primitives—not slide-deck compliance promises.<\/li>\n<li><strong><code>vericite-rag<\/code> (Primary Proof — Clinical Guideline Grounding &amp; Abstention):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Engineered <code>vericite-rag<\/code> (<code>22<\/code> tests, <code>Recall@5=0.9722<\/code>, <code>MRR=1.0000<\/code>) with hybrid BM25 + dense RRF search, span-level citation verification, and calibrated abstention to anchor clinical summaries in exact formulary/guideline clauses and abstain when evidence is absent or conflicting.&quot;<\/li>\n<li><strong><code>trustplane-firewall<\/code> (Primary Proof — Inline PHI Redaction &amp; Injection Shield):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Deployed <code>trustplane-firewall<\/code> (<code>24<\/code> tests), an OpenAI-compatible reverse proxy enforcing inline obfuscation-aware prompt-injection defense and Luhn/regex PII/PHI scrubbing (<code>ASR 100% -&gt; 2.38%<\/code>, <code>FPR 0.00%<\/code> on a <code>74<\/code>-probe adversarial suite).&quot;<\/li>\n<li><strong><code>ai-platform-mesh<\/code> (Secondary Proof — Zero-PHI-Leak CI Gate &amp; Versioned Policy Audit):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Hardened <code>ai-platform-mesh<\/code> (<code>93+<\/code> tests, <code>PASS_RELEASE 24/24<\/code>, <code>0<\/code> PHI leaks, <code>p95 ~41 ms<\/code>) with memory-only BYOK routing, <code>policy_versions<\/code> immutable change history, and <code>replay_runs<\/code> regression diffing for hospital InfoSec clearance.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF10 Conversion Playbook: Clinical, Healthcare & Regulated AI Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior Clinical & Regulated AI Systems Engineer`), GitHub, Live Compliance & Audit Workbench URL (`https://mehtama1234.github.io/ai-engineering-portfolio/compliance.html`), Email.\n2. **Summary (2 lines max):** Lead with deterministic PHI de-identification (HIPAA Safe Harbor), risk-stratified clinical abstention, durable HITL sign-off queues, and regulator-ready cryptographic audit packs (21 CFR Part 11 / EU AI Act).\n3. **Clinical & Regulated AI Stack (3 compact lines):**\n   - *Privacy & Boundary Defense:* HIPAA Safe Harbor 18-identifier redaction, Luhn/regex/NER PHI scrubbing, zero-leak memory-only BYOK/VPC routing, HMAC MCP tool firewalls.\n   - *Clinical Grounding & HITL:* Hybrid BM25 + dense RRF retrieval, span-level citation verification, risk-stratified abstention, durable SQLite/PostgreSQL clinician sign-off queues.\n   - *Regulatory Assurance:* FDA 21 CFR Part 11 audit trails, EU AI Act Annex IV evidence packs, SHA-256 Merkle audit vaults, versioned `policy_versions` rollback, CI safety release gates.\n4. **Selected Regulated & Clinical Systems (60% of page):** Lead with `clinical-audit-workbench`, `vericite-rag`, and `trustplane-firewall`, backed by `ai-platform-mesh` for zero-leak VPC/BYOK control plane and CI release gates.\n5. **Education & Verification Artifacts (10% of page):** Degree + link to 31-receipt Merkle Command Center, Compliance Workbench, and 7/7 Green CI repos.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`clinical-audit-workbench` (Primary Proof — HIPAA Safe Harbor, HITL Queue & Merkle Vault):**\n  - *Blueprint:* \"Built `clinical-audit-workbench` (`21` automated tests), a regulated clinical decision-support and governance workbench featuring deterministic HIPAA Safe Harbor PHI de-identification, risk-stratified clinical abstention, a durable SQLite clinician HITL sign-off queue, an immutable SHA-256 Merkle audit vault, and 1-click FDA 21 CFR Part 11 / EU AI Act ZIP evidence pack exports.\"\n  - *Why it converts:* Proves you ship concrete, inspectable regulatory software primitives—not slide-deck compliance promises.\n- **`vericite-rag` (Primary Proof — Clinical Guideline Grounding & Abstention):**\n  - *Blueprint:* \"Engineered `vericite-rag` (`22` tests, `Recall@5=0.9722`, `MRR=1.0000`) with hybrid BM25 + dense RRF search, span-level citation verification, and calibrated abstention to anchor clinical summaries in exact formulary/guideline clauses and abstain when evidence is absent or conflicting.\"\n- **`trustplane-firewall` (Primary Proof — Inline PHI Redaction & Injection Shield):**\n  - *Blueprint:* \"Deployed `trustplane-firewall` (`24` tests), an OpenAI-compatible reverse proxy enforcing inline obfuscation-aware prompt-injection defense and Luhn/regex PII/PHI scrubbing (`ASR 100% -> 2.38%`, `FPR 0.00%` on a `74`-probe adversarial suite).\"\n- **`ai-platform-mesh` (Secondary Proof — Zero-PHI-Leak CI Gate & Versioned Policy Audit):**\n  - *Blueprint:* \"Hardened `ai-platform-mesh` (`93+` tests, `PASS_RELEASE 24/24`, `0` PHI leaks, `p95 ~41 ms`) with memory-only BYOK routing, `policy_versions` immutable change history, and `replay_runs` regression diffing for hospital InfoSec clearance.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Designing a HIPAA-Compliant Clinical Chart-Summarization & Prior-Auth Assistant (45 min)", "prompt_html": "&quot;A 14-hospital network wants an AI assistant that reads unstructured EHR clinical notes, lab results, and payer policies to draft prior-authorization packets for nurses to review. Design the architecture so it passes Hospital InfoSec, prevents PHI leakage to external model logs, handles missing/ambiguous evidence safely, and produces FDA/payer-auditable sign-off records.&quot;", "rubric": [{"id": "JF10_d1_r1", "weight": 30, "html": "<em>PHI Boundary &amp; De-Identification (30%):<\/em> Enforces VPC-isolated inference (BAA-covered Bedrock/Azure or on-prem vLLM) AND defense-in-depth Safe Harbor PHI de-identification/tokenization (<code>clinical-audit-workbench<\/code> + <code>trustplane-firewall<\/code>) before any non-BAA boundary; zero raw PHI in application logs, metrics, or traces."}, {"id": "JF10_d1_r2", "weight": 25, "html": "<em>Clinical Grounding &amp; Risk-Stratified Abstention (25%):<\/em> Uses hybrid retrieval (<code>vericite-rag<\/code>) with exact span citations back to EHR note timestamps and payer policy clauses; routes high-risk/ambiguous cases (e.g., oncology dosing, conflicting lab values, missing pathology) to explicit abstention / mandatory specialist review."}, {"id": "JF10_d1_r3", "weight": 25, "html": "<em>Durable HITL &amp; 21 CFR Part 11 Auditability (25%):<\/em> Implements a durable clinician review queue capturing reviewer ID, role, timestamp, diff between AI draft and clinician-edited final text, reason code for overrides, and an append-only SHA-256 Merkle audit chain."}, {"id": "JF10_d1_r4", "weight": 20, "html": "<em>Change Control &amp; Validation (20%):<\/em> Treats prompt, retrieval index, and model checkpoint updates as versioned software releases (<code>policy_versions<\/code> + <code>replay_runs<\/code>) requiring clinical QA sign-off on a golden chart set before promotion."}], "signals": [{"id": "JF10_d1_s1", "html": "Explicitly notes <strong>automation bias<\/strong> (busy clinicians rubber-stamping AI drafts) and designs the HITL UI to highlight low-confidence fields, missing criteria, and clickable source spans rather than presenting a wall of polished prose."}, {"id": "JF10_d1_s2", "html": "Separates <strong>SaMD (Software as a Medical Device)<\/strong> diagnostic claims from <strong>clinical decision support / administrative drafting<\/strong> scope, explaining how wording and workflow design affect FDA regulatory classification."}]}, {"index": 2, "title": "Drill 2: War-Room — Audit Found Unredacted Patient MRNs in Trace Logs and a Silent Policy Regression (45 min)", "prompt_html": "&quot;During a quarterly compliance audit, InfoSec discovers two issues: (1) patient Medical Record Numbers (MRNs) and dates of birth appeared in debug telemetry for 6 days after a new ingestion connector shipped, and (2) an automated prompt update silently lowered the abstention threshold on pediatric dosing queries. Lead the incident response and systemic remediation.&quot;", "rubric": [{"id": "JF10_d2_r1", "weight": 25, "html": "<em>Containment &amp; Breach Protocol (25%):<\/em> Immediately disables verbose payload logging, snapshots affected log partitions for legal/privacy forensics (without spreading PHI further), rolls back the prompt via <code>policy_versions<\/code>, and notifies Privacy/Compliance Officer within internal SLA for HIPAA breach risk assessment."}, {"id": "JF10_d2_r2", "weight": 25, "html": "<em>Root-Cause Analysis (25%):<\/em> Identifies (1) missing centralized egress/log scrubbing middleware (new connector bypassed the redaction proxy) and (2) un-gated prompt edits shipped without a risk-stratified clinical regression suite."}, {"id": "JF10_d2_r3", "weight": 30, "html": "<em>Architectural Hardening (30%):<\/em> Enforces <strong>architectural chokepoints<\/strong>—every LLM call and log sink must traverse the PHI redaction proxy (<code>trustplane-firewall<\/code> / <code>clinical-audit-workbench<\/code> Safe Harbor scrubber) with structured log allowlists (log hashes/IDs, never raw note text); enforces immutable <code>policy_versions<\/code> with mandatory CI <code>PASS_RELEASE<\/code> + clinical-safety holdout approval."}, {"id": "JF10_d2_r4", "weight": 20, "html": "<em>Evidence &amp; Regulator Readiness (20%):<\/em> Generates a signed post-incident evidence pack documenting exact exposure window, affected record count, Merkle-verified remediation timestamp, and new automated regression tests blocking MRN/DOB leaks (<code>0<\/code> PHI leaks verified in CI)."}], "signals": [{"id": "JF10_d2_s1", "html": "Insists on <strong>allowlist-based telemetry<\/strong> (only explicitly non-PHI fields like <code>request_id<\/code>, <code>latency_ms<\/code>, <code>policy_version<\/code>, <code>chunk_sha256<\/code> may be logged) rather than relying solely on regex denylists to clean free-text debug logs."}]}, {"index": 3, "title": "Drill 3: Designing an FDA 21 CFR Part 11 & EU AI Act Evidence Pack Pipeline (45 min)", "prompt_html": "&quot;Your medical-device AI subsidiary (similar to Varian/Siemens Healthineers) is preparing for an external regulatory audit covering both US FDA 21 CFR Part 11 and EU AI Act high-risk technical documentation. Engineering currently has scattered Jira tickets, MLflow runs, and raw Postgres logs. Design the automated compliance-evidence pipeline.&quot;", "rubric": [{"id": "JF10_d3_r1", "weight": 25, "html": "<em>Traceability Matrix (25%):<\/em> Links every production decision back to a complete lineage tuple: <code>(input_hash, retrieved_guideline_hashes, model_checkpoint_sha, policy_version, abstention_score, clinician_signoff_id, timestamp)<\/code>."}, {"id": "JF10_d3_r2", "weight": 30, "html": "<em>Tamper-Evidence &amp; Electronic Signatures (30%):<\/em> Stores audit records in an append-only ledger chained via SHA-256 Merkle roots (<code>clinical-audit-workbench<\/code> pattern), with authenticated clinician sign-offs binding identity, timestamp, and intent (Approve/Modify/Reject) per 21 CFR Part 11."}, {"id": "JF10_d3_r3", "weight": 25, "html": "<em>Automated Continuous Compliance (25%):<\/em> Generates deterministic, self-contained ZIP evidence packs (manifest, Merkle proof verification script, CI test/red-team results, model card, subgroup performance metrics, and change-control log) directly from CI/production APIs."}, {"id": "JF10_d3_r4", "weight": 20, "html": "<em>Subgroup &amp; Drift Monitoring (20%):<\/em> Tracks calibration, abstention rate, and clinician override rate stratified by site, modality, and patient demographic subgroup to surface post-market drift early."}], "signals": [{"id": "JF10_d3_s1", "html": "Emphasizes <strong>clinician override rate<\/strong> as the highest-signal live clinical safety metric—a sudden spike in overrides on a specific site or CPT code often reveals EHR formatting drift weeks before formal incident reports arrive."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Treating HIPAA as &quot;just sign a BAA&quot;<\/strong><\/td>\n<td>Candidate assumes a cloud BAA solves privacy, ignoring raw PHI leaking into Datadog/Sentry logs, prompt caches, or eval exports.<\/td>\n<td>Enforce allowlist-only telemetry, Safe Harbor PHI scrubbing (<code>clinical-audit-workbench<\/code>), and zero-PHI-leak CI assertions (<code>ai-platform-mesh<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Uniform abstention across all risk tiers<\/strong><\/td>\n<td>Candidate uses one flat confidence threshold for administrative scheduling and oncology medication questions alike.<\/td>\n<td>Implement <strong>risk-stratified abstention<\/strong>: stricter thresholds and mandatory clinician HITL sign-off for high-acuity clinical categories.<\/td>\n<\/tr>\n<tr>\n<td><strong>Ignoring automation bias in HITL UX<\/strong><\/td>\n<td>Candidate adds a generic &quot;Approve&quot; button without inline citations, diffs, or uncertainty highlights.<\/td>\n<td>Surface exact quoted source spans (<code>vericite-rag<\/code>), highlight missing evidence explicitly, and log clinician edit diffs and override reasons.<\/td>\n<\/tr>\n<tr>\n<td><strong>Mutable audit logs<\/strong><\/td>\n<td>Candidate stores review events in a normal writable SQL table where rows can be silently updated or deleted.<\/td>\n<td>Use append-only tables anchored by a SHA-256 Merkle audit chain and exportable verification packs (<code>clinical-audit-workbench<\/code>).<\/td>\n<\/tr>\n<tr>\n<td><strong>Unversioned prompt/model changes in prod<\/strong><\/td>\n<td>Candidate lets product managers tweak clinical prompts live without regression testing or change-control logs.<\/td>\n<td>Require Git-backed <code>policy_versions<\/code>, <code>replay_runs<\/code> shadow evaluation on golden clinical charts, and recorded approval before promotion.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}, {"id": "JF11", "file": "jf11_forward_deployed_ai_architect_playbook.md", "short_title": "Forward-Deployed AI Architect", "full_title": "JF11 Conversion Playbook: Forward-Deployed AI Architect & Solutions Engineer", "mandate": "Embed directly with enterprise buyers to scope high-ROI AI workflows, wire LLMs and agents into messy CRM/ERP/VPC environments, ship a verifiable production proof in 30–90 days, clear InfoSec/procurement gates, and feed field gaps back to core product engineering.", "mandate_html": "Embed directly with enterprise buyers to scope high-ROI AI workflows, wire LLMs and agents into messy CRM/ERP/VPC environments, ship a verifiable production proof in 30–90 days, clear InfoSec/procurement gates, and feed field gaps back to core product engineering.", "salary_badge": "$204,487 F1000 (+15–25% OTE)", "salary_range": "$162k–$250k + OTE", "salary_k": 204, "demand_badge": "#3 Open Market (14.0% Open · 3.9% F1000)", "share_label": "14.0% Open · 3.9% F1000", "repos": ["ai-platform-mesh", "vericite-rag", "clinical-audit-workbench"], "accent": "#60a5fa", "market_html": "<p>Grounded in our December 26, 2026 live three-corpus sweep (<code>all-market-ai-jobs<\/code>, <code>fortune-1000-ai-jobs<\/code>, <code>ai-market-intelligence-atlas<\/code>):<\/p>\n<ul>\n<li><strong>Market Share:<\/strong> <strong><code>14.0%<\/code> of All-Market open AI roles (#3 largest family!)<\/strong> and <code>3.9%<\/code> of Fortune 1000 AI roles—the primary bridge between AI platform vendors/consultancies and traditional enterprises.<\/li>\n<li><strong>Observed USD Base:<\/strong> <strong><code>$204,487<\/code> Fortune 1000 median base<\/strong> (<code>$161,875<\/code> open-market median base), frequently paired with <strong><code>+15%–25%<\/code> variable/OTE<\/strong> tied to production deployments and expansion.<\/li>\n<li><strong>Why Enterprises Hire Aggressively Here:<\/strong> Most enterprises are stuck in &quot;pilot purgatory.&quot; They don&#x27;t need another slide deck—they need an engineer who can sit with a VP of Ops on Monday, connect to Snowflake/Salesforce/VPC by Wednesday, pass InfoSec review by Week 3, and prove measurable dollar ROI by Day 60.<\/li>\n<li><strong>Verified Live Employers &amp; Bands Observed:<\/strong><\/li>\n<li class=\"sub-item\"><strong>Salesforce<\/strong> — <em>Expert Agent Builder, Forward Deployed Engineering<\/em> (<code>$157,600–$287,900<\/code> base); <em>FDE Senior<\/em> (<code>$148,500–$223,900<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Provectus<\/strong> — <em>Sr. FDE AI Architect (Claude, AWS)<\/em> (<code>$180,000–$250,000<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Camunda<\/strong> — <em>AI Process FDE<\/em> (<code>$131,100–$211,400<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>CDW<\/strong> — <em>Principal Solutions Engineer<\/em> (<code>$164,000–$231,100<\/code> base)<\/li>\n<li class=\"sub-item\"><strong>Insight Enterprises<\/strong> · <strong>Chooch AI<\/strong> · <strong>Theodo<\/strong> · <strong>SFEIR<\/strong> · <strong>Capco<\/strong> · <strong>adesso<\/strong><\/li>\n<li><strong>Core Stack Required:<\/strong> Python, TypeScript, REST/GraphQL, SSO/OIDC/RBAC, VPC/PrivateLink networking, Anthropic Claude / AWS Bedrock / Azure OpenAI, Salesforce/SAP/ServiceNow/Snowflake connectors, live executive demos, ROI modeling, and InfoSec/DPA objection handling.<\/li>\n<\/ul>", "resume_html": "<h4>Recommended 1-Page Layout<\/h4>\n<ol>\n<li><strong>Header (3 lines):<\/strong> Name, Role Title (<code>Senior Forward-Deployed AI Architect<\/code>), GitHub, Live Interactive Studio &amp; Executive One-Pager (<code>https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html<\/code>), Email.<\/li>\n<li><strong>Summary (2 lines max):<\/strong> Lead with time-to-production (30–90 day enterprise deployments), VPC/InfoSec readiness (zero-leak BYOK, audit receipts), and business-metric ownership (deflection rate, handle-time reduction, cost-per-case).<\/li>\n<li><strong>Enterprise Deployment Stack (3 compact lines):<\/strong><\/li>\n<\/ol>\n<ul>\n<li class=\"sub-item\"><em>Cloud &amp; Integration:<\/em> AWS Bedrock, Azure OpenAI, Anthropic Claude, FastAPI/TypeScript, REST/GraphQL, SSO/OIDC RBAC, Docker/Cloud Run/VPC deployment.<\/li>\n<li class=\"sub-item\"><em>Grounded AI &amp; Governance:<\/em> Hybrid RAG with citation verification, HIPAA/PII redaction, zero-leak BYOK gateways, SHA-256 audit receipts, per-tenant FinOps metering.<\/li>\n<li class=\"sub-item\"><em>Customer &amp; GTM Execution:<\/em> Executive discovery, 45-minute live customer-document prototyping, InfoSec/CISO architecture reviews, build-vs.-buy TCO modeling.<\/li>\n<\/ul>\n<ol>\n<li><strong>Selected Deployable Systems / Field Engagements (60% of page):<\/strong> Lead with <code>ai-platform-mesh<\/code> (Embedded Mode + Upload Your Own Document + Proof Receipts), <code>vericite-rag<\/code>, and <code>clinical-audit-workbench<\/code> (regulated buyer proof), backed by <code>inferlens-bench<\/code> for TCO/capacity sizing.<\/li>\n<li><strong>Executive &amp; Technical Assets (10% of page):<\/strong> Link to 12-slide interactive architecture deck, 1-page executive tear-sheet, and live GitHub Pages showcases.<\/li>\n<\/ol>\n<h4>Quantified Bullet Blueprints (Mapped to Flagship Repos)<\/h4>\n<ul>\n<li><strong><code>ai-platform-mesh<\/code> (Primary Proof — Instant Customer Demo &amp; InfoSec Clearance):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Built <code>ai-platform-mesh<\/code> with single-container Embedded Mode (<code>PLATFORM_MESH_MODE=embedded<\/code>) for 1-command Fly.io / Render / Cloud Run customer pilots, live <code>POST /v1/mesh/ingest<\/code> (&#x27;Upload Your Own Document&#x27;) workflows, downloadable SHA-256 Proof Receipts (JSON/HTML), and zero-leak memory-only BYOK LLM routing (<code>openai<\/code>/<code>anthropic<\/code>/<code>gemini<\/code>/<code>ollama<\/code>) that passes enterprise InfoSec reviews with zero persisted credentials.&quot;<\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Automated pre-deployment assurance via a 24-probe red-team and groundedness release gate (<code>PASS_RELEASE 24/24<\/code>, <code>0<\/code> PHI leaks, <code>p95 ~41 ms<\/code>) plus per-tenant FinOps spend caps and CSV/JSON chargeback ledgers (<code>93+<\/code> tests, 7/7 Green CI).&quot;<\/li>\n<li><strong><code>vericite-rag<\/code> (Primary Proof — Customer Document Groundedness):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Delivered <code>vericite-rag<\/code> (FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval with RRF, span-level citation verification, and calibrated abstention; <code>Recall@5=0.9722<\/code>, <code>MRR=1.0000<\/code>, <code>22<\/code> tests) to eliminate unverified answers in high-stakes enterprise knowledge workflows.&quot;<\/li>\n<li><strong><code>clinical-audit-workbench<\/code> (Primary Proof — Regulated Vertical Deployment):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Architected <code>clinical-audit-workbench<\/code> (<code>21<\/code> tests) featuring HIPAA Safe Harbor PHI de-identification, risk-stratified abstention, a durable SQLite human-in-the-loop sign-off queue, and 21 CFR Part 11 / EU AI Act ZIP audit exports—unblocking healthcare and life-sciences procurement cycles.&quot;<\/li>\n<li><strong><code>inferlens-bench<\/code> (Secondary Proof — Buyer TCO &amp; Latency Sizing):<\/strong><\/li>\n<li class=\"sub-item\"><em>Blueprint:<\/em> &quot;Used <code>inferlens-bench<\/code> (<code>20<\/code> tests) to model customer TTFT/ITL SLOs, GPU/API cost curves, and multi-provider failover tradeoffs during pre-sales architecture scoping.&quot;<\/li>\n<\/ul>", "resume_copy_text": "# JF11 Conversion Playbook: Forward-Deployed AI Architect & Solutions Engineer — 1-Page Resume Blueprint\n\n### Recommended 1-Page Layout\n1. **Header (3 lines):** Name, Role Title (`Senior Forward-Deployed AI Architect`), GitHub, Live Interactive Studio & Executive One-Pager (`https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html`), Email.\n2. **Summary (2 lines max):** Lead with time-to-production (30–90 day enterprise deployments), VPC/InfoSec readiness (zero-leak BYOK, audit receipts), and business-metric ownership (deflection rate, handle-time reduction, cost-per-case).\n3. **Enterprise Deployment Stack (3 compact lines):**\n   - *Cloud & Integration:* AWS Bedrock, Azure OpenAI, Anthropic Claude, FastAPI/TypeScript, REST/GraphQL, SSO/OIDC RBAC, Docker/Cloud Run/VPC deployment.\n   - *Grounded AI & Governance:* Hybrid RAG with citation verification, HIPAA/PII redaction, zero-leak BYOK gateways, SHA-256 audit receipts, per-tenant FinOps metering.\n   - *Customer & GTM Execution:* Executive discovery, 45-minute live customer-document prototyping, InfoSec/CISO architecture reviews, build-vs.-buy TCO modeling.\n4. **Selected Deployable Systems / Field Engagements (60% of page):** Lead with `ai-platform-mesh` (Embedded Mode + Upload Your Own Document + Proof Receipts), `vericite-rag`, and `clinical-audit-workbench` (regulated buyer proof), backed by `inferlens-bench` for TCO/capacity sizing.\n5. **Executive & Technical Assets (10% of page):** Link to 12-slide interactive architecture deck, 1-page executive tear-sheet, and live GitHub Pages showcases.\n\n### Quantified Bullet Blueprints (Mapped to Flagship Repos)\n\n- **`ai-platform-mesh` (Primary Proof — Instant Customer Demo & InfoSec Clearance):**\n  - *Blueprint:* \"Built `ai-platform-mesh` with single-container Embedded Mode (`PLATFORM_MESH_MODE=embedded`) for 1-command Fly.io / Render / Cloud Run customer pilots, live `POST /v1/mesh/ingest` ('Upload Your Own Document') workflows, downloadable SHA-256 Proof Receipts (JSON/HTML), and zero-leak memory-only BYOK LLM routing (`openai`/`anthropic`/`gemini`/`ollama`) that passes enterprise InfoSec reviews with zero persisted credentials.\"\n  - *Blueprint:* \"Automated pre-deployment assurance via a 24-probe red-team and groundedness release gate (`PASS_RELEASE 24/24`, `0` PHI leaks, `p95 ~41 ms`) plus per-tenant FinOps spend caps and CSV/JSON chargeback ledgers (`93+` tests, 7/7 Green CI).\"\n- **`vericite-rag` (Primary Proof — Customer Document Groundedness):**\n  - *Blueprint:* \"Delivered `vericite-rag` (FastAPI + SQLite FTS5 BM25 + SVD dense hybrid retrieval with RRF, span-level citation verification, and calibrated abstention; `Recall@5=0.9722`, `MRR=1.0000`, `22` tests) to eliminate unverified answers in high-stakes enterprise knowledge workflows.\"\n- **`clinical-audit-workbench` (Primary Proof — Regulated Vertical Deployment):**\n  - *Blueprint:* \"Architected `clinical-audit-workbench` (`21` tests) featuring HIPAA Safe Harbor PHI de-identification, risk-stratified abstention, a durable SQLite human-in-the-loop sign-off queue, and 21 CFR Part 11 / EU AI Act ZIP audit exports—unblocking healthcare and life-sciences procurement cycles.\"\n- **`inferlens-bench` (Secondary Proof — Buyer TCO & Latency Sizing):**\n  - *Blueprint:* \"Used `inferlens-bench` (`20` tests) to model customer TTFT/ITL SLOs, GPU/API cost curves, and multi-provider failover tradeoffs during pre-sales architecture scoping.\"\n\n---", "drills": [{"index": 1, "title": "Drill 1: Ambiguous Executive Discovery & 30-Day Pilot Scoping (45 min)", "prompt_html": "&quot;Role-play: I am the VP of Claims Operations at a Fortune 500 insurer. We have 1,400 adjusters spending 18 minutes per claim reading PDFs, policy docs, and repair estimates. Our CEO wants &#x27;Agentic AI&#x27; in production by end of quarter, but Legal is terrified of hallucinations and IT says our core claims system has no modern API. Scope our 30-day pilot.&quot;", "rubric": [{"id": "JF11_d1_r1", "weight": 25, "html": "<em>Discovery &amp; Narrowing (25%):<\/em> Asks sharp clarifying questions first—baseline error rate, which 20% of claim types drive 80% of volume, read-only vs. write-back requirements, and who owns sign-off (Ops + InfoSec + Legal). Refuses to boil the ocean."}, {"id": "JF11_d1_r2", "weight": 25, "html": "<em>Pragmatic Wedge Architecture (25%):<\/em> Proposes a <strong>human-in-the-loop (HITL) decision-support wedge<\/strong> for Phase 1 (auto-extract + grounded citations + confidence score + 1-click adjuster approve/edit) rather than autonomous payout, sidestepping legacy write-API blockers while proving measurable handle-time savings."}, {"id": "JF11_d1_r3", "weight": 25, "html": "<em>De-Risking Legal &amp; InfoSec (25%):<\/em> Brings concrete controls to the table on Day 1: VPC/Bedrock or zero-leak BYOK, PII redaction, span-level citations (<code>vericite-rag<\/code> pattern), calibrated abstention on low-confidence claims, and downloadable SHA-256 audit receipts."}, {"id": "JF11_d1_r4", "weight": 25, "html": "<em>Success Criteria &amp; Exit Gate (25%):<\/em> Defines a written 30-day scorecard before writing code (e.g., 50-claim golden eval set graded by senior adjusters, citation accuracy &gt;= 98%, median handle time reduced &gt;= 35%, InfoSec sign-off complete)."}], "signals": [{"id": "JF11_d1_s1", "html": "Explicitly asks <strong>&quot;What happens when the model is wrong?&quot;<\/strong> and designs the adjuster override UX + audit trail before discussing model selection."}, {"id": "JF11_d1_s2", "html": "Translates technical metrics (<code>Recall@5<\/code>, <code>p95 latency<\/code>) into P&amp;L terms (<code>minutes saved per claim * claim volume * loaded adjuster hourly rate<\/code>)."}]}, {"index": 2, "title": "Drill 2: Live 45-Minute Rapid Prototype & Customer-Doc Walkthrough (45 min)", "prompt_html": "&quot;Here is a messy 12-page customer SOP PDF and a CSV of 30 support tickets. In 45 minutes, build and demo a working prototype that ingests the SOP, answers incoming tickets with exact section citations, refuses out-of-scope questions, and logs token cost per ticket.&quot;", "rubric": [{"id": "JF11_d2_r1", "weight": 25, "html": "<em>Time-Boxed Execution (25%):<\/em> Gets an end-to-end vertical slice working by minute 20 (ingest → hybrid search → cited answer → JSON receipt) before polishing UI or edge cases."}, {"id": "JF11_d2_r2", "weight": 30, "html": "<em>Groundedness &amp; Abstention (30%):<\/em> Explicitly demonstrates <strong>both<\/strong> a valid in-scope ticket (with exact quoted span + section ID) and an adversarial/out-of-scope ticket where the system cleanly abstains instead of guessing."}, {"id": "JF11_d2_r3", "weight": 25, "html": "<em>Production Awareness (25%):<\/em> Shows structured error handling, latency/token cost per request, and zero hardcoded API keys (environment or memory-only BYOK)."}, {"id": "JF11_d2_r4", "weight": 20, "html": "<em>Executive Storytelling (20%):<\/em> Closes with a 3-minute layman-readable demo framed around buyer outcomes, followed by an honest list of what is mocked today vs. what hardens in Weeks 2–4 (SSO, VPC peering, CI evals)."}], "signals": [{"id": "JF11_d2_s1", "html": "Never fakes an answer or hides a failure during the live demo; shows the raw retrieval chunks and abstention threshold live so technical evaluators trust the prototype."}]}, {"index": 3, "title": "Drill 3: Handling Hostile CISO & Procurement Architecture Objections (45 min)", "prompt_html": "&quot;You are pitching a $400k annual AI deployment to a bank&#x27;s CISO and Enterprise Architect. They hit you with four blockers: (1) &#x27;Will our data train the vendor&#x27;s model?&#x27;, (2) &#x27;Our data cannot leave our AWS VPC&#x27;, (3) &#x27;How do we prove to regulators why the AI gave answer X six months ago?&#x27;, and (4) &#x27;How do we stop one rogue team from burning $50k in tokens over a weekend?&#x27;&quot;", "rubric": [{"id": "JF11_d3_r1", "weight": 25, "html": "<em>Blocker 1 — Data Retention (25%):<\/em> Distinguishes zero-data-retention (ZDR) enterprise agreements, Bedrock/Azure private endpoints, and memory-only BYOK gateways; confirms zero training on customer payloads and zero secret persistence."}, {"id": "JF11_d3_r2", "weight": 25, "html": "<em>Blocker 2 — VPC Residency (25%):<\/em> Draws a clean VPC deployment topology (PrivateLink / VPC endpoints, single-container deployable runtime inside customer cloud, outbound egress allowlist, KMS customer-managed encryption keys)."}, {"id": "JF11_d3_r3", "weight": 25, "html": "<em>Blocker 3 — 6-Month Audit Reproducibility (25%):<\/em> Specifies immutable receipts recording exact prompt hash, retrieved chunk hashes, model/checkpoint ID, <code>policy_version<\/code>, and SHA-256 Merkle chain (<code>clinical-audit-workbench<\/code> / <code>ai-platform-mesh<\/code> pattern) exportable as a regulator ZIP pack."}, {"id": "JF11_d3_r4", "weight": 25, "html": "<em>Blocker 4 — Runaway Spend Control (25%):<\/em> Shows hard per-tenant/per-BU token and dollar caps enforced at the gateway layer, real-time alerts at 50%/80%/100%, and automated fallback to a cheaper model or graceful 429 throttle."}], "signals": [{"id": "JF11_d3_s1", "html": "Answers every CISO question with <strong>verifiable engineering artifacts<\/strong> (architecture diagram, live receipt JSON, CI test log) rather than vague sales assurances (&quot;our platform is compliant&quot;)."}]}], "redflags_html": "<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr>\n<th>Failure Mode<\/th>\n<th>How Interviewers Catch It<\/th>\n<th>How to Counter It<\/th>\n<\/tr><\/thead><tbody>\n<tr>\n<td><strong>Demo-ware that dies on customer data<\/strong><\/td>\n<td>Candidate shows pre-canned happy-path prompts that break when the interviewer uploads a real PDF.<\/td>\n<td>Build every demo around live <code>Upload Your Own Document<\/code> ingestion (<code>ai-platform-mesh<\/code>) with explicit abstention on missing evidence.<\/td>\n<\/tr>\n<tr>\n<td><strong>Over-engineering Week 1<\/strong><\/td>\n<td>Candidate proposes a 6-month fine-tuning + custom Kubernetes cluster roadmap for a 30-day pilot.<\/td>\n<td>Start with hybrid RAG + prompt/policy controls + managed VPC inference in Week 1; graduate to fine-tuning (<code>dataforge-align<\/code>) or self-hosted vLLM (<code>inferlens-bench<\/code>) only when evals or unit economics prove the need.<\/td>\n<\/tr>\n<tr>\n<td><strong>Hand-waving InfoSec &amp; procurement<\/strong><\/td>\n<td>Candidate says &quot;our security team will handle the questionnaire later.&quot;<\/td>\n<td>Lead proactively with VPC residency, PII redaction, zero-leak BYOK, and cryptographic audit receipts during the first architecture call.<\/td>\n<\/tr>\n<tr>\n<td><strong>Forgetting the product feedback loop<\/strong><\/td>\n<td>Candidate behaves like a one-off custom agency writing throwaway client scripts.<\/td>\n<td>Explain how field workarounds (e.g., an SAP connector or new red-team probe) are generalized into reusable platform primitives and fed back to core engineering.<\/td>\n<\/tr>\n<tr>\n<td><strong>Talking only to engineers—or only to executives<\/strong><\/td>\n<td>Candidate either drowns a VP in embedding dimensions or fails a Staff Engineer&#x27;s VPC/auth whiteboard.<\/td>\n<td>Practice dual-altitude delivery: open with a 2-minute business ROI + risk summary, then drop cleanly into exact APIs, latency numbers, and security boundaries when asked.<\/td>\n<\/tr>\n<\/tbody><\/table><\/div>"}]</script>
+  <script>
+    (() => {
+      const TRACKS = JSON.parse(document.getElementById("tracks-data").textContent);
+      const SCORE_KEY = "career_kit_drill_scores_v1";
+      const THEME_KEY = "career_kit_theme";
+      const ACTIVE_TRACK_KEY = "career_kit_active_track";
+
+      let scores = {};
+      try {
+        scores = JSON.parse(localStorage.getItem(SCORE_KEY) || "{}");
+      } catch (_) {
+        scores = {};
+      }
+
+      let activeTrackId = localStorage.getItem(ACTIVE_TRACK_KEY) || "JF03";
+      if (!TRACKS.some((t) => t.id === activeTrackId)) activeTrackId = TRACKS[0].id;
+      let activeTab = "all";
+      const timers = {};
+
+      const themeToggle = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function saveScores() {
+        try { localStorage.setItem(SCORE_KEY, JSON.stringify(scores)); } catch (_) {}
+      }
+
+      function calcDrillScore(drill) {
+        let totalWeight = 0;
+        let earned = 0;
+        drill.rubric.forEach((r) => {
+          totalWeight += r.weight;
+          if (scores[r.id]) earned += r.weight;
+        });
+        if (!totalWeight) return 0;
+        return Math.round((earned / totalWeight) * 100);
+      }
+
+      function calcTrackReadiness(track) {
+        if (!track.drills.length) return 0;
+        const sum = track.drills.reduce((acc, d) => acc + calcDrillScore(d), 0);
+        return Math.round(sum / track.drills.length);
+      }
+
+      function scoreBandClass(pct) {
+        if (pct >= 85) return "score-high";
+        if (pct >= 60) return "score-mid";
+        return "score-low";
+      }
+
+      function scoreBandLabel(pct) {
+        if (pct >= 85) return `${pct}% · Strong Hire`;
+        if (pct >= 60) return `${pct}% · Hire`;
+        return `${pct}% · Practice`;
+      }
+
+      function renderSidebar() {
+        const list = document.getElementById("trackList");
+        list.innerHTML = "";
+        let totalPct = 0;
+        TRACKS.forEach((t) => {
+          const pct = calcTrackReadiness(t);
+          totalPct += pct;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "track-btn" + (t.id === activeTrackId ? " active" : "");
+          btn.dataset.trackId = t.id;
+          btn.innerHTML = `
+            <div class="track-btn-top">
+              <span class="track-id" style="border-left: 3px solid ${t.accent}">${t.id}</span>
+              <span class="track-readiness">${pct}% drill score</span>
+            </div>
+            <div class="track-name">${t.short_title}</div>
+            <div class="track-meta-line">
+              <span>${t.salary_range}</span>
+              <span>${t.share_label}</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            activeTrackId = t.id;
+            try { localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); } catch (_) {}
+            renderAll();
+          });
+          list.appendChild(btn);
+        });
+        const avg = Math.round(totalPct / TRACKS.length);
+        document.getElementById("overallReadiness").textContent = `${avg}% avg ready`;
+      }
+
+      function copyResumeBlueprint(track) {
+        const text = track.resume_copy_text;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`Copied ${track.id} Resume Blueprint to clipboard`),
+            () => fallbackCopy(text, track.id)
+          );
+        } else {
+          fallbackCopy(text, track.id);
+        }
+      }
+
+      function fallbackCopy(text, trackId) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(`Copied ${trackId} Resume Blueprint to clipboard`);
+        } catch (_) {
+          showToast("Copy blocked by browser — select text manually");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderHero(track) {
+        const pct = calcTrackReadiness(track);
+        const hero = document.getElementById("heroCard");
+        hero.innerHTML = `
+          <div class="hero-top">
+            <div>
+              <span class="track-id" style="border-left: 3px solid ${track.accent}">${track.id} · Target Conversion Playbook</span>
+              <h2 class="hero-title">${track.full_title}</h2>
+              <p class="hero-mandate">${track.mandate_html}</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="copyResumeBtn" class="btn btn-primary" type="button">Copy Resume Blueprint</button>
+              <button id="resetTrackBtn" class="btn" type="button">Reset Track Scores</button>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-salary">Comp: ${track.salary_badge}</span>
+            <span class="badge badge-demand">Demand: ${track.demand_badge}</span>
+            ${track.repos.map((r) => `<span class="badge badge-repo">Proof: ${r}</span>`).join("")}
+          </div>
+          <div class="comp-strip">
+            <div class="comp-cell">
+              <div class="comp-label">USD Base Band</div>
+              <div class="comp-value">${track.salary_range}</div>
+            </div>
+            <div class="comp-cell">
+              <div class="comp-label">Market Share / Anchor</div>
+              <div class="comp-value">${track.share_label}</div>
+            </div>
+            <div class="comp-cell">
+              <div class="comp-label">Timed War-Room Drills</div>
+              <div class="comp-value">${track.drills.length} × 45 min</div>
+            </div>
+            <div class="comp-cell">
+              <div class="comp-label">Self-Scored Readiness</div>
+              <div class="comp-value">${pct}%</div>
+            </div>
+          </div>
+        `;
+        document.getElementById("copyResumeBtn").addEventListener("click", () => copyResumeBlueprint(track));
+        document.getElementById("resetTrackBtn").addEventListener("click", () => {
+          track.drills.forEach((d) => {
+            d.rubric.forEach((r) => delete scores[r.id]);
+            d.signals.forEach((s) => delete scores[s.id]);
+          });
+          saveScores();
+          renderAll();
+          showToast(`Reset interview drill scores for ${track.id}`);
+        });
+      }
+
+      function formatMMSS(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function attachTimer(timerKey, displayEl, startBtn, resetBtn) {
+        if (!timers[timerKey]) {
+          timers[timerKey] = { remaining: 45 * 60, running: false, interval: null };
+        }
+        const st = timers[timerKey];
+        displayEl.textContent = formatMMSS(st.remaining);
+        startBtn.textContent = st.running ? "Pause" : "Start 45m";
+
+        startBtn.addEventListener("click", () => {
+          if (st.running) {
+            clearInterval(st.interval);
+            st.running = false;
+            startBtn.textContent = "Resume";
+          } else {
+            st.running = true;
+            startBtn.textContent = "Pause";
+            st.interval = setInterval(() => {
+              if (st.remaining > 0) {
+                st.remaining -= 1;
+                displayEl.textContent = formatMMSS(st.remaining);
+              } else {
+                clearInterval(st.interval);
+                st.running = false;
+                startBtn.textContent = "Done";
+              }
+            }, 1000);
+          }
+        });
+
+        resetBtn.addEventListener("click", () => {
+          clearInterval(st.interval);
+          st.running = false;
+          st.remaining = 45 * 60;
+          displayEl.textContent = formatMMSS(st.remaining);
+          startBtn.textContent = "Start 45m";
+        });
+      }
+
+      function buildDrillsSection(track) {
+        const card = document.createElement("section");
+        card.className = "section-card";
+        card.innerHTML = `
+          <div class="section-head">
+            <h3>3. Timed System-Design & War-Room Interview Drills (Self-Scoring)</h3>
+            <span class="track-readiness">Persisted automatically in localStorage</span>
+          </div>
+        `;
+        track.drills.forEach((d) => {
+          const pct = calcDrillScore(d);
+          const wrap = document.createElement("div");
+          wrap.className = "drill-card";
+          const timerKey = `${track.id}_d${d.index}`;
+          wrap.innerHTML = `
+            <div class="drill-head">
+              <h4 class="drill-title">${d.title}</h4>
+              <div class="drill-controls">
+                <span class="score-pill ${scoreBandClass(pct)}">${scoreBandLabel(pct)}</span>
+                <span class="score-pill" data-timer-display>45:00</span>
+                <button class="btn btn-sm" type="button" data-timer-start>Start 45m</button>
+                <button class="btn btn-sm" type="button" data-timer-reset>Reset</button>
+              </div>
+            </div>
+            <div class="drill-prompt"><strong>Prompt:</strong> ${d.prompt_html}</div>
+            <div class="checklist-group-title">Concrete Grading Rubric (Check each criterion you nailed)</div>
+            <div data-rubric-list></div>
+            <div class="checklist-group-title">Strong-Hire Bonus Signals</div>
+            <div data-signal-list></div>
+          `;
+          const rList = wrap.querySelector("[data-rubric-list]");
+          d.rubric.forEach((r) => {
+            const label = document.createElement("label");
+            label.className = "check-item";
+            const checked = scores[r.id] ? "checked" : "";
+            label.innerHTML = `<input type="checkbox" ${checked} /> <span>${r.html}</span>`;
+            label.querySelector("input").addEventListener("change", (e) => {
+              scores[r.id] = e.target.checked;
+              saveScores();
+              renderSidebar();
+              renderHero(track);
+              const pill = wrap.querySelector(".score-pill");
+              const newPct = calcDrillScore(d);
+              pill.className = `score-pill ${scoreBandClass(newPct)}`;
+              pill.textContent = scoreBandLabel(newPct);
+            });
+            rList.appendChild(label);
+          });
+
+          const sList = wrap.querySelector("[data-signal-list]");
+          d.signals.forEach((s) => {
+            const label = document.createElement("label");
+            label.className = "check-item";
+            const checked = scores[s.id] ? "checked" : "";
+            label.innerHTML = `<input type="checkbox" ${checked} /> <span>${s.html}</span>`;
+            label.querySelector("input").addEventListener("change", (e) => {
+              scores[s.id] = e.target.checked;
+              saveScores();
+            });
+            sList.appendChild(label);
+          });
+
+          attachTimer(
+            timerKey,
+            wrap.querySelector("[data-timer-display]"),
+            wrap.querySelector("[data-timer-start]"),
+            wrap.querySelector("[data-timer-reset]")
+          );
+          card.appendChild(wrap);
+        });
+        return card;
+      }
+
+      function buildCompareSection() {
+        const card = document.createElement("section");
+        card.className = "section-card";
+        const maxK = Math.max(...TRACKS.map((t) => t.salary_k));
+        const rows = TRACKS.map((t) => {
+          const widthPct = Math.round((t.salary_k / maxK) * 100);
+          const ready = calcTrackReadiness(t);
+          return `
+            <tr>
+              <td><span class="track-id" style="border-left:3px solid ${t.accent}">${t.id}</span></td>
+              <td><strong>${t.short_title}</strong></td>
+              <td>${t.demand_badge}</td>
+              <td>
+                <div style="font-family:var(--font-mono); font-size:0.8rem; margin-bottom:4px;">${t.salary_badge}</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${widthPct}%; background:${t.accent};"></div></div>
+              </td>
+              <td>${t.repos.map((r) => `<code>${r}</code>`).join(" ")}</td>
+              <td><span class="score-pill ${scoreBandClass(ready)}">${ready}%</span></td>
+            </tr>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="section-head">
+            <h3>All 8 AI Role Tracks — Salary, Demand & Proof Matrix</h3>
+            <span class="track-readiness">Click any track on the left to open its playbook</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Track</th>
+                  <th>Role Family</th>
+                  <th>Market Demand Signal</th>
+                  <th>Observed USD Base</th>
+                  <th>Primary Flagship Proof</th>
+                  <th>Drill Ready</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+        return card;
+      }
+
+      function renderContent(track) {
+        const area = document.getElementById("contentArea");
+        area.innerHTML = "";
+
+        if (activeTab === "compare") {
+          area.appendChild(buildCompareSection());
+          return;
+        }
+
+        if (activeTab === "all" || activeTab === "market") {
+          const sec = document.createElement("section");
+          sec.className = "section-card prose";
+          sec.innerHTML = `
+            <div class="section-head">
+              <h3>1. Exact Market Demand & Verified USD Base Band</h3>
+              <span class="badge badge-salary">${track.salary_badge}</span>
+            </div>
+            ${track.market_html}
+          `;
+          area.appendChild(sec);
+        }
+
+        if (activeTab === "all" || activeTab === "resume") {
+          const sec = document.createElement("section");
+          sec.className = "section-card prose";
+          sec.innerHTML = `
+            <div class="section-head">
+              <h3>2. Tailored 1-Page Resume Structure & Bullet Blueprints</h3>
+              <button class="btn btn-primary btn-sm" type="button" data-copy-inline>Copy Resume Blueprint</button>
+            </div>
+            ${track.resume_html}
+          `;
+          sec.querySelector("[data-copy-inline]").addEventListener("click", () => copyResumeBlueprint(track));
+          area.appendChild(sec);
+        }
+
+        if (activeTab === "all" || activeTab === "drills") {
+          area.appendChild(buildDrillsSection(track));
+        }
+
+        if (activeTab === "all" || activeTab === "redflags") {
+          const sec = document.createElement("section");
+          sec.className = "section-card prose";
+          sec.innerHTML = `
+            <div class="section-head">
+              <h3>4. Red Flags & Common Failure Modes</h3>
+              <span class="badge badge-demand">Interview Audit</span>
+            </div>
+            ${track.redflags_html}
+          `;
+          area.appendChild(sec);
+        }
+      }
+
+      function renderAll() {
+        const track = TRACKS.find((t) => t.id === activeTrackId) || TRACKS[0];
+        renderSidebar();
+        renderHero(track);
+        renderContent(track);
+      }
+
+      document.querySelectorAll(".subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("active", b === btn));
+          const track = TRACKS.find((t) => t.id === activeTrackId) || TRACKS[0];
+          renderContent(track);
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

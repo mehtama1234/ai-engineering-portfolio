@@ -1,0 +1,103 @@
+"""Verification suite for the 8-track Target-Role Conversion Kit and Career Command Center."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
+INDEX_HTML = CAREER_KIT_DIR / "index.html"
+README_MD = CAREER_KIT_DIR / "README.md"
+
+EXPECTED_PLAYBOOKS = {
+    "JF02": "jf02_post_training_rl_evals_playbook.md",
+    "JF03": "jf03_applied_ai_grounded_rag_playbook.md",
+    "JF04": "jf04_agentic_harness_engineer_playbook.md",
+    "JF05": "jf05_ai_platform_inference_playbook.md",
+    "JF08": "jf08_robotics_physical_ai_playbook.md",
+    "JF09": "jf09_ai_security_safety_playbook.md",
+    "JF10": "jf10_clinical_regulated_ai_playbook.md",
+    "JF11": "jf11_forward_deployed_ai_architect_playbook.md",
+}
+
+BANNED_CLICHES = [
+    "revolutionary",
+    "paradigm shift",
+    "state-of-the-art",
+    "holistic",
+    "unlocks",
+    "seamless",
+]
+
+EXTERNAL_CDN_PATTERNS = [
+    r"https?://cdn\.",
+    r"https?://unpkg\.com",
+    r"https?://cdn\.jsdelivr\.net",
+    r"https?://cdnjs\.cloudflare\.com",
+    r"https?://fonts\.googleapis\.com",
+    r"https?://fonts\.gstatic\.com",
+    r"<script[^>]+src=",
+    r"<link[^>]+rel=[\"']stylesheet[\"'][^>]+href=[\"']https?://",
+]
+
+LIVE_ATLAS_URLS = [
+    "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
+    "https://mehtama1234.github.io/fortune-1000-ai-jobs/",
+    "https://mehtama1234.github.io/all-market-ai-jobs/",
+]
+
+
+def test_all_eight_playbooks_exist_and_are_structured() -> None:
+    for track_id, filename in EXPECTED_PLAYBOOKS.items():
+        path = CAREER_KIT_DIR / filename
+        assert path.exists(), f"Missing playbook for {track_id}: {path}"
+        content = path.read_text(encoding="utf-8")
+        assert track_id in content, f"{filename} missing track ID {track_id}"
+        assert "## 1." in content, f"{filename} missing Section 1 (Market Demand)"
+        assert "## 2." in content, f"{filename} missing Section 2 (Resume Blueprint)"
+        assert "## 3." in content, f"{filename} missing Section 3 (Interview Drills)"
+        assert "## 4." in content, f"{filename} missing Section 4 (Red Flags)"
+        assert content.count("### Drill ") == 3, f"{filename} must have exactly 3 timed drills"
+
+
+def test_readme_indexes_all_eight_tracks() -> None:
+    assert README_MD.exists(), "Missing docs/career-kit/README.md"
+    readme = README_MD.read_text(encoding="utf-8")
+    for track_id, filename in EXPECTED_PLAYBOOKS.items():
+        assert track_id in readme, f"README missing track ID {track_id}"
+        assert filename in readme, f"README missing link to {filename}"
+
+
+def test_zero_banned_cliches_across_playbooks_readme_and_html() -> None:
+    files = [CAREER_KIT_DIR / fn for fn in EXPECTED_PLAYBOOKS.values()]
+    files.extend([README_MD, INDEX_HTML])
+    for path in files:
+        assert path.exists(), f"Expected file does not exist: {path}"
+        lower_text = path.read_text(encoding="utf-8").lower()
+        for cliche in BANNED_CLICHES:
+            assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {path.name}"
+
+
+def test_career_kit_html_zero_cdn_and_all_tracks_and_features() -> None:
+    assert INDEX_HTML.exists(), "Missing compiled docs/career-kit/index.html"
+    html_text = INDEX_HTML.read_text(encoding="utf-8")
+
+    # Zero external CDN links or external script/stylesheet tags
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, html_text, flags=re.IGNORECASE), (
+            f"External CDN/asset pattern '{pattern}' found in {INDEX_HTML}"
+        )
+
+    # All 8 track IDs present
+    for track_id in EXPECTED_PLAYBOOKS:
+        assert f'"{track_id}"' in html_text, f"Track ID {track_id} missing from {INDEX_HTML}"
+
+    # Interactive studio features present
+    assert "Copy Resume Blueprint" in html_text
+    assert "localStorage" in html_text
+    assert "themeToggle" in html_text
+
+    # All 3 live GitHub Pages market atlas links present
+    for url in LIVE_ATLAS_URLS:
+        assert url in html_text, f"Missing live market atlas link {url} in {INDEX_HTML}"

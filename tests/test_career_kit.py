@@ -7,6 +7,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_INDEX_HTML = REPO_ROOT / "docs" / "index.html"
+EVIDENCE_HTML = REPO_ROOT / "docs" / "evidence.html"
 CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
 INDEX_HTML = CAREER_KIT_DIR / "index.html"
 README_MD = CAREER_KIT_DIR / "README.md"
@@ -66,6 +67,13 @@ FLAGSHIP_REPO_URLS = [
     "https://github.com/mehtama1234/clinical-audit-workbench",
 ]
 
+ALL_NINE_ECOSYSTEM_REPO_URLS = [
+    *FLAGSHIP_REPO_URLS,
+    "https://github.com/mehtama1234/ai-market-intelligence-atlas",
+    "https://github.com/mehtama1234/fortune-1000-ai-jobs",
+    "https://github.com/mehtama1234/all-market-ai-jobs",
+]
+
 
 def test_all_seventeen_playbooks_exist_and_are_structured() -> None:
     assert len(EXPECTED_PLAYBOOKS) == 17
@@ -91,7 +99,7 @@ def test_readme_indexes_all_seventeen_tracks() -> None:
 
 def test_zero_banned_cliches_across_playbooks_readme_and_html() -> None:
     files = [CAREER_KIT_DIR / fn for fn in EXPECTED_PLAYBOOKS.values()]
-    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML])
+    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML, EVIDENCE_HTML])
     for path in files:
         assert path.exists(), f"Expected file does not exist: {path}"
         lower_text = path.read_text(encoding="utf-8").lower()
@@ -178,3 +186,43 @@ def test_docs_hub_index_html_zero_cdn_cliches_and_links() -> None:
     # Links all 6 flagship engineering repositories
     for url in FLAGSHIP_REPO_URLS:
         assert url in html_text, f"Missing flagship repo link {url} in {DOCS_INDEX_HTML}"
+
+    # Links the 17-Track Evidence Proof Matrix
+    assert 'href="evidence.html"' in html_text
+    assert "17-Track Evidence Proof Matrix" in html_text
+
+
+def test_evidence_matrix_html_zero_cdn_cliches_tracks_and_repos() -> None:
+    assert EVIDENCE_HTML.exists(), "Missing compiled docs/evidence.html"
+    html_text = EVIDENCE_HTML.read_text(encoding="utf-8")
+
+    # Zero external CDN links or external script/stylesheet tags
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, html_text, flags=re.IGNORECASE), (
+            f"External CDN/asset pattern '{pattern}' found in {EVIDENCE_HTML}"
+        )
+
+    # Zero banned cliches
+    lower_text = html_text.lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {EVIDENCE_HTML}"
+
+    # All 17 track IDs (JF01-JF12 + NE01-NE05) present
+    for track_id in EXPECTED_PLAYBOOKS:
+        assert f'"{track_id}"' in html_text, f"Track ID {track_id} missing from {EVIDENCE_HTML}"
+
+    # All 9 ecosystem repos linked with GitHub URLs
+    assert len(ALL_NINE_ECOSYSTEM_REPO_URLS) == 9
+    for url in ALL_NINE_ECOSYSTEM_REPO_URLS:
+        assert url in html_text, f"Missing ecosystem repo URL {url} in {EVIDENCE_HTML}"
+
+    # Interactive controls & navigation links
+    assert 'data-category-filter="all"' in html_text
+    assert 'data-category-filter="technical"' in html_text
+    assert 'data-category-filter="executive_public"' in html_text
+    assert 'id="repoFilter"' in html_text
+    assert 'id="keywordSearch"' in html_text
+    assert 'id="themeToggle"' in html_text
+    assert 'href="index.html"' in html_text
+    assert 'href="career-kit/index.html"' in html_text
+    assert "localStorage" in html_text

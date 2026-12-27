@@ -622,6 +622,7 @@ def render_html(counts: dict[str, int]) -> str:
     </div>
     <nav class="topbar-actions" aria-label="Primary Hub Links">
       <a class="nav-link" href="career-kit/index.html">17-Track Career Kit</a>
+      <a class="nav-link" href="evidence.html">17-Track Evidence Matrix</a>
       <a class="nav-link" href="#market-hubs">3 Market Hubs</a>
       <a class="nav-link" href="#flagship-systems">6 Flagship Systems</a>
       <button id="themeToggle" class="btn btn-sm" type="button" aria-label="Toggle light and dark theme">Light Mode</button>
@@ -639,6 +640,7 @@ def render_html(counts: dict[str, int]) -> str:
       </p>
       <div class="hero-cta-row">
         <a class="btn btn-primary" href="career-kit/index.html">Open 17-Track Career Command Center →</a>
+        <a class="btn" href="evidence.html">17-Track Evidence Proof Matrix →</a>
         <a class="btn" href="https://mehtama1234.github.io/ai-market-intelligence-atlas/" target="_blank" rel="noopener noreferrer">Startup ATS Atlas ↗</a>
         <a class="btn" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">Flagship Mesh Repo ↗</a>
       </div>
@@ -682,6 +684,7 @@ def render_html(counts: dict[str, int]) -> str:
           </ul>
           <div class="card-actions" style="margin-top: 1rem;">
             <a class="btn btn-primary" href="career-kit/index.html">Launch Career Command Center →</a>
+            <a class="btn" href="evidence.html">Open 17-Track Evidence Proof Matrix →</a>
             <a class="btn" href="career-kit/README.md">Browse Markdown Index</a>
           </div>
         </div>
@@ -698,6 +701,22 @@ def render_html(counts: dict[str, int]) -> str:
             <strong>Total Timed War-Room Drills</strong>
             <span class="count-badge">{drills_count} Graded Drills</span>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1rem; border-color: var(--green);">
+        <div class="card-top">
+          <span class="pill" style="border-left: 3px solid var(--green)">Traceable Proof Matrix</span>
+          <span class="mono-meta">17 Tracks · 9 Ecosystem Repos · Interactive Filters</span>
+        </div>
+        <h3>17-Track Evidence Proof Matrix (<code>docs/evidence.html</code>)</h3>
+        <p>
+          Inspect how every technical (JF01–JF12) and executive/public-sector (NE01–NE05) career track maps to
+          verified USD base bands, primary and secondary flagship repositories, and concrete proof artifacts
+          (SHA-256 receipts, policy replay diffs, TTFT/TPOT benchmarks, DPO eval gates, PHI redaction, and live ATS sweeps).
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="evidence.html">Open 17-Track Evidence Proof Matrix →</a>
         </div>
       </div>
     </section>

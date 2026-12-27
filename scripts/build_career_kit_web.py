@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compile all 12 Target-Role Conversion Kit playbooks (JF01-JF12) into a zero-CDN Signal Desk HTML app.
+"""Compile all 17 Target-Role Conversion Kit playbooks (JF01-JF12 + NE01-NE05) into a zero-CDN Signal Desk HTML app.
 
-Reads `docs/career-kit/jf*.md` and writes `docs/career-kit/index.html`.
+Reads `docs/career-kit/jf*.md` and `docs/career-kit/ne*.md` and writes `docs/career-kit/index.html`.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ OUTPUT_HTML = CAREER_KIT_DIR / "index.html"
 TRACK_META: list[dict[str, Any]] = [
     {
         "id": "JF01",
+        "category": "technical",
         "file": "jf01_frontier_research_pretraining_playbook.md",
         "short_title": "Frontier Research & Pre-Training",
         "salary_badge": "$160k–$313.7k Research Band",
@@ -34,6 +35,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF02",
+        "category": "technical",
         "file": "jf02_post_training_rl_evals_playbook.md",
         "short_title": "Post-Training, RL & Evals",
         "salary_badge": "$201,751 F1000 med",
@@ -49,6 +51,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF03",
+        "category": "technical",
         "file": "jf03_applied_ai_grounded_rag_playbook.md",
         "short_title": "Applied AI & Grounded RAG",
         "salary_badge": "$209,125 F1000 / $195k Open",
@@ -64,6 +67,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF04",
+        "category": "technical",
         "file": "jf04_agentic_harness_engineer_playbook.md",
         "short_title": "Agentic & Harness Engineer",
         "salary_badge": "$175k–$275k Senior Harness",
@@ -79,6 +83,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF05",
+        "category": "technical",
         "file": "jf05_ai_platform_inference_playbook.md",
         "short_title": "AI Platform & Inference",
         "salary_badge": "$246,150 F1000 (#1 Paid F1000)",
@@ -94,6 +99,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF06",
+        "category": "technical",
         "file": "jf06_gpu_kernels_compilers_playbook.md",
         "short_title": "GPU Kernels & Compilers",
         "salary_badge": "$170k–$300k+ GPU Systems",
@@ -109,6 +115,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF07",
+        "category": "technical",
         "file": "jf07_ai_hardware_silicon_playbook.md",
         "short_title": "AI Hardware & Custom Silicon",
         "salary_badge": "$190k–$300k+ Silicon Band",
@@ -124,6 +131,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF08",
+        "category": "technical",
         "file": "jf08_robotics_physical_ai_playbook.md",
         "short_title": "Robotics & Physical AI",
         "salary_badge": "$202,323 F1000 med",
@@ -139,6 +147,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF09",
+        "category": "technical",
         "file": "jf09_ai_security_safety_playbook.md",
         "short_title": "AI Security & Safety",
         "salary_badge": "$247,500 Open (#1 Paid Open)",
@@ -154,6 +163,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF10",
+        "category": "technical",
         "file": "jf10_clinical_regulated_ai_playbook.md",
         "short_title": "Clinical & Regulated AI",
         "salary_badge": "$175k–$255k Regulated Band",
@@ -169,6 +179,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF11",
+        "category": "technical",
         "file": "jf11_forward_deployed_ai_architect_playbook.md",
         "short_title": "Forward-Deployed AI Architect",
         "salary_badge": "$204,487 F1000 (+15–25% OTE)",
@@ -184,6 +195,7 @@ TRACK_META: list[dict[str, Any]] = [
     },
     {
         "id": "JF12",
+        "category": "technical",
         "file": "jf12_ai_product_design_governance_playbook.md",
         "short_title": "AI Product, Design & Governance",
         "salary_badge": "$155k–$299k+ Staff PM / Dir",
@@ -193,9 +205,89 @@ TRACK_META: list[dict[str, Any]] = [
         "share_label": "PM · Trust UX · Governance Ops",
         "repos": ["ai-platform-mesh", "clinical-audit-workbench", "vericite-rag", "trustplane-firewall"],
         "accent": "#818cf8",
-        "skills": ["product_gov", "clinical_reg", "solutions_gtm", "rag_evals"],
+        "skills": ["product_gov", "clinical_reg", "solutions_gtm", "rag_evals", "enablement_ux"],
         "envs": ["enterprise_f1000", "healthcare_reg", "customer_gtm"],
         "fit_note": "Eval-driven PRDs, citation/abstention UX, NIST/EU AI Act governance, and FinOps ROI.",
+    },
+    {
+        "id": "NE01",
+        "category": "executive_public",
+        "file": "ne01_chief_ai_officer_strategy_playbook.md",
+        "short_title": "Chief AI Officer (CAIO) & AI Strategy",
+        "salary_badge": "$280k–$500k+ C-Suite / SVP",
+        "salary_range": "$280k–$500k+",
+        "salary_k": 390,
+        "demand_badge": "Fortune 1000 · PE · Federal CAIO",
+        "share_label": "C-Suite · P&L · Board Risk",
+        "repos": ["ai-platform-mesh", "3-Way Market Atlas", "inferlens-bench", "clinical-audit-workbench"],
+        "accent": "#f472b6",
+        "skills": ["exec_strategy", "product_gov", "finops_procurement", "solutions_gtm"],
+        "envs": ["csuite_board", "enterprise_f1000"],
+        "fit_note": "Enterprise AI capital allocation, paved-road governance, build-vs-buy TCO, and board risk.",
+    },
+    {
+        "id": "NE02",
+        "category": "executive_public",
+        "file": "ne02_ai_legal_ip_privacy_counsel_playbook.md",
+        "short_title": "AI Legal, IP, Privacy & Regulatory Counsel",
+        "salary_badge": "$200k–$360k Counsel / DGC",
+        "salary_range": "$200k–$360k",
+        "salary_k": 280,
+        "demand_badge": "EU AI Act · HIPAA · IP / ZDR DPAs",
+        "share_label": "JD · AIGP · Regulatory",
+        "repos": ["clinical-audit-workbench", "ai-platform-mesh", "dataforge-align", "trustplane-firewall"],
+        "accent": "#e879f9",
+        "skills": ["legal_ip_privacy", "clinical_reg", "product_gov", "appsec_redteam"],
+        "envs": ["legal_finance", "healthcare_reg", "enterprise_f1000"],
+        "fit_note": "AI MSAs/DPAs, ZDR & IP indemnity redlines, EU AI Act Annex III, and training-data provenance.",
+    },
+    {
+        "id": "NE03",
+        "category": "executive_public",
+        "file": "ne03_ai_procurement_finops_capacity_playbook.md",
+        "short_title": "AI Procurement, Vendor Risk & FinOps",
+        "salary_badge": "$145k–$240k FinOps / Sourcing",
+        "salary_range": "$145k–$240k",
+        "salary_k": 193,
+        "demand_badge": "Token FinOps · GPU Capacity · TPRM",
+        "share_label": "FinOps · Sourcing · TPRM",
+        "repos": ["ai-platform-mesh", "inferlens-bench", "trustplane-firewall", "clinical-audit-workbench"],
+        "accent": "#fbbf24",
+        "skills": ["finops_procurement", "vllm_k8s_finops", "exec_strategy", "legal_ip_privacy"],
+        "envs": ["legal_finance", "enterprise_f1000", "csuite_board"],
+        "fit_note": "Per-tenant spend caps, PTU vs. neocloud GPU negotiations, shelfware audits, and TPRM gates.",
+    },
+    {
+        "id": "NE04",
+        "category": "executive_public",
+        "file": "ne04_ai_workforce_enablement_ux_playbook.md",
+        "short_title": "AI Workforce Enablement, Change & UX Research",
+        "salary_badge": "$110k–$185k Enablement / UXR",
+        "salary_range": "$110k–$185k",
+        "salary_k": 148,
+        "demand_badge": "Adoption · Automation Bias · HITL UX",
+        "share_label": "Enablement · Change · UXR",
+        "repos": ["17-Track Conversion Studio", "vericite-rag", "clinical-audit-workbench", "trustplane-firewall"],
+        "accent": "#22d3ee",
+        "skills": ["enablement_ux", "product_gov", "solutions_gtm", "rag_evals"],
+        "envs": ["enterprise_f1000", "healthcare_reg", "customer_gtm"],
+        "fit_note": "Workflow-specific upskilling, automation-bias UX studies, calibrated trust, and adoption ROI.",
+    },
+    {
+        "id": "NE05",
+        "category": "executive_public",
+        "file": "ne05_public_sector_defense_national_labs_playbook.md",
+        "short_title": "Public Sector, Cleared Defense & National Labs",
+        "salary_badge": "$130k–$300k+ Federal / Cleared",
+        "salary_range": "$130k–$300k+",
+        "salary_k": 215,
+        "demand_badge": "FedRAMP High · IL4–IL6 · DOE Labs",
+        "share_label": "Sovereign AI · cATO · TEVV",
+        "repos": ["ai-platform-mesh", "trustplane-firewall", "vericite-rag", "clinical-audit-workbench", "inferlens-bench"],
+        "accent": "#4ade80",
+        "skills": ["public_defense", "appsec_redteam", "exec_strategy", "vllm_k8s_finops", "solutions_gtm"],
+        "envs": ["public_defense_env", "healthcare_reg", "enterprise_f1000"],
+        "fit_note": "Air-gapped IL5/IL6 cATO, OMB M-24-10 governance, FAR/OTA acquisition, and National Lab TEVV.",
     },
 ]
 
@@ -419,6 +511,7 @@ def parse_playbook(meta: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "id": meta["id"],
+        "category": meta["category"],
         "file": meta["file"],
         "short_title": meta["short_title"],
         "full_title": full_title,
@@ -451,7 +544,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Command Center — 12-Track AI Role Conversion Studio</title>
+  <title>Career Command Center — 17-Track AI Role Conversion Studio</title>
   <style>
     :root {{
       --bg: #0b0f17;
@@ -638,7 +731,38 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      margin-bottom: 0.65rem;
+    }}
+
+    .category-filters {{
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
       margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }}
+
+    .cat-pill {{
+      width: 100%;
+      text-align: left;
+      padding: 0.38rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }}
+
+    .cat-pill:hover {{ border-color: var(--accent); color: var(--text); }}
+    .cat-pill.active {{
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }}
 
     .sidebar-header h2 {{
@@ -1141,8 +1265,8 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <div>
-        <h1>Career Command Center · 12-Track AI Conversion Studio</h1>
-        <div class="sub">Zero-CDN Signal Desk · All 12/12 Job Families (JF01–JF12) · Dec 26, 2026 Audit</div>
+        <h1>Career Command Center · 17-Track AI Conversion Studio</h1>
+        <div class="sub">Zero-CDN Signal Desk · All 17/17 AI Tracks (JF01–JF12 + NE01–NE05) · Dec 26, 2026 Audit</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1156,8 +1280,13 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
   <div class="shell">
     <aside class="sidebar" aria-label="AI Job Family Tracks">
       <div class="sidebar-header">
-        <h2>12 Target Tracks</h2>
+        <h2>17 Target Tracks</h2>
         <span id="overallReadiness" class="track-readiness">0% ready</span>
+      </div>
+      <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter tracks by category">
+        <button class="cat-pill active" type="button" data-category-filter="all">All 17 (JF01–JF12 + NE01–NE05)</button>
+        <button class="cat-pill" type="button" data-category-filter="technical">Technical JF01–JF12 (12)</button>
+        <button class="cat-pill" type="button" data-category-filter="executive_public">Executive &amp; Public Sector NE01–NE05 (5)</button>
       </div>
       <div id="trackList" class="track-list"></div>
     </aside>
@@ -1167,7 +1296,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         <div class="matcher-head">
           <div>
             <h2 class="matcher-title">Which Track Fits Me? (60-Second Role Matcher)</h2>
-            <div class="matcher-sub">Pick your primary skills and target environment to rank your top 3 tracks out of 12 (JF01–JF12).</div>
+            <div class="matcher-sub">Pick your technical, executive, or governance strengths and target environment to rank your top 3 tracks out of 17 (JF01–JF12 + NE01–NE05).</div>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
             <button id="matcherResetBtn" class="btn btn-sm" type="button">Clear</button>
@@ -1176,7 +1305,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         </div>
         <div id="matcherBody" class="matcher-body">
           <div>
-            <div class="matcher-group-label">1. Primary Languages &amp; Technical Skills</div>
+            <div class="matcher-group-label">1. Technical, Executive, Legal &amp; Governance Strengths</div>
             <div id="skillChips" class="chip-row"></div>
           </div>
           <div>
@@ -1198,7 +1327,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         <button class="subtab" data-tab="resume" type="button">2. Resume Blueprint</button>
         <button class="subtab" data-tab="drills" type="button">3. War-Room Drills</button>
         <button class="subtab" data-tab="redflags" type="button">4. Red Flags</button>
-        <button class="subtab" data-tab="compare" type="button">All 12 Tracks Matrix</button>
+        <button class="subtab" data-tab="compare" type="button">All 17 Tracks Matrix</button>
       </nav>
 
       <div id="contentArea"></div>
@@ -1224,6 +1353,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
 
       let activeTrackId = localStorage.getItem(ACTIVE_TRACK_KEY) || "JF03";
       if (!TRACKS.some((t) => t.id === activeTrackId)) activeTrackId = TRACKS[0].id;
+      let activeCategory = "all";
       let activeTab = "all";
       const timers = {{}};
 
@@ -1280,13 +1410,21 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         return `${{pct}}% · Practice`;
       }}
 
+      function getVisibleTracks() {{
+        if (activeCategory === "all") return TRACKS;
+        return TRACKS.filter((t) => t.category === activeCategory);
+      }}
+
       function renderSidebar() {{
         const list = document.getElementById("trackList");
         list.innerHTML = "";
         let totalPct = 0;
         TRACKS.forEach((t) => {{
+          totalPct += calcTrackReadiness(t);
+        }});
+        const visibleTracks = getVisibleTracks();
+        visibleTracks.forEach((t) => {{
           const pct = calcTrackReadiness(t);
-          totalPct += pct;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "track-btn" + (t.id === activeTrackId ? " active" : "");
@@ -1305,144 +1443,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
           btn.addEventListener("click", () => {{
             activeTrackId = t.id;
             try {{ localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); }} catch (_) {{}}
-            const SKILL_OPTIONS = [
-        {{ id: "python_pytorch", label: "Python / PyTorch" }},
-        {{ id: "rag_evals", label: "RAG / Retrieval / Evals" }},
-        {{ id: "agents_mcp", label: "Agents / MCP / Tooling" }},
-        {{ id: "vllm_k8s_finops", label: "vLLM / K8s / FinOps" }},
-        {{ id: "dpo_rl_evals", label: "DPO / RLHF / Pre-Training" }},
-        {{ id: "cuda_triton", label: "CUDA / Triton / C++" }},
-        {{ id: "rtl_silicon", label: "RTL / Silicon / HBM" }},
-        {{ id: "robotics_sim", label: "ROS 2 / MuJoCo / Robotics" }},
-        {{ id: "appsec_redteam", label: "AppSec / Red-Teaming" }},
-        {{ id: "clinical_reg", label: "HIPAA / Clinical / Regulatory" }},
-        {{ id: "solutions_gtm", label: "Solutions / Customer VPC / GTM" }},
-        {{ id: "product_gov", label: "Product / Trust UX / Governance" }},
-      ];
-
-      const ENV_OPTIONS = [
-        {{ id: "enterprise_f1000", label: "Fortune 1000 / Enterprise" }},
-        {{ id: "frontier_lab", label: "Frontier AI Lab / Research" }},
-        {{ id: "infra_silicon", label: "GPU Cloud / Compilers / Silicon" }},
-        {{ id: "healthcare_reg", label: "Healthcare / Regulated" }},
-        {{ id: "customer_gtm", label: "Customer-Facing / FDE / GTM" }},
-        {{ id: "robotics_physical", label: "Robotics / Physical AI" }},
-      ];
-
-      const selectedSkills = new Set(["python_pytorch", "rag_evals"]);
-      const selectedEnvs = new Set(["enterprise_f1000"]);
-
-      function scoreTrackMatch(track) {{
-        const totalSelected = selectedSkills.size + selectedEnvs.size;
-        if (totalSelected === 0) {{
-          return {{ pct: 50, matchedCount: 0 }};
-        }}
-        let weightedHits = 0;
-        let maxPossible = 0;
-        selectedSkills.forEach((s) => {{
-          maxPossible += 2;
-          if ((track.skills || []).includes(s)) weightedHits += 2;
-        }});
-        selectedEnvs.forEach((e) => {{
-          maxPossible += 1.5;
-          if ((track.envs || []).includes(e)) weightedHits += 1.5;
-        }});
-        const precision = weightedHits / Math.max(1, maxPossible);
-        const coverage = weightedHits / Math.max(1, (track.skills || []).length * 2 + (track.envs || []).length * 1.5);
-        const pct = Math.min(99, Math.max(12, Math.round((precision * 0.72 + coverage * 0.28) * 100)));
-        return {{ pct, matchedCount: weightedHits }};
-      }}
-
-      function renderMatcher() {{
-        const skillBox = document.getElementById("skillChips");
-        const envBox = document.getElementById("envChips");
-        const resBox = document.getElementById("matcherResults");
-        if (!skillBox || !envBox || !resBox) return;
-
-        skillBox.innerHTML = "";
-        SKILL_OPTIONS.forEach((opt) => {{
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (selectedSkills.has(opt.id) ? " selected" : "");
-          btn.textContent = opt.label;
-          btn.addEventListener("click", () => {{
-            if (selectedSkills.has(opt.id)) selectedSkills.delete(opt.id);
-            else selectedSkills.add(opt.id);
-            renderMatcher();
-          }});
-          skillBox.appendChild(btn);
-        }});
-
-        envBox.innerHTML = "";
-        ENV_OPTIONS.forEach((opt) => {{
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (selectedEnvs.has(opt.id) ? " selected" : "");
-          btn.textContent = opt.label;
-          btn.addEventListener("click", () => {{
-            if (selectedEnvs.has(opt.id)) selectedEnvs.delete(opt.id);
-            else selectedEnvs.add(opt.id);
-            renderMatcher();
-          }});
-          envBox.appendChild(btn);
-        }});
-
-        const ranked = TRACKS.map((t) => ({{ track: t, ...scoreTrackMatch(t) }}))
-          .sort((a, b) => b.pct - a.pct || b.track.salary_k - a.track.salary_k)
-          .slice(0, 3);
-
-        resBox.innerHTML = "";
-        ranked.forEach((item, idx) => {{
-          const t = item.track;
-          const card = document.createElement("div");
-          card.className = "match-card";
-          card.innerHTML = `
-            <div>
-              <div class="match-top">
-                <span class="track-id" style="border-left: 3px solid ${{t.accent}}">#${{idx + 1}} · ${{t.id}}</span>
-                <span class="match-score">${{item.pct}}% fit</span>
-              </div>
-              <div class="match-name">${{t.short_title}}</div>
-              <p class="match-note">${{t.fit_note}}</p>
-            </div>
-            <div class="match-foot">
-              <span>${{t.salary_range}}</span>
-              <button class="btn btn-primary btn-sm" type="button" data-jump-track="${{t.id}}">Open ${{t.id}} →</button>
-            </div>
-          `;
-          card.querySelector("[data-jump-track]").addEventListener("click", () => {{
-            activeTrackId = t.id;
-            activeTab = "all";
-            document.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "all"));
-            try {{ localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); }} catch (_) {{}}
             renderAll();
-            document.getElementById("heroCard").scrollIntoView({{ behavior: "smooth", block: "start" }});
-            showToast(`Jumped to ${{t.id}} · ${{t.short_title}}`);
-          }});
-          resBox.appendChild(card);
-        }});
-      }}
-
-      const matcherToggleBtn = document.getElementById("matcherToggleBtn");
-      const matcherBody = document.getElementById("matcherBody");
-      const matcherResetBtn = document.getElementById("matcherResetBtn");
-      if (matcherToggleBtn && matcherBody) {{
-        matcherToggleBtn.addEventListener("click", () => {{
-          const isCollapsed = matcherBody.classList.toggle("collapsed");
-          matcherToggleBtn.textContent = isCollapsed ? "Expand" : "Collapse";
-          matcherToggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
-        }});
-      }}
-      if (matcherResetBtn) {{
-        matcherResetBtn.addEventListener("click", () => {{
-          selectedSkills.clear();
-          selectedEnvs.clear();
-          renderMatcher();
-        }});
-      }}
-
-      renderMatcher();
-      renderAll();
           }});
           list.appendChild(btn);
         }});
@@ -1524,144 +1525,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
             d.signals.forEach((s) => delete scores[s.id]);
           }});
           saveScores();
-          const SKILL_OPTIONS = [
-        {{ id: "python_pytorch", label: "Python / PyTorch" }},
-        {{ id: "rag_evals", label: "RAG / Retrieval / Evals" }},
-        {{ id: "agents_mcp", label: "Agents / MCP / Tooling" }},
-        {{ id: "vllm_k8s_finops", label: "vLLM / K8s / FinOps" }},
-        {{ id: "dpo_rl_evals", label: "DPO / RLHF / Pre-Training" }},
-        {{ id: "cuda_triton", label: "CUDA / Triton / C++" }},
-        {{ id: "rtl_silicon", label: "RTL / Silicon / HBM" }},
-        {{ id: "robotics_sim", label: "ROS 2 / MuJoCo / Robotics" }},
-        {{ id: "appsec_redteam", label: "AppSec / Red-Teaming" }},
-        {{ id: "clinical_reg", label: "HIPAA / Clinical / Regulatory" }},
-        {{ id: "solutions_gtm", label: "Solutions / Customer VPC / GTM" }},
-        {{ id: "product_gov", label: "Product / Trust UX / Governance" }},
-      ];
-
-      const ENV_OPTIONS = [
-        {{ id: "enterprise_f1000", label: "Fortune 1000 / Enterprise" }},
-        {{ id: "frontier_lab", label: "Frontier AI Lab / Research" }},
-        {{ id: "infra_silicon", label: "GPU Cloud / Compilers / Silicon" }},
-        {{ id: "healthcare_reg", label: "Healthcare / Regulated" }},
-        {{ id: "customer_gtm", label: "Customer-Facing / FDE / GTM" }},
-        {{ id: "robotics_physical", label: "Robotics / Physical AI" }},
-      ];
-
-      const selectedSkills = new Set(["python_pytorch", "rag_evals"]);
-      const selectedEnvs = new Set(["enterprise_f1000"]);
-
-      function scoreTrackMatch(track) {{
-        const totalSelected = selectedSkills.size + selectedEnvs.size;
-        if (totalSelected === 0) {{
-          return {{ pct: 50, matchedCount: 0 }};
-        }}
-        let weightedHits = 0;
-        let maxPossible = 0;
-        selectedSkills.forEach((s) => {{
-          maxPossible += 2;
-          if ((track.skills || []).includes(s)) weightedHits += 2;
-        }});
-        selectedEnvs.forEach((e) => {{
-          maxPossible += 1.5;
-          if ((track.envs || []).includes(e)) weightedHits += 1.5;
-        }});
-        const precision = weightedHits / Math.max(1, maxPossible);
-        const coverage = weightedHits / Math.max(1, (track.skills || []).length * 2 + (track.envs || []).length * 1.5);
-        const pct = Math.min(99, Math.max(12, Math.round((precision * 0.72 + coverage * 0.28) * 100)));
-        return {{ pct, matchedCount: weightedHits }};
-      }}
-
-      function renderMatcher() {{
-        const skillBox = document.getElementById("skillChips");
-        const envBox = document.getElementById("envChips");
-        const resBox = document.getElementById("matcherResults");
-        if (!skillBox || !envBox || !resBox) return;
-
-        skillBox.innerHTML = "";
-        SKILL_OPTIONS.forEach((opt) => {{
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (selectedSkills.has(opt.id) ? " selected" : "");
-          btn.textContent = opt.label;
-          btn.addEventListener("click", () => {{
-            if (selectedSkills.has(opt.id)) selectedSkills.delete(opt.id);
-            else selectedSkills.add(opt.id);
-            renderMatcher();
-          }});
-          skillBox.appendChild(btn);
-        }});
-
-        envBox.innerHTML = "";
-        ENV_OPTIONS.forEach((opt) => {{
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (selectedEnvs.has(opt.id) ? " selected" : "");
-          btn.textContent = opt.label;
-          btn.addEventListener("click", () => {{
-            if (selectedEnvs.has(opt.id)) selectedEnvs.delete(opt.id);
-            else selectedEnvs.add(opt.id);
-            renderMatcher();
-          }});
-          envBox.appendChild(btn);
-        }});
-
-        const ranked = TRACKS.map((t) => ({{ track: t, ...scoreTrackMatch(t) }}))
-          .sort((a, b) => b.pct - a.pct || b.track.salary_k - a.track.salary_k)
-          .slice(0, 3);
-
-        resBox.innerHTML = "";
-        ranked.forEach((item, idx) => {{
-          const t = item.track;
-          const card = document.createElement("div");
-          card.className = "match-card";
-          card.innerHTML = `
-            <div>
-              <div class="match-top">
-                <span class="track-id" style="border-left: 3px solid ${{t.accent}}">#${{idx + 1}} · ${{t.id}}</span>
-                <span class="match-score">${{item.pct}}% fit</span>
-              </div>
-              <div class="match-name">${{t.short_title}}</div>
-              <p class="match-note">${{t.fit_note}}</p>
-            </div>
-            <div class="match-foot">
-              <span>${{t.salary_range}}</span>
-              <button class="btn btn-primary btn-sm" type="button" data-jump-track="${{t.id}}">Open ${{t.id}} →</button>
-            </div>
-          `;
-          card.querySelector("[data-jump-track]").addEventListener("click", () => {{
-            activeTrackId = t.id;
-            activeTab = "all";
-            document.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "all"));
-            try {{ localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); }} catch (_) {{}}
-            renderAll();
-            document.getElementById("heroCard").scrollIntoView({{ behavior: "smooth", block: "start" }});
-            showToast(`Jumped to ${{t.id}} · ${{t.short_title}}`);
-          }});
-          resBox.appendChild(card);
-        }});
-      }}
-
-      const matcherToggleBtn = document.getElementById("matcherToggleBtn");
-      const matcherBody = document.getElementById("matcherBody");
-      const matcherResetBtn = document.getElementById("matcherResetBtn");
-      if (matcherToggleBtn && matcherBody) {{
-        matcherToggleBtn.addEventListener("click", () => {{
-          const isCollapsed = matcherBody.classList.toggle("collapsed");
-          matcherToggleBtn.textContent = isCollapsed ? "Expand" : "Collapse";
-          matcherToggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
-        }});
-      }}
-      if (matcherResetBtn) {{
-        matcherResetBtn.addEventListener("click", () => {{
-          selectedSkills.clear();
-          selectedEnvs.clear();
-          renderMatcher();
-        }});
-      }}
-
-      renderMatcher();
-      renderAll();
+          renderAll();
           showToast(`Reset interview drill scores for ${{track.id}}`);
         }});
       }}
@@ -1807,7 +1671,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
 
         card.innerHTML = `
           <div class="section-head">
-            <h3>All 12 AI Role Tracks — Salary, Demand & Proof Matrix</h3>
+            <h3>All 17 AI Role Tracks — Salary, Demand & Proof Matrix</h3>
             <span class="track-readiness">Click any track on the left to open its playbook</span>
           </div>
           <div class="table-wrap">
@@ -1890,6 +1754,19 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         renderContent(track);
       }}
 
+      document.querySelectorAll("[data-category-filter]").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          activeCategory = btn.dataset.categoryFilter;
+          document.querySelectorAll("[data-category-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          const visible = getVisibleTracks();
+          if (visible.length && !visible.some((t) => t.id === activeTrackId)) {{
+            activeTrackId = visible[0].id;
+            try {{ localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); }} catch (_) {{}}
+          }}
+          renderAll();
+        }});
+      }});
+
       document.querySelectorAll(".subtab").forEach((btn) => {{
         btn.addEventListener("click", () => {{
           activeTab = btn.dataset.tab;
@@ -1912,6 +1789,11 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         {{ id: "clinical_reg", label: "HIPAA / Clinical / Regulatory" }},
         {{ id: "solutions_gtm", label: "Solutions / Customer VPC / GTM" }},
         {{ id: "product_gov", label: "Product / Trust UX / Governance" }},
+        {{ id: "exec_strategy", label: "Exec Strategy / P&L / Board" }},
+        {{ id: "legal_ip_privacy", label: "AI Legal / IP / Privacy / EU AI Act" }},
+        {{ id: "finops_procurement", label: "AI FinOps / Procurement / TPRM" }},
+        {{ id: "enablement_ux", label: "Change Mgmt / Enablement / UX Research" }},
+        {{ id: "public_defense", label: "FedRAMP / IL5–IL6 / Public Sector" }},
       ];
 
       const ENV_OPTIONS = [
@@ -1921,6 +1803,9 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         {{ id: "healthcare_reg", label: "Healthcare / Regulated" }},
         {{ id: "customer_gtm", label: "Customer-Facing / FDE / GTM" }},
         {{ id: "robotics_physical", label: "Robotics / Physical AI" }},
+        {{ id: "csuite_board", label: "C-Suite / Board / PE Value Creation" }},
+        {{ id: "legal_finance", label: "Legal / Procurement / FinOps" }},
+        {{ id: "public_defense_env", label: "Public Sector / Defense / National Labs" }},
       ];
 
       const selectedSkills = new Set(["python_pytorch", "rag_evals"]);
@@ -2007,6 +1892,10 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
           card.querySelector("[data-jump-track]").addEventListener("click", () => {{
             activeTrackId = t.id;
             activeTab = "all";
+            if (activeCategory !== "all" && t.category !== activeCategory) {{
+              activeCategory = "all";
+              document.querySelectorAll("[data-category-filter]").forEach((b) => b.classList.toggle("active", b.dataset.categoryFilter === "all"));
+            }}
             document.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "all"));
             try {{ localStorage.setItem(ACTIVE_TRACK_KEY, activeTrackId); }} catch (_) {{}}
             renderAll();

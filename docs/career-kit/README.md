@@ -1,8 +1,8 @@
 # Target-Role Conversion Kit (`docs/career-kit/`)
 
-A practical, evidence-grounded conversion kit built directly from our live **3-Way AI Job Market Intelligence Suite** (Startup ATS + Fortune 1000 Audit + All-Market Open Census). Instead of generic interview advice, this kit covers **all 12 / 12 (`JF01`–`JF12`) technical AI job families** in the 2026 market and maps each role's exact requirements to our verified flagship repositories.
+A practical, evidence-grounded conversion kit built directly from our live **3-Way AI Job Market Intelligence Suite** (Startup ATS + Fortune 1000 Audit + All-Market Open Census). Instead of generic interview advice, this kit covers **100% (`17 / 17`) of all AI career tracks** in the 2026 market—**12 technical AI job families (`JF01`–`JF12`)** plus **5 non-engineering, executive & public-sector tracks (`NE01`–`NE05`)**—and maps each role's exact requirements to our verified flagship repositories and market-intelligence proof artifacts.
 
-> **Interactive Web Studio:** Open [`docs/career-kit/index.html`](index.html) (compiled zero-CDN via `python scripts/build_career_kit_web.py`) for the interactive **12-Track Career Command Center** featuring a **60-Second Role Matcher**, track switcher across all 12 roles (`JF01`–`JF12`), salary/demand badges, 1-click Resume Blueprint copy, and a `localStorage`-persisted self-scoring interview drill checklist.
+> **Interactive Web Studio:** Open [`docs/career-kit/index.html`](index.html) (compiled zero-CDN via `python scripts/build_career_kit_web.py`) for the interactive **17-Track Career Command Center** featuring a **60-Second Role Matcher** (covering both technical and executive/governance tracks), category filter (`All 17` / `Technical JF01–JF12` / `Executive & Public Sector NE01–NE05`), salary/demand badges, 1-click Resume Blueprint copy, and a `localStorage`-persisted self-scoring interview drill checklist.
 
 ## Empirical Grounding (December 26, 2026)
 
@@ -33,6 +33,18 @@ A practical, evidence-grounded conversion kit built directly from our live **3-W
 
 ---
 
+## All 5 / 5 Non-Engineering, Executive & Public-Sector Playbooks (`NE01`–`NE05`)
+
+| Playbook | Role Track | Market Signal | Observed USD Base | Primary Flagship Proof |
+|---|---|---|---|---|
+| **[NE01 · Chief AI Officer (CAIO) & Enterprise AI Strategy](ne01_chief_ai_officer_strategy_playbook.md)** | Executive AI Strategy, P&L & Board Governance | C-suite / SVP / PE Operating Partner enterprise transformation & OMB CAIO mandate | `$280k–$500k+` base (`$450k–$1.2M+` TC) | `ai-platform-mesh`, 3-Way Market Intelligence Suite, `inferlens-bench`, `clinical-audit-workbench` |
+| **[NE02 · AI Legal, IP, Privacy & Regulatory Counsel](ne02_ai_legal_ip_privacy_counsel_playbook.md)** | AI Product Counsel, IP, Privacy & Regulatory | High-scarcity JD/AIGP track (EU AI Act, HIPAA, copyright/ZDR DPAs, AI-BOM) | `$200k–$360k` Senior Counsel to DGC base | `clinical-audit-workbench`, `ai-platform-mesh`, `dataforge-align`, `trustplane-firewall` |
+| **[NE03 · AI Procurement, Vendor Risk & FinOps](ne03_ai_procurement_finops_capacity_playbook.md)** | AI FinOps, Strategic Sourcing & TPRM | High-leverage enterprise cost, GPU capacity & vendor-risk control (`5x–15x` ROI) | `$145k–$240k` Sr. Manager to Director base | `ai-platform-mesh`, `inferlens-bench`, `trustplane-firewall`, `clinical-audit-workbench` |
+| **[NE04 · AI Workforce Enablement, Change Mgmt & UX Research](ne04_ai_workforce_enablement_ux_playbook.md)** | Workforce Transformation, Change & Human-AI UX | Enterprise adoption turnaround, automation-bias UX research & role upskilling | `$110k–$185k` Lead to Director base | 17-Track Conversion Studio, `vericite-rag`, `clinical-audit-workbench`, `trustplane-firewall` |
+| **[NE05 · Public Sector, Cleared Defense & National Labs](ne05_public_sector_defense_national_labs_playbook.md)** | Sovereign AI, Cleared Defense, Federal & DOE Labs | Air-gapped IL4–IL6 / FedRAMP High ATO, OMB M-24-10, FAR/OTA & National Lab TEVV | `$130k–$300k+` GS-14/SES to Defense Tech Principal | `ai-platform-mesh`, `trustplane-firewall`, `vericite-rag`, `clinical-audit-workbench`, `inferlens-bench` |
+
+---
+
 ## Quick-Start: Which Playbook Should You Run First?
 
 Use the interactive **60-Second Role Matcher** in [`docs/career-kit/index.html`](index.html), or apply this quick filter before customizing a resume or booking a loop:
@@ -49,6 +61,11 @@ Use the interactive **60-Second Role Matcher** in [`docs/career-kit/index.html`]
 10. **You target healthcare, medtech, or regulated enterprise workflows (HIPAA, FDA 21 CFR Part 11, EU AI Act)** → Start with **[JF10 · Clinical & Regulated AI](jf10_clinical_regulated_ai_playbook.md)**. Lead with `clinical-audit-workbench`, `vericite-rag`, and `trustplane-firewall`.
 11. **You thrive in executive discovery, rapid 30-day customer proofs, and wiring AI into messy CRM/ERP/VPC stacks** → Start with **[JF11 · Forward-Deployed AI Architect](jf11_forward_deployed_ai_architect_playbook.md)**. Lead with `ai-platform-mesh` Embedded Mode (`POST /v1/mesh/ingest` + downloadable SHA-256 Proof Receipts + zero-leak BYOK).
 12. **You lead AI product strategy, probabilistic/citation UX, or enterprise AI governance & risk ops** → Start with **[JF12 · AI Product, Design & Governance](jf12_ai_product_design_governance_playbook.md)**. Lead with `ai-platform-mesh`, `clinical-audit-workbench`, and `vericite-rag`.
+13. **You own enterprise AI P&L, board risk reporting, capital allocation, and build-vs-buy strategy** → Start with **[NE01 · Chief AI Officer (CAIO) & Enterprise AI Strategy](ne01_chief_ai_officer_strategy_playbook.md)**. Lead with `ai-platform-mesh`, the 3-Way Market Intelligence Suite, and `inferlens-bench`.
+14. **You redline AI DPAs/BAAs, manage copyright/IP & open-weights licensing, and operationalize EU AI Act / HIPAA compliance** → Start with **[NE02 · AI Legal, IP, Privacy & Regulatory Counsel](ne02_ai_legal_ip_privacy_counsel_playbook.md)**. Lead with `clinical-audit-workbench`, `ai-platform-mesh`, and `dataforge-align`.
+15. **You control runaway token/GPU spend, negotiate PTU/neocloud contracts, and gate third-party AI vendor risk (TPRM)** → Start with **[NE03 · AI Procurement, Vendor Risk & FinOps](ne03_ai_procurement_finops_capacity_playbook.md)**. Lead with `ai-platform-mesh` and `inferlens-bench`.
+16. **You turn stalled AI rollouts into sustained frontline adoption, run automation-bias UX studies, and lead workforce transition** → Start with **[NE04 · AI Workforce Enablement, Change Mgmt & UX Research](ne04_ai_workforce_enablement_ux_playbook.md)**. Lead with the 17-Track Conversion Studio, `vericite-rag`, and `clinical-audit-workbench`.
+17. **You deliver sovereign, air-gapped AI into FedRAMP High / DoD IL4–IL6 / National Lab environments and navigate FAR/OTA acquisition** → Start with **[NE05 · Public Sector, Cleared Defense & National Labs](ne05_public_sector_defense_national_labs_playbook.md)**. Lead with `ai-platform-mesh` (Embedded Mode), `trustplane-firewall`, and `clinical-audit-workbench`.
 
 ---
 

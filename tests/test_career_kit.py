@@ -1,4 +1,4 @@
-"""Verification suite for the 12-track Target-Role Conversion Kit and Career Command Center."""
+"""Verification suite for the 17-track Target-Role Conversion Kit and Career Command Center."""
 
 from __future__ import annotations
 
@@ -23,6 +23,11 @@ EXPECTED_PLAYBOOKS = {
     "JF10": "jf10_clinical_regulated_ai_playbook.md",
     "JF11": "jf11_forward_deployed_ai_architect_playbook.md",
     "JF12": "jf12_ai_product_design_governance_playbook.md",
+    "NE01": "ne01_chief_ai_officer_strategy_playbook.md",
+    "NE02": "ne02_ai_legal_ip_privacy_counsel_playbook.md",
+    "NE03": "ne03_ai_procurement_finops_capacity_playbook.md",
+    "NE04": "ne04_ai_workforce_enablement_ux_playbook.md",
+    "NE05": "ne05_public_sector_defense_national_labs_playbook.md",
 }
 
 BANNED_CLICHES = [
@@ -52,8 +57,8 @@ LIVE_ATLAS_URLS = [
 ]
 
 
-def test_all_twelve_playbooks_exist_and_are_structured() -> None:
-    assert len(EXPECTED_PLAYBOOKS) == 12
+def test_all_seventeen_playbooks_exist_and_are_structured() -> None:
+    assert len(EXPECTED_PLAYBOOKS) == 17
     for track_id, filename in EXPECTED_PLAYBOOKS.items():
         path = CAREER_KIT_DIR / filename
         assert path.exists(), f"Missing playbook for {track_id}: {path}"
@@ -66,7 +71,7 @@ def test_all_twelve_playbooks_exist_and_are_structured() -> None:
         assert content.count("### Drill ") == 3, f"{filename} must have exactly 3 timed drills"
 
 
-def test_readme_indexes_all_twelve_tracks() -> None:
+def test_readme_indexes_all_seventeen_tracks() -> None:
     assert README_MD.exists(), "Missing docs/career-kit/README.md"
     readme = README_MD.read_text(encoding="utf-8")
     for track_id, filename in EXPECTED_PLAYBOOKS.items():
@@ -94,11 +99,19 @@ def test_career_kit_html_zero_cdn_and_all_tracks_and_features() -> None:
             f"External CDN/asset pattern '{pattern}' found in {INDEX_HTML}"
         )
 
-    # All 12 track IDs (JF01-JF12) present
+    # All 17 track IDs (JF01-JF12 + NE01-NE05) present
     for track_id in EXPECTED_PLAYBOOKS:
         assert f'"{track_id}"' in html_text, f"Track ID {track_id} missing from {INDEX_HTML}"
 
-    # Interactive studio & 60-Second Role Matcher features present
+    # Category filter (All 17 / Technical JF01-JF12 / Executive & Public Sector NE01-NE05)
+    assert 'data-category-filter="all"' in html_text
+    assert 'data-category-filter="technical"' in html_text
+    assert 'data-category-filter="executive_public"' in html_text
+    assert "All 17" in html_text
+    assert "Technical JF01–JF12" in html_text
+    assert "Executive &amp; Public Sector NE01–NE05" in html_text
+
+    # Interactive studio & 60-Second Role Matcher features present (technical + executive/public)
     assert "Copy Resume Blueprint" in html_text
     assert "localStorage" in html_text
     assert "themeToggle" in html_text
@@ -106,6 +119,11 @@ def test_career_kit_html_zero_cdn_and_all_tracks_and_features() -> None:
     assert "Which Track Fits Me? (60-Second Role Matcher)" in html_text
     assert "matcherResults" in html_text
     assert "data-jump-track" in html_text
+    assert "exec_strategy" in html_text
+    assert "legal_ip_privacy" in html_text
+    assert "finops_procurement" in html_text
+    assert "enablement_ux" in html_text
+    assert "public_defense" in html_text
 
     # All 3 live GitHub Pages market atlas links present
     for url in LIVE_ATLAS_URLS:

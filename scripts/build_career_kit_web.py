@@ -530,6 +530,7 @@ def parse_playbook(meta: dict[str, Any]) -> dict[str, Any]:
         "market_html": md_block_to_html(sections.get("market", "")),
         "resume_html": md_block_to_html(resume_md),
         "resume_copy_text": resume_copy_text,
+        "full_markdown": text.strip() + "\n",
         "drills": parse_drills(sections.get("drills", ""), meta["id"]),
         "redflags_html": md_block_to_html(sections.get("redflags", "")),
     }
@@ -1258,6 +1259,183 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
       .comp-strip {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .matcher-results {{ grid-template-columns: 1fr; }}
     }}
+
+    /* Print-to-PDF 1-Page Cheat Sheet Styles */
+    @page {{
+      margin: 0.5in;
+    }}
+
+    @media print {{
+      :root, [data-theme="light"], [data-theme="dark"] {{
+        --bg: #ffffff;
+        --bg-elev: #ffffff;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8fafc;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #334155;
+        --accent: #0f172a;
+        --accent-soft: #f1f5f9;
+        --green: #0f172a;
+        --green-soft: #f1f5f9;
+        --amber: #0f172a;
+        --amber-soft: #f1f5f9;
+        --red: #0f172a;
+        --red-soft: #f1f5f9;
+        --shadow: none;
+      }}
+
+      html, body {{
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9.5pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }}
+
+      .topbar,
+      .sidebar,
+      .matcher-card,
+      .subtabs,
+      .toast,
+      .hero-actions,
+      .drill-controls,
+      [data-copy-inline],
+      button {{
+        display: none !important;
+      }}
+
+      .shell {{
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }}
+
+      .main {{
+        gap: 0.65rem !important;
+      }}
+
+      .hero-card,
+      .section-card {{
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        padding: 0.65rem 0.85rem !important;
+        box-shadow: none !important;
+        margin-bottom: 0.55rem !important;
+      }}
+
+      .hero-title {{
+        font-size: 14pt !important;
+        margin: 0.15rem 0 0.25rem !important;
+      }}
+
+      .hero-mandate {{
+        font-size: 9pt !important;
+        color: #334155 !important;
+      }}
+
+      .badges {{
+        margin-top: 0.45rem !important;
+        gap: 0.3rem !important;
+      }}
+
+      .badge,
+      .track-id,
+      code {{
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        font-size: 7.5pt !important;
+        padding: 0.08rem 0.35rem !important;
+      }}
+
+      .comp-strip {{
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0.4rem !important;
+        margin-top: 0.5rem !important;
+        padding-top: 0.5rem !important;
+        break-inside: avoid;
+      }}
+
+      .comp-cell {{
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.35rem 0.5rem !important;
+        border-radius: 4px !important;
+      }}
+
+      .comp-value {{
+        font-size: 9pt !important;
+      }}
+
+      .section-head {{
+        margin-bottom: 0.45rem !important;
+        padding-bottom: 0.3rem !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }}
+
+      .section-head h3 {{
+        font-size: 11pt !important;
+      }}
+
+      .prose h4 {{
+        color: #0f172a !important;
+        font-size: 9.5pt !important;
+        margin: 0.55rem 0 0.2rem !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }}
+
+      .prose li,
+      .prose p {{
+        font-size: 8.8pt !important;
+        margin-bottom: 0.2rem !important;
+      }}
+
+      .drill-card {{
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        padding: 0.55rem 0.7rem !important;
+        margin-bottom: 0.5rem !important;
+        break-inside: avoid;
+      }}
+
+      .drill-prompt {{
+        background: #f8fafc !important;
+        border-left: 3px solid #334155 !important;
+        padding: 0.4rem 0.6rem !important;
+        font-size: 8.5pt !important;
+        margin-bottom: 0.45rem !important;
+      }}
+
+      .check-item {{
+        padding: 0.15rem 0 !important;
+        font-size: 8.5pt !important;
+      }}
+
+      .data-table {{
+        font-size: 8.2pt !important;
+      }}
+
+      .data-table th,
+      .data-table td {{
+        padding: 0.3rem 0.45rem !important;
+      }}
+
+      tr {{
+        break-inside: avoid;
+      }}
+
+      a {{
+        color: #0f172a !important;
+        text-decoration: none !important;
+      }}
+    }}
   </style>
 </head>
 <body>
@@ -1270,6 +1448,7 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
       </div>
     </div>
     <div class="topbar-actions">
+      <a class="atlas-link" href="../index.html">← Portfolio Hub</a>
       <a class="atlas-link" href="https://mehtama1234.github.io/ai-market-intelligence-atlas/" target="_blank" rel="noopener noreferrer">Startup ATS Atlas ↗</a>
       <a class="atlas-link" href="https://mehtama1234.github.io/fortune-1000-ai-jobs/" target="_blank" rel="noopener noreferrer">Fortune 1000 AI Jobs ↗</a>
       <a class="atlas-link" href="https://mehtama1234.github.io/all-market-ai-jobs/" target="_blank" rel="noopener noreferrer">All-Market AI Jobs ↗</a>
@@ -1479,6 +1658,20 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
         document.body.removeChild(ta);
       }}
 
+      function downloadStudyPacket(track) {{
+        const md = track.full_markdown || track.resume_copy_text || "";
+        const blob = new Blob([md], {{ type: "text/markdown;charset=utf-8" }});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${{track.id.toLowerCase()}}-study-packet.md`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Downloaded ${{track.id}} Study Packet (.md)`);
+      }}
+
       function renderHero(track) {{
         const pct = calcTrackReadiness(track);
         const hero = document.getElementById("heroCard");
@@ -1489,8 +1682,10 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
               <h2 class="hero-title">${{track.full_title}}</h2>
               <p class="hero-mandate">${{track.mandate_html}}</p>
             </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <div class="hero-actions" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button id="copyResumeBtn" class="btn btn-primary" type="button">Copy Resume Blueprint</button>
+              <button id="printCheatSheetBtn" class="btn" type="button">Print Cheat Sheet</button>
+              <button id="downloadPacketBtn" class="btn" type="button">Download Study Packet (.md)</button>
               <button id="resetTrackBtn" class="btn" type="button">Reset Track Scores</button>
             </div>
           </div>
@@ -1519,6 +1714,8 @@ def render_html(tracks: list[dict[str, Any]]) -> str:
           </div>
         `;
         document.getElementById("copyResumeBtn").addEventListener("click", () => copyResumeBlueprint(track));
+        document.getElementById("printCheatSheetBtn").addEventListener("click", () => window.print());
+        document.getElementById("downloadPacketBtn").addEventListener("click", () => downloadStudyPacket(track));
         document.getElementById("resetTrackBtn").addEventListener("click", () => {{
           track.drills.forEach((d) => {{
             d.rubric.forEach((r) => delete scores[r.id]);

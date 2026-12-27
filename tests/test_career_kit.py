@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+DOCS_INDEX_HTML = REPO_ROOT / "docs" / "index.html"
 CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
 INDEX_HTML = CAREER_KIT_DIR / "index.html"
 README_MD = CAREER_KIT_DIR / "README.md"
@@ -56,6 +57,15 @@ LIVE_ATLAS_URLS = [
     "https://mehtama1234.github.io/all-market-ai-jobs/",
 ]
 
+FLAGSHIP_REPO_URLS = [
+    "https://github.com/mehtama1234/ai-platform-mesh",
+    "https://github.com/mehtama1234/vericite-rag",
+    "https://github.com/mehtama1234/inferlens-bench",
+    "https://github.com/mehtama1234/dataforge-align",
+    "https://github.com/mehtama1234/trustplane-firewall",
+    "https://github.com/mehtama1234/clinical-audit-workbench",
+]
+
 
 def test_all_seventeen_playbooks_exist_and_are_structured() -> None:
     assert len(EXPECTED_PLAYBOOKS) == 17
@@ -81,7 +91,7 @@ def test_readme_indexes_all_seventeen_tracks() -> None:
 
 def test_zero_banned_cliches_across_playbooks_readme_and_html() -> None:
     files = [CAREER_KIT_DIR / fn for fn in EXPECTED_PLAYBOOKS.values()]
-    files.extend([README_MD, INDEX_HTML])
+    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML])
     for path in files:
         assert path.exists(), f"Expected file does not exist: {path}"
         lower_text = path.read_text(encoding="utf-8").lower()
@@ -125,6 +135,46 @@ def test_career_kit_html_zero_cdn_and_all_tracks_and_features() -> None:
     assert "enablement_ux" in html_text
     assert "public_defense" in html_text
 
+    # Print-to-PDF cheat sheet & 1-click Markdown Study Packet export
+    assert "@media print" in html_text
+    assert "Print Cheat Sheet" in html_text
+    assert "window.print()" in html_text
+    assert "Download Study Packet (.md)" in html_text
+    assert "downloadStudyPacket" in html_text
+    assert "new Blob(" in html_text
+    assert '"full_markdown"' in html_text
+
     # All 3 live GitHub Pages market atlas links present
     for url in LIVE_ATLAS_URLS:
         assert url in html_text, f"Missing live market atlas link {url} in {INDEX_HTML}"
+
+
+def test_docs_hub_index_html_zero_cdn_cliches_and_links() -> None:
+    assert DOCS_INDEX_HTML.exists(), "Missing compiled docs/index.html"
+    html_text = DOCS_INDEX_HTML.read_text(encoding="utf-8")
+
+    # Zero external CDN links or external script/stylesheet tags
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, html_text, flags=re.IGNORECASE), (
+            f"External CDN/asset pattern '{pattern}' found in {DOCS_INDEX_HTML}"
+        )
+
+    # Zero banned cliches
+    lower_text = html_text.lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {DOCS_INDEX_HTML}"
+
+    # Links Career Command Center with live track counts and light/dark toggle
+    assert 'href="career-kit/index.html"' in html_text
+    assert "12 Technical JF01–JF12" in html_text
+    assert "5 Executive &amp; Public Sector NE01–NE05" in html_text
+    assert "themeToggle" in html_text
+    assert "localStorage" in html_text
+
+    # Links all 3 live GitHub Pages market intelligence hubs
+    for url in LIVE_ATLAS_URLS:
+        assert url in html_text, f"Missing live market hub link {url} in {DOCS_INDEX_HTML}"
+
+    # Links all 6 flagship engineering repositories
+    for url in FLAGSHIP_REPO_URLS:
+        assert url in html_text, f"Missing flagship repo link {url} in {DOCS_INDEX_HTML}"

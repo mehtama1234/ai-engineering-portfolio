@@ -8,6 +8,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_INDEX_HTML = REPO_ROOT / "docs" / "index.html"
 EVIDENCE_HTML = REPO_ROOT / "docs" / "evidence.html"
+ARCHITECTURE_HTML = REPO_ROOT / "docs" / "architecture.html"
 CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
 INDEX_HTML = CAREER_KIT_DIR / "index.html"
 README_MD = CAREER_KIT_DIR / "README.md"
@@ -99,7 +100,7 @@ def test_readme_indexes_all_seventeen_tracks() -> None:
 
 def test_zero_banned_cliches_across_playbooks_readme_and_html() -> None:
     files = [CAREER_KIT_DIR / fn for fn in EXPECTED_PLAYBOOKS.values()]
-    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML, EVIDENCE_HTML])
+    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML, EVIDENCE_HTML, ARCHITECTURE_HTML])
     for path in files:
         assert path.exists(), f"Expected file does not exist: {path}"
         lower_text = path.read_text(encoding="utf-8").lower()
@@ -187,9 +188,11 @@ def test_docs_hub_index_html_zero_cdn_cliches_and_links() -> None:
     for url in FLAGSHIP_REPO_URLS:
         assert url in html_text, f"Missing flagship repo link {url} in {DOCS_INDEX_HTML}"
 
-    # Links the 17-Track Evidence Proof Matrix
+    # Links the 17-Track Evidence Proof Matrix & Flagship Architecture Walkthrough
     assert 'href="evidence.html"' in html_text
     assert "17-Track Evidence Proof Matrix" in html_text
+    assert 'href="architecture.html"' in html_text
+    assert "Flagship Architecture Walkthrough" in html_text
 
 
 def test_evidence_matrix_html_zero_cdn_cliches_tracks_and_repos() -> None:
@@ -226,3 +229,46 @@ def test_evidence_matrix_html_zero_cdn_cliches_tracks_and_repos() -> None:
     assert 'href="index.html"' in html_text
     assert 'href="career-kit/index.html"' in html_text
     assert "localStorage" in html_text
+
+
+def test_architecture_walkthrough_html_zero_cdn_cliches_svg_and_six_systems() -> None:
+    assert ARCHITECTURE_HTML.exists(), "Missing compiled docs/architecture.html"
+    html_text = ARCHITECTURE_HTML.read_text(encoding="utf-8")
+
+    # Zero external CDN links or external script/stylesheet tags
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, html_text, flags=re.IGNORECASE), (
+            f"External CDN/asset pattern '{pattern}' found in {ARCHITECTURE_HTML}"
+        )
+
+    # Zero banned cliches
+    lower_text = html_text.lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {ARCHITECTURE_HTML}"
+
+    # Inline SVG architecture diagram present
+    assert "<svg" in html_text
+    assert "</svg>" in html_text
+
+    # All 6 flagship systems referenced by name and GitHub URL
+    expected_systems = [
+        "ai-platform-mesh",
+        "vericite-rag",
+        "inferlens-bench",
+        "dataforge-align",
+        "trustplane-firewall",
+        "clinical-audit-workbench",
+    ]
+    for sys_name in expected_systems:
+        assert sys_name in html_text, f"Missing flagship system '{sys_name}' in {ARCHITECTURE_HTML}"
+    for url in FLAGSHIP_REPO_URLS:
+        assert url in html_text, f"Missing flagship repo URL {url} in {ARCHITECTURE_HTML}"
+
+    # Interactive inspector, print support, theme toggle, and hub navigation links
+    assert 'id="inspectorCard"' in html_text
+    assert "@media print" in html_text
+    assert 'id="themeToggle"' in html_text
+    assert "localStorage" in html_text
+    assert 'href="index.html"' in html_text
+    assert 'href="evidence.html"' in html_text
+    assert 'href="career-kit/index.html"' in html_text

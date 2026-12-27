@@ -7,6 +7,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_INDEX_HTML = REPO_ROOT / "docs" / "index.html"
+TOUR_HTML = REPO_ROOT / "docs" / "tour.html"
 EVIDENCE_HTML = REPO_ROOT / "docs" / "evidence.html"
 ARCHITECTURE_HTML = REPO_ROOT / "docs" / "architecture.html"
 CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
@@ -100,7 +101,7 @@ def test_readme_indexes_all_seventeen_tracks() -> None:
 
 def test_zero_banned_cliches_across_playbooks_readme_and_html() -> None:
     files = [CAREER_KIT_DIR / fn for fn in EXPECTED_PLAYBOOKS.values()]
-    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML, EVIDENCE_HTML, ARCHITECTURE_HTML])
+    files.extend([README_MD, INDEX_HTML, DOCS_INDEX_HTML, TOUR_HTML, EVIDENCE_HTML, ARCHITECTURE_HTML])
     for path in files:
         assert path.exists(), f"Expected file does not exist: {path}"
         lower_text = path.read_text(encoding="utf-8").lower()
@@ -188,7 +189,9 @@ def test_docs_hub_index_html_zero_cdn_cliches_and_links() -> None:
     for url in FLAGSHIP_REPO_URLS:
         assert url in html_text, f"Missing flagship repo link {url} in {DOCS_INDEX_HTML}"
 
-    # Links the 17-Track Evidence Proof Matrix & Flagship Architecture Walkthrough
+    # Links the 90-Second Recruiter Tour, 17-Track Evidence Proof Matrix & Flagship Architecture Walkthrough
+    assert 'href="tour.html"' in html_text
+    assert "90-Second Recruiter Tour" in html_text
     assert 'href="evidence.html"' in html_text
     assert "17-Track Evidence Proof Matrix" in html_text
     assert 'href="architecture.html"' in html_text
@@ -272,3 +275,55 @@ def test_architecture_walkthrough_html_zero_cdn_cliches_svg_and_six_systems() ->
     assert 'href="index.html"' in html_text
     assert 'href="evidence.html"' in html_text
     assert 'href="career-kit/index.html"' in html_text
+
+
+def test_recruiter_tour_html_zero_cdn_cliches_five_steps_and_links() -> None:
+    assert TOUR_HTML.exists(), "Missing compiled docs/tour.html"
+    html_text = TOUR_HTML.read_text(encoding="utf-8")
+
+    # Zero external CDN links or external script/stylesheet tags
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, html_text, flags=re.IGNORECASE), (
+            f"External CDN/asset pattern '{pattern}' found in {TOUR_HTML}"
+        )
+
+    # Zero banned cliches
+    lower_text = html_text.lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {TOUR_HTML}"
+
+    # All 5 guided tour steps + progress bar + keyboard navigation + theme toggle
+    for step_num in range(1, 6):
+        assert f'data-step-panel="{step_num}"' in html_text, f"Missing Step {step_num} panel in {TOUR_HTML}"
+        assert f'data-step="{step_num}"' in html_text, f"Missing Step {step_num} tab in {TOUR_HTML}"
+
+    assert "What This Ecosystem Proves" in html_text
+    assert "6 Production Flagship Systems" in html_text
+    assert "3-Way Live AI Job Market Intelligence" in html_text
+    assert "17-Track Career Command Center &amp; Evidence Matrix" in html_text
+    assert "Verify Everything Yourself in 60 Seconds" in html_text
+    assert "ArrowLeft" in html_text
+    assert "ArrowRight" in html_text
+    assert 'role="progressbar"' in html_text
+    assert 'id="themeToggle"' in html_text
+    assert "localStorage" in html_text
+
+    # Internal hub links
+    assert 'href="index.html"' in html_text
+    assert 'href="architecture.html"' in html_text
+    assert 'href="evidence.html"' in html_text
+    assert 'href="career-kit/index.html"' in html_text
+
+    # All 3 live GitHub Pages market intelligence hubs and all 6 flagship systems
+    for url in LIVE_ATLAS_URLS:
+        assert url in html_text, f"Missing live market hub link {url} in {TOUR_HTML}"
+    for url in FLAGSHIP_REPO_URLS:
+        assert url in html_text, f"Missing flagship repo link {url} in {TOUR_HTML}"
+
+    # Key empirical metrics & verification commands
+    assert "21,328" in html_text
+    assert "1,000/1,000" in html_text
+    assert "$209,080" in html_text
+    assert "$185,000" in html_text
+    assert "pytest -q" in html_text
+    assert "ruff" in html_text

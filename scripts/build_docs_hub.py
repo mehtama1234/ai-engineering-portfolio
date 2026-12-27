@@ -621,6 +621,7 @@ def render_html(counts: dict[str, int]) -> str:
       </div>
     </div>
     <nav class="topbar-actions" aria-label="Primary Hub Links">
+      <a class="nav-link" href="tour.html">90-Second Recruiter Tour</a>
       <a class="nav-link" href="career-kit/index.html">17-Track Career Kit</a>
       <a class="nav-link" href="evidence.html">17-Track Evidence Matrix</a>
       <a class="nav-link" href="architecture.html">Flagship Architecture Walkthrough</a>
@@ -640,7 +641,8 @@ def render_html(counts: dict[str, int]) -> str:
         and 6 standalone engineering repositories built to prove each production skill.
       </p>
       <div class="hero-cta-row">
-        <a class="btn btn-primary" href="career-kit/index.html">Open 17-Track Career Command Center →</a>
+        <a class="btn btn-primary" href="tour.html">Start 90-Second Recruiter Tour →</a>
+        <a class="btn" href="career-kit/index.html">Open 17-Track Career Command Center →</a>
         <a class="btn" href="evidence.html">17-Track Evidence Proof Matrix →</a>
         <a class="btn" href="architecture.html">Flagship Architecture Walkthrough →</a>
         <a class="btn" href="https://mehtama1234.github.io/ai-market-intelligence-atlas/" target="_blank" rel="noopener noreferrer">Startup ATS Atlas ↗</a>

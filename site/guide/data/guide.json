@@ -1366,12 +1366,12 @@
     "packages": 50,
     "packages_bench_passed": 50,
     "packages_with_runtime_deps": 0,
-    "postings": 3341,
+    "postings": 3524,
     "products": 9,
-    "raw_captures": 11741,
+    "raw_captures": 12223,
     "receipts_total": 31,
     "receipts_verified": 31,
-    "repo_test_functions": 439,
+    "repo_test_functions": 446,
     "runtime_mode": "static_browser"
   }
 }

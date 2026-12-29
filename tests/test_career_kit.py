@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -10,6 +12,7 @@ DOCS_INDEX_HTML = REPO_ROOT / "docs" / "index.html"
 TOUR_HTML = REPO_ROOT / "docs" / "tour.html"
 EVIDENCE_HTML = REPO_ROOT / "docs" / "evidence.html"
 ARCHITECTURE_HTML = REPO_ROOT / "docs" / "architecture.html"
+DOCS_MANIFEST_JSON = REPO_ROOT / "docs" / "manifest.json"
 CAREER_KIT_DIR = REPO_ROOT / "docs" / "career-kit"
 INDEX_HTML = CAREER_KIT_DIR / "index.html"
 README_MD = CAREER_KIT_DIR / "README.md"
@@ -327,3 +330,45 @@ def test_recruiter_tour_html_zero_cdn_cliches_five_steps_and_links() -> None:
     assert "$185,000" in html_text
     assert "pytest -q" in html_text
     assert "ruff" in html_text
+
+
+def test_docs_manifest_receipt_and_sha256_integrity() -> None:
+    assert DOCS_MANIFEST_JSON.exists(), "Missing docs/manifest.json receipt"
+    raw_manifest = DOCS_MANIFEST_JSON.read_bytes()
+    assert b"\r\n" not in raw_manifest, "docs/manifest.json must use LF line endings only"
+
+    manifest = json.loads(raw_manifest.decode("utf-8"))
+    assert manifest["schema"] == "ai_engineering_portfolio.docs_manifest.v1"
+    assert manifest["total_pages"] == 5
+    assert manifest["all_zero_cdn"] is True
+    assert manifest["all_zero_cliches"] is True
+    assert manifest["expansion_sqlite_unmodified"] is True
+
+    expected_paths = [
+        "docs/index.html",
+        "docs/tour.html",
+        "docs/architecture.html",
+        "docs/evidence.html",
+        "docs/career-kit/index.html",
+    ]
+    pages = manifest["pages"]
+    assert len(pages) == 5
+    assert [p["path"] for p in pages] == expected_paths
+
+    for entry in pages:
+        page_path = REPO_ROOT / entry["path"]
+        assert page_path.is_file(), f"Manifest page missing on disk: {entry['path']}"
+        normalized = page_path.read_bytes().replace(b"\r\n", b"\n")
+        assert len(normalized) > 0, f"Manifest page is empty: {entry['path']}"
+        assert entry["bytes"] == len(normalized), (
+            f"Byte count mismatch for {entry['path']}: "
+            f"manifest={entry['bytes']} disk={len(normalized)}"
+        )
+        disk_sha256 = hashlib.sha256(normalized).hexdigest()
+        assert entry["sha256"] == disk_sha256, (
+            f"SHA-256 mismatch for {entry['path']}: "
+            f"manifest={entry['sha256']} disk={disk_sha256}"
+        )
+        assert entry["zero_cdn"] is True
+        assert entry["zero_cliches"] is True
+

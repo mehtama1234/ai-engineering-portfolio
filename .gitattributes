@@ -1,2 +1,4 @@
 # site/manifest.json hashes these bytes; keep them LF on every OS so hashes match the committed files.
 site/** text=auto eol=lf
+docs/manifest.json text eol=lf
+

@@ -200,6 +200,15 @@ def test_docs_hub_index_html_zero_cdn_cliches_and_links() -> None:
     assert 'href="architecture.html"' in html_text
     assert "Flagship Architecture Walkthrough" in html_text
 
+    # Synced live F1000 & All-Market KPI counts
+    assert "577" in html_text
+    assert "91 enterprises" in html_text
+    assert "216 public" in html_text
+    assert "$168,750" in html_text
+    assert "470" in html_text
+    assert "324 employers" in html_text
+    assert "$190,000" in html_text
+
 
 def test_evidence_matrix_html_zero_cdn_cliches_tracks_and_repos() -> None:
     assert EVIDENCE_HTML.exists(), "Missing compiled docs/evidence.html"
@@ -326,8 +335,13 @@ def test_recruiter_tour_html_zero_cdn_cliches_five_steps_and_links() -> None:
     # Key empirical metrics & verification commands
     assert "21,328" in html_text
     assert "1,000/1,000" in html_text
-    assert "$209,080" in html_text
-    assert "$185,000" in html_text
+    assert "577" in html_text
+    assert "91 enterprises" in html_text
+    assert "216 verified" in html_text
+    assert "$168,750" in html_text
+    assert "470" in html_text
+    assert "324 employers" in html_text
+    assert "$190,000" in html_text
     assert "pytest -q" in html_text
     assert "ruff" in html_text
 

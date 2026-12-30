@@ -1,0 +1,45 @@
+name: Docs Suite Integrity CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/build_*.py"
+      - "scripts/verify_docs_suite.py"
+      - "tests/test_career_kit.py"
+      - ".github/workflows/docs-verify.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/build_*.py"
+      - "scripts/verify_docs_suite.py"
+      - "tests/test_career_kit.py"
+      - ".github/workflows/docs-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-docs-suite:
+    name: Verify Docs Suite & Manifest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Verify docs suite manifest & SHA-256 receipts
+        run: python scripts/verify_docs_suite.py --check
+
+      - name: Run Career Kit & Docs Suite test suite
+        run: pytest -q tests/test_career_kit.py

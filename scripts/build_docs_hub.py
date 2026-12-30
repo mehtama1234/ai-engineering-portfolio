@@ -36,10 +36,10 @@ MARKET_HUBS: list[dict[str, str]] = [
         "title": "Fortune 1000 AI Jobs",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/",
         "repo_url": "https://github.com/mehtama1234/fortune-1000-ai-jobs",
-        "metric": "1,000 / 1,000 companies · $209,080 median base",
+        "metric": "1,000 / 1,000 companies · 577 live AI roles · $168,750 median base",
         "description": (
-            "Full public JSON ATS audit of all 1,000 Fortune 1000 companies, verifying 95 public "
-            "boards, 129 live AI roles, and salary midpoints by job family."
+            "Full public JSON ATS audit of all 1,000 Fortune 1000 companies, verifying 216 public "
+            "boards, 577 live AI postings across 91 enterprises, and salary midpoints by job family."
         ),
         "accent": "#34d399",
     },
@@ -48,9 +48,9 @@ MARKET_HUBS: list[dict[str, str]] = [
         "title": "All-Market AI Jobs",
         "url": "https://mehtama1234.github.io/all-market-ai-jobs/",
         "repo_url": "https://github.com/mehtama1234/all-market-ai-jobs",
-        "metric": "4,254 scanned → 357 AI roles · $185,000 median",
+        "metric": "4,020 scanned → 470 AI roles · $190,000 median",
         "description": (
-            "Cross-market census across 8 public job APIs and 246 employers, showing the 79.3% "
+            "Cross-market census across 8 public job APIs and 324 employers, showing the 79.6% "
             "single-role long tail and the 17-profile role taxonomy."
         ),
         "accent": "#f59e0b",

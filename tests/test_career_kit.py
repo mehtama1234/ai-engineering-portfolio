@@ -459,5 +459,30 @@ def test_keynote_03_inference_monograph_and_deck() -> None:
         assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 3 deck"
 
 
+def test_keynote_04_rag_clinical_monograph_and_deck() -> None:
+    md_path = REPO_ROOT / "docs" / "keynotes" / "04_grounded_rag_regulated_clinical_ai.md"
+    deck_path = REPO_ROOT / "docs" / "keynotes" / "04_grounded_rag_regulated_clinical_ai_deck.html"
+    assert md_path.is_file(), "Missing Keynote 4 monograph"
+    assert deck_path.is_file(), "Missing Keynote 4 visual deck"
+
+    md_text = md_path.read_text(encoding="utf-8")
+    deck_text = deck_path.read_text(encoding="utf-8")
+
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, deck_text, flags=re.IGNORECASE), f"External CDN in {deck_path}"
+
+    for label, txt in (("monograph", md_text.lower()), ("deck", deck_text.lower())):
+        for cliche in BANNED_CLICHES:
+            assert cliche not in txt, f"Banned cliche '{cliche}' in Keynote 4 {label}"
+
+    assert deck_text.count('<section class="slide') == 12
+    assert deck_text.count("<svg") >= 4
+    assert "@media print" in deck_text
+    assert "ArrowRight" in deck_text and "ArrowLeft" in deck_text
+    for expected in ("vericite-rag", "clinical-audit-workbench", "0.9722", "ABSTAIN_ESCALATE", "21 CFR Part 11"):
+        assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 4 deck"
+
+
+
 
 

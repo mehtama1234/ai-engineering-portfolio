@@ -619,6 +619,53 @@ def test_keynote_07_frontier_horizon_monograph_and_deck() -> None:
         assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 7 deck"
 
 
+def test_keynotes_08_09_10_and_interactive_taxonomy() -> None:
+    specs = [
+        (
+            "08_coding_agents_ai_software_engineering.md",
+            "08_coding_agents_ai_software_engineering_deck.html",
+            ("SWE-bench", "Reward Hacking", "Evaluator Isolation", "What This Does Not Show"),
+        ),
+        (
+            "09_gpu_kernels_compilers_megaclusters.md",
+            "09_gpu_kernels_compilers_megaclusters_deck.html",
+            ("989 TFLOPS", "FlashAttention", "Silent Data Corruption", "What This Does Not Show"),
+        ),
+        (
+            "10_executive_strategy_product_legal_sovereign_ai.md",
+            "10_executive_strategy_product_legal_sovereign_ai_deck.html",
+            ("$280k–$500k+", "EU AI Act", "Air-Gapped", "What This Does Not Show"),
+        ),
+    ]
+    for md_name, deck_name, checks in specs:
+        md_path = REPO_ROOT / "docs" / "keynotes" / md_name
+        deck_path = REPO_ROOT / "docs" / "keynotes" / deck_name
+        assert md_path.is_file(), f"Missing {md_name}"
+        assert deck_path.is_file(), f"Missing {deck_name}"
+        md_text = md_path.read_text(encoding="utf-8")
+        deck_text = deck_path.read_text(encoding="utf-8")
+        for pattern in EXTERNAL_CDN_PATTERNS:
+            assert not re.search(pattern, deck_text, flags=re.IGNORECASE), f"External CDN in {deck_name}"
+        for label, txt in (("md", md_text.lower()), ("deck", deck_text.lower())):
+            for cliche in BANNED_CLICHES:
+                assert cliche not in txt, f"Banned cliche '{cliche}' in {deck_name} ({label})"
+        assert deck_text.count('<section class="slide') == 12, f"{deck_name} must have 12 slides"
+        assert deck_text.count("<svg") >= 3, f"{deck_name} must include inline SVGs"
+        assert "@media print" in deck_text
+        for token in checks:
+            assert token in deck_text, f"Missing '{token}' in {deck_name}"
+
+    tax_path = REPO_ROOT / "docs" / "keynotes" / "taxonomy.html"
+    assert tax_path.is_file(), "Missing docs/keynotes/taxonomy.html"
+    tax_text = tax_path.read_text(encoding="utf-8")
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, tax_text, flags=re.IGNORECASE), "External CDN in taxonomy.html"
+    for cliche in BANNED_CLICHES:
+        assert cliche not in tax_text.lower(), f"Banned cliche '{cliche}' in taxonomy.html"
+    for expected in ("90 Sub-Sub-Trends", "searchBox", "08_coding_agents_ai_software_engineering_deck.html", "10_executive_strategy_product_legal_sovereign_ai_deck.html"):
+        assert expected in tax_text, f"Missing '{expected}' in taxonomy.html"
+
+
 
 
 

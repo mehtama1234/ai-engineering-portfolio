@@ -1,6 +1,6 @@
 {
   "schema": "ai_engineering_portfolio.docs_manifest.v1",
-  "generated_at_utc": "2026-12-30T04:00:10Z",
+  "generated_at_utc": "2026-12-31T07:37:13Z",
   "total_pages": 5,
   "all_zero_cdn": true,
   "all_zero_cliches": true,
@@ -8,8 +8,8 @@
   "pages": [
     {
       "path": "docs/index.html",
-      "bytes": 26305,
-      "sha256": "8374d28bdeac0596074043748c857fd5be18db2b70ff138485c76d4ebc5c73e1",
+      "bytes": 26476,
+      "sha256": "e533813fdd1570349e134c065f0526469d872322bea40d01fcdb59949d99e4b5",
       "zero_cdn": true,
       "zero_cliches": true
     },

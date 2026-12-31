@@ -386,3 +386,28 @@ def test_docs_manifest_receipt_and_sha256_integrity() -> None:
         assert entry["zero_cdn"] is True
         assert entry["zero_cliches"] is True
 
+
+def test_keynote_01_agents_monograph_and_deck() -> None:
+    md_path = REPO_ROOT / "docs" / "keynotes" / "01_ai_agents_in_production.md"
+    deck_path = REPO_ROOT / "docs" / "keynotes" / "01_ai_agents_in_production_deck.html"
+    assert md_path.is_file(), "Missing Keynote 1 monograph"
+    assert deck_path.is_file(), "Missing Keynote 1 visual deck"
+
+    md_text = md_path.read_text(encoding="utf-8")
+    deck_text = deck_path.read_text(encoding="utf-8")
+
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, deck_text, flags=re.IGNORECASE), f"External CDN in {deck_path}"
+
+    for label, txt in (("monograph", md_text.lower()), ("deck", deck_text.lower())):
+        for cliche in BANNED_CLICHES:
+            assert cliche not in txt, f"Banned cliche '{cliche}' in Keynote 1 {label}"
+
+    assert deck_text.count('<section class="slide') == 12
+    assert deck_text.count("<svg") >= 6
+    assert "@media print" in deck_text
+    assert "ArrowRight" in deck_text and "ArrowLeft" in deck_text
+    for expected in ("ai-platform-mesh", "24 / 24", "41.17 ms", "65%", "What This Proof"):
+        assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 1 deck"
+
+

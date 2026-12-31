@@ -85,8 +85,8 @@
       "sha256": "087e249d80428f5fba8f7ded621ca5f9d112b201774865b4160a44a30e0b0427"
     },
     "career-os.html": {
-      "bytes": 64684,
-      "sha256": "01f9adda0d5f1a2e0b357e65a5d54d4b6877040d4053d3344bc3c509597ac8f1"
+      "bytes": 64740,
+      "sha256": "1175af1ad8d795b1c839d39c7877a780821f103847e37e8593feb2efbaa6ff84"
     },
     "certification.html": {
       "bytes": 95407,
@@ -198,7 +198,7 @@
     },
     "guide/data/guide.json": {
       "bytes": 42902,
-      "sha256": "6c5ce5fc48f561179a1a4e171e0f2812ebeca632906df2f65d076a53130ba76c"
+      "sha256": "b585f208255f3f722bbf488b50111004b564c4dd207d2bf67b37b1fb7abd1cd0"
     },
     "guide/evidence.html": {
       "bytes": 2449,
@@ -1789,8 +1789,8 @@
       "sha256": "72c59855c862fc0dd1747dc7348bb1fdfd34a3654ec41db8d896ed871581f957"
     },
     "pulse.html": {
-      "bytes": 18408,
-      "sha256": "81f0f9ad5d4933bdb077004dea186c4289a3d89c1047d1bf2f19e1152d9c722c"
+      "bytes": 18448,
+      "sha256": "44f63f591a14f0980bca11d02d7daf1be71af06bd3945d6d1078a964837663bc"
     },
     "quickstart.html": {
       "bytes": 35806,

@@ -13,7 +13,7 @@ def build_html() -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>6-Part Empirical AI Engineering Keynote Series — Signal Desk Hub</title>
+<title>100-Slide Empirical AI Engineering Keynote Series — Signal Desk Hub</title>
 <style>
   :root {
     --paper: #f3ede2;
@@ -143,7 +143,7 @@ def build_html() -> str:
 <header class="topbar">
   <div class="topbar-left">
     <a class="brand" href="../index.html">← Portfolio Hub</a>
-    <span class="pill">6 / 6 Keynotes Complete · 72 Visual Slides</span>
+    <span class="pill">Master Keynote + 7 Deep Dives · 100 Visual Slides</span>
   </div>
   <div class="topbar-right">
     <a class="btn" href="../tour.html">90-Second Tour</a>
@@ -154,16 +154,16 @@ def build_html() -> str:
 
 <main class="wrap">
   <section class="hero">
-    <div class="kicker">2026 Empirical AI Engineering Keynote Series · Signal Desk Ink &amp; Paper</div>
-    <h1>Six Plain-English Deep Dives — <em>From Agents to Physical AI</em></h1>
+    <div class="kicker">2026 Empirical AI Engineering Keynote Library · Signal Desk Ink &amp; Paper</div>
+    <h1>The 2026 State of Production AI — <em>100 Visual Slides</em></h1>
     <p class="lead">
-      Every keynote pairs a deeply researched, jargon-free monograph (.md) with an interactive 12-slide visual deck (.html)
-      grounded strictly in our live 3-way job market census and reproducible engineering receipts from our 6 flagship repositories.
+      Start with our 16-slide conference-stage Flagship Master Keynote for executives and hiring leaders, then dive deep into
+      any of the 7 companion monographs (.md) and 12-slide visual decks (.html) grounded in our live 3-way job census and 6 audited repositories.
     </p>
     <div class="kpi-row">
       <div class="kpi">
-        <div class="kpi-num accent">6 / 6</div>
-        <div class="kpi-lbl">Monographs + 12-slide decks (72 slides, zero CDNs)</div>
+        <div class="kpi-num accent">100</div>
+        <div class="kpi-lbl">Visual slides (16-slide Master + 7×12 Deep Dives, zero CDNs)</div>
       </div>
       <div class="kpi">
         <div class="kpi-num">22,375</div>
@@ -180,11 +180,27 @@ def build_html() -> str:
     </div>
   </section>
 
-  <section class="grid-2" aria-label="All 6 Keynotes">
+  <!-- FEATURED FLAGSHIP MASTER KEYNOTE -->
+  <section style="margin-bottom: 24px;" aria-label="Flagship Master Keynote">
+    <article class="card" style="border: 3px double var(--rust); background: var(--rust-soft);">
+      <div>
+        <div class="card-meta"><span class="card-num">START HERE · FLAGSHIP MASTER KEYNOTE (16 SLIDES)</span><span>Executive Stage Deck · Presenter Notes (N)</span></div>
+        <h2 style="font-size: 28px;">The 2026 State of Production AI: From Chat Demos to Verified Systems</h2>
+        <p style="color: var(--ink);">One unified, jargon-free conference keynote connecting all 6 production pillars and the 2026–2028 frontier horizon — with custom visual diagrams on every slide, live presenter notes, and explicit honest boundaries.</p>
+      </div>
+      <div class="receipt">Includes: 22,375-Job Reality Check · Iceberg of AI Failure · 6-Layer Verified Stack · 6 Aha Insights · 2026 Battlefield Map · 90-Day Playbook</div>
+      <div class="actions">
+        <a class="btn btn-accent" href="00_state_of_production_ai_2026_keynote.html">Launch 16-Slide Flagship Master Keynote →</a>
+        <a class="btn" href="00_state_of_production_ai_2026.md">Read Executive Brief (.md)</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid-2" aria-label="All 7 Deep-Dive Keynotes">
     <!-- Keynote 1 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 01 OF 06</span><span>JF04 · Agentic Systems</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 01 OF 07</span><span>JF04 · Agentic Systems</span></div>
         <h2>AI Agents in Production</h2>
         <p>Why multi-step agents fail in real workflows — and how bounded tool loops, replay diffs, and 24-probe release gates turn fragile prototypes into auditable software.</p>
       </div>
@@ -198,7 +214,7 @@ def build_html() -> str:
     <!-- Keynote 2 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 02 OF 06</span><span>JF09 · Security &amp; Safety</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 02 OF 07</span><span>JF09 · Security &amp; Safety</span></div>
         <h2>AI Security, Safety &amp; Proof-of-Compliance</h2>
         <p>How prompt injection, indirect data poisoning, and silent PII leaks bypass classic firewalls — and why layered runtime policy engines plus signed audit receipts unblock CISOs.</p>
       </div>
@@ -212,7 +228,7 @@ def build_html() -> str:
     <!-- Keynote 3 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 03 OF 06</span><span>JF05 / JF06 · Inference &amp; FinOps</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 03 OF 07</span><span>JF05 / JF06 · Inference &amp; FinOps</span></div>
         <h2>Production Inference, Hosting &amp; Multi-Cloud FinOps</h2>
         <p>Why memory bandwidth (not FLOPs) governs LLM latency, how continuous batching and KV-cache reuse cut unit cost, and why hard tenant spend caps prevent runaway bills.</p>
       </div>
@@ -226,7 +242,7 @@ def build_html() -> str:
     <!-- Keynote 4 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 04 OF 06</span><span>JF03 / JF10 · Grounded RAG &amp; Clinical</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 04 OF 07</span><span>JF03 / JF10 · Grounded RAG &amp; Clinical</span></div>
         <h2>Grounded Search, Citation Verification &amp; Regulated Clinical AI</h2>
         <p>Why naive vector search hallucinates in legal and medical workflows — and how hybrid BM25+dense retrieval, span verification, calibrated abstention, and 21 CFR Part 11 logs fix it.</p>
       </div>
@@ -240,7 +256,7 @@ def build_html() -> str:
     <!-- Keynote 5 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 05 OF 06</span><span>JF02 · Post-Training &amp; Evals</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 05 OF 07</span><span>JF02 · Post-Training &amp; Evals</span></div>
         <h2>Post-Training, Evals &amp; Teaching Models to Stay Reliable</h2>
         <p>Why stronger DPO/RL optimization on dirty preference pairs actively degrades accuracy — and how MinHash deduplication, leakage audits, and hash-chained eval gates prevent regressions.</p>
       </div>
@@ -254,7 +270,7 @@ def build_html() -> str:
     <!-- Keynote 6 -->
     <article class="card">
       <div>
-        <div class="card-meta"><span class="card-num">KEYNOTE 06 OF 06 (FINALE)</span><span>JF08 / JF11 · Physical AI &amp; FDE</span></div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 06 OF 07</span><span>JF08 / JF11 · Physical AI &amp; FDE</span></div>
         <h2>Physical AI &amp; Forward-Deployed Engineering</h2>
         <p>Where AI leaves the browser and collides with metal, glare, 1998 mainframes, and 90-day enterprise buyers — pairing VLA safety envelopes with read-only HITL delivery wedges.</p>
       </div>
@@ -262,6 +278,20 @@ def build_html() -> str:
       <div class="actions">
         <a class="btn btn-accent" href="06_physical_ai_forward_deployed_engineering_deck.html">Open 12-Slide Deck →</a>
         <a class="btn" href="06_physical_ai_forward_deployed_engineering.md">Read Monograph (.md)</a>
+      </div>
+    </article>
+
+    <!-- Keynote 7 -->
+    <article class="card">
+      <div>
+        <div class="card-meta"><span class="card-num">KEYNOTE 07 OF 07 · HORIZON</span><span>2026–2028 Frontier Waves</span></div>
+        <h2>The 2026–2028 Frontier Horizon</h2>
+        <p>Custom silicon &amp; optical links (~100× memory energy wall), sub-350 ms duplex voice, robotic wet-lab drug discovery (20-yr molecule patents), and 3D world models &amp; Sparse Autoencoder audits.</p>
+      </div>
+      <div class="receipt">4 Frontier Waves · Anchor Papers (Roofline, Moshi, AlphaFold 3, Genie, Monosemanticity)</div>
+      <div class="actions">
+        <a class="btn btn-accent" href="07_frontier_horizon_2026_2028_deck.html">Open 12-Slide Deck →</a>
+        <a class="btn" href="07_frontier_horizon_2026_2028.md">Read Monograph (.md)</a>
       </div>
     </article>
   </section>

@@ -542,24 +542,81 @@ def test_keynotes_series_index_and_hub_link() -> None:
         assert cliche not in idx_text.lower(), f"Banned cliche '{cliche}' in Keynote Series Index"
 
     expected_links = [
+        "00_state_of_production_ai_2026_keynote.html",
+        "00_state_of_production_ai_2026.md",
         "01_ai_agents_in_production_deck.html",
         "02_ai_security_safety_compliance_deck.html",
         "03_inference_hosting_multicloud_finops_deck.html",
         "04_grounded_rag_regulated_clinical_ai_deck.html",
         "05_post_training_evals_reliability_deck.html",
         "06_physical_ai_forward_deployed_engineering_deck.html",
+        "07_frontier_horizon_2026_2028_deck.html",
         "01_ai_agents_in_production.md",
         "02_ai_security_safety_compliance.md",
         "03_inference_hosting_multicloud_finops.md",
         "04_grounded_rag_regulated_clinical_ai.md",
         "05_post_training_evals_reliability.md",
         "06_physical_ai_forward_deployed_engineering.md",
+        "07_frontier_horizon_2026_2028.md",
     ]
     for href in expected_links:
         assert href in idx_text, f"Missing link '{href}' in docs/keynotes/index.html"
 
     hub_text = DOCS_INDEX_HTML.read_text(encoding="utf-8")
     assert 'href="keynotes/index.html"' in hub_text, "docs/index.html must link to keynotes/index.html"
+
+
+def test_keynote_00_master_visionary_deck_and_brief() -> None:
+    md_path = REPO_ROOT / "docs" / "keynotes" / "00_state_of_production_ai_2026.md"
+    deck_path = REPO_ROOT / "docs" / "keynotes" / "00_state_of_production_ai_2026_keynote.html"
+    assert md_path.is_file(), "Missing Flagship Master Keynote executive brief"
+    assert deck_path.is_file(), "Missing Flagship Master Keynote deck"
+
+    md_text = md_path.read_text(encoding="utf-8")
+    deck_text = deck_path.read_text(encoding="utf-8")
+
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, deck_text, flags=re.IGNORECASE), f"External CDN in {deck_path}"
+
+    for label, txt in (("brief", md_text.lower()), ("deck", deck_text.lower())):
+        for cliche in BANNED_CLICHES:
+            assert cliche not in txt, f"Banned cliche '{cliche}' in Master Keynote {label}"
+
+    assert deck_text.count('<section class="slide') == 16
+    assert deck_text.count("<svg") >= 14
+    assert "show-notes" in deck_text
+    assert "@media print" in deck_text
+    assert "ArrowRight" in deck_text and "ArrowLeft" in deck_text
+    # Ensure zero internal track codes leak into headings
+    headings = re.findall(r"<h[12][^>]*>.*?</h[12]>", deck_text, flags=re.DOTALL)
+    for h in headings:
+        assert not re.search(r"\b(JF0|JF1|NE0)\d\b", h), f"Internal jargon code leaked in heading: {h}"
+    for expected in ("22,375", "$240,000", "35.8%", "+18.75 pp", "What This Does Not Show", "Aviation, Not Magic"):
+        assert expected in deck_text, f"Missing expected content '{expected}' in Master Keynote deck"
+
+
+def test_keynote_07_frontier_horizon_monograph_and_deck() -> None:
+    md_path = REPO_ROOT / "docs" / "keynotes" / "07_frontier_horizon_2026_2028.md"
+    deck_path = REPO_ROOT / "docs" / "keynotes" / "07_frontier_horizon_2026_2028_deck.html"
+    assert md_path.is_file(), "Missing Keynote 7 monograph"
+    assert deck_path.is_file(), "Missing Keynote 7 visual deck"
+
+    md_text = md_path.read_text(encoding="utf-8")
+    deck_text = deck_path.read_text(encoding="utf-8")
+
+    for pattern in EXTERNAL_CDN_PATTERNS:
+        assert not re.search(pattern, deck_text, flags=re.IGNORECASE), f"External CDN in {deck_path}"
+
+    for label, txt in (("monograph", md_text.lower()), ("deck", deck_text.lower())):
+        for cliche in BANNED_CLICHES:
+            assert cliche not in txt, f"Banned cliche '{cliche}' in Keynote 7 {label}"
+
+    assert deck_text.count('<section class="slide') == 12
+    assert deck_text.count("<svg") >= 4
+    assert "@media print" in deck_text
+    assert "ArrowRight" in deck_text and "ArrowLeft" in deck_text
+    for expected in ("Co-Packaged Optics", "350 ms", "hERG", "Sparse Autoencoder", "What This Does Not Show"):
+        assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 7 deck"
 
 
 

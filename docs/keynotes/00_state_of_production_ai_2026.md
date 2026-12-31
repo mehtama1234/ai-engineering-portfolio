@@ -10,7 +10,12 @@
 
 In 2024 and 2025, almost every organization proved it could build an impressive AI chat demo in an afternoon. In 2026, the hard lesson has landed: **demos are easy; verified production systems are hard.**
 
-Across our live three-way census of **`22,375` AI job postings** (`21,328` Startup ATS roles, `577` live Fortune 1000 roles across `91` hiring enterprises, and `470` open-market roles across `324` employers), real payroll is concentrating in six disciplines that turn fragile prototypes into reliable, auditable software — plus four frontier waves shaping 2026–2028.
+Across our live three-way census of **`23,324` AI job postings** (`21,328` Startup ATS roles, `1,058` live Fortune 1000 roles across `262` hiring enterprises / `1,000` live-verified firms with `0` opaque sectors, and `938` open-market roles across `660` employers), real payroll is concentrating in six disciplines that turn fragile prototypes into reliable, auditable software — plus four frontier waves shaping 2026–2028.
+
+### Three Empirical Rank Shifts Uncovered by 100% Fortune 1000 & LinkedIn Coverage
+- **Forward-Deployed AI (`118` roles, `12.6%`) overtook Agents (`104`, `11.1%`) for #2 in the Open Market.**
+- **Robotics & Physical AI (`70` roles) tied AI Security (`70` roles) for #4 in the Open Market** — both are double the open-market volume of Inference (`35`).
+- **AI Product & Governance Ops doubled in the Fortune 1000 (`12 → 24`)**, overtaking Security (`23`), while Applied AI/RAG (`694`, `65.6%`) confirmed 2 in 3 Fortune 1000 AI hires are production builders.
 
 ### Six "Aha" Insights That Anchor the Keynote
 1. **The Iceberg Rule:** The AI model is only 20% of a production deployment. The other 80% sits underwater — legacy plumbing, safety and privacy gates, tail-latency and cost caps, citation verification, regression evals, and human sign-off.

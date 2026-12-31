@@ -241,7 +241,7 @@ def build_html() -> str:
 
   <div class="grid-4">
     <div class="panel panel-accent">
-      <div class="kpi-num accent">22,375</div>
+      <div class="kpi-num accent">23,324</div>
       <div class="kpi-lbl">Live AI postings audited across Startups, Fortune 1000 &amp; Open Market</div>
     </div>
     <div class="panel">
@@ -263,11 +263,11 @@ def build_html() -> str:
 </section>
 
 <!-- SLIDE 2: THE 22,375-JOB REALITY CHECK -->
-<section class="slide" data-title="The 22,375-Job Reality Check">
+<section class="slide" data-title="The 23,324-Job Reality Check">
   <div>
     <div class="kicker"><span>02 · Empirical Grounding</span><span class="tag">Follow the Payroll</span></div>
     <h2>Ignore the Hype Cycle — <em>Follow Where Companies Spend Real Payroll</em></h2>
-    <p class="lead">Across 22,375 live AI roles audited in December 2026, employers are not paying peak salaries for generic prompt writers. Top compensation goes to engineers who make AI safe, fast, affordable, and grounded in reality.</p>
+    <p class="lead">Across 23,324 live AI roles audited across 100% of the Fortune 1000 (0 opaque sectors), Startups, and 660 Open-Market employers, top pay and fastest hiring concentrate in Security, Inference, Forward-Deployed Delivery (#2 open market), and Physical AI (tied #4).</p>
   </div>
 
   <div class="svg-frame">
@@ -296,7 +296,7 @@ def build_html() -> str:
       <rect x="300" y="190" width="504" height="20" rx="3" fill="var(--sand)" stroke="var(--rule)"/>
       <text x="814" y="205" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="var(--muted)">$201,751</text>
 
-      <text x="300" y="236" font-family="Segoe UI, sans-serif" font-size="12" fill="var(--muted)">Three-Corpus Scope: 21,328 Startup ATS roles · 577 Fortune 1000 live roles (91 enterprises, $168.8k median) · 470 Open-Market roles (324 employers, $190k median)</text>
+      <text x="300" y="236" font-family="Segoe UI, sans-serif" font-size="12" fill="var(--muted)">Three-Corpus Scope: 21,328 Startup ATS · 1,058 F1000 live roles (262 hiring firms, 0 opaque sectors) · 938 Open-Market roles (660 employers)</text>
     </svg>
   </div>
 
@@ -644,7 +644,7 @@ def build_html() -> str:
     </svg>
   </div>
 
-  <div class="notes-box"><strong>Presenter Note</strong>Connect the two halves cleanly: nearly 1 in 5 open AI jobs (19.1%) sit in Physical AI and Forward-Deployed Delivery because both bridge the gap between a clean lab and messy reality.</div>
+  <div class="notes-box"><strong>Presenter Note</strong>Connect the two halves cleanly: exactly 1 in 5 open AI jobs (20.0% — 118 Forward-Deployed #2 overall + 70 Physical AI tied #4) sit in Physical AI and Forward-Deployed Delivery because both bridge the gap between a clean lab and messy reality.</div>
   <div class="slide-foot"><span>Deep Dive: Keynote 06 — Physical AI &amp; Forward-Deployed Engineering</span><span>Slide 10 of 16</span></div>
 </section>
 
@@ -797,7 +797,7 @@ def build_html() -> str:
     <svg viewBox="0 0 1040 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified software receipts vs external hardware and commercial boundaries">
       <rect x="20" y="20" width="484" height="180" rx="5" fill="var(--card)" stroke="var(--rust)" stroke-width="2"/>
       <text x="40" y="48" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="var(--rust)">VERIFIED TODAY (REPRODUCIBLE IN 60 SECONDS)</text>
-      <text x="40" y="80" font-family="Segoe UI, sans-serif" font-size="13.5" fill="var(--ink)">✓ 22,375 live AI postings with LF-verified SHA-256 manifests</text>
+      <text x="40" y="80" font-family="Segoe UI, sans-serif" font-size="13.5" fill="var(--ink)">✓ 23,324 live AI postings (1,000/1,000 F1000 live-verified, 0 opaque sectors)</text>
       <text x="40" y="106" font-family="Segoe UI, sans-serif" font-size="13.5" fill="var(--ink)">✓ 6 standalone repositories with 250+ automated unit &amp; gate tests</text>
       <text x="40" y="132" font-family="Segoe UI, sans-serif" font-size="13.5" fill="var(--ink)">✓ Deterministic replay diffs, zero-leak BYOK, signed audit receipts</text>
       <text x="40" y="158" font-family="Segoe UI, sans-serif" font-size="13.5" fill="var(--ink)">✓ Controlled CPU alignment sweeps &amp; analytical roofline sizing</text>

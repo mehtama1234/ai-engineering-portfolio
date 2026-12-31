@@ -527,7 +527,7 @@ def test_keynote_06_physical_fde_monograph_and_deck() -> None:
     assert deck_text.count("<svg") >= 4
     assert "@media print" in deck_text
     assert "ArrowRight" in deck_text and "ArrowLeft" in deck_text
-    for expected in ("$222,775", "$202,323", "19.1%", "ISO 10218", "What This Does Not Show"):
+    for expected in ("$222,775", "$202,323", "20.0%", "ISO 10218", "What This Does Not Show"):
         assert expected in deck_text, f"Missing expected content '{expected}' in Keynote 6 deck"
 
 
@@ -591,7 +591,7 @@ def test_keynote_00_master_visionary_deck_and_brief() -> None:
     headings = re.findall(r"<h[12][^>]*>.*?</h[12]>", deck_text, flags=re.DOTALL)
     for h in headings:
         assert not re.search(r"\b(JF0|JF1|NE0)\d\b", h), f"Internal jargon code leaked in heading: {h}"
-    for expected in ("22,375", "$240,000", "35.8%", "+18.75 pp", "What This Does Not Show", "Aviation, Not Magic"):
+    for expected in ("23,324", "$240,000", "35.8%", "+18.75 pp", "What This Does Not Show", "Aviation, Not Magic"):
         assert expected in deck_text, f"Missing expected content '{expected}' in Master Keynote deck"
 
 

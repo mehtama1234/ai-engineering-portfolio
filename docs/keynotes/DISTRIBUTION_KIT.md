@@ -5,7 +5,7 @@
 
 ## 1. LinkedIn Launch Post (Attach `00_state_of_production_ai_2026_keynote.pdf` as a Carousel)
 
-> **We audited 22,375 live AI job postings across Startups, the Fortune 1000, and the Open Market — and built 6 standalone public engineering systems to test what actually breaks in production.**
+> **We audited 23,324 live AI job postings across Startups, 100% of the Fortune 1000 (262 hiring enterprises, 0 opaque sectors), and 660 Open-Market employers — and built 6 standalone public engineering systems to test what actually breaks in production.**
 >
 > Here are 6 plain-English findings from our new 16-slide Keynote & 90-topic AI Engineering Taxonomy:
 >
@@ -25,7 +25,7 @@
 
 ## 2. Substack / Medium Long-Form Launch Outline
 
-- **Headline:** *From Chat Demos to Verified Systems: What 22,375 Live AI Jobs Reveal About Production Engineering in 2026*
+- **Headline:** *From Chat Demos to Verified Systems: What 23,324 Live AI Jobs Reveal About Production Engineering in 2026*
 - **Section 1:** The Iceberg Below the Demo (why a $500k enterprise copilot stalls at 7% adoption)
 - **Section 2:** Follow the Payroll (exact Fortune 1000 vs. Open-Market pay hierarchy)
 - **Section 3:** Six "Aha" Laws of Production AI (with inline charts from Slides 5–10 of the Master Keynote)
@@ -38,7 +38,7 @@
 ## 3. Four 3-Sentence Hiring-Manager / Executive Outreach Templates
 
 ### A. AI Platform, Agents & Inference Roles (`JF04` / `JF05`)
-> Hi [Name] — I saw your team is hiring for [Role] focused on production AI reliability and serving economics. I recently built two open, CI-verified control-plane and serving systems (`ai-platform-mesh` with a 24/24 pre-release gate, 41 ms p95 latency, and hard tenant spend caps, plus `inferlens-bench` for roofline and failover sizing) alongside a 16-slide empirical analysis of 22,375 live AI roles. Happy to share the 90-second interactive tour or walk through the architecture if helpful: [Link].
+> Hi [Name] — I saw your team is hiring for [Role] focused on production AI reliability and serving economics. I recently built two open, CI-verified control-plane and serving systems (`ai-platform-mesh` with a 24/24 pre-release gate, 41 ms p95 latency, and hard tenant spend caps, plus `inferlens-bench` for roofline and failover sizing) alongside a 16-slide empirical analysis of 23,324 live AI roles. Happy to share the 90-second interactive tour or walk through the architecture if helpful: [Link].
 
 ### B. AI Security, Safety & Compliance Roles (`JF09`)
 > Hi [Name] — I noticed [Company] is scaling AI Security & Model Risk engineering. I built `trustplane-firewall` (runtime prompt-injection shield blocking 41/42 adversarial probes while explicitly logging its 1 known bypass case to prove layered defense, 64/64 tests) and `clinical-audit-workbench` (HIPAA Safe Harbor + 21 CFR Part 11 audit exports). Would love to share a 2-minute walkthrough of how we structure tamper-evident AI audit trails: [Link].
@@ -47,4 +47,4 @@
 > Hi [Name] — I saw [Company] is growing its Forward-Deployed AI team to get enterprise customers out of pilot purgatory. I built a single-container Embedded Mode pilot studio (`ai-platform-mesh`) with live customer-document ingest, zero-leak memory-only BYOK routing, 3-role human sign-off, and downloadable SHA-256 Proof Receipts designed to clear InfoSec, Legal, and Finance in 30 days. Happy to send over the 16-slide executive deck or live repo if useful: [Link].
 
 ### D. Executive / CAIO, AI Product & Governance Roles (`NE01` / `JF12`)
-> Hi [Name] — We recently completed a live audit of 1,000 Fortune 1000 enterprises and 22,375 AI roles, pairing it with a 16-slide executive keynote on consolidating pilot sprawl into P&L-backed workflows with hard FinOps caps and signed audit receipts. I'd be glad to send over the print-ready PDF and interactive 90-topic trend taxonomy if it's useful for your Q1/Q2 planning: [Link].
+> Hi [Name] — We recently completed a live audit of 1,000 Fortune 1000 enterprises (0 opaque sectors) and 23,324 AI roles, pairing it with a 16-slide executive keynote on consolidating pilot sprawl into P&L-backed workflows with hard FinOps caps and signed audit receipts. I'd be glad to send over the print-ready PDF and interactive 90-topic trend taxonomy if it's useful for your Q1/Q2 planning: [Link].

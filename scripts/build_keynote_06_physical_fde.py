@@ -219,8 +219,8 @@ def build_html() -> str:
 
   <div class="grid-4">
     <div class="panel panel-accent">
-      <div class="kpi-num accent">19.1%</div>
-      <div class="kpi-lbl">Combined JF11 (60) + JF08 (30) share of All-Market open AI jobs (90 / 470)</div>
+      <div class="kpi-num accent">20.0%</div>
+      <div class="kpi-lbl">Combined JF11 (118, #2) + JF08 (70, #4) share of Open-Market AI jobs (188 / 938)</div>
     </div>
     <div class="panel">
       <div class="kpi-num">$222.8k</div>
@@ -245,7 +245,7 @@ def build_html() -> str:
     </div>
   </div>
 
-  <div class="slide-foot"><span>Source: Live 3-Way Census (577 F1000 · 470 All-Market · 21,328 Startup ATS) + Flagship Receipts</span><span>Use ← / → keys to navigate</span></div>
+  <div class="slide-foot"><span>Source: Live 3-Way Census (1,058 F1000 · 938 All-Market · 21,328 Startup ATS) + Flagship Receipts</span><span>Use ← / → keys to navigate</span></div>
 </section>
 
 <!-- SLIDE 2: LIVE MARKET EVIDENCE -->
@@ -258,7 +258,7 @@ def build_html() -> str:
 
   <div class="svg-frame">
     <svg viewBox="0 0 1040 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fortune 1000 median base salary comparison">
-      <text x="16" y="24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="var(--espresso)">FORTUNE 1000 MEDIAN USD BASE SALARY BY AI TRACK (LIVE 577-POSTING CENSUS · 98 SALARY-BEARING ROLES)</text>
+      <text x="16" y="24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="var(--espresso)">FORTUNE 1000 MEDIAN USD BASE SALARY BY AI TRACK (LIVE 1,058-POSTING CENSUS · 262 HIRING ENTERPRISES)</text>
 
       <!-- Axis baseline -->
       <line x1="270" y1="42" x2="270" y2="232" stroke="var(--rule)" stroke-width="1.5"/>
@@ -289,7 +289,7 @@ def build_html() -> str:
       <rect x="270" y="206" width="441" height="24" rx="3" fill="var(--sand)" stroke="var(--rule)"/>
       <text x="721" y="223" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="var(--ink)">$157,500</text>
 
-      <text x="270" y="254" font-family="Segoe UI, sans-serif" font-size="12" fill="var(--muted)">All-Market Volume (470 roles, 324 employers): JF11 = 60 roles (12.8%, #3) · JF08 = 30 roles (6.4%, #5) · Combined = 19.1% of open market</text>
+      <text x="270" y="254" font-family="Segoe UI, sans-serif" font-size="12" fill="var(--muted)">All-Market Volume (938 roles, 660 employers): JF11 = 118 roles (12.6%, #2) · JF08 = 70 roles (7.5%, tied #4) · Combined = 20.0% (1 in 5 jobs)</text>
     </svg>
   </div>
 

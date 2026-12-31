@@ -666,6 +666,33 @@ def test_keynotes_08_09_10_and_interactive_taxonomy() -> None:
         assert expected in tax_text, f"Missing '{expected}' in taxonomy.html"
 
 
+def test_all_docs_internal_links_pdf_and_distribution_kit() -> None:
+    # 1. Verify print-ready Master Keynote PDF exists and is valid PDF
+    pdf_path = REPO_ROOT / "docs" / "keynotes" / "00_state_of_production_ai_2026_keynote.pdf"
+    assert pdf_path.is_file(), "Missing print-ready Master Keynote PDF"
+    raw_pdf = pdf_path.read_bytes()
+    assert raw_pdf.startswith(b"%PDF-"), "Exported file is not a valid PDF"
+    assert len(raw_pdf) > 50_000, f"PDF unexpectedly small: {len(raw_pdf)} bytes"
+
+    # 2. Verify Distribution Kit exists and has zero banned cliches
+    dist_path = REPO_ROOT / "docs" / "keynotes" / "DISTRIBUTION_KIT.md"
+    assert dist_path.is_file(), "Missing DISTRIBUTION_KIT.md"
+    dist_lower = dist_path.read_text(encoding="utf-8").lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in dist_lower, f"Banned cliche '{cliche}' in DISTRIBUTION_KIT.md"
+
+    # 3. Verify every relative href across all docs/ and docs/keynotes/ HTML files resolves on disk
+    html_files = list((REPO_ROOT / "docs").glob("*.html")) + list((REPO_ROOT / "docs" / "keynotes").glob("*.html"))
+    assert len(html_files) >= 15
+    for html_file in html_files:
+        text = html_file.read_text(encoding="utf-8")
+        for href in re.findall(r'href="([^"]+)"', text):
+            if href.startswith(("http://", "https://", "#", "mailto:", "javascript:")) or "${" in href:
+                continue
+            target = (html_file.parent / href.split("#")[0]).resolve()
+            assert target.exists(), f"Broken relative link '{href}' in {html_file.relative_to(REPO_ROOT)}"
+
+
 
 
 

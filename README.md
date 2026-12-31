@@ -30,18 +30,31 @@ An evidence-backed AI engineering, systems verification, and portfolio platform 
 
 ---
 
-## Live 3-Way AI Job Market Intelligence & Target-Role Conversion Kit
+## Flagship 136-Slide Keynote Library & 90-Topic Trend Taxonomy (2026 Empirical Edition)
 
-Live empirical hiring intelligence across Startups, the Fortune 1000, and the Open Market, paired with four hand-written role conversion playbooks mapped directly to our flagship repositories:
+One unified, zero-CDN Signal Desk Ink-and-Paper keynote library connecting our live **22,375-posting 3-way AI job census** with our **6 audited public repositories** — written in plain English with zero clichés and explicit *"What This Does Not Show"* boundaries:
+
+- **Start Here — 16-Slide Flagship Master Keynote (*"The 2026 State of Production AI: From Chat Demos to Verified Systems"*):** [`docs/keynotes/00_state_of_production_ai_2026_keynote.html`](docs/keynotes/00_state_of_production_ai_2026_keynote.html) · [Print-Ready PDF](docs/keynotes/00_state_of_production_ai_2026_keynote.pdf) · [Executive Brief (.md)](docs/keynotes/00_state_of_production_ai_2026.md) *(Press `N` for live presenter notes)*
+- **Interactive Trend → Sub-Trend → Sub-Sub-Trend Explorer (10 Trends · 30 Sub-Trends · 90 Topics):** [`docs/keynotes/taxonomy.html`](docs/keynotes/taxonomy.html)
+- **Unified 136-Slide Keynote Series Hub (Master + 10 Deep-Dive Monographs & 12-Slide Decks):** [`docs/keynotes/index.html`](docs/keynotes/index.html)
+- **Signal Desk Portfolio Hub & 90-Second Recruiter Tour:** [`docs/index.html`](docs/index.html) · [`docs/tour.html`](docs/tour.html) · [`docs/architecture.html`](docs/architecture.html) · [`docs/evidence.html`](docs/evidence.html)
+- **Distribution & Outreach Kit (LinkedIn, Substack & Hiring-Manager Templates):** [`docs/keynotes/DISTRIBUTION_KIT.md`](docs/keynotes/DISTRIBUTION_KIT.md)
+
+---
+
+## Live 3-Way AI Job Market Intelligence & 17-Track Target-Role Conversion Kit
+
+Live empirical hiring intelligence across Startups, the Fortune 1000, and the Open Market, paired with **all 17 hand-written role conversion playbooks (`JF01–JF12` Technical + `NE01–NE05` Executive & Public Sector, 51 timed drills)** mapped directly to our flagship repositories:
 
 - **1. Startup ATS Universe (`ai-market-intelligence-atlas`):** https://mehtama1234.github.io/ai-market-intelligence-atlas/ · [GitHub Repo](https://github.com/mehtama1234/ai-market-intelligence-atlas) — `3,341` canonical baseline postings (`389` boards) + `21,328` Wave 5 live ATS postings (`346` boards), `670/670` startups, `140` dossiers, `180` patents, `120` papers.
 - **2. Fortune 1000 Live Audit (`fortune-1000-ai-jobs`):** https://mehtama1234.github.io/fortune-1000-ai-jobs/ · [GitHub Repo](https://github.com/mehtama1234/fortune-1000-ai-jobs) — `1,000 / 1,000` Fortune 1000 companies audited (`216` verified public JSON ATS boards, `577` live AI postings across `91` enterprises, `$168,750` median USD base midpoint).
 - **3. All-Market Open Census (`all-market-ai-jobs`):** https://mehtama1234.github.io/all-market-ai-jobs/ · [17-Profile Master Atlas](https://github.com/mehtama1234/all-market-ai-jobs/blob/main/reports/MASTER_AI_JOB_PROFILES_ATLAS.md) — `4,020` live jobs scanned across `8` public APIs → `470` deduplicated AI postings across `324` employers (`$190,000` median USD base midpoint; `79.6%` single-role long tail).
-- **4. Target-Role Conversion Kit ([`docs/career-kit/README.md`](docs/career-kit/README.md)):** Four role-specific resume blueprints, quantified flagship repo mappings, timed 45-minute system-design / war-room drills with grading rubrics, and red-flag checklists:
-  - [`JF05 · AI Platform & Inference`](docs/career-kit/jf05_ai_platform_inference_playbook.md) — Fortune 1000 #1 paid (`$246,150` median)
-  - [`JF09 · AI Security & Safety`](docs/career-kit/jf09_ai_security_safety_playbook.md) — Open Market #1 paid (`$247,500` median)
-  - [`JF04 · Agentic & Harness Engineer`](docs/career-kit/jf04_agentic_harness_engineer_playbook.md) — Open Market #2 fastest-growing (`15.1%`, `$175k–$275k` harness tier)
-  - [`JF11 · Forward-Deployed AI Architect`](docs/career-kit/jf11_forward_deployed_ai_architect_playbook.md) — Open Market #3 (`14.0%`, `$204,487` F1000 median)
+- **4. 17-Track Target-Role Conversion Kit ([`docs/career-kit/index.html`](docs/career-kit/index.html) · [`README.md`](docs/career-kit/README.md)):** Interactive 60-Second Role Matcher, 17 resume blueprints, 51 timed 45-minute drills, and 1-click `.md`/PDF study export:
+  - [`JF05 · AI Platform & Inference`](docs/career-kit/jf05_ai_platform_inference_playbook.md) — Fortune 1000 #1 paid (`$228,675` live median)
+  - [`JF09 · AI Security & Safety`](docs/career-kit/jf09_ai_security_safety_playbook.md) — Open Market #1 paid (`$240,000` live median)
+  - [`JF11 · Forward-Deployed AI Architect`](docs/career-kit/jf11_forward_deployed_ai_architect_playbook.md) — Fortune 1000 #2 paid (`$222,775` live median) · Open Market #3 (`60` roles)
+  - [`JF08 · Robotics & Physical AI`](docs/career-kit/jf08_robotics_physical_ai_playbook.md) — Fortune 1000 #3 paid (`$202,323` live median) · Open Market #5 (`30` roles)
+  - [`NE01–NE05 · Executive, Legal, FinOps, Workforce & Defense`](docs/career-kit/README.md) — CAIO (`$280k–$500k+`), AI Legal/IP, Procurement, Enablement & Sovereign AI
 
 ---
 

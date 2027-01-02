@@ -7,7 +7,9 @@ on:
       - "docs/**"
       - "scripts/build_*.py"
       - "scripts/verify_docs_suite.py"
+      - "scripts/audit_live_ecosystem.py"
       - "tests/test_career_kit.py"
+      - "tests/test_new_docs_invariants.py"
       - ".github/workflows/docs-verify.yml"
   pull_request:
     branches: [main]
@@ -15,7 +17,9 @@ on:
       - "docs/**"
       - "scripts/build_*.py"
       - "scripts/verify_docs_suite.py"
+      - "scripts/audit_live_ecosystem.py"
       - "tests/test_career_kit.py"
+      - "tests/test_new_docs_invariants.py"
       - ".github/workflows/docs-verify.yml"
   workflow_dispatch:
 
@@ -41,5 +45,8 @@ jobs:
       - name: Verify docs suite manifest & SHA-256 receipts
         run: python scripts/verify_docs_suite.py --check
 
-      - name: Run Career Kit & Docs Suite test suite
-        run: pytest -q tests/test_career_kit.py
+      - name: Audit local ecosystem invariants & SQLite SHA-256
+        run: python scripts/audit_live_ecosystem.py --local-only
+
+      - name: Run Career Kit & Docs Invariants test suites
+        run: pytest -q tests/test_career_kit.py tests/test_new_docs_invariants.py

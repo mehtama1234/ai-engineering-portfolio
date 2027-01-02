@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 606,
+  "file_count": 607,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -183,6 +183,10 @@
     "docs/AI_Platform_Portfolio_Deck.pdf": {
       "bytes": 1870933,
       "sha256": "157002164b8a95a3d9525154f329ab802882c5daba307b7f842c0bb82ac4978b"
+    },
+    "docs/ECOSYSTEM_HANDOFF.md": {
+      "bytes": 10712,
+      "sha256": "fc4431e706cdc24fab9e5553db263478c4bea698e6de7b6a2fed3428f87dc94f"
     },
     "docs/EXECUTIVE_ONE_PAGER.pdf": {
       "bytes": 294664,

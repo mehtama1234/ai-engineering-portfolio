@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 575,
+  "file_count": 593,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -195,6 +195,78 @@
     "docs/career-kit/README.md": {
       "bytes": 15610,
       "sha256": "50ba4a759671ce76814689713e3a28cad4359f9ab527cbe274fc9d4bbd1fcc0b"
+    },
+    "docs/career-kit/apply-packs/README.md": {
+      "bytes": 3161,
+      "sha256": "e42bb9a907ca1ed5e74548742838a59ceec31b94502c96c00bf2d655ab0d425c"
+    },
+    "docs/career-kit/apply-packs/jf01_apply_pack.md": {
+      "bytes": 2335,
+      "sha256": "7b4a9ca46559d94b99717217b9088ab4855b6a20a1b5d43adc13409061d407cf"
+    },
+    "docs/career-kit/apply-packs/jf02_apply_pack.md": {
+      "bytes": 2227,
+      "sha256": "78a7ca31202060f6c110003c76efa44f690ad9144db00d0767179e56dbedf564"
+    },
+    "docs/career-kit/apply-packs/jf03_apply_pack.md": {
+      "bytes": 2209,
+      "sha256": "4a80e2320f96437c3523c9d748eed53c53f123330d35de593d559ce5ee647fb5"
+    },
+    "docs/career-kit/apply-packs/jf04_apply_pack.md": {
+      "bytes": 2237,
+      "sha256": "9a2c2a972185afbfb494023dbf467e4f0f678d7e8c4194f24f096a9e54d450f9"
+    },
+    "docs/career-kit/apply-packs/jf05_apply_pack.md": {
+      "bytes": 2238,
+      "sha256": "521c48362bcd0de8abe6ed7e4bd68a17d76fec76c9c70e40c26d73f206cd5a9d"
+    },
+    "docs/career-kit/apply-packs/jf06_apply_pack.md": {
+      "bytes": 2335,
+      "sha256": "e809193f991aae670b9ed10e140c4e66d81359b3474c75d3bef9d7130fe43051"
+    },
+    "docs/career-kit/apply-packs/jf07_apply_pack.md": {
+      "bytes": 2375,
+      "sha256": "bb83c6ee4b6c7e6bdaac3de63339d12e03dac3678e892fd7c0eec7d64dcffb58"
+    },
+    "docs/career-kit/apply-packs/jf08_apply_pack.md": {
+      "bytes": 2407,
+      "sha256": "ce6043da114eb7ec99baa6a2dd698680d220c770facd8a940839f242167c01aa"
+    },
+    "docs/career-kit/apply-packs/jf09_apply_pack.md": {
+      "bytes": 2378,
+      "sha256": "cfc51f703ce106f4cda6cff50e0e0b0e90b284f304502098974f6a7ab7ca9c2b"
+    },
+    "docs/career-kit/apply-packs/jf10_apply_pack.md": {
+      "bytes": 2366,
+      "sha256": "2c7b09bebd56da97a4892fb3d3a7f26e70ec4a7758fb161ebb6519b70a17fbb4"
+    },
+    "docs/career-kit/apply-packs/jf11_apply_pack.md": {
+      "bytes": 2426,
+      "sha256": "a9c00e8a2c95c6b9ac647a4bd45785dac01c5125d2cc018f68a9d56f2ca73605"
+    },
+    "docs/career-kit/apply-packs/jf12_apply_pack.md": {
+      "bytes": 2238,
+      "sha256": "ab9d56b3d9f0a727593848a54e0a89d8a5290d63bb94f261f64f0729c2874d0e"
+    },
+    "docs/career-kit/apply-packs/ne01_apply_pack.md": {
+      "bytes": 2221,
+      "sha256": "a782eed90a360692d7f74e16b7759e32e4be9d66992f823a9bd22c131353c725"
+    },
+    "docs/career-kit/apply-packs/ne02_apply_pack.md": {
+      "bytes": 2385,
+      "sha256": "7f1c17e7412afc766e37280a90c57558a60338642f9979f7eb1e2cfc3d3e0868"
+    },
+    "docs/career-kit/apply-packs/ne03_apply_pack.md": {
+      "bytes": 2266,
+      "sha256": "10248e661db4036e435038e419ac86dc5dbf71fda696d5cdf9459896a823ee26"
+    },
+    "docs/career-kit/apply-packs/ne04_apply_pack.md": {
+      "bytes": 2261,
+      "sha256": "6a69b66ad3ce3deffb06dc5d64e2194c354ab191c51529830288afa574e5384e"
+    },
+    "docs/career-kit/apply-packs/ne05_apply_pack.md": {
+      "bytes": 2438,
+      "sha256": "091985edf4347d6e0159ee6702e72fff7fad1e16844b5edc6cc3abc5faa4e996"
     },
     "docs/career-kit/index.html": {
       "bytes": 636776,

@@ -1,0 +1,3853 @@
+{
+  "schema": "ai_engineering_portfolio.ecosystem_search_index.v1",
+  "total_entries": 84,
+  "category_counts": {
+    "all": 84,
+    "hubs": 34,
+    "repos": 9,
+    "tracks": 17,
+    "f1000": 12,
+    "interviews": 12
+  },
+  "quick_suggestions": [
+    "CUDA",
+    "HIPAA",
+    "Nvidia",
+    "salary",
+    "JF08",
+    "resume",
+    "trends",
+    "open data"
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Categories"
+    },
+    {
+      "id": "hubs",
+      "label": "Live Hubs & Tools"
+    },
+    {
+      "id": "repos",
+      "label": "Proof Repos"
+    },
+    {
+      "id": "tracks",
+      "label": "Career Tracks"
+    },
+    {
+      "id": "f1000",
+      "label": "Flagship F1000"
+    },
+    {
+      "id": "interviews",
+      "label": "Interview Packs"
+    }
+  ],
+  "entries": [
+    {
+      "id": "hub-portfolio-index",
+      "category": "hubs",
+      "badge": "Portfolio Hub",
+      "title": "AI Engineering Portfolio Hub",
+      "subtitle": "docs/index.html · Unified Command Center",
+      "summary": "Central entry point connecting 17 career playbooks, 23,893 empirical market postings, 136-slide keynote suite, and 9 standalone proof repositories.",
+      "url": "index.html",
+      "external": false,
+      "tags": [
+        "Portfolio",
+        "Command Center",
+        "Zero-CDN"
+      ],
+      "keywords": [
+        "hub",
+        "home",
+        "index",
+        "portfolio",
+        "command center",
+        "23893",
+        "overview"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "index.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-search",
+      "category": "hubs",
+      "badge": "Search Portal",
+      "title": "Unified Ecosystem Search & Quick-Jump Portal",
+      "subtitle": "docs/search.html · Instant Client-Side Search",
+      "summary": "Zero-CDN weighted search across all live hubs, 9 proof repos, 17 career tracks, 12 flagship F1000 accounts, and 12 technical interview packs.",
+      "url": "search.html",
+      "external": false,
+      "tags": [
+        "Search",
+        "Quick-Jump",
+        "Zero-CDN"
+      ],
+      "keywords": [
+        "search",
+        "find",
+        "lookup",
+        "portal",
+        "index",
+        "quick jump"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "search.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-tour",
+      "category": "hubs",
+      "badge": "Recruiter Tour",
+      "title": "90-Second Recruiter Tour",
+      "subtitle": "docs/tour.html · Executive Walkthrough",
+      "summary": "Fast 90-second guided inspection of verified proof receipts, market data coverage, and track alignment for technical recruiters and hiring managers.",
+      "url": "tour.html",
+      "external": false,
+      "tags": [
+        "Recruiter",
+        "Walkthrough",
+        "90-Second"
+      ],
+      "keywords": [
+        "tour",
+        "recruiter",
+        "hiring manager",
+        "walkthrough",
+        "fast"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "tour.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/tour.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-exec-sheet",
+      "category": "hubs",
+      "badge": "Print PDF",
+      "title": "1-Page Executive Sheet",
+      "subtitle": "docs/executive-sheet.html · Letter/A4 Print-Ready",
+      "summary": "Single-page print-to-PDF summary of the 23,893-posting empirical census, 17 career tracks, and 9 standalone engineering proof repositories.",
+      "url": "executive-sheet.html",
+      "external": false,
+      "tags": [
+        "Executive",
+        "Print PDF",
+        "1-Pager"
+      ],
+      "keywords": [
+        "executive",
+        "one pager",
+        "pdf",
+        "print",
+        "summary",
+        "board",
+        "sheet"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "executive-sheet.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-ecosystem-status",
+      "category": "hubs",
+      "badge": "Audit Receipt",
+      "title": "Live Ecosystem Map & Verification Receipt",
+      "subtitle": "docs/ecosystem-status.html · SHA-256 Audit",
+      "summary": "Deterministic local verification ledger auditing all docs HTML pages for zero CDN, zero cliches, LF line endings, and expansion.sqlite SHA-256 integrity.",
+      "url": "ecosystem-status.html",
+      "external": false,
+      "tags": [
+        "Verification",
+        "SHA-256",
+        "Sitemap"
+      ],
+      "keywords": [
+        "status",
+        "ecosystem",
+        "receipt",
+        "audit",
+        "sha256",
+        "sqlite",
+        "sitemap",
+        "manifest"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "ecosystem-status.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/ecosystem-status.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-proofs",
+      "category": "hubs",
+      "badge": "Proofs",
+      "title": "9-Repo Engineering Proofs Showcase",
+      "subtitle": "docs/proofs.html · Verified CI Receipts",
+      "summary": "Interactive showcase of all 9 standalone proof repositories with track filters, verified CI numbers, live demo links, and explicit engineering boundaries.",
+      "url": "proofs.html",
+      "external": false,
+      "tags": [
+        "Proofs",
+        "9 Repos",
+        "CI Receipts"
+      ],
+      "keywords": [
+        "proofs",
+        "repositories",
+        "repos",
+        "ci",
+        "receipts",
+        "benchmarks",
+        "boundaries"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "proofs.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/proofs.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-evidence",
+      "category": "hubs",
+      "badge": "Evidence",
+      "title": "17-Track Evidence Proof Matrix",
+      "subtitle": "docs/evidence.html · Role-to-Repo Mapping",
+      "summary": "Maps all 17 career tracks (JF01-JF12 and NE01-NE05) to concrete repository artifacts, test suites, and verifiable engineering evidence.",
+      "url": "evidence.html",
+      "external": false,
+      "tags": [
+        "Evidence",
+        "17 Tracks",
+        "Matrix"
+      ],
+      "keywords": [
+        "evidence",
+        "matrix",
+        "proofs",
+        "mapping",
+        "tracks",
+        "verification"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "evidence.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/evidence.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-architecture",
+      "category": "hubs",
+      "badge": "Architecture",
+      "title": "Flagship Architecture Walkthrough",
+      "subtitle": "docs/architecture.html · System Design Deep-Dive",
+      "summary": "Interactive technical walkthrough of the multi-tenant AI Platform Mesh control plane, routing, spend caps, BYOK isolation, and proof receipts.",
+      "url": "architecture.html",
+      "external": false,
+      "tags": [
+        "Architecture",
+        "Control Plane",
+        "Mesh"
+      ],
+      "keywords": [
+        "architecture",
+        "design",
+        "mesh",
+        "control plane",
+        "byok",
+        "routing",
+        "429"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "architecture.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/architecture.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-keynotes-index",
+      "category": "hubs",
+      "badge": "Keynotes",
+      "title": "Keynote Series Library (136 Slides)",
+      "subtitle": "docs/keynotes/index.html · 11-Deck Suite",
+      "summary": "Zero-CDN 136-slide executive and technical keynote library covering agents, security, inference, RAG, post-training, physical AI, GPU kernels, and sovereign AI.",
+      "url": "keynotes/index.html",
+      "external": false,
+      "tags": [
+        "Keynotes",
+        "136 Slides",
+        "Decks"
+      ],
+      "keywords": [
+        "keynotes",
+        "slides",
+        "presentations",
+        "decks",
+        "136",
+        "executive"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "keynotes/index.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/index.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-keynote-html",
+      "category": "hubs",
+      "badge": "Flagship Deck",
+      "title": "State of Production AI 2026 Flagship Keynote (HTML)",
+      "subtitle": "docs/keynotes/00_state_of_production_ai_2026_keynote.html",
+      "summary": "16-slide flagship interactive HTML deck synthesizing 23,893 live AI job postings, payroll hierarchy, FinOps caps, and 4-stakeholder governance.",
+      "url": "keynotes/00_state_of_production_ai_2026_keynote.html",
+      "external": false,
+      "tags": [
+        "Keynote",
+        "2026",
+        "HTML Deck"
+      ],
+      "keywords": [
+        "flagship",
+        "keynote",
+        "state of production ai",
+        "2026",
+        "html",
+        "slides"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "keynotes/00_state_of_production_ai_2026_keynote.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-keynote-pdf",
+      "category": "hubs",
+      "badge": "PDF Export",
+      "title": "State of Production AI 2026 Flagship Keynote (PDF)",
+      "subtitle": "docs/keynotes/00_state_of_production_ai_2026_keynote.pdf",
+      "summary": "Print-ready PDF export of the flagship State of Production AI 2026 executive keynote deck.",
+      "url": "keynotes/00_state_of_production_ai_2026_keynote.pdf",
+      "external": false,
+      "tags": [
+        "Keynote",
+        "PDF",
+        "Executive"
+      ],
+      "keywords": [
+        "pdf",
+        "keynote",
+        "download",
+        "print",
+        "slides",
+        "deck"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "keynotes/00_state_of_production_ai_2026_keynote.pdf",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-taxonomy",
+      "category": "hubs",
+      "badge": "Taxonomy",
+      "title": "17-Track & 90-Topic Interactive Taxonomy",
+      "subtitle": "docs/keynotes/taxonomy.html · JF01-NE05",
+      "summary": "Structured taxonomy across 12 technical tracks (JF01-JF12) and 5 executive, legal, FinOps, enablement, and public-sector tracks (NE01-NE05).",
+      "url": "keynotes/taxonomy.html",
+      "external": false,
+      "tags": [
+        "Taxonomy",
+        "90 Topics",
+        "17 Tracks"
+      ],
+      "keywords": [
+        "taxonomy",
+        "topics",
+        "jf01",
+        "ne05",
+        "skills",
+        "curriculum"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "keynotes/taxonomy.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/taxonomy.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-distribution",
+      "category": "hubs",
+      "badge": "Distribution",
+      "title": "Launch & Distribution Studio",
+      "subtitle": "docs/keynotes/distribution.html · Outreach Kit",
+      "summary": "Ready-to-publish launch threads, executive outreach notes, recruiter briefings, and verified ecosystem link kit.",
+      "url": "keynotes/distribution.html",
+      "external": false,
+      "tags": [
+        "Distribution",
+        "Outreach",
+        "Launch"
+      ],
+      "keywords": [
+        "distribution",
+        "launch",
+        "outreach",
+        "linkedin",
+        "threads",
+        "recruiter"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "keynotes/distribution.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-career-kit",
+      "category": "hubs",
+      "badge": "Career Kit",
+      "title": "17-Track Career Command Center",
+      "subtitle": "docs/career-kit/index.html · Matcher & 51 Drills",
+      "summary": "60-second role matcher, 17 full role playbooks, 51 timed 45-minute war-room drills with rubrics, and printable cheat sheets.",
+      "url": "career-kit/index.html",
+      "external": false,
+      "tags": [
+        "Career Kit",
+        "51 Drills",
+        "Role Matcher"
+      ],
+      "keywords": [
+        "career",
+        "matcher",
+        "drills",
+        "playbooks",
+        "interview prep",
+        "cheat sheet"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/index.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-apply",
+      "category": "hubs",
+      "badge": "Apply Packs",
+      "title": "17-Track Ready-to-Apply Command Center",
+      "subtitle": "docs/career-kit/apply.html · Outreach & Proof Checklists",
+      "summary": "Role-specific outreach packets, recruiter notes, proof checklists, and direct Markdown downloads for all 17 career tracks.",
+      "url": "career-kit/apply.html",
+      "external": false,
+      "tags": [
+        "Apply Packs",
+        "17 Tracks",
+        "Outreach"
+      ],
+      "keywords": [
+        "apply",
+        "application",
+        "outreach",
+        "packets",
+        "recruiter",
+        "cover note"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/apply.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/apply.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-resume",
+      "category": "hubs",
+      "badge": "Resume",
+      "title": "1-Page ATS-Ready Resume Builder",
+      "subtitle": "docs/career-kit/resume-builder.html · Print-to-PDF & JSON",
+      "summary": "Zero-CDN interactive 1-page resume blueprint composer pre-wired with verified proof receipts for all 17 tracks, print-to-PDF, and JSON export.",
+      "url": "career-kit/resume-builder.html",
+      "external": false,
+      "tags": [
+        "Resume",
+        "ATS",
+        "Print PDF"
+      ],
+      "keywords": [
+        "resume",
+        "cv",
+        "ats",
+        "builder",
+        "blueprint",
+        "pdf",
+        "bullets"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/resume-builder.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/resume-builder.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-portfolio-tracker",
+      "category": "hubs",
+      "badge": "Tracker",
+      "title": "Application & Outreach Pipeline Tracker",
+      "subtitle": "docs/career-kit/tracker.html · Local-First Pipeline",
+      "summary": "Local-first application pipeline tracker pre-seeded with all 12 flagship Fortune 1000 target enterprises (320 live roles), JSON/CSV export, and stage tracking.",
+      "url": "career-kit/tracker.html",
+      "external": false,
+      "tags": [
+        "Tracker",
+        "F1000",
+        "Pipeline"
+      ],
+      "keywords": [
+        "tracker",
+        "pipeline",
+        "crm",
+        "applications",
+        "stages",
+        "csv",
+        "outreach"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/tracker.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-dashboard",
+      "category": "hubs",
+      "badge": "F1000 Hub",
+      "title": "Fortune 1000 AI Jobs Dashboard",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/ · 1,000 Audited Enterprises",
+      "summary": "Public ATS audit of all 1,000 Fortune 1000 enterprises with 1,203 live AI postings, 1,043 full JDs (86.70%), and 307 disclosed salaries (25.52%).",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "1,203 Roles",
+        "Enterprise"
+      ],
+      "keywords": [
+        "fortune 1000",
+        "f1000",
+        "enterprise",
+        "dashboard",
+        "jobs",
+        "salary",
+        "ats"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-briefs",
+      "category": "hubs",
+      "badge": "F1000 Briefs",
+      "title": "Fortune 1000 Flagship Target Briefs",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html · 12 Flagship Accounts",
+      "summary": "Deep target briefs for 12 flagship Fortune 1000 enterprises mapping open AI roles, technical stack signals, proof repos, and tailored outreach angles.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "Target Briefs",
+        "Outreach"
+      ],
+      "keywords": [
+        "target briefs",
+        "f1000",
+        "nvidia",
+        "booz allen",
+        "mckesson",
+        "capital one",
+        "outreach"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-sectors",
+      "category": "hubs",
+      "badge": "F1000 Matrix",
+      "title": "Fortune 1000 21-Sector Opportunity Matrix",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html · 0 Opaque Sectors",
+      "summary": "Cross-sector scorecard across all 21 Fortune 1000 industries showing AI hiring velocity, JD coverage, and disclosed salary distributions.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "21 Sectors",
+        "Scorecard"
+      ],
+      "keywords": [
+        "sectors",
+        "industries",
+        "healthcare",
+        "financials",
+        "semiconductors",
+        "matrix",
+        "salary"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-lookup",
+      "category": "hubs",
+      "badge": "F1000 Lookup",
+      "title": "1,000-Company Fortune 1000 Lookup",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html · Instant Enterprise Lookup",
+      "summary": "Instant lookup across all 1,000 audited Fortune 1000 companies with ATS platform status, open AI requisition counts, and sector tags.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "1,000 Companies",
+        "Lookup"
+      ],
+      "keywords": [
+        "company lookup",
+        "f1000",
+        "search companies",
+        "ats",
+        "enterprise",
+        "directory"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-trends",
+      "category": "hubs",
+      "badge": "F1000 Trends",
+      "title": "Fortune 1000 AI Hiring Trends",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html · Longitudinal Velocity",
+      "summary": "Longitudinal Fortune 1000 AI hiring trends, sector velocity shifts, track concentration, and salary disclosure movement.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "Trends",
+        "Velocity"
+      ],
+      "keywords": [
+        "trends",
+        "hiring trends",
+        "velocity",
+        "f1000",
+        "salary",
+        "longitudinal",
+        "growth"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-open-data",
+      "category": "hubs",
+      "badge": "Open Data",
+      "title": "Fortune 1000 Open Data & Feeds",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html · JSON/CSV & Checksums",
+      "summary": "Downloadable public JSON and CSV census datasets, field schemas, and SHA-256 checksums for the Fortune 1000 AI hiring audit.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+      "external": true,
+      "tags": [
+        "Open Data",
+        "Fortune 1000",
+        "JSON / CSV"
+      ],
+      "keywords": [
+        "open data",
+        "dataset",
+        "download",
+        "csv",
+        "json",
+        "api",
+        "f1000",
+        "schema",
+        "checksum"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-atlas",
+      "category": "hubs",
+      "badge": "All-Market Hub",
+      "title": "All-Market AI Jobs Atlas",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/ · 1,362 Live Roles",
+      "summary": "Cross-market empirical AI hiring census covering 1,362 live AI postings with 1,355 full JDs (99.49%) and 375 disclosed salaries (27.53%).",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/",
+      "external": true,
+      "tags": [
+        "All-Market",
+        "1,362 Roles",
+        "99.49% Full JD"
+      ],
+      "keywords": [
+        "all market",
+        "jobs",
+        "atlas",
+        "census",
+        "salary",
+        "open market",
+        "hiring"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-interviews",
+      "category": "hubs",
+      "badge": "Simulator",
+      "title": "12-Track AI Engineering Interview Simulator",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html · 5 Rounds x 12 Tracks",
+      "summary": "Interactive 12-track (JF01-JF12), 5-round technical interview simulator grounded in real JD frequencies with explicit scoring rubrics.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "Interviews",
+        "12 Tracks",
+        "5 Rounds"
+      ],
+      "keywords": [
+        "interview",
+        "simulator",
+        "rubric",
+        "practice",
+        "questions",
+        "jf01",
+        "jf12",
+        "prep"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-comp",
+      "category": "hubs",
+      "badge": "Comp Benchmark",
+      "title": "AI Compensation & Offer Benchmark",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/comp-benchmark.html · Disclosed Salary Bands",
+      "summary": "Zero-CDN compensation and offer benchmark calculator anchored to 682 disclosed salary bands across All-Market and Fortune 1000 AI postings.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/comp-benchmark.html",
+      "external": true,
+      "tags": [
+        "Compensation",
+        "Salary",
+        "Benchmark"
+      ],
+      "keywords": [
+        "salary",
+        "compensation",
+        "comp",
+        "offer",
+        "pay",
+        "bands",
+        "negotiation",
+        "benchmark"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/comp-benchmark.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-skills",
+      "category": "hubs",
+      "badge": "Skills Matrix",
+      "title": "Empirical AI Skills Co-Occurrence Matrix",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/skills-matrix.html · Full-JD Signal",
+      "summary": "Empirical frequency and co-occurrence matrix of production AI tools, frameworks, and compliance skills extracted from full job descriptions.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/skills-matrix.html",
+      "external": true,
+      "tags": [
+        "Skills",
+        "Co-Occurrence",
+        "Full JD"
+      ],
+      "keywords": [
+        "skills",
+        "matrix",
+        "pytorch",
+        "cuda",
+        "rag",
+        "kubernetes",
+        "triton",
+        "requirements"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/skills-matrix.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-matcher",
+      "category": "hubs",
+      "badge": "Job Matcher",
+      "title": "Profile-to-Live-Job Matcher",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html · Client-Side Ranking",
+      "summary": "Client-side skill and track matcher ranking live All-Market AI job postings against your technical background and target compensation.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+      "external": true,
+      "tags": [
+        "Matcher",
+        "Live Jobs",
+        "Ranking"
+      ],
+      "keywords": [
+        "matcher",
+        "match",
+        "profile",
+        "jobs",
+        "skills",
+        "fit",
+        "ranking"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-trends",
+      "category": "hubs",
+      "badge": "All-Market Trends",
+      "title": "All-Market AI Hiring Trends",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html · Track & Comp Velocity",
+      "summary": "Longitudinal All-Market AI demand trends, track growth rates, remote vs. hybrid mix, and disclosed salary movement.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+      "external": true,
+      "tags": [
+        "All-Market",
+        "Trends",
+        "Salary"
+      ],
+      "keywords": [
+        "trends",
+        "hiring trends",
+        "all market",
+        "growth",
+        "salary",
+        "velocity",
+        "remote"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-open-data",
+      "category": "hubs",
+      "badge": "Open Data",
+      "title": "All-Market Open Data & Feeds",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html · JSON/CSV & Rollups",
+      "summary": "Downloadable public JSON and CSV datasets, 12-track rollups, salary tables, and SHA-256 checksums for the All-Market AI hiring census.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+      "external": true,
+      "tags": [
+        "Open Data",
+        "All-Market",
+        "JSON / CSV"
+      ],
+      "keywords": [
+        "open data",
+        "dataset",
+        "download",
+        "csv",
+        "json",
+        "salary",
+        "all market",
+        "feeds"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-startup-atlas",
+      "category": "hubs",
+      "badge": "Startup Atlas",
+      "title": "AI Market Intelligence Atlas (Startup ATS)",
+      "subtitle": "https://mehtama1234.github.io/ai-market-intelligence-atlas/ · 21,328 Wave 5 Postings",
+      "summary": "Startup ATS intelligence universe covering 21,328 Wave 5 live postings across 670 AI startups, 389 ATS boards, 140 dossiers, 180 patents, and 120 papers.",
+      "url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
+      "external": true,
+      "tags": [
+        "Startups",
+        "21,328 Roles",
+        "670 Companies"
+      ],
+      "keywords": [
+        "startup",
+        "atlas",
+        "ats",
+        "21328",
+        "dossiers",
+        "patents",
+        "papers",
+        "wave 5"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-demo-triton",
+      "category": "hubs",
+      "badge": "JF06 Live Demo",
+      "title": "Triton Kernel Lab — Live H100/B200 Roofline Demo",
+      "subtitle": "https://mehtama1234.github.io/triton-kernel-lab/",
+      "summary": "Interactive H100 SXM5 / B200 SXM roofline explorer demonstrating fused RMSNorm (2.5x HBM reduction) and tiled FlashAttention (33.0x HBM reduction).",
+      "url": "https://mehtama1234.github.io/triton-kernel-lab/",
+      "external": true,
+      "tags": [
+        "JF06",
+        "CUDA / Triton",
+        "Live Demo"
+      ],
+      "keywords": [
+        "triton",
+        "cuda",
+        "gpu",
+        "kernel",
+        "roofline",
+        "h100",
+        "b200",
+        "flashattention",
+        "rmsnorm",
+        "demo"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/triton-kernel-lab/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-demo-silicon",
+      "category": "hubs",
+      "badge": "JF07 Live Demo",
+      "title": "Silicon Roofline RTL — Live 4x4 INT8 Systolic Array Demo",
+      "subtitle": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+      "summary": "Cycle-accurate 4x4 INT8 systolic array wave-front explorer and 7nm weight-stationary SRAM energy-savings simulator (11.9x energy reduction).",
+      "url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+      "external": true,
+      "tags": [
+        "JF07",
+        "SystemVerilog",
+        "Live Demo"
+      ],
+      "keywords": [
+        "silicon",
+        "rtl",
+        "systemverilog",
+        "systolic",
+        "int8",
+        "asic",
+        "7nm",
+        "sram",
+        "hardware",
+        "demo"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-demo-physai",
+      "category": "hubs",
+      "badge": "JF08 Live Demo",
+      "title": "PhysAI Safety Sim — Live CBF Safety Shield Replay",
+      "subtitle": "https://mehtama1234.github.io/physai-safety-sim/",
+      "summary": "Interactive stopping-distance Control Barrier Function (CBF) safety shield replay comparing 100.0% (200/200) safety vs. 35.85% compounding failure law.",
+      "url": "https://mehtama1234.github.io/physai-safety-sim/",
+      "external": true,
+      "tags": [
+        "JF08",
+        "Robotics / CBF",
+        "Live Demo"
+      ],
+      "keywords": [
+        "jf08",
+        "robotics",
+        "physical ai",
+        "cbf",
+        "control barrier",
+        "ros2",
+        "safety",
+        "demo"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/physai-safety-sim/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "repo-ai-platform-mesh",
+      "category": "repos",
+      "badge": "PROOF 01",
+      "title": "AI Platform Mesh (ai-platform-mesh)",
+      "subtitle": "Multi-Tenant Control Plane & Agentic Runtime",
+      "summary": "24/24 pre-release gates passing · 41 ms p95 routing · hard HTTP 429 spend caps · zero-leak BYOK studio · SHA-256 Proof Receipts.",
+      "url": "https://github.com/mehtama1234/ai-platform-mesh",
+      "external": true,
+      "tags": [
+        "JF04",
+        "JF05",
+        "JF11",
+        "NE01",
+        "NE05"
+      ],
+      "keywords": [
+        "ai-platform-mesh",
+        "ai platform mesh",
+        "JF04",
+        "JF05",
+        "JF11",
+        "NE01",
+        "NE05",
+        "control plane",
+        "agents",
+        "finops",
+        "429",
+        "byok",
+        "multi-tenant",
+        "pilot",
+        "latency",
+        "p95",
+        "sha256"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/ai-platform-mesh",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-trustplane-firewall",
+      "category": "repos",
+      "badge": "PROOF 02",
+      "title": "TrustPlane Firewall (trustplane-firewall)",
+      "subtitle": "Runtime Prompt-Injection & Policy Shield",
+      "summary": "41/42 adversarial probes blocked · 1 explicit logged bypass · 64/64 deterministic tests passing.",
+      "url": "https://github.com/mehtama1234/trustplane-firewall",
+      "external": true,
+      "tags": [
+        "JF09",
+        "JF02",
+        "NE02",
+        "NE05"
+      ],
+      "keywords": [
+        "trustplane-firewall",
+        "trustplane firewall",
+        "JF09",
+        "JF02",
+        "NE02",
+        "NE05",
+        "security",
+        "firewall",
+        "prompt injection",
+        "red team",
+        "guardrails",
+        "owasp",
+        "model risk",
+        "sr 11-7",
+        "safety"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/trustplane-firewall",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-inferlens-bench",
+      "category": "repos",
+      "badge": "PROOF 03",
+      "title": "InferLens Bench (inferlens-bench)",
+      "subtitle": "Inference Roofline, KV-Cache & Failover Economics",
+      "summary": "Deterministic prefill/decode roofline · analytical KV-cache sizing · multi-region failover cost per 1M tokens.",
+      "url": "https://github.com/mehtama1234/inferlens-bench",
+      "external": true,
+      "tags": [
+        "JF05",
+        "JF06",
+        "JF07",
+        "NE03"
+      ],
+      "keywords": [
+        "inferlens-bench",
+        "inferlens bench",
+        "JF05",
+        "JF06",
+        "JF07",
+        "NE03",
+        "inference",
+        "kv-cache",
+        "roofline",
+        "vllm",
+        "sglang",
+        "tensorrt",
+        "finops",
+        "latency",
+        "serving",
+        "failover",
+        "tokens"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/inferlens-bench",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-vericite-rag",
+      "category": "repos",
+      "badge": "PROOF 04",
+      "title": "VeriCite RAG (vericite-rag)",
+      "subtitle": "Citation-Verified Retrieval & Abstention",
+      "summary": "Strict claim-to-source span verification · deterministic abstention + human escalation queue on low evidence.",
+      "url": "https://github.com/mehtama1234/vericite-rag",
+      "external": true,
+      "tags": [
+        "JF03",
+        "JF10",
+        "JF11",
+        "NE02"
+      ],
+      "keywords": [
+        "vericite-rag",
+        "vericite rag",
+        "JF03",
+        "JF10",
+        "JF11",
+        "NE02",
+        "rag",
+        "retrieval",
+        "citations",
+        "grounding",
+        "abstention",
+        "hallucination",
+        "escalation",
+        "provenance"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/vericite-rag",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-clinical-audit-workbench",
+      "category": "repos",
+      "badge": "PROOF 05",
+      "title": "Clinical Audit Workbench (clinical-audit-workbench)",
+      "subtitle": "HIPAA Safe Harbor & 21 CFR Part 11",
+      "summary": "HIPAA Safe Harbor identifier redaction · 21 CFR Part 11 hash-chained tamper-evident audit exports (synthetic fixtures).",
+      "url": "https://github.com/mehtama1234/clinical-audit-workbench",
+      "external": true,
+      "tags": [
+        "JF10",
+        "JF09",
+        "NE02"
+      ],
+      "keywords": [
+        "clinical-audit-workbench",
+        "clinical audit workbench",
+        "JF10",
+        "JF09",
+        "NE02",
+        "hipaa",
+        "phi",
+        "pii",
+        "21 cfr part 11",
+        "clinical",
+        "healthcare",
+        "fda",
+        "audit",
+        "redaction",
+        "compliance",
+        "pharma"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/clinical-audit-workbench",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-dataforge-align",
+      "category": "repos",
+      "badge": "PROOF 06",
+      "title": "DataForge Align (dataforge-align)",
+      "subtitle": "Preference Data Curation & Controlled DPO Sweep",
+      "summary": "Controlled DPO ablation: uncleaned 81.25% -> cleaned 100.0% holdout accuracy (+18.75 pts) · 6x holdout loss reduction.",
+      "url": "https://github.com/mehtama1234/dataforge-align",
+      "external": true,
+      "tags": [
+        "JF01",
+        "JF02",
+        "JF03"
+      ],
+      "keywords": [
+        "dataforge-align",
+        "dataforge align",
+        "JF01",
+        "JF02",
+        "JF03",
+        "dpo",
+        "rlhf",
+        "grpo",
+        "post-training",
+        "alignment",
+        "preference data",
+        "curation",
+        "ablation",
+        "pytorch"
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/dataforge-align",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-triton-kernel-lab",
+      "category": "repos",
+      "badge": "PROOF 07",
+      "title": "Triton Kernel Lab (triton-kernel-lab)",
+      "subtitle": "Fused GPU Kernels & H100/B200 Roofline",
+      "summary": "@triton.jit fused RMSNorm (2.5x HBM reduction) · SRAM-tiled FlashAttention (33.0x HBM, max_abs_err < 1e-12) · H100/B200 roofline.",
+      "url": "https://github.com/mehtama1234/triton-kernel-lab",
+      "external": true,
+      "tags": [
+        "JF06",
+        "JF01",
+        "JF05"
+      ],
+      "keywords": [
+        "triton-kernel-lab",
+        "triton kernel lab",
+        "JF06",
+        "JF01",
+        "JF05",
+        "cuda",
+        "triton",
+        "gpu",
+        "kernels",
+        "flashattention",
+        "rmsnorm",
+        "h100",
+        "b200",
+        "hbm",
+        "compiler",
+        "roofline"
+      ],
+      "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/triton-kernel-lab/",
+          "external": true
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/triton-kernel-lab",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-silicon-roofline-rtl",
+      "category": "repos",
+      "badge": "PROOF 08",
+      "title": "Silicon Roofline RTL (silicon-roofline-rtl)",
+      "subtitle": "Synthesizable SystemVerilog Systolic Array & 7nm Energy",
+      "summary": "Synthesizable 4x4 INT8 systolic array (mac_pe.sv, systolic_4x4.sv) · bit-exact verifier (0 bit mismatches) · 7nm 11.9x WS energy savings.",
+      "url": "https://github.com/mehtama1234/silicon-roofline-rtl",
+      "external": true,
+      "tags": [
+        "JF07",
+        "JF06",
+        "NE03"
+      ],
+      "keywords": [
+        "silicon-roofline-rtl",
+        "silicon roofline rtl",
+        "JF07",
+        "JF06",
+        "NE03",
+        "systemverilog",
+        "rtl",
+        "silicon",
+        "asic",
+        "systolic",
+        "int8",
+        "hardware",
+        "accelerator",
+        "7nm",
+        "sram",
+        "ppa"
+      ],
+      "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+          "external": true
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/silicon-roofline-rtl",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "repo-physai-safety-sim",
+      "category": "repos",
+      "badge": "PROOF 09",
+      "title": "PhysAI Safety Sim (physai-safety-sim)",
+      "subtitle": "Control Barrier Function Shield & ROS2 Telemetry",
+      "summary": "Stopping-distance CBF safety shield: 100.0% (200/200) episode safety vs 0.95^20 = 35.85% compounding failure law · ROS2 JSONL telemetry.",
+      "url": "https://github.com/mehtama1234/physai-safety-sim",
+      "external": true,
+      "tags": [
+        "JF08",
+        "NE05"
+      ],
+      "keywords": [
+        "physai-safety-sim",
+        "physai safety sim",
+        "JF08",
+        "NE05",
+        "robotics",
+        "physical ai",
+        "cbf",
+        "control barrier",
+        "ros2",
+        "kinematics",
+        "safety",
+        "sim-to-real",
+        "jf08"
+      ],
+      "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/physai-safety-sim/",
+          "external": true
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/mehtama1234/physai-safety-sim",
+          "external": true
+        },
+        {
+          "label": "Proofs Showcase",
+          "url": "proofs.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf01",
+      "category": "tracks",
+      "badge": "JF01",
+      "title": "JF01 — Frontier Research & Pre-Training",
+      "subtitle": "Lead Proof Repos: dataforge-align, triton-kernel-lab, inferlens-bench",
+      "summary": "AI Research & Pre-Training Systems Engineer | Data Quality, Scaling Laws & Alignment",
+      "url": "career-kit/apply.html?track=JF01",
+      "external": false,
+      "tags": [
+        "JF01",
+        "Technical",
+        "dataforge-align",
+        "triton-kernel-lab"
+      ],
+      "keywords": [
+        "JF01",
+        "jf01",
+        "frontier research & pre-training",
+        "dataforge-align",
+        "triton-kernel-lab",
+        "inferlens-bench",
+        "pytorch",
+        "pre-training",
+        "scaling laws",
+        "dpo",
+        "rlhf",
+        "flashattention",
+        "cuda",
+        "data curation",
+        "synthetic data",
+        "evals",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF01",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF01",
+          "external": false
+        },
+        {
+          "label": "JF01 Pack (.md)",
+          "url": "career-kit/apply-packs/jf01_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf02",
+      "category": "tracks",
+      "badge": "JF02",
+      "title": "JF02 — Post-Training, RL & Alignment",
+      "subtitle": "Lead Proof Repos: dataforge-align, trustplane-firewall, vericite-rag",
+      "summary": "Post-Training & RL Alignment Engineer | Preference Data Curation, DPO/GRPO & Eval Harnesses",
+      "url": "career-kit/apply.html?track=JF02",
+      "external": false,
+      "tags": [
+        "JF02",
+        "Technical",
+        "dataforge-align",
+        "trustplane-firewall"
+      ],
+      "keywords": [
+        "JF02",
+        "jf02",
+        "post-training, rl & alignment",
+        "dataforge-align",
+        "trustplane-firewall",
+        "vericite-rag",
+        "rlhf",
+        "dpo",
+        "grpo",
+        "preference data",
+        "reward modeling",
+        "red-teaming",
+        "regression evals",
+        "alignment",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF02",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF02",
+          "external": false
+        },
+        {
+          "label": "JF02 Pack (.md)",
+          "url": "career-kit/apply-packs/jf02_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf03",
+      "category": "tracks",
+      "badge": "JF03",
+      "title": "JF03 — Applied AI, RAG & Data Science",
+      "subtitle": "Lead Proof Repos: vericite-rag, ai-platform-mesh, dataforge-align",
+      "summary": "Applied AI & Grounded RAG Engineer | Citation Verification, Abstention & Production Evals",
+      "url": "career-kit/apply.html?track=JF03",
+      "external": false,
+      "tags": [
+        "JF03",
+        "Technical",
+        "vericite-rag",
+        "ai-platform-mesh"
+      ],
+      "keywords": [
+        "JF03",
+        "jf03",
+        "applied ai, rag & data science",
+        "vericite-rag",
+        "ai-platform-mesh",
+        "dataforge-align",
+        "rag",
+        "vector search",
+        "citation verification",
+        "python",
+        "evals",
+        "bedrock",
+        "azure openai",
+        "sql",
+        "fastapi",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF03",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF03",
+          "external": false
+        },
+        {
+          "label": "JF03 Pack (.md)",
+          "url": "career-kit/apply-packs/jf03_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf04",
+      "category": "tracks",
+      "badge": "JF04",
+      "title": "JF04 — Agents & Autonomous Coding",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, trustplane-firewall, vericite-rag",
+      "summary": "Agentic Systems & Harness Engineer | Tool-Use Control Planes, Guardrails & Regression Gates",
+      "url": "career-kit/apply.html?track=JF04",
+      "external": false,
+      "tags": [
+        "JF04",
+        "Technical",
+        "ai-platform-mesh",
+        "trustplane-firewall"
+      ],
+      "keywords": [
+        "JF04",
+        "jf04",
+        "agents & autonomous coding",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "vericite-rag",
+        "agents",
+        "agentic",
+        "mcp",
+        "tool use",
+        "langgraph",
+        "sandbox",
+        "coding agents",
+        "human-in-the-loop",
+        "harness",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF04",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF04",
+          "external": false
+        },
+        {
+          "label": "JF04 Pack (.md)",
+          "url": "career-kit/apply-packs/jf04_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf05",
+      "category": "tracks",
+      "badge": "JF05",
+      "title": "JF05 — Inference, Serving & AI Platform",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, inferlens-bench, triton-kernel-lab",
+      "summary": "AI Platform & Inference Systems Engineer | Roofline Sizing, Tail Latency & Multi-Tenant FinOps",
+      "url": "career-kit/apply.html?track=JF05",
+      "external": false,
+      "tags": [
+        "JF05",
+        "Technical",
+        "ai-platform-mesh",
+        "inferlens-bench"
+      ],
+      "keywords": [
+        "JF05",
+        "jf05",
+        "inference, serving & ai platform",
+        "ai-platform-mesh",
+        "inferlens-bench",
+        "triton-kernel-lab",
+        "vllm",
+        "sglang",
+        "tensorrt",
+        "kv-cache",
+        "continuous batching",
+        "kubernetes",
+        "finops",
+        "p95",
+        "latency",
+        "roofline",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF05",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF05",
+          "external": false
+        },
+        {
+          "label": "JF05 Pack (.md)",
+          "url": "career-kit/apply-packs/jf05_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf06",
+      "category": "tracks",
+      "badge": "JF06",
+      "title": "JF06 — GPU Kernels, Compilers & Training Infra",
+      "subtitle": "Lead Proof Repos: triton-kernel-lab, inferlens-bench, silicon-roofline-rtl",
+      "summary": "GPU Kernel & AI Compiler Engineer | Triton Fusion, Tiled FlashAttention & HBM Roofline Modeling",
+      "url": "career-kit/apply.html?track=JF06",
+      "external": false,
+      "tags": [
+        "JF06",
+        "Technical",
+        "triton-kernel-lab",
+        "inferlens-bench"
+      ],
+      "keywords": [
+        "JF06",
+        "jf06",
+        "gpu kernels, compilers & training infra",
+        "triton-kernel-lab",
+        "inferlens-bench",
+        "silicon-roofline-rtl",
+        "cuda",
+        "triton",
+        "kernel fusion",
+        "flashattention",
+        "mlir",
+        "llvm",
+        "hbm3e",
+        "h100",
+        "b200",
+        "roofline",
+        "distributed training",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF06",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF06",
+          "external": false
+        },
+        {
+          "label": "JF06 Pack (.md)",
+          "url": "career-kit/apply-packs/jf06_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf07",
+      "category": "tracks",
+      "badge": "JF07",
+      "title": "JF07 — AI Hardware & Custom Silicon",
+      "subtitle": "Lead Proof Repos: silicon-roofline-rtl, triton-kernel-lab, inferlens-bench",
+      "summary": "AI Hardware & Accelerator Architecture Engineer | SystemVerilog Systolic Arrays & Energy-Per-Op Modeling",
+      "url": "career-kit/apply.html?track=JF07",
+      "external": false,
+      "tags": [
+        "JF07",
+        "Technical",
+        "silicon-roofline-rtl",
+        "triton-kernel-lab"
+      ],
+      "keywords": [
+        "JF07",
+        "jf07",
+        "ai hardware & custom silicon",
+        "silicon-roofline-rtl",
+        "triton-kernel-lab",
+        "inferlens-bench",
+        "systemverilog",
+        "rtl",
+        "systolic array",
+        "int8",
+        "fp8",
+        "hbm",
+        "sram",
+        "ppa",
+        "asic",
+        "accelerator",
+        "silicon",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF07",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF07",
+          "external": false
+        },
+        {
+          "label": "JF07 Pack (.md)",
+          "url": "career-kit/apply-packs/jf07_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf08",
+      "category": "tracks",
+      "badge": "JF08",
+      "title": "JF08 — Robotics & Physical AI",
+      "subtitle": "Lead Proof Repos: physai-safety-sim, inferlens-bench, ai-platform-mesh",
+      "summary": "Robotics & Physical AI Safety Engineer | Control Barrier Functions, Kinematics & Sim-to-Real Verification",
+      "url": "career-kit/apply.html?track=JF08",
+      "external": false,
+      "tags": [
+        "JF08",
+        "Technical",
+        "physai-safety-sim",
+        "inferlens-bench"
+      ],
+      "keywords": [
+        "JF08",
+        "jf08",
+        "robotics & physical ai",
+        "physai-safety-sim",
+        "inferlens-bench",
+        "ai-platform-mesh",
+        "robotics",
+        "physical ai",
+        "cbf",
+        "control barrier functions",
+        "sim-to-real",
+        "kinematics",
+        "ros2",
+        "edge inference",
+        "safety",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF08",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF08",
+          "external": false
+        },
+        {
+          "label": "JF08 Pack (.md)",
+          "url": "career-kit/apply-packs/jf08_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf09",
+      "category": "tracks",
+      "badge": "JF09",
+      "title": "JF09 — Security, Safety & Model Risk",
+      "subtitle": "Lead Proof Repos: trustplane-firewall, clinical-audit-workbench, ai-platform-mesh",
+      "summary": "AI Security & Model Risk Engineer | Runtime Prompt-Injection Firewalls, Red-Teaming & Audit Trails",
+      "url": "career-kit/apply.html?track=JF09",
+      "external": false,
+      "tags": [
+        "JF09",
+        "Technical",
+        "trustplane-firewall",
+        "clinical-audit-workbench"
+      ],
+      "keywords": [
+        "JF09",
+        "jf09",
+        "security, safety & model risk",
+        "trustplane-firewall",
+        "clinical-audit-workbench",
+        "ai-platform-mesh",
+        "security",
+        "prompt injection",
+        "red-teaming",
+        "sr 11-7",
+        "model risk",
+        "nist ai rmf",
+        "owasp",
+        "audit logging",
+        "guardrails",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF09",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF09",
+          "external": false
+        },
+        {
+          "label": "JF09 Pack (.md)",
+          "url": "career-kit/apply-packs/jf09_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf10",
+      "category": "tracks",
+      "badge": "JF10",
+      "title": "JF10 — Clinical, Bio & Regulated AI",
+      "subtitle": "Lead Proof Repos: clinical-audit-workbench, vericite-rag, trustplane-firewall",
+      "summary": "Clinical & Regulated AI Systems Engineer | HIPAA Safe Harbor, 21 CFR Part 11 & Grounded Clinical RAG",
+      "url": "career-kit/apply.html?track=JF10",
+      "external": false,
+      "tags": [
+        "JF10",
+        "Technical",
+        "clinical-audit-workbench",
+        "vericite-rag"
+      ],
+      "keywords": [
+        "JF10",
+        "jf10",
+        "clinical, bio & regulated ai",
+        "clinical-audit-workbench",
+        "vericite-rag",
+        "trustplane-firewall",
+        "hipaa",
+        "phi",
+        "21 cfr part 11",
+        "fda",
+        "samd",
+        "gxp",
+        "hl7",
+        "fhir",
+        "clinical rag",
+        "biomedical",
+        "healthcare",
+        "pharma",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF10",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF10",
+          "external": false
+        },
+        {
+          "label": "JF10 Pack (.md)",
+          "url": "career-kit/apply-packs/jf10_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf11",
+      "category": "tracks",
+      "badge": "JF11",
+      "title": "JF11 — Forward-Deployed & AI Solutions/GTM",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, vericite-rag, trustplane-firewall",
+      "summary": "Forward-Deployed AI Architect | 30-Day Enterprise Pilot Delivery, BYOK Security & Executive Proof",
+      "url": "career-kit/apply.html?track=JF11",
+      "external": false,
+      "tags": [
+        "JF11",
+        "Technical",
+        "ai-platform-mesh",
+        "vericite-rag"
+      ],
+      "keywords": [
+        "JF11",
+        "jf11",
+        "forward-deployed & ai solutions/gtm",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "trustplane-firewall",
+        "forward deployed",
+        "fde",
+        "solutions architect",
+        "enterprise pilots",
+        "byok",
+        "executive briefings",
+        "erp",
+        "crm",
+        "gtm",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF11",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF11",
+          "external": false
+        },
+        {
+          "label": "JF11 Pack (.md)",
+          "url": "career-kit/apply-packs/jf11_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-jf12",
+      "category": "tracks",
+      "badge": "JF12",
+      "title": "JF12 — AI Product, Design & Governance Ops",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, vericite-rag, trustplane-firewall",
+      "summary": "AI Product & Governance Lead | Empirical Market Intelligence, Eval Gates & P&L-Backed Roadmaps",
+      "url": "career-kit/apply.html?track=JF12",
+      "external": false,
+      "tags": [
+        "JF12",
+        "Technical",
+        "ai-platform-mesh",
+        "vericite-rag"
+      ],
+      "keywords": [
+        "JF12",
+        "jf12",
+        "ai product, design & governance ops",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "trustplane-firewall",
+        "product management",
+        "ai pm",
+        "eval-driven",
+        "governance",
+        "eu ai act",
+        "nist ai rmf",
+        "finops",
+        "roadmap",
+        "ux",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=JF12",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=JF12",
+          "external": false
+        },
+        {
+          "label": "JF12 Pack (.md)",
+          "url": "career-kit/apply-packs/jf12_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-ne01",
+      "category": "tracks",
+      "badge": "NE01",
+      "title": "NE01 — Chief AI Officer & Executive Strategy",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, inferlens-bench, trustplane-firewall",
+      "summary": "AI Strategy & Transformation Executive | Consolidating Pilot Sprawl into P&L-Backed Systems",
+      "url": "career-kit/apply.html?track=NE01",
+      "external": false,
+      "tags": [
+        "NE01",
+        "Exec / Non-Eng",
+        "ai-platform-mesh",
+        "inferlens-bench"
+      ],
+      "keywords": [
+        "NE01",
+        "ne01",
+        "chief ai officer & executive strategy",
+        "ai-platform-mesh",
+        "inferlens-bench",
+        "trustplane-firewall",
+        "caio",
+        "chief ai officer",
+        "executive",
+        "strategy",
+        "board",
+        "c-suite",
+        "finops",
+        "capex",
+        "build vs buy",
+        "operating model",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=NE01",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=NE01",
+          "external": false
+        },
+        {
+          "label": "NE01 Pack (.md)",
+          "url": "career-kit/apply-packs/ne01_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-ne02",
+      "category": "tracks",
+      "badge": "NE02",
+      "title": "NE02 — AI Legal, IP & Privacy Governance (Technical Track)",
+      "subtitle": "Lead Proof Repos: clinical-audit-workbench, trustplane-firewall, vericite-rag",
+      "summary": "AI Privacy, Provenance & Compliance Systems Engineer | Technical Counterpart to Legal & IP Counsel",
+      "url": "career-kit/apply.html?track=NE02",
+      "external": false,
+      "tags": [
+        "NE02",
+        "Exec / Non-Eng",
+        "clinical-audit-workbench",
+        "trustplane-firewall"
+      ],
+      "keywords": [
+        "NE02",
+        "ne02",
+        "ai legal, ip & privacy governance (technical track)",
+        "clinical-audit-workbench",
+        "trustplane-firewall",
+        "vericite-rag",
+        "legal",
+        "privacy",
+        "hipaa",
+        "gdpr",
+        "ccpa",
+        "eu ai act",
+        "ip",
+        "provenance",
+        "compliance",
+        "audit trails",
+        "governance",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=NE02",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=NE02",
+          "external": false
+        },
+        {
+          "label": "NE02 Pack (.md)",
+          "url": "career-kit/apply-packs/ne02_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-ne03",
+      "category": "tracks",
+      "badge": "NE03",
+      "title": "NE03 — AI Procurement, FinOps & Capacity Planning",
+      "subtitle": "Lead Proof Repos: inferlens-bench, ai-platform-mesh, triton-kernel-lab",
+      "summary": "AI FinOps & Capacity Planning Lead | GPU Roofline Economics, Hard Spend Caps & Vendor Evaluation",
+      "url": "career-kit/apply.html?track=NE03",
+      "external": false,
+      "tags": [
+        "NE03",
+        "Exec / Non-Eng",
+        "inferlens-bench",
+        "ai-platform-mesh"
+      ],
+      "keywords": [
+        "NE03",
+        "ne03",
+        "ai procurement, finops & capacity planning",
+        "inferlens-bench",
+        "ai-platform-mesh",
+        "triton-kernel-lab",
+        "finops",
+        "procurement",
+        "gpu capacity",
+        "token economics",
+        "tco",
+        "spend caps",
+        "cloud commitments",
+        "vendor benchmark",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=NE03",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=NE03",
+          "external": false
+        },
+        {
+          "label": "NE03 Pack (.md)",
+          "url": "career-kit/apply-packs/ne03_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-ne04",
+      "category": "tracks",
+      "badge": "NE04",
+      "title": "NE04 — AI Workforce Enablement & Training",
+      "subtitle": "Lead Proof Repos: ai-engineering-portfolio, all-market-ai-jobs, ai-platform-mesh",
+      "summary": "AI Enablement & Technical Curriculum Lead | 17-Track Career OS, 51 Drills & 136-Slide Keynote Library",
+      "url": "career-kit/apply.html?track=NE04",
+      "external": false,
+      "tags": [
+        "NE04",
+        "Exec / Non-Eng",
+        "ai-engineering-portfolio",
+        "all-market-ai-jobs"
+      ],
+      "keywords": [
+        "NE04",
+        "ne04",
+        "ai workforce enablement & training",
+        "ai-engineering-portfolio",
+        "all-market-ai-jobs",
+        "ai-platform-mesh",
+        "enablement",
+        "training",
+        "curriculum",
+        "workshops",
+        "adoption",
+        "change management",
+        "playbooks",
+        "drills",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=NE04",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=NE04",
+          "external": false
+        },
+        {
+          "label": "NE04 Pack (.md)",
+          "url": "career-kit/apply-packs/ne04_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "track-ne05",
+      "category": "tracks",
+      "badge": "NE05",
+      "title": "NE05 — Public Sector, Defense & National Labs AI",
+      "subtitle": "Lead Proof Repos: ai-platform-mesh, trustplane-firewall, physai-safety-sim",
+      "summary": "Public Sector & Defense AI Systems Architect | Air-Gapped Zero-CDN Delivery, Audit Trails & Safety Envelopes",
+      "url": "career-kit/apply.html?track=NE05",
+      "external": false,
+      "tags": [
+        "NE05",
+        "Exec / Non-Eng",
+        "ai-platform-mesh",
+        "trustplane-firewall"
+      ],
+      "keywords": [
+        "NE05",
+        "ne05",
+        "public sector, defense & national labs ai",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "physai-safety-sim",
+        "public sector",
+        "defense",
+        "fedramp",
+        "cmmc",
+        "air-gapped",
+        "zero-cdn",
+        "national labs",
+        "mission assurance",
+        "sovereign",
+        "resume"
+      ],
+      "links": [
+        {
+          "label": "Apply Hub",
+          "url": "career-kit/apply.html?track=NE05",
+          "external": false
+        },
+        {
+          "label": "Resume Builder",
+          "url": "career-kit/resume-builder.html?track=NE05",
+          "external": false
+        },
+        {
+          "label": "NE05 Pack (.md)",
+          "url": "career-kit/apply-packs/ne05_apply_pack.md",
+          "external": false
+        },
+        {
+          "label": "Career Kit",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-booz-allen",
+      "category": "f1000",
+      "badge": "F1000 #475",
+      "title": "Booz Allen Hamilton",
+      "subtitle": "Technology · IT Services · 66 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Forward-Deployed, FedRAMP & Agents. Lead Proof Repos: ai-platform-mesh, trustplane-firewall.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-booz-allen-hamilton-holding",
+      "external": true,
+      "tags": [
+        "66 Roles",
+        "JF11",
+        "JF09",
+        "JF04"
+      ],
+      "keywords": [
+        "booz allen hamilton",
+        "f1000 #475",
+        "technology · it services",
+        "JF11",
+        "JF09",
+        "JF04",
+        "JF03",
+        "NE05",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "defense",
+        "fedramp",
+        "cmmc",
+        "public sector",
+        "consulting",
+        "agents",
+        "forward deployed"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-booz-allen-hamilton-holding",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/booz-allen-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-nvidia",
+      "category": "f1000",
+      "badge": "F1000 #553",
+      "title": "Nvidia",
+      "subtitle": "Technology · Semiconductors · 64 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Kernels, Compilers, Physical AI & Inference. Lead Proof Repos: triton-kernel-lab, physai-safety-sim, inferlens-bench, dataforge-align.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-nvidia",
+      "external": true,
+      "tags": [
+        "64 Roles",
+        "JF06",
+        "JF08",
+        "JF05"
+      ],
+      "keywords": [
+        "nvidia",
+        "f1000 #553",
+        "technology · semiconductors",
+        "JF06",
+        "JF08",
+        "JF05",
+        "JF02",
+        "triton-kernel-lab",
+        "physai-safety-sim",
+        "inferlens-bench",
+        "dataforge-align",
+        "nvidia",
+        "cuda",
+        "triton",
+        "h100",
+        "b200",
+        "gpu",
+        "robotics",
+        "physical ai",
+        "semiconductors",
+        "kernels"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-nvidia",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/nvidia-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-hp",
+      "category": "f1000",
+      "badge": "F1000 #19",
+      "title": "HP",
+      "subtitle": "Technology · Computers & Edge Systems · 30 live AI roles (6 disclosed salary bands)",
+      "summary": "Focus: Edge Agentic Runtimes, Memory Systems & Applied ML. Lead Proof Repos: ai-platform-mesh, inferlens-bench.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-hp",
+      "external": true,
+      "tags": [
+        "30 Roles",
+        "JF05",
+        "JF11",
+        "JF04"
+      ],
+      "keywords": [
+        "hp",
+        "f1000 #19",
+        "technology · computers & edge systems",
+        "JF05",
+        "JF11",
+        "JF04",
+        "JF03",
+        "ai-platform-mesh",
+        "inferlens-bench",
+        "hp",
+        "edge",
+        "pc",
+        "inference",
+        "kv-cache",
+        "salary",
+        "platform"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-hp",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/hp-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-state-street",
+      "category": "f1000",
+      "badge": "F1000 #278",
+      "title": "State Street Corp.",
+      "subtitle": "Financials · Commercial Banks · 23 live AI roles (12 disclosed salary bands)",
+      "summary": "Focus: Model Risk, Serving & Financial AI. Lead Proof Repos: trustplane-firewall, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-state-street-corp",
+      "external": true,
+      "tags": [
+        "23 Roles",
+        "JF09",
+        "JF05",
+        "JF04"
+      ],
+      "keywords": [
+        "state street corp.",
+        "f1000 #278",
+        "financials · commercial banks",
+        "JF09",
+        "JF05",
+        "JF04",
+        "JF03",
+        "JF12",
+        "trustplane-firewall",
+        "vericite-rag",
+        "state street",
+        "banking",
+        "finance",
+        "sr 11-7",
+        "model risk",
+        "salary",
+        "governance",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-state-street-corp",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/state-street-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-adobe",
+      "category": "f1000",
+      "badge": "F1000 #605",
+      "title": "Adobe Systems",
+      "subtitle": "Technology · Computer Software · 23 live AI roles (8 disclosed salary bands)",
+      "summary": "Focus: Frontier GenAI, Safety & Governance. Lead Proof Repos: dataforge-align, ai-platform-mesh.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-adobe-systems",
+      "external": true,
+      "tags": [
+        "23 Roles",
+        "JF02",
+        "JF09",
+        "JF01"
+      ],
+      "keywords": [
+        "adobe systems",
+        "f1000 #605",
+        "technology · computer software",
+        "JF02",
+        "JF09",
+        "JF01",
+        "JF03",
+        "JF12",
+        "dataforge-align",
+        "ai-platform-mesh",
+        "adobe",
+        "genai",
+        "post-training",
+        "dpo",
+        "alignment",
+        "safety",
+        "salary",
+        "software"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-adobe-systems",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/adobe-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-mastercard",
+      "category": "f1000",
+      "badge": "F1000 #308",
+      "title": "MasterCard",
+      "subtitle": "Business Services · Financial Data · 20 live AI roles (3 disclosed salary bands)",
+      "summary": "Focus: AI Platform, Graph ML & Fraud Governance. Lead Proof Repos: ai-platform-mesh, trustplane-firewall, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-mastercard",
+      "external": true,
+      "tags": [
+        "20 Roles",
+        "JF05",
+        "JF09",
+        "JF03"
+      ],
+      "keywords": [
+        "mastercard",
+        "f1000 #308",
+        "business services · financial data",
+        "JF05",
+        "JF09",
+        "JF03",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "vericite-rag",
+        "mastercard",
+        "payments",
+        "fraud",
+        "fintech",
+        "finops",
+        "security",
+        "salary"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-mastercard",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/mastercard-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-micron",
+      "category": "f1000",
+      "badge": "F1000 #190",
+      "title": "Micron Technology",
+      "subtitle": "Technology · Semiconductors · 20 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Silicon Design, AI Security & Agentic Fab Ops. Lead Proof Repos: silicon-roofline-rtl, trustplane-firewall, inferlens-bench.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-micron-technology",
+      "external": true,
+      "tags": [
+        "20 Roles",
+        "JF07",
+        "JF06",
+        "JF09"
+      ],
+      "keywords": [
+        "micron technology",
+        "f1000 #190",
+        "technology · semiconductors",
+        "JF07",
+        "JF06",
+        "JF09",
+        "JF04",
+        "JF03",
+        "silicon-roofline-rtl",
+        "trustplane-firewall",
+        "inferlens-bench",
+        "micron",
+        "hbm",
+        "dram",
+        "memory",
+        "semiconductors",
+        "silicon",
+        "rtl",
+        "fab"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-micron-technology",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/micron-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-mckesson",
+      "category": "f1000",
+      "badge": "F1000 #11",
+      "title": "McKesson",
+      "subtitle": "Wholesalers · Health Care · 18 live AI roles (8 disclosed salary bands)",
+      "summary": "Focus: Health Care AI Lab, Agentic Ops & ML Engineering. Lead Proof Repos: clinical-audit-workbench, ai-platform-mesh, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-mckesson",
+      "external": true,
+      "tags": [
+        "18 Roles",
+        "JF10",
+        "JF05",
+        "JF04"
+      ],
+      "keywords": [
+        "mckesson",
+        "f1000 #11",
+        "wholesalers · health care",
+        "JF10",
+        "JF05",
+        "JF04",
+        "JF03",
+        "clinical-audit-workbench",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "mckesson",
+        "healthcare",
+        "clinical",
+        "hipaa",
+        "phi",
+        "21 cfr part 11",
+        "salary",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-mckesson",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/mckesson-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-capital-one",
+      "category": "f1000",
+      "badge": "F1000 #126",
+      "title": "Capital One Financial",
+      "subtitle": "Financials · Commercial Banks · 17 live AI roles (13 disclosed salary bands)",
+      "summary": "Focus: AI Platform, Agents & Applied ML. Lead Proof Repos: ai-platform-mesh, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-capital-one-financial",
+      "external": true,
+      "tags": [
+        "17 Roles",
+        "JF05",
+        "JF04",
+        "JF03"
+      ],
+      "keywords": [
+        "capital one financial",
+        "f1000 #126",
+        "financials · commercial banks",
+        "JF05",
+        "JF04",
+        "JF03",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "capital one",
+        "banking",
+        "finance",
+        "genai platform",
+        "agents",
+        "salary",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-capital-one-financial",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/capital-one-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-varian",
+      "category": "f1000",
+      "badge": "F1000 #745",
+      "title": "Varian Medical Systems",
+      "subtitle": "Health Care · Medical Products · 14 live AI roles (11 disclosed salary bands)",
+      "summary": "Focus: Clinical/Regulated AI, Robotics & Post-Training. Lead Proof Repos: clinical-audit-workbench, physai-safety-sim, dataforge-align.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-varian-medical-systems",
+      "external": true,
+      "tags": [
+        "14 Roles",
+        "JF10",
+        "JF08",
+        "JF02"
+      ],
+      "keywords": [
+        "varian medical systems",
+        "f1000 #745",
+        "health care · medical products",
+        "JF10",
+        "JF08",
+        "JF02",
+        "JF03",
+        "JF01",
+        "clinical-audit-workbench",
+        "physai-safety-sim",
+        "dataforge-align",
+        "varian",
+        "medical",
+        "clinical",
+        "hipaa",
+        "21 cfr part 11",
+        "robotics",
+        "cbf",
+        "jf08",
+        "salary"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-varian-medical-systems",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/varian-medical-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-intel",
+      "category": "f1000",
+      "badge": "F1000 #52",
+      "title": "Intel",
+      "subtitle": "Technology · Semiconductors · 13 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Compilers, Physical AI/Robotics & Silicon Architecture. Lead Proof Repos: silicon-roofline-rtl, triton-kernel-lab, physai-safety-sim.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-intel",
+      "external": true,
+      "tags": [
+        "13 Roles",
+        "JF06",
+        "JF07",
+        "JF08"
+      ],
+      "keywords": [
+        "intel",
+        "f1000 #52",
+        "technology · semiconductors",
+        "JF06",
+        "JF07",
+        "JF08",
+        "JF05",
+        "JF04",
+        "JF03",
+        "silicon-roofline-rtl",
+        "triton-kernel-lab",
+        "physai-safety-sim",
+        "intel",
+        "semiconductors",
+        "compilers",
+        "cuda",
+        "triton",
+        "silicon",
+        "rtl",
+        "robotics",
+        "jf08"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-intel",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/intel-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-merck",
+      "category": "f1000",
+      "badge": "F1000 #71",
+      "title": "Merck",
+      "subtitle": "Health Care · Pharmaceuticals · 12 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Forward-Deployed Agentic Products & Pharma AI. Lead Proof Repos: clinical-audit-workbench, ai-platform-mesh, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-merck",
+      "external": true,
+      "tags": [
+        "12 Roles",
+        "JF10",
+        "JF11",
+        "JF04"
+      ],
+      "keywords": [
+        "merck",
+        "f1000 #71",
+        "health care · pharmaceuticals",
+        "JF10",
+        "JF11",
+        "JF04",
+        "JF03",
+        "JF01",
+        "clinical-audit-workbench",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "merck",
+        "pharma",
+        "clinical",
+        "hipaa",
+        "21 cfr part 11",
+        "biomedical",
+        "forward deployed",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-merck",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/merck-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf01",
+      "category": "interviews",
+      "badge": "JF01 · 5 ROUNDS",
+      "title": "Frontier Research & Pre-Training Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: scaling-law math, distributed pre-training systems, data mixture ablations, FlashAttention memory bounds, and research debugging.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF01",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF01",
+        "jf01",
+        "pre-training",
+        "scaling laws",
+        "pytorch",
+        "cuda",
+        "flashattention",
+        "ablation",
+        "research"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF01 Apply Pack",
+          "url": "career-kit/apply.html?track=JF01",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf02",
+      "category": "interviews",
+      "badge": "JF02 · 5 ROUNDS",
+      "title": "Post-Training, RL & Alignment Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: DPO vs. PPO/GRPO loss derivation, reward hacking mitigation, preference data cleaning, and regression eval harness design.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF02",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF02",
+        "jf02",
+        "post-training",
+        "rlhf",
+        "dpo",
+        "grpo",
+        "alignment",
+        "reward model",
+        "evals"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF02 Apply Pack",
+          "url": "career-kit/apply.html?track=JF02",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf03",
+      "category": "interviews",
+      "badge": "JF03 · 5 ROUNDS",
+      "title": "Applied AI, RAG & Data Science Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: hybrid retrieval architecture, citation span verification, abstention thresholds, latency/cost trade-offs, and offline-to-online evals.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF03",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF03",
+        "jf03",
+        "rag",
+        "retrieval",
+        "citations",
+        "abstention",
+        "vector",
+        "applied ai",
+        "evals"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF03 Apply Pack",
+          "url": "career-kit/apply.html?track=JF03",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf04",
+      "category": "interviews",
+      "badge": "JF04 · 5 ROUNDS",
+      "title": "Agents & Autonomous Coding Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: tool-calling state machines, MCP sandboxing, loop termination & spend caps, regression gates, and human-in-the-loop sign-off.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF04",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF04",
+        "jf04",
+        "agents",
+        "coding agents",
+        "mcp",
+        "tool use",
+        "sandbox",
+        "guardrails",
+        "harness"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF04 Apply Pack",
+          "url": "career-kit/apply.html?track=JF04",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf05",
+      "category": "interviews",
+      "badge": "JF05 · 5 ROUNDS",
+      "title": "Inference, Serving & AI Platform Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: prefill vs. decode rooflines, KV-cache memory sizing, continuous batching, multi-region failover, and p95/p99 tail latency budgets.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF05",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF05",
+        "jf05",
+        "inference",
+        "vllm",
+        "sglang",
+        "kv-cache",
+        "serving",
+        "kubernetes",
+        "latency",
+        "finops"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF05 Apply Pack",
+          "url": "career-kit/apply.html?track=JF05",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf06",
+      "category": "interviews",
+      "badge": "JF06 · 5 ROUNDS",
+      "title": "GPU Kernels, Compilers & Training Infra Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: CUDA/Triton memory coalescing, fused RMSNorm & SRAM-tiled FlashAttention, H100/B200 ridge points, and NCCL collective bottlenecks.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF06",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF06",
+        "jf06",
+        "cuda",
+        "triton",
+        "gpu",
+        "kernels",
+        "compiler",
+        "flashattention",
+        "h100",
+        "b200",
+        "nccl"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF06 Apply Pack",
+          "url": "career-kit/apply.html?track=JF06",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf07",
+      "category": "interviews",
+      "badge": "JF07 · 5 ROUNDS",
+      "title": "AI Hardware & Custom Silicon Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: weight-stationary systolic array dataflow, INT8/FP8 quantization error, HBM vs. SRAM energy hierarchy, and cycle-accurate RTL verification.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF07",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF07",
+        "jf07",
+        "silicon",
+        "rtl",
+        "systemverilog",
+        "systolic",
+        "int8",
+        "asic",
+        "hardware",
+        "sram",
+        "ppa"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF07 Apply Pack",
+          "url": "career-kit/apply.html?track=JF07",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf08",
+      "category": "interviews",
+      "badge": "JF08 · 5 ROUNDS",
+      "title": "Robotics & Physical AI Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: Control Barrier Function (CBF) safety shields, compounding multi-step error math, sim-to-real latency budgets, and ROS2 telemetry verification.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF08",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF08",
+        "jf08",
+        "jf08",
+        "robotics",
+        "physical ai",
+        "cbf",
+        "control barrier",
+        "ros2",
+        "sim-to-real",
+        "kinematics"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF08 Apply Pack",
+          "url": "career-kit/apply.html?track=JF08",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf09",
+      "category": "interviews",
+      "badge": "JF09 · 5 ROUNDS",
+      "title": "Security, Safety & Model Risk Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: indirect prompt-injection threat models, runtime firewall bypass analysis, SR 11-7 model risk governance, and tamper-evident audit logging.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF09",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF09",
+        "jf09",
+        "security",
+        "prompt injection",
+        "firewall",
+        "red-teaming",
+        "sr 11-7",
+        "model risk",
+        "owasp",
+        "safety"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF09 Apply Pack",
+          "url": "career-kit/apply.html?track=JF09",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf10",
+      "category": "interviews",
+      "badge": "JF10 · 5 ROUNDS",
+      "title": "Clinical, Bio & Regulated AI Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: HIPAA Safe Harbor de-identification, 21 CFR Part 11 hash-chained audit trails, clinical RAG abstention, and FDA SaMD validation boundaries.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF10",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF10",
+        "jf10",
+        "hipaa",
+        "phi",
+        "21 cfr part 11",
+        "clinical",
+        "healthcare",
+        "fda",
+        "regulated",
+        "pharma"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF10 Apply Pack",
+          "url": "career-kit/apply.html?track=JF10",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf11",
+      "category": "interviews",
+      "badge": "JF11 · 5 ROUNDS",
+      "title": "Forward-Deployed & AI Solutions/GTM Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: 30-day enterprise pilot scoping, zero-leak BYOK deployment, InfoSec/Legal/Finance objection handling, and legacy ERP/CRM integration.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF11",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF11",
+        "jf11",
+        "forward deployed",
+        "fde",
+        "solutions architect",
+        "pilots",
+        "byok",
+        "enterprise",
+        "gtm"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF11 Apply Pack",
+          "url": "career-kit/apply.html?track=JF11",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "interview-jf12",
+      "category": "interviews",
+      "badge": "JF12 · 5 ROUNDS",
+      "title": "AI Product, Design & Governance Ops Interview Pack",
+      "subtitle": "All-Market AI Jobs · Interactive Interview Simulator & Rubrics",
+      "summary": "5-round technical interview pack: eval-driven PRDs, unit-economics pricing under token variance, EU AI Act / NIST AI RMF release gates, and UX for abstention/escalation.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+      "external": true,
+      "tags": [
+        "JF12",
+        "5 Rounds",
+        "Interview Pack"
+      ],
+      "keywords": [
+        "interview",
+        "pack",
+        "simulator",
+        "rubric",
+        "questions",
+        "JF12",
+        "jf12",
+        "product management",
+        "ai pm",
+        "governance",
+        "evals",
+        "eu ai act",
+        "finops",
+        "roadmap"
+      ],
+      "links": [
+        {
+          "label": "Open Interview Simulator",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html",
+          "external": true
+        },
+        {
+          "label": "JF12 Apply Pack",
+          "url": "career-kit/apply.html?track=JF12",
+          "external": false
+        },
+        {
+          "label": "51 Timed Drills",
+          "url": "career-kit/index.html",
+          "external": false
+        }
+      ]
+    }
+  ]
+}

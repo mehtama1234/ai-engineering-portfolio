@@ -15,6 +15,7 @@ SIGNAL_DESK_PAGES: tuple[str, ...] = (
     "docs/proofs.html",
     "docs/ecosystem-status.html",
     "docs/executive-sheet.html",
+    "docs/search.html",
     "docs/keynotes/distribution.html",
     "docs/career-kit/apply.html",
     "docs/career-kit/resume-builder.html",
@@ -43,10 +44,13 @@ EXPECTED_EXPANSION_SQLITE_SHA256 = (
 EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
+    "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+    "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+    "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
     "https://mehtama1234.github.io/triton-kernel-lab/",
     "https://mehtama1234.github.io/silicon-roofline-rtl/",
     "https://mehtama1234.github.io/physai-safety-sim/",
@@ -130,3 +134,28 @@ def test_proofs_page_includes_live_interactive_demo_links() -> None:
     )
     for url in EXPECTED_PROOF_DEMO_URLS:
         assert url in proofs_html, f"Missing interactive demo URL '{url}' in docs/proofs.html"
+
+
+def test_ecosystem_search_portal_and_index_invariants() -> None:
+    index_path = REPO_ROOT / "docs" / "ecosystem_search_index.json"
+    assert index_path.is_file(), "Missing docs/ecosystem_search_index.json"
+    raw = index_path.read_bytes()
+    assert b"\r\n" not in raw, "docs/ecosystem_search_index.json must use LF line endings only"
+    payload = json.loads(raw.decode("utf-8"))
+
+    assert payload["total_entries"] >= 60
+    counts = payload["category_counts"]
+    assert counts["hubs"] >= 27
+    assert counts["repos"] == 9
+    assert counts["tracks"] == 17
+    assert counts["f1000"] == 12
+    assert counts["interviews"] == 12
+    assert len(payload["entries"]) == payload["total_entries"]
+
+    search_html = (REPO_ROOT / "docs" / "search.html").read_text(encoding="utf-8")
+    assert not re.search(
+        r"\b(?:green|lime|emerald|forestgreen|seagreen|mediumseagreen|limegreen|lightgreen|darkgreen)\b",
+        search_html,
+        flags=re.IGNORECASE,
+    ), "Disallowed green color keyword found in docs/search.html"
+

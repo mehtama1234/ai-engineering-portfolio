@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 25,
-    "docs_html_zero_cdn_pass": 25,
-    "docs_html_zero_cliches_pass": 25,
-    "docs_html_lf_only_pass": 25,
+    "docs_html_total": 26,
+    "docs_html_zero_cdn_pass": 26,
+    "docs_html_zero_cliches_pass": 26,
+    "docs_html_lf_only_pass": 26,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -55,7 +55,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 26,
+  "sitemap_destinations_count": 29,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -143,6 +143,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
           "kind": "Print PDF",
           "detail": "Print-ready 1-page Letter/A4 executive summary of 23,893 postings, 17 tracks, and 9 proof repos."
+        },
+        {
+          "title": "Unified Ecosystem Search",
+          "href": "search.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
+          "kind": "Search",
+          "detail": "Zero-CDN instant search & quick-jump portal across live hubs, 9 proof repos, 17 tracks, 12 F1000 accounts, and 12 interview packs."
         }
       ]
     },
@@ -189,6 +196,13 @@
           "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
           "kind": "Trends",
           "detail": "Longitudinal Fortune 1000 AI hiring trends, sector velocity, and salary disclosure shifts."
+        },
+        {
+          "title": "F1000 Open Data & Feeds",
+          "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+          "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+          "kind": "Open Data",
+          "detail": "Downloadable JSON/CSV datasets, field schemas, and SHA-256 checksums for the Fortune 1000 AI census."
         }
       ]
     },
@@ -242,6 +256,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
           "kind": "Trends",
           "detail": "Longitudinal All-Market AI demand trends, track growth, and compensation movement."
+        },
+        {
+          "title": "All-Market Open Data & Feeds",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+          "kind": "Open Data",
+          "detail": "Downloadable JSON/CSV datasets, track rollups, and SHA-256 checksums for the All-Market AI census."
         }
       ]
     },
@@ -468,8 +489,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 54496,
-      "sha256": "680a3f090095a02879f2021fa60ffca19967b8be915d934fa6f20913d72183a5",
+      "bytes": 55881,
+      "sha256": "4e66f05f38fc37e938951dcb246760834543d225a7c49e3963d4b6caf307607e",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -492,8 +513,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 27969,
-      "sha256": "0b812a8456406f7a6e03bfa2ab888bf082826516224e4331cf5873721914679a",
+      "bytes": 28110,
+      "sha256": "a76f3b60df26a0dda369fe11374a8fb3d3d6c0079b2f5541c6614df69c1ec439",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -614,6 +635,14 @@
       "path": "docs/proofs.html",
       "bytes": 35993,
       "sha256": "144bb4691108b6cba424662a234d03f062b83512239097f60fddbcb647b84213",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/search.html",
+      "bytes": 107681,
+      "sha256": "f04d9f2324b8dedd13a798e4c791e656bd1a537624b5eeff473788cf642ce756",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

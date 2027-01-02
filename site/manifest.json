@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 601,
+  "file_count": 603,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -357,12 +357,16 @@
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
     "docs/ecosystem-status.html": {
-      "bytes": 54496,
-      "sha256": "680a3f090095a02879f2021fa60ffca19967b8be915d934fa6f20913d72183a5"
+      "bytes": 55881,
+      "sha256": "4e66f05f38fc37e938951dcb246760834543d225a7c49e3963d4b6caf307607e"
     },
     "docs/ecosystem_receipt.json": {
-      "bytes": 25065,
-      "sha256": "bb9d88c07bb9a2518e14d3445b8d802f09c4371a8ee5361abad999f787368ad7"
+      "bytes": 26469,
+      "sha256": "f3158143c5331c1296c9d3ff8e3f334cf6161dd39ec1bc33a25a36c224e5b164"
+    },
+    "docs/ecosystem_search_index.json": {
+      "bytes": 110239,
+      "sha256": "f211c0f256ca801825f68e31ec668e4f14d9776c920691d0eca9622a7e7f4e15"
     },
     "docs/evidence.html": {
       "bytes": 50242,
@@ -405,8 +409,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27969,
-      "sha256": "0b812a8456406f7a6e03bfa2ab888bf082826516224e4331cf5873721914679a"
+      "bytes": 28110,
+      "sha256": "a76f3b60df26a0dda369fe11374a8fb3d3d6c0079b2f5541c6614df69c1ec439"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,
@@ -664,6 +668,10 @@
       "bytes": 124237,
       "sha256": "aa8f3243bc3850f2f681473dda85ffa7f0301c771264ec26abb51ce020a413d1"
     },
+    "docs/search.html": {
+      "bytes": 107681,
+      "sha256": "f04d9f2324b8dedd13a798e4c791e656bd1a537624b5eeff473788cf642ce756"
+    },
     "docs/tour.html": {
       "bytes": 41228,
       "sha256": "f683b4917bb07f64fc81f65e042e92b3e57d58b36ce2fc4d3c19608dceb007fc"
@@ -686,7 +694,7 @@
     },
     "guide/data/guide.json": {
       "bytes": 42902,
-      "sha256": "c34530cb8fed258a04407845e8c3a376a53c58642e5db7556743d6ee0a755c13"
+      "sha256": "6c24233be43a91bff9f2d7bacbf3cbb567605b4e75778eac341208ec382aaa18"
     },
     "guide/evidence.html": {
       "bytes": 2449,

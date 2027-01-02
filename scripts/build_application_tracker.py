@@ -1,8 +1,8 @@
 """Deterministically generate docs/career-kit/tracker.html.
 
 Builds a zero-CDN, Signal Desk Ink-and-Paper interactive Application & Outreach
-Pipeline Tracker pre-seeded with the 12 flagship Fortune 1000 target enterprises,
-their live role counts, primary tracks, lead proof repos (covering all 9 public
+Pipeline Tracker pre-seeded with all 20 flagship Fortune 1000 target enterprises,
+their live role counts (422 roles), primary tracks, lead proof repos (covering all 9 public
 proof repos), and direct links to F1000 target briefs & outreach packets.
 """
 
@@ -243,6 +243,27 @@ SEED_APPLICATIONS: list[dict[str, object]] = [
         "is_seed": True,
     },
     {
+        "id": "f1000-general-mills",
+        "company": "General Mills",
+        "f1000_rank": 171,
+        "sector": "Food, Beverages & Tobacco · Food Consumer Products",
+        "live_roles": 16,
+        "salary_bands": 3,
+        "primary_track": "JF03",
+        "tracks": ["JF03", "JF04", "JF05", "JF01"],
+        "focus": "Agentic Commerce, Supply-Chain ML & Model Inference",
+        "lead_repos": ["ai-platform-mesh", "inferlens-bench", "vericite-rag"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/general-mills-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-general-mills",
+        "role_title": "Staff Data Scientist / Agentic Commerce & Inference ML Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Lead with deterministic multi-agent routing (41 ms p95), serving-cost sizing, and citation-checked retrieval for supply-chain ML.",
+        "is_seed": True,
+    },
+    {
         "id": "f1000-varian",
         "company": "Varian Medical Systems",
         "f1000_rank": 745,
@@ -285,6 +306,90 @@ SEED_APPLICATIONS: list[dict[str, object]] = [
         "is_seed": True,
     },
     {
+        "id": "f1000-hartford",
+        "company": "Hartford Financial Services Group",
+        "f1000_rank": 160,
+        "sector": "Financials · Insurance: Property and Casualty (Stock)",
+        "live_roles": 13,
+        "salary_bands": 6,
+        "primary_track": "JF09",
+        "tracks": ["JF09", "JF03", "JF04", "JF05", "JF02"],
+        "focus": "Model Risk Governance, Agentic Insurance & Applied AI",
+        "lead_repos": ["trustplane-firewall", "vericite-rag", "ai-platform-mesh"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/hartford-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-hartford-financial-services-group",
+        "role_title": "Staff AI Governance, Model Risk & Agentic Systems Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Lead with runtime prompt-injection shield (64/64 tests), abstention-first underwriting RAG, and SR 11-7 style SHA-256 Proof Receipts.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-chubb",
+        "company": "Chubb",
+        "f1000_rank": 215,
+        "sector": "Financials · Insurance: Property and Casualty (Stock)",
+        "live_roles": 13,
+        "salary_bands": 0,
+        "primary_track": "JF03",
+        "tracks": ["JF03", "JF04", "JF12"],
+        "focus": "Underwriting & Claims AI, Agentic Systems & AI Product",
+        "lead_repos": ["vericite-rag", "trustplane-firewall", "ai-platform-mesh"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/chubb-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-chubb",
+        "role_title": "Lead Underwriting & Claims Grounded AI Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Lead with citation-grounded retrieval engineered to abstain and escalate rather than fabricate policy or claims details.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-visa",
+        "company": "Visa",
+        "f1000_rank": 238,
+        "sector": "Business Services · Financial Data Services",
+        "live_roles": 13,
+        "salary_bands": 0,
+        "primary_track": "JF11",
+        "tracks": ["JF11", "JF03", "JF01"],
+        "focus": "Forward-Deployed AI, Fraud ML & Research",
+        "lead_repos": ["ai-platform-mesh", "trustplane-firewall", "inferlens-bench"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/visa-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-visa",
+        "role_title": "Director / Principal Forward-Deployed AI & Fraud ML Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Anchor on single-container pilot control plane (41 ms p95 routing, per-tenant budget caps), payments firewall, and low-latency sizing.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-coca-cola",
+        "company": "Coca-Cola",
+        "f1000_rank": 63,
+        "sector": "Food, Beverages & Tobacco · Beverages",
+        "live_roles": 12,
+        "salary_bands": 0,
+        "primary_track": "JF03",
+        "tracks": ["JF03"],
+        "focus": "Supply-Chain Data Science, AI Solutions & Applied ML",
+        "lead_repos": ["ai-platform-mesh", "vericite-rag"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/coca-cola-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-coca-cola",
+        "role_title": "Senior Manager / Lead Supply-Chain & Applied ML Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Emphasize multi-tenant FinOps spend caps (HTTP 429), 24/24 deterministic release gates, and citation-verified supply-chain RAG.",
+        "is_seed": True,
+    },
+    {
         "id": "f1000-merck",
         "company": "Merck",
         "f1000_rank": 71,
@@ -303,6 +408,69 @@ SEED_APPLICATIONS: list[dict[str, object]] = [
         "interview_date": "",
         "comp_offer": "",
         "notes": "Pair 30-day pilot studio (3-role human sign-off) with HIPAA/21 CFR Part 11 audit trails and citation-enforced RAG.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-pall",
+        "company": "Pall",
+        "f1000_rank": 796,
+        "sector": "Industrials · Industrial Machinery",
+        "live_roles": 12,
+        "salary_bands": 8,
+        "primary_track": "JF05",
+        "tracks": ["JF05", "JF10", "JF09", "JF11", "JF03", "JF01"],
+        "focus": "AI Platform, Computational Bio/Protein Design & AI Security",
+        "lead_repos": ["clinical-audit-workbench", "ai-platform-mesh", "trustplane-firewall"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/pall-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-pall",
+        "role_title": "Staff AI Platform, Regulated Bio-AI & Security Architect",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Lead with HIPAA Safe Harbor & 21 CFR Part 11 tamper-evident audit exports, 24/24 release gates, and runtime prompt-injection defense.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-equinix",
+        "company": "Equinix",
+        "f1000_rank": 884,
+        "sector": "Telecommunications · Telecommunications",
+        "live_roles": 12,
+        "salary_bands": 0,
+        "primary_track": "JF05",
+        "tracks": ["JF05", "JF09", "JF02", "JF03"],
+        "focus": "AI Infrastructure, Trust & Eval, and AI Security",
+        "lead_repos": ["inferlens-bench", "trustplane-firewall", "ai-platform-mesh", "dataforge-align"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/equinix-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-equinix",
+        "role_title": "Staff AI Infrastructure & Principal AI Security Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Anchor on multi-region LLM serving rooflines (inferlens-bench), 41/42 adversarial firewall blocks, and DPO alignment/eval sweeps.",
+        "is_seed": True,
+    },
+    {
+        "id": "f1000-honeywell",
+        "company": "Honeywell International",
+        "f1000_rank": 74,
+        "sector": "Industrials · Electronics, Electrical Equip.",
+        "live_roles": 11,
+        "salary_bands": 0,
+        "primary_track": "JF05",
+        "tracks": ["JF05", "JF04", "JF03"],
+        "focus": "Industrial Agentic AI Platform, Embedded ML & Ops",
+        "lead_repos": ["ai-platform-mesh", "physai-safety-sim", "inferlens-bench"],
+        "brief_url": f"{F1000_BRIEF_BLOB_BASE}/honeywell-brief.md",
+        "outreach_url": f"{F1000_PAGES_BASE}/target-briefs.html#outreach-honeywell-international",
+        "role_title": "Senior Industrial AI Platform & Agentic Systems Engineer",
+        "stage": "Target",
+        "contact": "",
+        "interview_date": "",
+        "comp_offer": "",
+        "notes": "Pair multi-agent control plane (24/24 gates, SHA-256 receipts) with deterministic CBF safety verification and edge-to-cloud sizing.",
         "is_seed": True,
     },
 ]
@@ -785,7 +953,7 @@ def render_html() -> str:
     <div class="eyebrow">Signal Desk · Career Command Center · Zero-CDN Local-First Pipeline</div>
     <h1>Application &amp; Outreach Pipeline Tracker</h1>
     <p>
-      Pre-seeded with the 12 flagship Fortune 1000 target enterprises (320 live AI roles across all 9 public proof repos).
+      Pre-seeded with all 20 flagship Fortune 1000 target enterprises (422 live AI roles across all 9 public proof repos).
       Update pipeline stages, log hiring-manager outreach, track interview dates and offers, add custom targets, and export/import JSON or CSV — stored locally in your browser.
     </p>
     <nav class="nav-links" aria-label="Career Kit Navigation">
@@ -794,7 +962,7 @@ def render_html() -> str:
       <a href="apply.html">Ready-to-Apply Packs</a>
       <a href="resume-builder.html">1-Page Resume Builder</a>
       <a href="tracker.html" class="active-nav">Application Tracker</a>
-      <a href="{F1000_PAGES_BASE}/target-briefs.html" target="_blank" rel="noopener noreferrer">F1000 Target Briefs (12) ↗</a>
+      <a href="{F1000_PAGES_BASE}/target-briefs.html" target="_blank" rel="noopener noreferrer">F1000 Target Briefs (20) ↗</a>
       <a href="https://mehtama1234.github.io/all-market-ai-jobs/interviews.html" target="_blank" rel="noopener noreferrer">12-Track Interview Packs ↗</a>
     </nav>
   </header>
@@ -834,12 +1002,12 @@ def render_html() -> str:
           <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
           <button type="button" class="btn" id="importBtn">Import JSON/CSV</button>
           <input type="file" id="importFileInput" accept=".json,.csv,application/json,text/csv" hidden>
-          <button type="button" class="btn subtle" id="resetSeedBtn">Reset 12 Flagships</button>
+          <button type="button" class="btn subtle" id="resetSeedBtn">Reset 20 Flagships</button>
         </div>
       </div>
       <div class="status-banner" id="statusBanner">
-        <span id="statusText">Loaded 12 flagship Fortune 1000 targets. All edits persist automatically in localStorage.</span>
-        <span id="visibleCountText">Showing 12 of 12 targets</span>
+        <span id="statusText">Loaded 20 flagship Fortune 1000 targets. All edits persist automatically in localStorage.</span>
+        <span id="visibleCountText">Showing 20 of 20 targets</span>
       </div>
     </section>
 
@@ -912,7 +1080,7 @@ def render_html() -> str:
       <h2>What This Does Not Show</h2>
       <ul>
         <li><strong>Local browser state only:</strong> Pipeline edits, interview dates, notes, and custom entries are saved exclusively in your browser's <code>localStorage</code> with zero backend server, zero cloud sync, and zero third-party analytics. Export JSON or CSV to back up or transfer your pipeline across machines.</li>
-        <li><strong>Public census snapshot, not private ATS feeds:</strong> Pre-seeded Fortune 1000 role counts (320 roles across the 12 flagship targets) reflect publicly observable requisitions captured in the empirical census snapshot, excluding confidential executive searches, internal-only transfers, or real-time requisition closures.</li>
+        <li><strong>Public census snapshot, not private ATS feeds:</strong> Pre-seeded Fortune 1000 role counts (422 roles across the 20 flagship targets) reflect publicly observable requisitions captured in the empirical census snapshot, excluding confidential executive searches, internal-only transfers, or real-time requisition closures.</li>
         <li><strong>User-entered comp &amp; offer tracking:</strong> Compensation and offer fields are personal working notes entered by you and do not represent verified employer offers or binding compensation benchmarks.</li>
       </ul>
     </footer>
@@ -1440,11 +1608,11 @@ def render_html() -> str:
   }});
 
   document.getElementById("resetSeedBtn").addEventListener("click", () => {{
-    if (!window.confirm("Reset pipeline to the 12 flagship Fortune 1000 targets? Local edits will be overwritten.")) {{
+    if (!window.confirm("Reset pipeline to all 20 flagship Fortune 1000 targets? Local edits will be overwritten.")) {{
       return;
     }}
     apps = cloneSeed();
-    saveApps("Reset pipeline to the 12 flagship Fortune 1000 targets.");
+    saveApps("Reset pipeline to all 20 flagship Fortune 1000 targets.");
     elSearch.value = "";
     elStageFilter.value = "ALL";
     elTrackFilter.value = "ALL";

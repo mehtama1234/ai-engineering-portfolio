@@ -1,12 +1,12 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_search_index.v1",
-  "total_entries": 88,
+  "total_entries": 98,
   "category_counts": {
-    "all": 88,
-    "hubs": 38,
+    "all": 98,
+    "hubs": 40,
     "repos": 9,
     "tracks": 17,
-    "f1000": 12,
+    "f1000": 20,
     "interviews": 12
   },
   "quick_suggestions": [
@@ -88,7 +88,7 @@
       "badge": "Search Portal",
       "title": "Unified Ecosystem Search & Quick-Jump Portal",
       "subtitle": "docs/search.html · Instant Client-Side Search",
-      "summary": "Zero-CDN weighted search across all live hubs, 9 proof repos, 17 career tracks, 12 flagship F1000 accounts, and 12 technical interview packs.",
+      "summary": "Zero-CDN weighted search across all live hubs, 9 proof repos, 17 career tracks, 20 flagship F1000 accounts, and 12 technical interview packs.",
       "url": "search.html",
       "external": false,
       "tags": [
@@ -618,7 +618,7 @@
       "badge": "Tracker",
       "title": "Application & Outreach Pipeline Tracker",
       "subtitle": "docs/career-kit/tracker.html · Local-First Pipeline",
-      "summary": "Local-first application pipeline tracker pre-seeded with all 12 flagship Fortune 1000 target enterprises (320 live roles), JSON/CSV export, and stage tracking.",
+      "summary": "Local-first application pipeline tracker pre-seeded with all 20 flagship Fortune 1000 target enterprises (422 live roles), JSON/CSV export, and stage tracking.",
       "url": "career-kit/tracker.html",
       "external": false,
       "tags": [
@@ -760,8 +760,8 @@
       "category": "hubs",
       "badge": "F1000 Briefs",
       "title": "Fortune 1000 Flagship Target Briefs",
-      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html · 12 Flagship Accounts",
-      "summary": "Deep target briefs for 12 flagship Fortune 1000 enterprises mapping open AI roles, technical stack signals, proof repos, and tailored outreach angles.",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html · 20 Flagship Accounts",
+      "summary": "Deep target briefs for all 20 flagship Fortune 1000 enterprises (422 live roles) mapping open AI roles, technical stack signals, proof repos, and tailored outreach angles.",
       "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
       "external": true,
       "tags": [
@@ -776,6 +776,8 @@
         "booz allen",
         "mckesson",
         "capital one",
+        "visa",
+        "general mills",
         "outreach"
       ],
       "links": [
@@ -907,6 +909,37 @@
         {
           "label": "Open Live Hub",
           "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-f1000-roles",
+      "category": "hubs",
+      "badge": "F1000 Roles",
+      "title": "Fortune 1000 Live AI Role Explorer",
+      "subtitle": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html · 1,203 Live Enterprise Postings",
+      "summary": "Filterable explorer across all 1,203 live Fortune 1000 AI requisitions by company, sector, track (JF01-JF12), seniority, and disclosed salary range.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
+      "external": true,
+      "tags": [
+        "Fortune 1000",
+        "Role Explorer",
+        "1,203 Roles"
+      ],
+      "keywords": [
+        "roles",
+        "f1000 roles",
+        "job explorer",
+        "requisitions",
+        "fortune 1000",
+        "salary",
+        "filter"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
           "external": true
         }
       ]
@@ -1191,6 +1224,37 @@
         {
           "label": "Open Live Hub",
           "url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-employers",
+      "category": "hubs",
+      "badge": "Employers",
+      "title": "All-Market AI Employers Directory",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html · Hiring Employer Profiles & Salary Coverage",
+      "summary": "Searchable directory of active All-Market AI hiring employers ranked by live role volume, track breadth, remote/hybrid mix, and disclosed salary coverage.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
+      "external": true,
+      "tags": [
+        "All-Market",
+        "Employers",
+        "Directory"
+      ],
+      "keywords": [
+        "employers",
+        "companies",
+        "all market",
+        "directory",
+        "hiring",
+        "salary",
+        "remote"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
           "external": true
         }
       ]
@@ -3255,6 +3319,64 @@
       ]
     },
     {
+      "id": "f1000-general-mills",
+      "category": "f1000",
+      "badge": "F1000 #171",
+      "title": "General Mills",
+      "subtitle": "Food, Beverages & Tobacco · Food Consumer Products · 16 live AI roles (3 disclosed salary bands)",
+      "summary": "Focus: Agentic Commerce, Supply-Chain ML & Model Inference. Lead Proof Repos: ai-platform-mesh, inferlens-bench, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-general-mills",
+      "external": true,
+      "tags": [
+        "16 Roles",
+        "JF03",
+        "JF04",
+        "JF05"
+      ],
+      "keywords": [
+        "general mills",
+        "f1000 #171",
+        "food, beverages & tobacco · food consumer products",
+        "JF03",
+        "JF04",
+        "JF05",
+        "JF01",
+        "ai-platform-mesh",
+        "inferlens-bench",
+        "vericite-rag",
+        "general mills",
+        "cpg",
+        "supply chain",
+        "agentic commerce",
+        "mlops",
+        "inference",
+        "salary",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-general-mills",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/general-mills-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
       "id": "f1000-varian",
       "category": "f1000",
       "badge": "F1000 #745",
@@ -3376,6 +3498,231 @@
       ]
     },
     {
+      "id": "f1000-hartford",
+      "category": "f1000",
+      "badge": "F1000 #160",
+      "title": "Hartford Financial Services Group",
+      "subtitle": "Financials · Insurance: Property and Casualty (Stock) · 13 live AI roles (6 disclosed salary bands)",
+      "summary": "Focus: Model Risk Governance, Agentic Insurance & Applied AI. Lead Proof Repos: trustplane-firewall, vericite-rag, ai-platform-mesh.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-hartford-financial-services-group",
+      "external": true,
+      "tags": [
+        "13 Roles",
+        "JF09",
+        "JF03",
+        "JF04"
+      ],
+      "keywords": [
+        "hartford financial services group",
+        "f1000 #160",
+        "financials · insurance: property and casualty (stock)",
+        "JF09",
+        "JF03",
+        "JF04",
+        "JF05",
+        "JF02",
+        "trustplane-firewall",
+        "vericite-rag",
+        "ai-platform-mesh",
+        "hartford",
+        "insurance",
+        "underwriting",
+        "model risk",
+        "sr 11-7",
+        "governance",
+        "salary",
+        "agents"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-hartford-financial-services-group",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/hartford-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-chubb",
+      "category": "f1000",
+      "badge": "F1000 #215",
+      "title": "Chubb",
+      "subtitle": "Financials · Insurance: Property and Casualty (Stock) · 13 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Underwriting & Claims AI, Agentic Systems & AI Product. Lead Proof Repos: vericite-rag, trustplane-firewall, ai-platform-mesh.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-chubb",
+      "external": true,
+      "tags": [
+        "13 Roles",
+        "JF03",
+        "JF04",
+        "JF12"
+      ],
+      "keywords": [
+        "chubb",
+        "f1000 #215",
+        "financials · insurance: property and casualty (stock)",
+        "JF03",
+        "JF04",
+        "JF12",
+        "vericite-rag",
+        "trustplane-firewall",
+        "ai-platform-mesh",
+        "chubb",
+        "insurance",
+        "underwriting",
+        "claims",
+        "abstention",
+        "rag",
+        "agents",
+        "product"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-chubb",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/chubb-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-visa",
+      "category": "f1000",
+      "badge": "F1000 #238",
+      "title": "Visa",
+      "subtitle": "Business Services · Financial Data Services · 13 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Forward-Deployed AI, Fraud ML & Research. Lead Proof Repos: ai-platform-mesh, trustplane-firewall, inferlens-bench.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-visa",
+      "external": true,
+      "tags": [
+        "13 Roles",
+        "JF11",
+        "JF03",
+        "JF01"
+      ],
+      "keywords": [
+        "visa",
+        "f1000 #238",
+        "business services · financial data services",
+        "JF11",
+        "JF03",
+        "JF01",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "inferlens-bench",
+        "visa",
+        "payments",
+        "fraud",
+        "forward deployed",
+        "fde",
+        "fintech",
+        "research",
+        "inference"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-visa",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/visa-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-coca-cola",
+      "category": "f1000",
+      "badge": "F1000 #63",
+      "title": "Coca-Cola",
+      "subtitle": "Food, Beverages & Tobacco · Beverages · 12 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Supply-Chain Data Science, AI Solutions & Applied ML. Lead Proof Repos: ai-platform-mesh, vericite-rag.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-coca-cola",
+      "external": true,
+      "tags": [
+        "12 Roles",
+        "JF03"
+      ],
+      "keywords": [
+        "coca-cola",
+        "f1000 #63",
+        "food, beverages & tobacco · beverages",
+        "JF03",
+        "ai-platform-mesh",
+        "vericite-rag",
+        "coca-cola",
+        "beverages",
+        "cpg",
+        "supply chain",
+        "applied ml",
+        "data science",
+        "finops",
+        "rag"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-coca-cola",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/coca-cola-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
       "id": "f1000-merck",
       "category": "f1000",
       "badge": "F1000 #71",
@@ -3425,6 +3772,182 @@
         {
           "label": "Markdown Brief",
           "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/merck-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-pall",
+      "category": "f1000",
+      "badge": "F1000 #796",
+      "title": "Pall",
+      "subtitle": "Industrials · Industrial Machinery · 12 live AI roles (8 disclosed salary bands)",
+      "summary": "Focus: AI Platform, Computational Bio/Protein Design & AI Security. Lead Proof Repos: clinical-audit-workbench, ai-platform-mesh, trustplane-firewall.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-pall",
+      "external": true,
+      "tags": [
+        "12 Roles",
+        "JF05",
+        "JF10",
+        "JF09"
+      ],
+      "keywords": [
+        "pall",
+        "f1000 #796",
+        "industrials · industrial machinery",
+        "JF05",
+        "JF10",
+        "JF09",
+        "JF11",
+        "JF03",
+        "JF01",
+        "clinical-audit-workbench",
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "pall",
+        "bioinformatics",
+        "protein design",
+        "life sciences",
+        "hipaa",
+        "21 cfr part 11",
+        "security",
+        "salary"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-pall",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/pall-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-equinix",
+      "category": "f1000",
+      "badge": "F1000 #884",
+      "title": "Equinix",
+      "subtitle": "Telecommunications · Telecommunications · 12 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: AI Infrastructure, Trust & Eval, and AI Security. Lead Proof Repos: inferlens-bench, trustplane-firewall, ai-platform-mesh, dataforge-align.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-equinix",
+      "external": true,
+      "tags": [
+        "12 Roles",
+        "JF05",
+        "JF09",
+        "JF02"
+      ],
+      "keywords": [
+        "equinix",
+        "f1000 #884",
+        "telecommunications · telecommunications",
+        "JF05",
+        "JF09",
+        "JF02",
+        "JF03",
+        "inferlens-bench",
+        "trustplane-firewall",
+        "ai-platform-mesh",
+        "dataforge-align",
+        "equinix",
+        "data center",
+        "infrastructure",
+        "serving",
+        "roofline",
+        "security",
+        "evals",
+        "telecom"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-equinix",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/equinix-brief.md",
+          "external": true
+        },
+        {
+          "label": "Pipeline Tracker",
+          "url": "career-kit/tracker.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "f1000-honeywell",
+      "category": "f1000",
+      "badge": "F1000 #74",
+      "title": "Honeywell International",
+      "subtitle": "Industrials · Electronics, Electrical Equip. · 11 live AI roles (salary bands undisclosed in public ATS)",
+      "summary": "Focus: Industrial Agentic AI Platform, Embedded ML & Ops. Lead Proof Repos: ai-platform-mesh, physai-safety-sim, inferlens-bench.",
+      "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-honeywell-international",
+      "external": true,
+      "tags": [
+        "11 Roles",
+        "JF05",
+        "JF04",
+        "JF03"
+      ],
+      "keywords": [
+        "honeywell international",
+        "f1000 #74",
+        "industrials · electronics, electrical equip.",
+        "JF05",
+        "JF04",
+        "JF03",
+        "ai-platform-mesh",
+        "physai-safety-sim",
+        "inferlens-bench",
+        "honeywell",
+        "industrials",
+        "edge",
+        "robotics",
+        "physical ai",
+        "cbf",
+        "agents",
+        "platform"
+      ],
+      "links": [
+        {
+          "label": "Target Brief & Outreach",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html#outreach-honeywell-international",
+          "external": true
+        },
+        {
+          "label": "1,000-Company Lookup",
+          "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "external": true
+        },
+        {
+          "label": "Markdown Brief",
+          "url": "https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/reports/target-briefs/honeywell-brief.md",
           "external": true
         },
         {

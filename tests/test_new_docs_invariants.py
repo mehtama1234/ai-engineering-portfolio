@@ -52,11 +52,13 @@ EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+    "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+    "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
     "https://mehtama1234.github.io/triton-kernel-lab/",
     "https://mehtama1234.github.io/silicon-roofline-rtl/",
     "https://mehtama1234.github.io/physai-safety-sim/",
@@ -151,10 +153,10 @@ def test_ecosystem_search_portal_and_index_invariants() -> None:
 
     assert payload["total_entries"] >= 60
     counts = payload["category_counts"]
-    assert counts["hubs"] >= 31
+    assert counts["hubs"] >= 33
     assert counts["repos"] == 9
     assert counts["tracks"] == 17
-    assert counts["f1000"] == 12
+    assert counts["f1000"] == 20
     assert counts["interviews"] == 12
     assert len(payload["entries"]) == payload["total_entries"]
 

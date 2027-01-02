@@ -55,7 +55,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 33,
+  "sitemap_destinations_count": 35,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -163,7 +163,7 @@
           "href": "search.html",
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
           "kind": "Search",
-          "detail": "Zero-CDN instant search & quick-jump portal across live hubs, 9 proof repos, 17 tracks, 12 F1000 accounts, and 12 interview packs."
+          "detail": "Zero-CDN instant search & quick-jump portal across live hubs, 9 proof repos, 17 tracks, 20 F1000 accounts, and 12 interview packs."
         }
       ]
     },
@@ -188,7 +188,7 @@
           "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
           "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
           "kind": "Briefs",
-          "detail": "Flagship enterprise target briefs mapping open AI roles, stack signals, and outreach angles."
+          "detail": "20 flagship enterprise target briefs (422 live roles) mapping open AI roles, stack signals, and outreach angles."
         },
         {
           "title": "F1000 21-Sector Matrix",
@@ -217,6 +217,13 @@
           "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
           "kind": "Open Data",
           "detail": "Downloadable JSON/CSV datasets, field schemas, and SHA-256 checksums for the Fortune 1000 AI census."
+        },
+        {
+          "title": "F1000 Live Role Explorer",
+          "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
+          "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
+          "kind": "Role Explorer",
+          "detail": "Filterable explorer across all 1,203 live Fortune 1000 AI requisitions by company, sector, track, and salary range."
         }
       ]
     },
@@ -291,6 +298,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
           "kind": "Negotiation",
           "detail": "Empirical compensation negotiation workbench anchored to disclosed AI salary bands across all tracks."
+        },
+        {
+          "title": "All-Market Employers Directory",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
+          "kind": "Directory",
+          "detail": "Searchable directory of active All-Market AI employers ranked by role volume, track breadth, and salary coverage."
         }
       ]
     },
@@ -531,16 +545,16 @@
     },
     {
       "path": "docs/career-kit/tracker.html",
-      "bytes": 50566,
-      "sha256": "5074f9ff33afd9083b882e2cf46708c7d1828994b32a6eb87580ec13e5095fcc",
+      "bytes": 57848,
+      "sha256": "bd7474daadc078340a589ca5233ab135e369b53bb4e716ee05477aa84222adbf",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 58529,
-      "sha256": "406be46c10b42309562300f3695399531674645362e2eb9304a36a5e6e69c487",
+      "bytes": 59239,
+      "sha256": "d82c121e58cedeb08e9a2d89f01651364f05af9260c57e6efd09b5f6bd0f7abf",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -691,8 +705,8 @@
     },
     {
       "path": "docs/search.html",
-      "bytes": 109984,
-      "sha256": "c122a3106d9b707314991f1993e817ad3cafaf91f8677e7321090f796269fa9f",
+      "bytes": 124136,
+      "sha256": "0316e2501248a0906b5fc0754e62e0500765475b3f2d4283b8cbecb926bb308f",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

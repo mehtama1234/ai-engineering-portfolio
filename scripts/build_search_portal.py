@@ -9,7 +9,7 @@ Indexes 80+ structured entries across 5 categories:
   1. Live Hubs & Tools (Portfolio, Fortune 1000, All-Market, Startup Atlas, 3 Proof Demos)
   2. Proof Repos (all 9 standalone public engineering proof repos with CI receipts)
   3. Career Tracks (all 17 tracks JF01-JF12, NE01-NE05 with Apply, Resume, and Pack links)
-  4. Flagship F1000 Accounts (all 12 target enterprises with Brief & Lookup links)
+  4. Flagship F1000 Accounts (all 20 target enterprises with Brief & Lookup links)
   5. Interview Packs (all 12 JF01-JF12 packs linking to All-Market Interview Simulator)
 """
 
@@ -132,7 +132,7 @@ def build_hub_entries() -> list[dict[str, Any]]:
             "Search Portal",
             "Unified Ecosystem Search & Quick-Jump Portal",
             "docs/search.html · Instant Client-Side Search",
-            "Zero-CDN weighted search across all live hubs, 9 proof repos, 17 career tracks, 12 flagship F1000 accounts, and 12 technical interview packs.",
+            "Zero-CDN weighted search across all live hubs, 9 proof repos, 17 career tracks, 20 flagship F1000 accounts, and 12 technical interview packs.",
             "search.html",
             False,
             ["Search", "Quick-Jump", "Zero-CDN"],
@@ -297,7 +297,7 @@ def build_hub_entries() -> list[dict[str, Any]]:
             "Tracker",
             "Application & Outreach Pipeline Tracker",
             "docs/career-kit/tracker.html · Local-First Pipeline",
-            "Local-first application pipeline tracker pre-seeded with all 12 flagship Fortune 1000 target enterprises (320 live roles), JSON/CSV export, and stage tracking.",
+            "Local-first application pipeline tracker pre-seeded with all 20 flagship Fortune 1000 target enterprises (422 live roles), JSON/CSV export, and stage tracking.",
             "career-kit/tracker.html",
             False,
             ["Tracker", "F1000", "Pipeline"],
@@ -325,7 +325,7 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["30/60/90 Plan", "System Design", "Print PDF"],
             ["30/60/90", "case study", "system design", "memo", "take-home", "execution plan", "failure mode", "pdf", "markdown"],
         ),
-        # Fortune 1000 AI Jobs Hub (6 live URLs)
+        # Fortune 1000 AI Jobs Hub (7 live URLs)
         (
             "hub-f1000-dashboard",
             "F1000 Hub",
@@ -341,12 +341,12 @@ def build_hub_entries() -> list[dict[str, Any]]:
             "hub-f1000-briefs",
             "F1000 Briefs",
             "Fortune 1000 Flagship Target Briefs",
-            f"{F1000_LIVE_BASE}/target-briefs.html · 12 Flagship Accounts",
-            "Deep target briefs for 12 flagship Fortune 1000 enterprises mapping open AI roles, technical stack signals, proof repos, and tailored outreach angles.",
+            f"{F1000_LIVE_BASE}/target-briefs.html · 20 Flagship Accounts",
+            "Deep target briefs for all 20 flagship Fortune 1000 enterprises (422 live roles) mapping open AI roles, technical stack signals, proof repos, and tailored outreach angles.",
             f"{F1000_LIVE_BASE}/target-briefs.html",
             True,
             ["Fortune 1000", "Target Briefs", "Outreach"],
-            ["target briefs", "f1000", "nvidia", "booz allen", "mckesson", "capital one", "outreach"],
+            ["target briefs", "f1000", "nvidia", "booz allen", "mckesson", "capital one", "visa", "general mills", "outreach"],
         ),
         (
             "hub-f1000-sectors",
@@ -392,7 +392,18 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["Open Data", "Fortune 1000", "JSON / CSV"],
             ["open data", "dataset", "download", "csv", "json", "api", "f1000", "schema", "checksum"],
         ),
-        # All-Market AI Jobs Hub (8 live URLs)
+        (
+            "hub-f1000-roles",
+            "F1000 Roles",
+            "Fortune 1000 Live AI Role Explorer",
+            f"{F1000_LIVE_BASE}/roles.html · 1,203 Live Enterprise Postings",
+            "Filterable explorer across all 1,203 live Fortune 1000 AI requisitions by company, sector, track (JF01-JF12), seniority, and disclosed salary range.",
+            f"{F1000_LIVE_BASE}/roles.html",
+            True,
+            ["Fortune 1000", "Role Explorer", "1,203 Roles"],
+            ["roles", "f1000 roles", "job explorer", "requisitions", "fortune 1000", "salary", "filter"],
+        ),
+        # All-Market AI Jobs Hub (10 live URLs)
         (
             "hub-allmarket-atlas",
             "All-Market Hub",
@@ -491,6 +502,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             True,
             ["Negotiation", "Offer", "Compensation"],
             ["negotiation", "offer", "salary", "equity", "counter-offer", "comp", "total comp", "bands"],
+        ),
+        (
+            "hub-allmarket-employers",
+            "Employers",
+            "All-Market AI Employers Directory",
+            f"{ALL_MARKET_LIVE_BASE}/employers.html · Hiring Employer Profiles & Salary Coverage",
+            "Searchable directory of active All-Market AI hiring employers ranked by live role volume, track breadth, remote/hybrid mix, and disclosed salary coverage.",
+            f"{ALL_MARKET_LIVE_BASE}/employers.html",
+            True,
+            ["All-Market", "Employers", "Directory"],
+            ["employers", "companies", "all market", "directory", "hiring", "salary", "remote"],
         ),
         # Startup ATS Atlas (1 live URL)
         (
@@ -849,7 +871,7 @@ def build_track_entries() -> list[dict[str, Any]]:
 
 
 def build_f1000_entries() -> list[dict[str, Any]]:
-    """All 12 flagship Fortune 1000 target accounts linking to target-briefs.html & company-lookup.html."""
+    """All 20 flagship Fortune 1000 target accounts linking to target-briefs.html & company-lookup.html."""
     accounts: list[dict[str, Any]] = [
         {
             "id": "f1000-booz-allen",
@@ -978,6 +1000,20 @@ def build_f1000_entries() -> list[dict[str, Any]]:
             "keywords": ["capital one", "banking", "finance", "genai platform", "agents", "salary", "rag"],
         },
         {
+            "id": "f1000-general-mills",
+            "company": "General Mills",
+            "rank": 171,
+            "sector": "Food, Beverages & Tobacco · Food Consumer Products",
+            "roles": 16,
+            "salary_bands": 3,
+            "tracks": ["JF03", "JF04", "JF05", "JF01"],
+            "focus": "Agentic Commerce, Supply-Chain ML & Model Inference",
+            "repos": ["ai-platform-mesh", "inferlens-bench", "vericite-rag"],
+            "brief": "general-mills-brief.md",
+            "anchor": "outreach-general-mills",
+            "keywords": ["general mills", "cpg", "supply chain", "agentic commerce", "mlops", "inference", "salary", "rag"],
+        },
+        {
             "id": "f1000-varian",
             "company": "Varian Medical Systems",
             "rank": 745,
@@ -1006,6 +1042,62 @@ def build_f1000_entries() -> list[dict[str, Any]]:
             "keywords": ["intel", "semiconductors", "compilers", "cuda", "triton", "silicon", "rtl", "robotics", "jf08"],
         },
         {
+            "id": "f1000-hartford",
+            "company": "Hartford Financial Services Group",
+            "rank": 160,
+            "sector": "Financials · Insurance: Property and Casualty (Stock)",
+            "roles": 13,
+            "salary_bands": 6,
+            "tracks": ["JF09", "JF03", "JF04", "JF05", "JF02"],
+            "focus": "Model Risk Governance, Agentic Insurance & Applied AI",
+            "repos": ["trustplane-firewall", "vericite-rag", "ai-platform-mesh"],
+            "brief": "hartford-brief.md",
+            "anchor": "outreach-hartford-financial-services-group",
+            "keywords": ["hartford", "insurance", "underwriting", "model risk", "sr 11-7", "governance", "salary", "agents"],
+        },
+        {
+            "id": "f1000-chubb",
+            "company": "Chubb",
+            "rank": 215,
+            "sector": "Financials · Insurance: Property and Casualty (Stock)",
+            "roles": 13,
+            "salary_bands": 0,
+            "tracks": ["JF03", "JF04", "JF12"],
+            "focus": "Underwriting & Claims AI, Agentic Systems & AI Product",
+            "repos": ["vericite-rag", "trustplane-firewall", "ai-platform-mesh"],
+            "brief": "chubb-brief.md",
+            "anchor": "outreach-chubb",
+            "keywords": ["chubb", "insurance", "underwriting", "claims", "abstention", "rag", "agents", "product"],
+        },
+        {
+            "id": "f1000-visa",
+            "company": "Visa",
+            "rank": 238,
+            "sector": "Business Services · Financial Data Services",
+            "roles": 13,
+            "salary_bands": 0,
+            "tracks": ["JF11", "JF03", "JF01"],
+            "focus": "Forward-Deployed AI, Fraud ML & Research",
+            "repos": ["ai-platform-mesh", "trustplane-firewall", "inferlens-bench"],
+            "brief": "visa-brief.md",
+            "anchor": "outreach-visa",
+            "keywords": ["visa", "payments", "fraud", "forward deployed", "fde", "fintech", "research", "inference"],
+        },
+        {
+            "id": "f1000-coca-cola",
+            "company": "Coca-Cola",
+            "rank": 63,
+            "sector": "Food, Beverages & Tobacco · Beverages",
+            "roles": 12,
+            "salary_bands": 0,
+            "tracks": ["JF03"],
+            "focus": "Supply-Chain Data Science, AI Solutions & Applied ML",
+            "repos": ["ai-platform-mesh", "vericite-rag"],
+            "brief": "coca-cola-brief.md",
+            "anchor": "outreach-coca-cola",
+            "keywords": ["coca-cola", "beverages", "cpg", "supply chain", "applied ml", "data science", "finops", "rag"],
+        },
+        {
             "id": "f1000-merck",
             "company": "Merck",
             "rank": 71,
@@ -1018,6 +1110,48 @@ def build_f1000_entries() -> list[dict[str, Any]]:
             "brief": "merck-brief.md",
             "anchor": "outreach-merck",
             "keywords": ["merck", "pharma", "clinical", "hipaa", "21 cfr part 11", "biomedical", "forward deployed", "rag"],
+        },
+        {
+            "id": "f1000-pall",
+            "company": "Pall",
+            "rank": 796,
+            "sector": "Industrials · Industrial Machinery",
+            "roles": 12,
+            "salary_bands": 8,
+            "tracks": ["JF05", "JF10", "JF09", "JF11", "JF03", "JF01"],
+            "focus": "AI Platform, Computational Bio/Protein Design & AI Security",
+            "repos": ["clinical-audit-workbench", "ai-platform-mesh", "trustplane-firewall"],
+            "brief": "pall-brief.md",
+            "anchor": "outreach-pall",
+            "keywords": ["pall", "bioinformatics", "protein design", "life sciences", "hipaa", "21 cfr part 11", "security", "salary"],
+        },
+        {
+            "id": "f1000-equinix",
+            "company": "Equinix",
+            "rank": 884,
+            "sector": "Telecommunications · Telecommunications",
+            "roles": 12,
+            "salary_bands": 0,
+            "tracks": ["JF05", "JF09", "JF02", "JF03"],
+            "focus": "AI Infrastructure, Trust & Eval, and AI Security",
+            "repos": ["inferlens-bench", "trustplane-firewall", "ai-platform-mesh", "dataforge-align"],
+            "brief": "equinix-brief.md",
+            "anchor": "outreach-equinix",
+            "keywords": ["equinix", "data center", "infrastructure", "serving", "roofline", "security", "evals", "telecom"],
+        },
+        {
+            "id": "f1000-honeywell",
+            "company": "Honeywell International",
+            "rank": 74,
+            "sector": "Industrials · Electronics, Electrical Equip.",
+            "roles": 11,
+            "salary_bands": 0,
+            "tracks": ["JF05", "JF04", "JF03"],
+            "focus": "Industrial Agentic AI Platform, Embedded ML & Ops",
+            "repos": ["ai-platform-mesh", "physai-safety-sim", "inferlens-bench"],
+            "brief": "honeywell-brief.md",
+            "anchor": "outreach-honeywell-international",
+            "keywords": ["honeywell", "industrials", "edge", "robotics", "physical ai", "cbf", "agents", "platform"],
         },
     ]
 
@@ -1715,7 +1849,7 @@ def render_search_html(payload: dict[str, Any]) -> str:
       <div>
         <h1>Ecosystem Search &amp; Quick-Jump</h1>
         <p class="masthead-sub">
-          Instant zero-CDN client-side search across {total} structured destinations: all live GitHub Pages hubs and open-data feeds, all 9 proof repositories, all 17 career tracks (JF01–JF12, NE01–NE05), all 12 flagship Fortune 1000 target accounts, and all 12 technical interview packs.
+          Instant zero-CDN client-side search across {total} structured destinations: all live GitHub Pages hubs and open-data feeds, all 9 proof repositories, all 17 career tracks (JF01–JF12, NE01–NE05), all 20 flagship Fortune 1000 target accounts, and all 12 technical interview packs.
         </p>
       </div>
       <div class="mono">Index: <code>ecosystem_search_index.json</code></div>
@@ -1751,7 +1885,7 @@ def render_search_html(payload: dict[str, Any]) -> str:
       <div class="kpi-card">
         <div class="kpi-label">Flagship F1000</div>
         <div class="kpi-value">{counts["f1000"]}</div>
-        <div class="kpi-note">320 live roles mapped to briefs &amp; lookup</div>
+        <div class="kpi-note">422 live roles mapped to briefs &amp; lookup</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Interview Packs</div>
@@ -1798,7 +1932,7 @@ def render_search_html(payload: dict[str, Any]) -> str:
       <h2>What This Does Not Show</h2>
       <ul>
         <li><strong>Static local index, not live API crawling:</strong> Results come from the deterministic snapshot in <code>docs/ecosystem_search_index.json</code> compiled at build time; this page makes zero runtime network calls, zero external CDN requests, and zero live GitHub or ATS API queries.</li>
-        <li><strong>No private requisitions or unverified claims:</strong> Flagship Fortune 1000 role counts (320 roles across 12 accounts) and market census totals (23,893 postings) reflect publicly observable snapshot data, excluding confidential executive searches, internal-only transfers, or real-time closures.</li>
+        <li><strong>No private requisitions or unverified claims:</strong> Flagship Fortune 1000 role counts (422 roles across 20 accounts) and market census totals (23,893 postings) reflect publicly observable snapshot data, excluding confidential executive searches, internal-only transfers, or real-time closures.</li>
         <li><strong>Keyword weighted ranking, not LLM vector search:</strong> Matching is deterministic client-side token scoring over titles, track IDs, tags, and verified receipts so every query behaves identically offline and in air-gapped environments.</li>
       </ul>
       <div class="foot-meta">

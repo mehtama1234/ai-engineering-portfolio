@@ -2,14 +2,14 @@
 """Audit the 13-repo AI Engineering Portfolio live GitHub Pages ecosystem.
 
 Default mode (--local-only) runs fast offline CI checks:
-  1. Verifies the canonical live URL registry across all 13 repositories (38 URLs).
+  1. Verifies the canonical live URL registry across all 13 repositories (44 URLs).
   2. Verifies local file existence for every ai-engineering-portfolio docs/ URL.
   3. Audits all local docs/**/*.html files for zero external CDNs, zero banned
      cliches, and strict LF line endings.
   4. Verifies data/canonical/expansion.sqlite SHA-256 equals the canonical digest:
      8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b.
 
-Live mode (--live) additionally performs HTTP 200 health checks against all 38
+Live mode (--live) additionally performs HTTP 200 health checks against all 44
 live GitHub Pages URLs across the 13-repo ecosystem (with GET fallback on HEAD
 errors and a single retry for transient network faults).
 """
@@ -58,7 +58,7 @@ EXTERNAL_CDN_PATTERNS: tuple[str, ...] = (
 )
 
 ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
-    # Repo 01: ai-engineering-portfolio (15 live URLs)
+    # Repo 01: ai-engineering-portfolio (17 live URLs)
     {
         "repo": "ai-engineering-portfolio",
         "group": "portfolio",
@@ -178,7 +178,7 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
         "local_path": "docs/career-kit/case-study-studio.html",
     },
-    # Repo 02: fortune-1000-ai-jobs (6 live URLs)
+    # Repo 02: fortune-1000-ai-jobs (7 live URLs)
     {
         "repo": "fortune-1000-ai-jobs",
         "group": "f1000",
@@ -188,7 +188,7 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
     {
         "repo": "fortune-1000-ai-jobs",
         "group": "f1000",
-        "label": "F1000 12 Flagship Target Briefs",
+        "label": "F1000 20 Flagship Target Briefs",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html",
     },
     {
@@ -215,7 +215,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "label": "F1000 Open Data & Feeds",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
     },
-    # Repo 03: all-market-ai-jobs (9 live URLs)
+    {
+        "repo": "fortune-1000-ai-jobs",
+        "group": "f1000",
+        "label": "F1000 Live Role Explorer",
+        "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
+    },
+    # Repo 03: all-market-ai-jobs (10 live URLs)
     {
         "repo": "all-market-ai-jobs",
         "group": "allmarket",
@@ -269,6 +275,12 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "group": "allmarket",
         "label": "AI Offer & Compensation Negotiation Workbench",
         "url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+    },
+    {
+        "repo": "all-market-ai-jobs",
+        "group": "allmarket",
+        "label": "All-Market Employers Directory",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
     },
     # Repo 04: ai-market-intelligence-atlas (1 live URL)
     {
@@ -500,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
     mode_group.add_argument(
         "--live",
         action="store_true",
-        help="Perform live HTTP 200 checks across all 38 GitHub Pages URLs.",
+        help="Perform live HTTP 200 checks across all 44 GitHub Pages URLs.",
     )
     mode_group.add_argument(
         "--local-only",

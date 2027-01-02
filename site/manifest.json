@@ -357,24 +357,24 @@
       "sha256": "be92341d07c7b3fc98862018eec6be97901e3ecb12cf95152d09fa980e733388"
     },
     "docs/career-kit/tracker.html": {
-      "bytes": 50566,
-      "sha256": "5074f9ff33afd9083b882e2cf46708c7d1828994b32a6eb87580ec13e5095fcc"
+      "bytes": 57848,
+      "sha256": "bd7474daadc078340a589ca5233ab135e369b53bb4e716ee05477aa84222adbf"
     },
     "docs/case-studies/README.md": {
       "bytes": 3408,
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
     "docs/ecosystem-status.html": {
-      "bytes": 58529,
-      "sha256": "406be46c10b42309562300f3695399531674645362e2eb9304a36a5e6e69c487"
+      "bytes": 59239,
+      "sha256": "d82c121e58cedeb08e9a2d89f01651364f05af9260c57e6efd09b5f6bd0f7abf"
     },
     "docs/ecosystem_receipt.json": {
-      "bytes": 29055,
-      "sha256": "d43763ebee66f390a9b08c577f38bafa0de15590d1c8916fe71c1f82661cc3de"
+      "bytes": 29901,
+      "sha256": "c3b3e6ea3a9ac79734ec11ce535ca7fd999f99250dacc4d41762629420f9f006"
     },
     "docs/ecosystem_search_index.json": {
-      "bytes": 115646,
-      "sha256": "27393819b85901e39fe633f8524d2aff31e9d02429f99a8db5b47fce112658f2"
+      "bytes": 132206,
+      "sha256": "0d9f6b710ad5f7aad39b8fe6bbe215fb63f14dc955517295eb8b5179a5e0ee9f"
     },
     "docs/evidence.html": {
       "bytes": 50242,
@@ -677,8 +677,8 @@
       "sha256": "aa8f3243bc3850f2f681473dda85ffa7f0301c771264ec26abb51ce020a413d1"
     },
     "docs/search.html": {
-      "bytes": 111752,
-      "sha256": "a68dfaf6bf0ab8a6671dc427c83e66a369de95b02bc30364ea85faff0abf683b"
+      "bytes": 124136,
+      "sha256": "0316e2501248a0906b5fc0754e62e0500765475b3f2d4283b8cbecb926bb308f"
     },
     "docs/tour.html": {
       "bytes": 41228,

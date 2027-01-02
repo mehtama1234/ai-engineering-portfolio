@@ -315,7 +315,305 @@ def main() -> int:
 - These blueprints organize verified local/CI engineering receipts and public job-market data into role-specific application packets; they do not substitute for legal bar admission (`NE02`), physical hardware/clinical regulatory certification (`JF07`, `JF08`, `JF10`), or active government security clearances (`NE05`).
 """
     (OUT_DIR / "README.md").write_text(readme, encoding="utf-8", newline="\n")
-    print(f"[OK] Generated {len(TRACKS)} track apply packs + README.md in {OUT_DIR}")
+
+    # Also build zero-CDN interactive Signal Desk Apply Command Center at docs/career-kit/apply.html
+    import html as _html
+    import json as _json
+
+    cards_data = []
+    for t in TRACKS:
+        tid = str(t["id"])
+        title = str(t["title"])
+        lead_repos = list(t["lead_repos"])  # type: ignore[arg-type]
+        sec_repos = list(t["secondary_repos"])  # type: ignore[arg-type]
+        receipts = list(t["key_receipts"])  # type: ignore[arg-type]
+        keywords = list(t["keywords"])  # type: ignore[arg-type]
+        lead_first = str(lead_repos[0])
+        outreach = (
+            f"Hi [Name] — I saw [Company] is hiring for [Role] in {title} ({tid}). "
+            f"I built {lead_first} with deterministic CI verification and quantitative receipts, "
+            f"alongside a live empirical audit of 23,893 AI job postings across Startups, 100% of the Fortune 1000, "
+            f"and 873 open-market employers. Happy to share a 2-minute walkthrough of the code or the live 16-slide keynote "
+            f"if relevant to your team: {PORTFOLIO_BASE}/index.html."
+        )
+        interview_url = (
+            f"https://github.com/mehtama1234/all-market-ai-jobs/blob/main/reports/interview-packs/{tid}_senior_interview_pack.md"
+            if tid.startswith("JF")
+            else f"{PORTFOLIO_BASE}/career-kit/index.html"
+        )
+        cards_data.append(
+            {
+                "id": tid,
+                "group": "technical" if tid.startswith("JF") else "executive",
+                "title": title,
+                "headline": str(t["resume_headline"]),
+                "lead_repos": lead_repos,
+                "secondary_repos": sec_repos,
+                "receipts": receipts,
+                "keywords": keywords,
+                "outreach": outreach,
+                "boundary": str(t["boundary"]),
+                "pack_href": f"apply-packs/{tid.lower()}_apply_pack.md",
+                "interview_url": interview_url,
+            }
+        )
+
+    apply_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17-Track Ready-to-Apply Command Center · 9 Proof Repos</title>
+<style>
+  :root {{
+    --paper: #f3ede2;
+    --paper-card: #faf6ee;
+    --ink: #1f1b18;
+    --ink-muted: #5a5149;
+    --rule: #d6cbb9;
+    --rust: #9a4a22;
+    --rust-dark: #783717;
+    --rust-tint: #f4e6dc;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 Georgia, "Times New Roman", serif;
+  }}
+  .wrap {{ max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }}
+  header {{ border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }}
+  .eyebrow {{
+    font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 6px;
+  }}
+  h1 {{ margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; font-weight: 700; }}
+  .lead {{ margin: 0 0 14px; color: var(--ink-muted); max-width: 820px; }}
+  .nav-links {{ display: flex; flex-wrap: wrap; gap: 10px; font: 600 13px/1.2 system-ui, sans-serif; }}
+  .nav-links a {{
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    padding: 6px 11px;
+  }}
+  .nav-links a:hover {{ border-color: var(--rust); color: var(--rust); }}
+  .controls {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 18px 0 22px;
+    padding: 12px 14px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+  }}
+  .btn {{
+    font: 600 13px/1 system-ui, sans-serif;
+    padding: 8px 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }}
+  .btn.active, .btn:hover {{
+    background: var(--rust);
+    border-color: var(--rust);
+    color: #fff;
+  }}
+  .search {{
+    flex: 1 1 240px;
+    padding: 8px 11px;
+    font: 14px/1.2 system-ui, sans-serif;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink);
+  }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 18px; }}
+  @media (max-width: 560px) {{ .grid {{ grid-template-columns: 1fr; }} }}
+  .card {{
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--rust);
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }}
+  .card-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }}
+  .track-id {{
+    font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--rust-tint);
+    color: var(--rust-dark);
+    padding: 4px 8px;
+    border: 1px solid var(--rust);
+  }}
+  .card h2 {{ margin: 0; font-size: 19px; line-height: 1.25; }}
+  .headline {{ font: 600 13.5px/1.4 system-ui, sans-serif; color: var(--ink); margin: 0; }}
+  .pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+  .pill {{
+    font: 600 11.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 3px 7px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+  }}
+  .pill.repo {{ border-color: var(--rust); color: var(--rust-dark); background: var(--rust-tint); }}
+  .receipts {{ margin: 0; padding-left: 18px; font-size: 14px; }}
+  .receipts li {{ margin-bottom: 5px; }}
+  .outreach {{
+    font: 13px/1.45 system-ui, sans-serif;
+    background: var(--paper);
+    border-left: 3px solid var(--rust);
+    padding: 9px 11px;
+    margin: 0;
+  }}
+  .actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }}
+  .actions a, .actions button {{
+    font: 600 12px/1 system-ui, sans-serif;
+    padding: 7px 10px;
+    border: 1px solid var(--ink);
+    background: var(--paper-card);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+  }}
+  .actions button.primary {{ background: var(--rust); border-color: var(--rust); color: #fff; }}
+  .boundary {{
+    font: 12px/1.4 system-ui, sans-serif;
+    color: var(--ink-muted);
+    border-top: 1px dashed var(--rule);
+    padding-top: 8px;
+    margin: 0;
+  }}
+  footer {{
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font: 13px/1.5 system-ui, sans-serif;
+    color: var(--ink-muted);
+  }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Signal Desk · 9 CI-Verified Proof Repos · 23,893 Live AI Postings</div>
+    <h1>17-Track Ready-to-Apply Command Center</h1>
+    <p class="lead">Select any technical (<code>JF01</code>–<code>JF12</code>) or executive/non-engineering (<code>NE01</code>–<code>NE05</code>) track to copy tailored resume receipts, ATS keywords, and a 3-sentence hiring-manager outreach message anchored to your 9 public proof repositories.</p>
+    <div class="nav-links">
+      <a href="../index.html">Unified Hub</a>
+      <a href="index.html">17-Track Career Command Center</a>
+      <a href="../keynotes/00_state_of_production_ai_2026_keynote.html">16-Slide Master Keynote</a>
+      <a href="../keynotes/taxonomy.html">90-Topic Taxonomy</a>
+      <a href="https://mehtama1234.github.io/fortune-1000-ai-jobs/">F1000 Census (1,203)</a>
+      <a href="https://mehtama1234.github.io/all-market-ai-jobs/">All-Market Atlas (1,362)</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="btn active" data-filter="all">All 17 Tracks</button>
+    <button class="btn" data-filter="technical">Technical (JF01–JF12)</button>
+    <button class="btn" data-filter="executive">Executive / Non-Eng (NE01–NE05)</button>
+    <input id="searchBox" class="search" type="search" placeholder="Filter by track, repo (e.g. triton-kernel-lab), or keyword...">
+  </div>
+
+  <main id="grid" class="grid"></main>
+
+  <footer>
+    <strong>What This Does Not Show:</strong> These blueprints package verified local/CI engineering receipts and public job-market data into role-specific application packets. They do not substitute for legal bar admission (<code>NE02</code>), physical silicon/robotics/clinical regulatory certification (<code>JF07</code>, <code>JF08</code>, <code>JF10</code>), or active government security clearances (<code>NE05</code>).
+  </footer>
+</div>
+<script>
+const TRACKS = {_json.dumps(cards_data, ensure_ascii=False)};
+const GH = "{_html.escape(GITHUB_OWNER)}";
+let activeFilter = "all";
+
+function esc(s) {{
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}}
+
+function copyText(text, btn) {{
+  if (navigator.clipboard && navigator.clipboard.writeText) {{
+    navigator.clipboard.writeText(text).then(() => {{
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => {{ btn.textContent = prev; }}, 1400);
+    }});
+  }}
+}}
+
+function render() {{
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  const grid = document.getElementById("grid");
+  const filtered = TRACKS.filter(t => {{
+    if (activeFilter !== "all" && t.group !== activeFilter) return false;
+    if (!q) return true;
+    const hay = [t.id, t.title, t.headline, ...t.lead_repos, ...t.secondary_repos, ...t.keywords].join(" ").toLowerCase();
+    return hay.includes(q);
+  }});
+  grid.innerHTML = filtered.map((t, idx) => {{
+    const repoPills = t.lead_repos.map(r => `<a class="pill repo" href="${{GH}}/${{esc(r)}}" target="_blank" rel="noopener">${{esc(r)}}</a>`).join("") +
+      t.secondary_repos.map(r => `<a class="pill" href="${{GH}}/${{esc(r)}}" target="_blank" rel="noopener">${{esc(r)}}</a>`).join("");
+    const kwPills = t.keywords.map(k => `<span class="pill">${{esc(k)}}</span>`).join("");
+    const recList = t.receipts.map(r => `<li>${{esc(r)}}</li>`).join("");
+    return `<article class="card">
+      <div class="card-head">
+        <h2>${{esc(t.title)}}</h2>
+        <span class="track-id">${{esc(t.id)}}</span>
+      </div>
+      <p class="headline">${{esc(t.headline)}}</p>
+      <div class="pills">${{repoPills}}</div>
+      <ul class="receipts">${{recList}}</ul>
+      <div class="pills">${{kwPills}}</div>
+      <blockquote class="outreach">${{esc(t.outreach)}}</blockquote>
+      <div class="actions">
+        <button class="primary" data-copy-outreach="${{idx}}">Copy Outreach</button>
+        <button data-copy-resume="${{idx}}">Copy Resume Bullets</button>
+        <a href="${{esc(t.pack_href)}}">Markdown Pack</a>
+        <a href="${{esc(t.interview_url)}}" target="_blank" rel="noopener">5-Round Drill</a>
+      </div>
+      <p class="boundary"><strong>What This Does Not Show:</strong> ${{esc(t.boundary)}}</p>
+    </article>`;
+  }}).join("");
+
+  grid.querySelectorAll("[data-copy-outreach]").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      const t = filtered[Number(btn.dataset.copyOutreach)];
+      copyText(t.outreach, btn);
+    }});
+  }});
+  grid.querySelectorAll("[data-copy-resume]").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      const t = filtered[Number(btn.dataset.copyResume)];
+      const bullets = t.headline + "\\n" + t.receipts.map(r => "- " + r).join("\\n");
+      copyText(bullets, btn);
+    }});
+  }});
+}}
+
+document.querySelectorAll("[data-filter]").forEach(btn => {{
+  btn.addEventListener("click", () => {{
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  }});
+}});
+document.getElementById("searchBox").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
+"""
+    apply_html_path = REPO_ROOT / "docs" / "career-kit" / "apply.html"
+    apply_html_path.write_text(apply_html, encoding="utf-8", newline="\n")
+    print(f"[OK] Generated {len(TRACKS)} track apply packs + README.md + {apply_html_path}")
     return 0
 
 

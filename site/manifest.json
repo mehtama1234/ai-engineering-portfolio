@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 593,
+  "file_count": 594,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -267,6 +267,10 @@
     "docs/career-kit/apply-packs/ne05_apply_pack.md": {
       "bytes": 2438,
       "sha256": "091985edf4347d6e0159ee6702e72fff7fad1e16844b5edc6cc3abc5faa4e996"
+    },
+    "docs/career-kit/apply.html": {
+      "bytes": 38703,
+      "sha256": "fc506c455b25fab7349c5f1db5dbbaf230e6296e3e449687de21623c838fc049"
     },
     "docs/career-kit/index.html": {
       "bytes": 636776,

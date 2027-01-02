@@ -321,6 +321,7 @@
     {
       "num": "01",
       "slug": "ai-platform-mesh",
+      "live_demo_url": "https://mehtama1234.github.io/ai-platform-mesh/",
       "title": "AI Platform Mesh",
       "domain": "Multi-Tenant Control Plane & Agentic Runtime",
       "repo_url": "https://github.com/mehtama1234/ai-platform-mesh",
@@ -336,6 +337,7 @@
     {
       "num": "02",
       "slug": "trustplane-firewall",
+      "live_demo_url": "https://mehtama1234.github.io/trustplane-firewall/",
       "title": "TrustPlane Firewall",
       "domain": "Runtime Prompt-Injection & Policy Shield",
       "repo_url": "https://github.com/mehtama1234/trustplane-firewall",
@@ -350,6 +352,7 @@
     {
       "num": "03",
       "slug": "inferlens-bench",
+      "live_demo_url": "https://mehtama1234.github.io/inferlens-bench/",
       "title": "InferLens Bench",
       "domain": "Inference Roofline, KV-Cache & Failover Economics",
       "repo_url": "https://github.com/mehtama1234/inferlens-bench",
@@ -364,6 +367,7 @@
     {
       "num": "04",
       "slug": "vericite-rag",
+      "live_demo_url": "https://mehtama1234.github.io/vericite-rag/",
       "title": "VeriCite RAG",
       "domain": "Citation-Verified Retrieval & Abstention",
       "repo_url": "https://github.com/mehtama1234/vericite-rag",
@@ -378,6 +382,7 @@
     {
       "num": "05",
       "slug": "clinical-audit-workbench",
+      "live_demo_url": "https://mehtama1234.github.io/clinical-audit-workbench/",
       "title": "Clinical Audit Workbench",
       "domain": "HIPAA Safe Harbor & 21 CFR Part 11",
       "repo_url": "https://github.com/mehtama1234/clinical-audit-workbench",
@@ -391,6 +396,7 @@
     {
       "num": "06",
       "slug": "dataforge-align",
+      "live_demo_url": "https://mehtama1234.github.io/dataforge-align/",
       "title": "DataForge Align",
       "domain": "Preference Data Curation & Controlled DPO Sweep",
       "repo_url": "https://github.com/mehtama1234/dataforge-align",
@@ -489,8 +495,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 55881,
-      "sha256": "4e66f05f38fc37e938951dcb246760834543d225a7c49e3963d4b6caf307607e",
+      "bytes": 56294,
+      "sha256": "bebdb966c6c847356164b3cf64b11a0c021dc34543c01e3d504f4eec376a2c1b",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -633,16 +639,16 @@
     },
     {
       "path": "docs/proofs.html",
-      "bytes": 35993,
-      "sha256": "144bb4691108b6cba424662a234d03f062b83512239097f60fddbcb647b84213",
+      "bytes": 36376,
+      "sha256": "4eefab24b218e8ebef580b9989e748c5051e5c3acd0086fe5049099419fc55d1",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
     },
     {
       "path": "docs/search.html",
-      "bytes": 107681,
-      "sha256": "f04d9f2324b8dedd13a798e4c791e656bd1a537624b5eeff473788cf642ce756",
+      "bytes": 108286,
+      "sha256": "ca0a157eab69029b90bb9af249b13a780c0749f2d3f3179753050e4e86fef370",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

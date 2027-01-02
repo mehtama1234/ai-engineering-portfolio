@@ -40,6 +40,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "01",
         "slug": "ai-platform-mesh",
+        "demo_url": "https://mehtama1234.github.io/ai-platform-mesh/",
         "title": "AI Platform Mesh",
         "domain": "Multi-Tenant Control Plane & Agentic Runtime",
         "tracks": ["JF04", "JF05", "JF11", "NE01", "NE05"],
@@ -70,6 +71,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "02",
         "slug": "trustplane-firewall",
+        "demo_url": "https://mehtama1234.github.io/trustplane-firewall/",
         "title": "TrustPlane Firewall",
         "domain": "Runtime Prompt-Injection & Policy Shield",
         "tracks": ["JF09", "JF02", "NE02", "NE05"],
@@ -97,6 +99,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "03",
         "slug": "inferlens-bench",
+        "demo_url": "https://mehtama1234.github.io/inferlens-bench/",
         "title": "InferLens Bench",
         "domain": "Inference Roofline, KV-Cache & Failover Economics",
         "tracks": ["JF05", "JF06", "JF07", "NE03"],
@@ -123,6 +126,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "04",
         "slug": "vericite-rag",
+        "demo_url": "https://mehtama1234.github.io/vericite-rag/",
         "title": "VeriCite RAG",
         "domain": "Citation-Verified Retrieval & Abstention",
         "tracks": ["JF03", "JF10", "JF11", "NE02"],
@@ -149,6 +153,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "05",
         "slug": "clinical-audit-workbench",
+        "demo_url": "https://mehtama1234.github.io/clinical-audit-workbench/",
         "title": "Clinical Audit Workbench",
         "domain": "HIPAA Safe Harbor & 21 CFR Part 11",
         "tracks": ["JF10", "JF09", "NE02"],
@@ -175,6 +180,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "06",
         "slug": "dataforge-align",
+        "demo_url": "https://mehtama1234.github.io/dataforge-align/",
         "title": "DataForge Align",
         "domain": "Preference Data Curation & Controlled DPO Sweep",
         "tracks": ["JF01", "JF02", "JF03"],

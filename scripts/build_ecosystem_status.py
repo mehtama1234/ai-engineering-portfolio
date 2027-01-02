@@ -364,6 +364,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "01",
         "slug": "ai-platform-mesh",
+        "live_demo_url": "https://mehtama1234.github.io/ai-platform-mesh/",
         "title": "AI Platform Mesh",
         "domain": "Multi-Tenant Control Plane & Agentic Runtime",
         "repo_url": "https://github.com/mehtama1234/ai-platform-mesh",
@@ -373,6 +374,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "02",
         "slug": "trustplane-firewall",
+        "live_demo_url": "https://mehtama1234.github.io/trustplane-firewall/",
         "title": "TrustPlane Firewall",
         "domain": "Runtime Prompt-Injection & Policy Shield",
         "repo_url": "https://github.com/mehtama1234/trustplane-firewall",
@@ -382,6 +384,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "03",
         "slug": "inferlens-bench",
+        "live_demo_url": "https://mehtama1234.github.io/inferlens-bench/",
         "title": "InferLens Bench",
         "domain": "Inference Roofline, KV-Cache & Failover Economics",
         "repo_url": "https://github.com/mehtama1234/inferlens-bench",
@@ -391,6 +394,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "04",
         "slug": "vericite-rag",
+        "live_demo_url": "https://mehtama1234.github.io/vericite-rag/",
         "title": "VeriCite RAG",
         "domain": "Citation-Verified Retrieval & Abstention",
         "repo_url": "https://github.com/mehtama1234/vericite-rag",
@@ -400,6 +404,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "05",
         "slug": "clinical-audit-workbench",
+        "live_demo_url": "https://mehtama1234.github.io/clinical-audit-workbench/",
         "title": "Clinical Audit Workbench",
         "domain": "HIPAA Safe Harbor & 21 CFR Part 11",
         "repo_url": "https://github.com/mehtama1234/clinical-audit-workbench",
@@ -409,6 +414,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
     {
         "num": "06",
         "slug": "dataforge-align",
+        "live_demo_url": "https://mehtama1234.github.io/dataforge-align/",
         "title": "DataForge Align",
         "domain": "Preference Data Curation & Controlled DPO Sweep",
         "repo_url": "https://github.com/mehtama1234/dataforge-align",

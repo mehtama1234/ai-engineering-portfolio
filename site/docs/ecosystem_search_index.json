@@ -1225,6 +1225,11 @@
       ],
       "links": [
         {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/ai-platform-mesh/",
+          "external": true
+        },
+        {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/ai-platform-mesh",
           "external": true
@@ -1269,6 +1274,11 @@
         "safety"
       ],
       "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/trustplane-firewall/",
+          "external": true
+        },
         {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/trustplane-firewall",
@@ -1317,6 +1327,11 @@
       ],
       "links": [
         {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/inferlens-bench/",
+          "external": true
+        },
+        {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/inferlens-bench",
           "external": true
@@ -1360,6 +1375,11 @@
         "provenance"
       ],
       "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/vericite-rag/",
+          "external": true
+        },
         {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/vericite-rag",
@@ -1406,6 +1426,11 @@
       ],
       "links": [
         {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/clinical-audit-workbench/",
+          "external": true
+        },
+        {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/clinical-audit-workbench",
           "external": true
@@ -1448,6 +1473,11 @@
         "pytorch"
       ],
       "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://mehtama1234.github.io/dataforge-align/",
+          "external": true
+        },
         {
           "label": "GitHub Repo",
           "url": "https://github.com/mehtama1234/dataforge-align",

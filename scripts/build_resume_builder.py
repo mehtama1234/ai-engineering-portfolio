@@ -16,6 +16,7 @@ if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_all_track_apply_packs import GITHUB_OWNER, PORTFOLIO_BASE, TRACKS  # noqa: E402
+from export_print_pdfs import TRACK_PDF_FILENAMES  # noqa: E402
 
 OUT_PATH = REPO_ROOT / "docs" / "career-kit" / "resume-builder.html"
 
@@ -60,6 +61,7 @@ def build_track_payload() -> list[dict[str, object]]:
                 "default_summary": default_summary,
                 "default_experience": default_experience,
                 "pack_href": f"apply-packs/{tid.lower()}_apply_pack.md",
+                "pdf_href": f"pdfs/{TRACK_PDF_FILENAMES[tid]}",
             }
         )
     return payload
@@ -537,6 +539,7 @@ def render_html(tracks_data: list[dict[str, object]]) -> str:
       <span id="previewMeta" class="preview-meta">Track JF01 · US Letter · 1-Page Print Preview</span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a id="packLink" class="btn" href="apply-packs/jf01_apply_pack.md">Open Track Apply Pack (.md)</a>
+        <a id="pdfLink" class="btn" href="pdfs/JF01_Frontier_Research_Pretraining_Resume.pdf" download>Download Pre-Built PDF</a>
         <button id="printBtnTop" class="btn primary" type="button">Print / Save 1-Page PDF</button>
       </div>
     </div>
@@ -693,6 +696,7 @@ function renderPreview() {{
   document.getElementById("previewMeta").textContent =
     `Track ${{track.id}} · ${{track.title}} · ${{sizeLabel}} · 1-Page Preview`;
   document.getElementById("packLink").href = track.pack_href;
+  document.getElementById("pdfLink").href = track.pdf_href;
 
   document.getElementById("rName").textContent = p.name || "Your Name";
   document.getElementById("rTrackBadge").textContent = `${{track.id}} · ${{track.title}}`;

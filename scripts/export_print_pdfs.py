@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic Playwright Chromium US-Letter PDF exporter for Signal Desk docs.
 
-Serves docs/ locally over 127.0.0.1 using ThreadingTCPServer and renders 7 crisp,
+Serves docs/ locally over 127.0.0.1 using ThreadingTCPServer and renders 18 crisp,
 print-ready US Letter PDFs directly from the compiled zero-CDN HTML pages:
   - docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf
-  - docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf
-  - docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf
-  - docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf
-  - docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf
-  - docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf
-  - docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf
+  - All 17 Track 1-Page Resume Blueprint PDFs (JF01-JF12 + NE01-NE05) under
+    docs/career-kit/pdfs/
 
 Emits an LF-only manifest at docs/career-kit/pdfs/pdf_manifest.json containing
-filename, path, source, bytes, and sha256 for all 7 PDFs.
+filename, path, source, bytes, and sha256 for all 18 PDFs.
 """
 
 from __future__ import annotations
@@ -32,35 +28,38 @@ DOCS_DIR = REPO_ROOT / "docs"
 MANIFEST_PATH = DOCS_DIR / "career-kit" / "pdfs" / "pdf_manifest.json"
 MIN_PDF_BYTES = 10 * 1024
 
+TRACK_PDF_FILENAMES: dict[str, str] = {
+    "JF01": "JF01_Frontier_Research_Pretraining_Resume.pdf",
+    "JF02": "JF02_Post_Training_RL_Alignment_Resume.pdf",
+    "JF03": "JF03_Applied_AI_RAG_Resume.pdf",
+    "JF04": "JF04_Agents_Autonomous_Coding_Resume.pdf",
+    "JF05": "JF05_AI_Platform_Inference_Resume.pdf",
+    "JF06": "JF06_GPU_Kernels_Compilers_Resume.pdf",
+    "JF07": "JF07_AI_Hardware_Custom_Silicon_Resume.pdf",
+    "JF08": "JF08_Robotics_Physical_AI_Resume.pdf",
+    "JF09": "JF09_AI_Security_Risk_Resume.pdf",
+    "JF10": "JF10_Clinical_Regulated_AI_Resume.pdf",
+    "JF11": "JF11_Forward_Deployed_Architect_Resume.pdf",
+    "JF12": "JF12_AI_Product_Design_Governance_Resume.pdf",
+    "NE01": "NE01_Chief_AI_Officer_Strategy_Resume.pdf",
+    "NE02": "NE02_AI_Legal_IP_Privacy_Resume.pdf",
+    "NE03": "NE03_AI_Procurement_FinOps_Resume.pdf",
+    "NE04": "NE04_AI_Workforce_Enablement_Resume.pdf",
+    "NE05": "NE05_Public_Sector_Defense_AI_Resume.pdf",
+}
+
 PDF_TARGETS: tuple[dict[str, str], ...] = (
     {
         "source": "executive-sheet.html",
         "output": "docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
     },
-    {
-        "source": "career-kit/resume-builder.html?track=JF05",
-        "output": "docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf",
-    },
-    {
-        "source": "career-kit/resume-builder.html?track=JF06",
-        "output": "docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf",
-    },
-    {
-        "source": "career-kit/resume-builder.html?track=JF08",
-        "output": "docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf",
-    },
-    {
-        "source": "career-kit/resume-builder.html?track=JF09",
-        "output": "docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf",
-    },
-    {
-        "source": "career-kit/resume-builder.html?track=JF10",
-        "output": "docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf",
-    },
-    {
-        "source": "career-kit/resume-builder.html?track=JF11",
-        "output": "docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf",
-    },
+    *(
+        {
+            "source": f"career-kit/resume-builder.html?track={track_id}",
+            "output": f"docs/career-kit/pdfs/{filename}",
+        }
+        for track_id, filename in TRACK_PDF_FILENAMES.items()
+    ),
 )
 
 
@@ -112,7 +111,7 @@ def export_pdfs(
     repo_root: Path = REPO_ROOT,
     manifest_path: Path = MANIFEST_PATH,
 ) -> dict[str, Any]:
-    """Render all 7 target PDFs using Playwright Chromium and emit pdf_manifest.json."""
+    """Render all 18 target PDFs using Playwright Chromium and emit pdf_manifest.json."""
     from playwright.sync_api import sync_playwright
 
     docs_dir = repo_root / "docs"

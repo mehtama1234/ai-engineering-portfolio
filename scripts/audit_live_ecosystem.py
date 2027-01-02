@@ -2,14 +2,14 @@
 """Audit the 13-repo AI Engineering Portfolio live GitHub Pages ecosystem.
 
 Default mode (--local-only) runs fast offline CI checks:
-  1. Verifies the canonical live URL registry across all 13 repositories (44 URLs).
+  1. Verifies the canonical live URL registry across all 13 repositories (48 URLs).
   2. Verifies local file existence for every ai-engineering-portfolio docs/ URL.
   3. Audits all local docs/**/*.html files for zero external CDNs, zero banned
      cliches, and strict LF line endings.
   4. Verifies data/canonical/expansion.sqlite SHA-256 equals the canonical digest:
      8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b.
 
-Live mode (--live) additionally performs HTTP 200 health checks against all 44
+Live mode (--live) additionally performs HTTP 200 health checks against all 48
 live GitHub Pages URLs across the 13-repo ecosystem (with GET fallback on HEAD
 errors and a single retry for transient network faults).
 """
@@ -228,7 +228,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "label": "F1000 Live Role Explorer",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/roles.html",
     },
-    # Repo 03: all-market-ai-jobs (10 live URLs)
+    {
+        "repo": "fortune-1000-ai-jobs",
+        "group": "f1000",
+        "label": "F1000 Executive Briefing (Print PDF)",
+        "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/F1000_EXECUTIVE_BRIEFING_2027.pdf",
+    },
+    # Repo 03: all-market-ai-jobs (12 live URLs)
     {
         "repo": "all-market-ai-jobs",
         "group": "allmarket",
@@ -288,6 +294,18 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "group": "allmarket",
         "label": "All-Market Employers Directory",
         "url": "https://mehtama1234.github.io/all-market-ai-jobs/employers.html",
+    },
+    {
+        "repo": "all-market-ai-jobs",
+        "group": "allmarket",
+        "label": "All-Market Pulse Digest (Print PDF)",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/ALL_MARKET_PULSE_DIGEST_2027.pdf",
+    },
+    {
+        "repo": "all-market-ai-jobs",
+        "group": "allmarket",
+        "label": "Cross-Census AI Market Report (Print PDF)",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/CROSS_CENSUS_REPORT_2027.pdf",
     },
     # Repo 04: ai-market-intelligence-atlas (1 live URL)
     {
@@ -519,7 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     mode_group.add_argument(
         "--live",
         action="store_true",
-        help="Perform live HTTP 200 checks across all 44 GitHub Pages URLs.",
+        help="Perform live HTTP 200 checks across all 48 GitHub Pages URLs.",
     )
     mode_group.add_argument(
         "--local-only",

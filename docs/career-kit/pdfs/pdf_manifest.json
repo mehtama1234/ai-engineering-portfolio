@@ -1,56 +1,133 @@
 {
   "schema": "ai_engineering_portfolio.print_pdf_manifest.v1",
   "format": "Letter",
-  "total_pdfs": 7,
+  "total_pdfs": 18,
   "pdfs": [
     {
       "filename": "EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
       "path": "docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
       "source": "docs/executive-sheet.html",
       "bytes": 106124,
-      "sha256": "b54a078cb97e194b59575dcf394b956283daf804c519c0a2f672ed9e09336bf0"
+      "sha256": "6fbc745e57c56fe5c1b5f19841aa756e1c298212d1cbfd1605a58e2411831b29"
+    },
+    {
+      "filename": "JF01_Frontier_Research_Pretraining_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF01_Frontier_Research_Pretraining_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF01",
+      "bytes": 74909,
+      "sha256": "ccb530411105c251c5ea8745a0334cb01bfa8c515f2e2e3f4e4f104de4131b18"
+    },
+    {
+      "filename": "JF02_Post_Training_RL_Alignment_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF02_Post_Training_RL_Alignment_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF02",
+      "bytes": 74862,
+      "sha256": "24859c8e1d4fc1260274186835083a457bab478c4ea6f314892e007323509727"
+    },
+    {
+      "filename": "JF03_Applied_AI_RAG_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF03_Applied_AI_RAG_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF03",
+      "bytes": 75667,
+      "sha256": "1a67f81d74964c60199ee12f1decff3eedb3fe4a205a997bdeda3ed2bc9f4809"
+    },
+    {
+      "filename": "JF04_Agents_Autonomous_Coding_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF04_Agents_Autonomous_Coding_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF04",
+      "bytes": 75869,
+      "sha256": "df67d1e7f7a44013c104a3fc747f8331f1c0ecc8395c549425bc4c93c9365011"
     },
     {
       "filename": "JF05_AI_Platform_Inference_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF05",
       "bytes": 75970,
-      "sha256": "30886aac9dc3d316c9e2a0ad8d24c63536a33955138136f3d8664610151a0030"
+      "sha256": "bc03bca648e288bee44d354e52d4de61d41f66fba1b12fe289cd93fb6486bfc7"
     },
     {
       "filename": "JF06_GPU_Kernels_Compilers_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF06",
       "bytes": 77876,
-      "sha256": "a2d05395e55707b79872b9aa6c3aabe54d49d737ae0939965a5430eb1084ccf5"
+      "sha256": "04ca62f1f83a87adbd05994c7846683a1f9b1a79b27885a5e2204d14708128ad"
+    },
+    {
+      "filename": "JF07_AI_Hardware_Custom_Silicon_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF07_AI_Hardware_Custom_Silicon_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF07",
+      "bytes": 76057,
+      "sha256": "85d8dd0c690d639fb21eb7f9e86554b52ca01492b3d248c59f02622006300f02"
     },
     {
       "filename": "JF08_Robotics_Physical_AI_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF08",
       "bytes": 77512,
-      "sha256": "bb7d2f367ac3b71dc0a85c1ea20b8e86b89ac190c280cd039fd2b7426593dc70"
+      "sha256": "3c6929d93b5663bd6abe657469c592338edb9699c63f23df1ddec0398f06ad3e"
     },
     {
       "filename": "JF09_AI_Security_Risk_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF09",
       "bytes": 77043,
-      "sha256": "2ece0feeb26b6c82309adb32905baefe38d3dd10bc646812f76373188a62d689"
+      "sha256": "0dd3f842f27808c3ea05e8ecb228951bf4aa986d1378eaee18cd6d4f8802e8c7"
     },
     {
       "filename": "JF10_Clinical_Regulated_AI_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF10",
       "bytes": 75869,
-      "sha256": "83d20e0265ccae9119f076bc5e13b7f36b7df656caabf701f4b21fa126c4bac4"
+      "sha256": "350ae056e5fb0a3b7a8f837f6d1d350013f38fc555311d3239db30554eaeefb6"
     },
     {
       "filename": "JF11_Forward_Deployed_Architect_Resume.pdf",
       "path": "docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf",
       "source": "docs/career-kit/resume-builder.html?track=JF11",
       "bytes": 77147,
-      "sha256": "1bcc60059bb97f29b3421f3a4f61cf67c153af686aded9b78c41f70ccc4b1b16"
+      "sha256": "22becb75b511df25726a9f24d9b401ed3f2c159ddd34474b5e5c55a49d6cec4e"
+    },
+    {
+      "filename": "JF12_AI_Product_Design_Governance_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF12_AI_Product_Design_Governance_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF12",
+      "bytes": 76573,
+      "sha256": "964a1ebe3c6fae8a963633a4a61d328f2315ff88aeddae248c7ee5ad9e4f3a4b"
+    },
+    {
+      "filename": "NE01_Chief_AI_Officer_Strategy_Resume.pdf",
+      "path": "docs/career-kit/pdfs/NE01_Chief_AI_Officer_Strategy_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=NE01",
+      "bytes": 75220,
+      "sha256": "943a25a6ceb727f7b8c29719f2a6e14a9049666685b8bfa82431eccd77e05876"
+    },
+    {
+      "filename": "NE02_AI_Legal_IP_Privacy_Resume.pdf",
+      "path": "docs/career-kit/pdfs/NE02_AI_Legal_IP_Privacy_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=NE02",
+      "bytes": 75817,
+      "sha256": "6dcd9191df3d6d806457fed618fcfdbac47c507d51ba46a4e04b834172599575"
+    },
+    {
+      "filename": "NE03_AI_Procurement_FinOps_Resume.pdf",
+      "path": "docs/career-kit/pdfs/NE03_AI_Procurement_FinOps_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=NE03",
+      "bytes": 76840,
+      "sha256": "3542d5ac3f54b8071a7afe07d7dc3764b14ff72ac175d0b1cfc4b423f6f805d6"
+    },
+    {
+      "filename": "NE04_AI_Workforce_Enablement_Resume.pdf",
+      "path": "docs/career-kit/pdfs/NE04_AI_Workforce_Enablement_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=NE04",
+      "bytes": 75835,
+      "sha256": "7c333e85ff07e5ffd75adf155aae5efb80b38ae9cf8e828f2cb50c9437b4c0cd"
+    },
+    {
+      "filename": "NE05_Public_Sector_Defense_AI_Resume.pdf",
+      "path": "docs/career-kit/pdfs/NE05_Public_Sector_Defense_AI_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=NE05",
+      "bytes": 77309,
+      "sha256": "503a5e34e4983e33b3bdacab15182df2e98c63a8027de98d7dbf080d1d71cbf6"
     }
   ]
 }

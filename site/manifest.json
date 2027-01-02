@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 597,
+  "file_count": 599,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -356,6 +356,14 @@
       "bytes": 3408,
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
+    "docs/ecosystem-status.html": {
+      "bytes": 49836,
+      "sha256": "3f1d9c37ef3d0dca18b86dc9949abc224e0b86b9dbb02e92f7afe6c1d47d495a"
+    },
+    "docs/ecosystem_receipt.json": {
+      "bytes": 20351,
+      "sha256": "9e9391719865bb66c651216306b9efc62b78029827d371be703aa138cc2ae6de"
+    },
     "docs/evidence.html": {
       "bytes": 50242,
       "sha256": "51851bb1f81eebe741cf48cfa50dfb1d858fac6466f42816b8e1e431d47bd239"
@@ -393,8 +401,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27449,
-      "sha256": "a1b6c7e4b823176c11bec173624b28e06991bc9e5aba4bd6d3b399e8d81cdf7a"
+      "bytes": 27618,
+      "sha256": "2d32f7e028dc523a25b21c356ce3c83edc4578ea9039bfb436466561bbb1b493"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,

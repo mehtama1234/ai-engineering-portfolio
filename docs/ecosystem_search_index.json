@@ -1,9 +1,9 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_search_index.v1",
-  "total_entries": 84,
+  "total_entries": 86,
   "category_counts": {
-    "all": 84,
-    "hubs": 34,
+    "all": 86,
+    "hubs": 36,
     "repos": 9,
     "tracks": 17,
     "f1000": 12,
@@ -649,6 +649,44 @@
       ]
     },
     {
+      "id": "hub-portfolio-pitch-coach",
+      "category": "hubs",
+      "badge": "Pitch Coach",
+      "title": "90-Second Executive Pitch & Architecture Teleprompter",
+      "subtitle": "docs/career-kit/pitch-coach.html · 9 Proof Repos + 17 Tracks",
+      "summary": "Zero-CDN 90-second countdown teleprompter with live WPM pacing, copyable scripts, and 3 Staff/VP follow-up Q&As anchored in verified CI receipts for all 9 proof repos and 17 career tracks.",
+      "url": "career-kit/pitch-coach.html",
+      "external": false,
+      "tags": [
+        "Pitch Coach",
+        "Teleprompter",
+        "90-Second"
+      ],
+      "keywords": [
+        "pitch",
+        "teleprompter",
+        "coach",
+        "90 second",
+        "walkthrough",
+        "executive",
+        "interview",
+        "q&a",
+        "wpm"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/pitch-coach.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
+          "external": true
+        }
+      ]
+    },
+    {
       "id": "hub-f1000-dashboard",
       "category": "hubs",
       "badge": "F1000 Hub",
@@ -1052,6 +1090,37 @@
         {
           "label": "Open Live Hub",
           "url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-cross-census",
+      "category": "hubs",
+      "badge": "Cross-Census",
+      "title": "Cross-Census AI Market Comparison",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html · Startup vs F1000 vs Open Market",
+      "summary": "Side-by-side empirical comparison of Startup ATS (21,328), Fortune 1000 (1,203), and All-Market (1,362) AI hiring demand, skill signals, and salary bands.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+      "external": true,
+      "tags": [
+        "Cross-Census",
+        "23,893 Roles",
+        "Comparison"
+      ],
+      "keywords": [
+        "cross census",
+        "comparison",
+        "startup",
+        "fortune 1000",
+        "all market",
+        "salary",
+        "23893"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
           "external": true
         }
       ]

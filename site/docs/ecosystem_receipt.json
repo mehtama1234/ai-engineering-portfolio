@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 26,
-    "docs_html_zero_cdn_pass": 26,
-    "docs_html_zero_cliches_pass": 26,
-    "docs_html_lf_only_pass": 26,
+    "docs_html_total": 27,
+    "docs_html_zero_cdn_pass": 27,
+    "docs_html_zero_cliches_pass": 27,
+    "docs_html_lf_only_pass": 27,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -55,7 +55,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 29,
+  "sitemap_destinations_count": 31,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -129,6 +129,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html",
           "kind": "Career Kit",
           "detail": "Local-first pipeline tracker pre-seeded with target enterprises and outreach stages."
+        },
+        {
+          "title": "90-Second Pitch Coach",
+          "href": "career-kit/pitch-coach.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
+          "kind": "Career Kit",
+          "detail": "Zero-CDN 90-second executive pitch and architecture walkthrough teleprompter for all 9 proof repos and 17 career tracks."
         },
         {
           "title": "Launch & Distribution Studio",
@@ -263,6 +270,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
           "kind": "Open Data",
           "detail": "Downloadable JSON/CSV datasets, track rollups, and SHA-256 checksums for the All-Market AI census."
+        },
+        {
+          "title": "Cross-Census Comparison",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+          "kind": "Cross-Census",
+          "detail": "Unified side-by-side comparison across Startup ATS, Fortune 1000, and All-Market AI hiring censuses."
         }
       ]
     },
@@ -471,8 +485,16 @@
     },
     {
       "path": "docs/career-kit/index.html",
-      "bytes": 637000,
-      "sha256": "d70245e6590d48bdbbf9658a4f4b0c1c72a6449216aa1f32ea1d6f1ae75bacd8",
+      "bytes": 637072,
+      "sha256": "b614f0580c918828ed02465a01c752e06fb4fae2f99327a45283e46fc8b2d795",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/career-kit/pitch-coach.html",
+      "bytes": 130015,
+      "sha256": "bbcd5e5c113c5475eabd57d168199798282ab652e6eaa2412ed61227f60ad59b",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -495,8 +517,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 56294,
-      "sha256": "bebdb966c6c847356164b3cf64b11a0c021dc34543c01e3d504f4eec376a2c1b",
+      "bytes": 57393,
+      "sha256": "9d887608d1903f1d2b5930552a74916b6ff71cdce8c48cab475e6af95e2491cc",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -519,8 +541,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 28110,
-      "sha256": "a76f3b60df26a0dda369fe11374a8fb3d3d6c0079b2f5541c6614df69c1ec439",
+      "bytes": 28389,
+      "sha256": "00e1e34759780f1aa60d01fc89ee5651242ea5ba64a42ed28907d49b2cf5393f",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -615,8 +637,8 @@
     },
     {
       "path": "docs/keynotes/distribution.html",
-      "bytes": 64133,
-      "sha256": "994ce90100ce83d570f9698f442f3b6dadfb7877306fd3a368982eeb8f322d53",
+      "bytes": 69960,
+      "sha256": "b4f9fb7e8e935068ed6db617c6926b0b601b697cc11874d621cef59bccd5bfd9",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -647,8 +669,8 @@
     },
     {
       "path": "docs/search.html",
-      "bytes": 108286,
-      "sha256": "ca0a157eab69029b90bb9af249b13a780c0749f2d3f3179753050e4e86fef370",
+      "bytes": 109984,
+      "sha256": "c122a3106d9b707314991f1993e817ad3cafaf91f8677e7321090f796269fa9f",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

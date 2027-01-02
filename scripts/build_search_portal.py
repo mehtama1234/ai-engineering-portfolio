@@ -303,6 +303,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["Tracker", "F1000", "Pipeline"],
             ["tracker", "pipeline", "crm", "applications", "stages", "csv", "outreach"],
         ),
+        (
+            "hub-portfolio-pitch-coach",
+            "Pitch Coach",
+            "90-Second Executive Pitch & Architecture Teleprompter",
+            "docs/career-kit/pitch-coach.html · 9 Proof Repos + 17 Tracks",
+            "Zero-CDN 90-second countdown teleprompter with live WPM pacing, copyable scripts, and 3 Staff/VP follow-up Q&As anchored in verified CI receipts for all 9 proof repos and 17 career tracks.",
+            "career-kit/pitch-coach.html",
+            False,
+            ["Pitch Coach", "Teleprompter", "90-Second"],
+            ["pitch", "teleprompter", "coach", "90 second", "walkthrough", "executive", "interview", "q&a", "wpm"],
+        ),
         # Fortune 1000 AI Jobs Hub (6 live URLs)
         (
             "hub-f1000-dashboard",
@@ -370,7 +381,7 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["Open Data", "Fortune 1000", "JSON / CSV"],
             ["open data", "dataset", "download", "csv", "json", "api", "f1000", "schema", "checksum"],
         ),
-        # All-Market AI Jobs Hub (7 live URLs)
+        # All-Market AI Jobs Hub (8 live URLs)
         (
             "hub-allmarket-atlas",
             "All-Market Hub",
@@ -447,6 +458,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             True,
             ["Open Data", "All-Market", "JSON / CSV"],
             ["open data", "dataset", "download", "csv", "json", "salary", "all market", "feeds"],
+        ),
+        (
+            "hub-allmarket-cross-census",
+            "Cross-Census",
+            "Cross-Census AI Market Comparison",
+            f"{ALL_MARKET_LIVE_BASE}/cross-census.html · Startup vs F1000 vs Open Market",
+            "Side-by-side empirical comparison of Startup ATS (21,328), Fortune 1000 (1,203), and All-Market (1,362) AI hiring demand, skill signals, and salary bands.",
+            f"{ALL_MARKET_LIVE_BASE}/cross-census.html",
+            True,
+            ["Cross-Census", "23,893 Roles", "Comparison"],
+            ["cross census", "comparison", "startup", "fortune 1000", "all market", "salary", "23893"],
         ),
         # Startup ATS Atlas (1 live URL)
         (

@@ -1,6 +1,6 @@
 {
   "schema": "ai_engineering_portfolio.docs_manifest.v1",
-  "generated_at_utc": "2027-01-02T03:59:43Z",
+  "generated_at_utc": "2027-01-02T04:08:17Z",
   "total_pages": 5,
   "all_zero_cdn": true,
   "all_zero_cliches": true,
@@ -8,8 +8,8 @@
   "pages": [
     {
       "path": "docs/index.html",
-      "bytes": 28110,
-      "sha256": "a76f3b60df26a0dda369fe11374a8fb3d3d6c0079b2f5541c6614df69c1ec439",
+      "bytes": 28389,
+      "sha256": "00e1e34759780f1aa60d01fc89ee5651242ea5ba64a42ed28907d49b2cf5393f",
       "zero_cdn": true,
       "zero_cliches": true
     },
@@ -36,8 +36,8 @@
     },
     {
       "path": "docs/career-kit/index.html",
-      "bytes": 637000,
-      "sha256": "d70245e6590d48bdbbf9658a4f4b0c1c72a6449216aa1f32ea1d6f1ae75bacd8",
+      "bytes": 637072,
+      "sha256": "b614f0580c918828ed02465a01c752e06fb4fae2f99327a45283e46fc8b2d795",
       "zero_cdn": true,
       "zero_cliches": true
     }

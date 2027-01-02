@@ -164,6 +164,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html",
         "local_path": "docs/career-kit/tracker.html",
     },
+    {
+        "repo": "ai-engineering-portfolio",
+        "group": "portfolio",
+        "label": "90-Second Executive Pitch & Architecture Teleprompter",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
+        "local_path": "docs/career-kit/pitch-coach.html",
+    },
     # Repo 02: fortune-1000-ai-jobs (6 live URLs)
     {
         "repo": "fortune-1000-ai-jobs",
@@ -201,7 +208,7 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "label": "F1000 Open Data & Feeds",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
     },
-    # Repo 03: all-market-ai-jobs (7 live URLs)
+    # Repo 03: all-market-ai-jobs (8 live URLs)
     {
         "repo": "all-market-ai-jobs",
         "group": "allmarket",
@@ -243,6 +250,12 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "group": "allmarket",
         "label": "All-Market Open Data & Feeds",
         "url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+    },
+    {
+        "repo": "all-market-ai-jobs",
+        "group": "allmarket",
+        "label": "Cross-Census AI Market Comparison",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
     },
     # Repo 04: ai-market-intelligence-atlas (1 live URL)
     {

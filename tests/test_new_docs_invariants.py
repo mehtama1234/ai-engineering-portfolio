@@ -20,6 +20,7 @@ SIGNAL_DESK_PAGES: tuple[str, ...] = (
     "docs/career-kit/apply.html",
     "docs/career-kit/resume-builder.html",
     "docs/career-kit/tracker.html",
+    "docs/career-kit/pitch-coach.html",
 )
 
 BANNED_CLICHES: tuple[str, ...] = (
@@ -45,12 +46,14 @@ EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
+    "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+    "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
     "https://mehtama1234.github.io/triton-kernel-lab/",
     "https://mehtama1234.github.io/silicon-roofline-rtl/",
     "https://mehtama1234.github.io/physai-safety-sim/",
@@ -145,7 +148,7 @@ def test_ecosystem_search_portal_and_index_invariants() -> None:
 
     assert payload["total_entries"] >= 60
     counts = payload["category_counts"]
-    assert counts["hubs"] >= 27
+    assert counts["hubs"] >= 29
     assert counts["repos"] == 9
     assert counts["tracks"] == 17
     assert counts["f1000"] == 12
@@ -158,4 +161,44 @@ def test_ecosystem_search_portal_and_index_invariants() -> None:
         search_html,
         flags=re.IGNORECASE,
     ), "Disallowed green color keyword found in docs/search.html"
+
+
+def test_pitch_coach_covers_all_repos_tracks_and_zero_green() -> None:
+    pitch_html = (REPO_ROOT / "docs" / "career-kit" / "pitch-coach.html").read_text(encoding="utf-8")
+    assert not re.search(
+        r"\b(?:green|lime|emerald|forestgreen|seagreen|mediumseagreen|limegreen|lightgreen|darkgreen)\b",
+        pitch_html,
+        flags=re.IGNORECASE,
+    ), "Disallowed green color keyword found in docs/career-kit/pitch-coach.html"
+
+    for slug in (
+        "ai-platform-mesh",
+        "trustplane-firewall",
+        "inferlens-bench",
+        "vericite-rag",
+        "clinical-audit-workbench",
+        "dataforge-align",
+        "triton-kernel-lab",
+        "silicon-roofline-rtl",
+        "physai-safety-sim",
+    ):
+        assert slug in pitch_html, f"Missing proof repo '{slug}' in pitch-coach.html"
+
+    for tid in (
+        "JF01", "JF02", "JF03", "JF04", "JF05", "JF06",
+        "JF07", "JF08", "JF09", "JF10", "JF11", "JF12",
+        "NE01", "NE02", "NE03", "NE04", "NE05",
+    ):
+        assert tid in pitch_html, f"Missing career track '{tid}' in pitch-coach.html"
+
+    for nav_href in (
+        "../index.html",
+        "index.html",
+        "apply.html",
+        "resume-builder.html",
+        "tracker.html",
+        "../proofs.html",
+    ):
+        assert f'href="{nav_href}"' in pitch_html, f"Missing nav link '{nav_href}' in pitch-coach.html"
+
 

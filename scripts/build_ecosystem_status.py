@@ -173,6 +173,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "detail": "Local-first pipeline tracker pre-seeded with target enterprises and outreach stages.",
             },
             {
+                "title": "90-Second Pitch Coach",
+                "href": "career-kit/pitch-coach.html",
+                "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
+                "kind": "Career Kit",
+                "detail": "Zero-CDN 90-second executive pitch and architecture walkthrough teleprompter for all 9 proof repos and 17 career tracks.",
+            },
+            {
                 "title": "Launch & Distribution Studio",
                 "href": "keynotes/distribution.html",
                 "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
@@ -305,6 +312,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
                 "kind": "Open Data",
                 "detail": "Downloadable JSON/CSV datasets, track rollups, and SHA-256 checksums for the All-Market AI census.",
+            },
+            {
+                "title": "Cross-Census Comparison",
+                "href": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+                "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+                "kind": "Cross-Census",
+                "detail": "Unified side-by-side comparison across Startup ATS, Fortune 1000, and All-Market AI hiring censuses.",
             },
         ],
     },

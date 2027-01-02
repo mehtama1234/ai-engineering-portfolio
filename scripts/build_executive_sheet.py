@@ -401,6 +401,7 @@ def render_executive_sheet_html() -> str:
 
   /* Screen preview wrapper */
   .sheet-stage {{
+    width: 100%;
     padding: 1.25rem 1rem 2rem;
     display: flex;
     justify-content: center;
@@ -409,6 +410,7 @@ def render_executive_sheet_html() -> str:
   .sheet {{
     width: 8.5in;
     max-width: 100%;
+    min-width: 0;
     background: var(--paper-card);
     border: 1px solid var(--rule);
     box-shadow: 0 10px 28px rgba(31, 27, 24, 0.1);
@@ -420,6 +422,7 @@ def render_executive_sheet_html() -> str:
 
   html[data-paper="a4"] .sheet {{
     width: 210mm;
+    max-width: 100%;
   }}
 
   /* Masthead */
@@ -430,6 +433,10 @@ def render_executive_sheet_html() -> str:
     justify-content: space-between;
     align-items: flex-end;
     gap: 12px;
+  }}
+
+  .masthead > div {{
+    min-width: 0;
   }}
 
   .eyebrow {{
@@ -470,11 +477,12 @@ def render_executive_sheet_html() -> str:
   /* KPI Strip */
   .kpi-strip {{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
   }}
 
   .kpi-box {{
+    min-width: 0;
     background: var(--paper);
     border: 1px solid var(--rule);
     border-top: 2px solid var(--rust);
@@ -509,6 +517,8 @@ def render_executive_sheet_html() -> str:
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
     border-bottom: 1px solid var(--rule);
     padding-bottom: 2px;
     margin-bottom: 5px;
@@ -531,6 +541,12 @@ def render_executive_sheet_html() -> str:
   }}
 
   /* Census Table */
+  .table-scroll {{
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }}
+
   .census-table {{
     width: 100%;
     border-collapse: collapse;
@@ -590,11 +606,12 @@ def render_executive_sheet_html() -> str:
   /* 3x3 Proof Receipt Grid */
   .proof-grid {{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }}
 
   .proof-card {{
+    min-width: 0;
     background: var(--paper);
     border: 1px solid var(--rule);
     padding: 5px 7px;
@@ -608,6 +625,7 @@ def render_executive_sheet_html() -> str:
     display: flex;
     align-items: baseline;
     gap: 5px;
+    min-width: 0;
   }}
 
   .proof-num {{
@@ -618,6 +636,7 @@ def render_executive_sheet_html() -> str:
     background: var(--rust);
     padding: 0.5px 4px;
     border-radius: 2px;
+    flex-shrink: 0;
   }}
 
   .proof-slug {{
@@ -625,6 +644,7 @@ def render_executive_sheet_html() -> str:
     font-size: 7.8pt;
     font-weight: 700;
     color: var(--ink);
+    overflow-wrap: anywhere;
   }}
 
   .proof-domain {{
@@ -657,12 +677,15 @@ def render_executive_sheet_html() -> str:
   /* Live Tools Grid */
   .tools-grid {{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
   }}
 
   .tool-item {{
     display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     background: var(--paper);
     border: 1px solid var(--rule);
     padding: 4px 6px;
@@ -679,12 +702,17 @@ def render_executive_sheet_html() -> str:
     justify-content: space-between;
     align-items: center;
     gap: 4px;
+    min-width: 0;
   }}
 
   .tool-label {{
     font-size: 7.3pt;
     font-weight: 700;
     color: var(--ink);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }}
 
   .tool-tag {{
@@ -696,6 +724,7 @@ def render_executive_sheet_html() -> str:
     border: 1px solid var(--rule);
     padding: 0 3px;
     white-space: nowrap;
+    flex-shrink: 0;
   }}
 
   .tool-url {{
@@ -706,6 +735,7 @@ def render_executive_sheet_html() -> str:
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 100%;
   }}
 
   /* Explicit 2-line Boundary Footer */
@@ -728,12 +758,17 @@ def render_executive_sheet_html() -> str:
   }}
 
   @media (max-width: 780px) {{
+    .sheet-stage {{ padding: 0.75rem 0.5rem 1.25rem; }}
     .sheet {{ padding: 14px; }}
     .masthead {{ flex-direction: column; align-items: flex-start; }}
-    .masthead-meta {{ text-align: left; white-space: normal; }}
-    .kpi-strip {{ grid-template-columns: repeat(2, 1fr); }}
-    .proof-grid {{ grid-template-columns: 1fr; }}
-    .tools-grid {{ grid-template-columns: repeat(2, 1fr); }}
+    .masthead-meta {{ text-align: left; white-space: normal; overflow-wrap: anywhere; }}
+    .kpi-strip {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .proof-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .tools-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+
+  @media (max-width: 480px) {{
+    .tools-grid {{ grid-template-columns: minmax(0, 1fr); }}
   }}
 
   @media print {{
@@ -746,6 +781,9 @@ def render_executive_sheet_html() -> str:
     .sheet-stage {{
       padding: 0 !important;
       display: block !important;
+    }}
+    .table-scroll {{
+      overflow: visible !important;
     }}
     .sheet {{
       width: 100% !important;
@@ -823,6 +861,7 @@ def render_executive_sheet_html() -> str:
           <h2>A. Empirical Live Market Census &amp; 17-Track Coverage</h2>
           <span class="sec-tag">3 Public-ATS Hubs · 23,893 Live Postings</span>
         </div>
+        <div class="table-scroll">
         <table class="census-table">
           <thead>
             <tr>
@@ -837,6 +876,7 @@ def render_executive_sheet_html() -> str:
 {chr(10).join(census_rows)}
           </tbody>
         </table>
+        </div>
         <div class="track-strip">
           <strong>17-Track Taxonomy Coverage:</strong>
           <strong>12 Technical (JF01–JF12)</strong> — Post-Training/Alignment, AI Eval &amp; Red-Teaming, RAG &amp; Retrieval, Agentic Platforms, Inference &amp; Serving, GPU Kernels/Triton, AI Silicon/RTL, Physical AI/Robotics, AI Security/Firewall, Regulated/Clinical AI, Forward-Deployed Engineering, Coding Agents ·

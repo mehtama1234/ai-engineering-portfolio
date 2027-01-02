@@ -702,7 +702,7 @@ def render_html(payload: dict[str, Any]) -> str:
     align-items: start;
   }}
   @media (max-width: 1060px) {{
-    .workspace {{ grid-template-columns: 1fr; }}
+    .workspace {{ grid-template-columns: minmax(0, 1fr); padding: 12px; }}
   }}
 
   .panel {{
@@ -710,6 +710,8 @@ def render_html(payload: dict[str, Any]) -> str:
     border: 1px solid var(--rule);
     border-top: 3px solid var(--rust);
     padding: 16px;
+    min-width: 0;
+    max-width: 100%;
   }}
   .panel h2 {{
     margin: 14px 0 8px;
@@ -720,7 +722,7 @@ def render_html(payload: dict[str, Any]) -> str:
   }}
   .panel h2:first-child {{ margin-top: 0; }}
 
-  .field {{ margin-bottom: 11px; }}
+  .field {{ margin-bottom: 11px; min-width: 0; max-width: 100%; }}
   .field label {{
     display: block;
     font: 600 12px/1.3 system-ui, -apple-system, sans-serif;
@@ -731,6 +733,8 @@ def render_html(payload: dict[str, Any]) -> str:
   .field select,
   .field textarea {{
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 7px 9px;
     border: 1px solid var(--rule);
     background: #fff;
@@ -743,7 +747,7 @@ def render_html(payload: dict[str, Any]) -> str:
   }}
   .field-row {{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }}
 
@@ -771,7 +775,7 @@ def render_html(payload: dict[str, Any]) -> str:
 
   .seg-group {{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     margin-bottom: 10px;
   }}
@@ -827,6 +831,7 @@ def render_html(payload: dict[str, Any]) -> str:
     border: 1px solid var(--rule);
     padding: 7px 10px;
     margin-top: 10px;
+    overflow-wrap: anywhere;
   }}
 
   .boundary-box {{
@@ -845,10 +850,13 @@ def render_html(payload: dict[str, Any]) -> str:
     flex-direction: column;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
   }}
   .preview-toolbar {{
     width: 100%;
     max-width: 8.5in;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -860,11 +868,17 @@ def render_html(payload: dict[str, Any]) -> str:
     font: 600 12px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
     color: var(--ink-muted);
   }}
+  .preview-toolbar > * {{
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }}
 
   /* Printable 1-Page Executive Memo Sheet */
   .sheet {{
     width: 100%;
     max-width: 8.5in;
+    min-width: 0;
     min-height: 10.6in;
     background: var(--sheet-bg);
     color: #1f1b18;
@@ -920,7 +934,7 @@ def render_html(payload: dict[str, Any]) -> str:
   }}
   .m-meta-grid strong {{ color: #1f1b18; }}
 
-  .m-sec {{ margin-bottom: 8pt; }}
+  .m-sec {{ margin-bottom: 8pt; min-width: 0; max-width: 100%; overflow-x: auto; }}
   .m-sec-title {{
     margin: 0 0 4pt;
     padding-bottom: 2pt;
@@ -942,13 +956,18 @@ def render_html(payload: dict[str, Any]) -> str:
     gap: 7pt;
   }}
   @media (max-width: 760px) {{
-    .phase-grid {{ grid-template-columns: 1fr; }}
+    .phase-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .m-meta-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .sheet, .sheet.a4 {{ padding: 16px; min-height: 0; }}
+    .signoff-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .field-row {{ grid-template-columns: minmax(0, 1fr); }}
   }}
   .phase-card {{
     border: 0.75pt solid #d6cbb9;
     border-top: 2pt solid #9a4a22;
     background: #faf6ee;
     padding: 6pt 7pt;
+    min-width: 0;
   }}
   .phase-head {{
     font: 700 8.2pt/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -973,11 +992,11 @@ def render_html(payload: dict[str, Any]) -> str:
 
   .design-grid {{
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 8pt;
   }}
   @media (max-width: 760px) {{
-    .design-grid {{ grid-template-columns: 1fr; }}
+    .design-grid {{ grid-template-columns: minmax(0, 1fr); }}
   }}
   .design-box {{
     border: 0.75pt solid #d6cbb9;
@@ -985,6 +1004,7 @@ def render_html(payload: dict[str, Any]) -> str:
     padding: 6pt 8pt;
     font-size: 8.8pt;
     line-height: 1.35;
+    min-width: 0;
   }}
   .design-box strong {{
     display: block;
@@ -1000,6 +1020,8 @@ def render_html(payload: dict[str, Any]) -> str:
     padding: 5pt 7pt;
     color: #1f1b18;
     margin-top: 4pt;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }}
 
   table.fm-table {{
@@ -1037,6 +1059,7 @@ def render_html(payload: dict[str, Any]) -> str:
     border: 0.6pt solid #d6cbb9;
     padding: 4.5pt 6pt;
     background: #faf6ee;
+    min-width: 0;
   }}
   .signoff-cell strong {{
     display: block;

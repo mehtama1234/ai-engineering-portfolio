@@ -1176,6 +1176,19 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
     margin-bottom: 14px;
   }}
 
+  .receipt-banner > *,
+  .footer-meta > * {{
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }}
+
+  code, .mono {{
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }}
+
   .boundary-box {{
     background: var(--paper-card);
     border: 2px solid var(--ink);
@@ -1232,9 +1245,9 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
   }}
 
   @media (max-width: 760px) {{
-    .kpi-grid {{ grid-template-columns: 1fr; }}
-    .hub-grid {{ grid-template-columns: 1fr; }}
-    .repo-grid {{ grid-template-columns: 1fr; }}
+    .kpi-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .hub-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .repo-grid {{ grid-template-columns: minmax(0, 1fr); }}
     .masthead h1 {{ font-size: 24px; }}
   }}
 </style>

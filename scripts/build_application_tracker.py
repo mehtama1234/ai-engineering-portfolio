@@ -622,12 +622,15 @@ def render_html() -> str:
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    flex: 1 1 620px;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
   }}
   .filter-field {{
     display: flex;
     flex-direction: column;
-    min-width: 150px;
+    min-width: 0;
+    max-width: 100%;
     flex: 1 1 160px;
   }}
   .filter-field label {{
@@ -639,6 +642,9 @@ def render_html() -> str:
   }}
   .filter-field input,
   .filter-field select {{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 7px 9px;
     border: 1px solid var(--rule);
     background: #fff;
@@ -716,12 +722,14 @@ def render_html() -> str:
   }}
   .form-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
     gap: 10px;
   }}
   .form-field {{
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
   }}
   .form-field.full {{ grid-column: 1 / -1; }}
   .form-field label {{
@@ -732,6 +740,9 @@ def render_html() -> str:
   .form-field input,
   .form-field select,
   .form-field textarea {{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 7px 9px;
     border: 1px solid var(--rule);
     background: #fff;
@@ -758,11 +769,12 @@ def render_html() -> str:
 
   .cards-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(410px, 100%), 1fr));
     gap: 16px;
   }}
   @media (max-width: 520px) {{
-    .cards-grid {{ grid-template-columns: 1fr; }}
+    .cards-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .stage-bar {{ grid-template-columns: minmax(0, 1fr); }}
   }}
 
   .app-card {{
@@ -773,6 +785,8 @@ def render_html() -> str:
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
   }}
   .app-card[data-stage="Outreach Sent"],
   .app-card[data-stage="Applied"] {{
@@ -865,12 +879,14 @@ def render_html() -> str:
 
   .stage-bar {{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }}
   .inline-field {{
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
   }}
   .inline-field label {{
     font: 700 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -882,6 +898,9 @@ def render_html() -> str:
   .inline-field input,
   .inline-field select,
   .inline-field textarea {{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 6px 8px;
     border: 1px solid var(--rule);
     background: #fff;

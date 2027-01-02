@@ -1117,6 +1117,7 @@ def build_html(parsed: dict[str, Any]) -> str:
       border: 1px solid var(--rule);
       border-radius: 4px;
       padding: 12px 14px;
+      min-width: 0;
     }}
 
     .outline-label {{
@@ -1126,6 +1127,8 @@ def build_html(parsed: dict[str, Any]) -> str:
       text-transform: uppercase;
       color: var(--rust);
       padding-top: 2px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }}
 
     .outline-body {{
@@ -1133,6 +1136,14 @@ def build_html(parsed: dict[str, Any]) -> str:
       font-size: 14.5px;
       line-height: 1.5;
       color: var(--ink);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }}
+
+    code {{
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }}
 
     .raw-md-box {{
@@ -1165,8 +1176,9 @@ def build_html(parsed: dict[str, Any]) -> str:
     }}
 
     .bank-search {{
-      flex: 1;
-      min-width: 220px;
+      flex: 1 1 200px;
+      min-width: 0;
+      max-width: 100%;
       min-height: 36px;
       padding: 6px 12px;
       font-family: var(--sans);
@@ -1209,6 +1221,8 @@ def build_html(parsed: dict[str, Any]) -> str:
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }}
 
     .url-grid {{
@@ -1226,19 +1240,25 @@ def build_html(parsed: dict[str, Any]) -> str:
       flex-direction: column;
       gap: 6px;
       font-family: var(--sans);
+      min-width: 0;
+      max-width: 100%;
     }}
 
     .url-card-top {{
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      flex-wrap: wrap;
       gap: 8px;
+      min-width: 0;
     }}
 
     .url-title {{
       font-size: 14px;
       font-weight: 700;
       color: var(--ink);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }}
 
     .url-tag {{
@@ -1319,14 +1339,14 @@ def build_html(parsed: dict[str, Any]) -> str:
     @media (max-width: 920px) {{
       .stat-ribbon {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .var-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-      .tpl-grid {{ grid-template-columns: 1fr; }}
-      .url-grid {{ grid-template-columns: 1fr; }}
-      .outline-row {{ grid-template-columns: 1fr; gap: 4px; }}
+      .tpl-grid {{ grid-template-columns: minmax(0, 1fr); }}
+      .url-grid {{ grid-template-columns: minmax(0, 1fr); }}
+      .outline-row {{ grid-template-columns: minmax(0, 1fr); gap: 4px; }}
     }}
 
     @media (max-width: 560px) {{
-      .var-grid {{ grid-template-columns: 1fr; }}
-      .stat-ribbon {{ grid-template-columns: 1fr; }}
+      .var-grid {{ grid-template-columns: minmax(0, 1fr); }}
+      .stat-ribbon {{ grid-template-columns: minmax(0, 1fr); }}
     }}
   </style>
 </head>

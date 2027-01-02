@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 594,
+  "file_count": 595,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -273,8 +273,8 @@
       "sha256": "fc506c455b25fab7349c5f1db5dbbaf230e6296e3e449687de21623c838fc049"
     },
     "docs/career-kit/index.html": {
-      "bytes": 636776,
-      "sha256": "bae1e07c0709a340cf69b02f8ea8cca3e7c1ce16dd4592d0f048e0d241c0a0a9"
+      "bytes": 636928,
+      "sha256": "0d5ab7ed61cafd561a149a4948bb06264c88512f7bf74727657e7660d464e78e"
     },
     "docs/career-kit/jf01_frontier_research_pretraining_playbook.md": {
       "bytes": 13555,
@@ -344,6 +344,10 @@
       "bytes": 15256,
       "sha256": "8283e0909e19baa16816cee2746da9df0435801a704a587e4d6319f1ea3db008"
     },
+    "docs/career-kit/resume-builder.html": {
+      "bytes": 60218,
+      "sha256": "be92341d07c7b3fc98862018eec6be97901e3ecb12cf95152d09fa980e733388"
+    },
     "docs/case-studies/README.md": {
       "bytes": 3408,
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
@@ -385,8 +389,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 26491,
-      "sha256": "ad50e19295b0ce43841ef215089d0c718e540375397f9cf37350bfea48432bef"
+      "bytes": 27031,
+      "sha256": "35276bb09683fff7da1975954d8b8f7984b1b9bd5ed7a838216360ff71604f53"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,

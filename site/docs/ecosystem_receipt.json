@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 24,
-    "docs_html_zero_cdn_pass": 24,
-    "docs_html_zero_cliches_pass": 24,
-    "docs_html_lf_only_pass": 24,
+    "docs_html_total": 25,
+    "docs_html_zero_cdn_pass": 25,
+    "docs_html_zero_cliches_pass": 25,
+    "docs_html_lf_only_pass": 25,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -55,7 +55,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 23,
+  "sitemap_destinations_count": 26,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -136,6 +136,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
           "kind": "Distribution",
           "detail": "Ready-to-publish launch threads, executive outreach briefs, and verified ecosystem link kit."
+        },
+        {
+          "title": "1-Page Executive Sheet",
+          "href": "executive-sheet.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
+          "kind": "Print PDF",
+          "detail": "Print-ready 1-page Letter/A4 executive summary of 23,893 postings, 17 tracks, and 9 proof repos."
         }
       ]
     },
@@ -175,6 +182,13 @@
           "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
           "kind": "Lookup",
           "detail": "Instant lookup across all 1,000 audited Fortune 1000 enterprises with ATS status and open AI roles."
+        },
+        {
+          "title": "F1000 Hiring Trends",
+          "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+          "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+          "kind": "Trends",
+          "detail": "Longitudinal Fortune 1000 AI hiring trends, sector velocity, and salary disclosure shifts."
         }
       ]
     },
@@ -221,6 +235,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
           "kind": "Matcher",
           "detail": "Client-side skill and track matcher ranking live All-Market AI postings against your profile."
+        },
+        {
+          "title": "All-Market Hiring Trends",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+          "kind": "Trends",
+          "detail": "Longitudinal All-Market AI demand trends, track growth, and compensation movement."
         }
       ]
     },
@@ -447,8 +468,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 53170,
-      "sha256": "6e7035afde0b00d4c8b462932398346182feded8fa29ff3ab4ba8a96a79e4300",
+      "bytes": 54496,
+      "sha256": "680a3f090095a02879f2021fa60ffca19967b8be915d934fa6f20913d72183a5",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -462,9 +483,17 @@
       "zero_cliches": true
     },
     {
+      "path": "docs/executive-sheet.html",
+      "bytes": 28219,
+      "sha256": "c926308f9f4c2698dd35df64be825602ca94cb1ae8f6c7345cd2d8443ad9ba59",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
       "path": "docs/index.html",
-      "bytes": 27800,
-      "sha256": "d44dbceb45807ca189879aa3f1d6c987942279da4e7c4951ffbf7c93f746e327",
+      "bytes": 27969,
+      "sha256": "0b812a8456406f7a6e03bfa2ab888bf082826516224e4331cf5873721914679a",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

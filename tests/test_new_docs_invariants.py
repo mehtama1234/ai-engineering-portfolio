@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SIGNAL_DESK_PAGES: tuple[str, ...] = (
     "docs/proofs.html",
     "docs/ecosystem-status.html",
+    "docs/executive-sheet.html",
     "docs/keynotes/distribution.html",
     "docs/career-kit/apply.html",
     "docs/career-kit/resume-builder.html",
@@ -41,8 +42,11 @@ EXPECTED_EXPANSION_SQLITE_SHA256 = (
 
 EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
+    "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+    "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
     "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+    "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
     "https://mehtama1234.github.io/triton-kernel-lab/",
     "https://mehtama1234.github.io/silicon-roofline-rtl/",
     "https://mehtama1234.github.io/physai-safety-sim/",

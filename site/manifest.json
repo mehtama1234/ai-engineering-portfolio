@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 600,
+  "file_count": 601,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -357,16 +357,20 @@
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
     "docs/ecosystem-status.html": {
-      "bytes": 53170,
-      "sha256": "6e7035afde0b00d4c8b462932398346182feded8fa29ff3ab4ba8a96a79e4300"
+      "bytes": 54496,
+      "sha256": "680a3f090095a02879f2021fa60ffca19967b8be915d934fa6f20913d72183a5"
     },
     "docs/ecosystem_receipt.json": {
-      "bytes": 23720,
-      "sha256": "9749364b0db7b91f0cca405a3b298d67cb955f271421cb7701af7db76ee05073"
+      "bytes": 25065,
+      "sha256": "bb9d88c07bb9a2518e14d3445b8d802f09c4371a8ee5361abad999f787368ad7"
     },
     "docs/evidence.html": {
       "bytes": 50242,
       "sha256": "51851bb1f81eebe741cf48cfa50dfb1d858fac6466f42816b8e1e431d47bd239"
+    },
+    "docs/executive-sheet.html": {
+      "bytes": 28219,
+      "sha256": "c926308f9f4c2698dd35df64be825602ca94cb1ae8f6c7345cd2d8443ad9ba59"
     },
     "docs/house-style/shots-1/contact-sheet-1440-after.png": {
       "bytes": 571966,
@@ -401,8 +405,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27800,
-      "sha256": "d44dbceb45807ca189879aa3f1d6c987942279da4e7c4951ffbf7c93f746e327"
+      "bytes": 27969,
+      "sha256": "0b812a8456406f7a6e03bfa2ab888bf082826516224e4331cf5873721914679a"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,

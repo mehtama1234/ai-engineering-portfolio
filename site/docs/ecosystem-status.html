@@ -134,7 +134,7 @@
 
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -615,6 +615,11 @@
         <div class="kpi-value">VERIFIED</div>
         <div class="kpi-note"><code>8a7f48965217...55bc095b</code></div>
       </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Browser QA Receipt</div>
+        <div class="kpi-value">20 / 20 PASS</div>
+        <div class="kpi-note">Playwright Chromium · 0 overflows · 0 console/page errors · 0 ext req · <a href="browser_qa_receipt.json">JSON Receipt</a></div>
+      </div>
     </section>
 
     <section id="sitemap">
@@ -778,11 +783,21 @@
             <span class="badge badge-ok">SHA-256 MATCH</span>
           </div>
         </div>
+        <div class="receipt-banner">
+          <div>
+            <strong>Live Browser QA Receipt:</strong> <a href="browser_qa_receipt.json"><code>docs/browser_qa_receipt.json</code></a><br>
+            <span class="mono">20/20 Playwright Chromium renders PASS (10 pages · Desktop 1280x800 &amp; Mobile 390x844 · 0 overflows · 0 console / 0 page errors · 0 external requests)</span>
+          </div>
+          <div>
+            <span class="badge badge-ok">20/20 PASS</span>
+          </div>
+        </div>
         <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-muted);">
           Generated locally by <code>python3 scripts/build_ecosystem_status.py</code>. Audited <strong>28</strong> HTML files
           under <code>docs/**/*.html</code>: <strong>28/28</strong> zero external CDNs,
           <strong>28/28</strong> zero banned phrasing, and <strong>28/28</strong>
-          strict LF line endings. Machine-readable receipt saved at <a href="ecosystem_receipt.json"><code>docs/ecosystem_receipt.json</code></a>.
+          strict LF line endings. Machine-readable receipts saved at <a href="ecosystem_receipt.json"><code>docs/ecosystem_receipt.json</code></a>
+          and <a href="browser_qa_receipt.json"><code>docs/browser_qa_receipt.json</code></a>.
         </p>
         <details open>
           <summary>Inspect All 28 Audited docs/**/*.html Receipts</summary>
@@ -857,8 +872,8 @@
           </tr>
           <tr>
             <td><code>docs/ecosystem-status.html</code></td>
-            <td class="num mono">59,495</td>
-            <td class="mono">4a92a58bfb060ff0...</td>
+            <td class="num mono">60,512</td>
+            <td class="mono">6ec075d9f4b63496...</td>
             <td class="center"><span class="badge badge-ok">PASS</span></td>
             <td class="center"><span class="badge badge-ok">PASS</span></td>
             <td class="center"><span class="badge badge-ok">PASS</span></td>
@@ -1043,6 +1058,7 @@
         <span>Schema: <code>ai_engineering_portfolio.ecosystem_receipt.v1</code></span>
         <span>Theme: Signal Desk Ink-and-Paper (Zero External CDNs)</span>
         <span>Receipt: <a href="ecosystem_receipt.json">docs/ecosystem_receipt.json</a></span>
+        <span>Browser QA: <a href="browser_qa_receipt.json">docs/browser_qa_receipt.json</a></span>
       </div>
     </footer>
   </main>

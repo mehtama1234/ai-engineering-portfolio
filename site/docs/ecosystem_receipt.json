@@ -13,6 +13,19 @@
     "actual_sha256": "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b",
     "verified": true
   },
+  "browser_qa": {
+    "contract": "ai_engineering_portfolio.browser_qa_receipt.v1",
+    "engine": "playwright-chromium-headless",
+    "receipt_href": "browser_qa_receipt.json",
+    "pages": 10,
+    "viewports": 20,
+    "passed": 20,
+    "overflows": 0,
+    "console_errors": 0,
+    "page_errors": 0,
+    "external_requests": 0,
+    "all_passed": true
+  },
   "census": {
     "total_live_postings": 23893,
     "sources": [
@@ -553,8 +566,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 59495,
-      "sha256": "cdba02892286631c6b94fa8db6046c415201575b0bf36f64af415ddf130bb74e",
+      "bytes": 60512,
+      "sha256": "5f286773f4a187c267aaeea825062c196e9037c82d4f6c58c1e13a649ae8eac5",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

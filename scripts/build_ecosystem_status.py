@@ -22,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 STATUS_HTML_PATH = DOCS_DIR / "ecosystem-status.html"
 RECEIPT_JSON_PATH = DOCS_DIR / "ecosystem_receipt.json"
+BROWSER_QA_RECEIPT_PATH = DOCS_DIR / "browser_qa_receipt.json"
 EXPANSION_SQLITE_PATH = REPO_ROOT / "data" / "canonical" / "expansion.sqlite"
 EXPECTED_EXPANSION_SQLITE_SHA256 = (
     "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b"
@@ -554,6 +555,14 @@ def check_zero_green(text: str, label: str) -> list[str]:
     return errors
 
 
+def load_browser_qa_receipt(repo_root: Path = REPO_ROOT) -> dict[str, Any] | None:
+    """Load docs/browser_qa_receipt.json if present on disk."""
+    path = repo_root / "docs" / "browser_qa_receipt.json"
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def audit_all_docs(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], list[str]]:
     """Audit all docs/**/*.html files and data/canonical/expansion.sqlite."""
     docs_dir = repo_root / "docs"
@@ -591,6 +600,24 @@ def audit_all_docs(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], list[st
             f"Census sum mismatch: {census_sum} != {CENSUS_BREAKDOWN['total_live_postings']}"
         )
 
+    browser_qa_raw = load_browser_qa_receipt(repo_root=repo_root)
+    browser_qa_summary: dict[str, Any] | None = None
+    if browser_qa_raw and isinstance(browser_qa_raw.get("summary"), dict):
+        bqa_s = browser_qa_raw["summary"]
+        browser_qa_summary = {
+            "contract": browser_qa_raw.get("contract", ""),
+            "engine": browser_qa_raw.get("engine", "playwright-chromium-headless"),
+            "receipt_href": "browser_qa_receipt.json",
+            "pages": int(bqa_s.get("pages", 0)),
+            "viewports": int(bqa_s.get("viewports", 0)),
+            "passed": int(bqa_s.get("passed", 0)),
+            "overflows": int(bqa_s.get("overflows", 0)),
+            "console_errors": int(bqa_s.get("console_errors", 0)),
+            "page_errors": int(bqa_s.get("page_errors", 0)),
+            "external_requests": int(bqa_s.get("external_requests", 0)),
+            "all_passed": bool(bqa_s.get("all_passed", False)),
+        }
+
     receipt: dict[str, Any] = {
         "schema": SCHEMA_VERSION,
         "local_audit_summary": {
@@ -613,6 +640,7 @@ def audit_all_docs(repo_root: Path = REPO_ROOT) -> tuple[dict[str, Any], list[st
             "actual_sha256": actual_sha,
             "verified": sqlite_ok,
         },
+        "browser_qa": browser_qa_summary,
         "census": CENSUS_BREAKDOWN,
         "hubs_count": len(GITHUB_PAGES_HUBS),
         "sitemap_destinations_count": sum(len(h["pages"]) for h in GITHUB_PAGES_HUBS),
@@ -634,6 +662,31 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
     lf_only_pass = summary["docs_html_lf_only_pass"]
     all_pass = summary["all_local_invariants_pass"]
     sqlite_short = f"{sqlite_info['actual_sha256'][:12]}...{sqlite_info['actual_sha256'][-8:]}"
+
+    bqa = receipt.get("browser_qa") or {}
+    bqa_available = bool(bqa)
+    bqa_pages = int(bqa.get("pages", 0))
+    bqa_viewports = int(bqa.get("viewports", 0))
+    bqa_passed = int(bqa.get("passed", 0))
+    bqa_overflows = int(bqa.get("overflows", 0))
+    bqa_console_errors = int(bqa.get("console_errors", 0))
+    bqa_page_errors = int(bqa.get("page_errors", 0))
+    bqa_total_errors = bqa_console_errors + bqa_page_errors
+    bqa_ext = int(bqa.get("external_requests", 0))
+    bqa_all_passed = bool(bqa.get("all_passed", False))
+    bqa_kpi_value = f"{bqa_passed} / {bqa_viewports} PASS" if bqa_available else "NOT RUN"
+    bqa_kpi_note = (
+        f"Playwright Chromium · {bqa_overflows} overflows · {bqa_total_errors} console/page errors · {bqa_ext} ext req · "
+        '<a href="browser_qa_receipt.json">JSON Receipt</a>'
+        if bqa_available
+        else 'Run <code>python3 scripts/verify_new_docs_browser.py</code>'
+    )
+    bqa_badge_class = "badge-ok" if (bqa_available and bqa_all_passed) else "badge-fail"
+    bqa_badge_text = (
+        f"{bqa_passed}/{bqa_viewports} PASS"
+        if (bqa_available and bqa_all_passed)
+        else ("FAIL" if bqa_available else "PENDING")
+    )
 
     hubs_json = json.dumps(GITHUB_PAGES_HUBS, ensure_ascii=False).replace("</", "<\\/")
     repos_json = json.dumps(PROOF_REPOS, ensure_ascii=False).replace("</", "<\\/")
@@ -827,7 +880,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
 
   .kpi-grid {{
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }}
 
@@ -1308,6 +1361,11 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
         <div class="kpi-value">{'VERIFIED' if sqlite_info['verified'] else 'MISMATCH'}</div>
         <div class="kpi-note"><code>{sqlite_short}</code></div>
       </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Browser QA Receipt</div>
+        <div class="kpi-value">{bqa_kpi_value}</div>
+        <div class="kpi-note">{bqa_kpi_note}</div>
+      </div>
     </section>
 
     <section id="sitemap">
@@ -1422,11 +1480,21 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
             <span class="badge {'badge-ok' if sqlite_info['verified'] else 'badge-fail'}">{'SHA-256 MATCH' if sqlite_info['verified'] else 'SHA-256 MISMATCH'}</span>
           </div>
         </div>
+        <div class="receipt-banner">
+          <div>
+            <strong>Live Browser QA Receipt:</strong> <a href="browser_qa_receipt.json"><code>docs/browser_qa_receipt.json</code></a><br>
+            <span class="mono">{bqa_passed}/{bqa_viewports} Playwright Chromium renders PASS ({bqa_pages} pages · Desktop 1280x800 &amp; Mobile 390x844 · {bqa_overflows} overflows · {bqa_console_errors} console / {bqa_page_errors} page errors · {bqa_ext} external requests)</span>
+          </div>
+          <div>
+            <span class="badge {bqa_badge_class}">{bqa_badge_text}</span>
+          </div>
+        </div>
         <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-muted);">
           Generated locally by <code>python3 scripts/build_ecosystem_status.py</code>. Audited <strong>{total_pages}</strong> HTML files
           under <code>docs/**/*.html</code>: <strong>{zero_cdn_pass}/{total_pages}</strong> zero external CDNs,
           <strong>{zero_cliches_pass}/{total_pages}</strong> zero banned phrasing, and <strong>{lf_only_pass}/{total_pages}</strong>
-          strict LF line endings. Machine-readable receipt saved at <a href="ecosystem_receipt.json"><code>docs/ecosystem_receipt.json</code></a>.
+          strict LF line endings. Machine-readable receipts saved at <a href="ecosystem_receipt.json"><code>docs/ecosystem_receipt.json</code></a>
+          and <a href="browser_qa_receipt.json"><code>docs/browser_qa_receipt.json</code></a>.
         </p>
         <details open>
           <summary>Inspect All {total_pages} Audited docs/**/*.html Receipts</summary>
@@ -1464,6 +1532,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
         <span>Schema: <code>{SCHEMA_VERSION}</code></span>
         <span>Theme: Signal Desk Ink-and-Paper (Zero External CDNs)</span>
         <span>Receipt: <a href="ecosystem_receipt.json">docs/ecosystem_receipt.json</a></span>
+        <span>Browser QA: <a href="browser_qa_receipt.json">docs/browser_qa_receipt.json</a></span>
       </div>
     </footer>
   </main>

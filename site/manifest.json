@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 605,
+  "file_count": 606,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -192,6 +192,10 @@
       "bytes": 48253,
       "sha256": "356138e1e7b27097bf0d21ff0aeaf40a2caf3eadcc9567ca4207e1ddbc9dd225"
     },
+    "docs/browser_qa_receipt.json": {
+      "bytes": 8803,
+      "sha256": "65e74112ea715ddfe1ce266439d4da33c7d01a3e3d2e8e0ab9a27b49af3047aa"
+    },
     "docs/career-kit/README.md": {
       "bytes": 15610,
       "sha256": "50ba4a759671ce76814689713e3a28cad4359f9ab527cbe274fc9d4bbd1fcc0b"
@@ -365,12 +369,12 @@
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
     "docs/ecosystem-status.html": {
-      "bytes": 59495,
-      "sha256": "cdba02892286631c6b94fa8db6046c415201575b0bf36f64af415ddf130bb74e"
+      "bytes": 60512,
+      "sha256": "5f286773f4a187c267aaeea825062c196e9037c82d4f6c58c1e13a649ae8eac5"
     },
     "docs/ecosystem_receipt.json": {
-      "bytes": 29901,
-      "sha256": "f85891868207409754f3f75f3ba7c65cae2babbb46f345aa17fe9be595facb79"
+      "bytes": 30257,
+      "sha256": "f745f85b9496233cace8fc473b8fff9ac397093672e55fd48c992c39a682a87f"
     },
     "docs/ecosystem_search_index.json": {
       "bytes": 132206,

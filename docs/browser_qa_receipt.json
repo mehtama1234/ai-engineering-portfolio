@@ -1,0 +1,351 @@
+{
+  "contract": "ai_engineering_portfolio.browser_qa_receipt.v1",
+  "engine": "playwright-chromium-headless",
+  "viewports_tested": [
+    "desktop (1280x800)",
+    "mobile (390x844)"
+  ],
+  "summary": {
+    "pages": 10,
+    "viewports": 20,
+    "passed": 20,
+    "failed": 0,
+    "overflows": 0,
+    "console_errors": 0,
+    "page_errors": 0,
+    "external_requests": 0,
+    "all_passed": true
+  },
+  "pages": [
+    {
+      "path": "docs/proofs.html",
+      "href": "proofs.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/ecosystem-status.html",
+      "href": "ecosystem-status.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/executive-sheet.html",
+      "href": "executive-sheet.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/search.html",
+      "href": "search.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/keynotes/distribution.html",
+      "href": "keynotes/distribution.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/career-kit/apply.html",
+      "href": "career-kit/apply.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/career-kit/resume-builder.html",
+      "href": "career-kit/resume-builder.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/career-kit/tracker.html",
+      "href": "career-kit/tracker.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/career-kit/pitch-coach.html",
+      "href": "career-kit/pitch-coach.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/career-kit/case-study-studio.html",
+      "href": "career-kit/case-study-studio.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

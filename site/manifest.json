@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 596,
+  "file_count": 597,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -393,8 +393,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27310,
-      "sha256": "9a64bdb9b1eae68c841d987c04467b791d7ce7c04cb0987e34fce774fd527564"
+      "bytes": 27449,
+      "sha256": "a1b6c7e4b823176c11bec173624b28e06991bc9e5aba4bd6d3b399e8d81cdf7a"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,
@@ -583,6 +583,10 @@
     "docs/launch-kit/linkedin-showcase.md": {
       "bytes": 2487,
       "sha256": "d6144abecb7c864c05b2b13a0f7a2ec9465c6d35b860045be37dc3f2c8fee34f"
+    },
+    "docs/proofs.html": {
+      "bytes": 35538,
+      "sha256": "dd519ef897f4826dcf372a526f6e348a1406402f74187e95022068891005b29f"
     },
     "docs/screenshots/command-center.png": {
       "bytes": 133138,

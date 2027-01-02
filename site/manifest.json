@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 479,
+  "file_count": 575,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -180,6 +180,390 @@
       "bytes": 70446,
       "sha256": "4e07ea23cd04275cd4bf6b4db64771c53dc02f685e653fbc4046b9717d5bbfb8"
     },
+    "docs/AI_Platform_Portfolio_Deck.pdf": {
+      "bytes": 1870933,
+      "sha256": "157002164b8a95a3d9525154f329ab802882c5daba307b7f842c0bb82ac4978b"
+    },
+    "docs/EXECUTIVE_ONE_PAGER.pdf": {
+      "bytes": 294664,
+      "sha256": "6e92eef4f0aa4cd90859d388c621ad75569a426ef2ddd55e1ae8eecf675aa93a"
+    },
+    "docs/architecture.html": {
+      "bytes": 48253,
+      "sha256": "356138e1e7b27097bf0d21ff0aeaf40a2caf3eadcc9567ca4207e1ddbc9dd225"
+    },
+    "docs/career-kit/README.md": {
+      "bytes": 15610,
+      "sha256": "50ba4a759671ce76814689713e3a28cad4359f9ab527cbe274fc9d4bbd1fcc0b"
+    },
+    "docs/career-kit/index.html": {
+      "bytes": 636776,
+      "sha256": "bae1e07c0709a340cf69b02f8ea8cca3e7c1ce16dd4592d0f048e0d241c0a0a9"
+    },
+    "docs/career-kit/jf01_frontier_research_pretraining_playbook.md": {
+      "bytes": 13555,
+      "sha256": "2a3de649c4f551f24ff1a114b7be43256d85900f85c929fbf9ed4afc13a28512"
+    },
+    "docs/career-kit/jf02_post_training_rl_evals_playbook.md": {
+      "bytes": 12423,
+      "sha256": "16f99322cf68ce6006101f4f7aa29be6706af205e276c2fef3116178711cd2b7"
+    },
+    "docs/career-kit/jf03_applied_ai_grounded_rag_playbook.md": {
+      "bytes": 12592,
+      "sha256": "8fb599c320210ad8109f47fd7c952399565cc7d13ce3185a2f559c857b2c1681"
+    },
+    "docs/career-kit/jf04_agentic_harness_engineer_playbook.md": {
+      "bytes": 11801,
+      "sha256": "b682d021080682e5f4a01e60228cdf522b9692b822138396eda1764988d0d422"
+    },
+    "docs/career-kit/jf05_ai_platform_inference_playbook.md": {
+      "bytes": 11421,
+      "sha256": "38d30b6d1bbd360e92b2565da9c5e449a64d3e5da8986a212690e23fdc78e0d4"
+    },
+    "docs/career-kit/jf06_gpu_kernels_compilers_playbook.md": {
+      "bytes": 13446,
+      "sha256": "43904cacb905203d8ff30e391c83e1d694ff3a31b9b6f1a32d7b9fa19a10632a"
+    },
+    "docs/career-kit/jf07_ai_hardware_silicon_playbook.md": {
+      "bytes": 13951,
+      "sha256": "fb07f71668613c9a9e2007e747b93df463019cf52b7a139168768b0e12da3351"
+    },
+    "docs/career-kit/jf08_robotics_physical_ai_playbook.md": {
+      "bytes": 12736,
+      "sha256": "8476d7e2cec9be69cada406d88933151c88e159434d82f275da03980b6f0562d"
+    },
+    "docs/career-kit/jf09_ai_security_safety_playbook.md": {
+      "bytes": 12447,
+      "sha256": "ed67d8ac8553a61ea980723d299c5302fe4a038b98f967b2f288380d4419aec6"
+    },
+    "docs/career-kit/jf10_clinical_regulated_ai_playbook.md": {
+      "bytes": 13358,
+      "sha256": "ec07d0d5281c03ace26b9d0b91b99c3608131293e17b1a11749ef5dafb04bda4"
+    },
+    "docs/career-kit/jf11_forward_deployed_ai_architect_playbook.md": {
+      "bytes": 12305,
+      "sha256": "17a8cf3d62c4a024eee60a63128e3b8d9e2bb24b2da2ebd8b41091d637942429"
+    },
+    "docs/career-kit/jf12_ai_product_design_governance_playbook.md": {
+      "bytes": 13962,
+      "sha256": "7ed09acc5c83b5640a3776d7e6a8a800be00fb14673d1be0bccbd0e7940b85ce"
+    },
+    "docs/career-kit/ne01_chief_ai_officer_strategy_playbook.md": {
+      "bytes": 14724,
+      "sha256": "38fc35c24feabed3ba3d9941b8176308ada4cb61d2f2f996cec4417f28027cfd"
+    },
+    "docs/career-kit/ne02_ai_legal_ip_privacy_counsel_playbook.md": {
+      "bytes": 15517,
+      "sha256": "7edd01d546a06e918d89417b1b5764bb69d6d26243f5cdfe9c8f77520066412c"
+    },
+    "docs/career-kit/ne03_ai_procurement_finops_capacity_playbook.md": {
+      "bytes": 13950,
+      "sha256": "e34680b582c278ac47885e14a423f0c28e4368bfedcdf2308271b7888a31d2f3"
+    },
+    "docs/career-kit/ne04_ai_workforce_enablement_ux_playbook.md": {
+      "bytes": 14575,
+      "sha256": "17d5790b35d48336de29322426f416c626667e78817b44a2112efe52868d419a"
+    },
+    "docs/career-kit/ne05_public_sector_defense_national_labs_playbook.md": {
+      "bytes": 15256,
+      "sha256": "8283e0909e19baa16816cee2746da9df0435801a704a587e4d6319f1ea3db008"
+    },
+    "docs/case-studies/README.md": {
+      "bytes": 3408,
+      "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
+    },
+    "docs/evidence.html": {
+      "bytes": 50242,
+      "sha256": "51851bb1f81eebe741cf48cfa50dfb1d858fac6466f42816b8e1e431d47bd239"
+    },
+    "docs/house-style/shots-1/contact-sheet-1440-after.png": {
+      "bytes": 571966,
+      "sha256": "ca405ae849fe982d882316ea1d1c87cd3a2b0bc4aabe7e8f8c936300a7036cc0"
+    },
+    "docs/house-style/shots-1/contact-sheet-390-after.png": {
+      "bytes": 611127,
+      "sha256": "dacf66f915163bfd00b16a8f7f76ddcb177b1f963005867321573208495b2c8b"
+    },
+    "docs/house-style/shots-privacy/flagships-ecosystem-1440.png": {
+      "bytes": 293130,
+      "sha256": "52503c815ec1ef6aced0cb118d8a5040d8d47e4cf7fde56aee724855be85e70f"
+    },
+    "docs/house-style/shots-privacy/flagships-ecosystem-390.png": {
+      "bytes": 354371,
+      "sha256": "093b89129a24eb92626d090f203c4f2b0f13d8cddb0600b14e8ea0f1c4974b8b"
+    },
+    "docs/house-style/shots-privacy/one-pager-1440.png": {
+      "bytes": 253598,
+      "sha256": "587f951561a4089b1e252bf84b8729b038411db75860cd33160378bdb1f45169"
+    },
+    "docs/house-style/shots-privacy/one-pager-390.png": {
+      "bytes": 132191,
+      "sha256": "1d9262b8277345f9c4d882c24b9666f778e0b67e64f47fb9a7e94b66af2add20"
+    },
+    "docs/house-style/shots-studio/home-1440.png": {
+      "bytes": 195738,
+      "sha256": "d0dcc0decfcc54b54896f2ad27512d14e2162908a472154593d61fbee63ae94b"
+    },
+    "docs/house-style/shots-studio/home-390.png": {
+      "bytes": 110493,
+      "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
+    },
+    "docs/index.html": {
+      "bytes": 26491,
+      "sha256": "ad50e19295b0ce43841ef215089d0c718e540375397f9cf37350bfea48432bef"
+    },
+    "docs/job-topic-research/checkpoint-2026-11-23.md": {
+      "bytes": 5009,
+      "sha256": "96a167de070aa1ece6c46ad39b50598b4761322db2e14c1be84ac3e38367d03a"
+    },
+    "docs/job-topic-research/cross-topic-synthesis.md": {
+      "bytes": 7530,
+      "sha256": "23c83e98b7c078ca8873d6d26f0787cdcbbfcdb7ab4287e04d02af4fba76ca8c"
+    },
+    "docs/job-topic-research/evidence-audit-2026-11-23.md": {
+      "bytes": 4650,
+      "sha256": "d37d1996a04609abb7a5d0ee707320f95d2613c2649dec646defc91f4e4ccd38"
+    },
+    "docs/job-topic-research/evidence-ledger.jsonl": {
+      "bytes": 15085,
+      "sha256": "f48c533584d1825a91a4fb097aa5641517c67958b2f1e070b4355bbc5217d8a7"
+    },
+    "docs/job-topic-research/index.md": {
+      "bytes": 6387,
+      "sha256": "2d77daf6c4382c8db2d84d3db3ebc09d28e59e97e916e89272156673ea511d3f"
+    },
+    "docs/job-topic-research/source-register.md": {
+      "bytes": 21726,
+      "sha256": "2c060710631d97a200c29b6083bc9971ee6ad42dd74143d427db2d47d3a8f80b"
+    },
+    "docs/job-topic-research/t01-ai-evaluation-observability.md": {
+      "bytes": 15550,
+      "sha256": "81f6929dd5d8af0d8a79671d977e3a69aaad70816ddff370f4ffcb422dc6e1a6"
+    },
+    "docs/job-topic-research/t02-ai-data-retrieval-knowledge.md": {
+      "bytes": 13070,
+      "sha256": "189840ded4757eb4ce8907ce68b3533a604b1e5aa501b1c71e57a092075a6aa0"
+    },
+    "docs/job-topic-research/t03-ai-agents-developer-workflows.md": {
+      "bytes": 9177,
+      "sha256": "5c8463fbdce3527db15797c50c66c9733a1071f0919d5c02a0d8f971e14cfb4b"
+    },
+    "docs/job-topic-research/t04-ai-infrastructure-inference-serving.md": {
+      "bytes": 8493,
+      "sha256": "f48fc6d99c63b3b6727dcdac26e7ab4c8393fb9d82c44012f7824d9a0cffda86"
+    },
+    "docs/job-topic-research/t05-frontier-model-training-posttraining.md": {
+      "bytes": 8484,
+      "sha256": "3a5589cd81a62a7fa0aa33a0d0d3415693cbf111851d876f7f6b3fe8405547eb"
+    },
+    "docs/job-topic-research/t06-ai-security-privacy-governance.md": {
+      "bytes": 8257,
+      "sha256": "fd80e28829e08199bca35cdec8952934baf0af24d66f9941544741f421cac4c7"
+    },
+    "docs/job-topic-research/t07-robotics-physical-ai.md": {
+      "bytes": 7074,
+      "sha256": "b0083b71fa3a0474ffe22f8bb033e711deb321cb6a73472e4d1bd67f8d352241"
+    },
+    "docs/job-topic-research/t08-ai-hardware-accelerator-systems.md": {
+      "bytes": 7427,
+      "sha256": "de75f5ef18873f3b95a925f10af9eb90164805277b3d6a556580e1633a8d78da"
+    },
+    "docs/job-topic-research/t09-scientific-biomedical-ai.md": {
+      "bytes": 7057,
+      "sha256": "c55299696fb91c7a13eabda7fe58e78249896196b37cf40e22745b9a5c573c5b"
+    },
+    "docs/job-topic-research/t10-clinical-regulated-ai.md": {
+      "bytes": 7516,
+      "sha256": "0ab17c28057c6980fe1f9ed67392b0aca2bcdf31ca00166ece3e0fba117fea9b"
+    },
+    "docs/job-topic-research/t11-applied-ai-product-customer-deployment.md": {
+      "bytes": 6368,
+      "sha256": "9050cfabfba866317a18055f0c986c8ae5650913b14d44e7a46bfc0ff0c832a8"
+    },
+    "docs/job-topic-research/t12-voice-audio-realtime-multimodal.md": {
+      "bytes": 7055,
+      "sha256": "eafbd3034ebb9a8b8b567fc9b5f5d4b541b70b8a8d389ff788e0bf76b6364928"
+    },
+    "docs/job-topic-research/t13-energy-climate-infrastructure-ai.md": {
+      "bytes": 6633,
+      "sha256": "7c10a47c3dd36eff6f6ea275c5447d98f9e87292e4b0c094fd0b8ac958f55cb5"
+    },
+    "docs/job-topic-research/t14-civilian-aerospace-autonomy-assurance.md": {
+      "bytes": 6929,
+      "sha256": "e57174c006ee8a8e4c964639c2c5a712c36af0cfc8eecf2aee490bd287b2adeb"
+    },
+    "docs/keynotes/00_state_of_production_ai_2026.md": {
+      "bytes": 3801,
+      "sha256": "dd9d629aa92c4e8981570269e27c9a2beeee12bb3c01b5c2343af91d64e3bede"
+    },
+    "docs/keynotes/00_state_of_production_ai_2026_keynote.html": {
+      "bytes": 77404,
+      "sha256": "b55d39df9c8e11e700a3d473f88e3a2ef22d7244de973160267671087de3d64e"
+    },
+    "docs/keynotes/00_state_of_production_ai_2026_keynote.pdf": {
+      "bytes": 307161,
+      "sha256": "1d441501701f456e7a30e5a05e81169b9ef59a2d521f74b19cffd603924537d3"
+    },
+    "docs/keynotes/01_ai_agents_in_production.md": {
+      "bytes": 16041,
+      "sha256": "ee0b1ffa6ca3599f749195c2d87d416b41910232680d06f4eddc1f2e73763e98"
+    },
+    "docs/keynotes/01_ai_agents_in_production_deck.html": {
+      "bytes": 50775,
+      "sha256": "23c30efa374c8daeb267bea3b2edf843f3983614eacf2e1bbd27968d013c3024"
+    },
+    "docs/keynotes/02_ai_security_safety_compliance.md": {
+      "bytes": 13604,
+      "sha256": "505c2d77c4cc75a23b116a394045268cd83764b3d1fe201623d6724a23f603c9"
+    },
+    "docs/keynotes/02_ai_security_safety_compliance_deck.html": {
+      "bytes": 47612,
+      "sha256": "2769d94a513c9c008d889934b27ca92b79363aca02a91be949e462f2f570bba8"
+    },
+    "docs/keynotes/03_inference_hosting_multicloud_finops.md": {
+      "bytes": 12223,
+      "sha256": "52d3945cd7b75e32a08428629bbf5cfc6942503874cc03c663d38df44c0aba1d"
+    },
+    "docs/keynotes/03_inference_hosting_multicloud_finops_deck.html": {
+      "bytes": 43714,
+      "sha256": "4f81f16b62c3aeeebfd23c1a9e1a43580981e36493ba9f87fdf99b4db945e676"
+    },
+    "docs/keynotes/04_grounded_rag_regulated_clinical_ai.md": {
+      "bytes": 11989,
+      "sha256": "0689bcc915f52a5f00a65a573b826d0ad87f119a41e159cb99e9cdca62e74738"
+    },
+    "docs/keynotes/04_grounded_rag_regulated_clinical_ai_deck.html": {
+      "bytes": 43444,
+      "sha256": "a4587d16ac5cbdc064e8956e0340660cfcf6ab1191199d795cb787f761d565ba"
+    },
+    "docs/keynotes/05_post_training_evals_reliability.md": {
+      "bytes": 11618,
+      "sha256": "34d3e0681801b74a74f8a17b7d61469704c0396619547d3729984d3629389184"
+    },
+    "docs/keynotes/05_post_training_evals_reliability_deck.html": {
+      "bytes": 42029,
+      "sha256": "18db836506ed9e48171564d307d49339149014acc3b9262286df6284615211db"
+    },
+    "docs/keynotes/06_physical_ai_forward_deployed_engineering.md": {
+      "bytes": 17825,
+      "sha256": "2385de5836e7b14c8e1d0f61325cd88042801d84388b7a5b09ae6c66296e21b3"
+    },
+    "docs/keynotes/06_physical_ai_forward_deployed_engineering_deck.html": {
+      "bytes": 55908,
+      "sha256": "6e852a890eb65afef40906331bb0b7eb2477648aa3d351ab3b0d3d2be0c8b6af"
+    },
+    "docs/keynotes/07_frontier_horizon_2026_2028.md": {
+      "bytes": 9689,
+      "sha256": "947ab2bc471ddf9654eaadb402066b5d9c42f1982c80fe119650463c0915c723"
+    },
+    "docs/keynotes/07_frontier_horizon_2026_2028_deck.html": {
+      "bytes": 42390,
+      "sha256": "99fb1792c611d57d92bfa692b16bcf68b4779f769cf12e5b1686fd859f7db2f5"
+    },
+    "docs/keynotes/08_coding_agents_ai_software_engineering.md": {
+      "bytes": 4461,
+      "sha256": "3754e3bb792895892d18b4750fc936ad95e7db0ccc50771a9e7533c2b1f1cecf"
+    },
+    "docs/keynotes/08_coding_agents_ai_software_engineering_deck.html": {
+      "bytes": 33735,
+      "sha256": "69ca198f30f02a64f139101a2087db7ef1b278f7220e30d678102735f3f1310c"
+    },
+    "docs/keynotes/09_gpu_kernels_compilers_megaclusters.md": {
+      "bytes": 3687,
+      "sha256": "0de3ea7e26779bc0865b7052e4a221c8372d479e83bb507303418c375579a0a0"
+    },
+    "docs/keynotes/09_gpu_kernels_compilers_megaclusters_deck.html": {
+      "bytes": 31900,
+      "sha256": "2f421208e2ac65b6315a82769327727e75b9feec9e394ba3b6b7a7b3ca356176"
+    },
+    "docs/keynotes/10_executive_strategy_product_legal_sovereign_ai.md": {
+      "bytes": 4202,
+      "sha256": "d7598a6f8326caac7cfe45f775394e7903a9a35961826f1b16dc0c2e67e5000a"
+    },
+    "docs/keynotes/10_executive_strategy_product_legal_sovereign_ai_deck.html": {
+      "bytes": 31868,
+      "sha256": "b4c92247e3f856c8c86746a1f19136e1122fad2645976d12cf806dbfc7cbe0dc"
+    },
+    "docs/keynotes/DISTRIBUTION_KIT.md": {
+      "bytes": 8233,
+      "sha256": "ac275c66d28632fa617ed6a5f588c7aadd06dfc7744341b987881c6de321a6a9"
+    },
+    "docs/keynotes/index.html": {
+      "bytes": 18071,
+      "sha256": "a6600e7e42935a9004ca26e5b0f671cfc9cbd44067d2f4cef0267990e29282d3"
+    },
+    "docs/keynotes/taxonomy.html": {
+      "bytes": 20376,
+      "sha256": "3334381e0979e1be0cc5cec31feab14f3858742dfbdf2c8c4e106c89bb3e3ff8"
+    },
+    "docs/launch-kit/linkedin-showcase.md": {
+      "bytes": 2487,
+      "sha256": "d6144abecb7c864c05b2b13a0f7a2ec9465c6d35b860045be37dc3f2c8fee34f"
+    },
+    "docs/screenshots/command-center.png": {
+      "bytes": 133138,
+      "sha256": "16ee146763338bff06bbebe34f84d5ba508b0feb44d69414d892dd97d2ca8bb5"
+    },
+    "docs/screenshots/control-plane.png": {
+      "bytes": 119533,
+      "sha256": "7de64e4170a69a839e19aa12db8ebf25fa236716eeaa632ff9e630d1f6fe81fd"
+    },
+    "docs/screenshots/deck-slide01-1440.png": {
+      "bytes": 236635,
+      "sha256": "ec86a51b949886cf2d53d1f2df5032934903edd51acfc2e54e17eb2bee246e82"
+    },
+    "docs/screenshots/deck-slide03-1440.png": {
+      "bytes": 255698,
+      "sha256": "b02a38b348f3be1248d4cf0668059a8b5cf769040d4fb98eb3c82f84f432e3db"
+    },
+    "docs/screenshots/flagships-1440.png": {
+      "bytes": 3053447,
+      "sha256": "a29bdfff8b598bd8e5c0a0a5a8d7c63a1121ff4ddc6b2104bf6970278b9052cf"
+    },
+    "docs/screenshots/guide.png": {
+      "bytes": 186830,
+      "sha256": "8b5c8d2016dafcec823f4f19d0b3df4f7382f3ad499863386bfb1c99ab55fc6b"
+    },
+    "docs/screenshots/index.png": {
+      "bytes": 116986,
+      "sha256": "038f623caa130eab328847d243a698cee67af983678f7b38d0e46939c92c9d8d"
+    },
+    "docs/screenshots/mesh/step1-dark-1440.png": {
+      "bytes": 579391,
+      "sha256": "1bc3e7c0c9f75b348a1e543a6f4d241a3f85d639e8c7d40e3b6da998fdbe7ca1"
+    },
+    "docs/screenshots/mesh/step1-mobile-390.png": {
+      "bytes": 195060,
+      "sha256": "43ccfff71ff0dfc360dfe8ad52565fb61c063262f9951f4cff122d8c8a2919fd"
+    },
+    "docs/screenshots/mesh/step1-overview-1440.png": {
+      "bytes": 589107,
+      "sha256": "b368c43867f7ea28be32dcc27e84e415b28125cc828c32436ed5655e1044743f"
+    },
+    "docs/screenshots/mesh/step2-trylive-1440.png": {
+      "bytes": 602040,
+      "sha256": "0393645f922b396346a0913ee4a7638fb390980fab2193932eb48b185c9483c9"
+    },
+    "docs/screenshots/mesh/step3-stress-1440.png": {
+      "bytes": 438901,
+      "sha256": "dae5872b2b74e003169249c3940819bc84aad55f2c01593e88c8fc162dafce3e"
+    },
+    "docs/screenshots/mesh/step4-signoff-1440.png": {
+      "bytes": 690061,
+      "sha256": "3bc90a8ce0d8ce420e60d0bd7b03d1ead4a2beb05a9694fb9b545ef8a6607a4c"
+    },
+    "docs/screenshots/one-pager-letter.png": {
+      "bytes": 457239,
+      "sha256": "a81c572b683dc725c7ccc421716f953f843097e91ef41a62fd51eebe01f0e19c"
+    },
+    "docs/screenshots/roofline.png": {
+      "bytes": 124237,
+      "sha256": "aa8f3243bc3850f2f681473dda85ffa7f0301c771264ec26abb51ce020a413d1"
+    },
+    "docs/tour.html": {
+      "bytes": 41228,
+      "sha256": "f683b4917bb07f64fc81f65e042e92b3e57d58b36ce2fc4d3c19608dceb007fc"
+    },
     "edge-quant-lab.html": {
       "bytes": 72324,
       "sha256": "e1d8b95a5eafd540b02de9b58dd4717cb46be4b947e066c3fd62ad2722468cf2"
@@ -198,7 +582,7 @@
     },
     "guide/data/guide.json": {
       "bytes": 42902,
-      "sha256": "6c5ce5fc48f561179a1a4e171e0f2812ebeca632906df2f65d076a53130ba76c"
+      "sha256": "855b1a72935dd6f5ef64f4d45c0aea7befe047041b4a82c67ba20df91217934f"
     },
     "guide/evidence.html": {
       "bytes": 2449,

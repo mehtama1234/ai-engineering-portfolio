@@ -1094,6 +1094,14 @@ PYTHONPATH=src python3 -m ai_jobs.suite_cli test-all</pre>
     # 7c. scale-model pages (site/guide/), read from repository metadata
     build_guide_pages(SITE_DIR, REPO_ROOT)
 
+    # 7d. Mirror docs/ (Keynote Library, Taxonomy, Career Command Center, PDFs) into site/docs/ for GitHub Pages
+    docs_src = REPO_ROOT / "docs"
+    docs_dst = SITE_DIR / "docs"
+    if docs_src.is_dir():
+        if docs_dst.exists():
+            shutil.rmtree(docs_dst)
+        shutil.copytree(docs_src, docs_dst)
+
     # 8. Emit site/manifest.json with SHA-256 hashes
     files_meta: dict[str, dict[str, Any]] = {}
     for fpath in sorted(SITE_DIR.rglob("*")):

@@ -1,0 +1,45 @@
+{
+  "schema": "ai_engineering_portfolio.docs_manifest.v1",
+  "generated_at_utc": "2026-12-31T09:15:27Z",
+  "total_pages": 5,
+  "all_zero_cdn": true,
+  "all_zero_cliches": true,
+  "expansion_sqlite_unmodified": true,
+  "pages": [
+    {
+      "path": "docs/index.html",
+      "bytes": 26491,
+      "sha256": "ad50e19295b0ce43841ef215089d0c718e540375397f9cf37350bfea48432bef",
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/tour.html",
+      "bytes": 41228,
+      "sha256": "f683b4917bb07f64fc81f65e042e92b3e57d58b36ce2fc4d3c19608dceb007fc",
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/architecture.html",
+      "bytes": 48253,
+      "sha256": "356138e1e7b27097bf0d21ff0aeaf40a2caf3eadcc9567ca4207e1ddbc9dd225",
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/evidence.html",
+      "bytes": 50242,
+      "sha256": "51851bb1f81eebe741cf48cfa50dfb1d858fac6466f42816b8e1e431d47bd239",
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
+      "path": "docs/career-kit/index.html",
+      "bytes": 636776,
+      "sha256": "bae1e07c0709a340cf69b02f8ea8cca3e7c1ce16dd4592d0f048e0d241c0a0a9",
+      "zero_cdn": true,
+      "zero_cliches": true
+    }
+  ]
+}

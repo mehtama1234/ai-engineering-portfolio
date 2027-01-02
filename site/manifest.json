@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 595,
+  "file_count": 596,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -273,8 +273,8 @@
       "sha256": "fc506c455b25fab7349c5f1db5dbbaf230e6296e3e449687de21623c838fc049"
     },
     "docs/career-kit/index.html": {
-      "bytes": 636928,
-      "sha256": "0d5ab7ed61cafd561a149a4948bb06264c88512f7bf74727657e7660d464e78e"
+      "bytes": 637000,
+      "sha256": "d70245e6590d48bdbbf9658a4f4b0c1c72a6449216aa1f32ea1d6f1ae75bacd8"
     },
     "docs/career-kit/jf01_frontier_research_pretraining_playbook.md": {
       "bytes": 13555,
@@ -348,6 +348,10 @@
       "bytes": 60218,
       "sha256": "be92341d07c7b3fc98862018eec6be97901e3ecb12cf95152d09fa980e733388"
     },
+    "docs/career-kit/tracker.html": {
+      "bytes": 50566,
+      "sha256": "5074f9ff33afd9083b882e2cf46708c7d1828994b32a6eb87580ec13e5095fcc"
+    },
     "docs/case-studies/README.md": {
       "bytes": 3408,
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
@@ -389,8 +393,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27031,
-      "sha256": "35276bb09683fff7da1975954d8b8f7984b1b9bd5ed7a838216360ff71604f53"
+      "bytes": 27310,
+      "sha256": "9a64bdb9b1eae68c841d987c04467b791d7ce7c04cb0987e34fce774fd527564"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,
@@ -565,8 +569,8 @@
       "sha256": "b4c92247e3f856c8c86746a1f19136e1122fad2645976d12cf806dbfc7cbe0dc"
     },
     "docs/keynotes/DISTRIBUTION_KIT.md": {
-      "bytes": 8233,
-      "sha256": "ac275c66d28632fa617ed6a5f588c7aadd06dfc7744341b987881c6de321a6a9"
+      "bytes": 11817,
+      "sha256": "b507cf07ef6493781cd680bf84bb5c9939f171d7b2caa56e80e2c44320ccc41f"
     },
     "docs/keynotes/index.html": {
       "bytes": 18071,

@@ -314,6 +314,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["Pitch Coach", "Teleprompter", "90-Second"],
             ["pitch", "teleprompter", "coach", "90 second", "walkthrough", "executive", "interview", "q&a", "wpm"],
         ),
+        (
+            "hub-portfolio-case-study-studio",
+            "Memo Studio",
+            "30/60/90-Day Execution Plan & System Design Memo Studio",
+            "docs/career-kit/case-study-studio.html · 17 Tracks + 9 Proof Repos",
+            "Zero-CDN print-ready 30/60/90-day execution plan and 1-page system design take-home memo studio with enterprise presets, failure-mode tables, US Letter/A4 PDF print, and Markdown export.",
+            "career-kit/case-study-studio.html",
+            False,
+            ["30/60/90 Plan", "System Design", "Print PDF"],
+            ["30/60/90", "case study", "system design", "memo", "take-home", "execution plan", "failure mode", "pdf", "markdown"],
+        ),
         # Fortune 1000 AI Jobs Hub (6 live URLs)
         (
             "hub-f1000-dashboard",
@@ -469,6 +480,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             True,
             ["Cross-Census", "23,893 Roles", "Comparison"],
             ["cross census", "comparison", "startup", "fortune 1000", "all market", "salary", "23893"],
+        ),
+        (
+            "hub-allmarket-negotiation",
+            "Negotiation",
+            "AI Offer & Compensation Negotiation Workbench",
+            f"{ALL_MARKET_LIVE_BASE}/negotiation.html · Offer Strategy & Counter-Offer Calculator",
+            "Empirical offer evaluation and counter-offer negotiation workbench grounded in verified AI compensation bands across Startup, Fortune 1000, and Open-Market tracks.",
+            f"{ALL_MARKET_LIVE_BASE}/negotiation.html",
+            True,
+            ["Negotiation", "Offer", "Compensation"],
+            ["negotiation", "offer", "salary", "equity", "counter-offer", "comp", "total comp", "bands"],
         ),
         # Startup ATS Atlas (1 live URL)
         (

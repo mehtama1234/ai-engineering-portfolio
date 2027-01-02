@@ -171,6 +171,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
         "local_path": "docs/career-kit/pitch-coach.html",
     },
+    {
+        "repo": "ai-engineering-portfolio",
+        "group": "portfolio",
+        "label": "30/60/90-Day Execution Plan & System Design Memo Studio",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
+        "local_path": "docs/career-kit/case-study-studio.html",
+    },
     # Repo 02: fortune-1000-ai-jobs (6 live URLs)
     {
         "repo": "fortune-1000-ai-jobs",
@@ -208,7 +215,7 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "label": "F1000 Open Data & Feeds",
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
     },
-    # Repo 03: all-market-ai-jobs (8 live URLs)
+    # Repo 03: all-market-ai-jobs (9 live URLs)
     {
         "repo": "all-market-ai-jobs",
         "group": "allmarket",
@@ -256,6 +263,12 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "group": "allmarket",
         "label": "Cross-Census AI Market Comparison",
         "url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+    },
+    {
+        "repo": "all-market-ai-jobs",
+        "group": "allmarket",
+        "label": "AI Offer & Compensation Negotiation Workbench",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
     },
     # Repo 04: ai-market-intelligence-atlas (1 live URL)
     {

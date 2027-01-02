@@ -180,6 +180,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "detail": "Zero-CDN 90-second executive pitch and architecture walkthrough teleprompter for all 9 proof repos and 17 career tracks.",
             },
             {
+                "title": "30/60/90 & System Design Memo Studio",
+                "href": "career-kit/case-study-studio.html",
+                "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
+                "kind": "Career Kit",
+                "detail": "Print-ready 30/60/90-day execution plan and 1-page system design memo studio across all 17 tracks and 9 proof repos.",
+            },
+            {
                 "title": "Launch & Distribution Studio",
                 "href": "keynotes/distribution.html",
                 "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
@@ -319,6 +326,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
                 "kind": "Cross-Census",
                 "detail": "Unified side-by-side comparison across Startup ATS, Fortune 1000, and All-Market AI hiring censuses.",
+            },
+            {
+                "title": "Offer & Comp Negotiation Workbench",
+                "href": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+                "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+                "kind": "Negotiation",
+                "detail": "Empirical compensation negotiation workbench anchored to disclosed AI salary bands across all tracks.",
             },
         ],
     },

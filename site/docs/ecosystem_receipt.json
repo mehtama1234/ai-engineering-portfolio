@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 27,
-    "docs_html_zero_cdn_pass": 27,
-    "docs_html_zero_cliches_pass": 27,
-    "docs_html_lf_only_pass": 27,
+    "docs_html_total": 28,
+    "docs_html_zero_cdn_pass": 28,
+    "docs_html_zero_cliches_pass": 28,
+    "docs_html_lf_only_pass": 28,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -55,7 +55,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 31,
+  "sitemap_destinations_count": 33,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -136,6 +136,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
           "kind": "Career Kit",
           "detail": "Zero-CDN 90-second executive pitch and architecture walkthrough teleprompter for all 9 proof repos and 17 career tracks."
+        },
+        {
+          "title": "30/60/90 & System Design Memo Studio",
+          "href": "career-kit/case-study-studio.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
+          "kind": "Career Kit",
+          "detail": "Print-ready 30/60/90-day execution plan and 1-page system design memo studio across all 17 tracks and 9 proof repos."
         },
         {
           "title": "Launch & Distribution Studio",
@@ -277,6 +284,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
           "kind": "Cross-Census",
           "detail": "Unified side-by-side comparison across Startup ATS, Fortune 1000, and All-Market AI hiring censuses."
+        },
+        {
+          "title": "Offer & Comp Negotiation Workbench",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+          "kind": "Negotiation",
+          "detail": "Empirical compensation negotiation workbench anchored to disclosed AI salary bands across all tracks."
         }
       ]
     },
@@ -484,9 +498,17 @@
       "zero_cliches": true
     },
     {
+      "path": "docs/career-kit/case-study-studio.html",
+      "bytes": 97134,
+      "sha256": "1d47bb2cc01d49c5611e45a6e3782d4acb0db117dc6636a09be8cb9464c9d52a",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
       "path": "docs/career-kit/index.html",
-      "bytes": 637072,
-      "sha256": "b614f0580c918828ed02465a01c752e06fb4fae2f99327a45283e46fc8b2d795",
+      "bytes": 637161,
+      "sha256": "50e59e9eb0a3ae9e83e7b99bd336eb625acedbe101938d147e163fa07ae8a8ad",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -517,8 +539,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 57393,
-      "sha256": "9d887608d1903f1d2b5930552a74916b6ff71cdce8c48cab475e6af95e2491cc",
+      "bytes": 58529,
+      "sha256": "406be46c10b42309562300f3695399531674645362e2eb9304a36a5e6e69c487",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -541,8 +563,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 28389,
-      "sha256": "00e1e34759780f1aa60d01fc89ee5651242ea5ba64a42ed28907d49b2cf5393f",
+      "bytes": 28717,
+      "sha256": "44e4398888f435e623bc90840323886fcb8d23dc72e264c6143c6afda39594c6",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

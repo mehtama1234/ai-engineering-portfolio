@@ -1,9 +1,9 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_search_index.v1",
-  "total_entries": 86,
+  "total_entries": 88,
   "category_counts": {
-    "all": 86,
-    "hubs": 36,
+    "all": 88,
+    "hubs": 38,
     "repos": 9,
     "tracks": 17,
     "f1000": 12,
@@ -687,6 +687,44 @@
       ]
     },
     {
+      "id": "hub-portfolio-case-study-studio",
+      "category": "hubs",
+      "badge": "Memo Studio",
+      "title": "30/60/90-Day Execution Plan & System Design Memo Studio",
+      "subtitle": "docs/career-kit/case-study-studio.html · 17 Tracks + 9 Proof Repos",
+      "summary": "Zero-CDN print-ready 30/60/90-day execution plan and 1-page system design take-home memo studio with enterprise presets, failure-mode tables, US Letter/A4 PDF print, and Markdown export.",
+      "url": "career-kit/case-study-studio.html",
+      "external": false,
+      "tags": [
+        "30/60/90 Plan",
+        "System Design",
+        "Print PDF"
+      ],
+      "keywords": [
+        "30/60/90",
+        "case study",
+        "system design",
+        "memo",
+        "take-home",
+        "execution plan",
+        "failure mode",
+        "pdf",
+        "markdown"
+      ],
+      "links": [
+        {
+          "label": "Open Page",
+          "url": "career-kit/case-study-studio.html",
+          "external": false
+        },
+        {
+          "label": "Live GitHub Pages",
+          "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
+          "external": true
+        }
+      ]
+    },
+    {
       "id": "hub-f1000-dashboard",
       "category": "hubs",
       "badge": "F1000 Hub",
@@ -1121,6 +1159,38 @@
         {
           "label": "Open Live Hub",
           "url": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "hub-allmarket-negotiation",
+      "category": "hubs",
+      "badge": "Negotiation",
+      "title": "AI Offer & Compensation Negotiation Workbench",
+      "subtitle": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html · Offer Strategy & Counter-Offer Calculator",
+      "summary": "Empirical offer evaluation and counter-offer negotiation workbench grounded in verified AI compensation bands across Startup, Fortune 1000, and Open-Market tracks.",
+      "url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
+      "external": true,
+      "tags": [
+        "Negotiation",
+        "Offer",
+        "Compensation"
+      ],
+      "keywords": [
+        "negotiation",
+        "offer",
+        "salary",
+        "equity",
+        "counter-offer",
+        "comp",
+        "total comp",
+        "bands"
+      ],
+      "links": [
+        {
+          "label": "Open Live Hub",
+          "url": "https://mehtama1234.github.io/all-market-ai-jobs/negotiation.html",
           "external": true
         }
       ]

@@ -1,0 +1,56 @@
+{
+  "schema": "ai_engineering_portfolio.print_pdf_manifest.v1",
+  "format": "Letter",
+  "total_pdfs": 7,
+  "pdfs": [
+    {
+      "filename": "EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
+      "path": "docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
+      "source": "docs/executive-sheet.html",
+      "bytes": 106124,
+      "sha256": "b54a078cb97e194b59575dcf394b956283daf804c519c0a2f672ed9e09336bf0"
+    },
+    {
+      "filename": "JF05_AI_Platform_Inference_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF05",
+      "bytes": 75970,
+      "sha256": "30886aac9dc3d316c9e2a0ad8d24c63536a33955138136f3d8664610151a0030"
+    },
+    {
+      "filename": "JF06_GPU_Kernels_Compilers_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF06",
+      "bytes": 77876,
+      "sha256": "a2d05395e55707b79872b9aa6c3aabe54d49d737ae0939965a5430eb1084ccf5"
+    },
+    {
+      "filename": "JF08_Robotics_Physical_AI_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF08",
+      "bytes": 77512,
+      "sha256": "bb7d2f367ac3b71dc0a85c1ea20b8e86b89ac190c280cd039fd2b7426593dc70"
+    },
+    {
+      "filename": "JF09_AI_Security_Risk_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF09",
+      "bytes": 77043,
+      "sha256": "2ece0feeb26b6c82309adb32905baefe38d3dd10bc646812f76373188a62d689"
+    },
+    {
+      "filename": "JF10_Clinical_Regulated_AI_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF10",
+      "bytes": 75869,
+      "sha256": "83d20e0265ccae9119f076bc5e13b7f36b7df656caabf701f4b21fa126c4bac4"
+    },
+    {
+      "filename": "JF11_Forward_Deployed_Architect_Resume.pdf",
+      "path": "docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf",
+      "source": "docs/career-kit/resume-builder.html?track=JF11",
+      "bytes": 77147,
+      "sha256": "1bcc60059bb97f29b3421f3a4f61cf67c153af686aded9b78c41f70ccc4b1b16"
+    }
+  ]
+}

@@ -132,6 +132,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
     {
         "repo": "ai-engineering-portfolio",
         "group": "portfolio",
+        "label": "1-Page Executive Portfolio Sheet (Print PDF)",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
+        "local_path": "docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
+    },
+    {
+        "repo": "ai-engineering-portfolio",
+        "group": "portfolio",
         "label": "Unified Ecosystem Search",
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
         "local_path": "docs/search.html",

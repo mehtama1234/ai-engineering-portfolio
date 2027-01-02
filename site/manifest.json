@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 607,
+  "file_count": 615,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -192,6 +192,10 @@
       "bytes": 294664,
       "sha256": "6e92eef4f0aa4cd90859d388c621ad75569a426ef2ddd55e1ae8eecf675aa93a"
     },
+    "docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf": {
+      "bytes": 106124,
+      "sha256": "b54a078cb97e194b59575dcf394b956283daf804c519c0a2f672ed9e09336bf0"
+    },
     "docs/architecture.html": {
       "bytes": 48253,
       "sha256": "356138e1e7b27097bf0d21ff0aeaf40a2caf3eadcc9567ca4207e1ddbc9dd225"
@@ -356,6 +360,34 @@
       "bytes": 15256,
       "sha256": "8283e0909e19baa16816cee2746da9df0435801a704a587e4d6319f1ea3db008"
     },
+    "docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf": {
+      "bytes": 75970,
+      "sha256": "30886aac9dc3d316c9e2a0ad8d24c63536a33955138136f3d8664610151a0030"
+    },
+    "docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf": {
+      "bytes": 77876,
+      "sha256": "a2d05395e55707b79872b9aa6c3aabe54d49d737ae0939965a5430eb1084ccf5"
+    },
+    "docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf": {
+      "bytes": 77512,
+      "sha256": "bb7d2f367ac3b71dc0a85c1ea20b8e86b89ac190c280cd039fd2b7426593dc70"
+    },
+    "docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf": {
+      "bytes": 77043,
+      "sha256": "2ece0feeb26b6c82309adb32905baefe38d3dd10bc646812f76373188a62d689"
+    },
+    "docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf": {
+      "bytes": 75869,
+      "sha256": "83d20e0265ccae9119f076bc5e13b7f36b7df656caabf701f4b21fa126c4bac4"
+    },
+    "docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf": {
+      "bytes": 77147,
+      "sha256": "1bcc60059bb97f29b3421f3a4f61cf67c153af686aded9b78c41f70ccc4b1b16"
+    },
+    "docs/career-kit/pdfs/pdf_manifest.json": {
+      "bytes": 2311,
+      "sha256": "a54b48b2ec5c57c44f2144715c0f2ff4ce816dcd7d41572f0a36f4f4bc8a2eae"
+    },
     "docs/career-kit/pitch-coach.html": {
       "bytes": 130015,
       "sha256": "bbcd5e5c113c5475eabd57d168199798282ab652e6eaa2412ed61227f60ad59b"
@@ -389,8 +421,8 @@
       "sha256": "51851bb1f81eebe741cf48cfa50dfb1d858fac6466f42816b8e1e431d47bd239"
     },
     "docs/executive-sheet.html": {
-      "bytes": 29127,
-      "sha256": "71f320cb179b57fa4c8ac531828662af9d3c09cd062da42468a86574fe6fb13e"
+      "bytes": 29235,
+      "sha256": "aba8d1d207d1ffa076ede220046380110f02b7ca44f2a81367010a0da91f8bc6"
     },
     "docs/house-style/shots-1/contact-sheet-1440-after.png": {
       "bytes": 571966,

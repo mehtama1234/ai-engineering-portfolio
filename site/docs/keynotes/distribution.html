@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal Desk · Launch &amp; Distribution Studio (2026–2027 Empirical AI Library)</title>
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --card: #faf6ee;
+      --sand: #ece4d5;
+      --ink: #1f1b18;
+      --muted: #5c524a;
+      --espresso: #3a2e26;
+      --rule: #d6ccbc;
+      --rust: #9a4a22;
+      --rust-dark: #7a3717;
+      --rust-soft: rgba(154, 74, 34, 0.11);
+      --ochre: #8b6220;
+      --ochre-soft: rgba(139, 98, 32, 0.12);
+      --slate: #3b4958;
+      --slate-soft: rgba(59, 73, 88, 0.11);
+      --warn: #a6341b;
+      --warn-soft: rgba(166, 52, 27, 0.12);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --paper: #1b1714;
+      --card: #25201c;
+      --sand: #312a24;
+      --ink: #f3ede2;
+      --muted: #c2b6a6;
+      --espresso: #e8decb;
+      --rule: #463c33;
+      --rust: #d97848;
+      --rust-dark: #ea8e5f;
+      --rust-soft: rgba(217, 120, 72, 0.15);
+      --ochre: #d1a152;
+      --ochre-soft: rgba(209, 161, 82, 0.14);
+      --slate: #93a7bd;
+      --slate-soft: rgba(147, 167, 189, 0.14);
+      --warn: #e06b4f;
+      --warn-soft: rgba(224, 107, 79, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--rust); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--sand);
+      border: 1px solid var(--rule);
+      padding: 0.08em 0.36em;
+      border-radius: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--sans);
+    }
+
+    .topbar-left, .topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .nav-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--sand);
+      border-color: var(--rust);
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--sand);
+      border-color: var(--rust);
+      text-decoration: none;
+    }
+
+    .btn-rust {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #faf6ee;
+    }
+
+    .btn-rust:hover {
+      background: var(--rust-dark);
+      border-color: var(--rust-dark);
+      color: #faf6ee;
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .btn-copied {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #faf6ee;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 24px auto 64px;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .masthead {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px double var(--ink);
+      border-bottom: 3px double var(--ink);
+      padding: 26px 32px;
+    }
+
+    .kicker {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 82ch;
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .stat-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-cell {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--rust);
+      border-radius: 4px;
+      padding: 22px 26px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .panel-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rust);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .panel-head h2 {
+      font-family: var(--serif);
+      font-size: 23px;
+      margin: 2px 0 4px;
+      line-height: 1.2;
+    }
+
+    .panel-sub {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Section 1: LinkedIn Composer */
+    .char-meter-wrap {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-family: var(--sans);
+    }
+
+    .char-meter-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .char-count-mono {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .char-count-mono.over-limit {
+      color: var(--warn);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      background: var(--sand);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--rust);
+      transition: width 0.15s ease, background 0.15s ease;
+    }
+
+    .meter-fill.over-limit {
+      background: var(--warn);
+    }
+
+    .post-editor {
+      width: 100%;
+      min-height: 360px;
+      padding: 16px 18px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.58;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      resize: vertical;
+    }
+
+    .post-editor:focus {
+      outline: 2px solid var(--rust);
+      outline-offset: 1px;
+    }
+
+    .carousel-strip {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--rust-soft);
+      border: 1px solid var(--rust);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+    }
+
+    /* Section 2: Outreach Personalizer */
+    .var-bar {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-family: var(--sans);
+    }
+
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .var-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--espresso);
+      margin-bottom: 5px;
+      font-family: var(--mono);
+    }
+
+    .var-field input {
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 10px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+
+    .var-field input:focus {
+      outline: 2px solid var(--rust);
+      outline-offset: 1px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tpl-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tpl-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+
+    .tpl-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    .tpl-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 2px 0 0;
+    }
+
+    .track-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      color: var(--espresso);
+    }
+
+    .tpl-body {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 12px 14px;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .tpl-body .var-filled {
+      background: var(--rust-soft);
+      color: var(--rust-dark);
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .tpl-body .var-placeholder {
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      font-family: var(--mono);
+      font-size: 0.9em;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .tpl-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Section 3: Substack / Medium Outline */
+    .outline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .outline-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    .outline-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--rust);
+      padding-top: 2px;
+    }
+
+    .outline-body {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .raw-md-box {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+
+    .raw-md-box.visible {
+      display: block;
+    }
+
+    /* Section 4: URL Bank */
+    .bank-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--sans);
+    }
+
+    .bank-search {
+      flex: 1;
+      min-width: 220px;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+
+    .filter-pill {
+      min-height: 34px;
+      padding: 0 11px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #faf6ee;
+    }
+
+    .bank-subhead {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--espresso);
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .url-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .url-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--sans);
+    }
+
+    .url-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .url-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .url-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--slate-soft);
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .url-mono {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--rust);
+      word-break: break-all;
+    }
+
+    .url-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .url-tracks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .url-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* Footer: What This Does Not Show */
+    .boundary-footer {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px double var(--ink);
+      border-radius: 4px;
+      padding: 22px 26px;
+      font-family: var(--sans);
+    }
+
+    .boundary-footer h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .boundary-footer ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .boundary-footer li {
+      margin-bottom: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .var-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tpl-grid { grid-template-columns: 1fr; }
+      .url-grid { grid-template-columns: 1fr; }
+      .outline-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media (max-width: 560px) {
+      .var-grid { grid-template-columns: 1fr; }
+      .stat-ribbon { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">Signal Desk · Distribution Studio</span>
+      <a class="nav-pill" href="../index.html">← Portfolio Hub</a>
+      <a class="nav-pill" href="00_state_of_production_ai_2026_keynote.html">16-Slide Keynote</a>
+      <a class="nav-pill" href="taxonomy.html">90-Topic Taxonomy</a>
+      <a class="nav-pill" href="../proofs.html">9-Repo Proofs</a>
+      <a class="nav-pill" href="../career-kit/apply.html">Ready-to-Apply</a>
+    </div>
+    <nav class="topbar-nav" aria-label="Studio Utilities">
+      <a class="nav-pill" href="index.html">136-Slide Library</a>
+      <a class="nav-pill" href="../ecosystem-status.html">Ecosystem Receipt</a>
+      <button class="btn btn-sm" id="themeBtn" type="button">Dark Paper</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="masthead">
+      <div class="kicker">Zero-CDN Signal Desk · Executive Launch &amp; Distribution Studio</div>
+      <h1>Launch, Personalize &amp; <em>Distribute With Verified Receipts</em></h1>
+      <p class="lead">
+        Interactive publishing desk compiled directly from <code>docs/keynotes/DISTRIBUTION_KIT.md</code>:
+        copy-ready LinkedIn launch post with live 3,000-character meter and carousel PDF, real-time outreach
+        personalizer across 4 hiring-manager/executive tracks, Substack/Medium Markdown outline, and a
+        searchable quick-copy bank for all 9 standalone proof repos and every live GitHub Pages hub.
+      </p>
+      <div class="jump-bar">
+        <a class="btn btn-rust btn-sm" href="#sec-linkedin">1. LinkedIn Post</a>
+        <a class="btn btn-sm" href="#sec-outreach">2. Outreach Personalizer (4 Templates)</a>
+        <a class="btn btn-sm" href="#sec-outline">3. Substack / Medium Outline</a>
+        <a class="btn btn-sm" href="#sec-urlbank">4. Live URL Bank (9 Repos + 23 Pages)</a>
+        <a class="btn btn-sm" href="00_state_of_production_ai_2026_keynote.pdf" download>Download 16-Slide PDF ↓</a>
+      </div>
+      <div class="stat-ribbon">
+        <div class="stat-cell">
+          <div class="stat-label">Audited Live AI Roles</div>
+          <div class="stat-val">23,893 Postings</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Standalone Proof Repos</div>
+          <div class="stat-val">9 Public CI Systems</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Outreach Templates</div>
+          <div class="stat-val">4 Live-Filled Tracks</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">External CDNs</div>
+          <div class="stat-val">0 (Local-First HTML)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LINKEDIN LAUNCH POST -->
+    <section class="panel" id="sec-linkedin">
+      <div class="panel-head">
+        <div>
+          <div class="panel-num">Section 01 · Social Launch</div>
+          <h2>LinkedIn Launch Post &amp; Carousel Attachment</h2>
+          <p class="panel-sub">Edit directly if needed — the live meter tracks LinkedIn's 3,000-character ceiling in real time.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-sm" id="resetPostBtn" type="button">Reset Canonical Copy</button>
+          <button class="btn btn-rust" id="copyPostBtn" type="button">Copy LinkedIn Post</button>
+        </div>
+      </div>
+
+      <div class="char-meter-wrap">
+        <div class="char-meter-top">
+          <span>LinkedIn Post Length Limit: <strong>3,000 characters</strong></span>
+          <span class="char-count-mono" id="charCountLabel">2,347 / 3,000 chars (653 remaining)</span>
+        </div>
+        <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="2347" id="charMeterRole">
+          <div class="meter-fill" id="charMeterFill" style="width: 78.2%"></div>
+        </div>
+      </div>
+
+      <textarea class="post-editor" id="linkedinEditor" aria-label="LinkedIn Launch Post Editor">We audited 23,893 live AI job postings across Startups (21,328 ATS roles), 100% of the Fortune 1000 (1,203 live roles across 264 hiring enterprises, 0 opaque sectors), and 873 Open-Market employers (1,362 deduplicated roles) — and built 9 standalone public engineering systems to test what actually breaks in production.
+
+Here are 6 plain-English findings from our 16-slide Keynote &amp; 90-topic AI Engineering Taxonomy:
+
+1. Follow the payroll, not the hype: The highest median base salaries in our live census go to AI Security ($240k), Inference &amp; Platform ($228.7k), Forward-Deployed Delivery ($222.8k), and Physical AI ($202.3k) — not generic prompt engineering.
+2. The 20/80 Iceberg Rule: The language model is only 20% of a production system. The other 80% is legacy plumbing, runtime security, tail-latency/cost caps, citation verification, regression evals, and human sign-off.
+3. Dirty data breaks stronger optimization: In our controlled DPO alignment sweep (dataforge-align), stronger optimization on uncleaned preference pairs dropped holdout accuracy from 100% to 81.25% — while cleaning the exact same dataset held 100% (+18.75 points) and cut holdout loss 6×.
+4. Memory wires set your AI bill: Moving a weight from off-chip HBM costs ~100× more energy than multiplying it (silicon-roofline-rtl + triton-kernel-lab). Continuous batching, KV-cache reuse, and hard per-tenant spend caps (HTTP 429) decide unit economics.
+5. Confidence without a citation is a legal liability: Teaching a regulated RAG system when to say &quot;I don&#x27;t have enough evidence — escalating to a human&quot; clears Legal faster than chasing a 2% benchmark bump.
+6. 95% per step is only 35.8% over 20 steps: Both physical robotics (physai-safety-sim, 0.95^20) and enterprise pilots (4 independent stakeholder kill switches) fail without deterministic safety envelopes outside the model.
+
+Every slide includes an explicit &quot;What This Does Not Show&quot; boundary separating verified local/CI receipts from physical hardware certification or live commercial ARR.
+
+Explore the live 136-slide zero-CDN library, 90-topic interactive taxonomy, 17-track Career Command Center (with Ready-to-Apply Packs, 1-Page Resume Builder, and Application Pipeline Tracker), 12 F1000 Target Briefs, and all 9 public repos here:
+https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html</textarea>
+
+      <div class="carousel-strip">
+        <div>
+          <strong>Carousel PDF Attachment:</strong> <code>00_state_of_production_ai_2026_keynote.pdf</code> (16-Slide State of Production AI Flagship Keynote)
+        </div>
+        <div class="panel-actions">
+          <a class="btn btn-rust btn-sm" href="00_state_of_production_ai_2026_keynote.pdf" download>Download Carousel PDF ↓</a>
+          <a class="btn btn-sm" href="00_state_of_production_ai_2026_keynote.pdf" target="_blank" rel="noopener noreferrer">Preview PDF ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE VARIABLE PERSONALIZER -->
+    <section class="panel" id="sec-outreach">
+      <div class="panel-head">
+        <div>
+          <div class="panel-num">Section 02 · Direct Outreach</div>
+          <h2>Live Variable Personalizer (4 Hiring-Manager &amp; Executive Templates)</h2>
+          <p class="panel-sub">Fill <code>[Name]</code>, <code>[Company]</code>, <code>[Role]</code>, and optional <code>[Link]</code> once — all 4 three-sentence notes update live.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-sm" id="clearVarsBtn" type="button">Clear Variables</button>
+          <button class="btn btn-rust btn-sm" id="copyAllTplBtn" type="button">Copy All 4 Templates</button>
+        </div>
+      </div>
+
+      <div class="var-bar">
+        <div class="var-grid">
+          <div class="var-field">
+            <label for="varName">[Name]</label>
+            <input id="varName" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" />
+          </div>
+          <div class="var-field">
+            <label for="varCompany">[Company]</label>
+            <input id="varCompany" type="text" placeholder="e.g. JPMorganChase" autocomplete="off" />
+          </div>
+          <div class="var-field">
+            <label for="varRole">[Role]</label>
+            <input id="varRole" type="text" placeholder="e.g. Staff AI Platform Engineer" autocomplete="off" />
+          </div>
+          <div class="var-field">
+            <label for="varLink">[Link] (optional override)</label>
+            <input id="varLink" type="url" placeholder="Default: each template's live URL" autocomplete="off" />
+          </div>
+        </div>
+        <div class="preset-row">
+          <span>Quick Test Presets:</span>
+          <button class="btn btn-sm preset-btn" type="button" data-name="Elena Vance" data-company="NVIDIA" data-role="Staff Inference Systems Engineer" data-link="">Platform / Inference</button>
+          <button class="btn btn-sm preset-btn" type="button" data-name="Marcus Chen" data-company="JPMorganChase" data-role="VP AI Security &amp; Model Risk" data-link="">AI Security / Risk</button>
+          <button class="btn btn-sm preset-btn" type="button" data-name="Priya Nair" data-company="Palantir" data-role="Forward-Deployed AI Architect" data-link="">Forward-Deployed</button>
+          <button class="btn btn-sm preset-btn" type="button" data-name="David Morales" data-company="UnitedHealth Group" data-role="Chief AI Officer" data-link="">Executive / CAIO</button>
+        </div>
+      </div>
+
+      <div class="tpl-grid" id="templateGrid"></div>
+    </section>
+
+    <!-- SECTION 3: SUBSTACK / MEDIUM LONG-FORM OUTLINE -->
+    <section class="panel" id="sec-outline">
+      <div class="panel-head">
+        <div>
+          <div class="panel-num">Section 03 · Long-Form Publishing</div>
+          <h2>Substack / Medium Long-Form Launch Outline</h2>
+          <p class="panel-sub">Structured 5-part empirical essay outline with inline keynote chart anchors and live CTA links.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-sm" id="toggleRawMdBtn" type="button">Show Raw Markdown</button>
+          <button class="btn btn-rust" id="copyOutlineBtn" type="button">Copy Markdown Outline</button>
+        </div>
+      </div>
+
+      <div class="outline-list">
+          <div class="outline-row">
+            <div class="outline-label">Headline</div>
+            <div class="outline-body"><em>From Chat Demos to Verified Systems: What 23,893 Live AI Jobs Reveal About Production Engineering</em></div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">Section 1</div>
+            <div class="outline-body">The Iceberg Below the Demo (why a $500k enterprise copilot stalls at 7% adoption)</div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">Section 2</div>
+            <div class="outline-body">Follow the Payroll (exact Fortune 1000 vs. Open-Market pay hierarchy, including enriched <code>JF02</code>, <code>JF06</code>, <code>JF08</code>, and <code>JF10</code> niche tracks)</div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">Section 3</div>
+            <div class="outline-body">Six &quot;Aha&quot; Laws of Production AI (with inline charts from Slides 5–10 of the Master Keynote)</div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">Section 4</div>
+            <div class="outline-body">The 2026–2028 Frontier Horizon (Silicon/Optics, Sub-350ms Voice, Biotech Wet Labs, World Models &amp; Sparse Autoencoders)</div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">Section 5</div>
+            <div class="outline-body">Radical Engineering Honesty — What Our 9 Public Repos Prove (and What They Do Not Show)</div>
+          </div>
+          <div class="outline-row">
+            <div class="outline-label">CTA</div>
+            <div class="outline-body">Link to the live 16-slide PDF (<code><a href="https://meh" target="_blank" rel="noopener noreferrer">https://meh</a>tama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf</code>), Interactive 90-Topic Taxonomy (<code><a href="https://meh" target="_blank" rel="noopener noreferrer">https://meh</a>tama1234.github.io/ai-engineering-portfolio/docs/keynotes/taxonomy.html</code>), 17-Track Career Command Center (<code><a href="https://meh" target="_blank" rel="noopener noreferrer">https://meh</a>tama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html</code>), 12 F1000 Target Briefs (<code><a href="https://meh" target="_blank" rel="noopener noreferrer">https://meh</a>tama1234.github.io/fortune-1000-ai-jobs/target-briefs.html</code>), and 12-Track Interview Packs (<code><a href="https://meh" target="_blank" rel="noopener noreferrer">https://meh</a>tama1234.github.io/all-market-ai-jobs/interviews.html</code>).</div>
+          </div>
+      </div>
+
+      <textarea class="raw-md-box" id="rawOutlineBox" readonly aria-label="Raw Markdown Outline"># Substack / Medium Long-Form Launch Outline
+
+- **Headline:** *From Chat Demos to Verified Systems: What 23,893 Live AI Jobs Reveal About Production Engineering*
+- **Section 1:** The Iceberg Below the Demo (why a $500k enterprise copilot stalls at 7% adoption)
+- **Section 2:** Follow the Payroll (exact Fortune 1000 vs. Open-Market pay hierarchy, including enriched `JF02`, `JF06`, `JF08`, and `JF10` niche tracks)
+- **Section 3:** Six &quot;Aha&quot; Laws of Production AI (with inline charts from Slides 5–10 of the Master Keynote)
+- **Section 4:** The 2026–2028 Frontier Horizon (Silicon/Optics, Sub-350ms Voice, Biotech Wet Labs, World Models &amp; Sparse Autoencoders)
+- **Section 5:** Radical Engineering Honesty — What Our 9 Public Repos Prove (and What They Do Not Show)
+- **CTA:** Link to the live 16-slide PDF (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf`), Interactive 90-Topic Taxonomy (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/taxonomy.html`), 17-Track Career Command Center (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html`), 12 F1000 Target Briefs (`https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html`), and 12-Track Interview Packs (`https://mehtama1234.github.io/all-market-ai-jobs/interviews.html`).</textarea>
+    </section>
+
+    <!-- SECTION 4: QUICK-COPY LIVE URL BANK -->
+    <section class="panel" id="sec-urlbank">
+      <div class="panel-head">
+        <div>
+          <div class="panel-num">Section 04 · Verified Links</div>
+          <h2>Quick-Copy Live URL Bank (9 Proof Repos &amp; All GitHub Pages Hubs)</h2>
+          <p class="panel-sub">Filter by repository, track, or hub — every entry has a 1-click Copy URL action and direct live link.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-rust btn-sm" id="copyAllUrlsBtn" type="button">Copy Full URL Index (MD)</button>
+        </div>
+      </div>
+
+      <div class="bank-controls">
+        <input class="bank-search" id="urlSearch" type="search" placeholder="Filter repos, tracks (JF04, NE02), or hubs (F1000, tracker, skills, matcher)..." />
+        <button class="filter-pill active" data-filter="all" type="button">All Assets</button>
+        <button class="filter-pill" data-filter="repos" type="button">9 Proof Repos</button>
+        <button class="filter-pill" data-filter="portfolio" type="button">Portfolio &amp; Career Kit</button>
+        <button class="filter-pill" data-filter="f1000" type="button">Fortune 1000 Hub</button>
+        <button class="filter-pill" data-filter="allmarket" type="button">All-Market &amp; Startups</button>
+      </div>
+
+      <div id="urlBankContainer"></div>
+    </section>
+
+    <!-- FOOTER: WHAT THIS DOES NOT SHOW -->
+    <footer class="boundary-footer" id="what-this-does-not-show">
+      <div class="kicker">Explicit Evidence Boundary</div>
+      <h2>What This Does Not Show</h2>
+      <ul>
+        <li><strong>Unlisted hiring &amp; private compensation:</strong> All job counts and salary medians reflect publicly advertised requisitions and disclosed base ranges only, excluding unlisted executive searches, equity/RSU packages, and private ATS feeds.</li>
+        <li><strong>Commercial deployment &amp; hardware tape-out proof:</strong> The 9 standalone proof repositories verify deterministic local and CI behavior (latency, gates, audit logs, controlled alignment sweeps, Triton/RTL functional equivalence, and 2D CBF safety envelopes), not customer production ARR, foundry PDK silicon tape-out, or formal third-party regulatory certification.</li>
+        <li><strong>Local-only publishing studio:</strong> This page runs 100% locally in your browser with zero external CDNs, zero telemetry, and zero outbound API calls. Clicking Copy places text on your local clipboard; it never auto-posts to LinkedIn, Substack, or email.</li>
+      </ul>
+      <div class="footer-links">
+        <a href="../index.html">← Unified Portfolio Hub</a>
+        <a href="00_state_of_production_ai_2026_keynote.html">16-Slide Master Keynote</a>
+        <a href="taxonomy.html">90-Topic Taxonomy</a>
+        <a href="../proofs.html">9-Repo Engineering Proofs</a>
+        <a href="../career-kit/apply.html">Ready-to-Apply Command Center</a>
+        <a href="DISTRIBUTION_KIT.md">Source Markdown (DISTRIBUTION_KIT.md)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (function() {
+    const DATA = {"linkedinPost": "We audited 23,893 live AI job postings across Startups (21,328 ATS roles), 100% of the Fortune 1000 (1,203 live roles across 264 hiring enterprises, 0 opaque sectors), and 873 Open-Market employers (1,362 deduplicated roles) — and built 9 standalone public engineering systems to test what actually breaks in production.\n\nHere are 6 plain-English findings from our 16-slide Keynote & 90-topic AI Engineering Taxonomy:\n\n1. Follow the payroll, not the hype: The highest median base salaries in our live census go to AI Security ($240k), Inference & Platform ($228.7k), Forward-Deployed Delivery ($222.8k), and Physical AI ($202.3k) — not generic prompt engineering.\n2. The 20/80 Iceberg Rule: The language model is only 20% of a production system. The other 80% is legacy plumbing, runtime security, tail-latency/cost caps, citation verification, regression evals, and human sign-off.\n3. Dirty data breaks stronger optimization: In our controlled DPO alignment sweep (dataforge-align), stronger optimization on uncleaned preference pairs dropped holdout accuracy from 100% to 81.25% — while cleaning the exact same dataset held 100% (+18.75 points) and cut holdout loss 6×.\n4. Memory wires set your AI bill: Moving a weight from off-chip HBM costs ~100× more energy than multiplying it (silicon-roofline-rtl + triton-kernel-lab). Continuous batching, KV-cache reuse, and hard per-tenant spend caps (HTTP 429) decide unit economics.\n5. Confidence without a citation is a legal liability: Teaching a regulated RAG system when to say \"I don't have enough evidence — escalating to a human\" clears Legal faster than chasing a 2% benchmark bump.\n6. 95% per step is only 35.8% over 20 steps: Both physical robotics (physai-safety-sim, 0.95^20) and enterprise pilots (4 independent stakeholder kill switches) fail without deterministic safety envelopes outside the model.\n\nEvery slide includes an explicit \"What This Does Not Show\" boundary separating verified local/CI receipts from physical hardware certification or live commercial ARR.\n\nExplore the live 136-slide zero-CDN library, 90-topic interactive taxonomy, 17-track Career Command Center (with Ready-to-Apply Packs, 1-Page Resume Builder, and Application Pipeline Tracker), 12 F1000 Target Briefs, and all 9 public repos here:\nhttps://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html", "substackMarkdown": "# Substack / Medium Long-Form Launch Outline\n\n- **Headline:** *From Chat Demos to Verified Systems: What 23,893 Live AI Jobs Reveal About Production Engineering*\n- **Section 1:** The Iceberg Below the Demo (why a $500k enterprise copilot stalls at 7% adoption)\n- **Section 2:** Follow the Payroll (exact Fortune 1000 vs. Open-Market pay hierarchy, including enriched `JF02`, `JF06`, `JF08`, and `JF10` niche tracks)\n- **Section 3:** Six \"Aha\" Laws of Production AI (with inline charts from Slides 5–10 of the Master Keynote)\n- **Section 4:** The 2026–2028 Frontier Horizon (Silicon/Optics, Sub-350ms Voice, Biotech Wet Labs, World Models & Sparse Autoencoders)\n- **Section 5:** Radical Engineering Honesty — What Our 9 Public Repos Prove (and What They Do Not Show)\n- **CTA:** Link to the live 16-slide PDF (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf`), Interactive 90-Topic Taxonomy (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/taxonomy.html`), 17-Track Career Command Center (`https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html`), 12 F1000 Target Briefs (`https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html`), and 12-Track Interview Packs (`https://mehtama1234.github.io/all-market-ai-jobs/interviews.html`).", "templates": [{"id": "tpl-a", "code": "A", "title": "AI Platform, Agents & Inference Roles", "tracks": "JF04 / JF05", "default_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html", "template": "Hi [Name] — I saw your team is hiring for [Role] focused on production AI reliability and serving economics. I recently built open, CI-verified control-plane, serving, and GPU kernel systems (ai-platform-mesh with a 24/24 pre-release gate, 41 ms p95 latency, and hard tenant spend caps, plus inferlens-bench and triton-kernel-lab for roofline and failover sizing) alongside a 16-slide empirical analysis of 23,893 live AI roles. Happy to share the 90-second interactive tour or walk through the architecture if helpful: [Link]."}, {"id": "tpl-b", "code": "B", "title": "AI Security, Safety & Compliance Roles", "tracks": "JF09", "default_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html", "template": "Hi [Name] — I noticed [Company] is scaling AI Security & Model Risk engineering. I built trustplane-firewall (runtime prompt-injection shield blocking 41/42 adversarial probes while explicitly logging its 1 known bypass case to prove layered defense, 64/64 tests) and clinical-audit-workbench (HIPAA Safe Harbor + 21 CFR Part 11 audit exports). Would love to share a 2-minute walkthrough of how we structure tamper-evident AI audit trails: [Link]."}, {"id": "tpl-c", "code": "C", "title": "Forward-Deployed AI Architect / Solutions Engineering", "tracks": "JF11", "default_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "template": "Hi [Name] — I saw [Company] is growing its Forward-Deployed AI team to get enterprise customers out of pilot purgatory. I built a single-container Embedded Mode pilot studio (ai-platform-mesh) with live customer-document ingest, zero-leak memory-only BYOK routing, 3-role human sign-off, and downloadable SHA-256 Proof Receipts designed to clear InfoSec, Legal, and Finance in 30 days. Happy to send over the 16-slide executive deck or custom Fortune 1000 target brief if useful: [Link]."}, {"id": "tpl-d", "code": "D", "title": "Executive / CAIO, AI Product & Governance Roles", "tracks": "NE01 / JF12", "default_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf", "template": "Hi [Name] — We recently completed a live audit of 1,000 Fortune 1000 enterprises (0 opaque sectors) and 23,893 AI roles, pairing it with a 16-slide executive keynote on consolidating pilot sprawl into P&L-backed workflows with hard FinOps caps and signed audit receipts. I'd be glad to send over the print-ready PDF and interactive 90-topic trend taxonomy if it's useful for your quarterly planning: [Link]."}], "proofRepos": [{"num": "01", "name": "ai-platform-mesh", "url": "https://github.com/mehtama1234/ai-platform-mesh", "tracks": ["JF04", "JF05", "JF11", "JF12", "NE01", "NE05"], "receipt": "24/24 pre-release gates, 41 ms p95 control-plane latency, hard tenant spend caps (HTTP 429), 3-role human sign-off, SHA-256 Proof Receipts."}, {"num": "02", "name": "vericite-rag", "url": "https://github.com/mehtama1234/vericite-rag", "tracks": ["JF03", "JF10", "JF11", "NE02"], "receipt": "Citation-verified grounded RAG with deterministic ABSTAIN_ESCALATE behavior when evidence is incomplete."}, {"num": "03", "name": "inferlens-bench", "url": "https://github.com/mehtama1234/inferlens-bench", "tracks": ["JF05", "JF06", "NE03"], "receipt": "Analytical roofline, KV-cache memory pressure, and multi-region failover capacity/FinOps sizing."}, {"num": "04", "name": "dataforge-align", "url": "https://github.com/mehtama1234/dataforge-align", "tracks": ["JF01", "JF02"], "receipt": "Controlled DPO preference-curation sweep: +18.75-point holdout accuracy recovery and 6x lower holdout loss."}, {"num": "05", "name": "trustplane-firewall", "url": "https://github.com/mehtama1234/trustplane-firewall", "tracks": ["JF09", "JF04", "NE02", "NE05"], "receipt": "Runtime prompt-injection firewall blocking 41/42 adversarial probes while explicitly logging its 1 known bypass case (64/64 tests)."}, {"num": "06", "name": "clinical-audit-workbench", "url": "https://github.com/mehtama1234/clinical-audit-workbench", "tracks": ["JF10", "JF09", "NE02"], "receipt": "Deterministic HIPAA Safe Harbor PHI de-identification and 21 CFR Part 11 tamper-evident audit exports."}, {"num": "07", "name": "triton-kernel-lab", "url": "https://github.com/mehtama1234/triton-kernel-lab", "tracks": ["JF06", "JF01", "JF07", "NE03"], "receipt": "@triton.jit fused RMSNorm (2.5x HBM reduction), SRAM-tiled online-softmax FlashAttention (33.0x HBM reduction, max_abs_err < 1e-12), H100/B200 roofline."}, {"num": "08", "name": "silicon-roofline-rtl", "url": "https://github.com/mehtama1234/silicon-roofline-rtl", "tracks": ["JF07", "JF06", "NE03"], "receipt": "Synthesizable SystemVerilog INT8 weight-stationary MAC PE and 4x4 systolic array, bit-exact cycle-accurate verifier, 7nm energy balance (11.9x SRAM reuse savings)."}, {"num": "09", "name": "physai-safety-sim", "url": "https://github.com/mehtama1234/physai-safety-sim", "tracks": ["JF08", "NE05"], "receipt": "Deterministic stopping-distance Control Barrier Function (CBF) shield achieving 100.0% (200/200) episode safety satisfaction + ROS2-compatible JSONL telemetry."}], "hubUrls": [{"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "Unified Portfolio Hub (docs/index.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html", "note": "Primary entry point across 17 career playbooks, 3 market hubs, and 9 proof repos."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "Editorial Signal Desk Site (site/)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/", "note": "Compiled editorial flagship site and interactive Signal Desk workbench."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "16-Slide Flagship Master Keynote (HTML)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.html", "note": "Interactive zero-CDN flagship executive keynote deck."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "16-Slide Flagship Master Keynote (Print PDF)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf", "note": "Carousel-ready print PDF export of the Master Keynote."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "136-Slide Keynote Library", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/index.html", "note": "Full index of all 11 decks (136 slides) and deep-dive monographs."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "90-Topic Interactive Taxonomy (taxonomy.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/taxonomy.html", "note": "10 Trends -> 30 Sub-Trends -> 90 Sub-Sub-Trends explorer."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "Launch & Distribution Studio (distribution.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html", "note": "This interactive launch studio: LinkedIn post, outreach personalizer, outline, and URL bank."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "9-Repo Engineering Proofs Showcase (proofs.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/proofs.html", "note": "Filterable showcase of all 9 standalone public proof repos and verified CI receipts."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "Live Ecosystem Map & Receipt (ecosystem-status.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/ecosystem-status.html", "note": "Deterministic audit of all local HTML pages, census breakdown, and SQLite SHA-256 receipt."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "17-Track Career Command Center (51 Drills)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html", "note": "60-second role matcher, 17 conversion playbooks, and 51 timed 45-minute drills."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "17-Track Ready-to-Apply Command Center (apply.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/apply.html", "note": "Ready-to-apply outreach packets, hiring-manager notes, and proof checklists."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "1-Page Track-Tailored Resume Builder (resume-builder.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/resume-builder.html", "note": "ATS-ready 1-page resume composer with print-to-PDF and JSON export."}, {"group": "portfolio", "group_label": "Portfolio & Career Kit", "title": "Application & Outreach Pipeline Tracker (tracker.html)", "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html", "note": "Local-first pipeline tracker pre-seeded with F1000 target enterprises and stages."}, {"group": "f1000", "group_label": "Fortune 1000 Hub", "title": "Fortune 1000 AI Jobs Dashboard (1,000/1,000 Live)", "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/", "note": "1,203 live AI roles across 264 hiring enterprises, 1,000 audited companies, 0 opaque sectors."}, {"group": "f1000", "group_label": "Fortune 1000 Hub", "title": "F1000 12 Flagship Target Briefs (target-briefs.html)", "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "note": "Deep-dive enterprise target briefs mapping open AI roles, stack signals, and outreach angles."}, {"group": "f1000", "group_label": "Fortune 1000 Hub", "title": "F1000 21-Sector Matrix (sectors.html)", "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html", "note": "Cross-sector breakdown of Fortune 1000 AI demand, JD coverage, and disclosed base bands."}, {"group": "f1000", "group_label": "Fortune 1000 Hub", "title": "F1000 Company Lookup (company-lookup.html)", "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html", "note": "Instant lookup across all 1,000 audited Fortune 1000 enterprises and public ATS feeds."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "All-Market AI Jobs Atlas (17 Profiles)", "url": "https://mehtama1234.github.io/all-market-ai-jobs/", "note": "1,362 deduplicated AI roles across 873 open-market employers (99.49% full JD coverage)."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "12-Track Live JD-Backed Interview Packs (interviews.html)", "url": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "note": "Interactive 12-track AI engineering interview packs and grading rubrics."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "All-Market Compensation Benchmark (comp-benchmark.html)", "url": "https://mehtama1234.github.io/all-market-ai-jobs/comp-benchmark.html", "note": "Zero-CDN salary and offer benchmark calculator anchored to disclosed base ranges."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "All-Market Skills Matrix (skills.html)", "url": "https://mehtama1234.github.io/all-market-ai-jobs/skills.html", "note": "Empirical co-occurrence and frequency matrix of production AI skills across full JDs."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "All-Market Role Matcher (matcher.html)", "url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html", "note": "Interactive role-matching tool scoring open-market AI requisitions against candidate skills."}, {"group": "allmarket", "group_label": "All-Market & Startup Hubs", "title": "Startup ATS Universe & Market Intelligence Atlas", "url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/", "note": "21,328 Wave 5 live postings across 670 AI startups, 389 ATS boards, 140 dossiers, and 180 patents."}]};
+    const LINKEDIN_LIMIT = 3000;
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      const done = () => {
+        const prev = defaultLabel || btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = prev;
+        btn.textContent = "Copied!";
+        btn.classList.add("btn-copied");
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("btn-copied");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    // --- Theme Toggle ---
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("signal_desk_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "Warm Paper" : "Dark Paper";
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("signal_desk_theme", next);
+      themeBtn.textContent = next === "dark" ? "Warm Paper" : "Dark Paper";
+    });
+
+    // --- Section 1: LinkedIn Editor & Character Meter ---
+    const editor = document.getElementById("linkedinEditor");
+    const charLabel = document.getElementById("charCountLabel");
+    const meterFill = document.getElementById("charMeterFill");
+    const meterRole = document.getElementById("charMeterRole");
+    const copyPostBtn = document.getElementById("copyPostBtn");
+    const resetPostBtn = document.getElementById("resetPostBtn");
+
+    function updateCharMeter() {
+      const len = editor.value.length;
+      const remaining = LINKEDIN_LIMIT - len;
+      const pct = Math.min(100, (len / LINKEDIN_LIMIT) * 100);
+      meterFill.style.width = pct.toFixed(1) + "%";
+      meterRole.setAttribute("aria-valuenow", String(len));
+      if (remaining >= 0) {
+        charLabel.textContent = len.toLocaleString() + " / 3,000 chars (" + remaining.toLocaleString() + " remaining)";
+        charLabel.classList.remove("over-limit");
+        meterFill.classList.remove("over-limit");
+      } else {
+        charLabel.textContent = len.toLocaleString() + " / 3,000 chars (" + Math.abs(remaining).toLocaleString() + " OVER limit)";
+        charLabel.classList.add("over-limit");
+        meterFill.classList.add("over-limit");
+      }
+    }
+
+    editor.addEventListener("input", updateCharMeter);
+    copyPostBtn.addEventListener("click", () => copyText(editor.value, copyPostBtn, "Copy LinkedIn Post"));
+    resetPostBtn.addEventListener("click", () => {
+      editor.value = DATA.linkedinPost;
+      updateCharMeter();
+    });
+    updateCharMeter();
+
+    // --- Section 2: Live Variable Personalizer ---
+    const varName = document.getElementById("varName");
+    const varCompany = document.getElementById("varCompany");
+    const varRole = document.getElementById("varRole");
+    const varLink = document.getElementById("varLink");
+    const tplGrid = document.getElementById("templateGrid");
+    const clearVarsBtn = document.getElementById("clearVarsBtn");
+    const copyAllTplBtn = document.getElementById("copyAllTplBtn");
+
+    function fillTemplatePlain(tpl) {
+      const nameVal = varName.value.trim() || "[Name]";
+      const compVal = varCompany.value.trim() || "[Company]";
+      const roleVal = varRole.value.trim() || "[Role]";
+      const linkVal = varLink.value.trim() || tpl.default_url || "[Link]";
+      return tpl.template
+        .replace(/\[Name\]/g, nameVal)
+        .replace(/\[Company\]/g, compVal)
+        .replace(/\[Role\]/g, roleVal)
+        .replace(/\[Link\]/g, linkVal);
+    }
+
+    function fillTemplateHtml(tpl) {
+      const nRaw = varName.value.trim();
+      const cRaw = varCompany.value.trim();
+      const rRaw = varRole.value.trim();
+      const lRaw = varLink.value.trim();
+
+      const nHtml = nRaw
+        ? '<span class="var-filled">' + escHtml(nRaw) + '</span>'
+        : '<span class="var-placeholder">[Name]</span>';
+      const cHtml = cRaw
+        ? '<span class="var-filled">' + escHtml(cRaw) + '</span>'
+        : '<span class="var-placeholder">[Company]</span>';
+      const rHtml = rRaw
+        ? '<span class="var-filled">' + escHtml(rRaw) + '</span>'
+        : '<span class="var-placeholder">[Role]</span>';
+      const lHtml = lRaw
+        ? '<span class="var-filled">' + escHtml(lRaw) + '</span>'
+        : `<a href="${escHtml(tpl.default_url)}" target="_blank" rel="noopener noreferrer">${escHtml(tpl.default_url)}</a>`;
+
+      return escHtml(tpl.template)
+        .replace(/\[Name\]/g, nHtml)
+        .replace(/\[Company\]/g, cHtml)
+        .replace(/\[Role\]/g, rHtml)
+        .replace(/\[Link\]/g, lHtml);
+    }
+
+    function renderTemplates() {
+      tplGrid.innerHTML = DATA.templates.map((tpl) => {
+        const plain = fillTemplatePlain(tpl);
+        const words = plain.split(/\s+/).filter(Boolean).length;
+        return (
+          '<article class="tpl-card">' +
+            '<div class="tpl-head">' +
+              '<div>' +
+                '<div class="tpl-code">TEMPLATE ' + escHtml(tpl.code) + '</div>' +
+                '<h3 class="tpl-title">' + escHtml(tpl.title) + '</h3>' +
+              '</div>' +
+              '<span class="track-chip">' + escHtml(tpl.tracks) + '</span>' +
+            '</div>' +
+            '<div class="tpl-body">' + fillTemplateHtml(tpl) + '</div>' +
+            '<div class="tpl-foot">' +
+              '<span>' + words + ' words · ' + plain.length + ' chars</span>' +
+              '<button class="btn btn-rust btn-sm tpl-copy-btn" type="button" data-tpl-id="' + escHtml(tpl.id) + '">Copy Template ' + escHtml(tpl.code) + '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      tplGrid.querySelectorAll(".tpl-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tpl = DATA.templates.find((t) => t.id === btn.dataset.tplId);
+          if (tpl) {
+            copyText(fillTemplatePlain(tpl), btn, "Copy Template " + tpl.code);
+          }
+        });
+      });
+    }
+
+    [varName, varCompany, varRole, varLink].forEach((inp) => {
+      inp.addEventListener("input", renderTemplates);
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        varName.value = btn.dataset.name || "";
+        varCompany.value = btn.dataset.company || "";
+        varRole.value = btn.dataset.role || "";
+        varLink.value = btn.dataset.link || "";
+        renderTemplates();
+      });
+    });
+
+    clearVarsBtn.addEventListener("click", () => {
+      varName.value = "";
+      varCompany.value = "";
+      varRole.value = "";
+      varLink.value = "";
+      renderTemplates();
+    });
+
+    copyAllTplBtn.addEventListener("click", () => {
+      const joined = DATA.templates.map((tpl) => {
+        return "### " + tpl.code + ". " + tpl.title + " (" + tpl.tracks + ")\n" + fillTemplatePlain(tpl);
+      }).join("\n\n");
+      copyText(joined, copyAllTplBtn, "Copy All 4 Templates");
+    });
+
+    renderTemplates();
+
+    // --- Section 3: Substack / Medium Outline ---
+    const copyOutlineBtn = document.getElementById("copyOutlineBtn");
+    const toggleRawMdBtn = document.getElementById("toggleRawMdBtn");
+    const rawOutlineBox = document.getElementById("rawOutlineBox");
+
+    copyOutlineBtn.addEventListener("click", () => {
+      copyText(DATA.substackMarkdown, copyOutlineBtn, "Copy Markdown Outline");
+    });
+
+    toggleRawMdBtn.addEventListener("click", () => {
+      const isVisible = rawOutlineBox.classList.toggle("visible");
+      toggleRawMdBtn.textContent = isVisible ? "Hide Raw Markdown" : "Show Raw Markdown";
+    });
+
+    // --- Section 4: Quick-Copy Live URL Bank ---
+    const urlSearch = document.getElementById("urlSearch");
+    const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+    const bankContainer = document.getElementById("urlBankContainer");
+    const copyAllUrlsBtn = document.getElementById("copyAllUrlsBtn");
+    let activeFilter = "all";
+
+    function renderUrlBank() {
+      const q = urlSearch.value.trim().toLowerCase();
+      let htmlParts = [];
+
+      const showRepos = activeFilter === "all" || activeFilter === "repos";
+      const filteredRepos = showRepos
+        ? DATA.proofRepos.filter((r) => !q || JSON.stringify(r).toLowerCase().includes(q))
+        : [];
+
+      if (filteredRepos.length > 0) {
+        htmlParts.push(
+          '<div class="bank-subhead">' +
+            '<span>Standalone Public Proof Repositories</span>' +
+            '<span>' + filteredRepos.length + ' / ' + DATA.proofRepos.length + ' repos</span>' +
+          '</div>' +
+          '<div class="url-grid">' +
+          filteredRepos.map((r) => {
+            const tracksHtml = r.tracks.map((t) => '<span class="track-chip">' + escHtml(t) + '</span>').join("");
+            return (
+              '<article class="url-card">' +
+                '<div class="url-card-top">' +
+                  '<span class="url-title">' + escHtml(r.num) + '. ' + escHtml(r.name) + '</span>' +
+                  '<span class="url-tag">Proof Repo</span>' +
+                '</div>' +
+                '<div class="url-tracks">' + tracksHtml + '</div>' +
+                '<div class="url-note">' + escHtml(r.receipt) + '</div>' +
+                '<div class="url-mono">' + escHtml(r.url) + '</div>' +
+                '<div class="url-actions">' +
+                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(r.url) + '">Copy URL</button>' +
+                  `<a class="btn btn-sm" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>` +
+                '</div>' +
+              '</article>'
+            );
+          }).join("") +
+          '</div>'
+        );
+      }
+
+      const showHubs = activeFilter !== "repos";
+      const filteredHubs = showHubs
+        ? DATA.hubUrls.filter((h) => {
+            if (activeFilter !== "all" && h.group !== activeFilter) return false;
+            if (!q) return true;
+            return JSON.stringify(h).toLowerCase().includes(q);
+          })
+        : [];
+
+      if (filteredHubs.length > 0) {
+        htmlParts.push(
+          '<div class="bank-subhead">' +
+            '<span>Live GitHub Pages Hubs &amp; Interactive Assets</span>' +
+            '<span>' + filteredHubs.length + ' / ' + DATA.hubUrls.length + ' pages</span>' +
+          '</div>' +
+          '<div class="url-grid">' +
+          filteredHubs.map((h) => {
+            return (
+              '<article class="url-card">' +
+                '<div class="url-card-top">' +
+                  '<span class="url-title">' + escHtml(h.title) + '</span>' +
+                  '<span class="url-tag">' + escHtml(h.group_label) + '</span>' +
+                '</div>' +
+                '<div class="url-note">' + escHtml(h.note) + '</div>' +
+                '<div class="url-mono">' + escHtml(h.url) + '</div>' +
+                '<div class="url-actions">' +
+                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(h.url) + '">Copy URL</button>' +
+                  `<a class="btn btn-sm" href="${escHtml(h.url)}" target="_blank" rel="noopener noreferrer">Open Live ↗</a>` +
+                '</div>' +
+              '</article>'
+            );
+          }).join("") +
+          '</div>'
+        );
+      }
+
+      if (htmlParts.length === 0) {
+        htmlParts.push('<p class="panel-sub">No matching repositories or live URLs for "' + escHtml(urlSearch.value.trim()) + '".</p>');
+      }
+
+      bankContainer.innerHTML = htmlParts.join("");
+      bankContainer.querySelectorAll(".url-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.url || "", btn, "Copy URL"));
+      });
+    }
+
+    urlSearch.addEventListener("input", renderUrlBank);
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeFilter = pill.dataset.filter || "all";
+        filterPills.forEach((p) => p.classList.toggle("active", p === pill));
+        renderUrlBank();
+      });
+    });
+
+    copyAllUrlsBtn.addEventListener("click", () => {
+      const lines = [
+        "## Standalone Public Proof Repositories (9)",
+        ...DATA.proofRepos.map((r) => "- " + r.name + " (" + r.tracks.join(", ") + "): " + r.url),
+        "",
+        "## Live GitHub Pages Hubs & Interactive Tools",
+        ...DATA.hubUrls.map((h) => "- " + h.title + ": " + h.url),
+      ];
+      copyText(lines.join("\n"), copyAllUrlsBtn, "Copy Full URL Index (MD)");
+    });
+
+    renderUrlBank();
+  })();
+  </script>
+</body>
+</html>

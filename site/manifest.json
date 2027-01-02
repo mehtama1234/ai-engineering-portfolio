@@ -1,6 +1,6 @@
 {
   "contract": "ai-jobs.drawing-set-site.v1",
-  "file_count": 599,
+  "file_count": 600,
   "packages_done": 50,
   "chapters_done": 10,
   "files": {
@@ -401,8 +401,8 @@
       "sha256": "9694c81e5b31aa553eea4e76c800b12757342d90e3517197ab70e2ea8d52e0f8"
     },
     "docs/index.html": {
-      "bytes": 27618,
-      "sha256": "2d32f7e028dc523a25b21c356ce3c83edc4578ea9039bfb436466561bbb1b493"
+      "bytes": 27800,
+      "sha256": "d44dbceb45807ca189879aa3f1d6c987942279da4e7c4951ffbf7c93f746e327"
     },
     "docs/job-topic-research/checkpoint-2026-11-23.md": {
       "bytes": 5009,
@@ -579,6 +579,10 @@
     "docs/keynotes/DISTRIBUTION_KIT.md": {
       "bytes": 11817,
       "sha256": "b507cf07ef6493781cd680bf84bb5c9939f171d7b2caa56e80e2c44320ccc41f"
+    },
+    "docs/keynotes/distribution.html": {
+      "bytes": 64133,
+      "sha256": "994ce90100ce83d570f9698f442f3b6dadfb7877306fd3a368982eeb8f322d53"
     },
     "docs/keynotes/index.html": {
       "bytes": 18071,

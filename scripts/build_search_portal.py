@@ -161,6 +161,17 @@ def build_hub_entries() -> list[dict[str, Any]]:
             ["executive", "one pager", "pdf", "print", "summary", "board", "sheet"],
         ),
         (
+            "hub-portfolio-downloads",
+            "PDF Library",
+            "Unified Print & PDF Download Library (54 PDFs)",
+            "docs/downloads.html · 54 US-Letter Print-Ready PDFs",
+            "Zero-CDN searchable vault of all 54 print-ready US-Letter PDFs across the 3 hubs: 5 executive decks & reports, 17/17 track resume blueprints, 20/20 flagship F1000 briefs, and 12/12 5-round interview packs.",
+            "downloads.html",
+            False,
+            ["54 PDFs", "Downloads", "US-Letter"],
+            ["pdf", "downloads", "library", "print", "resumes", "briefs", "interview packs", "keynote", "executive", "54"],
+        ),
+        (
             "hub-portfolio-ecosystem-status",
             "Audit Receipt",
             "Live Ecosystem Map & Verification Receipt",

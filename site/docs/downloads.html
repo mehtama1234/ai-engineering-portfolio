@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Print &amp; PDF Download Library (54 PDFs) · Signal Desk</title>
+<style>
+  :root {
+    --paper: #f3ede2;
+    --paper-card: #faf6ee;
+    --paper-subtle: #ede4d5;
+    --ink: #1f1b18;
+    --ink-muted: #5a5149;
+    --rule: #d6cbb9;
+    --rust: #9a4a22;
+    --rust-dark: #783717;
+    --rust-tint: #f4e6dc;
+    --ochre: #8a5a18;
+    --ochre-tint: #f5ecdc;
+    --slate: #3b4252;
+    --slate-tint: #e8e4dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a {
+    color: var(--rust-dark);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--rust);
+    text-decoration: underline;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    background: var(--paper-subtle);
+    color: var(--ink);
+    font: 700 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .masthead {
+    background: var(--paper-card);
+    border-bottom: 2px solid var(--ink);
+    padding: 18px 20px 16px;
+  }
+
+  .masthead-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .masthead-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .eyebrow {
+    font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 5px;
+  }
+
+  h1 {
+    margin: 0;
+    font: 700 clamp(24px, 3vw, 34px)/1.14 Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    max-width: 78ch;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .nav-pill:hover {
+    border-color: var(--rust);
+    color: var(--rust-dark);
+    text-decoration: none;
+  }
+  .nav-pill.primary {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--paper-card);
+  }
+  .nav-pill.primary:hover {
+    background: var(--rust-dark);
+    color: var(--paper-card);
+  }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 22px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .kpi-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--rust);
+    padding: 12px 14px;
+    min-width: 0;
+  }
+
+  .kpi-label {
+    font: 700 10.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .kpi-value {
+    font: 700 22px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink);
+    margin: 5px 0 3px;
+  }
+
+  .kpi-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .control-panel {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--rust);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .search-box-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 78px 12px 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: 600 14.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--rust);
+    background: var(--paper-card);
+  }
+
+  .search-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 5px 10px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .search-clear-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust-dark);
+  }
+
+  .shortcut-hint {
+    font: 600 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-muted);
+  }
+
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chips-label {
+    font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-right: 4px;
+  }
+
+  .chip-btn {
+    padding: 5px 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    cursor: pointer;
+  }
+  .chip-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust-dark);
+    background: var(--rust-tint);
+  }
+  .chip-btn.active {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--paper-card);
+  }
+
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .cat-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust-dark);
+  }
+  .cat-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper-card);
+  }
+
+  .cat-count {
+    padding: 1px 6px;
+    background: var(--paper-subtle);
+    color: var(--ink);
+    font-size: 11px;
+  }
+  .cat-btn.active .cat-count {
+    background: var(--rust);
+    color: var(--paper-card);
+  }
+
+  .results-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .results-status {
+    font: 700 13px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink);
+  }
+
+  .results-note {
+    font: 600 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-muted);
+  }
+
+  .pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pdf-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pdf-card:hover {
+    border-color: var(--rust);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .cat-badge {
+    padding: 2px 7px;
+    font: 700 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--rule);
+    background: var(--paper-subtle);
+    color: var(--ink);
+  }
+  .cat-badge.cat-executive { background: var(--rust-tint); border-color: var(--rust); color: var(--rust-dark); }
+  .cat-badge.cat-resumes { background: var(--ochre-tint); border-color: var(--ochre); color: var(--ochre); }
+  .cat-badge.cat-f1000 { background: var(--slate-tint); border-color: var(--slate); color: var(--slate); }
+  .cat-badge.cat-interviews { background: var(--paper-subtle); border-color: var(--ink); color: var(--ink); }
+
+  .item-badge {
+    font: 700 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--rust);
+  }
+
+  .meta-pill {
+    font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-muted);
+  }
+
+  .pdf-card h3 {
+    margin: 0;
+    font: 700 17.5px/1.25 Georgia, "Times New Roman", serif;
+    overflow-wrap: anywhere;
+  }
+
+  .pdf-card h3 a {
+    color: var(--ink);
+  }
+  .pdf-card h3 a:hover {
+    color: var(--rust);
+  }
+
+  .card-file {
+    font: 600 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .card-summary {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink);
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag-chip {
+    padding: 2px 7px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font: 600 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--rule);
+    align-items: center;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--rust-dark);
+    font: 700 11.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .action-btn:hover {
+    border-color: var(--rust);
+    background: var(--rust-tint);
+    text-decoration: none;
+  }
+  .action-btn.primary-dl {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--paper-card);
+  }
+  .action-btn.primary-dl:hover {
+    background: var(--rust-dark);
+    color: var(--paper-card);
+  }
+  .action-btn.copied {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper-card);
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--paper-card);
+    border: 1px dashed var(--rust);
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  .boundary-footer {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    padding: 18px 20px;
+    min-width: 0;
+  }
+
+  .boundary-footer h2 {
+    margin: 0 0 8px;
+    font: 700 17px/1.25 Georgia, "Times New Roman", serif;
+  }
+
+  .boundary-footer ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--ink-muted);
+  }
+
+  .boundary-footer li {
+    margin-bottom: 6px;
+  }
+
+  .foot-meta {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .foot-meta > *,
+  code {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  @media (max-width: 980px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pdf-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    .masthead { padding: 14px 12px 12px; }
+    .wrap { padding: 16px 12px 42px; }
+    .control-panel { padding: 14px 12px; }
+    .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .pdf-card { padding: 13px 12px; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div>
+          <div class="eyebrow">Signal Desk · Print &amp; PDF Distribution Vault</div>
+          <h1>Unified Print &amp; PDF Download Library</h1>
+          <p class="subtitle">
+            All 54 print-ready US-Letter PDFs across the 3 live hubs: 5 executive decks &amp; market reports,
+            17/17 track-tailored ATS resume blueprints (JF01–JF12, NE01–NE05), 20/20 flagship Fortune 1000
+            target-company briefs, and 12/12 5-round technical interview prep packs.
+          </p>
+        </div>
+      </div>
+      <nav class="nav-bar" aria-label="Signal Desk Navigation">
+        <a class="nav-pill primary" href="index.html">Portfolio Hub</a>
+        <a class="nav-pill" href="executive-sheet.html">1-Page Executive Sheet</a>
+        <a class="nav-pill" href="proofs.html">9-Repo Proofs</a>
+        <a class="nav-pill" href="search.html">Ecosystem Search</a>
+        <a class="nav-pill" href="career-kit/apply.html">Apply Packs</a>
+        <a class="nav-pill" href="career-kit/resume-builder.html">Resume Builder</a>
+        <a class="nav-pill" href="ecosystem-status.html">Ecosystem Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpi-grid" aria-label="PDF Vault Totals">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Print PDFs</div>
+        <div class="kpi-value">54</div>
+        <div class="kpi-note">US-Letter print-ready across 3 hubs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Executive Decks &amp; Reports</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">Keynote, 1-Pager, F1000, Pulse, Census</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Track Resume Blueprints</div>
+        <div class="kpi-value">17/17</div>
+        <div class="kpi-note">JF01–JF12 &amp; NE01–NE05 (SHA-256)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">F1000 Target Briefs</div>
+        <div class="kpi-value">20/20</div>
+        <div class="kpi-note">Flagship enterprise outreach PDFs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Interview Prep Packs</div>
+        <div class="kpi-value">12/12</div>
+        <div class="kpi-note">5-round technical rubrics (JF01–JF12)</div>
+      </div>
+    </section>
+
+    <section class="control-panel" aria-label="Filter and Search PDFs">
+      <div class="search-box-row">
+        <div class="search-input-wrap">
+          <input
+            id="pdfSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search 54 PDFs by track (JF06, NE01), company (Nvidia, Visa), topic (HIPAA, FinOps)..."
+            aria-label="Search 54 print-ready PDFs"
+            autocomplete="off"
+          >
+          <button id="clearSearch" class="search-clear-btn" type="button">Clear</button>
+        </div>
+        <div class="shortcut-hint">Press <kbd>/</kbd> to focus · <kbd>Esc</kbd> to clear</div>
+      </div>
+
+      <div class="chips-row" aria-label="Quick filter tags">
+        <span class="chips-label">Quick Filters:</span>
+        <button type="button" class="chip-btn" data-query="Keynote">Keynote</button>
+          <button type="button" class="chip-btn" data-query="JF06">JF06</button>
+          <button type="button" class="chip-btn" data-query="NE01">NE01</button>
+          <button type="button" class="chip-btn" data-query="Nvidia">Nvidia</button>
+          <button type="button" class="chip-btn" data-query="HIPAA">HIPAA</button>
+          <button type="button" class="chip-btn" data-query="FinOps">FinOps</button>
+          <button type="button" class="chip-btn" data-query="Robotics">Robotics</button>
+          <button type="button" class="chip-btn" data-query="F1000">F1000</button>
+      </div>
+
+      <div class="cat-bar" role="group" aria-label="PDF Categories">
+        <button type="button" class="cat-btn active" data-cat="all" aria-pressed="true"><span>All PDFs</span> <span class="cat-count" data-count-for="all">54</span></button>
+          <button type="button" class="cat-btn" data-cat="executive" aria-pressed="false"><span>Executive Decks & Reports</span> <span class="cat-count" data-count-for="executive">5</span></button>
+          <button type="button" class="cat-btn" data-cat="resumes" aria-pressed="false"><span>Track Resume Blueprints</span> <span class="cat-count" data-count-for="resumes">17</span></button>
+          <button type="button" class="cat-btn" data-cat="f1000" aria-pressed="false"><span>F1000 Target Briefs</span> <span class="cat-count" data-count-for="f1000">20</span></button>
+          <button type="button" class="cat-btn" data-cat="interviews" aria-pressed="false"><span>5-Round Interview Packs</span> <span class="cat-count" data-count-for="interviews">12</span></button>
+      </div>
+    </section>
+
+    <section aria-label="PDF Catalog Results">
+      <div class="results-meta">
+        <div id="resultsStatus" class="results-status">Showing 54 of 54 print-ready PDFs</div>
+        <div class="results-note">Direct Download PDF + Copy Direct Canonical URL on every item</div>
+      </div>
+      <div id="pdfGrid" class="pdf-grid" aria-live="polite"></div>
+    </section>
+
+    <footer class="boundary-footer">
+      <h2>What This Does Not Show</h2>
+      <ul>
+        <li>
+          <strong>No external CDN dependencies or third-party PDF viewers:</strong> This library renders
+          entirely offline with zero external scripts, fonts, or stylesheets. Local Portfolio Hub PDFs
+          (19 files) are served directly from <code>docs/</code>; Fortune 1000 (21 files) and All-Market
+          (14 files) PDFs link directly to their canonical GitHub Pages static endpoints.
+        </li>
+        <li>
+          <strong>Static print snapshots, not live ATS feeds:</strong> Every PDF is a deterministic
+          US-Letter export generated from the verified census snapshot (23,893 live postings across
+          Startup ATS, Fortune 1000, and All-Market hubs). Check the interactive hubs for live filters
+          and source JSON/CSV feeds.
+        </li>
+        <li>
+          <strong>Templates require personalization before submission:</strong> The 17 track resume
+          blueprints are structural ATS-ready proofs; use the interactive
+          <a href="career-kit/resume-builder.html">Resume Builder</a> to tailor metrics and contact
+          details before sending to an employer.
+        </li>
+      </ul>
+      <div class="foot-meta">
+        <span>Manifest Source: <code>docs/career-kit/pdfs/pdf_manifest.json</code> · 54 Print-Ready US-Letter PDFs</span>
+        <span>Theme: Signal Desk Ink-and-Paper · Zero External CDNs · LF-Only</span>
+      </div>
+    </footer>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATALOG = [{"id": "exec-flagship-keynote", "category": "executive", "badge": "EXEC 01 · DECK", "hub": "Portfolio Hub", "title": "State of Production AI 2026 Flagship Keynote (16 Slides)", "filename": "00_state_of_production_ai_2026_keynote.pdf", "href": "keynotes/00_state_of_production_ai_2026_keynote.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/00_state_of_production_ai_2026_keynote.pdf", "external": false, "size_label": "300.0 KB", "sha256_short": "1d441501701f", "summary": "16-slide print-ready flagship keynote synthesizing 23,893 live AI postings, payroll hierarchy, FinOps caps, and 4-stakeholder governance.", "tags": ["Keynote", "16 Slides", "Portfolio Hub", "Local PDF"], "source_href": "keynotes/00_state_of_production_ai_2026_keynote.html", "source_label": "HTML Deck"}, {"id": "exec-portfolio-sheet", "category": "executive", "badge": "EXEC 02 · 1-PAGER", "hub": "Portfolio Hub", "title": "1-Page Executive Portfolio Sheet (2027)", "filename": "EXECUTIVE_PORTFOLIO_SHEET_2027.pdf", "href": "EXECUTIVE_PORTFOLIO_SHEET_2027.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/EXECUTIVE_PORTFOLIO_SHEET_2027.pdf", "external": false, "size_label": "103.6 KB", "sha256_short": "6fbc745e57c5", "summary": "Single-page US-Letter executive summary of the 23,893-posting census, 17 career tracks, and 9 standalone engineering proof repositories.", "tags": ["Executive", "1-Pager", "Portfolio Hub", "Local PDF"], "source_href": "executive-sheet.html", "source_label": "HTML Sheet"}, {"id": "exec-f1000-briefing", "category": "executive", "badge": "EXEC 03 · F1000", "hub": "Fortune 1000 Hub", "title": "Fortune 1000 AI Hiring Executive Briefing (2027)", "filename": "F1000_EXECUTIVE_BRIEFING_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/F1000_EXECUTIVE_BRIEFING_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/F1000_EXECUTIVE_BRIEFING_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Board-ready Fortune 1000 AI hiring report covering all 1,000 audited enterprises, 1,203 live postings, 21 sectors, and 307 salary bands.", "tags": ["Fortune 1000", "21 Sectors", "Executive", "Remote PDF"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/", "source_label": "F1000 Hub"}, {"id": "exec-all-market-digest", "category": "executive", "badge": "EXEC 04 · PULSE", "hub": "All-Market Hub", "title": "All-Market AI Jobs Pulse Digest (2027)", "filename": "ALL_MARKET_PULSE_DIGEST_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/ALL_MARKET_PULSE_DIGEST_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/ALL_MARKET_PULSE_DIGEST_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Printable market digest across 1,362 live open-market AI postings (99.49% full JD coverage) and 375 disclosed compensation ranges.", "tags": ["All-Market", "Pulse Digest", "Salaries", "Remote PDF"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/", "source_label": "All-Market Hub"}, {"id": "exec-cross-census", "category": "executive", "badge": "EXEC 05 · CENSUS", "hub": "All-Market Hub", "title": "Cross-Census AI Labor Market Report (2027)", "filename": "CROSS_CENSUS_REPORT_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/CROSS_CENSUS_REPORT_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/CROSS_CENSUS_REPORT_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Comparative cross-census synthesis contrasting 21,328 Startup ATS roles, 1,203 Fortune 1000 roles, and 1,362 All-Market roles.", "tags": ["Cross-Census", "23,893 Roles", "Benchmarks", "Remote PDF"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/cross-census.html", "source_label": "Cross-Census HTML"}, {"id": "resume-jf01", "category": "resumes", "badge": "JF01 · RESUME", "hub": "Portfolio Hub", "title": "JF01 — Frontier Research & Pre-Training Resume Blueprint", "filename": "JF01_Frontier_Research_Pretraining_Resume.pdf", "href": "career-kit/pdfs/JF01_Frontier_Research_Pretraining_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF01_Frontier_Research_Pretraining_Resume.pdf", "external": false, "size_label": "73.2 KB", "sha256_short": "ccb530411105", "summary": "1-page US-Letter ATS resume blueprint for pre-training systems, scaling laws, distributed training, and data mixture ablations.", "tags": ["Technical", "JF01", "Pre-Training", "PyTorch", "Scaling"], "source_href": "career-kit/resume-builder.html?track=JF01", "source_label": "Customize in Builder"}, {"id": "resume-jf02", "category": "resumes", "badge": "JF02 · RESUME", "hub": "Portfolio Hub", "title": "JF02 — Post-Training, RL & Alignment Resume Blueprint", "filename": "JF02_Post_Training_RL_Alignment_Resume.pdf", "href": "career-kit/pdfs/JF02_Post_Training_RL_Alignment_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF02_Post_Training_RL_Alignment_Resume.pdf", "external": false, "size_label": "73.1 KB", "sha256_short": "24859c8e1d4f", "summary": "1-page US-Letter ATS resume blueprint for DPO/GRPO alignment, preference data curation, reward modeling, and eval harnesses.", "tags": ["Technical", "JF02", "Post-Training", "DPO", "RLHF"], "source_href": "career-kit/resume-builder.html?track=JF02", "source_label": "Customize in Builder"}, {"id": "resume-jf03", "category": "resumes", "badge": "JF03 · RESUME", "hub": "Portfolio Hub", "title": "JF03 — Applied AI, RAG & Data Science Resume Blueprint", "filename": "JF03_Applied_AI_RAG_Resume.pdf", "href": "career-kit/pdfs/JF03_Applied_AI_RAG_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF03_Applied_AI_RAG_Resume.pdf", "external": false, "size_label": "73.9 KB", "sha256_short": "1a67f81d7496", "summary": "1-page US-Letter ATS resume blueprint for citation-verified RAG, hybrid retrieval, deterministic abstention, and production evals.", "tags": ["Technical", "JF03", "RAG", "Citations", "Applied AI"], "source_href": "career-kit/resume-builder.html?track=JF03", "source_label": "Customize in Builder"}, {"id": "resume-jf04", "category": "resumes", "badge": "JF04 · RESUME", "hub": "Portfolio Hub", "title": "JF04 — Agents & Autonomous Coding Resume Blueprint", "filename": "JF04_Agents_Autonomous_Coding_Resume.pdf", "href": "career-kit/pdfs/JF04_Agents_Autonomous_Coding_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF04_Agents_Autonomous_Coding_Resume.pdf", "external": false, "size_label": "74.1 KB", "sha256_short": "df67d1e7f7a4", "summary": "1-page US-Letter ATS resume blueprint for tool-calling state machines, MCP sandboxing, spend caps, and coding agent harnesses.", "tags": ["Technical", "JF04", "Agents", "MCP", "Harness"], "source_href": "career-kit/resume-builder.html?track=JF04", "source_label": "Customize in Builder"}, {"id": "resume-jf05", "category": "resumes", "badge": "JF05 · RESUME", "hub": "Portfolio Hub", "title": "JF05 — Inference, Serving & AI Platform Resume Blueprint", "filename": "JF05_AI_Platform_Inference_Resume.pdf", "href": "career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF05_AI_Platform_Inference_Resume.pdf", "external": false, "size_label": "74.2 KB", "sha256_short": "bc03bca648e2", "summary": "1-page US-Letter ATS resume blueprint for roofline sizing, KV-cache budgets, multi-tenant control planes, and p95/p99 latency.", "tags": ["Technical", "JF05", "Inference", "vLLM", "Platform"], "source_href": "career-kit/resume-builder.html?track=JF05", "source_label": "Customize in Builder"}, {"id": "resume-jf06", "category": "resumes", "badge": "JF06 · RESUME", "hub": "Portfolio Hub", "title": "JF06 — GPU Kernels, Compilers & Training Infra Resume Blueprint", "filename": "JF06_GPU_Kernels_Compilers_Resume.pdf", "href": "career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF06_GPU_Kernels_Compilers_Resume.pdf", "external": false, "size_label": "76.1 KB", "sha256_short": "04ca62f1f83a", "summary": "1-page US-Letter ATS resume blueprint for CUDA/Triton kernel fusion, SRAM-tiled FlashAttention, and H100/B200 HBM optimization.", "tags": ["Technical", "JF06", "CUDA", "Triton", "Kernels"], "source_href": "career-kit/resume-builder.html?track=JF06", "source_label": "Customize in Builder"}, {"id": "resume-jf07", "category": "resumes", "badge": "JF07 · RESUME", "hub": "Portfolio Hub", "title": "JF07 — AI Hardware & Custom Silicon Resume Blueprint", "filename": "JF07_AI_Hardware_Custom_Silicon_Resume.pdf", "href": "career-kit/pdfs/JF07_AI_Hardware_Custom_Silicon_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF07_AI_Hardware_Custom_Silicon_Resume.pdf", "external": false, "size_label": "74.3 KB", "sha256_short": "85d8dd0c690d", "summary": "1-page US-Letter ATS resume blueprint for synthesizable SystemVerilog systolic arrays, INT8/FP8 quantization, and 7nm energy modeling.", "tags": ["Technical", "JF07", "SystemVerilog", "RTL", "Silicon"], "source_href": "career-kit/resume-builder.html?track=JF07", "source_label": "Customize in Builder"}, {"id": "resume-jf08", "category": "resumes", "badge": "JF08 · RESUME", "hub": "Portfolio Hub", "title": "JF08 — Robotics & Physical AI Resume Blueprint", "filename": "JF08_Robotics_Physical_AI_Resume.pdf", "href": "career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF08_Robotics_Physical_AI_Resume.pdf", "external": false, "size_label": "75.7 KB", "sha256_short": "3c6929d93b56", "summary": "1-page US-Letter ATS resume blueprint for Control Barrier Function safety shields, ROS2 telemetry, and sim-to-real latency budgets.", "tags": ["Technical", "JF08", "Robotics", "CBF", "ROS2"], "source_href": "career-kit/resume-builder.html?track=JF08", "source_label": "Customize in Builder"}, {"id": "resume-jf09", "category": "resumes", "badge": "JF09 · RESUME", "hub": "Portfolio Hub", "title": "JF09 — Security, Safety & Model Risk Resume Blueprint", "filename": "JF09_AI_Security_Risk_Resume.pdf", "href": "career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF09_AI_Security_Risk_Resume.pdf", "external": false, "size_label": "75.2 KB", "sha256_short": "0dd3f842f278", "summary": "1-page US-Letter ATS resume blueprint for runtime prompt-injection firewalls, red-teaming, SR 11-7 governance, and audit trails.", "tags": ["Technical", "JF09", "Security", "Firewall", "SR 11-7"], "source_href": "career-kit/resume-builder.html?track=JF09", "source_label": "Customize in Builder"}, {"id": "resume-jf10", "category": "resumes", "badge": "JF10 · RESUME", "hub": "Portfolio Hub", "title": "JF10 — Clinical, Bio & Regulated AI Resume Blueprint", "filename": "JF10_Clinical_Regulated_AI_Resume.pdf", "href": "career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF10_Clinical_Regulated_AI_Resume.pdf", "external": false, "size_label": "74.1 KB", "sha256_short": "350ae056e5fb", "summary": "1-page US-Letter ATS resume blueprint for HIPAA Safe Harbor de-identification, 21 CFR Part 11 hash-chained audits, and clinical RAG.", "tags": ["Technical", "JF10", "HIPAA", "21 CFR Part 11", "Clinical"], "source_href": "career-kit/resume-builder.html?track=JF10", "source_label": "Customize in Builder"}, {"id": "resume-jf11", "category": "resumes", "badge": "JF11 · RESUME", "hub": "Portfolio Hub", "title": "JF11 — Forward-Deployed & AI Solutions/GTM Resume Blueprint", "filename": "JF11_Forward_Deployed_Architect_Resume.pdf", "href": "career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF11_Forward_Deployed_Architect_Resume.pdf", "external": false, "size_label": "75.3 KB", "sha256_short": "22becb75b511", "summary": "1-page US-Letter ATS resume blueprint for 30-day enterprise pilots, zero-leak BYOK deployments, and executive architecture delivery.", "tags": ["Technical", "JF11", "Forward-Deployed", "BYOK", "Enterprise"], "source_href": "career-kit/resume-builder.html?track=JF11", "source_label": "Customize in Builder"}, {"id": "resume-jf12", "category": "resumes", "badge": "JF12 · RESUME", "hub": "Portfolio Hub", "title": "JF12 — AI Product, Design & Governance Ops Resume Blueprint", "filename": "JF12_AI_Product_Design_Governance_Resume.pdf", "href": "career-kit/pdfs/JF12_AI_Product_Design_Governance_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/JF12_AI_Product_Design_Governance_Resume.pdf", "external": false, "size_label": "74.8 KB", "sha256_short": "964a1ebe3c6f", "summary": "1-page US-Letter ATS resume blueprint for eval-driven PRDs, token unit economics, EU AI Act release gates, and abstention UX.", "tags": ["Technical", "JF12", "AI Product", "Governance", "FinOps"], "source_href": "career-kit/resume-builder.html?track=JF12", "source_label": "Customize in Builder"}, {"id": "resume-ne01", "category": "resumes", "badge": "NE01 · RESUME", "hub": "Portfolio Hub", "title": "NE01 — Chief AI Officer & Executive Strategy Resume Blueprint", "filename": "NE01_Chief_AI_Officer_Strategy_Resume.pdf", "href": "career-kit/pdfs/NE01_Chief_AI_Officer_Strategy_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/NE01_Chief_AI_Officer_Strategy_Resume.pdf", "external": false, "size_label": "73.5 KB", "sha256_short": "943a25a6ceb7", "summary": "1-page US-Letter executive resume blueprint for consolidating pilot sprawl into P&L-backed production AI operating models.", "tags": ["Executive / Public Sector", "NE01", "CAIO", "Strategy", "Board"], "source_href": "career-kit/resume-builder.html?track=NE01", "source_label": "Customize in Builder"}, {"id": "resume-ne02", "category": "resumes", "badge": "NE02 · RESUME", "hub": "Portfolio Hub", "title": "NE02 — AI Legal, IP & Privacy Governance Resume Blueprint", "filename": "NE02_AI_Legal_IP_Privacy_Resume.pdf", "href": "career-kit/pdfs/NE02_AI_Legal_IP_Privacy_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/NE02_AI_Legal_IP_Privacy_Resume.pdf", "external": false, "size_label": "74.0 KB", "sha256_short": "6dcd9191df3d", "summary": "1-page US-Letter resume blueprint for AI privacy, provenance, HIPAA/GDPR/EU AI Act controls, and technical legal counsel alignment.", "tags": ["Executive / Public Sector", "NE02", "Legal", "Privacy", "Compliance"], "source_href": "career-kit/resume-builder.html?track=NE02", "source_label": "Customize in Builder"}, {"id": "resume-ne03", "category": "resumes", "badge": "NE03 · RESUME", "hub": "Portfolio Hub", "title": "NE03 — AI Procurement, FinOps & Capacity Planning Resume Blueprint", "filename": "NE03_AI_Procurement_FinOps_Resume.pdf", "href": "career-kit/pdfs/NE03_AI_Procurement_FinOps_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/NE03_AI_Procurement_FinOps_Resume.pdf", "external": false, "size_label": "75.0 KB", "sha256_short": "3542d5ac3f54", "summary": "1-page US-Letter resume blueprint for GPU roofline economics, hard spend caps, token TCO modeling, and cloud vendor evaluation.", "tags": ["Executive / Public Sector", "NE03", "FinOps", "Procurement", "TCO"], "source_href": "career-kit/resume-builder.html?track=NE03", "source_label": "Customize in Builder"}, {"id": "resume-ne04", "category": "resumes", "badge": "NE04 · RESUME", "hub": "Portfolio Hub", "title": "NE04 — AI Workforce Enablement & Training Resume Blueprint", "filename": "NE04_AI_Workforce_Enablement_Resume.pdf", "href": "career-kit/pdfs/NE04_AI_Workforce_Enablement_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/NE04_AI_Workforce_Enablement_Resume.pdf", "external": false, "size_label": "74.1 KB", "sha256_short": "7c333e85ff07", "summary": "1-page US-Letter resume blueprint for enterprise AI curriculum design, 17-track role playbooks, and hands-on engineering drills.", "tags": ["Executive / Public Sector", "NE04", "Enablement", "Curriculum", "Training"], "source_href": "career-kit/resume-builder.html?track=NE04", "source_label": "Customize in Builder"}, {"id": "resume-ne05", "category": "resumes", "badge": "NE05 · RESUME", "hub": "Portfolio Hub", "title": "NE05 — Public Sector, Defense & National Labs AI Resume Blueprint", "filename": "NE05_Public_Sector_Defense_AI_Resume.pdf", "href": "career-kit/pdfs/NE05_Public_Sector_Defense_AI_Resume.pdf", "canonical_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pdfs/NE05_Public_Sector_Defense_AI_Resume.pdf", "external": false, "size_label": "75.5 KB", "sha256_short": "503a5e34e498", "summary": "1-page US-Letter resume blueprint for air-gapped zero-CDN delivery, FedRAMP/CMMC controls, audit trails, and safety envelopes.", "tags": ["Executive / Public Sector", "NE05", "Public Sector", "Defense", "FedRAMP"], "source_href": "career-kit/resume-builder.html?track=NE05", "source_label": "Customize in Builder"}, {"id": "f1000-nvidia", "category": "f1000", "badge": "F1000 #553 · BRIEF 01", "hub": "Fortune 1000 Hub", "title": "Nvidia — Target-Company AI Brief (2027)", "filename": "nvidia_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/nvidia_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/nvidia_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · Semiconductors (64 live AI roles). Focus: GPU kernels, compilers, physical AI/robotics, and high-throughput inference serving.", "tags": ["64 Roles", "JF06", "JF08", "JF05"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-booz-allen", "category": "f1000", "badge": "F1000 #475 · BRIEF 02", "hub": "Fortune 1000 Hub", "title": "Booz Allen Hamilton — Target-Company AI Brief (2027)", "filename": "booz-allen_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/booz-allen_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/booz-allen_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · IT Services (66 live AI roles). Focus: Forward-deployed enterprise AI, FedRAMP/public-sector delivery, and agentic workflows.", "tags": ["66 Roles", "JF11", "JF09", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-state-street", "category": "f1000", "badge": "F1000 #278 · BRIEF 03", "hub": "Fortune 1000 Hub", "title": "State Street Corp. — Target-Company AI Brief (2027)", "filename": "state-street_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/state-street_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/state-street_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Financials · Commercial Banks (23 live AI roles). Focus: SR 11-7 model risk governance, institutional financial AI serving, and grounded RAG.", "tags": ["23 Roles", "JF09", "JF05", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-adobe", "category": "f1000", "badge": "F1000 #605 · BRIEF 04", "hub": "Fortune 1000 Hub", "title": "Adobe Systems — Target-Company AI Brief (2027)", "filename": "adobe_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/adobe_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/adobe_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · Computer Software (23 live AI roles). Focus: Frontier generative AI post-training, safety guardrails, and content governance.", "tags": ["23 Roles", "JF02", "JF09", "JF01"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-capital-one", "category": "f1000", "badge": "F1000 #126 · BRIEF 05", "hub": "Fortune 1000 Hub", "title": "Capital One Financial — Target-Company AI Brief (2027)", "filename": "capital-one_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/capital-one_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/capital-one_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Financials · Commercial Banks (17 live AI roles). Focus: Multi-tenant GenAI platform engineering, agentic banking systems, and applied ML.", "tags": ["17 Roles", "JF05", "JF04", "JF03"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-varian-medical", "category": "f1000", "badge": "F1000 #745 · BRIEF 06", "hub": "Fortune 1000 Hub", "title": "Varian Medical Systems — Target-Company AI Brief (2027)", "filename": "varian-medical_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/varian-medical_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/varian-medical_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Health Care · Medical Products (14 live AI roles). Focus: Clinical/regulated AI compliance, medical robotics safety, and domain post-training.", "tags": ["14 Roles", "JF10", "JF08", "JF02"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-hp", "category": "f1000", "badge": "F1000 #19 · BRIEF 07", "hub": "Fortune 1000 Hub", "title": "HP — Target-Company AI Brief (2027)", "filename": "hp_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/hp_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/hp_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · Computers & Edge Systems (30 live AI roles). Focus: Edge agentic runtimes, KV-cache memory budgets, and enterprise AI systems.", "tags": ["30 Roles", "JF05", "JF11", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-mastercard", "category": "f1000", "badge": "F1000 #308 · BRIEF 08", "hub": "Fortune 1000 Hub", "title": "MasterCard — Target-Company AI Brief (2027)", "filename": "mastercard_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/mastercard_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/mastercard_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Business Services · Financial Data (20 live AI roles). Focus: Real-time AI platform infrastructure, fraud governance, and financial FinOps.", "tags": ["20 Roles", "JF05", "JF09", "JF03"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-micron", "category": "f1000", "badge": "F1000 #190 · BRIEF 09", "hub": "Fortune 1000 Hub", "title": "Micron Technology — Target-Company AI Brief (2027)", "filename": "micron_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/micron_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/micron_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · Semiconductors (20 live AI roles). Focus: HBM/memory silicon architecture, AI security, and agentic semiconductor fab ops.", "tags": ["20 Roles", "JF07", "JF06", "JF09"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-mckesson", "category": "f1000", "badge": "F1000 #11 · BRIEF 10", "hub": "Fortune 1000 Hub", "title": "McKesson — Target-Company AI Brief (2027)", "filename": "mckesson_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/mckesson_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/mckesson_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Wholesalers · Health Care (18 live AI roles). Focus: Health Care AI Lab, HIPAA-safe agentic operations, and clinical ML engineering.", "tags": ["18 Roles", "JF10", "JF05", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-intel", "category": "f1000", "badge": "F1000 #52 · BRIEF 11", "hub": "Fortune 1000 Hub", "title": "Intel — Target-Company AI Brief (2027)", "filename": "intel_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/intel_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/intel_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Technology · Semiconductors (13 live AI roles). Focus: AI compilers, accelerator silicon architecture, and physical AI/robotics stacks.", "tags": ["13 Roles", "JF06", "JF07", "JF08"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-merck", "category": "f1000", "badge": "F1000 #71 · BRIEF 12", "hub": "Fortune 1000 Hub", "title": "Merck — Target-Company AI Brief (2027)", "filename": "merck_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/merck_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/merck_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Health Care · Pharmaceuticals (12 live AI roles). Focus: Forward-deployed pharma AI products, 21 CFR Part 11 audits, and biomedical RAG.", "tags": ["12 Roles", "JF10", "JF11", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-general-mills", "category": "f1000", "badge": "F1000 #171 · BRIEF 13", "hub": "Fortune 1000 Hub", "title": "General Mills — Target-Company AI Brief (2027)", "filename": "general-mills_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/general-mills_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/general-mills_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Food, Beverages & Tobacco · Consumer Products (16 live AI roles). Focus: Agentic commerce, supply-chain ML forecasting, and production model inference.", "tags": ["16 Roles", "JF03", "JF04", "JF05"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-hartford", "category": "f1000", "badge": "F1000 #160 · BRIEF 14", "hub": "Fortune 1000 Hub", "title": "Hartford Financial Services Group — Target-Company AI Brief (2027)", "filename": "hartford_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/hartford_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/hartford_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Financials · Property & Casualty Insurance (13 live AI roles). Focus: Insurance model risk governance, underwriting AI, and agentic workflow controls.", "tags": ["13 Roles", "JF09", "JF03", "JF04"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-chubb", "category": "f1000", "badge": "F1000 #215 · BRIEF 15", "hub": "Fortune 1000 Hub", "title": "Chubb — Target-Company AI Brief (2027)", "filename": "chubb_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/chubb_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/chubb_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Financials · Property & Casualty Insurance (13 live AI roles). Focus: Claims & underwriting RAG with strict abstention, agentic systems, and AI product.", "tags": ["13 Roles", "JF03", "JF04", "JF12"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-visa", "category": "f1000", "badge": "F1000 #238 · BRIEF 16", "hub": "Fortune 1000 Hub", "title": "Visa — Target-Company AI Brief (2027)", "filename": "visa_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/visa_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/visa_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Business Services · Financial Data Services (13 live AI roles). Focus: Forward-deployed payments AI, real-time fraud ML, and applied AI research.", "tags": ["13 Roles", "JF11", "JF03", "JF01"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-coca-cola", "category": "f1000", "badge": "F1000 #63 · BRIEF 17", "hub": "Fortune 1000 Hub", "title": "Coca-Cola — Target-Company AI Brief (2027)", "filename": "coca-cola_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/coca-cola_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/coca-cola_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Food, Beverages & Tobacco · Beverages (12 live AI roles). Focus: Global supply-chain data science, AI solutions engineering, and FinOps controls.", "tags": ["12 Roles", "JF03", "JF05"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-pall", "category": "f1000", "badge": "F1000 #796 · BRIEF 18", "hub": "Fortune 1000 Hub", "title": "Pall — Target-Company AI Brief (2027)", "filename": "pall_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/pall_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/pall_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Industrials · Industrial Machinery (12 live AI roles). Focus: Life-sciences AI platform, computational bio/protein design, and AI security.", "tags": ["12 Roles", "JF05", "JF10", "JF09"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-equinix", "category": "f1000", "badge": "F1000 #884 · BRIEF 19", "hub": "Fortune 1000 Hub", "title": "Equinix — Target-Company AI Brief (2027)", "filename": "equinix_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/equinix_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/equinix_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Telecommunications · Data Center Infra (12 live AI roles). Focus: Data-center AI infrastructure, inference rooflines, trust/evals, and AI security.", "tags": ["12 Roles", "JF05", "JF09", "JF02"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "f1000-honeywell", "category": "f1000", "badge": "F1000 #74 · BRIEF 20", "hub": "Fortune 1000 Hub", "title": "Honeywell International — Target-Company AI Brief (2027)", "filename": "honeywell_brief_2027.pdf", "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/honeywell_brief_2027.pdf", "canonical_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/honeywell_brief_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "Industrials · Electronics & Electrical Equip. (11 live AI roles). Focus: Industrial agentic AI platforms, embedded edge ML, and safety-critical operations.", "tags": ["11 Roles", "JF05", "JF04", "JF03"], "source_href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html", "source_label": "F1000 Briefs Hub"}, {"id": "interview-jf01", "category": "interviews", "badge": "JF01 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF01 — Frontier Research & Pre-Training 5-Round Interview Pack", "filename": "JF01_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF01_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF01_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: scaling-law math, distributed pre-training systems, data mixture ablations, FlashAttention memory bounds, and research debugging.", "tags": ["JF01", "5 Rounds", "Pre-Training", "Scaling Laws"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf02", "category": "interviews", "badge": "JF02 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF02 — Post-Training, RL & Alignment 5-Round Interview Pack", "filename": "JF02_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF02_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF02_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: DPO vs. PPO/GRPO loss derivation, reward hacking mitigation, preference data cleaning, and regression eval harness design.", "tags": ["JF02", "5 Rounds", "DPO", "Alignment"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf03", "category": "interviews", "badge": "JF03 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF03 — Applied AI, RAG & Data Science 5-Round Interview Pack", "filename": "JF03_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF03_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF03_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: hybrid retrieval architecture, citation span verification, abstention thresholds, latency/cost trade-offs, and offline-to-online evals.", "tags": ["JF03", "5 Rounds", "RAG", "Citations"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf04", "category": "interviews", "badge": "JF04 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF04 — Agents & Autonomous Coding 5-Round Interview Pack", "filename": "JF04_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF04_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF04_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: tool-calling state machines, MCP sandboxing, loop termination & spend caps, regression gates, and human-in-the-loop sign-off.", "tags": ["JF04", "5 Rounds", "Agents", "MCP"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf05", "category": "interviews", "badge": "JF05 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF05 — Inference, Serving & AI Platform 5-Round Interview Pack", "filename": "JF05_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF05_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF05_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: prefill vs. decode rooflines, KV-cache memory sizing, continuous batching, multi-region failover, and p95/p99 latency budgets.", "tags": ["JF05", "5 Rounds", "Inference", "vLLM"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf06", "category": "interviews", "badge": "JF06 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF06 — GPU Kernels, Compilers & Training Infra 5-Round Interview Pack", "filename": "JF06_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF06_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF06_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: CUDA/Triton memory coalescing, fused RMSNorm & SRAM-tiled FlashAttention, H100/B200 ridge points, and NCCL collectives.", "tags": ["JF06", "5 Rounds", "CUDA", "Triton"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf07", "category": "interviews", "badge": "JF07 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF07 — AI Hardware & Custom Silicon 5-Round Interview Pack", "filename": "JF07_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF07_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF07_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: weight-stationary systolic array dataflow, INT8/FP8 quantization error, HBM vs. SRAM energy hierarchy, and cycle-accurate RTL verification.", "tags": ["JF07", "5 Rounds", "SystemVerilog", "Silicon"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf08", "category": "interviews", "badge": "JF08 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF08 — Robotics & Physical AI 5-Round Interview Pack", "filename": "JF08_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF08_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF08_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: Control Barrier Function safety shields, compounding multi-step error math, sim-to-real latency budgets, and ROS2 telemetry.", "tags": ["JF08", "5 Rounds", "Robotics", "CBF"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf09", "category": "interviews", "badge": "JF09 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF09 — Security, Safety & Model Risk 5-Round Interview Pack", "filename": "JF09_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF09_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF09_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: indirect prompt-injection threat models, runtime firewall bypass analysis, SR 11-7 model risk governance, and audit logging.", "tags": ["JF09", "5 Rounds", "Security", "SR 11-7"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf10", "category": "interviews", "badge": "JF10 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF10 — Clinical, Bio & Regulated AI 5-Round Interview Pack", "filename": "JF10_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF10_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF10_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: HIPAA Safe Harbor de-identification, 21 CFR Part 11 hash-chained audit trails, clinical RAG abstention, and FDA SaMD validation.", "tags": ["JF10", "5 Rounds", "HIPAA", "Clinical"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf11", "category": "interviews", "badge": "JF11 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF11 — Forward-Deployed & AI Solutions/GTM 5-Round Interview Pack", "filename": "JF11_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF11_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF11_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: 30-day enterprise pilot scoping, zero-leak BYOK deployment, InfoSec/Legal/Finance objection handling, and ERP/CRM integration.", "tags": ["JF11", "5 Rounds", "Forward-Deployed", "BYOK"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}, {"id": "interview-jf12", "category": "interviews", "badge": "JF12 · 5 ROUNDS", "hub": "All-Market Hub", "title": "JF12 — AI Product, Design & Governance Ops 5-Round Interview Pack", "filename": "JF12_interview_pack_2027.pdf", "href": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF12_interview_pack_2027.pdf", "canonical_url": "https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/JF12_interview_pack_2027.pdf", "external": true, "size_label": "US-Letter PDF", "sha256_short": "", "summary": "5-round printable prep pack: eval-driven PRDs, unit-economics pricing under token variance, EU AI Act / NIST AI RMF release gates, and abstention UX.", "tags": ["JF12", "5 Rounds", "AI Product", "Governance"], "source_href": "https://mehtama1234.github.io/all-market-ai-jobs/interviews.html", "source_label": "Interview Simulator"}];
+  var activeCategory = "all";
+  var searchQuery = "";
+
+  var gridEl = document.getElementById("pdfGrid");
+  var statusEl = document.getElementById("resultsStatus");
+  var searchInput = document.getElementById("pdfSearch");
+  var clearBtn = document.getElementById("clearSearch");
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll(".cat-btn"));
+  var chipButtons = Array.prototype.slice.call(document.querySelectorAll(".chip-btn"));
+
+  var CAT_LABELS = {
+    executive: "Executive Deck / Report",
+    resumes: "Track Resume PDF",
+    f1000: "F1000 Target Brief",
+    interviews: "5-Round Interview Pack"
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function matchesItem(item, tokens) {
+    if (tokens.length === 0) return true;
+    var haystack = [
+      item.title,
+      item.badge,
+      item.hub,
+      item.filename,
+      item.summary,
+      item.canonical_url,
+      (item.tags || []).join(" ")
+    ].join(" ").toLowerCase();
+    for (var i = 0; i < tokens.length; i++) {
+      if (haystack.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function copyText(text, btn) {
+    var onDone = function () {
+      var orig = btn.getAttribute("data-orig") || "Copy Direct URL";
+      btn.textContent = "Copied URL";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function updateCategoryCounts(tokens) {
+    var counts = { all: 0, executive: 0, resumes: 0, f1000: 0, interviews: 0 };
+    for (var i = 0; i < CATALOG.length; i++) {
+      var item = CATALOG[i];
+      if (matchesItem(item, tokens)) {
+        counts.all += 1;
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      }
+    }
+    Object.keys(counts).forEach(function (cid) {
+      var el = document.querySelector('[data-count-for="' + cid + '"]');
+      if (el) el.textContent = String(counts[cid]);
+    });
+  }
+
+  function render() {
+    var q = searchQuery.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    updateCategoryCounts(tokens);
+
+    var filtered = CATALOG.filter(function (item) {
+      if (activeCategory !== "all" && item.category !== activeCategory) return false;
+      return matchesItem(item, tokens);
+    });
+
+    statusEl.textContent =
+      "Showing " + filtered.length + " of " + CATALOG.length + " print-ready PDFs" +
+      (activeCategory !== "all" ? " · Filter: " + (CAT_LABELS[activeCategory] || activeCategory) : "") +
+      (q ? ' · Query: "' + searchQuery.trim() + '"' : "");
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML =
+        '<div class="empty-state">' +
+        '<strong>No matching PDFs found.</strong> Clear the search box or switch back to All PDFs.' +
+        '</div>';
+      return;
+    }
+
+    var htmlParts = filtered.map(function (item) {
+      var tagsHtml = (item.tags || []).map(function (t) {
+        return '<span class="tag-chip">' + escapeHtml(t) + '</span>';
+      }).join("");
+
+      var shaBit = item.sha256_short ? (" · sha256:" + escapeHtml(item.sha256_short)) : "";
+      var dlAttrs = item.external
+        ? 'target="_blank" rel="noopener"'
+        : `download="${escapeHtml(item.filename)}"`;
+      var sourceAttrs = item.source_href && item.source_href.indexOf("http") === 0
+        ? 'target="_blank" rel="noopener"'
+        : "";
+      var sourceBtn = item.source_href
+        ? `<a class="action-btn" href="${escapeHtml(item.source_href)}" ${sourceAttrs}>${escapeHtml(item.source_label || "Open Source")}</a>`
+        : "";
+
+      return (
+        `<article class="pdf-card" data-category="${escapeHtml(item.category)}">` +
+          `<div class="card-top">` +
+            `<div class="badge-group">` +
+              `<span class="cat-badge cat-${escapeHtml(item.category)}">${escapeHtml(CAT_LABELS[item.category] || item.category)}</span>` +
+              `<span class="item-badge">${escapeHtml(item.badge)}</span>` +
+            `</div>` +
+            `<span class="meta-pill">${escapeHtml(item.hub)} · ${escapeHtml(item.size_label)}</span>` +
+          `</div>` +
+          `<h3><a href="${escapeHtml(item.href)}" ${dlAttrs}>${escapeHtml(item.title)}</a></h3>` +
+          `<div class="card-file">${escapeHtml(item.filename)}${shaBit}</div>` +
+          `<p class="card-summary">${escapeHtml(item.summary)}</p>` +
+          `<div class="tag-row">${tagsHtml}</div>` +
+          `<div class="action-row">` +
+            `<a class="action-btn primary-dl" href="${escapeHtml(item.href)}" ${dlAttrs}>Download PDF</a>` +
+            `<button type="button" class="action-btn copy-url-btn" data-url="${escapeHtml(item.canonical_url)}" data-orig="Copy Direct URL">Copy Direct URL</button>` +
+            `${sourceBtn}` +
+          `</div>` +
+        `</article>`
+      );
+    });
+
+    gridEl.innerHTML = htmlParts.join("");
+  }
+
+  gridEl.addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".copy-url-btn");
+    if (!btn) return;
+    var url = btn.getAttribute("data-url");
+    if (url) copyText(url, btn);
+  });
+
+  catButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeCategory = btn.getAttribute("data-cat") || "all";
+      catButtons.forEach(function (b) {
+        var isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  chipButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var q = btn.getAttribute("data-query") || "";
+      if (searchQuery.trim().toLowerCase() === q.toLowerCase()) {
+        searchQuery = "";
+      } else {
+        searchQuery = q;
+      }
+      searchInput.value = searchQuery;
+      chipButtons.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-query").toLowerCase() === searchQuery.trim().toLowerCase());
+      });
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", function () {
+    searchQuery = searchInput.value;
+    chipButtons.forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-query").toLowerCase() === searchQuery.trim().toLowerCase());
+    });
+    render();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    searchQuery = "";
+    searchInput.value = "";
+    chipButtons.forEach(function (b) { b.classList.remove("active"); });
+    searchInput.focus();
+    render();
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "/" && document.activeElement !== searchInput) {
+      ev.preventDefault();
+      searchInput.focus();
+    } else if (ev.key === "Escape" && document.activeElement === searchInput) {
+      searchQuery = "";
+      searchInput.value = "";
+      chipButtons.forEach(function (b) { b.classList.remove("active"); });
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

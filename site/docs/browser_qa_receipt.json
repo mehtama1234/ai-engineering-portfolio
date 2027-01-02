@@ -6,9 +6,9 @@
     "mobile (390x844)"
   ],
   "summary": {
-    "pages": 10,
-    "viewports": 20,
-    "passed": 20,
+    "pages": 11,
+    "viewports": 22,
+    "passed": 22,
     "failed": 0,
     "overflows": 0,
     "console_errors": 0,
@@ -119,6 +119,39 @@
     {
       "path": "docs/search.html",
       "href": "search.html",
+      "passed": true,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 800,
+          "http_status": 200,
+          "inner_width": 1280,
+          "scroll_width": 1280,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "http_status": 200,
+          "inner_width": 390,
+          "scroll_width": 390,
+          "overflow": false,
+          "console_errors": [],
+          "page_errors": [],
+          "external_requests": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": "docs/downloads.html",
+      "href": "downloads.html",
       "passed": true,
       "viewports": [
         {

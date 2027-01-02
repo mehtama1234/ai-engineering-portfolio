@@ -16,6 +16,7 @@ SIGNAL_DESK_PAGES: tuple[str, ...] = (
     "docs/ecosystem-status.html",
     "docs/executive-sheet.html",
     "docs/search.html",
+    "docs/downloads.html",
     "docs/keynotes/distribution.html",
     "docs/career-kit/apply.html",
     "docs/career-kit/resume-builder.html",
@@ -47,6 +48,7 @@ EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
+    "https://mehtama1234.github.io/ai-engineering-portfolio/docs/downloads.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/pitch-coach.html",
     "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/case-study-studio.html",
     "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
@@ -248,6 +250,66 @@ def test_case_study_studio_covers_all_repos_tracks_presets_and_zero_green() -> N
         "../proofs.html",
     ):
         assert f'href="{nav_href}"' in studio_html, f"Missing nav link '{nav_href}' in case-study-studio.html"
+
+
+def test_downloads_library_catalogs_all_54_pdfs_and_zero_green() -> None:
+    downloads_html = (REPO_ROOT / "docs" / "downloads.html").read_text(encoding="utf-8")
+    assert not re.search(
+        r"\b(?:green|lime|emerald|forestgreen|seagreen|mediumseagreen|limegreen|lightgreen|darkgreen)\b",
+        downloads_html,
+        flags=re.IGNORECASE,
+    ), "Disallowed green color keyword found in docs/downloads.html"
+
+    # Verify 5 Executive Decks & Reports
+    for url in (
+        "keynotes/00_state_of_production_ai_2026_keynote.pdf",
+        "EXECUTIVE_PORTFOLIO_SHEET_2027.pdf",
+        "https://mehtama1234.github.io/fortune-1000-ai-jobs/F1000_EXECUTIVE_BRIEFING_2027.pdf",
+        "https://mehtama1234.github.io/all-market-ai-jobs/ALL_MARKET_PULSE_DIGEST_2027.pdf",
+        "https://mehtama1234.github.io/all-market-ai-jobs/CROSS_CENSUS_REPORT_2027.pdf",
+    ):
+        assert url in downloads_html, f"Missing executive PDF '{url}' in docs/downloads.html"
+
+    # Verify 17/17 Track Resume PDFs from pdf_manifest.json
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "career-kit" / "pdfs" / "pdf_manifest.json").read_text(encoding="utf-8")
+    )
+    resume_entries = [
+        p for p in manifest["pdfs"] if str(p.get("path", "")).startswith("docs/career-kit/pdfs/")
+    ]
+    assert len(resume_entries) == 17
+    for entry in resume_entries:
+        rel_pdf = f"career-kit/pdfs/{entry['filename']}"
+        assert rel_pdf in downloads_html, f"Missing track resume PDF '{rel_pdf}' in docs/downloads.html"
+
+    # Verify 20/20 Flagship F1000 Target-Company Brief PDFs
+    f1000_slugs = (
+        "nvidia", "booz-allen", "state-street", "adobe", "capital-one",
+        "varian-medical", "hp", "mastercard", "micron", "mckesson",
+        "intel", "merck", "general-mills", "hartford", "chubb",
+        "visa", "coca-cola", "pall", "equinix", "honeywell",
+    )
+    for slug in f1000_slugs:
+        brief_url = f"https://mehtama1234.github.io/fortune-1000-ai-jobs/briefs/{slug}_brief_2027.pdf"
+        assert brief_url in downloads_html, f"Missing F1000 brief PDF '{brief_url}' in docs/downloads.html"
+
+    # Verify 12/12 5-Round Technical Interview Prep PDFs (JF01-JF12)
+    for i in range(1, 13):
+        tid = f"JF{i:02d}"
+        iv_url = f"https://mehtama1234.github.io/all-market-ai-jobs/interview-pdfs/{tid}_interview_pack_2027.pdf"
+        assert iv_url in downloads_html, f"Missing interview pack PDF '{iv_url}' in docs/downloads.html"
+
+    # Verify required nav links
+    for nav_href in (
+        "index.html",
+        "executive-sheet.html",
+        "proofs.html",
+        "search.html",
+        "career-kit/apply.html",
+        "career-kit/resume-builder.html",
+    ):
+        assert f'href="{nav_href}"' in downloads_html, f"Missing nav link '{nav_href}' in docs/downloads.html"
+
 
 
 

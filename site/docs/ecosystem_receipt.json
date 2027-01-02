@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 28,
-    "docs_html_zero_cdn_pass": 28,
-    "docs_html_zero_cliches_pass": 28,
-    "docs_html_lf_only_pass": 28,
+    "docs_html_total": 29,
+    "docs_html_zero_cdn_pass": 29,
+    "docs_html_zero_cliches_pass": 29,
+    "docs_html_lf_only_pass": 29,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -17,9 +17,9 @@
     "contract": "ai_engineering_portfolio.browser_qa_receipt.v1",
     "engine": "playwright-chromium-headless",
     "receipt_href": "browser_qa_receipt.json",
-    "pages": 10,
-    "viewports": 20,
-    "passed": 20,
+    "pages": 11,
+    "viewports": 22,
+    "passed": 22,
     "overflows": 0,
     "console_errors": 0,
     "page_errors": 0,
@@ -68,7 +68,7 @@
     ]
   },
   "hubs_count": 5,
-  "sitemap_destinations_count": 35,
+  "sitemap_destinations_count": 36,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -177,6 +177,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
           "kind": "Search",
           "detail": "Zero-CDN instant search & quick-jump portal across live hubs, 9 proof repos, 17 tracks, 20 F1000 accounts, and 12 interview packs."
+        },
+        {
+          "title": "Unified Print & PDF Download Library (54 PDFs)",
+          "href": "downloads.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/downloads.html",
+          "kind": "Print Vault",
+          "detail": "Zero-CDN catalog of all 54 print-ready US-Letter PDFs across 3 hubs: 5 executive decks/reports, 17 track resumes, 20 F1000 briefs, and 12 interview packs."
         }
       ]
     },
@@ -550,8 +557,8 @@
     },
     {
       "path": "docs/career-kit/resume-builder.html",
-      "bytes": 60218,
-      "sha256": "be92341d07c7b3fc98862018eec6be97901e3ecb12cf95152d09fa980e733388",
+      "bytes": 61421,
+      "sha256": "c11d502770452f89b5d37380abe360a853c035e26dcdf37b3f2772498b43bfea",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -565,9 +572,17 @@
       "zero_cliches": true
     },
     {
+      "path": "docs/downloads.html",
+      "bytes": 70958,
+      "sha256": "6bfcfc7ffa619d72c732e2a00153901f9793d0d6758334b17e2b1bbcaee04e69",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
       "path": "docs/ecosystem-status.html",
-      "bytes": 60512,
-      "sha256": "5f286773f4a187c267aaeea825062c196e9037c82d4f6c58c1e13a649ae8eac5",
+      "bytes": 61295,
+      "sha256": "589e461b3124faba9d65e01f672e533d52c1c5e5c3f34f298f3e8d80f96a517d",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -582,16 +597,16 @@
     },
     {
       "path": "docs/executive-sheet.html",
-      "bytes": 29127,
-      "sha256": "71f320cb179b57fa4c8ac531828662af9d3c09cd062da42468a86574fe6fb13e",
+      "bytes": 29235,
+      "sha256": "aba8d1d207d1ffa076ede220046380110f02b7ca44f2a81367010a0da91f8bc6",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
     },
     {
       "path": "docs/index.html",
-      "bytes": 28717,
-      "sha256": "44e4398888f435e623bc90840323886fcb8d23dc72e264c6143c6afda39594c6",
+      "bytes": 28885,
+      "sha256": "cad812abf0b41e5ec04aaea676ece96267fbc4a859e9b663197c0509b288aebd",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -718,8 +733,8 @@
     },
     {
       "path": "docs/search.html",
-      "bytes": 124275,
-      "sha256": "d0769d9c56f9c0a56d4b02a0b3ee138a054b6857c8d7b0389ac37440712de705",
+      "bytes": 125130,
+      "sha256": "9b66639ba669d8fedda44226c7251a981c7f410960a81817c600614609d9df42",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

@@ -208,6 +208,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "kind": "Search",
                 "detail": "Zero-CDN instant search & quick-jump portal across live hubs, 9 proof repos, 17 tracks, 20 F1000 accounts, and 12 interview packs.",
             },
+            {
+                "title": "Unified Print & PDF Download Library (54 PDFs)",
+                "href": "downloads.html",
+                "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/downloads.html",
+                "kind": "Print Vault",
+                "detail": "Zero-CDN catalog of all 54 print-ready US-Letter PDFs across 3 hubs: 5 executive decks/reports, 17 track resumes, 20 F1000 briefs, and 12 interview packs.",
+            },
         ],
     },
     {

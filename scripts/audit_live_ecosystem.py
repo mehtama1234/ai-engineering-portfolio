@@ -2,14 +2,14 @@
 """Audit the 13-repo AI Engineering Portfolio live GitHub Pages ecosystem.
 
 Default mode (--local-only) runs fast offline CI checks:
-  1. Verifies the canonical live URL registry across all 13 repositories (48 URLs).
+  1. Verifies the canonical live URL registry across all 13 repositories (49 URLs).
   2. Verifies local file existence for every ai-engineering-portfolio docs/ URL.
   3. Audits all local docs/**/*.html files for zero external CDNs, zero banned
      cliches, and strict LF line endings.
   4. Verifies data/canonical/expansion.sqlite SHA-256 equals the canonical digest:
      8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b.
 
-Live mode (--live) additionally performs HTTP 200 health checks against all 48
+Live mode (--live) additionally performs HTTP 200 health checks against all 49
 live GitHub Pages URLs across the 13-repo ecosystem (with GET fallback on HEAD
 errors and a single retry for transient network faults).
 """
@@ -142,6 +142,13 @@ ECOSYSTEM_URLS: tuple[dict[str, str], ...] = (
         "label": "Unified Ecosystem Search",
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
         "local_path": "docs/search.html",
+    },
+    {
+        "repo": "ai-engineering-portfolio",
+        "group": "portfolio",
+        "label": "Unified Print & PDF Download Library (54 PDFs)",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/downloads.html",
+        "local_path": "docs/downloads.html",
     },
     {
         "repo": "ai-engineering-portfolio",
@@ -537,7 +544,7 @@ def main(argv: list[str] | None = None) -> int:
     mode_group.add_argument(
         "--live",
         action="store_true",
-        help="Perform live HTTP 200 checks across all 48 GitHub Pages URLs.",
+        help="Perform live HTTP 200 checks across all 49 GitHub Pages URLs.",
     )
     mode_group.add_argument(
         "--local-only",

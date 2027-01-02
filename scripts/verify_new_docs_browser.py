@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Playwright Chromium Browser QA Gate for the 10 Signal Desk HTML pages.
+"""Playwright Chromium Browser QA Gate for the 11 Signal Desk HTML pages.
 
-Serves docs/ locally over 127.0.0.1 using ThreadingTCPServer, renders all 10
+Serves docs/ locally over 127.0.0.1 using ThreadingTCPServer, renders all 11
 Signal Desk pages across Desktop (1280x800) and Mobile (390x844) viewports in
 headless Chromium, asserts zero console errors, zero uncaught page errors, zero
 external network requests, and zero horizontal overflows, and writes a
@@ -33,6 +33,7 @@ TARGET_PAGES: tuple[str, ...] = (
     "ecosystem-status.html",
     "executive-sheet.html",
     "search.html",
+    "downloads.html",
     "keynotes/distribution.html",
     "career-kit/apply.html",
     "career-kit/resume-builder.html",

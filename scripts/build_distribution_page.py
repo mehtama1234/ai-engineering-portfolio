@@ -54,48 +54,55 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "num": "01",
         "name": "ai-platform-mesh",
         "url": "https://github.com/mehtama1234/ai-platform-mesh",
+        "demo_url": "https://mehtama1234.github.io/ai-platform-mesh/",
         "tracks": ["JF04", "JF05", "JF11", "JF12", "NE01", "NE05"],
         "receipt": "24/24 pre-release gates, 41 ms p95 control-plane latency, hard tenant spend caps (HTTP 429), 3-role human sign-off, SHA-256 Proof Receipts.",
     },
     {
         "num": "02",
-        "name": "vericite-rag",
-        "url": "https://github.com/mehtama1234/vericite-rag",
-        "tracks": ["JF03", "JF10", "JF11", "NE02"],
-        "receipt": "Citation-verified grounded RAG with deterministic ABSTAIN_ESCALATE behavior when evidence is incomplete.",
+        "name": "trustplane-firewall",
+        "url": "https://github.com/mehtama1234/trustplane-firewall",
+        "demo_url": "https://mehtama1234.github.io/trustplane-firewall/",
+        "tracks": ["JF09", "JF04", "NE02", "NE05"],
+        "receipt": "Runtime prompt-injection firewall blocking 41/42 adversarial probes while explicitly logging its 1 known bypass case (64/64 tests).",
     },
     {
         "num": "03",
         "name": "inferlens-bench",
         "url": "https://github.com/mehtama1234/inferlens-bench",
+        "demo_url": "https://mehtama1234.github.io/inferlens-bench/",
         "tracks": ["JF05", "JF06", "NE03"],
         "receipt": "Analytical roofline, KV-cache memory pressure, and multi-region failover capacity/FinOps sizing.",
     },
     {
         "num": "04",
-        "name": "dataforge-align",
-        "url": "https://github.com/mehtama1234/dataforge-align",
-        "tracks": ["JF01", "JF02"],
-        "receipt": "Controlled DPO preference-curation sweep: +18.75-point holdout accuracy recovery and 6x lower holdout loss.",
+        "name": "vericite-rag",
+        "url": "https://github.com/mehtama1234/vericite-rag",
+        "demo_url": "https://mehtama1234.github.io/vericite-rag/",
+        "tracks": ["JF03", "JF10", "JF11", "NE02"],
+        "receipt": "Citation-verified grounded RAG with deterministic ABSTAIN_ESCALATE behavior when evidence is incomplete.",
     },
     {
         "num": "05",
-        "name": "trustplane-firewall",
-        "url": "https://github.com/mehtama1234/trustplane-firewall",
-        "tracks": ["JF09", "JF04", "NE02", "NE05"],
-        "receipt": "Runtime prompt-injection firewall blocking 41/42 adversarial probes while explicitly logging its 1 known bypass case (64/64 tests).",
+        "name": "clinical-audit-workbench",
+        "url": "https://github.com/mehtama1234/clinical-audit-workbench",
+        "demo_url": "https://mehtama1234.github.io/clinical-audit-workbench/",
+        "tracks": ["JF10", "JF09", "NE02"],
+        "receipt": "Deterministic HIPAA Safe Harbor PHI de-identification and 21 CFR Part 11 tamper-evident audit exports.",
     },
     {
         "num": "06",
-        "name": "clinical-audit-workbench",
-        "url": "https://github.com/mehtama1234/clinical-audit-workbench",
-        "tracks": ["JF10", "JF09", "NE02"],
-        "receipt": "Deterministic HIPAA Safe Harbor PHI de-identification and 21 CFR Part 11 tamper-evident audit exports.",
+        "name": "dataforge-align",
+        "url": "https://github.com/mehtama1234/dataforge-align",
+        "demo_url": "https://mehtama1234.github.io/dataforge-align/",
+        "tracks": ["JF01", "JF02"],
+        "receipt": "Controlled DPO preference-curation sweep: +18.75-point holdout accuracy recovery and 6x lower holdout loss.",
     },
     {
         "num": "07",
         "name": "triton-kernel-lab",
         "url": "https://github.com/mehtama1234/triton-kernel-lab",
+        "demo_url": "https://mehtama1234.github.io/triton-kernel-lab/",
         "tracks": ["JF06", "JF01", "JF07", "NE03"],
         "receipt": "@triton.jit fused RMSNorm (2.5x HBM reduction), SRAM-tiled online-softmax FlashAttention (33.0x HBM reduction, max_abs_err < 1e-12), H100/B200 roofline.",
     },
@@ -103,6 +110,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "num": "08",
         "name": "silicon-roofline-rtl",
         "url": "https://github.com/mehtama1234/silicon-roofline-rtl",
+        "demo_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
         "tracks": ["JF07", "JF06", "NE03"],
         "receipt": "Synthesizable SystemVerilog INT8 weight-stationary MAC PE and 4x4 systolic array, bit-exact cycle-accurate verifier, 7nm energy balance (11.9x SRAM reuse savings).",
     },
@@ -110,13 +118,14 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "num": "09",
         "name": "physai-safety-sim",
         "url": "https://github.com/mehtama1234/physai-safety-sim",
+        "demo_url": "https://mehtama1234.github.io/physai-safety-sim/",
         "tracks": ["JF08", "NE05"],
         "receipt": "Deterministic stopping-distance Control Barrier Function (CBF) shield achieving 100.0% (200/200) episode safety satisfaction + ROS2-compatible JSONL telemetry.",
     },
 ]
 
 LIVE_HUB_URLS: list[dict[str, str]] = [
-    # Portfolio, Keynotes & Career Kit
+    # Portfolio, Keynotes & Career Kit (15)
     {
         "group": "portfolio",
         "group_label": "Portfolio & Career Kit",
@@ -183,6 +192,20 @@ LIVE_HUB_URLS: list[dict[str, str]] = [
     {
         "group": "portfolio",
         "group_label": "Portfolio & Career Kit",
+        "title": "1-Page Executive Sheet (executive-sheet.html)",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/executive-sheet.html",
+        "note": "Print-ready 1-page Letter/A4 executive summary of 23,893 postings, 17 tracks, and 9 proof repos.",
+    },
+    {
+        "group": "portfolio",
+        "group_label": "Portfolio & Career Kit",
+        "title": "Unified Ecosystem Search (search.html)",
+        "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/search.html",
+        "note": "Zero-CDN instant search across live hubs, 9 proof repos, 17 tracks, 12 F1000 accounts, and 12 interview packs.",
+    },
+    {
+        "group": "portfolio",
+        "group_label": "Portfolio & Career Kit",
         "title": "17-Track Career Command Center (51 Drills)",
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/index.html",
         "note": "60-second role matcher, 17 conversion playbooks, and 51 timed 45-minute drills.",
@@ -208,7 +231,7 @@ LIVE_HUB_URLS: list[dict[str, str]] = [
         "url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html",
         "note": "Local-first pipeline tracker pre-seeded with F1000 target enterprises and stages.",
     },
-    # Fortune 1000 Hub
+    # Fortune 1000 Hub (6)
     {
         "group": "f1000",
         "group_label": "Fortune 1000 Hub",
@@ -237,7 +260,21 @@ LIVE_HUB_URLS: list[dict[str, str]] = [
         "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
         "note": "Instant lookup across all 1,000 audited Fortune 1000 enterprises and public ATS feeds.",
     },
-    # All-Market & Startup Hubs
+    {
+        "group": "f1000",
+        "group_label": "Fortune 1000 Hub",
+        "title": "F1000 Hiring Trends (trends.html)",
+        "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/trends.html",
+        "note": "Longitudinal Fortune 1000 AI hiring velocity, sector shifts, and salary disclosure trends.",
+    },
+    {
+        "group": "f1000",
+        "group_label": "Fortune 1000 Hub",
+        "title": "F1000 Open Data & Feeds (open-data.html)",
+        "url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/open-data.html",
+        "note": "Downloadable JSON/CSV datasets, field schemas, and SHA-256 checksums for the F1000 census.",
+    },
+    # All-Market & Startup Hubs (8)
     {
         "group": "allmarket",
         "group_label": "All-Market & Startup Hubs",
@@ -276,9 +313,87 @@ LIVE_HUB_URLS: list[dict[str, str]] = [
     {
         "group": "allmarket",
         "group_label": "All-Market & Startup Hubs",
+        "title": "All-Market Hiring Trends (trends.html)",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/trends.html",
+        "note": "Longitudinal All-Market AI demand trends, track growth, and compensation movement.",
+    },
+    {
+        "group": "allmarket",
+        "group_label": "All-Market & Startup Hubs",
+        "title": "All-Market Open Data & Feeds (open-data.html)",
+        "url": "https://mehtama1234.github.io/all-market-ai-jobs/open-data.html",
+        "note": "Downloadable JSON/CSV datasets, track rollups, and SHA-256 checksums for the All-Market census.",
+    },
+    {
+        "group": "allmarket",
+        "group_label": "All-Market & Startup Hubs",
         "title": "Startup ATS Universe & Market Intelligence Atlas",
         "url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
         "note": "21,328 Wave 5 live postings across 670 AI startups, 389 ATS boards, 140 dossiers, and 180 patents.",
+    },
+    # 9 Interactive Proof-Repo GitHub Pages Demos (9)
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "01. AI Platform Mesh — Live Control-Plane Demo",
+        "url": "https://mehtama1234.github.io/ai-platform-mesh/",
+        "note": "Interactive multi-tenant control plane, 24/24 gates, 41 ms p95 routing, HTTP 429 spend caps, and SHA-256 Proof Receipts.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "02. TrustPlane Firewall — Live Prompt-Injection Shield",
+        "url": "https://mehtama1234.github.io/trustplane-firewall/",
+        "note": "Interactive runtime firewall blocking 41/42 adversarial probes with 1 explicit logged bypass (64/64 tests).",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "03. InferLens Bench — Live Roofline & KV-Cache Sizing",
+        "url": "https://mehtama1234.github.io/inferlens-bench/",
+        "note": "Interactive prefill/decode roofline, KV-cache memory pressure, and multi-region failover FinOps sizing.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "04. VeriCite RAG — Live Grounded Citation & Abstention Demo",
+        "url": "https://mehtama1234.github.io/vericite-rag/",
+        "note": "Interactive claim-to-source span verification with deterministic ABSTAIN_ESCALATE human review queue.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "05. Clinical Audit Workbench — Live HIPAA & 21 CFR Part 11 Demo",
+        "url": "https://mehtama1234.github.io/clinical-audit-workbench/",
+        "note": "Interactive HIPAA Safe Harbor PHI redaction and 21 CFR Part 11 tamper-evident audit export verifier.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "06. DataForge Align — Live DPO Preference-Curation Sweep",
+        "url": "https://mehtama1234.github.io/dataforge-align/",
+        "note": "Interactive DPO ablation showing +18.75-point holdout accuracy recovery and 6x lower holdout loss.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "07. Triton Kernel Lab — Live H100/B200 GPU Roofline Demo",
+        "url": "https://mehtama1234.github.io/triton-kernel-lab/",
+        "note": "Interactive fused RMSNorm (2.5x HBM) and SRAM-tiled FlashAttention (33.0x HBM, max_abs_err < 1e-12) explorer.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "08. Silicon Roofline RTL — Live 4x4 INT8 Systolic Array Demo",
+        "url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+        "note": "Interactive cycle-accurate 4x4 INT8 systolic array visualizer and 7nm 11.9x weight-stationary energy model.",
+    },
+    {
+        "group": "demos",
+        "group_label": "9 Interactive Proof Demos",
+        "title": "09. PhysAI Safety Sim — Live CBF Robotics Safety Replay",
+        "url": "https://mehtama1234.github.io/physai-safety-sim/",
+        "note": "Interactive stopping-distance Control Barrier Function shield (200/200 safe episodes) vs compounding failure law.",
     },
 ]
 
@@ -1246,7 +1361,7 @@ def build_html(parsed: dict[str, Any]) -> str:
         <a class="btn btn-rust btn-sm" href="#sec-linkedin">1. LinkedIn Post</a>
         <a class="btn btn-sm" href="#sec-outreach">2. Outreach Personalizer (4 Templates)</a>
         <a class="btn btn-sm" href="#sec-outline">3. Substack / Medium Outline</a>
-        <a class="btn btn-sm" href="#sec-urlbank">4. Live URL Bank (9 Repos + 23 Pages)</a>
+        <a class="btn btn-sm" href="#sec-urlbank">4. Live URL Bank ({len(PROOF_REPOS)} Repos + {len(LIVE_HUB_URLS)} Live Pages)</a>
         <a class="btn btn-sm" href="00_state_of_production_ai_2026_keynote.pdf" download>Download 16-Slide PDF ↓</a>
       </div>
       <div class="stat-ribbon">
@@ -1386,9 +1501,10 @@ def build_html(parsed: dict[str, Any]) -> str:
       </div>
 
       <div class="bank-controls">
-        <input class="bank-search" id="urlSearch" type="search" placeholder="Filter repos, tracks (JF04, NE02), or hubs (F1000, tracker, skills, matcher)..." />
+        <input class="bank-search" id="urlSearch" type="search" placeholder="Filter repos, tracks (JF04, NE02), demos, or hubs (F1000, trends, open-data, matcher)..." />
         <button class="filter-pill active" data-filter="all" type="button">All Assets</button>
         <button class="filter-pill" data-filter="repos" type="button">9 Proof Repos</button>
+        <button class="filter-pill" data-filter="demos" type="button">9 Live Proof Demos</button>
         <button class="filter-pill" data-filter="portfolio" type="button">Portfolio &amp; Career Kit</button>
         <button class="filter-pill" data-filter="f1000" type="button">Fortune 1000 Hub</button>
         <button class="filter-pill" data-filter="allmarket" type="button">All-Market &amp; Startups</button>
@@ -1667,8 +1783,11 @@ def build_html(parsed: dict[str, Any]) -> str:
                 '<div class="url-tracks">' + tracksHtml + '</div>' +
                 '<div class="url-note">' + escHtml(r.receipt) + '</div>' +
                 '<div class="url-mono">' + escHtml(r.url) + '</div>' +
+                '<div class="url-mono">Demo: ' + escHtml(r.demo_url) + '</div>' +
                 '<div class="url-actions">' +
-                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(r.url) + '">Copy URL</button>' +
+                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(r.demo_url) + '" data-label="Copy Demo URL">Copy Demo URL</button>' +
+                  `<a class="btn btn-sm" href="${{escHtml(r.demo_url)}}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` +
+                  '<button class="btn btn-sm url-copy-btn" type="button" data-url="' + escHtml(r.url) + '" data-label="Copy Repo URL">Copy Repo URL</button>' +
                   `<a class="btn btn-sm" href="${{escHtml(r.url)}}" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>` +
                 '</div>' +
               '</article>'
@@ -1704,7 +1823,7 @@ def build_html(parsed: dict[str, Any]) -> str:
                 '<div class="url-note">' + escHtml(h.note) + '</div>' +
                 '<div class="url-mono">' + escHtml(h.url) + '</div>' +
                 '<div class="url-actions">' +
-                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(h.url) + '">Copy URL</button>' +
+                  '<button class="btn btn-rust btn-sm url-copy-btn" type="button" data-url="' + escHtml(h.url) + '" data-label="Copy URL">Copy URL</button>' +
                   `<a class="btn btn-sm" href="${{escHtml(h.url)}}" target="_blank" rel="noopener noreferrer">Open Live ↗</a>` +
                 '</div>' +
               '</article>'
@@ -1720,7 +1839,7 @@ def build_html(parsed: dict[str, Any]) -> str:
 
       bankContainer.innerHTML = htmlParts.join("");
       bankContainer.querySelectorAll(".url-copy-btn").forEach((btn) => {{
-        btn.addEventListener("click", () => copyText(btn.dataset.url || "", btn, "Copy URL"));
+        btn.addEventListener("click", () => copyText(btn.dataset.url || "", btn, btn.dataset.label || "Copy URL"));
       }});
     }}
 
@@ -1735,10 +1854,10 @@ def build_html(parsed: dict[str, Any]) -> str:
 
     copyAllUrlsBtn.addEventListener("click", () => {{
       const lines = [
-        "## Standalone Public Proof Repositories (9)",
-        ...DATA.proofRepos.map((r) => "- " + r.name + " (" + r.tracks.join(", ") + "): " + r.url),
+        "## Standalone Public Proof Repositories & Live Demos (9)",
+        ...DATA.proofRepos.map((r) => "- " + r.name + " (" + r.tracks.join(", ") + "): Repo " + r.url + " | Demo " + r.demo_url),
         "",
-        "## Live GitHub Pages Hubs & Interactive Tools",
+        "## Live GitHub Pages Hubs & Interactive Tools (" + DATA.hubUrls.length + ")",
         ...DATA.hubUrls.map((h) => "- " + h.title + ": " + h.url),
       ];
       copyText(lines.join("\\n"), copyAllUrlsBtn, "Copy Full URL Index (MD)");

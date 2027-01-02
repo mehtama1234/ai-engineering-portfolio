@@ -1,0 +1,25 @@
+name: Live Ecosystem Health Audit
+
+on:
+  schedule:
+    - cron: "0 16 * * 1" # Mondays 16:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ecosystem-health:
+    name: Audit Live GitHub Pages Ecosystem (13 Repos)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run live ecosystem HTTP 200 & local invariants audit
+        run: python scripts/audit_live_ecosystem.py --live

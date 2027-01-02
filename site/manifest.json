@@ -585,12 +585,12 @@
       "sha256": "b4c92247e3f856c8c86746a1f19136e1122fad2645976d12cf806dbfc7cbe0dc"
     },
     "docs/keynotes/DISTRIBUTION_KIT.md": {
-      "bytes": 11817,
-      "sha256": "b507cf07ef6493781cd680bf84bb5c9939f171d7b2caa56e80e2c44320ccc41f"
+      "bytes": 14154,
+      "sha256": "4e392c67df882c850f1256822e084490f18a879371aaf4e916cf29c2bd1dbe4a"
     },
     "docs/keynotes/distribution.html": {
-      "bytes": 64133,
-      "sha256": "994ce90100ce83d570f9698f442f3b6dadfb7877306fd3a368982eeb8f322d53"
+      "bytes": 69960,
+      "sha256": "b4f9fb7e8e935068ed6db617c6926b0b601b697cc11874d621cef59bccd5bfd9"
     },
     "docs/keynotes/index.html": {
       "bytes": 18071,

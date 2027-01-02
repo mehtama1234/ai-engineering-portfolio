@@ -357,12 +357,12 @@
       "sha256": "da88a02e7cdbcdd2e6002c214ab0361ea7e270ef6400d3838c7b7c208a538860"
     },
     "docs/ecosystem-status.html": {
-      "bytes": 49836,
-      "sha256": "3f1d9c37ef3d0dca18b86dc9949abc224e0b86b9dbb02e92f7afe6c1d47d495a"
+      "bytes": 53170,
+      "sha256": "6e7035afde0b00d4c8b462932398346182feded8fa29ff3ab4ba8a96a79e4300"
     },
     "docs/ecosystem_receipt.json": {
-      "bytes": 20351,
-      "sha256": "9e9391719865bb66c651216306b9efc62b78029827d371be703aa138cc2ae6de"
+      "bytes": 23720,
+      "sha256": "9749364b0db7b91f0cca405a3b298d67cb955f271421cb7701af7db76ee05073"
     },
     "docs/evidence.html": {
       "bytes": 50242,
@@ -597,8 +597,8 @@
       "sha256": "d6144abecb7c864c05b2b13a0f7a2ec9465c6d35b860045be37dc3f2c8fee34f"
     },
     "docs/proofs.html": {
-      "bytes": 35538,
-      "sha256": "dd519ef897f4826dcf372a526f6e348a1406402f74187e95022068891005b29f"
+      "bytes": 35993,
+      "sha256": "144bb4691108b6cba424662a234d03f062b83512239097f60fddbcb647b84213"
     },
     "docs/screenshots/command-center.png": {
       "bytes": 133138,
@@ -682,7 +682,7 @@
     },
     "guide/data/guide.json": {
       "bytes": 42902,
-      "sha256": "855b1a72935dd6f5ef64f4d45c0aea7befe047041b4a82c67ba20df91217934f"
+      "sha256": "c34530cb8fed258a04407845e8c3a376a53c58642e5db7556743d6ee0a755c13"
     },
     "guide/evidence.html": {
       "bytes": 2449,

@@ -1,10 +1,10 @@
 {
   "schema": "ai_engineering_portfolio.ecosystem_receipt.v1",
   "local_audit_summary": {
-    "docs_html_total": 23,
-    "docs_html_zero_cdn_pass": 23,
-    "docs_html_zero_cliches_pass": 23,
-    "docs_html_lf_only_pass": 23,
+    "docs_html_total": 24,
+    "docs_html_zero_cdn_pass": 24,
+    "docs_html_zero_cliches_pass": 24,
+    "docs_html_lf_only_pass": 24,
     "all_local_invariants_pass": true
   },
   "expansion_sqlite": {
@@ -54,8 +54,8 @@
       }
     ]
   },
-  "hubs_count": 4,
-  "sitemap_destinations_count": 17,
+  "hubs_count": 5,
+  "sitemap_destinations_count": 23,
   "proof_repositories_count": 9,
   "hubs": [
     {
@@ -129,6 +129,13 @@
           "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/career-kit/tracker.html",
           "kind": "Career Kit",
           "detail": "Local-first pipeline tracker pre-seeded with target enterprises and outreach stages."
+        },
+        {
+          "title": "Launch & Distribution Studio",
+          "href": "keynotes/distribution.html",
+          "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
+          "kind": "Distribution",
+          "detail": "Ready-to-publish launch threads, executive outreach briefs, and verified ecosystem link kit."
         }
       ]
     },
@@ -161,6 +168,13 @@
           "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html",
           "kind": "Matrix",
           "detail": "Cross-sector breakdown of Fortune 1000 AI demand, JD coverage, and salary bands across 21 sectors."
+        },
+        {
+          "title": "1,000-Company Lookup",
+          "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+          "kind": "Lookup",
+          "detail": "Instant lookup across all 1,000 audited Fortune 1000 enterprises with ATS status and open AI roles."
         }
       ]
     },
@@ -200,6 +214,13 @@
           "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/skills-matrix.html",
           "kind": "Matrix",
           "detail": "Empirical co-occurrence and frequency matrix of production AI skills across full JDs."
+        },
+        {
+          "title": "Profile-to-Live-Job Matcher",
+          "href": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+          "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+          "kind": "Matcher",
+          "detail": "Client-side skill and track matcher ranking live All-Market AI postings against your profile."
         }
       ]
     },
@@ -218,6 +239,38 @@
           "live_url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
           "kind": "Live Hub",
           "detail": "Interactive Startup ATS hiring atlas covering 21,328 live postings and company dossiers."
+        }
+      ]
+    },
+    {
+      "hub_id": "hub-05",
+      "hub_num": "05",
+      "name": "Interactive Proof Demos",
+      "repo": "mehtama1234/triton-kernel-lab + 2",
+      "base_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+      "repo_url": "https://github.com/mehtama1234?tab=repositories",
+      "summary": "Standalone interactive GitHub Pages demos for GPU kernel rooflines (JF06), 4x4 INT8 systolic RTL (JF07), and CBF robotics safety replay (JF08).",
+      "pages": [
+        {
+          "title": "JF06 Live Roofline Demo",
+          "href": "https://mehtama1234.github.io/triton-kernel-lab/",
+          "live_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+          "kind": "JF06 Demo",
+          "detail": "Interactive H100/B200 roofline, fused RMSNorm (2.5x HBM), and FlashAttention (33.0x HBM) demo."
+        },
+        {
+          "title": "JF07 Live Systolic RTL Demo",
+          "href": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+          "live_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+          "kind": "JF07 Demo",
+          "detail": "Cycle-accurate 4x4 INT8 systolic array explorer and 7nm weight-stationary energy demo."
+        },
+        {
+          "title": "JF08 Live CBF Safety Replay",
+          "href": "https://mehtama1234.github.io/physai-safety-sim/",
+          "live_url": "https://mehtama1234.github.io/physai-safety-sim/",
+          "kind": "JF08 Demo",
+          "detail": "Interactive stopping-distance Control Barrier Function shield replay vs compounding failure law."
         }
       ]
     }
@@ -312,6 +365,8 @@
       "title": "Triton Kernel Lab",
       "domain": "Fused GPU Kernels & H100/B200 Roofline",
       "repo_url": "https://github.com/mehtama1234/triton-kernel-lab",
+      "live_demo_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+      "live_demo_label": "JF06 Live Roofline Demo",
       "tracks": [
         "JF06",
         "JF01",
@@ -325,6 +380,8 @@
       "title": "Silicon Roofline RTL",
       "domain": "Synthesizable SystemVerilog Systolic Array & 7nm Energy",
       "repo_url": "https://github.com/mehtama1234/silicon-roofline-rtl",
+      "live_demo_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+      "live_demo_label": "JF07 Live Systolic RTL Demo",
       "tracks": [
         "JF07",
         "JF06",
@@ -338,6 +395,8 @@
       "title": "PhysAI Safety Sim",
       "domain": "Control Barrier Function Shield & ROS2 Telemetry",
       "repo_url": "https://github.com/mehtama1234/physai-safety-sim",
+      "live_demo_url": "https://mehtama1234.github.io/physai-safety-sim/",
+      "live_demo_label": "JF08 Live CBF Safety Replay",
       "tracks": [
         "JF08",
         "NE05"
@@ -388,8 +447,8 @@
     },
     {
       "path": "docs/ecosystem-status.html",
-      "bytes": 49836,
-      "sha256": "3f1d9c37ef3d0dca18b86dc9949abc224e0b86b9dbb02e92f7afe6c1d47d495a",
+      "bytes": 53170,
+      "sha256": "6e7035afde0b00d4c8b462932398346182feded8fa29ff3ab4ba8a96a79e4300",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -404,8 +463,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 27618,
-      "sha256": "2d32f7e028dc523a25b21c356ce3c83edc4578ea9039bfb436466561bbb1b493",
+      "bytes": 27800,
+      "sha256": "d44dbceb45807ca189879aa3f1d6c987942279da4e7c4951ffbf7c93f746e327",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true
@@ -499,6 +558,14 @@
       "zero_cliches": true
     },
     {
+      "path": "docs/keynotes/distribution.html",
+      "bytes": 64133,
+      "sha256": "994ce90100ce83d570f9698f442f3b6dadfb7877306fd3a368982eeb8f322d53",
+      "lf_only": true,
+      "zero_cdn": true,
+      "zero_cliches": true
+    },
+    {
       "path": "docs/keynotes/index.html",
       "bytes": 18071,
       "sha256": "a6600e7e42935a9004ca26e5b0f671cfc9cbd44067d2f4cef0267990e29282d3",
@@ -516,8 +583,8 @@
     },
     {
       "path": "docs/proofs.html",
-      "bytes": 35538,
-      "sha256": "dd519ef897f4826dcf372a526f6e348a1406402f74187e95022068891005b29f",
+      "bytes": 35993,
+      "sha256": "144bb4691108b6cba424662a234d03f062b83512239097f60fddbcb647b84213",
       "lf_only": true,
       "zero_cdn": true,
       "zero_cliches": true

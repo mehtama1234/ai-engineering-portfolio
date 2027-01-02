@@ -172,6 +172,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "kind": "Career Kit",
                 "detail": "Local-first pipeline tracker pre-seeded with target enterprises and outreach stages.",
             },
+            {
+                "title": "Launch & Distribution Studio",
+                "href": "keynotes/distribution.html",
+                "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
+                "kind": "Distribution",
+                "detail": "Ready-to-publish launch threads, executive outreach briefs, and verified ecosystem link kit.",
+            },
         ],
     },
     {
@@ -203,6 +210,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/sectors.html",
                 "kind": "Matrix",
                 "detail": "Cross-sector breakdown of Fortune 1000 AI demand, JD coverage, and salary bands across 21 sectors.",
+            },
+            {
+                "title": "1,000-Company Lookup",
+                "href": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+                "live_url": "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+                "kind": "Lookup",
+                "detail": "Instant lookup across all 1,000 audited Fortune 1000 enterprises with ATS status and open AI roles.",
             },
         ],
     },
@@ -243,6 +257,13 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "kind": "Matrix",
                 "detail": "Empirical co-occurrence and frequency matrix of production AI skills across full JDs.",
             },
+            {
+                "title": "Profile-to-Live-Job Matcher",
+                "href": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+                "live_url": "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+                "kind": "Matcher",
+                "detail": "Client-side skill and track matcher ranking live All-Market AI postings against your profile.",
+            },
         ],
     },
     {
@@ -260,6 +281,38 @@ GITHUB_PAGES_HUBS: list[dict[str, Any]] = [
                 "live_url": "https://mehtama1234.github.io/ai-market-intelligence-atlas/",
                 "kind": "Live Hub",
                 "detail": "Interactive Startup ATS hiring atlas covering 21,328 live postings and company dossiers.",
+            },
+        ],
+    },
+    {
+        "hub_id": "hub-05",
+        "hub_num": "05",
+        "name": "Interactive Proof Demos",
+        "repo": "mehtama1234/triton-kernel-lab + 2",
+        "base_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+        "repo_url": "https://github.com/mehtama1234?tab=repositories",
+        "summary": "Standalone interactive GitHub Pages demos for GPU kernel rooflines (JF06), 4x4 INT8 systolic RTL (JF07), and CBF robotics safety replay (JF08).",
+        "pages": [
+            {
+                "title": "JF06 Live Roofline Demo",
+                "href": "https://mehtama1234.github.io/triton-kernel-lab/",
+                "live_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+                "kind": "JF06 Demo",
+                "detail": "Interactive H100/B200 roofline, fused RMSNorm (2.5x HBM), and FlashAttention (33.0x HBM) demo.",
+            },
+            {
+                "title": "JF07 Live Systolic RTL Demo",
+                "href": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+                "live_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+                "kind": "JF07 Demo",
+                "detail": "Cycle-accurate 4x4 INT8 systolic array explorer and 7nm weight-stationary energy demo.",
+            },
+            {
+                "title": "JF08 Live CBF Safety Replay",
+                "href": "https://mehtama1234.github.io/physai-safety-sim/",
+                "live_url": "https://mehtama1234.github.io/physai-safety-sim/",
+                "kind": "JF08 Demo",
+                "detail": "Interactive stopping-distance Control Barrier Function shield replay vs compounding failure law.",
             },
         ],
     },
@@ -326,6 +379,8 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "title": "Triton Kernel Lab",
         "domain": "Fused GPU Kernels & H100/B200 Roofline",
         "repo_url": "https://github.com/mehtama1234/triton-kernel-lab",
+        "live_demo_url": "https://mehtama1234.github.io/triton-kernel-lab/",
+        "live_demo_label": "JF06 Live Roofline Demo",
         "tracks": ["JF06", "JF01", "JF05"],
         "ci_receipt": "@triton.jit fused RMSNorm (2.5x HBM reduction) · SRAM-tiled FlashAttention (33.0x HBM, max_abs_err < 1e-12) · H100/B200 roofline",
     },
@@ -335,6 +390,8 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "title": "Silicon Roofline RTL",
         "domain": "Synthesizable SystemVerilog Systolic Array & 7nm Energy",
         "repo_url": "https://github.com/mehtama1234/silicon-roofline-rtl",
+        "live_demo_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
+        "live_demo_label": "JF07 Live Systolic RTL Demo",
         "tracks": ["JF07", "JF06", "NE03"],
         "ci_receipt": "Synthesizable 4x4 INT8 systolic array (mac_pe.sv, systolic_4x4.sv) · bit-exact verifier (0 bit mismatches) · 7nm 11.9x WS energy savings",
     },
@@ -344,6 +401,8 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "title": "PhysAI Safety Sim",
         "domain": "Control Barrier Function Shield & ROS2 Telemetry",
         "repo_url": "https://github.com/mehtama1234/physai-safety-sim",
+        "live_demo_url": "https://mehtama1234.github.io/physai-safety-sim/",
+        "live_demo_label": "JF08 Live CBF Safety Replay",
         "tracks": ["JF08", "NE05"],
         "ci_receipt": "Stopping-distance CBF safety shield: 100.0% (200/200) episode safety vs 0.95^20 = 35.85% compounding failure law · ROS2 JSONL telemetry",
     },
@@ -1097,7 +1156,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
       <div>
         <h1>AI Engineering Ecosystem Status &amp; Verification Receipt</h1>
         <p class="masthead-sub">
-          Complete sitemap across all 4 GitHub Pages hubs, all 9 standalone public proof repositories,
+          Complete sitemap across all {len(GITHUB_PAGES_HUBS)} GitHub Pages hubs, all {len(PROOF_REPOS)} standalone public proof repositories,
           the 23,893-posting empirical census, and local SHA-256 integrity checks for <code>docs/**/*.html</code>
           and <code>data/canonical/expansion.sqlite</code>.
         </p>
@@ -1111,7 +1170,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
       <a class="nav-pill" href="proofs.html">9-Repo Proofs</a>
       <a class="nav-pill" href="career-kit/index.html">Career Command Center</a>
       <a class="nav-pill" href="keynotes/index.html">Keynotes (136 Slides)</a>
-      <a class="nav-pill" href="#sitemap">4-Hub Sitemap</a>
+      <a class="nav-pill" href="#sitemap">{len(GITHUB_PAGES_HUBS)}-Hub Sitemap</a>
       <a class="nav-pill" href="#proof-repos">9 Proof Repos</a>
       <a class="nav-pill" href="#census">23,893 Census</a>
       <a class="nav-pill" href="#local-audit">Local Audit Ledger</a>
@@ -1124,7 +1183,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
       <div class="kpi-card">
         <div class="kpi-label">GitHub Pages Hubs</div>
         <div class="kpi-value">{len(GITHUB_PAGES_HUBS)} Hubs · {sum(len(h['pages']) for h in GITHUB_PAGES_HUBS)} Pages</div>
-        <div class="kpi-note">Portfolio, Fortune 1000, All-Market, Startup ATS</div>
+        <div class="kpi-note">Portfolio, F1000, All-Market, Startup ATS, Proof Demos</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Standalone Proof Repos</div>
@@ -1152,17 +1211,18 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
       <div class="section-head">
         <div>
           <div class="section-kicker">Section 01 · Live Sitemap</div>
-          <h2>All 4 GitHub Pages Hubs &amp; Core Destinations</h2>
+          <h2>All {len(GITHUB_PAGES_HUBS)} GitHub Pages Hubs &amp; Core Destinations</h2>
         </div>
         <div class="mono">{len(GITHUB_PAGES_HUBS)} Hubs · {sum(len(h['pages']) for h in GITHUB_PAGES_HUBS)} Linked Destinations</div>
       </div>
       <div class="controls">
         <div class="filter-bar" id="hubFilterBar" role="group" aria-label="Filter hubs">
-          <button type="button" class="filter-btn active" data-hub="all">All 4 Hubs</button>
+          <button type="button" class="filter-btn active" data-hub="all">All {len(GITHUB_PAGES_HUBS)} Hubs</button>
           <button type="button" class="filter-btn" data-hub="hub-01">01 · Portfolio</button>
           <button type="button" class="filter-btn" data-hub="hub-02">02 · Fortune 1000</button>
           <button type="button" class="filter-btn" data-hub="hub-03">03 · All-Market</button>
           <button type="button" class="filter-btn" data-hub="hub-04">04 · Startup ATS</button>
+          <button type="button" class="filter-btn" data-hub="hub-05">05 · Proof Demos</button>
         </div>
         <input id="sitemapSearch" class="search-input" type="search" placeholder="Filter sitemap pages or repos..." aria-label="Filter sitemap pages">
       </div>
@@ -1389,6 +1449,7 @@ def render_ecosystem_html(receipt: dict[str, Any]) -> str:
                 <div class="repo-num">PROOF ${{esc(r.num)}} · <code>${{esc(r.slug)}}</code></div>
                 <h3><a href="${{esc(r.repo_url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.title)}} &#8599;</a></h3>
               </div>
+              ${{r.live_demo_url ? `<a class="nav-pill" href="${{esc(r.live_demo_url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.live_demo_label || "Live Demo")}} &#8599;</a>` : ""}}
             </div>
             <div class="repo-domain">${{esc(r.domain)}}</div>
             <p class="repo-receipt"><strong>CI Receipt:</strong> ${{esc(r.ci_receipt)}}</p>

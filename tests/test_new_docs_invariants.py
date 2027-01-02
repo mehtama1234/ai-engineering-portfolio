@@ -1,0 +1,128 @@
+"""Invariant verification suite for newly built Signal Desk HTML pages."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+SIGNAL_DESK_PAGES: tuple[str, ...] = (
+    "docs/proofs.html",
+    "docs/ecosystem-status.html",
+    "docs/keynotes/distribution.html",
+    "docs/career-kit/apply.html",
+    "docs/career-kit/resume-builder.html",
+    "docs/career-kit/tracker.html",
+)
+
+BANNED_CLICHES: tuple[str, ...] = (
+    "revolutionary",
+    "paradigm shift",
+    "state-of-the-art",
+    "holistic",
+    "unlocks",
+    "seamless",
+)
+
+EXTERNAL_ASSET_TAG_PATTERNS: tuple[str, ...] = (
+    r"<script\b[^>]*\bsrc\s*=\s*[\"']?https?://",
+    r"<link\b[^>]*\bhref\s*=\s*[\"']?https?://",
+    r"<img\b[^>]*\bsrc\s*=\s*[\"']?https?://",
+)
+
+EXPECTED_EXPANSION_SQLITE_SHA256 = (
+    "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b"
+)
+
+EXPECTED_LIVE_DESTINATIONS: tuple[str, ...] = (
+    "https://mehtama1234.github.io/ai-engineering-portfolio/docs/keynotes/distribution.html",
+    "https://mehtama1234.github.io/fortune-1000-ai-jobs/company-lookup.html",
+    "https://mehtama1234.github.io/all-market-ai-jobs/matcher.html",
+    "https://mehtama1234.github.io/triton-kernel-lab/",
+    "https://mehtama1234.github.io/silicon-roofline-rtl/",
+    "https://mehtama1234.github.io/physai-safety-sim/",
+)
+
+EXPECTED_PROOF_DEMO_URLS: tuple[str, ...] = (
+    "https://mehtama1234.github.io/triton-kernel-lab/",
+    "https://mehtama1234.github.io/silicon-roofline-rtl/",
+    "https://mehtama1234.github.io/physai-safety-sim/",
+)
+
+
+@pytest.mark.parametrize("rel_path", SIGNAL_DESK_PAGES)
+def test_signal_desk_page_exists_and_lf_only(rel_path: str) -> None:
+    path = REPO_ROOT / rel_path
+    assert path.is_file(), f"Missing Signal Desk page: {rel_path}"
+    raw = path.read_bytes()
+    assert len(raw) > 0, f"Empty Signal Desk page: {rel_path}"
+    assert b"\r\n" not in raw, f"CRLF line endings detected in {rel_path}"
+
+
+@pytest.mark.parametrize("rel_path", SIGNAL_DESK_PAGES)
+def test_signal_desk_page_zero_external_cdns(rel_path: str) -> None:
+    text = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+    for pattern in EXTERNAL_ASSET_TAG_PATTERNS:
+        matches = re.findall(pattern, text, flags=re.IGNORECASE)
+        assert not matches, f"External CDN/asset tag matched '{pattern}' in {rel_path}: {matches}"
+
+
+@pytest.mark.parametrize("rel_path", SIGNAL_DESK_PAGES)
+def test_signal_desk_page_zero_banned_cliches(rel_path: str) -> None:
+    lower_text = (REPO_ROOT / rel_path).read_text(encoding="utf-8").lower()
+    for cliche in BANNED_CLICHES:
+        assert cliche not in lower_text, f"Banned cliche '{cliche}' found in {rel_path}"
+
+
+@pytest.mark.parametrize("rel_path", SIGNAL_DESK_PAGES)
+def test_signal_desk_page_has_explicit_boundary_section(rel_path: str) -> None:
+    text = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+    assert "what this does not show" in text.lower(), (
+        f"Missing explicit 'What This Does Not Show' boundary text in {rel_path}"
+    )
+
+
+def test_canonical_expansion_sqlite_sha256_unchanged() -> None:
+    sqlite_path = REPO_ROOT / "data" / "canonical" / "expansion.sqlite"
+    assert sqlite_path.is_file(), "Missing data/canonical/expansion.sqlite"
+    digest = hashlib.sha256()
+    with sqlite_path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    actual_sha256 = digest.hexdigest().lower()
+    assert actual_sha256 == EXPECTED_EXPANSION_SQLITE_SHA256, (
+        f"Canonical expansion.sqlite SHA-256 mismatch: "
+        f"expected {EXPECTED_EXPANSION_SQLITE_SHA256}, got {actual_sha256}"
+    )
+
+
+def test_ecosystem_status_and_receipt_include_all_live_destinations() -> None:
+    status_html = (REPO_ROOT / "docs" / "ecosystem-status.html").read_text(encoding="utf-8")
+    receipt_path = REPO_ROOT / "docs" / "ecosystem_receipt.json"
+    assert receipt_path.is_file(), "Missing docs/ecosystem_receipt.json"
+    raw_receipt = receipt_path.read_bytes()
+    assert b"\r\n" not in raw_receipt, "docs/ecosystem_receipt.json must use LF line endings only"
+    receipt_text = raw_receipt.decode("utf-8")
+    receipt = json.loads(receipt_text)
+
+    assert receipt["local_audit_summary"]["all_local_invariants_pass"] is True
+    assert receipt["expansion_sqlite"]["verified"] is True
+    assert receipt["expansion_sqlite"]["actual_sha256"] == EXPECTED_EXPANSION_SQLITE_SHA256
+
+    for url in EXPECTED_LIVE_DESTINATIONS:
+        assert url in status_html, f"Missing live destination '{url}' in docs/ecosystem-status.html"
+        assert url in receipt_text, f"Missing live destination '{url}' in docs/ecosystem_receipt.json"
+
+
+def test_proofs_page_includes_live_interactive_demo_links() -> None:
+    proofs_html = (REPO_ROOT / "docs" / "proofs.html").read_text(encoding="utf-8")
+    assert "Live Interactive Demo" in proofs_html, (
+        "Missing 'Live Interactive Demo' link label in docs/proofs.html"
+    )
+    for url in EXPECTED_PROOF_DEMO_URLS:
+        assert url in proofs_html, f"Missing interactive demo URL '{url}' in docs/proofs.html"

@@ -203,6 +203,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "slug": "triton-kernel-lab",
         "title": "Triton Kernel Lab",
         "domain": "Fused GPU Kernels & H100/B200 Roofline",
+        "demo_url": "https://mehtama1234.github.io/triton-kernel-lab/",
         "tracks": ["JF06", "JF01", "JF05"],
         "headline": (
             "@triton.jit fused RMSNorm (2.5x HBM reduction) and SRAM-tiled FlashAttention "
@@ -229,6 +230,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "slug": "silicon-roofline-rtl",
         "title": "Silicon Roofline RTL",
         "domain": "Synthesizable SystemVerilog Systolic Array & 7nm Energy",
+        "demo_url": "https://mehtama1234.github.io/silicon-roofline-rtl/",
         "tracks": ["JF07", "JF06", "NE03"],
         "headline": (
             "Synthesizable SystemVerilog 4x4 INT8 systolic array (mac_pe.sv, systolic_4x4.sv) "
@@ -255,6 +257,7 @@ PROOF_REPOS: list[dict[str, Any]] = [
         "slug": "physai-safety-sim",
         "title": "PhysAI Safety Sim",
         "domain": "Control Barrier Function Shield & ROS2 Telemetry",
+        "demo_url": "https://mehtama1234.github.io/physai-safety-sim/",
         "tracks": ["JF08", "NE05"],
         "headline": (
             "Deterministic stopping-distance Control Barrier Function (CBF) safety shield "
@@ -1009,7 +1012,10 @@ def render_html() -> str:
         </div>
       `).join("");
       const receiptsHtml = repo.receipts.map(r => `<li>${{esc(r)}}</li>`).join("");
-      const copyPayload = `${{repo.slug}} (${{repo.tracks.join(", ")}}) — ${{repo.headline}} Repo: ${{url}}`;
+      const copyPayload = `${{repo.slug}} (${{repo.tracks.join(", ")}}) — ${{repo.headline}} Repo: ${{url}}${{repo.demo_url ? ` Demo: ${{repo.demo_url}}` : ""}}`;
+      const demoAction = repo.demo_url
+        ? `<a class="btn" href="${{esc(repo.demo_url)}}" target="_blank" rel="noopener noreferrer">Live Interactive Demo &#8599;</a>`
+        : "";
 
       return `
         <article class="repo-card" data-slug="${{esc(repo.slug)}}">
@@ -1037,6 +1043,7 @@ def render_html() -> str:
 
           <div class="card-actions">
             <a class="btn btn-rust" href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">Open GitHub Repo &#8599;</a>
+            ${{demoAction}}
             <button type="button" class="btn copy-receipt-btn" data-copy="${{esc(copyPayload)}}">Copy Receipt</button>
           </div>
         </article>
